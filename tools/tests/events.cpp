@@ -25,7 +25,7 @@ int randomBelow(int limit) { return roll % limit; }
 int randomInt() { return roll; }
 int onlineSessionActive() { return online; }
 int isSessionHost() { return host; }
-void playActorSound(unsigned short id, Actor *) { ++sounds; lastSound = id; }
+void playActorSound(unsigned short id, CollisionBody *) { ++sounds; lastSound = id; }
 int playEffect(unsigned short id, unsigned char) { globalSound = id; return 1; }
 void playActorVoice(Actor *source, int) { speaker = source; ++voices; }
 void applyFrameEffect(Actor *, unsigned short, unsigned short) { ++effects; }

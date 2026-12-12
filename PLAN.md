@@ -639,3 +639,10 @@ against the recovered triangle records and optional tree.
 checks 400,114 code/table bytes, 123,276 data bytes, 20,658,631 BSS bytes
 and 632 bytes of exception code and metadata. Follow the special group
 flags and their task registrations at stage startup.
+
+## Breakable objects, debris and bamboo
+
+1,231 reviewed game functions and 47 generated entries match. The build
+checks 415,073 code/table bytes, 125,627 data bytes, 20,676,235 BSS bytes
+and 632 bytes of exception code and metadata. Follow the door groups
+from 0x213050 into registration and search for the task managing them.

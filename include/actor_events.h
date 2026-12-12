@@ -30,7 +30,7 @@ extern short modelSounds[7][4];
 extern short *soundGroups[7];
 int selectModelSound(Actor *actor, int index);
 int chooseModelSound(Actor *actor, int common, int alternate);
-void playActorSound(unsigned short sound, Actor *actor);
+void playActorSound(unsigned short sound, CollisionBody *actor);
 void playFootstep(Actor *actor, int step);
 void playActorVoice(Actor *actor, int voice);
 void applyFrameEffect(Actor *actor, unsigned short effect, unsigned short value);

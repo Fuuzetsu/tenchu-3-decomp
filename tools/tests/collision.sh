@@ -2,6 +2,7 @@
 set -euo pipefail
 mkdir -p .build
 g++ -O2 -ffp-contract=off -std=c++17 -fno-pie -no-pie -fno-builtin -fno-strict-aliasing -ffunction-sections -Wl,--gc-sections \
-    -Iinclude -D__stdcall= '-D__declspec(x)=' tools/tests/collision.cpp \
-    src/collision/{archive,body,bounds,group,intersection,leaves,radius,trace,triangle}.cpp src/model/pose.cpp src/system/block_pool.cpp \
-    src/math/{copy,distance,orientation,products,vector}.cpp -o .build/test-collision
+    -Iinclude -D__stdcall= '-D__declspec(x)=' tools/tests/{collision,props}.cpp \
+    src/collision/{archive,body,body_list,bounds,group,intersection,leaves,radius,trace,triangle}.cpp src/model/{legacy_files,pose}.cpp src/system/{block_pool,task}.cpp \
+    src/stage/{bamboo,breakable,prop_handlers,prop_hit,prop_particles,props,shard,shard_data,shard_slots}.cpp \
+    src/math/{angles,copy,distance,orientation,products,vector}.cpp -o .build/test-collision

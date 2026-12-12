@@ -1921,3 +1921,38 @@ The code explicitly accepts alignment one float step above 1. Two
 host dot products round two steps above 1, so the test requires both
 rejections and retries those faces at a slight angle. This is a host
 arithmetic observation, without a claim about console rounding.
+
+## Breakable objects, debris and bamboo
+
+BOH group flags 0x80 and 0x40 dispatch independently to the prop and
+door handlers. The low byte of the index selects the model variant.
+The ordinary prop uses the type for durability, three quarters of the
+X extent for radius and max Y for its base. The model instead takes
+the origin including the yaw in W. The zero-return handlers for
+stages 0, 16, 28 and 30 share an address. Stage 6 returns one at the
+same address as a lighting predicate. Both folds are checked.
+
+A hit clears the source even during the 30-frame cooldown. A surviving
+prop shakes and starts 30 dust points and 20 chips. The shake resets
+all angles on exit. The chip task requests destruction even in phase
+zero, so the scheduler unlinks it before its next update. The dust
+renderer transforms a default-constructed vector for depth and culling.
+Its coordinates are unspecified. The host test intercepts draw requests
+at the boundary of these renderers.
+
+Barrel and jar file names and the repeated mesh IDs identify the
+pieces. A single 16-slot pool serves the stage. On a break the loop
+reads a count and advances the pointer. On activation the piece lookup
+uses the original pointer, including that count as offset zero's
+value. The host scheduler confirms the first of two simultaneous
+breaks takes ten slots and the other takes six. It checks the delay,
+floor bounce, wall response, expiry and release callbacks.
+
+The ST01 take meshes supply three forms and three falling pieces per
+variety. Disc tests load all 30 collision groups for ten plants. A hit
+300 units above the group's origin removes the entire stalk, while
+301 leaves the shortened form. A subsequent cut reads the source
+category from the full form even when the active body is shorter.
+The function sets a delay of 30 without counting it down here. Tests
+explicitly clear it for the second cut and check all three falling
+piece modes through the fade and slot return.

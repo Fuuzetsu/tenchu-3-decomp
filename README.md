@@ -18,7 +18,7 @@ and a pinned Visual C++ 7.1 compiler running through wibo. See
 The test command also runs host checks of controller input, player status,
 text layout, terrain sampling, camera input and visibility, stealth attacks,
 gauge and skill sequences, model allocation and animation, per-view frame
-order, effect dispatch and screen capture.
+order, effect dispatch, screen capture, collision and breakable props.
 
 The importer also accepts a standalone `default.xbe`. It verifies the retail
 hash before writing `discs/xbox/default.xbe`. Other game releases, including
@@ -115,5 +115,6 @@ also compares all 7,957 immediate and deferred draws in a fully visible
 view. The BOH.BIN reader checks every group address in all 23 distinct
 stage blocks, all eight aliases, and the orientation of the 59,132
 nondegenerate triangles. It tests the two stage projections on each of
-these triangles in isolation. These tests use GCC and in-memory inputs.
+these triangles in isolation and checks all 30 bamboo groups against the
+cut and debris logic. These tests use GCC and in-memory inputs.
 No original assets are saved.

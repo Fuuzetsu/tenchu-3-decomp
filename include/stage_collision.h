@@ -10,8 +10,12 @@ struct StageTriangle {
 
 struct CollisionGroup {
     unsigned short count;
-    unsigned char flags, id;
-    unsigned char unknown04[12];
+    unsigned char flags, type;
+    union {
+        unsigned short index;
+        struct { unsigned char variant, indexHigh; };
+    };
+    unsigned char unknown06[10];
     Vec4 min, max;
     Vec4 sphere, origin;
     // count StageTriangle records follow.
@@ -29,6 +33,7 @@ enum CollisionNodeFlags {
     AxisMask = SplitX | SplitY | SplitZ
 };
 
+extern void *collisionData;
 extern short collisionGroupCount;
 // BOH offsets become 32-bit absolute addresses during loading.
 extern unsigned *collisionGroups;

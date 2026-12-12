@@ -6,11 +6,14 @@
 #include <cstring>
 #include <cstdint>
 
+void checkProps();
+void checkBambooDisc();
+
 static CollisionWork work;
 SpritePacket *spriteBuffer = (SpritePacket *)&work;
 alignas(16) static unsigned char memory[1024 * 1024];
 static unsigned char bitmap[sizeof(memory) / 256 / 8];
-static Allocation records[16];
+static Allocation records[128];
 static unsigned char archive[4990320];
 static int slot, reads;
 static signed char *completion;
@@ -177,6 +180,8 @@ static void verifyArchive()
     int blocks = 0, end = 0, groups = 0, triangles = 0, degenerate = 0, overshoots = 0;
     for (int stage = 0; stage < 31; ++stage) {
         load(stage);
+        if (stage == 1)
+            checkBambooDisc();
         int offset = collisionOffsets[stage], size = collisionSizes[stage];
         auto raw = archive + offset;
         assert(!collisionRoot && !collisionLeaves && word(raw) == unsigned(collisionGroupCount));
@@ -320,10 +325,11 @@ int main(int argc, char **)
 {
     static_assert(sizeof(StageTriangle) == 80 && sizeof(CollisionGroup) == 80);
     assert((uintptr_t)(memory + sizeof(memory)) <= UINT32_MAX);
-    resourcePool.init(memory, sizeof(memory), bitmap, 256, records, 16);
+    resourcePool.init(memory, sizeof(memory), bitmap, 256, records, 128);
     checkGeometry();
     checkTrace();
     checkTree();
+    checkProps();
     memset(archive, 0, sizeof(archive));
     if (argc > 1)
         verifyArchive();

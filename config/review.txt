@@ -158,6 +158,7 @@
 00060630 00060630 reviewed Detached joints and floor collision
 00061a60 00061a60 reviewed Detached joints and floor collision
 00062c90 00062c90 reviewed Effect drawing and screen capture
+00067a20 0006a190 reviewed Breakable objects, debris and bamboo
 0006a1e0 0006a1e0 reviewed Vectors, angles and random numbers
 000977e0 00097d00 reviewed Matrix inversion
 00097dc0 00097dc0 reviewed Projected lines and cylinders
@@ -193,6 +194,7 @@
 000b6a10 000b6a10 reviewed Stealth attack classification and rewards
 000bf510 000c0b80 reviewed Font pages and text layout
 000c2ec0 000c2ec0 reviewed 2D drawing
+000c50f0 000c50f0 reviewed Breakable objects, debris and bamboo
 000c5320 000c5320 reviewed Effect drawing and screen capture
 000cd4f0 000cd4f0 reviewed Camera playback
 000d2820 000d2820 reviewed Matrices and projection
@@ -230,6 +232,7 @@
 001fa700 001fa720 reviewed Continue prompt, player recovery and contact lists
 001fa7e0 001fa850 reviewed Frame contact detection and scheduler
 001fa870 001fa890 reviewed Camera shake and collision
+001fa8d0 001fa940 reviewed Breakable objects, debris and bamboo
 001faae0 001fab70 reviewed BOH collision archive and triangle geometry
 001fabe0 001fabe0 reviewed Terrain sampling and camera clearance
 001fac40 001fae70 reviewed BOH collision archive and triangle geometry
@@ -279,16 +282,19 @@
 00212d10 00212e40 reviewed Frame timers and game modes
 00212ea0 00212ea0 reviewed Controller adapter and warnings
 00212fb0 00212fb0 reviewed File and resource requests
+00213050 00213050 reviewed Breakable objects, debris and bamboo
 00213660 00213660 reviewed Lighting geometry
 00213750 00214500 reviewed Terrain sampling and camera clearance
 00217640 00217830 reviewed Stage areas and item actions
 00217860 002178e0 reviewed Stage lighting
 00219600 00219950 reviewed Lighting geometry
 0021b7c0 0021b7c0 reviewed Lighting geometry
+0021c3a0 0021cdd0 reviewed Breakable objects, debris and bamboo
 0021ce70 0021ce70 reviewed Lighting geometry
 0021e640 0021e640 reviewed Lighting geometry
 0021eb70 0021eb70 reviewed Stage areas and item actions
 0021f620 0021f620 reviewed Stage areas and item actions
+0021f6c0 0021f6c0 reviewed Breakable objects, debris and bamboo
 00220910 00220910 reviewed Lighting geometry
 00222580 00222580 reviewed Stage areas and item actions
 002225f0 002225f0 reviewed Lighting geometry
@@ -298,12 +304,16 @@
 0022c1d0 0022c1d0 reviewed Actor status and positioning
 0022ccc0 0022ccc0 reviewed Lighting geometry
 0022d370 0022d370 reviewed Lighting geometry
+0022e0f0 0022e0f0 reviewed Breakable objects, debris and bamboo
 0022eb40 0022eb40 reviewed Lighting geometry
+0022f120 0022f120 reviewed Breakable objects, debris and bamboo
+0022f760 0022f760 reviewed Breakable objects, debris and bamboo
 0022faf0 0022faf0 reviewed Model lighting queries
 00232350 00232440 reviewed Stage areas and item actions
 002330a0 002330b0 reviewed Model lighting queries
 00233130 00233130 reviewed Continue prompt, player recovery and contact lists
 00233180 00233220 reviewed Stage areas and item actions
+00233360 00233360 reviewed Breakable objects, debris and bamboo
 00233ec0 00233ee0 reviewed Stage areas and item actions
 00233f00 00233f50 reviewed Saved progress
 00235640 00235640 reviewed Model resources and channel binding
