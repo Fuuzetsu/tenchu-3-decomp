@@ -4,6 +4,9 @@
 #include "doors.h"
 #include "enemy.h"
 #include "model_draw.h"
+#include "model.h"
+#include "results.h"
+#include "save.h"
 #include "screen.h"
 #include "stage_resources.h"
 #include <cassert>
@@ -18,10 +21,117 @@ static int roll, draws, exits, registrations, removals, turns, noises, objectChe
 static bool visible;
 static float drop;
 
+MissionStats missionStats[2];
+SaveData gameSave;
+Actor *playerActors[2];
+unsigned char *enemyPatterns[32];
+static bool online, sessionHost, modelAvailable, loadComplete;
+static int modelLoads, flies, rain, breath, bubbles, eyes, arms, auras, auraBreaths, lastMap;
+static signed char areaId;
+static unsigned color;
+
+int onlineSessionActive() { return online; }
+int isSessionHost() { return sessionHost; }
+int modelReady(int) { return modelAvailable; }
+int loadActorModel(ModelLighting *model, int id, int option)
+{
+    assert(!option);
+    ++modelLoads;
+    if (loadComplete)
+        model->modelId = id;
+    return loadComplete;
+}
+signed char stageArea(const Vec4 *, signed char map) { lastMap = map; return areaId; }
+void initModelAnimation(ModelLighting *, int, int) {}
+int advanceModelAnimation(ModelLighting *) { return 1; }
+void jointPosition(Vec4 *out, ModelLighting *model, int joint)
+{
+    assert(joint == 1 && !model->position.x && !model->rotation.y);
+    *out = {2, 10, 20, 1};
+}
+ActorAttachment *createAttachment(int, int mode, ModelLighting *, Actor *)
+{
+    assert(mode == 5);
+    return nullptr;
+}
+void setAttachmentVisibility(ModelLighting *, int, int) {}
+void idleActor(Actor *) {}
+void waitForMission(void *) {}
+void runRemoteEnemy(void *) {}
+void drawRemoteEnemy(void *) {}
+Task *createRain(int amount, ModelLighting *) { assert(amount == 8); ++rain; return taskHead; }
+void createBreath(ModelLighting *, float *) { ++breath; }
+void createBubbles(ModelLighting *, float *) { ++bubbles; }
+void createOniEffects(ModelLighting *, float *) {}
+void createOniAura(ModelLighting *) {}
+void createEyeEffect(ModelLighting *, float *) { ++eyes; }
+void createArmEffect(ModelLighting *, float *) { ++arms; }
+void createAttachmentDust(ActorAttachment *, unsigned *, float) {}
+void createAura(ModelLighting *, float *, unsigned tint) { color = tint; ++auras; }
+void createAuraBreath(ModelLighting *, float *, unsigned tint) { assert(tint == color); ++auraBreaths; }
+void createSecondAura(ModelLighting *, float *) {}
+void createHeadEffect(ModelLighting *, float *) {}
+void createSkullAura(ModelLighting *, float *) {}
+void createFly(ModelLighting *) { ++flies; }
+
+static void checkLayers()
+{
+    Vec4 p = {4260, -800, -1460, 1};
+    assert(enemyAreaLayer(&p, 5) == 5);
+    selectEnemyLayer = stage2EnemyLayer;
+    assert(enemyAreaLayer(&p, 0) == 1 && !lastMap);
+    p.y = -799;
+    assert(enemyAreaLayer(&p, 0) == 2 && lastMap == 2);
+    areaId = 80;
+    p.x = 3810;
+    assert(enemyAreaLayer(&p, 1) == 1);
+    p.x = 3811;
+    assert(enemyAreaLayer(&p, 1) == 2);
+    areaId = 85;
+    assert(enemyAreaLayer(&p, 2) == 2);
+    p.x = 3810;
+    assert(enemyAreaLayer(&p, 2) == 1);
+    areaId = 0;
+    selectEnemyLayer = stage9EnemyLayer;
+    p.z = -4200;
+    assert(enemyAreaLayer(&p, 0) == 2);
+    --p.z;
+    assert(enemyAreaLayer(&p, 0) == 1);
+    areaId = 21;
+    assert(enemyAreaLayer(&p, 1) == 2);
+    areaId = 20;
+    assert(enemyAreaLayer(&p, 2) == 1);
+    selectEnemyLayer = nullptr;
+}
+
+static void checkEffects()
+{
+    Actor actor = {};
+    currentStage = 1;
+    actor.lighting.modelId = 44;
+    startEnemyEffects(&actor);
+    assert(!breath && bubbles == 1);
+    actor.lighting.modelId = 31;
+    startEnemyEffects(&actor);
+    assert(breath == 1 && eyes == 1 && arms == 1);
+    currentStage = 16;
+    actor.lighting.modelId = 13;
+    gameFlags = SplitScreen;
+    startEnemyEffects(&actor);
+    assert(!auras && rain == 1);
+    gameFlags = 0;
+    startEnemyEffects(&actor);
+    assert(auras == 1 && auraBreaths == 1 && color == 0x30500a && rain == 2);
+    actor.lighting.modelId = 40;
+    for (roll = 0; roll < 4; ++roll)
+        startEnemyEffects(&actor);
+    assert(flies == 10 && rain == 6 && bubbles == 8);
+    roll = 0;
+}
+
 int randomBelow(int limit) { return roll % limit; }
 int randomInt() { return roll; }
 void updateEnemyMaster(void *) {}
-void updateEnemy(void *) {}
 void runEnemy(void *) {}
 void releaseActorModel(ModelLighting *) {}
 void unregisterActor(Actor *) { ++removals; }
@@ -92,6 +202,117 @@ static void freeRoster()
     resourcePool.release((void **)&taskHead);
 }
 
+static void checkStartup()
+{
+    static ActorAction actions[7];
+    static ActorAnimation motions[13];
+    for (auto &action : actions)
+        action = idleActor;
+    ActorType &type = *actorTypes[0];
+    type.animations = motions;
+    type.actions = type.behaviors = actions;
+    type.appearance = 71;
+    type.health = 75;
+    type.guardDuration = 6;
+    type.impactDuration = 4;
+    type.category = 5100;
+    type.radius = 50;
+    type.height = -170;
+    currentStage = 21;
+    initTasks();
+    initEnemies();
+    Vec4 point = {5, -40, -3, 1};
+    assert(spawnEnemy(0, 3, 0.25f, &point));
+    Actor *actor = stageActors.actors[0];
+    updateEnemy(actor);
+    assert(!modelLoads && actor->phase == 1);
+    modelAvailable = true;
+    updateEnemy(actor);
+    assert(modelLoads == 1 && actor->phase == 1);
+    loadComplete = true;
+    updateEnemy(actor);
+    assert(modelLoads == 2 && actor->phase == 3 && actor->guardTime == 48 && !actor->flags);
+    updateEnemy(actor);
+    assert(actor->phase == 0 && actor->flags == ActorReady && actor->action == 0 && actor->behaviorId == 6);
+    assert(actor->alertState == 8 && actor->flags9c && actor->actorSerial == actor->serial);
+    assert(actor->impactDuration == 32 && actor->position.y == -40 && actor->rotation.y == 0.25f);
+    assert(actor->health == 75 && actor->maxHealth == 75 && actor->previousHealth == 75);
+    assert(actor->localAnchor.z == 20 && actor->inputHistory.patterns == enemyPatterns);
+    assert(addCollectedFunds(actor, 1200) == 1000 && !missionStats[0].collectedFunds);
+    actor->playerIndex = 1;
+    assert(addCollectedFunds(actor, 25) == 1000 && missionStats[1].collectedFunds == 1000);
+    clearCollectedFunds(actor);
+    assert(!actor->collectedFunds && !missionStats[1].collectedFunds);
+    stopEnemies();
+    assert(spawnEnemy(0, 4, 0, &point));
+    updateEnemy(stageActors.actors[1]);
+    assert(stageActors.activeEnemies == 1 && !stageActors.actors[1] && modelLoads == 2);
+    freeRoster();
+
+    type.appearance = 69;
+    currentStage = 28;
+    initTasks();
+    initEnemies();
+    assert(stageActors.count == 5);
+    runTasks(0);
+    runTasks(0);
+    for (int i = 0; i < 5; ++i) {
+        Actor *enemy = stageActors.actors[i];
+        assert(enemy->update == waitForMission && enemy->alternate == waitForMission);
+        assert(enemy->lighting.textureSet == i % 3);
+    }
+    freeRoster();
+}
+
+static void checkDifficulty(int initial)
+{
+    static int totals[3];
+    for (int level = 0; level < 3; ++level) {
+        initTasks();
+        initEnemies();
+        gameSave.difficulty = level;
+        online = level != 0;
+        sessionHost = level == 2;
+        runTasks(0);
+        int accepted = 0;
+        for (int i = 0; i < initial; ++i) {
+            auto &entry = enemyBank.placements[i];
+            Actor *actor = stageActors.actors[i];
+            if (!entry.id || !(entry.difficultyMask & (1 << level))) {
+                assert(!actor);
+                continue;
+            }
+            ++accepted;
+            assert(actor && actor->phase == 3 && actor->enemyId == entry.id);
+            assert(actor->enemyScripts == entry.scripts && actor->enemyGroup == entry.group);
+            assert(actor->stagePosition.x == entry.position.x && actor->stagePosition.w == 1);
+            assert(actor->homeRadiusSquared == entry.radius * entry.radius);
+            assert(!!(actor->combatFlags & HasPatrol) == (!!entry.scripts[0] && !entry.mode));
+        }
+        assert(stageActors.activeEnemies == accepted);
+        runTasks(0);
+        assert(taskCount == accepted + 3);
+        for (int i = 0; i < initial; ++i) {
+            Actor *actor = stageActors.actors[i];
+            if (!actor)
+                continue;
+            auto &entry = enemyBank.placements[i];
+            assert(actor->flags == ActorReady && actor->group == (entry.mode ? 128 : 16));
+            assert(actor->animation == 12 && actor->action == 3 && actor->behaviorId == 6);
+            if (entry.waitForMission)
+                assert(actor->update == waitForMission && actor->alternate == waitForMission);
+            else if (level == 1)
+                assert(actor->update == runRemoteEnemy && actor->alternate == drawRemoteEnemy);
+            else
+                assert(actor->update == runEnemy && actor->alternate == drawEnemy);
+        }
+        totals[level] += accepted;
+        freeRoster();
+    }
+    if (currentStage == 30 && stageLayout == 2 && enemyLayout == 2)
+        assert(totals[0] == 2392 && totals[1] == 2400 && totals[2] == 2411);
+}
+
 void checkEnemyBank()
 {
     int placements = enemyBank.header->placementCount;
@@ -123,6 +344,7 @@ void checkEnemyBank()
     }
     assert(stageActors.count == spawned && stageActors.activeEnemies == spawned - skipped);
     freeRoster();
+    checkDifficulty(initial);
     if (currentStage == 30 && stageLayout == 2 && enemyLayout == 2)
         assert(scripts == 1996 && commands == 23091);
 }
@@ -288,7 +510,10 @@ void checkPatrol()
     roll = 0;
     checkPlacements();
     checkMovement();
+    checkLayers();
+    checkEffects();
     checkRoster();
+    checkStartup();
     Actor fallen[64] = {};
     for (int i = 0; i < 64; ++i) {
         fallen[i].position.x = (float)i;

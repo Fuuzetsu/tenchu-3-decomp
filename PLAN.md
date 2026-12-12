@@ -688,3 +688,10 @@ placements, script tables and the ENE and EneMst task lifetimes.
 checks 473,719 code/table bytes, 173,822 data bytes, 20,683,933 BSS bytes
 and 632 bytes of exception code and metadata. Recover the ENE updates
 and EneMst controller, then follow the patrol perception checks.
+
+## Starting an enemy task
+
+1,362 reviewed game functions and 49 generated entries match. The build
+checks 480,190 code/table bytes, 173,854 data bytes, 20,683,937 BSS bytes
+and 632 bytes of exception code and metadata. Follow the local and
+remote actor update callbacks through the EneMst controller.

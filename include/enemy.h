@@ -58,3 +58,18 @@ int checkEnemyLight(Actor *actor);
 void turnTowardTarget(Actor *actor);
 int findNearbyObject(Vec4 *out, Actor *actor);
 int findNearbyFallen(Vec4 *out, Actor *actor);
+
+void startEnemyEffects(Actor *actor);
+void waitForMission(void *task);
+void runRemoteEnemy(void *task);
+void drawRemoteEnemy(void *task);
+void idleActor(Actor *actor);
+int enemyAreaLayer(const Vec4 *position, int layer);
+void measureLocalAnchor(Actor *actor);
+int addCollectedFunds(Actor *actor, int amount);
+void clearCollectedFunds(Actor *actor);
+extern unsigned char *enemyPatterns[];
+void initActorInput(ActorInputHistory *history, unsigned char **patterns);
+extern int (*selectEnemyLayer)(const Vec4 *position, int layer);
+int stage2EnemyLayer(const Vec4 *position, int layer);
+int stage9EnemyLayer(const Vec4 *position, int layer);

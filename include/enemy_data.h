@@ -36,7 +36,8 @@ struct EnemyPlacement {
     Vec4 position;
     unsigned difficultyMask;
     unsigned short items[4];
-    short group, unknown2e;
+    short group;
+    unsigned short waitForMission;
     short homeX, homeZ;
     EnemyCommand **scripts;
     unsigned char reserved[12 - sizeof(EnemyCommand **)];

@@ -3,7 +3,7 @@
 #include "draw_packets.h"
 
 struct MissionStats {
-    unsigned unknown00, unknown04;
+    unsigned unknown00, collectedFunds;
     unsigned short stealthKills;
     unsigned short regularKills;
     unsigned short innocentsKilled;

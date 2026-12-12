@@ -2162,3 +2162,36 @@ They cover startup counts, later spawns, suspension, area transitions,
 removal, all 100 random outcomes for the two money drops and command
 9, movement, interrupted patrols and recovery at both frame rates.
 The actor update, model, perception and sound callbacks are test doubles.
+
+## Starting an enemy task
+
+The five phases at 0x1d65c0 can take as few as two updates. A valid
+placement needs a nonzero ID and the bit for the current difficulty.
+Phase one retries model availability and allocation independently.
+Phase two resets state and starts both animation channels. It clears
+collected funds before phase four assigns player index 2. The funds
+helper also updates the player totals when the old index is 0 or 1.
+Items 56 and 57 feed this counter at 0xb5e00. Collected funds have a
+cap of 1,000 and are separate from funds carried for drops.
+
+On the next update, phase three advances straight into phase four.
+The code samples joint one at animation zero with the model transform
+cleared, then restores position and rotation. Collision uses the
+placement position and the radius, height and category in the type
+record. The model starts in animation 12 except for model 71 and
+categories 9000 through 9200. Model 71 starts alert. Models 69 and
+70 cycle three texture sets by actor index. Stage and model determine
+the effects requested at 0x1d6240. Stages 2 and 9 install separate
+area layer selectors. The common wrapper preserves the previous layer
+if the stage has no callback.
+
+The placement at the roster index can select a waiting task. Stages
+10 through 28 except 18 assume the index is valid. Other stages check
+the loaded bank count first. Normal actors choose local callbacks on
+the host and remote callbacks on the client. The test uses the three
+difficulty passes to exercise offline, client and host choices. It
+checks every initial slot in all 96 disc layouts and counts 2,392,
+2,400 and 2,411 accepted placements respectively. Type records, model
+loading, network status, collision registration and individual effect
+creators are supplied by the test. Separate checks cover load retries,
+shutdown, effects, texture sets and both area layer boundaries.

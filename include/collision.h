@@ -9,7 +9,7 @@ struct CollisionBody : Task {
     float radius, height;
     union { float health; unsigned healthBits; };
     float damage, maxHealth, previousHealth;
-    short unknown58, impactTime;
+    short impactDuration, impactTime;
     int unknown5c;
     Vec4 segmentStart, segmentEnd;
     float segmentRadius;

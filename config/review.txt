@@ -202,6 +202,8 @@
 0010e640 0010e730 reviewed Legacy joints, stage effects and cloth wind
 00143ae0 00143ae0 reviewed Actor animation blending and shared motion
 00159390 00159390 reviewed Vectors, angles and random numbers
+00168b60 00168bc0 reviewed Starting an enemy task
+00177d40 00177d40 reviewed Starting an enemy task
 0018be40 0018be40 reviewed Lighting geometry
 0018beb0 0018beb0 reviewed Vectors, angles and random numbers
 0018f710 0018f770 reviewed Legacy joints, stage effects and cloth wind
@@ -215,6 +217,7 @@
 0019d700 0019d780 reviewed Skill demonstration and reveal
 001d4ea0 001d51f0 reviewed Enemy archive and route search
 001d52c0 001d6030 reviewed Enemy placement and patrol commands
+001d6240 001d65c0 reviewed Starting an enemy task
 001d7720 001d7720 reviewed Enemy placement and patrol commands
 001d8140 001d8140 reviewed Enemy placement and patrol commands
 001d9c40 001d9c40 reviewed Stealth attack classification and rewards
@@ -274,6 +277,7 @@
 0020c6b0 0020c6b0 reviewed Stealth attack classification and rewards
 0020c730 0020cb20 reviewed Frame scripts, footsteps and model channels
 0020cbc0 0020cbc0 reviewed Joint stealth kill choreography
+0020ce20 0020ce20 reviewed Starting an enemy task
 0020eb60 0020f0a0 reviewed Joint kill selection and sight lines
 0020f100 0020f100 reviewed Stealth attack classification and rewards
 0020f8a0 0020f8a0 reviewed Continue prompt, player recovery and contact lists
@@ -282,6 +286,7 @@
 0020fe70 0020fe70 reviewed Vectors, angles and random numbers
 0020fed0 0020fed0 reviewed Lighting geometry
 0020ff30 0020ff70 reviewed Matrices and projection
+00210190 00210190 reviewed Starting an enemy task
 00211c50 00211dc0 reviewed Stage lighting
 00211e50 00211f30 reviewed Model lighting queries
 00212080 002124d0 reviewed Stage lighting
@@ -302,6 +307,7 @@
 0021b7c0 0021b7c0 reviewed Lighting geometry
 0021c3a0 0021cdd0 reviewed Breakable objects, debris and bamboo
 0021ce70 0021ce70 reviewed Lighting geometry
+0021db60 0021db60 reviewed Starting an enemy task
 0021e640 0021e640 reviewed Lighting geometry
 0021eb00 0021eb00 reviewed Sliding doors and keys
 0021eb70 0021eb70 reviewed Stage areas and item actions
@@ -315,6 +321,7 @@
 00225e60 00225e60 reviewed Stage loaders and hanging props
 00225f60 00225f60 reviewed Lighting geometry
 0022ae20 0022ae20 reviewed Lighting geometry
+0022be80 0022be80 reviewed Starting an enemy task
 0022c1d0 0022c1d0 reviewed Actor status and positioning
 0022ccc0 0022ccc0 reviewed Lighting geometry
 0022d370 0022d370 reviewed Lighting geometry
@@ -323,6 +330,7 @@
 0022f120 0022f120 reviewed Breakable objects, debris and bamboo
 0022f1d0 0022f680 reviewed Stage loaders and hanging props
 0022f760 0022f760 reviewed Breakable objects, debris and bamboo
+0022fa70 0022fa70 reviewed Starting an enemy task
 0022faf0 0022faf0 reviewed Model lighting queries
 0022fb20 00232200 reviewed Sliding doors and keys
 00232350 00232440 reviewed Stage areas and item actions
@@ -392,6 +400,7 @@
 00277e30 00277e30 reviewed Effect drawing and screen capture
 0027bac0 0027bac0 reviewed Camera setup
 0027bb30 0027bb30 reviewed Screen effects and stage setup
+00288c00 00288c00 reviewed Starting an enemy task
 00288c70 00288c70 reviewed Enemy placement and patrol commands
 0028d080 0028d080 reviewed Camera playback
 0028d0e0 0028d270 reviewed Camera shake and collision
@@ -416,6 +425,7 @@
 00296170 00296270 reviewed Actor status and positioning
 00296340 00296340 reviewed Mission skills and ability menu
 002963c0 002965c0 reviewed Actor status and positioning
+00296c50 00296cc0 reviewed Starting an enemy task
 002976b0 00297a10 reviewed Stealth attack classification and rewards
 0029d4e0 0029d4e0 reviewed Enemy placement and patrol commands
 0029d540 0029d540 reviewed Joint stealth kill choreography
