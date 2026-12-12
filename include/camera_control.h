@@ -74,12 +74,12 @@ struct CameraController : CollisionBody {
     short state;
     short turnFrames, unknown220;
     unsigned char clipDelay, stateOverride;
-    float unknown224;
+    float zoom;
     unsigned buttons, pressed;
     StickAxes sticks;
-    short character, unknown236, unknown238, unknown23a;
+    short character, unknown236, tiltFrames, panFrames;
     short transitionFrame, modePhase, unknown240;
-    unsigned char unknown242, player;
+    unsigned char lookFrames, player;
     float regionHeading;
     signed char regionIndex;
     unsigned char regionChanged, blockedFrames, unknown24b;
@@ -167,6 +167,7 @@ void updateRegionCamera(CameraController *control, Vec4 *subject, float heading,
 enum { RegionView = 4 };
 void updatePlayerCamera(int player, Vec4 *subject, float heading, int viewType);
 void selectCameraPose(CameraController *control, int index);
+void selectModePose(CameraController *control, int mode);
 void updateSwayCamera(CameraController *control, const Vec4 *subject, float heading);
 void updateTremorCamera(CameraController *control, const Vec4 *subject, float heading);
 void updateVerticalCamera(CameraController *control, const Vec4 *subject, float heading);

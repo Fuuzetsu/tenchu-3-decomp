@@ -1,19 +1,23 @@
 // Exercise the real camera timers with a flat stage, unrotated poses and
 // repeatable line hits. Keep platform transforms and networking out of this test.
 #include "camera_control.h"
+#include "character.h"
 #include "screen.h"
 #include "stage.h"
 #include <cassert>
 
 unsigned gameFlags, controlLocks;
 Matrix4 identity;
-static bool client, blocked, special;
+unsigned short activeSkills[2];
+static Actor actor;
+Actor *playerActors[2] = {&actor, nullptr};
+static bool client, blocked;
 static Camera view;
 static CameraController control;
 
 int onlineSessionActive() { return client; }
 int isSessionHost() { return 0; }
-int updateSpecialCamera(CameraController *) { return special; }
+int clipCameraRadius(CameraController *, const Vec4 *, float, Vec4 *) { return 0; }
 float pitchForTerrain(CameraController *, Vec4 *, const Vec4 *, int) { return 0; }
 void pitchCameraEye(Vec4 *, const Vec4 *, float) {}
 int clipFollowCamera(CameraController *, Vec4 *, Vec4 *, const Vec4 *, const Vec4 *) { return 0; }
@@ -25,6 +29,12 @@ void resetCameraController(CameraController *, const Vec4 *, float, int) { asser
 int randomBelow(int limit) { assert(limit == 4); return 0; }
 
 void orientCameraPose(CameraController *, Vec4 *eye, Vec4 *target, Vec4 *from, Vec4 *to)
+{
+    *eye = *from;
+    *target = *to;
+}
+
+void orbitCameraPose(CameraController *, Vec4 *eye, Vec4 *target, const Vec4 *from, const Vec4 *to)
 {
     *eye = *from;
     *target = *to;
@@ -73,8 +83,47 @@ static void checkTurn(bool pal)
     }
 }
 
+static void checkLook(bool pal)
+{
+    start(FollowCamera);
+    gameFlags = pal ? Timing50Hz : 0;
+    control.buttons = WhiteButton;
+    control.heading = 0.5f;
+    controlLocks = 1;
+    assert(!updateSpecialCamera(&control) && !control.lookFrames);
+    controlLocks = 0;
+    for (int i = 0; i < (pal ? 6 : 8); ++i) {
+        assert(!updateSpecialCamera(&control) && !control.state);
+        assert(control.currentHeading == control.heading);
+    }
+    assert(updateSpecialCamera(&control) && control.state == 1);
+    control.sticks.axis[1] = 0;
+    assert(updateSpecialCamera(&control) && !control.zoom);
+    activeSkills[0] = NinjaVision;
+    assert(updateSpecialCamera(&control) && control.zoom == 500);
+    for (int i = 0; i < 60; ++i)
+        updateSpecialCamera(&control);
+    assert(control.turnFrames == (pal ? 25 : 30));
+    assert(view.focalLength == 3000);
+    control.sticks.axis[2] = 8;
+    updateSpecialCamera(&control);
+    float step = pal ? 0.0041887905f : 0.0034906585f;
+    assert(absoluteValue(control.eyeAngles.y - step * 0.2f) < 1e-7f);
+    control.sticks.axis[1] = 8;
+    for (int i = 0; i < 60; ++i)
+        updateSpecialCamera(&control);
+    assert(view.focalLength == 500);
+    control.buttons = 0;
+    assert(!updateSpecialCamera(&control));
+    assert(!control.state && !control.zoom && !control.panFrames && !control.tiltFrames);
+    assert(control.clipDelay == (pal ? 50 : 60));
+    activeSkills[0] = 0;
+}
+
 int main()
 {
+    checkLook(false);
+    checkLook(true);
     checkTurn(false);
     checkTurn(true);
     gameFlags = 0;
@@ -94,7 +143,6 @@ int main()
     updateFollowCamera(&control);
     assert(!control.blockedFrames && view.eye.x == control.eye.x);
 
-    special = true;
     start(SwayCamera);
     control.modePhase = 2;
     Vec4 subject = {1, 0, 0, 1};

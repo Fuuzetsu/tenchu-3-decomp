@@ -44,7 +44,8 @@ struct Actor : CollisionBody {
     int unknown4d0;
     Actor *sourceActor;
     short unknown4d8, timer4da;
-    unsigned char unknown4dc[0x10];
+    unsigned short unknown4dc;
+    unsigned char unknown4de[0xe];
     short timer4ec;
     unsigned char unknown4ee[0x544 - 0x4ee];
     int areaLayer;

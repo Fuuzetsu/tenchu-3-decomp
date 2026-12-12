@@ -22,7 +22,7 @@ case "${1:-}" in
         src/camera/{motion,player,presets,regions,tracking,visibility,zones}.cpp -o .build/test-camera
     .build/test-camera
     "${host[@]}" tools/tests/follow.cpp src/math/{angles,copy,distance,truncate,vector}.cpp \
-        src/camera/{controller,follow,modes,motion,presets,tracking}.cpp -o .build/test-follow
+        src/camera/{controller,follow,look,modes,motion,presets,tracking}.cpp -o .build/test-follow
     .build/test-follow
     ruff check tools
     ruff format --check tools

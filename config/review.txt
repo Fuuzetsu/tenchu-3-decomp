@@ -143,6 +143,7 @@
 0028e810 0028e980 reviewed Fixed cameras and region transitions
 0028f110 0028f110 reviewed Camera sway, tremor and vertical motion
 0028f520 0028f520 reviewed Fixed cameras and region transitions
+0028f580 00292050 reviewed Manual views and Ninja Vision
 002920c0 00292550 reviewed Camera sway, tremor and vertical motion
 002928a0 002928a0 reviewed Terrain sampling and camera clearance
 00292ae0 00292ae0 reviewed Follow camera and manual turning

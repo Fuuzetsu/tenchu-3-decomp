@@ -346,3 +346,10 @@ Trace the follow update at 0x292ae0 and special handling at 0x28f580.
 checks 128,211 code/table bytes, 87,544 data bytes and 17,072,948 BSS bytes.
 The 4,885-byte follow update matches. Complete the alternate views,
 input and pose setup in the two remaining player camera functions.
+
+## Manual views and Ninja Vision
+
+567 reviewed game functions and four generated entries match. The build
+checks 139,272 code/table bytes, 87,640 data bytes and 17,072,948 BSS bytes.
+The player camera block matches. Complete shot selection and playback
+at 0x99b40 using the HCM banks and the two-character anchor code.

@@ -876,3 +876,20 @@ while retaining the filtered eye in the controller. Mode 2 waits through
 four consecutive hits. The host test uses scripted collision results
 and unrotated views to isolate that delay, the turn limits at both rates,
 the online guard and the sway and tremor counters.
+
+## Manual views and Ninja Vision
+
+The look handler and mode pose selector complete the contiguous player
+camera code from the sequence callback at 0x28d080 to the view box test
+at 0x2955f0. A short White-button press recenters the view in modes 0,
+1, 2 and 6. Holding it for more than eight frames at 60 Hz or six at
+50 Hz enters manual view. Modes 21–35 also check the left trigger. The
+camera can pivot the target, orbit the eye or skip the final line test.
+Modes 26 and 31 have asymmetric pan limits and share a terrain check.
+
+The Ninja Vision bit enables right-stick zoom. The lower bound reads
+the second focal length and the upper bound is 3000. Sensitivity
+falls to one fifth. The follow tests now run the real handler and
+cover entry with the controls locked and unlocked, skill activation,
+zoom limits and the delay after release at both rates. Player field
+0x4dc is cleared on exit. Its broader use remains under investigation.
