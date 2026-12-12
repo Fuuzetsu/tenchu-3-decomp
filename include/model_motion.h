@@ -92,9 +92,19 @@ void initLegacyJoints(const JointLink *links, const JointOffset *offsets,
                       unsigned short count, JointPose *poses);
 void initSharedModel(ModelLighting *model, const int *offset, unsigned variant,
                      LegacyModel *mesh, int mode);
+void initStageProp(ModelLighting *model, const int *offset, unsigned variant,
+                   LegacyModel *mesh, int mode);
+void initLegacyFile(ModelLighting *model, const int *offset, unsigned variant,
+                    const char *path, signed char mode);
+void initLegacyItem(ModelLighting *model, const int *offset, unsigned variant,
+                    int file, signed char mode);
 void releaseLegacyModel(ModelLighting *model);
 
 int stageBoundsOutsideView(const ApiVector3 &minimum, const ApiVector3 &maximum);
 void attachBonePosition(ModelBone *bones, const BoneDescription *skeleton, int index);
 void sampleMotionPosition(Vec4 *out, int bank, int clip, int frame);
 int actorMotionPosition(Vec4 *out, int bank, ModelLighting *model, int clip, int frame);
+
+void resetJointWorld(ModelLighting *model);
+void initMotionAtOffset(ModelLighting *model, unsigned char *bank, unsigned offset);
+void initBaseMotion(ModelLighting *model, unsigned offset);

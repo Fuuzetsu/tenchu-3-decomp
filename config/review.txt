@@ -288,12 +288,15 @@
 00236c00 00236c00 reviewed Effect drawing and screen capture
 00236c20 002370b0 reviewed Model draw submission
 00237110 00237110 reviewed Detached joints and floor collision
+002373b0 002373e0 reviewed Legacy model ownership and animation pose fitting
 00237720 00237720 reviewed Legacy joints, stage effects and cloth wind
 00237a40 00237a40 reviewed Model draw submission
+00237ad0 00237ad0 reviewed Legacy model ownership and animation pose fitting
 00237df0 00237df0 reviewed Model instances and cloth
 00237ed0 00238040 reviewed Model lighting, detail and occlusion queries
 002383b0 002383b0 reviewed Model frame and viewport passes
 00238450 00238450 reviewed Model draw submission
+00238480 00238480 reviewed Legacy model ownership and animation pose fitting
 002384e0 002384e0 reviewed Model resources and channel binding
 002386a0 002386a0 reviewed Model frame and viewport passes
 00238760 00238760 reviewed Model draw submission
@@ -305,7 +308,9 @@
 0023a1a0 0023a1a0 reviewed Model instances and cloth
 0023a300 0023a300 reviewed Model mesh and texture uploads
 0023ad20 0023ad20 reviewed Legacy joints, stage effects and cloth wind
+0023af60 0023af60 reviewed Legacy model ownership and animation pose fitting
 0023b5e0 0023b8f0 reviewed Motion banks, pose updates and visibility
+0023b940 0023ba60 reviewed Legacy model ownership and animation pose fitting
 0023bb50 0023bb50 reviewed Stage visibility and motion samples
 0023bb80 0023c480 reviewed Motion banks, pose updates and visibility
 0023c620 0023caa0 reviewed Detached joints and floor collision

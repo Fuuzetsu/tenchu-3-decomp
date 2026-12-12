@@ -1,5 +1,6 @@
 // Drive the game motion code with predictable device transforms and bone samples.
 #include "actor_events.h"
+#include "actor_animation.h"
 #include "model_motion.h"
 #include "test_view.h"
 #include "settings.h"
@@ -395,6 +396,20 @@ static void checkPlayback()
     assert(mesh.rootPosition.y == -1.5f);
     initModelAnimation(&model, 92, 2);
     assert(!mesh.externalBank && mesh.animation == modelResources[92].animations);
+    initMotionAtOffset(&model, (unsigned char *)&external.clip, 0);
+    assert(model.motion == (unsigned char *)&external.clip && mesh.externalBank);
+    assert(mesh.animation == (unsigned char *)&external.clip && mesh.motionIndex == 0);
+    initMotionAtOffset(&model, nullptr, ~0u);
+    assert(model.motionFlags & NoMotion);
+    model.base = &external;
+    initBaseMotion(&model, external.first);
+    assert(!(model.motionFlags & NoMotion) && model.motionData == model.motion + 16);
+    initBaseMotion(&model, 0);
+    assert(model.motionFlags & NoMotion);
+    assert(model.worldMin.y == model.localMin.y + model.position.y);
+    joints[0].world.rows[3].x = 0;
+    resetJointWorld(&model);
+    assert(joints[0].world.rows[3].x == 20);
     initModelAnimation(&model, 92, 1);
     assert(model.motionFlags & NoMotion);
     assert(joints[1].world.rows[3].x == 20);
@@ -470,6 +485,60 @@ static void readBank(unsigned size)
     }
 }
 
+static void checkPoseFit()
+{
+    Model mesh, donor;
+    ModelGroup group = {};
+    BoneDescription base[4], alternate[4];
+    JointPose joints[33] = {}, saved[33] = {};
+    ModelLighting model = {};
+    model.modelId = 7;
+    model.instance = &mesh;
+    model.joints = joints;
+    model.jointCount = 31;
+    mesh.skeleton = base;
+    mesh.boneCount = 4;
+    mesh.paletteCount = 1;
+    donor.skeleton = alternate;
+    modelResources[5].model = &donor;
+    modelResources[5].flags = ModelReady;
+    for (int i = 0; i < 4; ++i) {
+        jointToBone[i] = i;
+        base[i].joint = i;
+        base[i].parent = i <= 1 ? -1 : 1;
+        static_cast<Matrix4 &>(base[i].bind) = identity;
+        base[i].bind.rows[3].y = i + 1;
+        alternate[i] = base[i];
+        alternate[i].bind.rows[3].y = 10 - i;
+    }
+    auto test = [&](int id, float target) {
+        for (int i = 0; i < 4; ++i) {
+            static_cast<Matrix4 &>(mesh.bones[i].transform) = identity;
+            mesh.bones[i].transform.rows[3].y = float(i);
+        }
+        static_cast<Matrix4 &>(mesh.palette[0]) = identity;
+        for (int i = 0; i < 33; ++i) {
+            joints[i].current = identity;
+            joints[i].flags = saved[i].flags = WorldReady | JointBounced;
+        }
+        assert(fitAnimationPose(saved, &model, id) == 0 && model.modelId == 7);
+        float distance = target - 2;
+        assert(std::abs(mesh.bones[2].transform.rows[3].y - target) < 0.001f);
+        assert(std::abs(mesh.palette[0].rows[3].y - distance) < 0.001f);
+        for (int i = 0; i < 33; ++i) {
+            assert(std::abs(joints[i].current.rows[3].y + distance) < 0.001f);
+            assert(saved[i].flags == (id == 7 ? WorldReady | JointBounced : JointBounced));
+        }
+    };
+    test(7, 2); // Same model leaves the pose alone.
+    test(5, 5); // No mesh groups. Fall back to local offsets.
+    donor.groups = &group;
+    test(5, 18);
+    test(2, 1 + 115.005f + 8.352f);
+    test(32, 1 + 103.017f + 9.271f);
+    modelResources[5] = {};
+}
+
 int main(int argc, char **argv)
 {
     initView();
@@ -485,4 +554,5 @@ int main(int argc, char **argv)
     checkFloor();
     checkSkeleton();
     checkPlayback();
+    checkPoseFit();
 }

@@ -1698,3 +1698,32 @@ texture. Other probes cover packed colors, distant ambient shading,
 shadow extrusion in both directions and the captured screen UV offset.
 These tests model arithmetic and data flow. Hardware rounding, exceptional
 values and rasterized output remain untested.
+
+## Legacy model ownership and animation pose fitting
+
+The old model constructors build one root joint. An item id selects a
+filename before borrowing a temporary instance and opening it. This
+path owns the instance even if open fails. The two shared variants store
+an existing mesh and differ in the highlight flag. The tested cleanup
+releases the joint allocation for all variants and closes only an owned
+mesh. The separate attachment matrix reset duplicates the motion helper
+at a second call target with different relative displacements.
+
+Two additional entry points start motion at a byte offset. The external
+one stops at unsigned -1 and passes the original pointer to the mesh.
+The caller at 0xbb277 supplies a clip directly with offset zero. The
+base-relative path stops at zero and refreshes bounds on that exit.
+An empty pointer comparison in the former retains the observed register
+allocation. Its original expression is unknown.
+
+The animation helper at 0x23af60 fits the pose without changing the
+actor's model id. It copies a donor skeleton if available and otherwise
+uses the current one. For PL00 and EM00 it substitutes two tables of
+31 offsets. It rebuilds bone positions, compares the lesser Y of joints
+2 and 3 in the two poses and shifts the live bones and palette by the
+difference. Stored joint matrices take the opposite sign. The shared
+sprite workspace is used as an array of poses for clearing validity
+flags. Both poses assume the two reference joints exist. Tests cover
+equal ids, missing and present donor groups, both offset tables and
+invalidation across 33 saved poses. The earlier animation test double
+now records the requested id without changing the actor's id.

@@ -583,3 +583,10 @@ checks 330,760 code/table bytes, 114,991 data bytes, 20,657,532 BSS bytes
 and 632 bytes of exception code and metadata. All nine model shaders
 assemble from source. Follow the remaining model callers around 0x2373e0
 and the actor effects that use them.
+
+## Legacy model ownership and animation pose fitting
+
+1,064 reviewed game functions and 47 generated entries match. The build
+checks 334,667 code/table bytes, 115,739 data bytes, 20,657,532 BSS bytes
+and 632 bytes of exception code and metadata. Follow the remaining
+projected mesh helper at 0x23a340 to its two task callbacks.

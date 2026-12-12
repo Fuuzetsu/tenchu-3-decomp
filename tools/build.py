@@ -22,6 +22,7 @@ UNIT_FLAGS = {
     "model/stage_cloth_init.cpp": ["/EHsc"],
     "model/detached.cpp": ["/GS"],
     "model/floor.cpp": ["/GS"],
+    "model/fit_pose.cpp": ["/GS"],
     "model/legacy_init.cpp": ["/EHsc"],
     "model/legacy_slots.cpp": ["/EHsc"],
     "model/legacy_item.cpp": ["/GS"],

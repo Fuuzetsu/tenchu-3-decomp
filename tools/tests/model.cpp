@@ -1,6 +1,7 @@
 // Bind channels from a shared resource and apply poses to an independent model.
 #include "model_motion.h"
 #include "model_pool.h"
+#include "legacy_files.h"
 #include "media_archive.h"
 #include "model_cache.h"
 #include "render.h"
@@ -55,8 +56,26 @@ int checkModelResource(void *, int mode)
         assert(mode == 1);
     return 1;
 }
-int LegacyModel::close(int) { assert(false); return 0; }
-void releaseLegacyInstance(LegacyModel *) { assert(false); }
+static LegacyModel *owned;
+static int opened, closed;
+LegacyModel *acquireLegacyInstance() { return owned; }
+int LegacyModel::open(void *device, const char *path, int mode)
+{
+    assert(this == owned && device == graphicsDevice && path == legacyFiles[3] && mode == -1);
+    ++opened;
+    return 1;
+}
+int LegacyModel::close(int mode)
+{
+    assert(this == owned && !mode);
+    ++closed;
+    return 0;
+}
+void releaseLegacyInstance(LegacyModel *model)
+{
+    assert(model == owned && closed == 1);
+    owned = nullptr;
+}
 
 extern "C" int _strnicmp(const char *a, const char *b, unsigned n)
 {
@@ -169,6 +188,17 @@ static void testStageEffects()
     alignas(16) unsigned char memory[65536], bitmap[32];
     Allocation records[64];
     resourcePool.init(memory, sizeof(memory), bitmap, 256, records, 64);
+    ModelLighting item = {};
+    LegacyModel mesh;
+    owned = &mesh;
+    initLegacyItem(&item, nullptr, 0xffff, 3, -1);
+    assert(item.highlighted && item.legacy == owned && !item.legacyShared && opened == 1);
+    releaseLegacyModel(&item);
+    assert(!item.joints && !owned && closed == 1);
+    initStageProp(&item, nullptr, 2, &mesh, 1);
+    assert(!item.highlighted && item.legacy == &mesh && item.legacyShared && item.farLimit == 100);
+    releaseLegacyModel(&item);
+    assert(!item.joints && closed == 1);
     initTasks();
     assert(!getGust(0) && !allocateWeaponEffect(0, 0, 0, 0));
     modelResources[94].model = (Model *)geometry;

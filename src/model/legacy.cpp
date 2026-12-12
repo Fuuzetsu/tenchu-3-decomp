@@ -1,6 +1,9 @@
 #include "block_pool.h"
 #include "model_motion.h"
+#include "legacy_files.h"
 #include "view.h"
+
+extern void *graphicsDevice;
 
 extern Vec4 defaultLightScale;
 
@@ -54,66 +57,37 @@ void initLegacyJoints(const JointLink *links, const JointOffset *offsets,
 void initSharedModel(ModelLighting *model, const int *offset, unsigned variant,
                      LegacyModel *mesh, int mode)
 {
-    int capacity = 1;
-    int first = 1;
-    int i;
-    model->sortKey = 0;
-    model->drawType = 1;
-    model->next = 0;
-    model->previous = (ModelDrawNode *)-1;
-    model->base = (void *)-1;
-    model->resource = (void *)-1;
-    if (variant != 0xffff) {
-        if (variant > 1)
-            variant = 0;
-    } else {
-        variant = 0;
-    }
-    model->format = OldModel;
-    model->frame = 0;
-    model->flags = 0;
-    model->motionFlags = NoMotion;
-    model->modelId = 0x800;
-    model->viewDetail[1] = 0;
-    model->viewDetail[0] = 0;
-    model->motionFrame = 0.0f;
-    model->lastFrame = 0.0f;
-    model->motionSpeed = 1.0f;
-    model->renderFlags = 0;
-    model->farLimit = 0.0f;
-    model->unknown68 = 0.0f;
-    model->unknown6c = 0.0f;
-    model->slowFrames = 0;
-    model->requestedFrame = 0;
-    model->submittedFrame = 0;
-    model->textureSet = 0;
-    model->scale = 1.0f;
-    setOrigin(&model->localMin);
-    setOrigin(&model->localMax);
-    model->unknownC0 = 0;
-    setOrigin(&model->position);
-    setOrigin(&model->origin);
-    zeroVector(&model->rotation);
-    copyMatrix(&model->transform, &identity);
-    for (i = 0; i < 4; ++i)
-        model->nearest[i] = 0;
-    model->lightIndex = 1;
-    model->ambientIndex = 0;
-    copyVector(&model->lightScale, &defaultLightScale);
-    model->unknown40 = 0;
-    model->parent = 0;
-    model->parentJoint = 0;
-    model->attachmentMode = 0;
-    model->jointCount = 1;
-    model->alternate = 0;
-    model->highlighted = 1;
-    model->viewData[0][0] = 0;
-    model->viewData[0][1] = 0;
-    model->viewData[1][0] = 0;
-    model->viewData[1][1] = 0;
-    resourcePool.allocate((void **)&model->joints, capacity * sizeof(JointPose));
-    initLegacyJoints(0, 0, model->jointCount, model->joints);
-    model->farLimit = 100.0f;
+#define HIGHLIGHT 1
+#include "legacy_setup.inl"
+#undef HIGHLIGHT
     model->legacy = mesh;
     model->legacyShared = 1;
+}
+
+void initStageProp(ModelLighting *model, const int *offset, unsigned variant,
+                   LegacyModel *mesh, int mode)
+{
+#define HIGHLIGHT 0
+#include "legacy_setup.inl"
+#undef HIGHLIGHT
+    model->legacy = mesh;
+    model->legacyShared = 1;
+}
+
+void initLegacyFile(ModelLighting *model, const int *offset, unsigned variant,
+                    const char *path, signed char mode)
+{
+#define HIGHLIGHT 1
+#include "legacy_setup.inl"
+#undef HIGHLIGHT
+    LegacyModel *owned = acquireLegacyInstance();
+    owned->open(graphicsDevice, path, mode);
+    model->legacy = owned;
+    model->legacyShared = 0;
+}
+
+void initLegacyItem(ModelLighting *model, const int *offset, unsigned variant,
+                    int file, signed char mode)
+{
+    initLegacyFile(model, offset, variant, legacyFiles[file], mode);
 }

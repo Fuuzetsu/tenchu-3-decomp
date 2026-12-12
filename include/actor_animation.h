@@ -12,4 +12,4 @@ struct AnimationChange {
 extern AnimationChange playerAnimationChanges[2];
 extern AnimationChange actorAnimationChanges[];
 extern SpritePacket *spriteBuffer;
-float changeModel(SpritePacket *buffer, ModelLighting *model, int id);
+float fitAnimationPose(struct JointPose *buffer, ModelLighting *model, int id);

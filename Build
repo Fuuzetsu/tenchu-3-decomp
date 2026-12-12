@@ -33,7 +33,7 @@ case "${1:-}" in
         src/model/channels.cpp src/system/{game_state,input_state}.cpp src/results/score.cpp -o .build/test-events
     .build/test-events
     "${host[@]}" -fno-strict-aliasing tools/tests/model.cpp src/system/{block_pool,game_state,task}.cpp src/math/{copy,distance,orientation,products,projection,transform,truncate,vector}.cpp \
-        src/model/{actor,bindings,cache,cache_init,channels,cloth,cloth_init,draw_list,files,legacy,legacy_init,materials,open,pool,pool_init,resources,submit}.cpp \
+        src/model/{actor,bindings,cache,cache_init,channels,cloth,cloth_init,draw_list,files,legacy,legacy_files,legacy_init,materials,open,pool,pool_init,resources,submit}.cpp \
         src/stage/{actor_status,fire_effect,weapon_effects,wind}.cpp -o .build/test-model
     .build/test-model
     "${host[@]}" -fno-pie -no-pie tools/tests/frame.cpp src/system/{controller,game_state}.cpp \

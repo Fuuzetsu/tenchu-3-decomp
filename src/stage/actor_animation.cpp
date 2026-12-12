@@ -121,5 +121,5 @@ void updateActorAnimation(Actor *actor)
         actor->lighting.motionFlags &= ~16;
     }
     if (motion->modelId != actor->lighting.modelId || actor->lighting.modelId == 2)
-        changeModel(spriteBuffer, &actor->lighting, motion->modelId);
+        fitAnimationPose((JointPose *)spriteBuffer, &actor->lighting, motion->modelId);
 }

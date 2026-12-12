@@ -139,9 +139,10 @@ int advanceModelAnimation(ModelLighting *model)
     ++model->frame;
     return modelEnded;
 }
-float changeModel(SpritePacket *, ModelLighting *model, int id)
+static int fittedModel;
+float fitAnimationPose(JointPose *, ModelLighting *, int id)
 {
-    model->modelId = id;
+    fittedModel = id;
     return 0;
 }
 int playFrameEvents(Actor *actor, ActorFrameEvent *)
@@ -316,7 +317,7 @@ static void checkSharedMotion()
     assert(actor->flags == (AnimationBlending | SharedAnimation));
     assert(actor->lighting.motionFlags == 16 && !actor->eventIndex);
     updateActorAnimation(actor);
-    assert(actor->flags == SharedAnimation && actor->lighting.modelId == 4);
+    assert(actor->flags == SharedAnimation && fittedModel == 4);
     assert(actor->lighting.transform.rows[3].z == 4);
     actor->animationEndFrame = 2;
     updateActorAnimation(actor);
