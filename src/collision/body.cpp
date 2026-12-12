@@ -53,3 +53,18 @@ int traceBody(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsi
 {
     return traceBodyFiltered(body, delta, hit, mask, flags, 0);
 }
+
+int checkBodyContacts(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask, unsigned flags);
+
+int testBodyContacts(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask, unsigned flags)
+{
+    int result = 0;
+    if (checkBodyContacts(body, delta, hit, mask, flags)) {
+        if (hit->count)
+            result |= 1;
+        if (hit->unknown2e)
+            result |= 2;
+        return result;
+    }
+    return result;
+}

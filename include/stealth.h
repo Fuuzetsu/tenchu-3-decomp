@@ -1,0 +1,25 @@
+#pragma once
+
+#include "stage.h"
+
+enum StealthAttack {
+    NoStealthAttack, FromBehind, FromLeft, FromRight, FromFront, FromAbove, AcrossStep
+};
+
+struct StealthEffect : Task {
+    Actor *attacker, *victim;
+    int blend, action;
+    short phase, gauge, delay, healed;
+    float initialHealth;
+};
+
+int stealthModelClass(Actor *actor);
+int classifyStealthAttack(Actor *target, Actor *attacker);
+int checkAerialAttack(Actor *target, Actor *attacker);
+Actor *tryStealthAttack(Actor *actor, Actor **targets, int count);
+int prepareStealthVictim(Actor *victim, int action, Actor *attacker);
+void healAttacker(Actor *attacker, float amount);
+void updateStealthEffect(void *task);
+void unpairActors(Actor *actor);
+void pairActors(Actor *attacker, Actor *victim);
+void addStealthGauge(short amount, short player);

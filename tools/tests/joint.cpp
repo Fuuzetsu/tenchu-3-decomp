@@ -1,5 +1,6 @@
-// Drive the joint stealth kill task frame by frame without the renderer.
+// Drive the stealth kill tasks frame by frame without the renderer.
 #include "scene_actor.h"
+#include "stealth.h"
 #include "actor_animation.h"
 #include "actor_events.h"
 #include "character.h"
@@ -12,11 +13,30 @@
 #include <cstring>
 
 static JointScene scene;
+static StealthEffect solo;
+static int award;
+static bool floorContact;
+unsigned stageSignals;
+float healthBeforeChange[2], healthAfterChange[2];
+float randomUnit() { return 0.5f; }
+void setFrameBlend(unsigned mode, int amount) { assert(mode == 1 && amount == 96); }
+void setEnvironment(int) {}
+void addStealthGauge(short amount, short player) { assert(player == 0); award += amount; }
+int blendModelChannel(ModelLighting *, int, int, float) { return 0; }
+void playModelChannel(ModelLighting *, int, int, int) {}
+int checkBodyContacts(CollisionBody *, const Vec4 *delta, CollisionResult *hit, unsigned mask, unsigned)
+{
+    assert(delta->y == 15 && mask == 0x20000);
+    hit->count = floorContact;
+    hit->unknown2e = 0;
+    return 1;
+}
+float terrainHeight(const Vec4 *) { return 100.0f; }
 static Actor copies[3], cast[3];
 static ActorType type;
 static ActorAttachment attachments[3];
 static ActorAction actions[100];
-static ActorAnimation motions[177];
+static ActorAnimation motions[217];
 static PlayerCamera bindings[2];
 static int allocated, freed, limit, overlays, effects, shots, events;
 static bool online, host, modelEnded, blocked;
@@ -61,6 +81,12 @@ void queueHealthDisplay(int mode, Actor *actor, int, unsigned)
 
 Task *createTask(TaskCallback callback, short priority, unsigned size, const char *name)
 {
+    if (!strcmp(name, "ST_BL")) {
+        assert(priority == 20000 && size == sizeof(solo));
+        solo = {};
+        solo.update = callback;
+        return &solo;
+    }
     if (!strcmp(name, "JNT_S")) {
         assert(priority == 150 && size == sizeof(scene));
         scene = {};
@@ -76,10 +102,6 @@ Task *createTask(TaskCallback callback, short priority, unsigned size, const cha
     return actor;
 }
 void destroyTask(Task *) { ++freed; }
-void initBody(CollisionBody *actor, const Vec4 *, const Vec4 *, float, float, short category)
-{
-    actor->category = category;
-}
 void setAttachmentVisibility(ModelLighting *, int, int) {}
 ActorAttachment *createAttachment(int id, int mode, ModelLighting *, Actor *actor)
 {
@@ -325,6 +347,72 @@ static void checkSharedMotion()
     assert(blends > 0);
 }
 
+static void checkSolo()
+{
+    const float pi = 3.14159265f;
+    Actor *attacker = &cast[0], *victim = &cast[2];
+    Actor *targets[] = {nullptr, victim};
+    ActorAction behaviors[7] = {};
+    type.behaviors = behaviors;
+    *attacker = *victim = {};
+    currentStage = 0;
+    gameFlags = 0;
+    online = false;
+    jointPlayback = 0;
+    stageActors = {};
+    attacker->type = victim->type = &type;
+    attacker->animations = victim->animations = motions;
+    attacker->attachment = attachments;
+    attacker->attachment->id = 4;
+    attacker->health = healthAfterChange[0] = 45;
+    attacker->position.z = -175;
+    attacker->rotation.y = pi;
+    victim->health = 40;
+    victim->lighting.modelId = 29;
+    victim->category = 1000;
+    victim->playerIndex = 2;
+    assert(classifyStealthAttack(victim, attacker) == FromBehind);
+    attacker->position.z = -176;
+    assert(classifyStealthAttack(victim, attacker) == NoStealthAttack);
+    attacker->position.z = -100;
+    victim->rotation.y = pi;
+    assert(classifyStealthAttack(victim, attacker) == FromFront);
+    victim->rotation.y = pi / 2;
+    assert(classifyStealthAttack(victim, attacker) == FromLeft);
+    victim->rotation.y = -pi / 2;
+    assert(classifyStealthAttack(victim, attacker) == FromRight);
+    victim->rotation.y = 0;
+    victim->position.y = 10;
+    assert(classifyStealthAttack(victim, attacker) == AcrossStep);
+    victim->position.y = 0;
+    attacker->stateFlags = 0x200;
+    attacker->stagePosition = attacker->position;
+    attacker->lighting.rotation.y = pi;
+    floorContact = true;
+    assert(classifyStealthAttack(victim, attacker) == FromAbove);
+    assert(attacker->position.z == -100 && attacker->position.y == 0);
+    floorContact = false;
+    assert(classifyStealthAttack(victim, attacker) == AcrossStep);
+    attacker->stateFlags = 0;
+    stageActors.alertLevel = 8;
+    assert(!tryStealthAttack(attacker, targets, 2));
+    stageActors.alertLevel = 0;
+    assert(tryStealthAttack(attacker, targets, 2) == victim);
+    assert(victim->health == 0 && victim->previousHealth == 40);
+    assert(attacker->action == 38 && victim->action == 39);
+    assert(attacker->partner == victim && victim->partner == attacker);
+    assert(timerFlags == 1 && eventBlockers == 1);
+    solo.update(&solo);
+    solo.update(&solo);
+    assert(!award);
+    attacker->stateFlags &= ~64;
+    solo.update(&solo);
+    assert(!timerFlags && !eventBlockers && award == 6);
+    assert(attacker->health == 85 && attacker->previousHealth == 45);
+    unpairActors(victim);
+    assert(!attacker->partner && !victim->partner);
+}
+
 int main()
 {
     type.actions = actions;
@@ -359,4 +447,5 @@ int main()
         checkScene(2, 9, false, false, i);
     checkSelection();
     checkSharedMotion();
+    checkSolo();
 }

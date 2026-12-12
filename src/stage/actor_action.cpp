@@ -53,3 +53,14 @@ void detachActor(Actor *actor)
             unregisterActor(actor);
     }
 }
+
+void setActorBehavior(Actor *actor, int behavior)
+{
+    if (actor->behavior != actor->type->behaviors[behavior]) {
+        actor->behavior = actor->type->behaviors[behavior];
+        actor->previousBehavior = actor->behaviorId;
+        actor->behaviorId = behavior;
+        actor->behaviorFrame = 0;
+        actor->behaviorPhase = 0;
+    }
+}

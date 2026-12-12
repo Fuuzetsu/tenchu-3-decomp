@@ -101,3 +101,4 @@ void scaleXYZInPlace(Vec4 *v, float factor);
 void translateMatrix(Matrix4 *out, const Matrix4 *in, const Vec4 *translation);
 void applyMatrix(Vec4 *out, const Matrix4 *matrix, const Vec4 *point);
 void setTranslation(Matrix4 *matrix, const Vec4 *position);
+void squareActorDelta(Vec4 *out, const Vec4 *v);

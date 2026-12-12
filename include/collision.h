@@ -7,7 +7,8 @@ struct CollisionBody : Task {
     Vec4 position;
     Vec4 rotation;
     float radius, height;
-    float health, unknown4c, maxHealth, previousHealth;
+    union { float health; unsigned healthBits; };
+    float unknown4c, maxHealth, previousHealth;
     unsigned char unknown58[8];
     Vec4 segmentStart, segmentEnd;
     float segmentRadius;
@@ -59,3 +60,4 @@ int querySurface(const Vec4 *position, float margin, float *height, unsigned cha
 enum PlaneSide { BehindPlane = 1, InFrontOfPlane = 16, OnPlane = 256 };
 int pointPlaneSide(const Vec4 *point, const Vec4 *origin, const Vec4 *normal);
 int traceStageLine(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask, unsigned flags);
+int testBodyContacts(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask, unsigned flags);

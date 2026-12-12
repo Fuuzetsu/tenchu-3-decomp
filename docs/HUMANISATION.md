@@ -997,3 +997,22 @@ and checks ordering and end markers. There are 247 scheduled events,
 including simultaneous sounds, voice selections, model channel changes
 and effects. FrameBreakApart is a provisional name based on the region
 check and the per-joint motion applied by 0x237110.
+
+## Stealth attack classification and rewards
+
+The ground test admits range 175 and excludes vertical gaps at or above
+60. A gap of 10 or more switches to the alternate visibility test. At
+smaller gaps, a 60-degree arc either side of the back gives action 38,
+with side and front choices outside it. The aerial path temporarily
+moves the attacker outside the sum of the body radii, probes 15 units
+down, and restores the position on return. The squared delta helper is
+a second copy of the vector operation also present at 0x9d560.
+
+The six pairs of action IDs come from two adjacent tables indexed from
+one. The victim's old health is saved and the current health word is
+cleared before testing for a joint kill. A solo attack creates ST_BL.
+The rear attack awards six gauge points, the other five award four.
+The health reward is restricted to attachment IDs 4 and 6 and capped
+at 100. The host test checks the six outcomes, a rejected target at
+range 176, the alert cutoff, actor pairing and cleanup with a fixed
+random draw. Left and right are sign conventions for relative yaw.

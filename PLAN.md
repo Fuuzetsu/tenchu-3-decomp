@@ -395,3 +395,10 @@ selection, bank 92 and the old and new model animation loaders.
 checks 160,254 code/table bytes, 90,850 data bytes and 17,073,714 BSS bytes.
 Complete the ordinary stealth kill path reached if the partner is
 unavailable, then the common frame event dispatcher.
+
+## Stealth attack classification and rewards
+
+635 reviewed game functions and four generated entries match. The build
+checks 165,141 code/table bytes, 90,932 data bytes and 17,073,714 BSS bytes.
+Recover gauge animation and skill acquisition, shared model channels
+and frame events. Actor state names remain provisional outside these uses.

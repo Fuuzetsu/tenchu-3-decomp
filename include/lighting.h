@@ -74,7 +74,8 @@ struct ModelLighting {
     unsigned motionFlags;
     unsigned char unknown54[12];
     int frame;
-    unsigned char unknown64[12];
+    int unknown64;
+    float unknown68, unknown6c;
     Vec4 position, rotation;
     unsigned char unknown90[0x44];
     unsigned renderFlags;
@@ -100,3 +101,5 @@ int blendModelAnimation(ModelLighting *model, int bank, unsigned offset, int fra
 int updateModelBlend(ModelLighting *model);
 int advanceModelAnimation(ModelLighting *model);
 void jointPosition(Vec4 *position, ModelLighting *model, int joint);
+int blendModelChannel(ModelLighting *model, int channel, int key, float duration);
+void playModelChannel(ModelLighting *model, int channel, int sequence, int loop);

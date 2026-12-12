@@ -117,3 +117,8 @@ void scaleXYZInPlace(Vec4 *v, float factor)
     v->y *= factor;
     v->z *= factor;
 }
+
+void squareActorDelta(Vec4 *out, const Vec4 *v)
+{
+    multiplyVector(out, v, v);
+}
