@@ -386,3 +386,22 @@ dispatch visits the task. The dispatch pass selects between two callbacks
 using the suspension state and the group byte. Group 128, used by the
 camera, continues its normal update during gameplay suspension. Both
 sentinels use the same idle callback at 0x1e6e10.
+
+## Resource memory
+
+Reviewed nine methods of the pool used by the task system, camera banks,
+collision arrays and file queue. The arguments at 0x5cba4 establish a
+16 MiB buffer, 256-byte blocks, an 8192-byte bitmap and 8192 allocation
+records. The last record ends at the fog range variable. These arrays
+are BSS. Their extent is checked separately from initialized image bytes.
+The pool's known members end at 0x18fe6f4. The four bytes before the
+queue remain unassigned.
+
+The bitmap is toggled on both allocation and release. A run ending at
+capacity fails the search. Allocation failure clears just one byte of
+the caller's pointer. A record keeps the address of the supplied handle,
+but lookup and release compare the actual buffer address. This allows
+allocateTask and unlinkTask to use different local variables. Resize
+releases the old allocation even on failure and copies complete blocks
+without clearing any extra space. The pool reset frees buffers only when
+it owns them. Its delete, copy and fill operations stay external.

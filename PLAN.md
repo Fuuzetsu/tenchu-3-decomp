@@ -183,3 +183,11 @@ checks 58,122 code/table bytes, 57,465 data bytes and 159,929 BSS bytes.
 The shared collision and task prefixes now connect actors, cameras and
 the scheduler. Trace the resource pool at 0x22560 and continue with shot
 selection at 0x99b40.
+
+## Resource memory
+
+295 reviewed game functions and two generated entries match. The build
+checks 59,661 code/table bytes, 57,465 data bytes and 17,043,673 BSS bytes.
+The large BSS increase is the fixed resource buffer and its bookkeeping.
+Follow the file queue at 0x24230, 0x57e50 and 0x5f070 to distinguish
+the archive loader from the external platform APIs.
