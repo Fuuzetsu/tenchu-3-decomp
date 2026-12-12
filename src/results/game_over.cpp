@@ -12,7 +12,6 @@ struct GameOverMessage : Task {
 };
 
 void updateGameOverMessage(void *data);
-void finishPackets(PacketCursor *cursor);
 
 Task *showGameOverMessage(int character, int delay, unsigned char *finished)
 {

@@ -90,7 +90,12 @@ Blend DrawQueue::decodeBlend(unsigned alpha)
     d = (unsigned char)(alpha >> 6) & 3;
     // The retail x86 build shifts a 32-bit value by 32. This unused read
     // survives even though no blend choice depends on the fixed coefficient.
+#if defined(_MSC_VER) && _MSC_VER == 1310 && defined(_M_IX86)
     fix = (unsigned char)(alpha >> 32);
+#else
+    // x86 masks the shift count to five bits. Keep the host test defined.
+    fix = (unsigned char)alpha;
+#endif
 
     if (a == 0 && b == 0 && c == 0 && d == 0)
         return SpecialPass;

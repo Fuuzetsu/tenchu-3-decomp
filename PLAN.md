@@ -402,3 +402,10 @@ unavailable, then the common frame event dispatcher.
 checks 165,141 code/table bytes, 90,932 data bytes and 17,073,714 BSS bytes.
 Recover gauge animation and skill acquisition, shared model channels
 and frame events. Actor state names remain provisional outside these uses.
+
+## Stealth gauge awards and fragments
+
+660 reviewed game functions and four generated entries match. The build
+checks 173,551 code/table bytes, 91,038 data bytes and 17,073,719 BSS bytes.
+The complete award and deduction tasks match. Follow SSDemo through
+its full-gauge sequence at 0x19d700 and the SSgau task at 0x197fd0.

@@ -32,6 +32,7 @@ struct TexturedPacket {
     PacketST st[4];
     PacketUV uv[4];
     unsigned flags;
+    unsigned unknown94[3];
 };
 
 struct SolidPacket {
@@ -60,6 +61,7 @@ struct FanPoint {
     unsigned rgba;
     unsigned flags;
     PacketUV uv;
+    unsigned unknown1c;
 };
 
 struct ScreenPoint {

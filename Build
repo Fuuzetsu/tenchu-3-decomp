@@ -28,6 +28,11 @@ case "${1:-}" in
         src/stage/{active,actors,actor_action,actor_animation,actor_status,joint_actions,joint_scene,joint_selection,player_input,scene_actor,stealth,stealth_check}.cpp \
         src/system/game_state.cpp src/results/score.cpp -o .build/test-joint
     .build/test-joint
+    "${host[@]}" tools/tests/gauge.cpp src/math/{angles,projection,truncate}.cpp \
+        src/stage/{actor_status,actor_tasks,player_input,skills,stealth_gauge}.cpp \
+        src/draw/{color,gauge_award,gauge_fragments,instance,packet_api,queue,submit}.cpp \
+        src/system/{block_pool,game_state,task}.cpp src/results/score.cpp -o .build/test-gauge
+    .build/test-gauge
     ruff check tools
     ruff format --check tools
     ;;

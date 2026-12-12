@@ -45,7 +45,7 @@ PacketCursor *submitShadedQuad(PacketCursor *cursor, const TexturedPacket *packe
     return cursor;
 }
 
-PacketCursor *beginPacketFan(PacketCursor *cursor)
+PacketCursor *beginPacketFan(PacketCursor *cursor, const FanPoint *initial)
 {
     drawQueue.beginFan();
     return cursor;

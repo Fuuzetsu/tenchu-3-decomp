@@ -1016,3 +1016,24 @@ The health reward is restricted to attachment IDs 4 and 6 and capped
 at 100. The host test checks the six outcomes, a rejected target at
 range 176, the alert cutoff, actor pairing and cleanup with a fixed
 random draw. Left and right are sign conventions for relative yaw.
+
+## Stealth gauge awards and fragments
+
+SSget counts four points per symbol, up to nine symbols. Early symbols
+last ten ticks each. The last uses two seconds at the active frame rate.
+An award that crosses no boundary holds for 60 ticks. SSpls updates
+the score immediately but increments the displayed count every seven
+ticks. SSmns drains one point every five ticks, spawning a new group
+of thirty fragments when another symbol breaks. The first eight glyphs
+use texture 9 and the final glyph uses texture 2. The ten vertices of
+the radial burst form eight triangles. Only the caller at 0x196548
+uses the packet fan opener, passing an initial point that the Xbox
+queue ignores.
+
+The host harness exercises the matching resource pool, task scheduler,
+draw queue and paused actors at both rates. It checks the fan center,
+two blend modes, three simultaneous groups of fragments, capped and
+partial awards, excluded stages and the full-gauge skill trigger. The
+test supplies the skill demo callback. The pinned compiler retains the
+blend decoder's unused shift. Other compilers use the low byte directly
+to reproduce x86 shift-count masking without an invalid C++ shift.
