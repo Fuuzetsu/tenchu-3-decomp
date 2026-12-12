@@ -2022,3 +2022,33 @@ Host tests delay reads, check the 116 startup polls, merge cap,
 1,066 requests across the 31 by 3 table and all 96 combinations of
 layout, split-screen, online session, item, progress bit and language
 in the character substitution tests. The I/O boundary is simulated.
+
+## Stage loaders and hanging props
+
+Fourteen pairs of scene callbacks cover stages 0 through 9, 17, 26,
+29 and 30. Stages 16 and 28 go through stage 0 with a separate
+Rikimaru texture group. Map object release uses a full path in the
+0, 2 and 26 handlers even though load uses the basename. The first
+two layout branches in 8 and 9 select between two groups according
+to saved flags 0 and 2 respectively. For a third layout, 1 and 8
+skip character textures, while 7 and 9 stay in phase 1. No claim
+that those combinations are normally reachable. Stages 5 and 7
+have an empty ready check to reproduce VC7.1 register choices. It
+does not generate a memory read. The phase changes retain separate
+frames even when there is no I/O between two polls.
+
+Stage 1 builds three bamboo models per frame for ten frames. Stage 30
+opens three meshes in order, then shares them across 22 ANDO tasks.
+Placements 8 and 12 coincide. The paper doll uses placement 7 and
+the wind chimes start at 14. Only the last one has a 180 degree
+amplitude. The other 21 use 45 degrees. The second angle also
+advances but has no effect on the yaw. The alternate task callback
+still advances model animation but leaves the swing unchanged. The
+same two-step release handles locked-door models. The moon is a
+3200-unit billboard with a one-texel inset on a 256-unit UV grid.
+
+Host tests simulate delayed reads for these 16 stage IDs, check
+group release, both saved branches and all model lifetimes. The
+task scheduler runs active, inactive, alternate and teardown passes
+on the decorations and moon, with draw calls intercepted. All
+signed-byte area codes are tested for the view change at 46 and 60.

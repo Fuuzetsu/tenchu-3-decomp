@@ -189,18 +189,3 @@ void attachModel(ModelLighting *model, ModelLighting *parent, int joint, int mod
     model->parentJoint = joint;
     model->attachmentMode = mode;
 }
-
-int releaseModelResource(int id)
-{
-    if (modelResources[id].model) {
-        Model *resource = modelResources[id].model;
-        resource->close();
-        resource->closeMotion();
-        releaseModel(resource);
-    }
-    modelResources[id].flags = 0;
-    modelResources[id].model = 0;
-    modelResources[id].lighting = 0;
-    modelResources[id].animations = 0;
-    return 1;
-}

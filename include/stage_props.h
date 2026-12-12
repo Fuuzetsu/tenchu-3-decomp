@@ -5,6 +5,24 @@
 
 extern unsigned char *stageObjectData;
 extern unsigned short stageLayout;
+extern unsigned char *stageEffectData;
+extern struct LegacyModel stage30Scenery[3];
+enum { Bell, PaperDoll, WindChime };
+
+struct StagePropTask : Task {
+    unsigned short phase;
+    union { unsigned short delay, wideSwing; };
+    union { float played, swing; };
+    float secondaryAngle;
+    int option;
+    struct Door *door;
+    ModelLighting model;
+};
+
+void releaseStageProp(void *task);
+void drawStageProp(void *task);
+void releaseObjectBuffers();
+void releaseStageBlocks();
 
 struct BreakableProp : CollisionBody {
     CollisionGroup *geometry;

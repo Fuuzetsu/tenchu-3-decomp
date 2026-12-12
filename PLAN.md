@@ -660,3 +660,10 @@ and resource callbacks for the models used by props and doors.
 checks 432,799 code/table bytes, 139,969 data bytes, 20,676,259 BSS bytes
 and 632 bytes of exception code and metadata. Recover the individual
 scene callbacks and verify per-stage loading, retries and release.
+
+## Stage loaders and hanging props
+
+1,304 reviewed game functions and 49 generated entries match. The build
+checks 446,499 code/table bytes, 141,508 data bytes, 20,682,743 BSS bytes
+and 632 bytes of exception code and metadata. Seven scene callback
+pairs remain, including the common and multiplayer loads.

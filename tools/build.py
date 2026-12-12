@@ -25,6 +25,7 @@ UNIT_FLAGS = {
     "model/floor.cpp": ["/GS"],
     "model/fit_pose.cpp": ["/GS"],
     "model/legacy_init.cpp": ["/EHsc"],
+    "stage/scenery.cpp": ["/EHsc"],
     "model/legacy_slots.cpp": ["/EHsc"],
     "model/legacy_item.cpp": ["/GS"],
     "model/legacy_mesh.cpp": ["/GS"],

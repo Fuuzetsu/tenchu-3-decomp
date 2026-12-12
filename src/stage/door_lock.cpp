@@ -6,8 +6,6 @@
 #include "screen.h"
 #include "stage.h"
 
-extern unsigned char *stageEffectData;
-
 DATA_SECTION LockPlacement stage2Lock = {0, {1100, -250, -3355, 1.57079637f}};
 DATA_SECTION int lockFiles[3] = {244, 245, 243};
 DATA_SECTION LockPlacement stage3Locks[3] = {
@@ -35,25 +33,12 @@ int initStage3Lock(DoorLock *task)
     return 1;
 }
 
-void releaseDoorLock(void *task)
-{
-    DoorLock *lock = (DoorLock *)task;
-    switch (lock->phase) {
-    case 0:
-        releaseLegacyModel(&lock->model);
-        ++lock->phase;
-        break;
-    default:
-        destroyTask(lock);
-    }
-}
-
 void updateDoorLock(void *task)
 {
     DoorLock *lock = (DoorLock *)task;
     if (stageSignals & 1) {
         lock->phase = 0;
-        lock->update = releaseDoorLock;
+        lock->update = releaseStageProp;
         lock->alternate = 0;
         return;
     }

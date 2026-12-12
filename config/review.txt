@@ -288,6 +288,7 @@
 00213750 00214500 reviewed Terrain sampling and camera clearance
 00217640 00217830 reviewed Stage areas and item actions
 00217860 002178e0 reviewed Stage lighting
+00218790 002187f0 reviewed Stage loaders and hanging props
 00219600 00219950 reviewed Lighting geometry
 0021b7c0 0021b7c0 reviewed Lighting geometry
 0021c3a0 0021cdd0 reviewed Breakable objects, debris and bamboo
@@ -302,6 +303,7 @@
 00222580 00222580 reviewed Stage areas and item actions
 002225f0 002225f0 reviewed Lighting geometry
 00224b70 00224b70 reviewed Lighting geometry
+00225e60 00225e60 reviewed Stage loaders and hanging props
 00225f60 00225f60 reviewed Lighting geometry
 0022ae20 0022ae20 reviewed Lighting geometry
 0022c1d0 0022c1d0 reviewed Actor status and positioning
@@ -310,6 +312,7 @@
 0022e0f0 0022e0f0 reviewed Breakable objects, debris and bamboo
 0022eb40 0022eb40 reviewed Lighting geometry
 0022f120 0022f120 reviewed Breakable objects, debris and bamboo
+0022f1d0 0022f680 reviewed Stage loaders and hanging props
 0022f760 0022f760 reviewed Breakable objects, debris and bamboo
 0022faf0 0022faf0 reviewed Model lighting queries
 0022fb20 00232200 reviewed Sliding doors and keys
@@ -420,6 +423,10 @@
 002b1390 002b1700 reviewed Mission results
 002b17c0 002b2670 reviewed Screen effects and stage setup
 002b79f0 002b7ae0 reviewed Model requests and scene loader
+002b8da0 002bb190 reviewed Stage loaders and hanging props
+002bb430 002bb660 reviewed Stage loaders and hanging props
+002bbb80 002bc110 reviewed Stage loaders and hanging props
+002bca50 002bcc60 reviewed Stage loaders and hanging props
 002bdb20 002bdb50 reviewed Model requests and scene loader
 002be230 002bf0c0 reviewed Model requests and scene loader
 002bf2b0 002bf5c0 reviewed Settings and game audio

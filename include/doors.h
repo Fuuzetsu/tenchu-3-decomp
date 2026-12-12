@@ -38,13 +38,7 @@ struct DoorManager : Task {
     unsigned unknown9e70;
 };
 
-struct DoorLock : Task {
-    unsigned short phase, delay;
-    float played;
-    unsigned unknown28[2];
-    Door *door;
-    ModelLighting model;
-};
+struct DoorLock : StagePropTask {};
 
 struct LockPlacement {
     unsigned offset;
@@ -61,7 +55,6 @@ int animateStageModel(ModelLighting *model, int mode);
 int initStage2Lock(DoorLock *task);
 int initStage3Lock(DoorLock *task);
 void updateDoorLock(void *task);
-void releaseDoorLock(void *task);
 
 struct Actor;
 int doorFacing(const Actor *actor);

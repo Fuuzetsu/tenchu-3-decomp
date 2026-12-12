@@ -1,3 +1,12 @@
+#include "bamboo.h"
+#include "block_pool.h"
+#include "camera_data.h"
+#include "draw_packets.h"
+#include "effect_render.h"
+#include "model_motion.h"
+#include "player_camera.h"
+#include "stage.h"
+#include "stage30.h"
 #include "legacy_files.h"
 #include "model.h"
 #include "model_draw.h"
@@ -8,6 +17,9 @@
 #include <cassert>
 #include <cstring>
 
+unsigned repeatButtons[2], stageSignals;
+int stageActive;
+unsigned short stageView, cameraZone;
 short currentStage;
 unsigned short gameLanguage, stageLayout;
 unsigned gameFlags;
@@ -18,6 +30,10 @@ LegacyModel legacyItems[72], legacyEquipment[36];
 static Model pool[32];
 static bool busy[32], online, hasItem;
 static Model *readingMesh, *readingMotion;
+static int sceneryOpened, sceneryClosed, propPolls, stalks, formsReleased;
+static int groupCount, releases, pathReleases;
+static const char *groups[32], *pending;
+static bool startup = true;
 static int itemCount, equipmentCount, textures;
 static const char *motionPath[32];
 static unsigned char motion[32];
@@ -92,7 +108,12 @@ int Model::loadMotion(const char *name, int option)
 
 int LegacyModel::open(void *, const char *name, int mode)
 {
-    if (mode == 2) {
+    if (mode == 1) {
+        const int files[] = {475, 476, 474};
+        assert(currentStage == 30 && sceneryOpened < 3);
+        assert(this == &stage30Scenery[sceneryOpened] && name == legacyFiles[files[sceneryOpened]]);
+        ++sceneryOpened;
+    } else if (mode == 2) {
         assert(this == &legacyEquipment[equipmentCount]);
         assert(!strcmp(name, legacyFiles[71 + equipmentCount]));
         ++equipmentCount;
@@ -104,11 +125,60 @@ int LegacyModel::open(void *, const char *name, int mode)
     return 1;
 }
 
+int LegacyModel::close(int mode)
+{
+    assert(currentStage == 30 && sceneryClosed < 3 && !mode);
+    assert(this == &stage30Scenery[sceneryClosed++]);
+    return 1;
+}
+
 int TextureCache::loadGroup(const char *name, int mode)
 {
+    if (!startup) {
+        assert(mode == 0x200000 && groupCount < 32);
+        if (!pending) {
+            pending = name;
+            return 0;
+        }
+        assert(!strcmp(name, pending));
+        pending = nullptr;
+        groups[groupCount++] = name;
+        return 1;
+    }
     const char *files[] = {"always_font_E.con", "items.con", "system.con", "ESRB.con"};
     assert(mode == 0x200000 && textures < 8 && !strcmp(name, files[textures / 2]));
     return ++textures % 2 == 0;
+}
+
+void TextureCache::releaseGroup(const char *name)
+{
+    const char *base = strrchr(name, '\\');
+    if (base) {
+        ++pathReleases;
+        name = base + 1;
+    }
+    for (int i = 0; i < groupCount; ++i) {
+        if (groups[i] && !strcmp(groups[i], name)) {
+            groups[i] = nullptr;
+            ++releases;
+            return;
+        }
+    }
+    assert(false);
+}
+
+int loadStageProps(int stage)
+{
+    assert(stage == currentStage && !pending && !readingMotion && !readingMesh);
+    return ++propPolls == 2;
+}
+
+void initLegacyItem(ModelLighting *model, const int *offset, unsigned variant, int file, signed char mode)
+{
+    assert(currentStage == 1 && !offset && !variant && mode == 1 && stalks < 30);
+    assert(model == &bambooModels[stalks / 3][stalks % 3]);
+    assert(file == bambooFiles[stalks / 3][stalks % 3]);
+    ++stalks;
 }
 
 int onlineSessionActive() { return online; }
@@ -219,11 +289,158 @@ static void checkCostumes()
     }
 }
 
+static ModelLighting *hanging[22];
+static int placements, advances, bounds, draws, billboards, removed;
+
+void initStageProp(ModelLighting *model, const int *offset, unsigned variant, LegacyModel *mesh, int mode)
+{
+    assert(currentStage == 30 && placements < 22 && !variant && mode == 1);
+    assert((const void *)offset == stageObjectData);
+    int part = placements == 7 ? PaperDoll : placements < 14 ? Bell : WindChime;
+    assert(mesh == &stage30Scenery[part]);
+    hanging[placements++] = model;
+}
+
+void releaseLegacyModel(ModelLighting *model)
+{
+    if (currentStage == 1) {
+        assert(formsReleased < stalks && model == &bambooModels[formsReleased / 3][formsReleased % 3]);
+        ++formsReleased;
+    } else {
+        assert(currentStage == 30 && removed < 22 && model == hanging[21 - removed]);
+        ++removed;
+    }
+}
+
+float randomUnit() { return 0.25f; }
+int advanceModelAnimation(ModelLighting *model)
+{
+    assert(model == hanging[21 - advances % 22]);
+    ++advances;
+    return 1;
+}
+void updateModelBounds(ModelLighting *) { assert(++bounds == advances); }
+int drawModel(ModelLighting *, int mode) { assert(mode == 2 && ++draws == bounds); return 1; }
+
+void setBillboard(const Vec4 *p, const TexturedPoint *v)
+{
+    assert(p->x == -1693 && p->y == -6112 && p->z == 1243 && p->w == 1);
+    for (int i = 0; i < 4; ++i) {
+        assert(v[i].x == (i & 1 ? 1600 : -1600) && v[i].y == (i & 2 ? 1600 : -1600));
+        assert(!v[i].z && v[i].color == 0x40808080);
+        assert(v[i].u == (i & 1 ? 255 : 1) / 256.0f);
+        assert(v[i].v == (i & 2 ? 255 : 1) / 256.0f);
+    }
+    ++billboards;
+}
+
+static void checkDecorations()
+{
+    static unsigned char objects[16];
+    stageObjectData = objects;
+    placements = advances = bounds = draws = billboards = removed = 0;
+    createHangingProps();
+    assert(placements == 22 && taskCount == 24);
+    Moon *moon = (Moon *)createTask(updateStage30Moon, 20000, sizeof(Moon), "MOON");
+    moon->alternate = updateStage30Moon;
+    moon->phase = 0;
+    moonActive = 1;
+    runTasks(0);
+    assert(!draws && billboards == 1 && moon->phase == 1);
+    stageActive = 1;
+    runTasks(0);
+    assert(draws == 22 && billboards == 2);
+    assert(hanging[0]->position.x == 6950 && hanging[7]->position.z == -9516);
+    assert(hanging[21]->position.y == -2098);
+    float yaw = hanging[0]->rotation.y;
+    assert(yaw > 0.785f && yaw < 0.786f);
+    for (int i = 1; i < 22; ++i)
+        assert(hanging[i]->rotation.y == (i == 21 ? 4 * yaw : yaw));
+    runTasks(1);
+    assert(draws == 44 && billboards == 3 && hanging[0]->rotation.y == yaw);
+    stageSignals = 1;
+    runTasks(0);
+    assert(!moonActive && !removed && draws == 44 && billboards == 3);
+    runTasks(0);
+    assert(removed == 22 && taskCount == 24);
+    runTasks(0);
+    runTasks(0);
+    assert(taskCount == 2);
+    stageSignals = stageActive = 0;
+    stageObjectData = nullptr;
+    for (int i = -128; i < 128; ++i) {
+        cameraZone = 123;
+        selectStage30View(i);
+        assert(!cameraZone && stageView == (i == 46 || i == 60));
+    }
+}
+
+static void checkStages()
+{
+    alignas(16) static unsigned char memory[65536], bitmap[32];
+    static Allocation records[64];
+    resourcePool.init(memory, sizeof(memory), bitmap, 256, records, 64);
+    initTasks();
+    gameFlags = online = hasItem = 0;
+    const struct {
+        int stage;
+        SceneLoader load;
+        SceneRelease release;
+    } entries[] = {
+#define STAGE(id) {id, loadStage##id##Resources, releaseStage##id##Resources}
+        STAGE(0), STAGE(1), STAGE(2), STAGE(3), STAGE(4), STAGE(5), STAGE(6),
+        STAGE(7), STAGE(8), STAGE(9), STAGE(17), STAGE(26), STAGE(29), STAGE(30),
+        {16, loadStage0Resources, releaseStage0Resources},
+        {28, loadStage0Resources, releaseStage0Resources}
+#undef STAGE
+    };
+    for (auto entry : entries) {
+        currentStage = entry.stage;
+        bool branch = currentStage == 8 || currentStage == 9;
+        for (int i = 0; i < (branch ? 5 : 3); ++i) {
+            progress.flags[0] = progress.flags[2] = i >= 3;
+            stageLayout = i % 3;
+            StageLoad load = {};
+            signed char ready = 0;
+            load.ready = &ready;
+            sceneryOpened = sceneryClosed = propPolls = stalks = formsReleased = 0;
+            groupCount = releases = pathReleases = 0;
+            if (stageLayout == 2 && (currentStage == 7 || currentStage == 9)) {
+                for (int poll = 0; poll < 5; ++poll)
+                    assert(!entry.load(&load) && load.phase == 1 && !pending && !ready);
+                continue;
+            }
+            for (int poll = 0; !entry.load(&load); ++poll)
+                assert(!ready && poll < 150);
+            assert(ready && propPolls == 2 && !pending);
+            assert(stalks == (currentStage == 1 ? 30 : 0));
+            assert(sceneryOpened == (currentStage == 30 ? 3 : 0));
+            int count = 2;
+            if ((currentStage == 1 || currentStage == 8) && stageLayout == 2)
+                --count;
+            if ((currentStage == 5 && !stageLayout) || (currentStage == 7 && stageLayout == 1))
+                ++count;
+            assert(groupCount == count);
+            if (branch && stageLayout < 2)
+                assert(strstr(groups[0], i >= 3 ? "_a_E.con" : "_b_E.con"));
+            if (currentStage == 30)
+                checkDecorations();
+            assert(entry.release());
+            assert(releases == count && formsReleased == stalks && sceneryClosed == sceneryOpened);
+            assert(pathReleases == (entry.load == loadStage0Resources || currentStage == 2 || currentStage == 26));
+            for (bool used : busy)
+                assert(!used);
+        }
+    }
+}
+
 int main()
 {
     resetModelResources();
     checkStartup();
+    startup = false;
     checkMerge();
     checkLists();
     checkCostumes();
+    checkStages();
 }
