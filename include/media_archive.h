@@ -1,0 +1,53 @@
+#pragma once
+
+class BlockPool;
+
+struct MediaDirectory {
+    char filename[128];
+    void *header;
+    int count;
+    unsigned *sizes, *offsets;
+    char (*names)[44];
+    unsigned *dimensions;
+    BlockPool *pool;
+    int unknown9c, unknownA0;
+    int first;
+
+    void close();
+    const char *path();
+    int find(const char *name);
+    unsigned size(int index);
+    unsigned offset(int index);
+    void getDimensions(const char *name, unsigned *width, unsigned *height);
+};
+
+struct ArchiveIndex : MediaDirectory {
+    ArchiveIndex();
+    int loadIndex(const char *path, BlockPool *memory);
+};
+
+struct MediaArchive : ArchiveIndex {
+    void *retained, *buffer;
+    int request;
+    unsigned transferred;
+    int step;
+    unsigned total, processed, chunkSize, sourceOffset, outputOffset;
+
+    MediaArchive();
+    int open(const char *path);
+    void *readEntry(const char *name, unsigned *size);
+    void *pollEntry(const char *name, unsigned *size, int keep);
+    int extractFile(const char *name, const char *destination, unsigned offset);
+};
+
+struct TextureIndex : MediaDirectory {
+    int unknownA8, unknownAC, next;
+    unsigned char unknownB4[12];
+
+    TextureIndex();
+    int loadIndex(const char *path, BlockPool *memory);
+    void describe(int index, unsigned *size, unsigned *offset, char *name);
+    void basename(int index, char *name);
+    int findFirst(const char *path);
+    int findNext(const char *path);
+};

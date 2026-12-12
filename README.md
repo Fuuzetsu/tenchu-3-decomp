@@ -73,5 +73,9 @@ and pending compiler-generated entries, including the array constructor helper.
 This uses the game partition directly. It checks the camera files against
 the archive index and compares the recovered C++ decompressor with an
 independent reader on all 48 Game Over entries in the Japanese, English
-and French archives. The host build uses GCC and runs only the two pure
-decoder functions. No original assets are saved.
+and French archives. It also checks the directories of all six .con files
+against the two recovered readers and decodes the largest entry of
+each through both transfer paths. A separate comparison connects the
+stage, scene, player and track tables to the sound archives. Host tests
+use GCC with in-memory substitutes for the pool and queue. No original
+assets are saved.

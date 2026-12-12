@@ -41,7 +41,7 @@ bool GameAudio::stageBankReady()
     bool ready = false;
     if (stageBank->ready() == true) {
         if (!stageMap && mapFiles)
-            stageMap = mapFiles->readMap(path.c_str(), 0);
+            stageMap = (unsigned short *)mapFiles->readEntry(path.c_str(), 0);
         ready = stageMap != 0;
     }
     return ready;

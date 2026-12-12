@@ -191,7 +191,7 @@ int GameAudio::pollTrack()
         result = 2;
         break;
     case 0:
-        if (musicFiles->copyTrack(trackNames[track], path.c_str(), 0))
+        if (musicFiles->extractFile(trackNames[track], path.c_str(), 0))
             loadState = 1;
         result = 0;
         break;

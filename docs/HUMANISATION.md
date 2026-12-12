@@ -538,8 +538,9 @@ meanings are uncertain. Reset starts effect 79 at the origin.
 The thousands digit of each sound ID selects common, player 1, player 2,
 stage or scene. Only stage effects go through the .ext remapping table.
 The stage bank lookup has three characters, 31 stages and three variants.
-The scene lookup has seven cuts per stage. The three character and
-variant tables account for all 69 stage bank slots. There are also 18
+The scene lookup has seven cuts per stage. The three variant tables
+select 63 of the 69 stage bank slots. Stages 20 through 25 reuse
+indices 10 through 15. All 59 distinct filenames remain reachable. There are also 18
 player bank names. The common bank always points to English. The path
 and sound interfaces in the headers describe calls only. The precise
 backend state flags are provisional.
@@ -551,3 +552,35 @@ failure branch. A similar unused comparison remains in playMusic.
 The fade path clamps the mixer level at -6400 but checks the cumulative
 change for completion. In game mode 10 it also fades scene effects,
 converting frames to milliseconds using the 50/60 Hz flag.
+
+## Media containers
+
+Reviewed 14 functions. The 0xd0-byte objects allocated in the audio
+controller use the same loader as m.con and i.con. Their base directory
+has a 128-byte path, a handle to the index allocation and pointers into
+that block. Its first six words are clear. The following words use
+the complement of the first word as an XOR mask. Both texture and
+general loaders resize the block after the initial 0x81400-byte read.
+The general loader also clears the starting entry at offset 0xa4.
+
+The general lookup compares suffixes in either direction, searching
+from the first entry. The folded method at 0x301f00 returns the path
+at the beginning of the object. The external comparison at 0x30d28d
+is named strcmp provisionally. The two transfer paths share state
+at offset 0xb8. The single-entry path assumes the lookup succeeds.
+The extraction path treats a missing file as complete and uses the
+complement of the full length even on the last, shorter chunk.
+
+Independent checks on the supplied ISO account for every byte of the
+six containers from the directory to the last entry. The texture
+container alone includes a 32-bit size pair per entry. Some of these
+differ from the DDS dimensions, so the values used by the game stay
+separate. The English and Japanese archives contain exactly the mapped
+bank files, stage remaps, English2 scene banks, music, ten3fx.bin,
+the English Common pair and the Japanese step pair.
+
+The host test runs both index loaders with each 0x81400-byte prefix.
+A simulated queue reports each request busy before completion. For the
+largest entry of each archive the retained read and chunked extraction
+agree with an independent Python decoder. This exercises actual multi-
+chunk reads in e.con and s.con without installing anything on a console.

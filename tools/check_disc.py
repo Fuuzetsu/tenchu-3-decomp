@@ -1,9 +1,9 @@
-"""Check camera indices and compare the game decoder against an independent reader."""
+"""Check recovered Xbox asset readers against independent disc indexes and decoders."""
 
 import argparse
 from pathlib import Path
 import re
-from struct import unpack_from
+from struct import pack, unpack_from
 import subprocess
 
 from extract import SECTOR, entries, extract, read_at
@@ -22,9 +22,9 @@ class Disc:
         self.root = unpack_from("<II", read_at(stream, 32, SECTOR), 20)
         self.directories = {}
 
-    def read(self, path):
+    def locate(self, path):
         location = self.root
-        parts = ("media/k2/" + path).lower().encode("ascii").split(b"/")
+        parts = path.lower().encode("ascii").split(b"/")
         for i, part in enumerate(parts):
             if location not in self.directories:
                 require(0 < location[1] <= 0x40000, "Invalid directory size")
@@ -39,6 +39,10 @@ class Disc:
             sector, size, folder = directory[part]
             require(folder == (i + 1 < len(parts)), f"Invalid path {path}")
             location = sector, size
+        return location
+
+    def read(self, path):
+        location = self.locate("media/k2/" + path)
         require(location[1] <= 64 * 1024 * 1024, f"Oversized file {path}")
         return read_at(self.stream, *location)
 
@@ -159,6 +163,125 @@ def game_over(disc):
     print(f"{count} Game Over entries match the independent decoder ({total:,} bytes)")
 
 
+def xor_words(data, key):
+    mask = pack("<I", key ^ 0xFFFFFFFF) * (len(data) // 4)
+    return (int.from_bytes(data, "little") ^ int.from_bytes(mask, "little")).to_bytes(
+        len(data), "little"
+    )
+
+
+def media_archive(disc, name, harness):
+    sector, size = disc.locate(f"media/{name}.con")
+    require(size >= 0x81400, "Short container")
+    raw = read_at(disc.stream, sector, 0x81400)
+    key = unpack_from("<I", raw)[0]
+    header = raw[:24] + xor_words(raw[24:], key)
+    end, count = unpack_from("<II", header, 24)
+    stride = 56 if name == "t" else 52
+    require(
+        0 < count <= 10000 and 32 + stride * count <= end <= len(raw), "Bad index size"
+    )
+    lengths = unpack_from(f"<{count}I", header, 32)
+    offsets = unpack_from(f"<{count}I", header, 32 + count * 4)
+    cursor = end
+    names = []
+    for index, (offset, length) in enumerate(zip(offsets, lengths)):
+        require(
+            offset == cursor and offset % SECTOR == 0 and length > 0,
+            "Noncontiguous entries",
+        )
+        cursor += length
+        pos = 32 + 8 * count + 44 * index
+        field = header[pos : pos + 44]
+        require(field[0] and 0 in field, "Bad entry name")
+        names.append(field.split(b"\0")[0].decode("ascii"))
+    require(
+        cursor == size and len(set(names)) == count,
+        "Bad directory extent or duplicate path",
+    )
+
+    # The largest samples exercise repeated reads and writes in the two sound archives.
+    index = lengths.index(max(lengths))
+    require(lengths[index] <= 0x800000, "Oversize sample")
+    sample = read_at(disc.stream, sector + offsets[index] // SECTOR, lengths[index])
+    result = subprocess.check_output(
+        [harness, str(index)], input=raw + sample, timeout=30
+    )
+    require(result[:end] == header[:end], "Directory mismatch")
+    require(
+        result[end:] == xor_words(sample, len(sample)),
+        f"Entry mismatch for {names[index]}",
+    )
+    return set(names)
+
+
+def check_audio(image, contents):
+    def names(va, count):
+        addresses = unpack_from(f"<{count}I", image.read(va, count * 4))
+        return {
+            image.read(p, 40).split(b"\0")[0].decode("ascii") for p in addresses if p
+        }
+
+    stages = names(0x455310, 69)
+    scenes = names(0x455430, 3 * 31 * 7)
+    players = names(0x455E60, 18)
+    tracks = names(0x455EA8, 66)
+    tables = unpack_from("<3I", image.read(0x455424, 12))
+    # Stages 20 through 25 use slots 10 through 15 in every character table.
+    selected = set()
+    for p in tables:
+        variants = image.read(p, 31 * 3)
+        require(variants[60:78] == variants[30:48], "Stage aliases")
+        selected.update(variants)
+    require(selected == set(range(69)) - set(range(20, 26)), "Stage variants")
+    require(
+        stages == names(0x455310, 20) | names(0x455310 + 26 * 4, 43), "Stage coverage"
+    )
+
+    def banks(folder, entries):
+        return {f"{folder}\\{n}.{ext}" for n in entries for ext in ("mls", "mlp")}
+
+    for folder, key, common in (("English", "e", "Common"), ("Japan", "s", "step")):
+        expected = banks(folder, stages | scenes | players | {common})
+        expected.update(f"{folder}\\{n}.ext" for n in stages)
+        if key == "s":
+            expected.add("xbox\\ten3fx.bin")
+            expected.update(f"BGM\\{n}" for n in tracks)
+        else:
+            expected.update(banks("English2", scenes))
+        require(expected == contents[key], f"Unexpected files in {key}.con")
+    print(
+        f"{len(tracks)} tracks and {len(stages)} stage, {len(scenes)} scene and {len(players)} player bank names verified"
+    )
+
+
+def media(disc):
+    harness = Path(".build/media-archive")
+    harness.parent.mkdir(exist_ok=True)
+    subprocess.run(
+        [
+            "g++",
+            "-O2",
+            "-fno-strict-aliasing",
+            "-fno-builtin",
+            "-Iinclude",
+            "tools/tests/media_archive.cpp",
+            "src/system/media_index.cpp",
+            "src/system/media_archive.cpp",
+            "-o",
+            harness,
+        ],
+        check=True,
+    )
+    contents = {k: media_archive(disc, k, harness) for k in "egimst"}
+    total = sum(map(len, contents.values()))
+    require(total == 8466, "Unexpected media entry count")
+    print(
+        f"{total:,} media entries verified in six directories and six extracted samples match"
+    )
+    check_audio(disc.image, contents)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("iso", type=Path)
@@ -167,6 +290,7 @@ def main():
         disc = Disc(stream)
         camera_data(disc)
         game_over(disc)
+        media(disc)
 
 
 if __name__ == "__main__":

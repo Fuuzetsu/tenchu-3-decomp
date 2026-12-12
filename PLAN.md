@@ -231,3 +231,11 @@ The sound bank and music tables connect the 48 slots and the stream to
 the .con archives on disc. Verify those directories independently and
 recover the container functions around 0x29a30 and 0x29df0. Preserve
 the separation between game code and the external audio interfaces.
+
+## Media containers
+
+417 reviewed game functions and two generated entries match. The build
+checks 76,281 code/table bytes, 69,500 data bytes and 17,050,929 BSS bytes.
+The disc test now covers all six container indexes, 8,466 entries and
+six sample transfers. Continue into t.con, the texture lookup and cache,
+then return to the load/save tasks and Game Over sequences.

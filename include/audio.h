@@ -52,7 +52,7 @@ struct GameAudio {
     bool loop, fading;
     unsigned char unknown21e[2];
     int musicLevel, fadeAmount, fadeStep;
-    AudioArchive *musicFiles, *voiceFiles, *mapFiles;
+    MediaArchive *musicFiles, *voiceFiles, *mapFiles;
     AudioPath path;
     unsigned char unknown254[0x30];
 

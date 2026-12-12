@@ -35,7 +35,7 @@ public:
 class SoundBank {
 public:
     void getSound(SoundEffect **out, int sample, int flags);
-    void open(const char *folder, const char *language, AudioArchive *archive,
+    void open(const char *folder, const char *language, MediaArchive *archive,
               const char *samples, const char *index);
     void close();
     bool ready();

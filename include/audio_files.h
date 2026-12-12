@@ -1,9 +1,6 @@
 #pragma once
 
-struct AudioArchive {
-    unsigned short *readMap(const char *name, unsigned *size);
-    int copyTrack(const char *name, const char *destination, unsigned offset);
-};
+#include "media_archive.h"
 
 // Embedded path in GameAudio. Keep the string implementation external.
 struct AudioPath {
