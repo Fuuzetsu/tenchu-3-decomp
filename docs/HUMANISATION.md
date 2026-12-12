@@ -245,3 +245,47 @@ the target point. Scale changes the basis and preserves the fourth row.
 * Constructors, vector addition, API transforms, matrix setup and the
   matrix product remain external calls. Multiple default constructors
   have a single address at 0x301f00.
+
+## Projected lines and cylinders
+
+Reviewed four functions. The two sets of three bounds have matching Y
+limits and different X windows. Camera initialization selects the widest
+pair. No other direct selector call has been identified. The clipper
+tries vertical edges first, then horizontal ones. Both intersections
+start at endpoint A, including after it has been clipped. The signed
+integer divisions truncate. Only X and Y change.
+
+At 0x1f8e2c the caller draws up to sixteen line segments with different
+colors at each end. The port passes visible segments to the cursor stub.
+The cylinder caller at 0x1f8083 uses a separate triangle path. Each
+of its 30 segments spans 12 degrees and emits two triangles with negated
+Y coordinates. There are no end caps.
+
+## Matrix inversion
+
+Reviewed the six routines at 0x977e0 through 0x97dbb. The camera setup
+calls the first routine with the input before the output. It builds a
+4 by 8 augmented matrix, reduces it and copies the right half even if
+the recursive determinant is zero. Partial pivoting considers the largest
+absolute value below or at the current row and keeps the earlier row on
+ties. Column skipping stops at column 2. Both recursion checks compare
+the row with 3. A missing pivot is stored as minus one.
+
+## Vector interpolation and orientation
+
+Reviewed 15 functions. Interpolation clamps at both endpoints and
+weights all four components. The degree helpers divide by 180 before
+multiplying by pi. The radian sine adapter calls the same external sine
+as the X coordinate of the cylinder. The tangent approximation uses a
+continued fraction with odd denominators from 19 down to 3. Its range
+reduction subtracts the quadrant index directly.
+
+The rotation templates at 0x474200, 0x474240 and 0x474280 provide
+invariant axis and W coefficients. Each helper sets the other four
+coefficients before multiplication. The XYZ path tests the bits of the
+Z angle, so negative zero still invokes the third rotation. Both angle
+calculators use negative X and Z for yaw. The unit normal uses edges
+from the first vertex and clears W. Its array of API vectors causes
+MSVC to emit the shared 0x169c0 constructor iterator. This is counted
+as generated code. Vector subtraction and normalization in that helper
+remain API calls.

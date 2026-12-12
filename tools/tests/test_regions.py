@@ -45,6 +45,17 @@ class RegionTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     classify(spans, owned, f)
 
+    def test_generated(self):
+        with TemporaryDirectory() as tmp:
+            f = Path(tmp) / "review"
+            f.write_text("")
+            spans = {16: Candidate(16, 35, 35)}
+            helper = Placement(16, 35, "*", "??_H@YGXPAXIHP6EPAX0@Z@Z")
+            self.assertEqual(classify(spans, [helper], f), {16: "generated"})
+            f.write_text("10 10 reviewed Math\n")
+            with self.assertRaises(ValueError):
+                classify(spans, [helper], f)
+
     @unittest.skipUnless(ORIGINAL.exists(), "requires imported retail image")
     def test_retail(self):
         spans = candidates(Image(ORIGINAL.read_bytes()))

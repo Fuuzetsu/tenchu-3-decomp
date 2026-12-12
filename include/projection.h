@@ -22,3 +22,8 @@ void transformPoint(Vec4 *out, const Vec4 *in);
 void transformAndOffset(Vec4 *point, const Vec4 *offset);
 void applyProjection(Vec4 *out, const Vec4 *in);
 void applyProjectionInPlace(Vec4 *point);
+
+extern IntVec4 clipMin;
+extern IntVec4 clipMax;
+void selectClipBounds(int viewport);
+int clipLine(ProjectedPoint *a, ProjectedPoint *b);

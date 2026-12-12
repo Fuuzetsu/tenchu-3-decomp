@@ -72,3 +72,39 @@ float headingTo(const Vec4 *from, const Vec4 *to)
     angle = headingXZ(direction.x, direction.z);
     return wrapAngle(angle);
 }
+
+extern "C" float sinf(float radians);
+extern "C" float cosf(float radians);
+
+float sineDegrees(int degrees)
+{
+    return sinf((float)degrees / 180.0f * PI);
+}
+
+float cosineDegrees(int degrees)
+{
+    return cosf((float)degrees / 180.0f * PI);
+}
+
+float sine(float radians)
+{
+    return sinf(radians);
+}
+
+float approximateTangent(float radians)
+{
+    float x = radians;
+    int index = (int)(x / (PI * 0.5f) + (x >= 0.0f ? 0.5f : -0.5f));
+    // Preserve the game's reduction, including the subtraction of the
+    // index itself and the small correction applied afterwards.
+    x = x - index + index * 4.454455e-6f;
+    float square = x * x;
+    float tail = 0.0f;
+    int n;
+    for (n = 19; n >= 3; n -= 2)
+        tail = square / (n - tail);
+    float tangent = x / (1.0f - tail);
+    if (index & 1)
+        return tangent != 0.0f ? -1.0f / tangent : 0.0f;
+    return tangent;
+}

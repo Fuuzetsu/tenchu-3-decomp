@@ -150,3 +150,11 @@ matrix helpers. Omitting it shortened the identity routine by nine bytes.
 The linker ignores the extra COFF debug sections. All earlier functions
 still match. Continue with the projected line clipper at 0x97dc0 and
 the row operations immediately before it.
+
+## Clipping, matrix inversion and orientation
+
+211 reviewed game functions and two generated entries match. The build
+checks 39,695 code/table bytes, 57,028 data bytes and 156,981 BSS bytes.
+A compiler-generated array constructor iterator at 0x169c0 matches in
+addition to the global initializer. The camera paths at 0x9bda0,
+0x9c4f0 and 0x9c980 use the projection, bounds and inversion functions.

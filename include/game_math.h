@@ -7,7 +7,10 @@ struct Vec4 {
 };
 
 struct Matrix4 {
-    Vec4 rows[4];
+    union {
+        Vec4 rows[4];
+        float elements[4][4];
+    };
 };
 
 void copyVector(Vec4 *dest, const Vec4 *source);
@@ -68,3 +71,22 @@ void scaleBasis(Matrix4 *out, const Matrix4 *in, float factor);
 void scaleBasisInPlace(Matrix4 *matrix, float factor);
 void scaleMatrix(Matrix4 *out, const Matrix4 *in, float factor);
 void scaleMatrixInPlace(Matrix4 *matrix, float factor);
+
+void interpolateVector(Vec4 *out, const Vec4 *start, const Vec4 *end, float weight);
+float sineDegrees(int degrees);
+float cosineDegrees(int degrees);
+float sine(float radians);
+float approximateTangent(float radians);
+void invertMatrix(const Matrix4 *in, Matrix4 *out);
+
+void zeroVector(Vec4 *out);
+void multiplyVector(Vec4 *out, const Vec4 *a, const Vec4 *b);
+void anglesBetween(Vec4 *out, const Vec4 *from, const Vec4 *to);
+void directionAngles(Vec4 *out, const Vec4 *direction);
+void triangleNormal(Vec4 *out, const Vec4 *a, const Vec4 *b, const Vec4 *c);
+void unitSurfaceNormal(Vec4 *out, const Vec4 *a, const Vec4 *b, const Vec4 *c);
+
+void applyRotationX(Matrix4 *out, const Matrix4 *in, float angle);
+void applyRotationY(Matrix4 *out, const Matrix4 *in, float angle);
+void applyRotationZ(Matrix4 *out, const Matrix4 *in, float angle);
+void rotateXYZ(Matrix4 *out, const Matrix4 *in, const Vec4 *angles);

@@ -71,3 +71,18 @@ void subtractPositionInPlace(Vec4 *out, const Vec4 *other)
     out->z -= other->z;
     out->w = other->w;
 }
+
+void interpolateVector(Vec4 *out, const Vec4 *start, const Vec4 *end, float weight)
+{
+    Vec4 weightedStart, weightedEnd;
+    float firstWeight = 1.0f - weight;
+    if (weight >= 1.0f) {
+        copyVector(out, end);
+    } else if (weight <= 0.0f) {
+        copyVector(out, start);
+    } else {
+        scaleVector(&weightedStart, start, firstWeight);
+        scaleVector(&weightedEnd, end, weight);
+        addVector(out, &weightedStart, &weightedEnd);
+    }
+}

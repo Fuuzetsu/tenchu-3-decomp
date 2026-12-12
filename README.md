@@ -29,7 +29,7 @@ the prototype, are outside this build.
 Each run recompiles the selected source files. The build maps i386 COFF
 sections at the addresses in [config/symbols.txt](config/symbols.txt),
 applies absolute and relative relocations and compares every byte, including
-embedded switch tables. Shared constants must agree in each object. BSS
+embedded switch tables. Shared constants and compiler-generated helpers must agree in each object. BSS
 contributes layout only. The full build preserves all unowned bytes, writes
 `.build/default.xbe` and checks the complete SHA-256. The number of matched
 source functions measures recovery. An identical rebuilt executable alone
@@ -62,4 +62,4 @@ and code in other regions require separate investigation.
 function starts. A reviewed range must already have source coverage.
 Library ranges must have none. Unclassified entries include possible
 third-party code. The generated and startup rows distinguish recovered
-and pending compiler-generated entries.
+and pending compiler-generated entries, including the array constructor helper.

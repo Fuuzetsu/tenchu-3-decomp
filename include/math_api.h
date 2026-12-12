@@ -7,6 +7,7 @@
 struct ApiVector3 {
     ApiVector3();
     ApiVector3 operator+(const ApiVector3 &other) const;
+    ApiVector3 operator-(const ApiVector3 &other) const;
     float x, y, z;
 };
 

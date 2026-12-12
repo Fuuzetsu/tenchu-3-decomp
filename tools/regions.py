@@ -84,7 +84,10 @@ def classify(
             raise ValueError(
                 f"{p.symbol}: expected one entire function at {p.address:#x}"
             )
-        state[p.address] = "generated" if spans[p.address].startup else "matched"
+        # Visual C++ emits an array constructor iterator into any unit
+        # constructing an array of classes with a default constructor.
+        generated = spans[p.address].startup or p.symbol.startswith("??_H@")
+        state[p.address] = "generated" if generated else "matched"
 
     starts = list(spans)
     for n, line in enumerate(path.read_text().splitlines(), 1):
