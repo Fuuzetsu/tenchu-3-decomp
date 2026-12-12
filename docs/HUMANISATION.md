@@ -1727,3 +1727,30 @@ flags. Both poses assume the two reference joints exist. Tests cover
 equal ids, missing and present donor groups, both offset tables and
 invalidation across 33 saved poses. The earlier animation test double
 now records the requested id without changing the actor's id.
+
+## Water grid, ripples and falling drops
+
+WATER takes three scheduler ticks to install the normal and alternate
+callbacks. Both draw paths share the 236-call delay. Only the normal
+callback advances the surface. The first ready ripple clears old
+heights, then all ready ripples add radial profiles from the same
+256-sample wave table. A splash with explicit amplitude inherits the
+delay in its slot. The zero amplitude path rolls fresh parameters.
+Each profile uses the shared sprite workspace for 400 floats. The
+131 by 131 distance table initializes only rows and columns 0 to 129.
+
+The 65 by 65 grid supplies 1,024 triangle fans shared between normal
+accumulation and drawing. The last-fan condition tests for row and
+column 64 even though both loops stop at 63. The Xbox draw path saves
+a view-projection matrix per packet bank, transforms ten vertices per
+fan and sends the entire surface through view zero. The fields around
+the two matrices are unknown. Tests check all 95,232 words for each
+of two flat surfaces, including the clipped texture edges and a change
+of projection. The queue extends past the first view's word storage.
+
+The controller flag 0x10000 creates a one-shot drop at water level.
+Both endpoints have zero Y so horizontal velocity divides by zero.
+The next step immediately requests the ripple without drawing the
+drop. For drops starting above the surface, the tail is twenty
+shrinking quads. Tests exercise both paths, the alternate callback,
+overlapping ripples, decay, radius limits and both pool capacities.

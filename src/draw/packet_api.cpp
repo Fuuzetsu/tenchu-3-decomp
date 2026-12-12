@@ -85,3 +85,13 @@ PacketCursor *passPacket(PacketCursor *cursor, unsigned)
 {
     return cursor;
 }
+
+PacketCursor *passPacket(PacketCursor *cursor)
+{
+    return cursor;
+}
+
+PacketCursor *passPacketAlpha(PacketCursor *cursor, short)
+{
+    return cursor;
+}

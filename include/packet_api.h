@@ -22,3 +22,5 @@ PacketCursor *clearPacketTexture(PacketCursor *cursor);
 PacketCursor *passPacket(PacketCursor *cursor, unsigned value);
 void finishPackets(PacketCursor *cursor);
 void selectPacketLayer(int layer, int enable);
+PacketCursor *passPacket(PacketCursor *cursor);
+PacketCursor *passPacketAlpha(PacketCursor *cursor, short alpha);

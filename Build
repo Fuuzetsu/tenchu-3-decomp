@@ -56,6 +56,11 @@ case "${1:-}" in
         src/math/{copy,distance,vector}.cpp src/draw/{effect_pass,effect_queue,effect_render,effect_view,instance,queue,screen_capture,screen_quad,trail}.cpp \
         -o .build/test-effects
     .build/test-effects
+    "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing tools/tests/water.cpp \
+        src/draw/{water,water_grid,water_surface,water_drop,ripple,packet_api,effect_queue}.cpp \
+        src/math/{copy,angles,distance,matrix,orientation,products,projection,rotation,transform,vector}.cpp \
+        src/system/{block_pool,task}.cpp -o .build/test-water
+    .build/test-water
     ruff check tools
     ruff format --check tools
     ;;

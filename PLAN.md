@@ -590,3 +590,10 @@ and the actor effects that use them.
 checks 334,667 code/table bytes, 115,739 data bytes, 20,657,532 BSS bytes
 and 632 bytes of exception code and metadata. Follow the remaining
 projected mesh helper at 0x23a340 to its two task callbacks.
+
+## Water grid, ripples and falling drops
+
+1,090 reviewed game functions and 47 generated entries match. The build
+checks 346,995 code/table bytes, 115,793 data bytes, 20,657,728 BSS bytes
+and 632 bytes of exception code and metadata. Follow the controller
+at 0x1f4090 to identify the splash commands and surrounding screen.
