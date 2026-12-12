@@ -567,7 +567,9 @@ The general loader also clears the starting entry at offset 0xa4.
 The general lookup compares suffixes in either direction, searching
 from the first entry. The folded method at 0x301f00 returns the path
 at the beginning of the object. The external comparison at 0x30d28d
-is named strcmp provisionally. The two transfer paths share state
+folds letter case. The model routines use a distinct case-sensitive
+comparison at 0x30ddc0. The disc harness checks the alternate case
+of a path in every container. The two transfer paths share state
 at offset 0xb8. The single-entry path assumes the lookup succeeds.
 The extraction path treats a missing file as complete and uses the
 complement of the full length even on the last, shorter chunk.

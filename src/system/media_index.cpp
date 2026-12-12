@@ -3,7 +3,7 @@
 
 extern "C" char *strcpy(char *dest, const char *src);
 extern "C" unsigned strlen(const char *text);
-extern "C" int strcmp(const char *left, const char *right);
+extern "C" int _stricmp(const char *left, const char *right);
 
 ArchiveIndex::ArchiveIndex()
 {
@@ -71,14 +71,14 @@ int MediaDirectory::find(const char *name)
         stored = strlen(names[i]);
         if (length < stored) {
             skip = stored - length;
-            if (!strcmp(name, (char *)names + (i * sizeof(*names) + skip)))
+            if (!_stricmp(name, (char *)names + (i * sizeof(*names) + skip)))
                 return i;
         } else if (length > stored) {
             skip = length - stored;
-            if (!strcmp(name + skip, names[i]))
+            if (!_stricmp(name + skip, names[i]))
                 return i;
         } else {
-            if (!strcmp(name, names[i]))
+            if (!_stricmp(name, names[i]))
                 return i;
         }
     }

@@ -329,6 +329,7 @@ def media(disc):
             "-fno-strict-aliasing",
             "-fno-builtin",
             "-Iinclude",
+            "-D_stricmp=strcasecmp",
             "tools/tests/media_archive.cpp",
             "src/system/media_index.cpp",
             "src/system/media_archive.cpp",

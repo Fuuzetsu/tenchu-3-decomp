@@ -4,7 +4,7 @@
 extern "C" char *strcpy(char *dest, const char *source);
 extern "C" char *strtok(char *text, const char *delimiters);
 extern "C" unsigned strlen(const char *text);
-extern "C" int strcmp(const char *left, const char *right);
+extern "C" int _stricmp(const char *left, const char *right);
 
 void TextureIndex::describe(int index, unsigned *size, unsigned *offset, char *name)
 {
@@ -37,7 +37,7 @@ void TextureIndex::basename(int index, char *name)
     for (i = (start); i < count; ++i) {                                 \
         strcpy(name, names[i]);                                         \
         name[length] = 0;                                               \
-        if (!strcmp(groupPath, name)) {                                 \
+        if (!_stricmp(groupPath, name)) {                                 \
             next = i + 1;                                               \
             return i;                                                   \
         }                                                               \

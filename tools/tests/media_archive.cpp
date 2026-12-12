@@ -3,6 +3,7 @@
 #include "media_archive.h"
 #include "file_queue.h"
 #include <cassert>
+#include <cctype>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -96,6 +97,14 @@ int main(int argc, char **argv)
 
     const char *name = archive.names[index];
     assert(archive.find(name) == index);
+    char alternate[44];
+    std::strcpy(alternate, name);
+    for (char *p = alternate; *p; ++p) {
+        const unsigned char c = *p;
+        *p = std::islower(c) ? std::toupper(c) : std::tolower(c);
+    }
+    assert(std::strcmp(name, alternate));
+    assert(archive.find(alternate) == index && textures.find(alternate) == index);
     source.resize(archive.size(index));
     base = archive.offset(index);
     assert(std::fread(source.data(), 1, source.size(), stdin) == source.size());

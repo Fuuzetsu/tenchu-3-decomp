@@ -3,7 +3,7 @@
 
 extern "C" void *memset(void *dest, int value, unsigned size);
 extern "C" char *strcpy(char *dest, const char *src);
-extern "C" int strcmp(const char *left, const char *right);
+extern "C" int _stricmp(const char *left, const char *right);
 
 void DrawQueue::setTexture(int slot, Texture *texture, unsigned width, unsigned height)
 {
@@ -39,7 +39,7 @@ void TextureCache::open(void *graphicsDevice, const char *filename)
 int TextureCache::textureId(const char *name)
 {
     for (int i = 0; i < DrawQueue::TextureCount; ++i) {
-        if (!strcmp(name, textureNames[i]))
+        if (!_stricmp(name, textureNames[i]))
             return i;
     }
     return 0;
@@ -48,7 +48,7 @@ int TextureCache::textureId(const char *name)
 int TextureCache::find(const char *name)
 {
     for (int i = 0; i < 512; ++i) {
-        if (!strcmp(name, slots[i].name))
+        if (!_stricmp(name, slots[i].name))
             return i;
     }
     return -1;
