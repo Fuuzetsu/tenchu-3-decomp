@@ -50,7 +50,7 @@ struct Actor : CollisionBody {
     ActorAction updateAction;
     int unknown310, unknown314, animation;
     unsigned flags, stateFlags;
-    int unknown324, action, unknown32c;
+    int unknown324, action, previousAction;
     ActorType *type;
     ActorAnimation *sharedAnimations;
     unsigned buttons, recentButtons, pressedButtons, unknown344;
@@ -195,11 +195,13 @@ enum ActorFlags {
 extern ActorType *actorTypes[];
 int activateActor(Actor *actor);
 void detachActor(Actor *actor);
+void setActorAction(Actor *actor, int action);
+void resetActorAction(Actor *actor, int rate, int alternateRate);
 void setActorAnchors(Actor *actor, int unused);
 void playActorAnimation(Actor *actor, int animation, int rate);
 void playSharedAnimation(Actor *actor, int animation, int rate);
 void updateActorAnimation(Actor *actor);
-void playFrameEvents(Actor *actor, ActorFrameEvent *events);
+int playFrameEvents(Actor *actor, ActorFrameEvent *events);
 void freeAttachment(ActorAttachment *attachment);
 
 void loadPlayer(void *task);
@@ -207,3 +209,6 @@ Actor *createPlayer(unsigned char player, short type);
 void startPlayerEffects(Actor *actor);
 void removePlayer(Actor *actor);
 void clearActiveSkills();
+ActorAttachment *createAttachment(int id, int mode, ModelLighting *model, Actor *actor);
+void setAttachmentVisibility(ModelLighting *model, int visible, int alternate);
+void queueHealthDisplay(int mode, Actor *actor, int extended, unsigned flags);

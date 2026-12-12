@@ -80,3 +80,4 @@ enum InputCode {
     FirstSkills = 0x4000000, SecondSkills = 0x8000000, TitleOption = 0x10000000,
     ExtraMission = 0x20000000, RegionalOption = 0x40000000
 };
+unsigned remapButtons(unsigned buttons, int player);

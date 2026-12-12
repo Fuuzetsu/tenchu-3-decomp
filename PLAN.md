@@ -374,3 +374,10 @@ identify the scene actors' animation and camera callbacks.
 checks 149,078 code/table bytes, 87,715 data bytes and 17,072,959 BSS bytes.
 Recover the four triples of joint stealth kill actions identified in
 Rikimaru's, Ayame's and Tesshu's action tables.
+
+## Joint stealth kill choreography
+
+614 reviewed game functions and four generated entries match. The build
+checks 156,127 code/table bytes, 87,726 data bytes and 17,072,963 BSS bytes.
+The complete 0x2a0db0–0x2a3aab group matches. Replace the host test's
+animation stubs with the actor animation update and network state writes.

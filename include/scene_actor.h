@@ -10,3 +10,23 @@ void updateSceneActor(void *task);
 Actor *createScenePlayer(short player, const Vec4 *position);
 void removeJointActor(Actor *actor);
 void loadJointActor(void *task);
+
+template <int Animation, void (*play)(Actor *, int, int)>
+void jointAttacker(Actor *actor);
+template <int Animation>
+void jointVictim(Actor *actor);
+
+struct JointScene : Task {
+    Vec4 position;
+    Actor *original[3];
+    Actor *actors[3];
+    short phase, index;
+    int unknown4c, unknown50, unknown54;
+    int firstShot, secondShot, action;
+    ActorFrameEvent *events;
+};
+
+extern int jointPlayback, jointLeader;
+void updateJointScene(void *task);
+JointScene *startJointScene(Actor *first, Actor *second, Actor *victim, const Vec4 *position,
+                            int action, int firstShot, int secondShot, ActorFrameEvent *events);

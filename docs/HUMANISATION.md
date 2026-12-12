@@ -943,3 +943,23 @@ delay. FAKE instead releases the attachment, model and task on three
 successive ticks. The loaders fall through all the way to the active
 bit test when a model is immediately available. The first two
 halfwords of a motion record select the animation offset and bank.
+
+## Joint stealth kill choreography
+
+All three playable characters point to the same four triples of
+callbacks at action slots 2, 9, 94 and 97. Their animations begin at
+9, 12, 20 and 110. The two attackers start independent shots, while
+the victim dispatches the frame events. Player one's animation table
+is used only when that player leads. Both other participants borrow
+the lead's animation bank. The victim's original pointer is assigned
+twice in succession. The second write restores the real victim.
+
+JNT_S holds the mission timer through the destruction of the three
+FAKE actors, even when allocation fails partway through. It draws a
+grey quad during setup and the final delay. With SplitScreen clear,
+both players receive stealth kill credit. With it set, both instead
+increment the counter that triggers a flat 200-point penalty in
+missionScore. The host test verifies both outcomes with otherwise empty
+stats, plus local and remote skip inputs and partial allocation cleanup.
+The Xbox normally remaps eight buttons through the physical port's
+saved bindings. The second pad bypasses this step during online play.

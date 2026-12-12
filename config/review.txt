@@ -84,7 +84,11 @@
 001ffd20 001ffda0 reviewed Lighting geometry
 001ffe60 001ffe60 reviewed Vectors, angles and random numbers
 001ffed0 001ffed0 reviewed Vector interpolation and orientation
+00204a80 00204a80 reviewed Joint stealth kill choreography
 0020bf80 0020bf80 reviewed Actor status and positioning
+0020c650 0020c650 reviewed Joint stealth kill choreography
+0020cbc0 0020cbc0 reviewed Joint stealth kill choreography
+0020f920 0020f920 reviewed Joint stealth kill choreography
 0020fe10 0020fe10 reviewed Lighting geometry
 0020fe70 0020fe70 reviewed Vectors, angles and random numbers
 0020fed0 0020fed0 reviewed Lighting geometry
@@ -158,10 +162,13 @@
 00296170 00296270 reviewed Actor status and positioning
 00296340 00296340 reviewed Mission skills and ability menu
 002963c0 002965c0 reviewed Actor status and positioning
+0029d540 0029d540 reviewed Joint stealth kill choreography
 002a0db0 002a1130 reviewed Player and scene actor lifetimes
 002a1160 002a1930 reviewed Player camera subjects
 002a19a0 002a1e40 reviewed Player and scene actor lifetimes
+002a1fb0 002a2b20 reviewed Joint stealth kill choreography
 002a2bf0 002a2cd0 reviewed Player and scene actor lifetimes
+002a2e50 002a39a0 reviewed Joint stealth kill choreography
 002a3ab0 002a3f50 reviewed Actor suspension and stage tasks
 002a4010 002a4010 reviewed Mission skills and ability menu
 002a4520 002a4520 reviewed Actor status and positioning
