@@ -44,8 +44,10 @@
 0018be40 0018be40 reviewed Lighting geometry
 0018beb0 0018beb0 reviewed Vectors, angles and random numbers
 001e6e10 001e6e10 reviewed Task scheduling
+001f21c0 001f2310 reviewed Game Over messages
 001f2540 001f2780 reviewed File and resource requests
 001f2830 001f28c0 reviewed Camera shake and collision
+001f2960 001f2c00 reviewed Game Over messages
 001fa870 001fa890 reviewed Camera shake and collision
 001fdce0 001fdce0 reviewed Camera shake and collision
 001ffd20 001ffda0 reviewed Lighting geometry
@@ -103,6 +105,8 @@
 002c3060 002c3620 reviewed Inventory and carried items
 002ca1b0 002ca1b0 reviewed Matrices and projection
 002d1970 002d1970 reviewed Camera setup
+002d19f0 002d1bb0 reviewed Game Over messages
 002d1d00 002d1d00 reviewed Compressed assets
+002d1d80 002d1d80 reviewed Game Over messages
 002d3fd0 002d4590 reviewed Task scheduling
 002f99c0 002f99c0 reviewed Lighting geometry

@@ -461,3 +461,28 @@ The optional disc test expands all 48 entries with an independent
 backwards-distance implementation and the recovered decoder. Their
 14,189,136 output bytes agree. This is a host-side functional check.
 The Xbox code and table comparisons run separately.
+
+## Game Over messages
+
+Reviewed ten functions and the three character archive indices. The
+0x60-byte F_Read task keeps a private ready flag and sets its caller's
+completion byte before deactivating itself. The file-buffer allocator
+ignores its first argument, which is 64 in the checked calls. Release
+clears only the local copy of the pointer.
+
+The three sprite builders establish the W field, texture index and
+cached width and height. The tile and region paths offset UVs by half
+a texel. Their signed division by two rounds toward zero. The full layout
+path uses arithmetic shifts for Y and height. It leaves the second depth
+and both W fields untouched.
+
+GOMes is a 500-byte task with seven sprite packets. The first six
+share a rising alpha, while the bottom strip retains its own. The
+character selector, environment presets 100 through 102, delays of
+200, 230 and 400 frames and the riki, aya and tetu filenames agree
+on the order Rikimaru, Ayame, Tesshu. The vertical and horizontal sets
+are one 2 by 3 by 7 array. A nonzero displacement from the array base
+in the second branch reproduces the separate ADDs in place of an LEA.
+The horizontal layouts specify texture 19. The draw path still selects
+slot 46. The game contains additional language records for absent files.
+Only the nine archives on the supplied disc enter the functional test.

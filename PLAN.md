@@ -206,3 +206,11 @@ Trace their loader and check what they contain before classifying them.
 checks 64,215 code/table bytes, 57,985 data bytes and 17,047,865 BSS bytes.
 The disc test checks the camera index and the OVER archives. Continue with
 resource tasks and the Game Over sprite and file tables.
+
+## Game Over messages and resources
+
+323 reviewed game functions and two generated entries match. The build
+checks 66,396 code/table bytes, 61,440 data bytes and 17,047,869 BSS bytes.
+The message layouts, archive descriptors, character selector, file task
+and sprite setup are linked. Trace the saved inventory and the three
+individual Game Over sequences.

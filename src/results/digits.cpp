@@ -1,8 +1,6 @@
 #include "results.h"
 #include "packet_api.h"
 
-extern void prepareSprite(SpritePacket *packet, int corners);
-
 void drawScore(SpritePacket *sprite, int x, int y, short width, short height, int score)
 {
     int decimal, digit;

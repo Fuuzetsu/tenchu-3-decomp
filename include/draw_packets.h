@@ -4,7 +4,7 @@
 // The fourth word of each position is skipped when submitting a vertex.
 struct PacketPosition {
     int x, y, z;
-    unsigned unknown0c;
+    float w;
 };
 
 struct PacketUV {
@@ -45,7 +45,7 @@ struct SpritePacket {
     PacketUV uv[2];
     unsigned rgba;
     unsigned flags;
-    unsigned unknown30[4];
+    int texture, width, height, unknown3c;
 };
 
 struct RectPacket {
@@ -74,3 +74,4 @@ struct TexturedPoint {
 };
 
 unsigned toARGB(unsigned rgba);
+void prepareSprite(SpritePacket *packet, int corners);

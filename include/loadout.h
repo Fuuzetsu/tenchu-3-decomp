@@ -62,3 +62,4 @@ void storeEquipment(int player);
 void addStock(int player, int code, int count);
 void clearCarriedItems(int player);
 void giveStartingItems(int player);
+void saveInventory(int player);
