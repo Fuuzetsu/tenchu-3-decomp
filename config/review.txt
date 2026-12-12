@@ -330,9 +330,12 @@
 00216bb0 00217620 reviewed Stage area activation and floor transitions
 00217640 00217830 reviewed Stage areas and item actions
 00217860 002178e0 reviewed Stage lighting
+00217910 00217910 reviewed Stage map loading and selection
 00218790 002187f0 reviewed Stage loaders and hanging props
 00219600 00219950 reviewed Lighting geometry
+0021b170 0021b170 reviewed Stage map loading and selection
 0021b7c0 0021b7c0 reviewed Lighting geometry
+0021c1a0 0021c1a0 reviewed Stage map loading and selection
 0021c3a0 0021cdd0 reviewed Breakable objects, debris and bamboo
 0021ce70 0021ce70 reviewed Lighting geometry
 0021db60 0021db60 reviewed Starting an enemy task
@@ -340,6 +343,7 @@
 0021eb00 0021eb00 reviewed Sliding doors and keys
 0021eb70 0021eb70 reviewed Stage areas and item actions
 0021f300 0021f300 reviewed Sliding doors and keys
+0021f5e0 0021f5e0 reviewed Stage map loading and selection
 0021f620 0021f620 reviewed Stage areas and item actions
 0021f6c0 0021f6c0 reviewed Breakable objects, debris and bamboo
 00220910 00220910 reviewed Lighting geometry
@@ -351,12 +355,16 @@
 00225f60 00225f60 reviewed Lighting geometry
 00226870 00226970 reviewed Stage area activation and floor transitions
 0022ae20 0022ae20 reviewed Lighting geometry
+0022bd90 0022bd90 reviewed Stage map loading and selection
 0022be80 0022be80 reviewed Starting an enemy task
 0022c1d0 0022c1d0 reviewed Actor status and positioning
+0022cb60 0022cb60 reviewed Stage map loading and selection
 0022ccc0 0022ccc0 reviewed Lighting geometry
 0022d370 0022d370 reviewed Lighting geometry
+0022ddc0 0022ddc0 reviewed Stage map loading and selection
 0022e0f0 0022e0f0 reviewed Breakable objects, debris and bamboo
 0022eb40 0022eb40 reviewed Lighting geometry
+0022eed0 0022eed0 reviewed Stage map loading and selection
 0022f120 0022f120 reviewed Breakable objects, debris and bamboo
 0022f1d0 0022f680 reviewed Stage loaders and hanging props
 0022f760 0022f760 reviewed Breakable objects, debris and bamboo

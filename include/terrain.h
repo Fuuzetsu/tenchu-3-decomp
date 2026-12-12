@@ -5,13 +5,16 @@
 // Counts are in cells. The height and material planes both use a stride
 // of width + 1 vertices and start at byte offsets from this header.
 struct HeightMap {
-    unsigned char unknown00[6];
+    char magic[4];  // THIT
+    unsigned short version;
     unsigned short width, depth;
-    unsigned char unknown0a[14];
+    unsigned short unknown0a;
+    float scale[3];
     float spacing;
     Vec4 origin;
     int unknown2c;
     int heightOffset, materialOffset;
+    int unknown38, unknown3c;
 };
 
 extern HeightMap *(*findHeightMap)(Vec4 *position);

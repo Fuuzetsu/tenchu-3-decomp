@@ -54,7 +54,7 @@ int freeResourceSlot()
     return -1;
 }
 
-int allocateResource(const char *path, void **buffer, int offset, int size, signed char *ready)
+int allocateResource(const char *path, void **buffer, int offset, int size, signed char *ready, int unused)
 {
     int slot = freeResourceSlot();
     char filename[512];

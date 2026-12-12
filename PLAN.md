@@ -730,3 +730,10 @@ area activation tests called from the enemy and stage update paths.
 checks 512,103 code/table bytes, 174,328 data bytes, 20,737,881 BSS bytes
 and 632 bytes of exception code and metadata. Follow the height and
 area map resource tables and verify them against the Xbox stages.
+
+## Stage map loading and selection
+
+1,422 reviewed game functions and 49 generated entries match. The build
+checks 513,502 code/table bytes, 176,749 data bytes, 20,737,929 BSS bytes
+and 632 bytes of exception code and metadata. Follow the stage controller
+and the eight slots used for neighboring area resources.

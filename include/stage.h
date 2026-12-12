@@ -192,7 +192,7 @@ struct AreaMap {
     float cellSize, layers;
     float originX, zOffset;
     int unknown1c;
-    int layerOffsets[1];  // Variable number, relative to start of map.
+    int layerOffsets[4];  // Relative to the map, -1 for unused layers.
 };
 
 extern Mission *mission;

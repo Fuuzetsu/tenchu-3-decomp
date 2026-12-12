@@ -2341,3 +2341,29 @@ The patrol tests now use real area lookups, stage activation and
 actor lighting. They exercise all stage branches with synthetic maps,
 the ten-frame enemy removal grace period, both stage 7 passage boxes,
 the stage 3 fallthrough and all 36 pairs around the stage 30 ring.
+
+## Stage map loading and selection
+
+The 12-step loader selects a block set by stage and layout. Split
+screen forces layout zero. Stage 0 layout two changes the fourth
+height block. On the other layouts the fourth allocation is larger
+than its initial read. Stages 19 and 27 have no maps. Stages 29 and
+30 step through their area counts without submitting reads. Both
+callers of allocateResource pass a sixth argument of zero, ignored
+by the callee. The request and completion steps remain separate.
+
+The stage callback picks a height map for each collision query.
+Stage 0 uses the area ID except at exactly Y = 1, when a separate
+pointer controls the result. Stage 1 uses area, X and Z together.
+Stage 30 still selects slots one and two outside its central region
+even though the loader supplies only slot zero.
+
+All 31 distinct referenced THIT blocks contain 64-byte headers,
+float heights and byte materials using the same vertex stride.
+The 55 area maps use 48-byte headers with up to four offsets and
+16-byte aligned layer planes. The loader tests use real pool
+allocations and delayed reads with one retry per request. Disc mode
+checks the requests against the executable's tables and passes every
+cell center through the recovered routines, checking 3,923,016
+terrain cells and 1,152,295 area cells across 75 layers. Counts
+exclude duplicate references and any blocks outside the load tables.
