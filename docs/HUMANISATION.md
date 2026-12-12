@@ -43,9 +43,9 @@ Reviewed 13 functions at 0x98240, 0x27bb30 and 0x2b17c0 through 0x2b2693.
   and with special presets. It contains 25 distinct branch destinations
   and 251 one-byte selectors. Presets 26 and 151 share the same path.
   The original values for two unclassified stage settings are retained.
-  The squared distance limit is copied into per-view state at 0x9c52c
-  and 0x9c9a9. The two infrequently written effect parameters at 0x8e3d94
-  and 0x8e3da4 have no identified direct consumer.
+  The projection depth maximum is copied into the viewport at 0x9c52c
+  and 0x9c9a9. The writes at 0x8e3d94 and 0x8e3da4 set the far and
+  near margins of camera 2. See Camera setup below.
 * The Xbox fog setup writes zero to all eight color bytes, even when its
   caller supplies a color. Its start and end words use the same return
   instruction sequence as passPacket. The two signatures share one
@@ -289,3 +289,34 @@ from the first vertex and clears W. Its array of API vectors causes
 MSVC to emit the shared 0x169c0 constructor iterator. This is counted
 as generated code. Vector subtraction and normalization in that helper
 remain API calls.
+
+## Camera setup
+
+Reviewed 14 functions. The four 0x1b0-byte cameras at 0x8e39d8 end at the
+first mission statistics record. The primary pointer initially selects
+camera 0. At 0x294de7 the player controller uses camera 2, which explains
+the two margin writes in setEnvironment. The secondary camera is slot 3.
+The two views have separate eye, direction, up, target, view matrix and
+view-projection matrix fields. The identity at 0x18fc198 is set at
+0x212c92. Camera and viewport fields without verified uses are left unnamed.
+
+* Three 0xa4-byte viewport records have distinct X centers. The split-screen
+  bit selects the left viewport for the first player. The second uses the
+  right one. The culling widths are 4000 and 3776. Both use 648 by 452
+  for the second clip transform. The projection calculation also performs
+  a local matrix product whose output is discarded.
+* The depth path uses the primary matrix for both cameras. It projects
+  points along the line of sight at the target distance plus and minus
+  separate margins. A nonpositive margin disables its calculation.
+  Both depth results are clamped to the range 0 through 0xffefff.
+* The aim helper moves the reference height from 30000 to 32500 when the
+  eye is within 100 units of it. A vertical view uses negative Z for up.
+  The basis stores normalized up and forward with W set to one. Its right
+  vector is their normalized cross product. Euler extraction treats the
+  two singularities separately, then selects the less sensitive divisor
+  for the Y angle. The comma expression in LOAD_ANGLE preserves the two
+  register-to-register comparisons emitted for negative Y and Z bounds.
+* The vector helpers differ in their handling of W. One copies the second
+  input W, a scaled offset clears it, the in-place sum adds it and the
+  two-pointer normalizer retains it. The square function squares all four
+  components. Depth uses just its first three results.

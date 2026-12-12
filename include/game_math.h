@@ -90,3 +90,9 @@ void applyRotationX(Matrix4 *out, const Matrix4 *in, float angle);
 void applyRotationY(Matrix4 *out, const Matrix4 *in, float angle);
 void applyRotationZ(Matrix4 *out, const Matrix4 *in, float angle);
 void rotateXYZ(Matrix4 *out, const Matrix4 *in, const Vec4 *angles);
+
+void normalizedVector(Vec4 *out, const Vec4 *in);
+void addVectorInPlace(Vec4 *out, const Vec4 *delta);
+void squareVector(Vec4 *out, const Vec4 *in);
+void offsetAlong(Vec4 *out, const Vec4 *base, const Vec4 *direction, float amount);
+void addDisplacement(Vec4 *out, const Vec4 *delta, const Vec4 *base);

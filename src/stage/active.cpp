@@ -27,7 +27,7 @@ int useAlternateLighting(Actor *actor)
 void updateActorLights(Actor *actor)
 {
     ModelLighting *lighting = &actor->lighting;
-    if (gameFlags & 0x04000000)
+    if (gameFlags & SplitScreen)
         return;
     if (missionFlags & 1)
         return;

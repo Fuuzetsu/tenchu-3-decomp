@@ -1,6 +1,8 @@
 #include "draw_queue.h"
 #include "packet_api.h"
 
+PacketCursor *packetCursor;
+
 PacketCursor *resetPacketBlend(PacketCursor *cursor)
 {
     drawQueue.resetBlend();

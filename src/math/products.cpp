@@ -54,3 +54,21 @@ void perpendicularToEdge(const Vec4 *a, const Vec4 *b, const Vec4 *c, Vec4 *out)
     crossXYZ(&bitangent, &tangent, &bitangent);
     crossXYZ(out, &tangent, &bitangent);
 }
+
+void normalizedVector(Vec4 *out, const Vec4 *in)
+{
+    ApiVector3 direction;
+    direction.x = in->x;
+    direction.y = in->y;
+    direction.z = in->z;
+    apiNormalize3(&direction, &direction);
+    out->x = direction.x;
+    out->y = direction.y;
+    out->z = direction.z;
+    out->w = in->w;
+}
+
+void squareVector(Vec4 *out, const Vec4 *in)
+{
+    multiplyVector(out, in, in);
+}

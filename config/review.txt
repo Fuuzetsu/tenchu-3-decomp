@@ -20,7 +20,10 @@
 00099170 000991e0 reviewed Matrices and projection
 00099230 00099310 reviewed Vectors, angles and random numbers
 00099370 00099490 reviewed Matrices and projection
+0009b120 0009b120 reviewed Camera setup
+0009bd30 0009bda0 reviewed Camera setup
 0009c020 0009c020 reviewed Projected lines and cylinders
+0009c090 0009d560 reviewed Camera setup
 000acde0 000acde0 reviewed Model lighting queries
 000c2ec0 000c2ec0 reviewed 2D drawing
 000d2820 000d2820 reviewed Matrices and projection
@@ -64,6 +67,7 @@
 00233ec0 00233ee0 reviewed Stage areas and item actions
 0023d5c0 0023d5c0 reviewed Vector interpolation and orientation
 00277d10 00277d10 reviewed Matrices and projection
+0027bac0 0027bac0 reviewed Camera setup
 0027bb30 0027bb30 reviewed Screen effects and stage setup
 002aa430 002aa5d0 reviewed 2D drawing
 002aa5e0 002aa6f0 reviewed Projected lines and cylinders
@@ -72,4 +76,5 @@
 002c0420 002c0e20 reviewed Inventory and carried items
 002c3060 002c3620 reviewed Inventory and carried items
 002ca1b0 002ca1b0 reviewed Matrices and projection
+002d1970 002d1970 reviewed Camera setup
 002f99c0 002f99c0 reviewed Lighting geometry

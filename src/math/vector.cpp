@@ -86,3 +86,27 @@ void interpolateVector(Vec4 *out, const Vec4 *start, const Vec4 *end, float weig
         addVector(out, &weightedStart, &weightedEnd);
     }
 }
+
+void addVectorInPlace(Vec4 *out, const Vec4 *delta)
+{
+    out->x += delta->x;
+    out->y += delta->y;
+    out->z += delta->z;
+    out->w += delta->w;
+}
+
+void offsetAlong(Vec4 *out, const Vec4 *base, const Vec4 *direction, float amount)
+{
+    out->x = direction->x * amount + base->x;
+    out->y = direction->y * amount + base->y;
+    out->z = direction->z * amount + base->z;
+    out->w = 0.0f;
+}
+
+void addDisplacement(Vec4 *out, const Vec4 *delta, const Vec4 *base)
+{
+    out->x = delta->x + base->x;
+    out->y = delta->y + base->y;
+    out->z = delta->z + base->z;
+    out->w = base->w;
+}

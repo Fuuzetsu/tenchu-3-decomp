@@ -158,3 +158,12 @@ checks 39,695 code/table bytes, 57,028 data bytes and 156,981 BSS bytes.
 A compiler-generated array constructor iterator at 0x169c0 matches in
 addition to the global initializer. The camera paths at 0x9bda0,
 0x9c4f0 and 0x9c980 use the projection, bounds and inversion functions.
+
+## Cameras and viewports
+
+225 reviewed game functions and two generated entries match. The build
+checks 45,997 code/table bytes, 57,116 data bytes and 159,801 BSS bytes.
+The earlier stage parameters A and B now refer to the margins on camera
+2, and the depth maximum is named for its use in projection. Continue
+with camera controllers, scene tables and the two paths at 0x99b40
+and 0x9b3b0.
