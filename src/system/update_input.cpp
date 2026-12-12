@@ -14,7 +14,6 @@ extern "C" int sprintf(char *out, const char *format, ...);
 DATA_SECTION int displayScore = 0;
 DATA_SECTION signed char autoRevive[2] = {};
 extern unsigned localMenuButtons, localPressedButtons;
-int isSessionHost();
 int suppressMenuRepeat();
 void readRemoteInput();
 void updateClientInput();

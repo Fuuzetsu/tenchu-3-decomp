@@ -339,3 +339,10 @@ match. The camera mode handlers share the pose transform at 0x28d660.
 564 reviewed game functions and four generated entries match. The build
 checks 123,326 code/table bytes, 87,492 data bytes and 17,072,948 BSS bytes.
 Trace the follow update at 0x292ae0 and special handling at 0x28f580.
+
+## Follow camera and manual turning
+
+565 reviewed game functions and four generated entries match. The build
+checks 128,211 code/table bytes, 87,544 data bytes and 17,072,948 BSS bytes.
+The 4,885-byte follow update matches. Complete the alternate views,
+input and pose setup in the two remaining player camera functions.

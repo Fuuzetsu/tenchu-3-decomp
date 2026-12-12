@@ -145,6 +145,7 @@
 0028f520 0028f520 reviewed Fixed cameras and region transitions
 002920c0 00292550 reviewed Camera sway, tremor and vertical motion
 002928a0 002928a0 reviewed Terrain sampling and camera clearance
+00292ae0 00292ae0 reviewed Follow camera and manual turning
 00293e00 00293e00 reviewed Player camera presets and view boxes
 00293ea0 00293ea0 reviewed Fixed cameras and region transitions
 002947e0 00294d90 reviewed Player camera presets and view boxes

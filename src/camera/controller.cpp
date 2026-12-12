@@ -45,7 +45,7 @@ float followCameraHeading(CameraController *control, float rate)
 
 void setCameraTransition(CameraController *control, int transition)
 {
-    control->transition = transition;
+    control->poseIndex = transition;
     control->transitionFrame = 0;
 }
 

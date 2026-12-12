@@ -84,7 +84,7 @@ void resetCameraController(CameraController *control, const Vec4 *position, floa
     clearCameraHistory(control, control->targetHistory);
     setOrigin(&control->offset);
     control->clipRadius = 0.0f;
-    control->unknown1ec = 0.0f;
+    control->pitchOffset = 0.0f;
     control->state = 0;
 
     switch (mode) {
@@ -158,8 +158,8 @@ void createCameraController(int player, const Vec4 *position, float heading, int
     current->unknown23a = 0;
     current->unknown238 = 0;
     current->transitionFrame = 0;
-    current->unknown222 = 0;
-    current->unknown24a = 0;
+    current->clipDelay = 0;
+    current->blockedFrames = 0;
     current->player = (unsigned char)player;
     current->unknown224 = 0.0f;
     current->unknown240 = 0;

@@ -21,6 +21,7 @@ extern int forceControllerCheck, checkBothPads;
 extern unsigned short controllerFlags;
 
 int onlineSessionActive();
+int isSessionHost();
 int padState(int player, int slot);
 int padInfo(int player, int slot, int query, int index);
 int setPadMotors(int player, int slot, const unsigned char *power);

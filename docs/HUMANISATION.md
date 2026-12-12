@@ -858,3 +858,21 @@ advance cyclically. Returning from mode 42 can resume that counter.
 Mode 17 spends up to 51 frames on the clipped pose and ends when the
 subject's Y stops changing. These names describe the observed movement.
 The motion rate at offset 8 of each mode feeds both history filters.
+
+## Follow camera and manual turning
+
+The follow update at 0x292ae0 matches through both jump tables. Online
+clients and views already handled by the special camera exit early. The
+right trigger seeks the subject's heading. Turning the right stick restores
+the heading from the start of the frame and increments a signed counter.
+The nine input levels give three rates per side and three neutral values.
+The 50 Hz correction affects both the counter limit and the angular step.
+In modes 1 and 2 the near-side multiplier at 50 Hz is the literal 0.036f.
+Computing 0.03f times 1.2f rounds one unit higher in single precision.
+
+The first collision pass can blend towards pose 23 using the available
+horizontal distance. The last line trace can move just the displayed eye
+while retaining the filtered eye in the controller. Mode 2 waits through
+four consecutive hits. The host test uses scripted collision results
+and unrotated views to isolate that delay, the turn limits at both rates,
+the online guard and the sway and tremor counters.
