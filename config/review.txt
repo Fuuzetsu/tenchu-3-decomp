@@ -131,6 +131,10 @@
 0028db10 0028df10 reviewed Camera playback
 0028df40 0028e2c0 reviewed Camera shake and collision
 00294fc0 00295070 reviewed Camera playback
+00295bd0 002960f0 reviewed Mission skills and ability menu
+00296340 00296340 reviewed Mission skills and ability menu
+002a4010 002a4010 reviewed Mission skills and ability menu
+002a8d10 002a8d30 reviewed Mission skills and ability menu
 002aa430 002aa5d0 reviewed 2D drawing
 002aa5e0 002aa6f0 reviewed Projected lines and cylinders
 002b1390 002b1700 reviewed Mission results

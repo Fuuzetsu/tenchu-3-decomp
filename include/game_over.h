@@ -1,6 +1,7 @@
 #pragma once
 
 #include "archive.h"
+#include "character.h"
 #include "sprite.h"
 #include "task.h"
 #include "settings.h"
@@ -9,8 +10,6 @@ struct SceneFile {
     const char *path;
     unsigned size;
 };
-
-enum { Rikimaru, Ayame, Tesshu };
 
 enum MessageLayout { VerticalText, HorizontalText };
 extern SpriteLayout gameOverLayouts[2][3][7];

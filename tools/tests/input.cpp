@@ -1,6 +1,9 @@
 // Run the recovered controller adapter, polling and sequence matcher together.
 // Simulate the platform state and the two shared zero-returning stubs.
 #include "input.h"
+#include "character.h"
+#include "results.h"
+#include "stage.h"
 #include "screen.h"
 #include "save.h"
 #include <cassert>
@@ -12,6 +15,63 @@ unsigned short releaseLanguage;
 int onlineEnabled, sessionConnected;
 SaveData gameSave;
 static int warning;
+GameProgress progress;
+short currentStage;
+unsigned short onlineSkills[2];
+static int linesDrawn;
+
+int drawColoredText(int, int, const char *, int, unsigned)
+{
+    ++linesDrawn;
+    return 1;
+}
+
+static void testSkills()
+{
+    Actor actor = {};
+    ActorType type = {};
+    actor.type = &type;
+    playerActors[0] = &actor;
+    actor.health = 0;
+    actor.maxHealth = 100;
+    restoreHealth(0);
+    assert(actor.health == 0);
+    actor.health = 32;
+    restoreHealth(0);
+    assert(healthBeforeChange[0] == 32 && actor.health == 100);
+
+    for (int hero : {Rikimaru, Ayame}) {
+        type.character = missionStats[0].character = hero;
+        for (int stage = 0; stage < 10; ++stage) {
+            assert(missionStage(hero, missionSlot(hero, stage)) == stage);
+            currentStage = stage;
+            assert(currentSkill(0) == stageSkills[hero][stage]);
+        }
+        currentStage = 30;
+        assert(currentSkill(0) == Ukemi);
+        activeSkills[0] = Ukemi | OpeningCombo | WrathOfHeaven;
+        saveSkills(0, hero);
+        assert(savedSkills(hero) == activeSkills[0]);
+        activeSkills[0] = 0;
+        loadSkills(0);
+        assert(activeSkills[0] == (Ukemi | OpeningCombo | WrathOfHeaven));
+        currentStage = 17;
+        assert(!savedSkills(hero));
+    }
+    type.character = missionStats[0].character = Tesshu;
+    currentStage = 0;
+    loadSkills(0);
+    assert(activeSkills[0] & UpperStraightCombo);
+    gameFlags |= GamePaused;
+    pressedButtons[0] = ButtonA;
+    repeatButtons[0] = releasedButtons[0] = 0;
+    assert(!updateSkillMenu(0));
+    assert(linesDrawn == 18 && !(activeSkills[0] & UpperStraightCombo));
+    pressedButtons[0] = 0;
+    releasedButtons[0] = ButtonB;
+    assert(updateSkillMenu(0));
+    playerActors[0] = 0;
+}
 
 short gameplaySuspended() { return 0; }
 void setWarning(int type) { warning = type; }
@@ -115,4 +175,5 @@ int main()
     first.handle = 0;
     assert(!pollInput(0));
     assert(warning && !(gameFlags & PlayerOneConnected) && !inputPhase[0]);
+    testSkills();
 }

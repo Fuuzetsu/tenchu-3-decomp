@@ -290,3 +290,11 @@ Follow both font paths at 0xbf510 and the skill-menu strings at 0x2a4010.
 485 reviewed game functions and four generated entries match. The build
 checks 98,458 code/table bytes, 77,955 data bytes and 17,072,483 BSS bytes.
 Use the recovered colored text functions for the pause and ability menus.
+
+## Mission skills and ability menu
+
+494 reviewed game functions and four generated entries match. The build
+checks 101,356 code/table bytes, 78,391 data bytes and 17,072,519 BSS bytes.
+The ability debug menu, stage order, skill masks and earned state match.
+Trace the two tasks at 0x2a3ab0 through 0x2a4010 and their use of the
+actor-suspension counter at 0xa6030.

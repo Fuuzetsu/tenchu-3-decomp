@@ -1,4 +1,5 @@
 #include "audio.h"
+#include "character.h"
 #include "debug_text.h"
 #include "input.h"
 #include "linkage.h"
@@ -18,10 +19,7 @@ int suppressMenuRepeat();
 void readRemoteInput();
 void updateClientInput();
 void updatePauseMenu();
-void restoreHealth(unsigned short player);
 void addStealthGauge(short amount, short player);
-int updateSkillMenu(short player);
-int unlockSkills(int player);
 
 int updateInput()
 {
@@ -187,7 +185,7 @@ int updateInput()
                         progress.missions[player][mission].rank[layout] = 0;
                 }
                 if (mission < 11)
-                    progress.missions[player][mission].flag0c = 1;
+                    progress.missions[player][mission].skillEarned = 1;
             }
         }
         gameSave.flags |= 1;

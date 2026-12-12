@@ -727,3 +727,24 @@ The host test captures submitted vertices. It checks both sides of
 the Japanese page boundary, the empty-string case, language rejection,
 the shifted start of the second Latin line, pixel spacing, color channel
 order and fixed-width debug text. The renderer is simulated.
+
+## Mission skills and ability menu
+
+Nine functions connect saved progress to the active player. Each
+character has a 16-entry stage list terminated by -1. The reverse lookup
+falls back to zero. Stages 29 and 30 have a separate two-column reward
+table. Saving uses the bit for each stage to set the earned byte at
+offset 12 of its mission record. Both stages 8 and 9 award the same
+Wrath of Heaven bit. Stages 16, 17 and 28 skip ordinary skill loading
+and saving. Tesshu receives every skill through a separate branch.
+The query at 0x295e80 calls the unlock routine for Tesshu but still
+returns the local mask initialized to zero.
+
+The pause menu supplies names for the skill bits, including two names
+for the opening combo. The displayed spelling of each label is preserved.
+A toggles before cursor wrap, and releasing B closes the list. The host
+test exercises mission indexing, save/load round trips, a disabled stage,
+the eight-row Tesshu list and the health check. Health restoration skips
+a player below one hit point. Its guard accepts index 2 even though the
+slot at 0x1bab118 is used as a separate task pointer. Callers here pass
+only player 0 or 1.
