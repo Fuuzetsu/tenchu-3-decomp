@@ -667,3 +667,10 @@ scene callbacks and verify per-stage loading, retries and release.
 checks 446,499 code/table bytes, 141,508 data bytes, 20,682,743 BSS bytes
 and 632 bytes of exception code and metadata. Seven scene callback
 pairs remain, including the common and multiplayer loads.
+
+## Mission and multiplayer resources
+
+1,323 reviewed game functions and 49 generated entries match. The build
+checks 460,060 code/table bytes, 144,113 data bytes, 20,683,113 BSS bytes
+and 632 bytes of exception code and metadata. Follow EN_SDATA.BIN
+through its loader at 0x1d4ea0, route binding and actor creation.

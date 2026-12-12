@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from io import BytesIO
 from pathlib import Path
 import re
 from struct import pack, unpack_from
@@ -539,6 +540,48 @@ def check_audio(image, contents):
     )
 
 
+def check_scene_loads(disc, textures):
+    # The file tasks request sector-rounded buffers. The last message
+    # selections copy a complete 256-byte window across the file tail.
+    normal = disc.read("ARC/AL0000.BIN")
+    extra = disc.read("ARC/PAUSE_X.BIN")
+    require(len(normal) == 23088 and len(extra) == 1936, "Pause banks")
+    normal = normal.ljust(0x6000, b"\0")
+    extra = extra.ljust(0x800, b"\0")
+    subprocess.run(["bash", "tools/tests/loading.sh"], check=True)
+    result = BytesIO(
+        subprocess.check_output(
+            [".build/test-loading", "disc"], input=normal + extra, timeout=30
+        )
+    )
+    groups, messages = set(), []
+    while tag := result.read(1):
+        if tag == b"G":
+            groups.add(result.readline().rstrip(b"\n").decode("ascii"))
+        else:
+            require(tag == b"M", "Scene harness record")
+            messages.append(result.read(256))
+    directory = {name.split("\\", 1)[0] for name in textures}
+    require(len(groups) == 141 and groups <= directory, "Scene texture groups")
+
+    expected = []
+    for stage in (*range(10), 29, 30):
+        if stage < 10:
+            bank, table, count, index = normal, 0x4F1F48, 9, min(stage, 8)
+        else:
+            bank, table, count, index = extra, 0x4F2240, 2, stage - 29
+        for player in range(3):
+            address = table + (count * player + index) * 28
+            offsets = unpack_from("<7I", disc.image.read(address, 28))
+            for offset in offsets:
+                require(offset % 16 == 0 and offset + 256 <= len(bank), "Pause offset")
+                expected.append(bank[offset : offset + 256])
+    require(messages == expected, "Pause message selection")
+    print(
+        f"{len(groups)} scene texture groups and {len(messages)} pause messages verified"
+    )
+
+
 def media(disc):
     harness = Path(".build/media-archive")
     harness.parent.mkdir(exist_ok=True)
@@ -567,6 +610,7 @@ def media(disc):
         f"{total:,} media entries verified in six directories and six extracted samples match"
     )
     check_audio(disc.image, contents)
+    check_scene_loads(disc, contents["t"])
 
 
 def main():

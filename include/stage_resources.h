@@ -37,7 +37,7 @@ extern struct Model *loadingModel;
 
 extern int playerModels[3];
 extern ModelRequest *stageModels[31][3];
-extern unsigned short stageLayout;
+extern unsigned short stageLayout, secondLayout;
 int loadModelParts(StageLoad *load, int meshOffset, int meshBytes, int replacement, int motionBytes, int slot);
 int loadModelAs(StageLoad *load, int source, int slot, int flags);
 int loadSelectedModel(StageLoad *load, int source, int slot, int flags);
@@ -47,7 +47,7 @@ int releaseModelRequests(const ModelRequest *list);
 int releaseUnusedModels(const ModelRequest *list);
 void mergeModelRequests(ModelRequest *dest, const ModelRequest *left, const ModelRequest *right);
 
-extern ModelRequest *pairModels[6], *versusModels[6], mergedModels[24];
+extern ModelRequest *pairModels[6], *coopModels[6], mergedModels[24];
 extern ModelRequest stage9Base[], stage9OtherBase[], stage9Extra[], stage9OtherExtra[];
 extern ModelRequest trainingModels0[], trainingModels1[];
 ModelRequest *selectedModels(unsigned short character);
@@ -108,3 +108,14 @@ int loadStage29Resources(StageLoad *load);
 int releaseStage29Resources();
 int loadStage30Resources(StageLoad *load);
 int releaseStage30Resources();
+
+void startStage9Swap(signed char *ready);
+void updateStage9Swap(void *task);
+void startStage21Pair(int pair, signed char *ready);
+void updateStage21Pair(void *task);
+extern short stage21Pairs[6][2];
+
+extern short missionNumber;
+extern unsigned short commonResourcesReady;
+extern unsigned char pauseMessage[256];
+extern unsigned pauseOffsets[3][9][7], extraPauseOffsets[3][2][7];

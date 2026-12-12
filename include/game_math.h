@@ -53,6 +53,7 @@ float headingXZ(float x, float z);
 float headingTo(const Vec4 *from, const Vec4 *to);
 
 void addVector(Vec4 *out, const Vec4 *a, const Vec4 *b);
+void addScaledVector(Vec4 *dest, const Vec4 *src, float amount);
 void addPosition(Vec4 *out, const Vec4 *delta);
 void subtractPositionInPlace(Vec4 *out, const Vec4 *other);
 void normalizeXYZ(Vec4 *v);

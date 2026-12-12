@@ -276,27 +276,27 @@ DATA_SECTION ModelRequest *pairModels[6] = {
     pairModels0, pairModels1, pairModels2, pairModels3, pairModels4, pairModels5
 };
 
-DATA_SECTION ModelRequest versusModels0[] = {
+DATA_SECTION ModelRequest coopModels0[] = {
     {32, OmitMesh}, {33, 0}, {34, 0}, {36, OmitMesh}, {37, OmitMesh}, {39, 0}, {45, 0}, {52, 0},
     {92, 0}, {101, 0}, END_LIST
 };
-DATA_SECTION ModelRequest versusModels1[] = {
+DATA_SECTION ModelRequest coopModels1[] = {
     {32, OmitMesh}, {33, 0}, {34, 0}, {29, OmitMesh}, {92, 0}, {101, 0}, END_LIST
 };
-DATA_SECTION ModelRequest versusModels2[] = {
+DATA_SECTION ModelRequest coopModels2[] = {
     {36, 0}, {39, 0}, {92, 0}, {101, 0}, END_LIST
 };
-DATA_SECTION ModelRequest versusModels3[] = {
+DATA_SECTION ModelRequest coopModels3[] = {
     {36, 0}, {92, 0}, {101, 0}, END_LIST
 };
-DATA_SECTION ModelRequest versusModels4[] = {
+DATA_SECTION ModelRequest coopModels4[] = {
     {32, 0}, {33, 0}, {34, 0}, {36, 0}, {64, 0}, {92, 0}, {101, 0}, END_LIST
 };
-DATA_SECTION ModelRequest versusModels5[] = {
+DATA_SECTION ModelRequest coopModels5[] = {
     {32, 0}, {33, 0}, {34, 0}, {35, 0}, {92, 0}, {101, 0}, END_LIST
 };
-DATA_SECTION ModelRequest *versusModels[6] = {
-    versusModels0, versusModels1, versusModels2, versusModels3, versusModels4, versusModels5
+DATA_SECTION ModelRequest *coopModels[6] = {
+    coopModels0, coopModels1, coopModels2, coopModels3, coopModels4, coopModels5
 };
 
 DATA_SECTION ModelRequest selection0[] = {

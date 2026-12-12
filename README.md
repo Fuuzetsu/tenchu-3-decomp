@@ -117,5 +117,8 @@ stage blocks, all eight aliases, and the orientation of the 59,132
 nondegenerate triangles. It tests the two stage projections on each of
 these triangles in isolation and checks all 30 bamboo groups against the
 cut and debris logic. The disc checks also exercise door registration,
-layout-specific locks and key use. These tests use GCC and in-memory inputs.
+layout-specific locks and key use. All 23 scene loaders and their release
+callbacks run on the task scheduler. The disc check compares 141
+texture groups with t.con and all 252 pause message selections with
+the two source banks. The tests use GCC and in-memory inputs.
 No original assets are saved.

@@ -2052,3 +2052,43 @@ group release, both saved branches and all model lifetimes. The
 task scheduler runs active, inactive, alternate and teardown passes
 on the decorations and moon, with draw calls intercepted. All
 signed-byte area codes are tested for the view change at 46 and 60.
+
+## Mission and multiplayer resources
+
+All 23 entries in each ScRead table now have source. The common load
+at 0x2b7c70 reads the pause message bank, loads three shared groups
+and selects the loading screen. It uses stage 8 text in stage 9.
+The two extra stages have their own offset table. Seven language
+indices are supported in both tables. Stages without a message get
+the two bytes ff fe at the start of the buffer. The remaining bytes
+are untouched. Common release leaves model slots 84 through 90
+available. The additional stage 18 list skips slot 87 for Ayame.
+Character selection passes 0x100 to the model loader and uses the
+saved costume bit for Rikimaru. The preview screen computes a
+language index but always asks for the English-suffixed groups.
+
+Stages 10 through 15 and 20 through 25 share a bank of six texture
+groups. Both player lists are merged before the stage list is added.
+The latter range also requests joint_stealth.con, except in the
+dedicated stage 21 path. This is the only direct reference to the
+group name. The matching release callback leaves it loaded. There
+is no corresponding request or release of multi_moji_E.con online.
+The six cooperative loading screens map to stages 23, 24, 25, 22,
+20 and 21 in file order. Common release selects this branch only
+with the split-screen bit set.
+
+Stage 21 preloads two pairs. The B-Read task evicts the pair two
+positions earlier. It retains slot 3 when slot 2 has a model and
+the saved costume bit is clear. The sixth pair holds two zeroes,
+both treated as slot 0. A request past that pair completes at once.
+Stage 9 uses E-Read to replace a layout-specific group mid-stage.
+An adjacent vector helper at 0x2b7980 accumulates scaled XYZ and
+copies W from the source.
+
+The host scheduler tests all callbacks, the two replacement tasks,
+39 preview combinations and 360 multiplayer loads with delayed
+reads. The disc test checks all 141 requested texture group names
+against t.con and compares 252 complete 256-byte message windows
+with AL0000.BIN and PAUSE_X.BIN. The final partial sectors are
+zero-padded for both readers in this test. The enemy stage bank is
+simulated here, as are graphics submissions and media reads.

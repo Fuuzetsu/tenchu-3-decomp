@@ -122,3 +122,11 @@ void squareActorDelta(Vec4 *out, const Vec4 *v)
 {
     multiplyVector(out, v, v);
 }
+
+void addScaledVector(Vec4 *dest, const Vec4 *src, float amount)
+{
+    dest->x += src->x * amount;
+    dest->y += src->y * amount;
+    dest->z += src->z * amount;
+    dest->w = src->w;
+}

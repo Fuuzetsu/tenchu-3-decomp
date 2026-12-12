@@ -10,7 +10,11 @@
 #include "legacy_files.h"
 #include "model.h"
 #include "model_draw.h"
+#include "resource.h"
+#include "screen_capture.h"
+#include "settings.h"
 #include "save.h"
+#include <cstdio>
 #include "screen.h"
 #include "stage_resources.h"
 #include "texture_cache.h"
@@ -20,7 +24,9 @@
 unsigned repeatButtons[2], stageSignals;
 int stageActive;
 unsigned short stageView, cameraZone;
-short currentStage;
+short currentStage, missionNumber;
+unsigned short secondLayout, textLanguage;
+static bool discMode;
 unsigned short gameLanguage, stageLayout;
 unsigned gameFlags;
 GameProgress progress;
@@ -134,6 +140,10 @@ int LegacyModel::close(int mode)
 
 int TextureCache::loadGroup(const char *name, int mode)
 {
+    if (discMode) {
+        putchar('G');
+        puts(name);
+    }
     if (!startup) {
         assert(mode == 0x200000 && groupCount < 32);
         if (!pending) {
@@ -188,22 +198,103 @@ int playerHasItem(int player, int code)
     return hasItem;
 }
 
+static unsigned char al[0x6000], extra[0x800], *readComplete;
+static bool fileAllocated;
+static int enemyPolls, commonReleased, resets;
+static bool scenesTested[23];
+
+void *allocateFileBuffer(int align, unsigned size)
+{
+    assert(!fileAllocated && align == 64 && size == (currentStage >= 29 ? sizeof(extra) : sizeof(al)));
+    fileAllocated = true;
+    return currentStage >= 29 ? extra : al;
+}
+
+void freeFileBuffer(void *buffer)
+{
+    assert(fileAllocated && !readComplete && buffer == (currentStage >= 29 ? extra : al));
+    fileAllocated = false;
+}
+
+void prepareResource(int mode) { assert(!mode && fileAllocated); }
+
+FileReadTask *startFileRead(const char *path, void *dest, int size, unsigned char *done)
+{
+    assert(!readComplete && !*done);
+    if (currentStage >= 29) {
+        assert(!strcmp(path, "\\ARC\\PAUSE_X.BIN;1") && dest == extra && size == 0x800);
+    } else {
+        assert(!strcmp(path, "\\ARC\\AL0000.BIN;1") && dest == al && size == 0x6000);
+    }
+    readComplete = done;
+    return nullptr;
+}
+
+int loadEnemyStageData(int stage)
+{
+    assert(stage == currentStage && !fileAllocated && !commonReleased);
+    return ++enemyPolls == 2;
+}
+
+void releaseEnemyStageData() { assert(enemyPolls == 2 && !commonReleased++); }
+void releaseStageProps() { assert(commonReleased++ == 1); }
+
+void setCaptureSize(float width, float height)
+{
+    assert(width == 1280 && height == 480);
+    ++resets;
+}
+
+static int waitForTask(signed char &ready)
+{
+    int polls = 0;
+    while (!ready) {
+        assert(taskCount == 3 && ++polls < 180);
+        runTasks(0);
+        if (readComplete) {
+            assert(polls == 1 && !pending);
+            runTasks(0);
+            assert(!*readComplete && !pending);
+            *readComplete = 1;
+            readComplete = nullptr;
+        }
+    }
+    runTasks(0);
+    assert(taskCount == 2 && !pending && !readingMesh && !readingMotion && !loadingModel);
+    return polls;
+}
+
+static int loadScene(int index)
+{
+    signed char ready = 0;
+    assert(taskCount == 2 && !pending);
+    groupCount = releases = pathReleases = resets = 0;
+    scenesTested[index] = true;
+    StageLoad *load = startSceneLoad(index, &ready);
+    assert(load->scene == index && load->priority == 4096 && load->ready == &ready);
+    assert(!strcmp(load->name, "ScRe") && !ready && !load->phase && !load->modelPhase);
+    return waitForTask(ready);
+}
+
+static void finishScene(int index, int keep = 0)
+{
+    releaseScene(index);
+    assert(resets == 1 && releases + keep == groupCount);
+    if (keep) {
+        assert(keep == 1 && groups[groupCount - 1]);
+        assert(!strcmp(groups[groupCount - 1], "joint_stealth.con"));
+    }
+    for (bool used : busy)
+        assert(!used);
+}
+
 static void checkStartup()
 {
-    StageLoad load = {};
-    signed char ready = 0;
-    load.ready = &ready;
     gameFlags = 0x800001;
-    int polls = 1;
-    while (!loadStartupResources(&load)) {
-        assert(!ready && ++polls < 120);
-        if (load.phase)
-            assert(gameFlags == 0x1800001);
-    }
-    assert(gameFlags == 1 && ready && polls == 116);
+    assert(loadScene(0) == 116 && gameFlags == 1);
     assert(itemCount == 71 && equipmentCount == 36 && textures == 8);
     assert(itemFileIndex == 70 && equipmentFileIndex == 35);
-    assert(releaseStartupResources());
+    finishScene(0);
     gameFlags = 0;
 }
 
@@ -375,44 +466,37 @@ static void checkDecorations()
     }
 }
 
-static void checkStages()
+static void setupTasks()
 {
     alignas(16) static unsigned char memory[65536], bitmap[32];
     static Allocation records[64];
     resourcePool.init(memory, sizeof(memory), bitmap, 256, records, 64);
     initTasks();
+}
+
+static void checkStages()
+{
     gameFlags = online = hasItem = 0;
-    const struct {
-        int stage;
-        SceneLoader load;
-        SceneRelease release;
-    } entries[] = {
-#define STAGE(id) {id, loadStage##id##Resources, releaseStage##id##Resources}
-        STAGE(0), STAGE(1), STAGE(2), STAGE(3), STAGE(4), STAGE(5), STAGE(6),
-        STAGE(7), STAGE(8), STAGE(9), STAGE(17), STAGE(26), STAGE(29), STAGE(30),
-        {16, loadStage0Resources, releaseStage0Resources},
-        {28, loadStage0Resources, releaseStage0Resources}
-#undef STAGE
-    };
-    for (auto entry : entries) {
-        currentStage = entry.stage;
+    const int entries[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 17, 26, 28, 29, 30};
+    for (int stage : entries) {
+        currentStage = stage;
+        int index = stageResourceIndex();
         bool branch = currentStage == 8 || currentStage == 9;
         for (int i = 0; i < (branch ? 5 : 3); ++i) {
             progress.flags[0] = progress.flags[2] = i >= 3;
             stageLayout = i % 3;
-            StageLoad load = {};
             signed char ready = 0;
-            load.ready = &ready;
             sceneryOpened = sceneryClosed = propPolls = stalks = formsReleased = 0;
             groupCount = releases = pathReleases = 0;
             if (stageLayout == 2 && (currentStage == 7 || currentStage == 9)) {
+                StageLoad load = {};
+                load.ready = &ready;
                 for (int poll = 0; poll < 5; ++poll)
-                    assert(!entry.load(&load) && load.phase == 1 && !pending && !ready);
+                    assert(!sceneLoaders[index](&load) && load.phase == 1 && !pending && !ready);
                 continue;
             }
-            for (int poll = 0; !entry.load(&load); ++poll)
-                assert(!ready && poll < 150);
-            assert(ready && propPolls == 2 && !pending);
+            loadScene(index);
+            assert(propPolls == 2);
             assert(stalks == (currentStage == 1 ? 30 : 0));
             assert(sceneryOpened == (currentStage == 30 ? 3 : 0));
             int count = 2;
@@ -425,17 +509,166 @@ static void checkStages()
                 assert(strstr(groups[0], i >= 3 ? "_a_E.con" : "_b_E.con"));
             if (currentStage == 30)
                 checkDecorations();
-            assert(entry.release());
+            if (currentStage == 9) {
+                startStage9Swap(&ready);
+                assert(!ready && !modelReady(100) && !modelReady(12));
+                waitForTask(ready);
+                assert(modelReady(17) && modelReady(64) && modelReady(65));
+            }
+            finishScene(index);
             assert(releases == count && formsReleased == stalks && sceneryClosed == sceneryOpened);
-            assert(pathReleases == (entry.load == loadStage0Resources || currentStage == 2 || currentStage == 26));
+            assert(pathReleases == (index == 2 || currentStage == 2 || currentStage == 26));
             for (bool used : busy)
                 assert(!used);
         }
     }
 }
 
-int main()
+static void checkSelection()
 {
+    gameFlags = 0;
+    for (stageLayout = 0; stageLayout < 3; ++stageLayout) {
+        currentStage = 18;
+        loadScene(stageResourceIndex());
+        assert(modelReady(87) == (stageLayout != 1) && modelReady(playerModels[stageLayout]));
+        assert(modelReady(92) && !groupCount && modelReady(32) && modelReady(47));
+        finishScene(14);
+        for (missionNumber = 0; missionNumber <= 12; ++missionNumber) {
+            textLanguage = missionNumber % 7;
+            loadScene(19);
+            assert(groupCount == 1 && !strncmp(groups[0], "TP_", 3));
+            if (missionNumber == 12)
+                assert(!strcmp(groups[0], "TP_riki_sf_E.con"));
+            finishScene(19);
+        }
+    }
+    for (int i = 0; i < 4; ++i) {
+        progress.flags[1] = i & 1;
+        gameLanguage = i >> 1;
+        loadScene(18);
+        assert(groupCount == 1 && !strcmp(groups[0], "chr_sel_effect.con"));
+        assert(getModel(2)->resourceId == 1 + (i & 1) && getModel(6)->resourceId == 6);
+        assert(getModel(9)->resourceId == 8 + (i >> 1));
+        finishScene(18);
+    }
+    loadScene(20);
+    assert(modelReady(80) && !animationBank(80));
+    finishScene(20);
+}
+
+static void checkPairs()
+{
+    assert(modelReady(23) && modelReady(30) && modelReady(20));
+    signed char ready = 1;
+    for (int pair = 2; pair <= 5; ++pair) {
+        gameFlags |= 0x800000;
+        startStage21Pair(pair, &ready);
+        assert(!ready);
+        runTasks(0);
+        assert(gameFlags & 0x1000000);
+        assert(!modelReady(stage21Pairs[pair - 2][0]));
+        if (pair == 4)
+            assert(modelReady(3) == !(progress.flags[1] & 1));
+        waitForTask(ready);
+        assert(gameFlags == SplitScreen);
+        assert(modelReady(stage21Pairs[pair][0]) && modelReady(stage21Pairs[pair][1]));
+    }
+    ready = 0;
+    startStage21Pair(6, &ready);
+    assert(ready && taskCount == 2);
+}
+
+static void checkMultiplayer()
+{
+    const int selections[] = {0, 1, 2, 86, 91, 93, 94, 95, 96, 98, 101, 102, 103, 104, 105};
+    gameFlags = SplitScreen;
+    for (currentStage = 10; currentStage <= 25; ++currentStage) {
+        if (currentStage > 15 && currentStage < 20)
+            continue;
+        for (int i = 0; i < 30; ++i) {
+            online = i & 1;
+            stageLayout = 0;
+            secondLayout = selections[i / 2];
+            progress.flags[1] = i & 1;
+            int index = stageResourceIndex();
+            loadScene(index);
+            bool joint = index == 15;
+            assert(groupCount == 1 + !online + joint);
+            char file[32];
+            snprintf(file, sizeof(file), "multi_texture_ST1%d.con", currentStage % 10);
+            assert(!strcmp(file, groups[0]));
+            if (!online)
+                assert(!strcmp("multi_moji_E.con", groups[1]));
+            for (int j = 0; mergedModels[j].slot != RequestEnd; ++j)
+                assert(j < 22 && modelReady(mergedModels[j].slot));
+            if (currentStage == 21)
+                checkPairs();
+            finishScene(index, joint);
+        }
+    }
+    online = false;
+}
+
+static void checkCommon()
+{
+    const int coopArt[6] = {4, 5, 3, 0, 1, 2};
+    for (currentStage = 0; currentStage < 31; ++currentStage) {
+        bool coop = currentStage >= 20 && currentStage <= 25;
+        gameFlags = coop || (currentStage >= 10 && currentStage <= 15) ? SplitScreen : 0;
+        for (stageLayout = 0; stageLayout < 3; ++stageLayout) {
+            for (gameLanguage = 0; gameLanguage < 7; ++gameLanguage) {
+                commonResourcesReady = enemyPolls = commonReleased = 0;
+                loadScene(1);
+                assert(commonResourcesReady && enemyPolls == 2 && !fileAllocated);
+                bool single = currentStage <= 9 || currentStage >= 29;
+                assert(groupCount == 3 + (single || coop));
+                if (coop) {
+                    char file[32];
+                    snprintf(file, sizeof(file), "MALTI_LOADMS_0%d_E.con", coopArt[currentStage - 20]);
+                    assert(!strcmp(groups[3], file));
+                }
+                if (single) {
+                    unsigned stage = currentStage == 9 ? 8 : currentStage;
+                    const unsigned char *expected;
+                    if (stage >= 29)
+                        expected = extra + extraPauseOffsets[stageLayout][stage - 29][gameLanguage];
+                    else
+                        expected = al + pauseOffsets[stageLayout][stage][gameLanguage];
+                    assert(!memcmp(pauseMessage, expected, 256));
+                    if (discMode) {
+                        putchar('M');
+                        fwrite(pauseMessage, 1, 256, stdout);
+                    }
+                } else {
+                    assert(pauseMessage[0] == 0xff && pauseMessage[1] == 0xfe);
+                }
+                releaseScene(1);
+                assert(commonReleased == 2 && releases == groupCount && resets == 1);
+                // These shared models remain available after common release.
+                for (int slot = 84; slot <= 90; ++slot) {
+                    assert(modelReady(slot));
+                    releaseModelResource(slot);
+                }
+                for (bool used : busy)
+                    assert(!used);
+            }
+        }
+    }
+}
+
+int main(int argc, char **argv)
+{
+    discMode = argc == 2 && !strcmp(argv[1], "disc");
+    if (discMode) {
+        assert(fread(al, 1, sizeof(al), stdin) == sizeof(al));
+        assert(fread(extra, 1, sizeof(extra), stdin) == sizeof(extra));
+    } else {
+        for (unsigned i = 0; i < sizeof(al); ++i)
+            al[i] = i * 21 + i / 13;
+        for (unsigned i = 0; i < sizeof(extra); ++i)
+            extra[i] = i * 37 + i / 73;
+    }
+    setupTasks();
     resetModelResources();
     checkStartup();
     startup = false;
@@ -443,4 +676,9 @@ int main()
     checkLists();
     checkCostumes();
     checkStages();
+    checkSelection();
+    checkMultiplayer();
+    checkCommon();
+    for (bool covered : scenesTested)
+        assert(covered);
 }
