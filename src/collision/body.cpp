@@ -54,8 +54,6 @@ int traceBody(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsi
     return traceBodyFiltered(body, delta, hit, mask, flags, 0);
 }
 
-int checkBodyContacts(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask, unsigned flags);
-
 int testBodyContacts(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask, unsigned flags)
 {
     int result = 0;

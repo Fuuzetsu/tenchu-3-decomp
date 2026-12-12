@@ -1892,3 +1892,32 @@ bounds in the scratch packet buffer. The group visited mask is bit
 all eight bits, which the test checks. Bounds include equality.
 The triangle test projects the three edge cross products onto the
 normal and compares each strictly against the supplied threshold.
+
+## Stage traces, face selection and radius response
+
+BOH uses B.w for the plane constant and C.w for the squared length
+of the stored normal. The line origin is shifted by one normal. The
+projection routine writes both points to shared globals and the
+group search reads them on the next accepted face, with a final
+read at the end. The broad triangle threshold is -800 and the strict
+one is -1. The unoptimized code reserves an extra local word in the
+projection routine and zeros an unused local in saveIntersections.
+
+The four searches share the bounds stack and mask test. The nearest
+line search omits the face index when copying its winner. The
+first-hit path stops at a hit in a leaf but keeps the last successful
+group in a flat list. The collection path caps the list of projected
+normal hits separately and adds one to its return count if the list
+is nonempty. Its right leaf always uses the broad threshold. A zero
+flag word stops advancement of the triangle pointer on the dual,
+collection and radius paths. Radius tests displace both the position
+and the query bounds after each successful projection.
+
+Host cases exercise these distinctions and the truncated visited
+bit with the same group present in four leaves. Disc tests isolate
+each nondegenerate face and aim from four units behind its centroid.
+The calculated line and normal hits must be within 0.05 of the center.
+The code explicitly accepts alignment one float step above 1. Two
+host dot products round two steps above 1, so the test requires both
+rejections and retries those faces at a slight angle. This is a host
+arithmetic observation, without a claim about console rounding.

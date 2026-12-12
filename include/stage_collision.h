@@ -68,6 +68,7 @@ struct CollisionWork {
     float length;
     unsigned unknown614, unknown618, unknown61c;
     StageHit candidate[2], best[2];
+    Vec4 origin;
     unsigned mask, exclude;
     StageHit *list;
     int capacity, count;
@@ -103,3 +104,25 @@ void traceSubtract(Vec4 *out, const Vec4 *a, const Vec4 *b);
 void traceOffset(Vec4 *out, const Vec4 *a, const Vec4 *dir, float amount);
 float traceDot(const Vec4 *a, const Vec4 *b);
 float traceDistance(const Vec4 *a, const Vec4 *b);
+
+void intersectTriangle(float threshold, const Vec4 *start, const Vec4 *a, const Vec4 *b,
+                       const Vec4 *c, const Vec4 *normal, const Vec4 *direction);
+void readIntersections(CollisionWork *work, Vec4 *line, Vec4 *normal);
+void saveIntersections(CollisionWork *work);
+void writeIntersections(CollisionResult *out, const CollisionWork *work);
+int projectGroup(const CollisionGroup *group, const CollisionBody *body, int strict);
+int nearestInGroup(const CollisionGroup *group, const CollisionBody *body, int strict);
+int firstInGroup(const CollisionGroup *group, const CollisionBody *body);
+int collectInGroup(const CollisionGroup *group, CollisionWork *w, int strict);
+
+int projectLeaf(CollisionBody *body, int strict);
+int nearestInLeaf(CollisionBody *body, int strict);
+int firstInLeaf(CollisionBody *body);
+int collectInLeaf(CollisionBody *body, int strict);
+
+int collectStageHits(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask,
+                     unsigned flags, StageHit *list, int capacity, int *count);
+int collectStageHitsStrict(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask,
+                           unsigned flags, StageHit *list, int capacity, int *count);
+int collectStageHitsFiltered(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask,
+                             unsigned flags, StageHit *list, int capacity, int *count, int strict);

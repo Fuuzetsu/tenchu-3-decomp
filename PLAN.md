@@ -632,3 +632,10 @@ test into the shared collision geometry.
 checks 382,853 code/table bytes, 123,276 data bytes, 20,658,579 BSS bytes
 and 632 bytes of exception code and metadata. Test the stage queries
 against the recovered triangle records and optional tree.
+
+## Stage traces, face selection and radius response
+
+1,201 reviewed game functions and 47 generated entries match. The build
+checks 400,114 code/table bytes, 123,276 data bytes, 20,658,631 BSS bytes
+and 632 bytes of exception code and metadata. Follow the special group
+flags and their task registrations at stage startup.

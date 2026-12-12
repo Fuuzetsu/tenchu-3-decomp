@@ -52,7 +52,7 @@ void copyCollision(CollisionResult *out, const CollisionResult *in);
 void faceNormal(Vec4 *out, const CollisionFace *face);
 int traceBody(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask, unsigned flags);
 int traceBodyFiltered(CollisionBody *body, const Vec4 *delta, CollisionResult *hit,
-                      unsigned mask, unsigned flags, int filter);
+                      unsigned mask, unsigned flags, int strict);
 int checkBodyRadius(CollisionBody *body, float radius, int option, CollisionResult *hit,
                     unsigned mask, unsigned flags);
 int clipStageLine(const Vec4 *start, const Vec4 *end, Vec4 *out, Vec4 *normal, int option);
@@ -63,3 +63,6 @@ enum PlaneSide { BehindPlane = 1, InFrontOfPlane = 16, OnPlane = 256 };
 int pointPlaneSide(const Vec4 *point, const Vec4 *origin, const Vec4 *normal);
 int traceStageLine(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask, unsigned flags);
 int testBodyContacts(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask, unsigned flags);
+int checkBodyContacts(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask, unsigned flags);
+int traceBodyStrict(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask, unsigned flags);
+int traceFirstInGroups(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask, unsigned flags);
