@@ -772,3 +772,10 @@ playback driver and stage-specific setup.
 checks 537,040 code/table bytes, 196,767 data bytes, 23,264,144 BSS bytes
 and 632 bytes of exception code and metadata. Follow the cut command
 interpreter, choices, camera and light data.
+
+## Flame tasks, event lights and heat shimmer
+
+1,571 reviewed game functions and 51 generated entries match. The build
+checks 562,888 code/table bytes, 196,841 data bytes, 23,266,330 BSS bytes
+and 632 bytes of exception code and metadata. Trace the stage light
+placements and their connection to area changes and stage startup.

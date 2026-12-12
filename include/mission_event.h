@@ -145,7 +145,6 @@ extern signed char *afterEventBanks[15][3];
 
 extern unsigned healthDisplayCount, secondHealthDisplayCount;
 extern unsigned char eventChannels[24];
-extern short sceneLightCount, stageLightCount, indexedLightCount;
 extern int ambienceDepth;
 
 void startStageAmbience();

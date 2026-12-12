@@ -5,13 +5,11 @@
 #include "linkage.h"
 #include "mission_event.h"
 #include "stage.h"
+#include "stage_lights.h"
 #include "stage_props.h"
 
 DATA_SECTION unsigned healthDisplayCount = 0;
 DATA_SECTION unsigned secondHealthDisplayCount = 0;
-DATA_SECTION short sceneLightCount = 0;
-DATA_SECTION short stageLightCount = 0;
-DATA_SECTION short indexedLightCount = 0;
 DATA_SECTION unsigned char eventChannels[24] = {};
 DATA_SECTION int ambienceDepth = 0;
 
@@ -78,9 +76,9 @@ void prepareEvent(void *task)
         eventRequests |= 2;
         startFade(1, ToBlack);
         clearAreaLights();
-        sceneLightCount = 0;
-        stageLightCount = 0;
-        indexedLightCount = 0;
+        candles.count = 0;
+        flames[0].count = 0;
+        flames[1].count = 0;
         for (channel = 0; channel < 24; ++channel)
             eventChannels[channel] = 0;
         if (sceneFlags == 1) {

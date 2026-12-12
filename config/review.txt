@@ -204,12 +204,14 @@
 000b7a50 000b8530 reviewed Mission events, scene files and captions
 000b8610 000b99d0 reviewed Scene playback and sound banks
 000bd170 000bd4f0 reviewed Stage lifecycle and event state
+000bd580 000bd580 reviewed Flame tasks, event lights and heat shimmer
 000bec40 000bec40 reviewed Scene playback and sound banks
 000bf2b0 000bf2b0 reviewed Stage lifecycle and event state
 000bf510 000c0b80 reviewed Font pages and text layout
 000c2ec0 000c2ec0 reviewed 2D drawing
 000c50f0 000c50f0 reviewed Breakable objects, debris and bamboo
 000c5320 000c5320 reviewed Effect drawing and screen capture
+000c7620 000ccf60 reviewed Flame tasks, event lights and heat shimmer
 000cd4f0 000cd4f0 reviewed Camera playback
 000d2820 000d2820 reviewed Matrices and projection
 000e3740 000e3740 library D3DX four-vector scalar division inline
@@ -263,6 +265,7 @@
 001ed920 001ed920 reviewed Stealth attack classification and rewards
 001f0f70 001f0f70 reviewed Enemy updates and frame playback
 001f21c0 001f2310 reviewed Game Over messages
+001f2330 001f2430 reviewed Flame tasks, event lights and heat shimmer
 001f2540 001f2780 reviewed File and resource requests
 001f2830 001f28c0 reviewed Camera shake and collision
 001f2960 001f2c00 reviewed Game Over messages
@@ -431,6 +434,7 @@
 00233290 00233290 reviewed Mission events, scene files and captions
 00233360 00233360 reviewed Breakable objects, debris and bamboo
 00233a30 00233a30 reviewed Sliding doors and keys
+00233af0 00233c40 reviewed Flame tasks, event lights and heat shimmer
 00233ec0 00233ee0 reviewed Stage areas and item actions
 00233f00 00233f50 reviewed Saved progress
 00235640 00235640 reviewed Model resources and channel binding

@@ -2520,3 +2520,30 @@ checks both clocks on two synthetic cuts, an empty track, the stage
 4 return, controls and ambience. The test supplies the command,
 camera, lighting, choice and drawing boundaries. Decoding a directory
 does not establish the contents of an individual track.
+
+## Flame tasks, event lights and heat shimmer
+
+The scene light stream starts with a 24-bit count. Each command has
+a type, a light index, a high byte enabling a preset write, then seven
+floats for position, color and radius. Type 1 fills the second flame
+list and type 2 places candles. The visual lists advance even for a
+disabled preset write. The event player only reaches this reader with
+flag 4 set. It assumes the lists have room.
+
+Candle and torch tasks allocate four layers per source. Lanterns use
+a glow and 16 orbiting particles. The alternate callbacks repeat draws
+without stepping motion. A torch may still scale the current light
+color on each draw. The torch core samples a captured image at four
+jittered corners. Split-screen uses the appropriate half of that image
+unless an online session selects a full-width sample. The candle core
+overwrites the animated UVs before emitting two quads at different
+heights and opacities.
+
+Contact uses one body for the reserved capacity, even when fewer points
+were counted. A capacity of 32 skips body creation. The body advances
+before copying a point, waits on a negative initial count and clears
+its shape on zero. The host exercises these cases with the scheduler,
+allocator, body registry, light table and effect queue. It checks 61
+packets per viewport at a fixed random input, including the wind and
+pause paths, and tests capture coordinates and clamping independently.
+The graphics device and online state are simulated.

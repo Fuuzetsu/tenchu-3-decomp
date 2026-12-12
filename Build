@@ -69,6 +69,11 @@ case "${1:-}" in
         src/math/{copy,distance,vector}.cpp src/draw/{effect_pass,effect_queue,effect_render,effect_view,instance,queue,screen_capture,screen_quad,trail}.cpp \
         -o .build/test-effects
     .build/test-effects
+    "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing tools/tests/flames.cpp \
+        src/stage/{event_lights,flame_*}.cpp src/lighting/lights.cpp src/math/{angles,copy,orientation,vector}.cpp \
+        src/collision/{body,body_list}.cpp src/draw/{effect_queue,effect_view}.cpp \
+        src/system/{block_pool,task}.cpp -o .build/test-flames
+    .build/test-flames
     "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing tools/tests/water.cpp \
         src/system/{game_state,pause}.cpp src/stage/checkpoint.cpp src/draw/{color,instance,message_window,queue,sprite,submit}.cpp \
         tools/tests/ayame.cpp src/results/{ayame_scene,flower,flower_camera,flower_paths,flower_wave,falling_flowers,floating_flowers}.cpp \
