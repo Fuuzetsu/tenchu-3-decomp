@@ -35,6 +35,8 @@ void shakeCamera(int id, int index, int type, const Vec4 *source)
 }
 static Actor standIn;
 static PlayerCamera camera;
+static Camera perspective;
+Camera *primaryCamera = &perspective;
 PlayerCamera *playerCameras[2] = {&camera};
 static ClearEvent stageClear;
 static int environment, collisionOff, flashAlpha;
@@ -85,6 +87,21 @@ void prepareSprite(SpritePacket *, int corners) { assert(corners == 4); }
 
 // Exercise command generation with the stand-in centered in an unclipped view.
 ApiMatrix::ApiMatrix() {}
+ApiVector3::ApiVector3() {}
+ApiVector3 *apiNormalize3(ApiVector3 *out, const ApiVector3 *in)
+{
+    assert(!in->x && !in->y && in->z == 1);
+    return out;
+}
+ApiVector4 &ApiVector4::operator/=(float d)
+{
+    assert(d == 4);
+    x /= d;
+    y /= d;
+    z /= d;
+    w /= d;
+    return *this;
+}
 ApiVector4::ApiVector4(float x, float y, float z, float w)
 {
     *static_cast<Vec4 *>(this) = {x, y, z, w};
@@ -119,8 +136,6 @@ int SetTexture(unsigned, Texture *) { return 0; }
 int DrawPrimitiveUP(unsigned, unsigned, const void *, unsigned) { return 0; }
 void bindScreenCapture() {}
 
-Task *createSkillFragments(SkillDisplay *) { return nullptr; }
-Task *createSkillSymbols(SkillDisplay *) { return nullptr; }
 float randomUnit() { return 0.5f; }
 static bool spawnSmoke;
 int randomBelow(int limit)
@@ -130,10 +145,12 @@ int randomBelow(int limit)
     return limit - 1;
 }
 
-static int rings, panels, discs, smoke, lightPasses;
+static int rings, panels, discs, smoke, lightPasses, symbolPasses, batches;
+static unsigned batchWords;
 static void checkEffects()
 {
     rings = panels = discs = smoke = lightPasses = 0;
+    symbolPasses = batches = 0;
     unsigned next = 0;
     for (unsigned i = 0; i < effectCount[0]; ++i) {
         assert(effectOffsets[i] == next);
@@ -158,7 +175,17 @@ static void checkEffects()
             else if (command[25].bits == 0xa0706860) {
                 assert(command[22].scalar <= -50 && command[22].scalar >= -162);
                 ++discs;
+            } else {
+                assert(command[3].bits == (symbolPasses % 9 == 8 ? 2 : 9));
+                ++symbolPasses;
             }
+        } else if (draw == EFFECT_ADDRESS(drawTextureQuads<InverseSourceAlpha>) ||
+                   draw == EFFECT_ADDRESS(drawTextureQuads<BlendOne>)) {
+            assert(command[3].bits == 6 && command[command[0].bits - 1].bits == 150);
+            // A skipped quad shortens the payload, but never the trailer.
+            assert(command[0].bits == 23 || command[0].bits == 23 + 150 * 24);
+            batchWords = command[0].bits;
+            ++batches;
         } else if (draw == EFFECT_ADDRESS(drawOrthoColor<BlendOne>)) {
             flashAlpha = command[25].bits >> 24;
         } else if (draw == EFFECT_ADDRESS(drawOrthoTexture<BlendOne>) ||
@@ -206,6 +233,7 @@ static void checkDemo(bool pal)
     tick();
     assert(skillDisplay && skillDisplay->frame == duration && (demoFlags & 1));
     assert(discs == 1 && rings == 2 && panels == 22 && !smoke && !lightPasses);
+    assert(symbolPasses == 18 && !batches);
     spawnSmoke = true;
     SkillDisplay *firstDisplay = skillDisplay;
     createSkillDisplay(nullptr, nullptr);
@@ -226,10 +254,13 @@ static void checkDemo(bool pal)
             assert(skillDisplay->frame == i - 1 && !skillDisplay->reveal);
         }
         assert(heard[3172] == 1 && heard[3173] == 1 && heard[voice] == 1);
+        spawnSmoke = false;
         animationComplete = true;
         tick();
     }
     assert(!rings && !panels && !discs && !smoke && !lightPasses);
+    assert(!symbolPasses && batches == 2);
+    assert(batchWords == (skip ? 23 : 3623));
     assert(forceControllerCheck && skillDisplay->reveal && flashAlpha == 255);
     for (int i = 0; i < 30; ++i) {
         tick();
@@ -240,6 +271,7 @@ static void checkDemo(bool pal)
     pressedButtons[0] = Start;
     tick();
     pressedButtons[0] = 0;
+    assert(!batches);
     assert(!gameplaySuspended() && !timerFlags && !eventBlockers && !demoFlags);
     assert(camera.mode == -1 && !forceControllerCheck && stageClear.enabled);
     assert(environment == currentStage && gameMode == InMission);
@@ -316,6 +348,7 @@ int main()
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
                       resourceEntries, ResourceSlots);
     initTasks();
+    perspective.target.z = 1;
     ApiMatrix view;
     apiIdentity(&view);
     firstViewMatrix = view;

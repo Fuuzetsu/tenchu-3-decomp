@@ -14,6 +14,7 @@ struct ApiVector3 {
 struct ApiVector4 : Vec4 {
     ApiVector4();
     ApiVector4(float x, float y, float z, float w);
+    ApiVector4 &operator/=(float divisor);
 };
 
 struct __declspec(align(16)) ApiMatrix : Matrix4 {

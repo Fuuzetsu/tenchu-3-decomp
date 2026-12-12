@@ -429,3 +429,10 @@ Return to SSDmn and follow the remaining effects into the command queue.
 752 reviewed functions and four generated entries match. The build
 checks 200,762 code/table bytes, 91,221 data bytes and 17,606,788 BSS
 bytes. Complete the orbiting symbols and fragments for the reveal.
+
+## Orbiting symbols and reveal fragments
+
+761 reviewed functions and four generated entries match. The build
+checks 209,037 code/table bytes, 91,341 data bytes and 17,606,788 BSS
+bytes. All SSDmn layers now run in the gauge harness. The disc checks
+pass. Follow playFrameEvents into its actor, animation and audio paths.

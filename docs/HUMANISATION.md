@@ -1114,4 +1114,25 @@ background use separate blend modes. The host gauge test records the
 actual queue at each tick, including 22 panels, two closed ring strips,
 17 smoke quads on a forced zero draw, and both light passes for the
 153 ticks of the 50 Hz sequence. The test uses a fixed camera and a
-simple projection. The remaining symbols and fragment tasks are stubbed.
+simple projection. The final two groups of tasks are covered below.
+
+## Orbiting symbols and reveal fragments
+
+SSDmj moves nine symbols around the stand-in. Each pass draws the
+previous four corners first, then recomputes the current corners for
+the next tick. The low-opacity trails average their corners for depth.
+Each symbol stops moving for one flash period when its turn arrives.
+The two 9-entry UV tables, all five routines and both drawing passes
+match. The D3DX-style vector division operator remains external.
+
+SSDfr is a 0x77bc-byte task. Both scheduler callbacks run the update.
+The 600 pieces spawn 100 units along the view direction, with random
+offsets, acceleration, tile cycling and a chance of triple velocity.
+After the reveal the two drawing loops submit indices 0 through 149
+and 450 through 599. Their trailers always specify 150 quads per
+batch, regardless of how many pieces pass the lifetime test. This
+explains why a host test with zero initial lifetime produces two
+23-word commands and a test with all pieces active produces two
+3,623-word commands. The tests inspect those commands without asking
+a graphics device to read missing vertices. Both paths check the
+eighteen symbol passes and final cleanup using all original demo tasks.
