@@ -97,7 +97,7 @@ def main():
     image = Image(ORIGINAL.read_bytes())
     entries = read_map(ROOT / "config/symbols.txt")
     spans, state = audit(image, entries.values())
-    names = {p.address: p.symbol for p in entries.values() if p.size}
+    names = {p.address: p.symbol for p in entries.values() if p.size and not p.folded}
     if args.list:
         for va, c in spans.items():
             if args.list[0] <= va < args.list[1]:

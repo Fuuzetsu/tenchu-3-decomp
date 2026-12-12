@@ -37,6 +37,7 @@ ApiMatrix *__stdcall apiTranslation(ApiMatrix *out, float x, float y, float z);
 ApiMatrix *__stdcall apiRotateX(ApiMatrix *out, float angle);
 ApiMatrix *__stdcall apiRotateY(ApiMatrix *out, float angle);
 ApiMatrix *__stdcall apiRotateZ(ApiMatrix *out, float angle);
+float apiLength3(const ApiVector3 *v);
 float apiDot3(const ApiVector3 *a, const ApiVector3 *b);
 ApiVector3 *apiCross3(ApiVector3 *out, const ApiVector3 *a, const ApiVector3 *b);
 ApiVector3 *__stdcall apiNormalize3(ApiVector3 *out, const ApiVector3 *in);

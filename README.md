@@ -34,7 +34,9 @@ Each run recompiles the selected source files. The build maps i386 COFF
 sections at the addresses in [config/symbols.txt](config/symbols.txt),
 applies absolute and relative relocations and compares every byte, including
 embedded switch tables. Shared constants and compiler-generated helpers
-must agree in each object. The build also verifies exception cleanup
+must agree in each object. A source path prefixed with `=` identifies
+a contribution folded onto an existing one by the original linker. Both
+must match independently and the span counts once. The build also verifies exception cleanup
 code and unwind records separately from game functions. BSS contributes
 layout only. The full build preserves all unowned bytes, writes
 `.build/default.xbe` and checks the complete SHA-256. The number of matched

@@ -73,8 +73,7 @@ struct ModelLighting {
     short drawType, drawMode;
     void *next;
     int previous;
-    unsigned char unknown10[8];
-    void *unknown18, *unknown1c;
+    void *viewData[2][2];
     void *resource, *base;
     struct JointPose *joints;
     unsigned char *motion, *motionData;
@@ -93,15 +92,18 @@ struct ModelLighting {
     Vec4 position, rotation;
     Vec4 origin, lightScale;
     struct ModelChannel *channels[4];
-    unsigned char unknownC0[0x14];
+    void *unknownC0;
+    unsigned char unknownC4[0x10];
     unsigned renderFlags;
     unsigned short modelId;
     unsigned short attachmentMode, parentJoint, unknownDe;
     Vec4 localMin, localMax, worldMin, worldMax;
     Matrix4 transform;
-    unsigned short nearest[2];
-    unsigned short lightIndex;
-    unsigned short unknown166, slowFrames, jointCount;
+    union {
+        unsigned short nearest[4];
+        struct { unsigned short nearby[2], lightIndex, unknown166; };
+    };
+    unsigned short slowFrames, jointCount;
     unsigned format;
     float scale;
     unsigned requestedFrame, submittedFrame;
@@ -109,13 +111,15 @@ struct ModelLighting {
     unsigned short ambientIndex;
     struct Model *instance;
     Vec4 ambient;
+    int legacyShared;
 };
 
 void selectStageLights(ModelLighting *model, int stage, int alternate);
 void nearestLights(ModelLighting *model, float *strength, const Vec4 *position);
 
 int loadActorModel(ModelLighting *model, int id, int option);
-void drawActorModel(ModelLighting *model, int mode);
+int setActorAppearance(ModelLighting *model, int appearance);
+int drawActorModel(ModelLighting *model, int mode);
 void releaseActorModel(ModelLighting *model);
 void initModelAnimation(ModelLighting *model, int bank, int offset);
 

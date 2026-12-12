@@ -15,7 +15,7 @@ struct ModelMaterial {
 };
 
 struct ModelGroup {
-    unsigned char unknown00[8];
+    unsigned unknown00, inUse;
     int materialCount, bufferCount;
     unsigned char unknown10[4];
     void *primary, *secondary, *indices;
@@ -35,9 +35,7 @@ struct MotionKey {
 struct BoneDescription {
     char name[0x40];
     ApiMatrix inverseBind;
-    unsigned char unknown80[0x30];
-    ApiVector3 position;
-    int unknownbc;
+    ApiMatrix bind;
     ApiVector3 externalPosition;
     signed char parent;
     unsigned char unknowncd[2];
@@ -69,7 +67,8 @@ struct Model {
     float floorHeight;
     ModelGroup *groups;
     const char *path;
-    unsigned char unknown90[4];
+    unsigned char unknown90[3];
+    signed char clothEnabled;
     signed char attachmentCount;
     unsigned char unknown95[3];
     struct ModelAttachment *attachments[30];
@@ -103,6 +102,16 @@ struct Model {
     int resourceId, slot;
     unsigned char unknown18e0[0x10];
 
+    Model();
+    ~Model();
+    int open(void *graphicsDevice, const char *filename);
+    int loadMotion(const char *filename, int option);
+    int releaseAttachments();
+    int releaseBuffers();
+    int close();
+    int closeMotion();
+    int initRenderer();
+    void setCloth(int enabled);
     void selectMotion(int index);
     void advanceMotion();
     void advanceExternalMotion();
@@ -157,3 +166,13 @@ struct ModelFiles {
 
 extern const ModelFiles modelFiles[ModelResourceCount];
 void swapModelResources(int first, int second);
+
+Model *acquireModel();
+void releaseModel(Model *model);
+void copyModelParts(Model *out, const Model *source);
+
+struct LegacyModel {
+    int close(int mode);
+};
+
+void releaseLegacyInstance(LegacyModel *mesh);

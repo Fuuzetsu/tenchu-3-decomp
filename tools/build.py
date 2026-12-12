@@ -15,6 +15,8 @@ BUILD = Path(".build")
 FLAGS = ["/nologo", "/c", "/Od", "/Z7", "/arch:SSE", "/Gy", "/GF", "/Iinclude", "/W3"]
 UNIT_FLAGS = {
     "model/evaluate.cpp": ["/EHsc"],
+    "model/pool_init.cpp": ["/EHsc"],
+    "model/cloth_init.cpp": ["/EHsc"],
     "model/detached.cpp": ["/GS"],
     "model/floor.cpp": ["/GS"],
     "collision/surface.cpp": ["/GS"],
@@ -32,6 +34,7 @@ class Placement:
     size: int
     unit: str
     symbol: str
+    folded: bool = False
 
 
 def read_map(path: Path) -> dict[str, Placement]:
@@ -41,14 +44,32 @@ def read_map(path: Path) -> dict[str, Placement]:
         if not line:
             continue
         va, size, unit, symbol = line.split()
-        entry = Placement(int(va, 16), int(size, 16), unit, symbol)
+        entry = Placement(
+            int(va, 16),
+            int(size, 16),
+            unit.removeprefix("="),
+            symbol,
+            unit.startswith("="),
+        )
+        if entry.folded and entry.unit in ("", "-", "*"):
+            raise ValueError(f"{path}:{number}: folded definitions need a source unit")
         if symbol in entries or (entry.size == 0) != (unit == "-") or entry.size < 0:
             raise ValueError(
                 f"{path}:{number}: invalid or duplicate entry for {symbol}"
             )
         entries[symbol] = entry
+    # Identical COMDAT folding can leave two differently named contributions
+    # at exactly the same address. Check each body against the image, including
+    # its relocations. Only a single, explicitly identified owner counts.
+    owners = {(p.address, p.size) for p in entries.values() if p.size and not p.folded}
     previous = None
     for entry in sorted(entries.values(), key=lambda e: e.address):
+        if entry.folded:
+            if (entry.address, entry.size) not in owners:
+                raise ValueError(
+                    f"{entry.symbol}: no matching owner for folded contribution"
+                )
+            continue
         if not entry.size:
             continue
         if previous and previous.address + previous.size > entry.address:
@@ -155,7 +176,8 @@ def check(selected: str | None = None) -> None:
                     section = image.section(va, entry.size)
                     if part.name == ".bss":
                         if (
-                            part.size != entry.size
+                            entry.folded
+                            or part.size != entry.size
                             or va < section.address + section.raw_size
                             or section.name != ".data"
                         ):
@@ -175,7 +197,7 @@ def check(selected: str | None = None) -> None:
                     ):
                         errors += 1
                         continue
-                    if duplicate:
+                    if duplicate or entry.folded:
                         continue
                     start = image.offset(va, entry.size)
                     rebuilt[start : start + entry.size] = linked

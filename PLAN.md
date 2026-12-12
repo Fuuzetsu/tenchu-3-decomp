@@ -472,3 +472,10 @@ checks 236,707 code/table bytes, 98,771 data bytes, 17,636,225 BSS bytes
 and 252 bytes of exception code and metadata. The motion harness runs
 both special pose updates. Follow model allocation, the lifetime of the
 joint array and actor appearance changes.
+
+## Model instances and cloth
+
+890 reviewed game functions and fourteen generated entries match.
+The build checks 243,934 code/table bytes, 98,795 data bytes, 19,648,289
+BSS bytes and 320 bytes of exception code and metadata. Follow the
+model and motion file caches, mesh loading and draw submission.

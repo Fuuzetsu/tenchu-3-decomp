@@ -37,7 +37,7 @@ struct ActorType {
 
 struct Actor : CollisionBody {
     ModelLighting lighting;
-    unsigned char unknown234[0x24];
+    unsigned char unknown238[0x20];
     Vec4 stagePosition;
     Vec4 previousPosition;
     Vec4 movement;

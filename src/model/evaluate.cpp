@@ -27,9 +27,9 @@ void Model::evaluateBone(int index)
             rotations += frame;
         float fraction = time - (float)frame;
 
-        position.x = skeleton[index].position.x;
-        position.y = skeleton[index].position.y;
-        position.z = skeleton[index].position.z;
+        position.x = skeleton[index].bind.rows[3].x;
+        position.y = skeleton[index].bind.rows[3].y;
+        position.z = skeleton[index].bind.rows[3].z;
         unpackRotation(&rotation, rotations);
         if (description->joint == 1) {
             if (applyMotion)

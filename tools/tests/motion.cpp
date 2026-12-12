@@ -271,13 +271,14 @@ static void checkPlayback()
         bone.transform.rows[3] = {(float)i, (float)i * 2, 3, 1};
         bone.adjustment.w = 30000;
         bone.blend = 1;
-        skeleton[i].position = ApiVector3((float)i, (float)i * 2, 3);
+        ApiVector3 position((float)i, (float)i * 2, 3);
+        skeleton[i].bind.rows[3] = {position.x, position.y, position.z, 1};
         skeleton[i].joint = i;
         skeleton[i].parent = -1;
         skeleton[i].paletteIndex = -1;
         MotionTrack &track = bank.tracks[i];
         bank.clip.offsets[i] = (unsigned char *)&track - (unsigned char *)&bank;
-        packPosition(&track.position, &skeleton[i].position);
+        packPosition(&track.position, &position);
         ApiQuaternion q;
         packRotation(&track.rotation, apiIdentityRotation(&q));
     }

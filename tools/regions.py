@@ -84,9 +84,9 @@ def classify(
             raise ValueError(
                 f"{p.symbol}: expected one entire function at {p.address:#x}"
             )
-        # Visual C++ emits an array constructor iterator into any unit
-        # constructing an array of classes with a default constructor.
-        generated = spans[p.address].startup or p.symbol.startswith("??_H@")
+        # The deleting destructor wrapper and array constructor iterator
+        # are emitted by Visual C++.
+        generated = spans[p.address].startup or p.symbol.startswith(("??_H@", "??_G"))
         state[p.address] = "generated" if generated else "matched"
 
     starts = list(spans)
@@ -100,11 +100,11 @@ def classify(
             lo not in spans
             or hi not in spans
             or lo > hi
-            or kind not in ("reviewed", "library")
+            or kind not in ("reviewed", "library", "generated")
         ):
             raise ValueError(f"{path}:{n}: bad review range")
         for va in starts[starts.index(lo) : starts.index(hi) + 1]:
-            expected = "matched" if kind == "reviewed" else "unclassified"
+            expected = "unclassified" if kind == "library" else "matched"
             if state[va] != expected:
                 raise ValueError(
                     f"{path}:{n}: cannot mark {state[va]} {va:#x} as {kind}"
@@ -119,6 +119,7 @@ def audit(image: Image, entries: Iterable["Placement"]):
         p
         for p in entries
         if p.size
+        and not p.folded
         and image.sections[".text"].contains(p.address, p.size)
         # These frameless cleanup routines belong to their parent function.
         and not (p.symbol.startswith("__unwind$") and 0x33A4B0 <= p.address < 0x33ABA0)

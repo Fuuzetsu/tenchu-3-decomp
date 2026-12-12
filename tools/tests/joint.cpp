@@ -107,7 +107,7 @@ ActorAttachment *createAttachment(int id, int mode, ModelLighting *, Actor *acto
 }
 void freeAttachment(ActorAttachment *) {}
 int loadActorModel(ModelLighting *, int, int) { return 1; }
-void drawActorModel(ModelLighting *, int) {}
+int drawActorModel(ModelLighting *, int) { return 0; }
 void releaseActorModel(ModelLighting *) {}
 void initModelAnimation(ModelLighting *, int, int) {}
 void updatePlayerCamera(int, Vec4 *, float, int) {}

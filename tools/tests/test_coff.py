@@ -39,10 +39,30 @@ class LinkTest(unittest.TestCase):
                 "102 2 other name",
                 "101 0 other zero",
                 "101 1 - external",
+                "101 2 =unit displaced",
+                "100 1 =unit truncated",
+                "100 2 =* anonymous",
             ):
                 path.write_text("100 2 unit name\n" + extra)
                 with self.assertRaises(ValueError):
                     read_map(path)
+
+    def test_folded_unwind(self):
+        entries = read_map(Path("config/symbols.txt"))
+        unit = "model/pool_init.cpp"
+        parts = compile_unit(unit)
+        addresses = {s: p.address for s, p in entries.items()}
+        sections = {p.index: place(unit, p, entries).address for p in parts}
+        for kind in (".text$x", ".xdata$x"):
+            left, right = [p for p in parts if p.name == kind]
+            owner, alias = [place(unit, p, entries) for p in (left, right)]
+            self.assertFalse(owner.folded)
+            self.assertTrue(alias.folded)
+            self.assertEqual(owner.address, alias.address)
+            self.assertEqual(
+                left.link(owner.address, addresses, sections),
+                right.link(alias.address, addresses, sections),
+            )
 
     def test_cpp(self):
         entries = read_map(Path("config/symbols.txt"))

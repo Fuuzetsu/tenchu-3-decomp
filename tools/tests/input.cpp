@@ -22,7 +22,7 @@ static int linesDrawn;
 
 static int effectFrames, appearance;
 void spawnChangeEffect(const Vec4 *, int frames) { effectFrames = frames; }
-void setActorAppearance(ModelLighting *, int id) { appearance = id; }
+int setActorAppearance(ModelLighting *, int id) { appearance = id; return 1; }
 
 static void testStatus()
 {

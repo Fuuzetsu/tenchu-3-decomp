@@ -25,26 +25,41 @@
 00027250 00027510 reviewed Settings and game audio
 00027900 00027d10 reviewed Settings and game audio
 00029630 00029630 library D3DX three-vector constructor inline
+000296d0 000296d0 library D3DX three-vector length inline
 00029990 000299c0 reviewed Media containers
 00029a10 00029a30 reviewed Media containers
 00029be0 00029d50 reviewed Resource memory
 00029dd0 0002a270 reviewed Media containers
 0002a5b0 0002a640 reviewed Settings and game audio
 000448b0 000448b0 library D3DX in-place matrix product inline
+000448e0 00044900 reviewed Model instances and cloth
+00044b20 00044b20 reviewed Model instances and cloth
+000462b0 000462b0 generated Implicit bone description constructor
 00046320 000466b0 reviewed Motion banks, pose updates and visibility
 00046920 00047050 reviewed Motion keys and bone evaluation
+00049ba0 00049bc0 reviewed Model instances and cloth
 00049ec0 00049ec0 reviewed Motion banks, pose updates and visibility
 0004a030 0004a1b0 reviewed Model resources and channel binding
 0004a2c0 0004a2c0 reviewed Motion banks, pose updates and visibility
+0004fdd0 0004fdd0 reviewed Model instances and cloth
 0004feb0 0004feb0 library D3DX matrix product inline
 0004ff10 0004ff10 reviewed Motion banks, pose updates and visibility
 00050960 00050b90 reviewed Motion banks, pose updates and visibility
 00050f50 00050f50 reviewed Motion keys and bone evaluation
 000510f0 000510f0 library D3DX three-vector lerp inline
 00051130 00051130 library D3DX quaternion identity inline
+000511f0 000511f0 reviewed Model instances and cloth
+00051410 00051980 reviewed Model instances and cloth
 000522d0 000522d0 library D3DX three-vector subtraction inline
+00053f50 00053f50 reviewed Model instances and cloth
 00053f70 00054010 reviewed Motion banks, pose updates and visibility
 00054030 00054380 reviewed Motion keys and bone evaluation
+000543f0 000545f0 reviewed Model instances and cloth
+00054ce0 00054d90 reviewed Model instances and cloth
+00054e00 00054e00 generated Implicit cloth vertex constructor
+00054e30 00054e30 reviewed Model instances and cloth
+00054eb0 00054eb0 generated Implicit pose bone constructor
+00054f50 00054f50 generated Model pool member destruction
 00056ee0 00056ee0 reviewed Effect drawing and screen capture
 00057150 00057150 reviewed Camera playback
 00057260 00057260 reviewed Camera playback
@@ -187,9 +202,13 @@
 00233f00 00233f50 reviewed Saved progress
 00235640 00235640 reviewed Model resources and channel binding
 00235910 002359a0 reviewed Model resources and channel binding
+002359e0 002359e0 reviewed Model instances and cloth
 00236c00 00236c00 reviewed Effect drawing and screen capture
 00237110 00237110 reviewed Detached joints and floor collision
+00237df0 00237df0 reviewed Model instances and cloth
 002384e0 002384e0 reviewed Model resources and channel binding
+002387e0 00239030 reviewed Model instances and cloth
+0023a1a0 0023a1a0 reviewed Model instances and cloth
 0023b5e0 0023b8f0 reviewed Motion banks, pose updates and visibility
 0023bb80 0023c480 reviewed Motion banks, pose updates and visibility
 0023c620 0023caa0 reviewed Detached joints and floor collision
@@ -268,3 +287,4 @@
 002d3fd0 002d4590 reviewed Task scheduling
 002f3840 002f3990 reviewed Frame scripts, footsteps and model channels
 002f99c0 002f99c0 reviewed Lighting geometry
+002fad50 002fad50 generated Shared empty destructor

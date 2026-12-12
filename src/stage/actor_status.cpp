@@ -14,7 +14,6 @@ DATA_SECTION signed char rikimaruStage9Phase = 0;
 enum { RevivalItem = ItemCodeBase + 22 };
 
 void spawnChangeEffect(const Vec4 *position, int frames);
-void setActorAppearance(ModelLighting *model, int appearance);
 
 int actorEffectLevel(Actor *actor)
 {

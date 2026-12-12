@@ -1285,3 +1285,35 @@ translation brings the position back into the mesh. The Y sign flips
 convert it to game coordinates for the joint matrix. The host playback
 test follows the launch event with deterministic random numbers and
 stage traces and checks both the palette and the resulting world pose.
+
+## Model instances and cloth
+
+The new actor loader at 0x238c20 checks resource state before opening
+a mesh and an optional motion file. Its first-part loop breaks on the
+first iteration. It obtains a 34-pose block from the zeroing allocator,
+then clears a single pose and records 31 named joints. An appearance
+change instead uses the address of the slot array for bounds, reuses
+the pose block and mesh instance, and replaces the attachment copies
+and material channels. The model ID switch in the reset path follows
+the assignment of 0x800. An empty conditional just before the bounds
+copy reproduces register allocation in this compiler. The two discarded
+resource checks resolve to the same constant-return code as a lighting
+hook. Their original names are unknown.
+
+The 0x1e4e20-byte pool has 80 model slots, 20 skeletons of 35 bones,
+20 sets of five mesh groups and 80 independent attachments. The layout
+follows from the allocator strides and the constructor calls. The
+second matrix in each bone description supplies the bind position.
+Release clears only the first element of a skeleton or group set.
+A model borrows geometry but gets a separate copy of every attachment.
+The pool constructor and destructor share their entire unwind path.
+The map marks the second pair as folded and the linker checks both.
+Member-only constructors, array helpers, empty destructors, startup
+routines and the scalar deleting destructor are counted as generated.
+
+The two active cloths have the same type as the copied attachments.
+The host test checks all 634 directed links of a 10 by 12 grid, their
+length ordering and symmetry, both pins, and owner replacement. It
+also exhausts all four pools and checks channel and joint ownership
+through load, appearance change and release. The model file operations
+are separate from the instance logic and can be tested in isolation.
