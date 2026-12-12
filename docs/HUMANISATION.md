@@ -1871,3 +1871,24 @@ the three active shapes, passive overlaps, category and flag filters,
 secondary list ordering and the sixteen-line debug limit. The stage
 trace double checks the start, segment length and displacement. The
 fourth component of the displacement comes from the start position.
+
+## BOH collision archive and triangle geometry
+
+The stage index selects an offset and byte count in STG/BOH.BIN. The
+loader allocates once, retries the request, waits for the completion
+byte and then adds the base to the group offsets. Each 80-byte group
+header precedes its triangles. Their first vertex carries flag bits
+in W. The output face contains both the stored normal and a new unit
+normal computed with the AC cross AB order. These two point in
+opposite directions for all 59,132 nondegenerate disc triangles.
+The other eleven have zero area and are counted before normalization.
+
+All 31 slots use the flat lookup. Slots 19 and 27 repeat slot 0,
+and 20 to 25 repeat 10 to 15. A constructed three-node tree checks
+the optional relocation path with both leaf and branch children.
+The loader has a 32-entry stack. The query stores sixteen pairs of
+bounds in the scratch packet buffer. The group visited mask is bit
+24, although the field is only eight bits wide. Clearing preserves
+all eight bits, which the test checks. Bounds include equality.
+The triangle test projects the three edge cross products onto the
+normal and compares each strictly against the supplied threshold.

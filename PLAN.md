@@ -625,3 +625,10 @@ scheduler and the full interaction pass at 0x1f8dd0.
 checks 379,373 code/table bytes, 123,013 data bytes, 20,658,524 BSS bytes
 and 632 bytes of exception code and metadata. Follow the stage line
 test into the shared collision geometry.
+
+## BOH collision archive and triangle geometry
+
+1,179 reviewed game functions and 47 generated entries match. The build
+checks 382,853 code/table bytes, 123,276 data bytes, 20,658,579 BSS bytes
+and 632 bytes of exception code and metadata. Test the stage queries
+against the recovered triangle records and optional tree.

@@ -62,7 +62,7 @@ int testBodyContacts(CollisionBody *body, const Vec4 *delta, CollisionResult *hi
     if (checkBodyContacts(body, delta, hit, mask, flags)) {
         if (hit->count)
             result |= 1;
-        if (hit->unknown2e)
+        if (hit->normalCount)
             result |= 2;
         return result;
     }

@@ -1,6 +1,6 @@
 #include "camera_control.h"
 #include "camera_data.h"
-#include "math_api.h"
+#include "test_vectors.h"
 #include "stage.h"
 #include "screen.h"
 #include "terrain.h"
@@ -14,31 +14,6 @@ short currentStage;
 unsigned controlLocks;
 
 int updateSpecialCamera(CameraController *) { return 0; }
-
-// Use host arithmetic at the platform boundary.
-ApiVector3::ApiVector3() {}
-float apiDot3(const ApiVector3 *a, const ApiVector3 *b)
-{
-    return a->x * b->x + a->y * b->y + a->z * b->z;
-}
-
-ApiVector3 *apiNormalize3(ApiVector3 *out, const ApiVector3 *in)
-{
-    float scale = squareRoot(apiDot3(in, in));
-    assert(scale > 0);
-    out->x = in->x / scale;
-    out->y = in->y / scale;
-    out->z = in->z / scale;
-    return out;
-}
-
-ApiVector3 *apiCross3(ApiVector3 *out, const ApiVector3 *a, const ApiVector3 *b)
-{
-    out->x = a->y * b->z - a->z * b->y;
-    out->y = a->z * b->x - a->x * b->z;
-    out->z = a->x * b->y - a->y * b->x;
-    return out;
-}
 
 struct TestGrid {
     HeightMap map;

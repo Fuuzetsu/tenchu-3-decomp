@@ -13,7 +13,7 @@ float lengthSquaredXYZ(const Vec4 *v)
     return squared;
 }
 
-static float separationSquared(const Vec4 *a, const Vec4 *b)
+float separationSquared(const Vec4 *a, const Vec4 *b)
 {
     float squared = (a->x - b->x) * (a->x - b->x)
                   + (a->y - b->y) * (a->y - b->y)

@@ -27,18 +27,19 @@ struct CollisionBody : Task {
 struct CollisionFace {
     Vec4 a, b, c;
     Vec4 normal;
-    Vec4 unknown40;
+    Vec4 storedNormal;
     unsigned flags;
     unsigned unknown54, unknown58, unknown5c;
 };
 
 struct CollisionResult {
-    Vec4 unknown00;
+    Vec4 normalPoint;
     Vec4 point;
-    unsigned unknown20, unknown24, unknown28;
+    int triangleIndex;
+    float distance, normalDistance;
     short count;
-    short unknown2e;
-    Vec4 unknown30, unknown40, unknown50, unknown60, unknown70, unknown80;
+    short normalCount;
+    CollisionFace normalFace;
     CollisionFace face;
 };
 

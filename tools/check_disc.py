@@ -578,6 +578,12 @@ def main():
         camera_data(disc)
         game_over(disc)
         media(disc)
+        subprocess.run(["bash", "tools/tests/collision.sh"], check=True)
+        subprocess.run(
+            [".build/test-collision", "disc"],
+            input=disc.read("STG/BOH.BIN"),
+            check=True,
+        )
 
 
 if __name__ == "__main__":

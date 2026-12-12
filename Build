@@ -69,6 +69,8 @@ case "${1:-}" in
         src/stage/{actor_action,actor_status,actors,checkpoint,player,restore_player}.cpp \
         src/math/{copy,distance,vector}.cpp -o .build/test-recovery
     .build/test-recovery
+    bash tools/tests/collision.sh
+    .build/test-collision
     ruff check tools
     ruff format --check tools
     ;;

@@ -26,7 +26,7 @@ int checkBodyContacts(CollisionBody *, const Vec4 *delta, CollisionResult *hit, 
 {
     assert(delta->y == 15 && mask == 0x20000);
     hit->count = floorContact;
-    hit->unknown2e = 0;
+    hit->normalCount = 0;
     return 1;
 }
 float terrainHeight(const Vec4 *) { return 100.0f; }

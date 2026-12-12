@@ -112,6 +112,7 @@ draws for the 562 nonempty .msh files. The g.con comparison covers all
 161 stage groups, including the queued reads, 509 vertex batches,
 7,938 triangle strips and the texture names requested by each part. It
 also compares all 7,957 immediate and deferred draws in a fully visible
-view. Host tests
-use GCC with in-memory substitutes for the pool and queue. No original
-assets are saved.
+view. The BOH.BIN reader checks every group address in all 23 distinct
+stage blocks, all eight aliases, and the orientation of the 59,132
+nondegenerate triangles. These tests use GCC and in-memory inputs.
+No original assets are saved.
