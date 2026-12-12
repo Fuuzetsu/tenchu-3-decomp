@@ -1754,3 +1754,40 @@ The next step immediately requests the ripple without drawing the
 drop. For drops starting above the surface, the tail is twenty
 shrinking quads. Tests exercise both paths, the alternate callback,
 overlapping ripples, decay, radius limits and both pool capacities.
+
+## Ayame Game Over scene and cherry blossoms
+
+The over2 controller loads the two texture groups and light set 32.
+The game starts accepting input as early as the fade from black.
+Start chooses result 2. Cancel opens the confirmation window and
+confirming it selects result 1. Returning from that window goes directly
+to the choice step. The scene leaves three ticks after signalling the
+water, message and camera. That interval lets all five flower tasks
+release their legacy sakura models. The source matrix passed to WATER
+is local to the setup callback. The water task retains the pointer
+but draws from the current view without dereferencing it.
+
+The camera releases the blossoms on its third tick. The lead blossom
+spirals through two crossings before signalling the camera cut. The
+others follow paths 5, 7, 8 and 9. Ten key arrays contain 394 records.
+The path reader starts at key one, interpolates toward each destination
+for its stated duration and switches to floating when Y exceeds -20.
+The adjacent count table agrees with the record boundaries. Playback
+does not consult the counts. The column and row test at wave submission
+discards landings outside the surface. Each blossom queues one wave
+at the landing position and six delayed waves that track its drift.
+
+Contact checks use X and Z separately and ignore Y. The stored contact
+uses a one-based flower slot. The lower index can emit an extra splash
+at the midpoint. The contact calculation uses a degree heading directly
+in sine and cosine and discards both possible deflections when choosing
+a new direction. The three-float copy back from the normalization API
+folds with the opposite conversion. FLOWER_COMPONENT preserves a
+floating-point move in the vector assignments including self copies.
+
+The scheduler test with fixed random inputs checks all five landing
+times, the rejected first landing, camera transition, the first active
+ripple, a forced contact, the two possible return values and complete
+task cleanup. It substitutes the window acknowledgements, audio,
+resource loading, message and model drawing. Surface drawing uses
+the recovered effect queue.

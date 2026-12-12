@@ -1,10 +1,10 @@
 #include "environment.h"
 #include "view.h"
-#include "water.h"
+#include "ayame_scene.h"
 
 extern SpritePacket *spriteBuffer;
 
-Water *createWater(Matrix4 *source, WaterController *owner)
+Water *createWater(Matrix4 *source, AyameScene *owner)
 {
     Water *water = (Water *)createTask(startWater, 0x1800, sizeof(Water), "WATER");
     int i;
@@ -128,7 +128,7 @@ void redrawWater(void *task)
 
 PacketCursor *controlWater(Water *water, PacketCursor *cursor)
 {
-    WaterController *command = water->owner;
+    AyameScene *command = water->owner;
     WaterDrop *drop;
     Vec4 origin, end;
     RippleParameters splash;
@@ -155,8 +155,8 @@ PacketCursor *controlWater(Water *water, PacketCursor *cursor)
         water->intensity = 0;
         water->unknown2268 = 0;
     case 3:
-        if (command->flags & 0x10000) {
-            command->flags &= ~0x10000;
+        if (command->flags & RequestSplash) {
+            command->flags &= ~RequestSplash;
             origin.x = 0.0f;
             origin.y = 0.0f;
             origin.z = 0.0f;

@@ -15,6 +15,7 @@ from xbe import Image, ORIGINAL, ROOT, verify
 BUILD = Path(".build")
 FLAGS = ["/nologo", "/c", "/Od", "/Z7", "/arch:SSE", "/Gy", "/GF", "/Iinclude", "/W3"]
 UNIT_FLAGS = {
+    "results/flower.cpp": ["/GS"],
     "model/shaders.cpp": ["/I.build/shaders"],
     "model/evaluate.cpp": ["/EHsc"],
     "model/pool_init.cpp": ["/EHsc"],

@@ -29,7 +29,7 @@ struct WaterDrop {
 
 struct ApiVector4;
 struct WaterUV { float u, v; };
-struct WaterController;
+struct AyameScene;
 struct Water : Task {
     Matrix4 *source;
     Vec4 rotation, position;
@@ -48,7 +48,7 @@ struct Water : Task {
     unsigned short clearHeights, unknown4d242, flags, unknown4d246;
     float fade;
     int wait;
-    WaterController *owner;
+    AyameScene *owner;
     int unknown4d254;
 };
 
@@ -58,7 +58,7 @@ void projectWaterPoint(ApiVector4 *out, const Vec4 *point);
 PacketCursor *queueWaterFan(PacketCursor *cursor, const Vec4 *point, const WaterUV *coords,
                             int index, int last);
 
-Water *createWater(Matrix4 *source, WaterController *owner);
+Water *createWater(Matrix4 *source, AyameScene *owner);
 void initWaterGrid(Water *water);
 void startWater(void *task);
 void updateWater(void *task);
@@ -80,14 +80,6 @@ PacketCursor *drawWaterDrop(PacketCursor *cursor, WaterDrop *drop);
 void resetWaterDrop(WaterDrop *drop);
 WaterDrop *addWaterDrop(Water *water, const Vec4 *start, const Vec4 *end,
                         const RippleParameters *splash);
-
-struct WaterController {
-    unsigned char unknown00[0x3c];
-    unsigned flags;
-    unsigned char unknown40[0x2c];
-    Water *water;
-    RippleParameters splash;
-};
 
 PacketCursor *controlWater(Water *water, PacketCursor *cursor);
 PacketCursor *waterPacketState(Water *water, PacketCursor *cursor);

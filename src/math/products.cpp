@@ -72,3 +72,28 @@ void squareVector(Vec4 *out, const Vec4 *in)
 {
     multiplyVector(out, in, in);
 }
+
+void divideVector(Vec4 *out, const Vec4 *in, float divisor)
+{
+    float reciprocal = 1.0f / divisor;
+    out->x = in->x * reciprocal;
+    out->y = in->y * reciprocal;
+    out->z = in->z * reciprocal;
+    out->w = in->w * reciprocal;
+}
+
+// This direction of the three-component copy shares code with vectorToApi.
+void vectorFromApi(Vec4 *out, const ApiVector3 *in)
+{
+    out->x = in->x;
+    out->y = in->y;
+    out->z = in->z;
+}
+
+void normalizeIntoXYZ(Vec4 *out, const Vec4 *in)
+{
+    ApiVector3 direction;
+    vectorToApi(&direction, in);
+    apiNormalize3(&direction, &direction);
+    vectorFromApi(out, &direction);
+}

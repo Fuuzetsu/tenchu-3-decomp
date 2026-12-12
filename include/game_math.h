@@ -102,3 +102,5 @@ void translateMatrix(Matrix4 *out, const Matrix4 *in, const Vec4 *translation);
 void applyMatrix(Vec4 *out, const Matrix4 *matrix, const Vec4 *point);
 void setTranslation(Matrix4 *matrix, const Vec4 *position);
 void squareActorDelta(Vec4 *out, const Vec4 *v);
+void divideVector(Vec4 *out, const Vec4 *in, float divisor);
+void normalizeIntoXYZ(Vec4 *out, const Vec4 *in);

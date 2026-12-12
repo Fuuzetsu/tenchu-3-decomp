@@ -597,3 +597,10 @@ projected mesh helper at 0x23a340 to its two task callbacks.
 checks 346,995 code/table bytes, 115,793 data bytes, 20,657,728 BSS bytes
 and 632 bytes of exception code and metadata. Follow the controller
 at 0x1f4090 to identify the splash commands and surrounding screen.
+
+## Ayame Game Over scene and cherry blossoms
+
+1,108 reviewed game functions and 47 generated entries match. The build
+checks 360,073 code/table bytes, 122,590 data bytes, 20,657,740 BSS bytes
+and 632 bytes of exception code and metadata. Follow the confirmation
+window and the other two Game Over scenes.

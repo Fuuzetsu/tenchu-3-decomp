@@ -133,6 +133,7 @@
 00056b80 00056b80 generated Implicit legacy cache constructor
 00056ba0 00056c90 reviewed Legacy model cache and rendering
 00056ee0 00056ee0 reviewed Effect drawing and screen capture
+00057110 00057110 reviewed Ayame Game Over scene and cherry blossoms
 00057150 00057150 reviewed Camera playback
 00057260 00057260 reviewed Camera playback
 00057350 00057350 reviewed Vectors, angles and random numbers
@@ -219,7 +220,9 @@
 001f2540 001f2780 reviewed File and resource requests
 001f2830 001f28c0 reviewed Camera shake and collision
 001f2960 001f2c00 reviewed Game Over messages
+001f3e80 001f4850 reviewed Ayame Game Over scene and cherry blossoms
 001f4ae0 001f4ae0 reviewed Terrain sampling and camera clearance
+001f4b00 001f7040 reviewed Ayame Game Over scene and cherry blossoms
 001fa870 001fa890 reviewed Camera shake and collision
 001fabe0 001fabe0 reviewed Terrain sampling and camera clearance
 001fdce0 001fdce0 reviewed Camera shake and collision

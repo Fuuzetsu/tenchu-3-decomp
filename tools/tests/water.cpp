@@ -1,4 +1,4 @@
-#include "water.h"
+#include "ayame_scene.h"
 #include "view.h"
 #include "test_view.h"
 #include "effect_render.h"
@@ -114,7 +114,7 @@ static void checkRipples(Water *water)
         r.active = 0;
 }
 
-static void checkDrops(Water *water, WaterController &owner)
+static void checkDrops(Water *water, AyameScene &owner)
 {
     resetWaterDelay();
     resetEffectQueue();
@@ -151,6 +151,8 @@ static void checkDrops(Water *water, WaterController &owner)
     assert(!addWaterDrop(water, &start, &end, &owner.splash));
 }
 
+void checkAyameScene();
+
 int main()
 {
     initView();
@@ -159,7 +161,7 @@ int main()
     static Allocation records[64];
     resourcePool.init(memory, sizeof(memory), bitmap, 256, records, 64);
     initTasks();
-    WaterController owner = {};
+    AyameScene owner = {};
     Water *water = createWater(&identity, &owner);
     assert(water && taskCount == 3);
     runTasks(0);
@@ -185,4 +187,5 @@ int main()
     closeWater(water);
     runTasks(0);
     assert(taskCount == 2);
+    checkAyameScene();
 }
