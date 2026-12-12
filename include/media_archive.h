@@ -24,6 +24,7 @@ struct MediaDirectory {
 
 struct ArchiveIndex : MediaDirectory {
     ArchiveIndex();
+    ~ArchiveIndex();
     int loadIndex(const char *path, BlockPool *memory);
 };
 
@@ -35,6 +36,7 @@ struct MediaArchive : ArchiveIndex {
     unsigned total, processed, chunkSize, sourceOffset, outputOffset;
 
     MediaArchive();
+    ~MediaArchive();
     int open(const char *path);
     void *readEntry(const char *name, unsigned *size);
     void *pollEntry(const char *name, unsigned *size, int keep);

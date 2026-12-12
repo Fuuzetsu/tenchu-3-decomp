@@ -27,20 +27,25 @@
 00029630 00029630 library D3DX three-vector constructor inline
 000296d0 000296d0 library D3DX three-vector length inline
 00029990 000299c0 reviewed Media containers
+000299f0 000299f0 generated Media archive base destruction
 00029a10 00029a30 reviewed Media containers
 00029be0 00029d50 reviewed Resource memory
 00029dd0 0002a270 reviewed Media containers
 0002a5b0 0002a640 reviewed Settings and game audio
 000448b0 000448b0 library D3DX in-place matrix product inline
 000448e0 00044900 reviewed Model instances and cloth
+00044960 00044a80 reviewed Model files and caches
 00044b20 00044b20 reviewed Model instances and cloth
+00044b70 00044bc0 reviewed Model files and caches
 000462b0 000462b0 generated Implicit bone description constructor
+000462f0 000462f0 reviewed Model files and caches
 00046320 000466b0 reviewed Motion banks, pose updates and visibility
 00046920 00047050 reviewed Motion keys and bone evaluation
 00049ba0 00049bc0 reviewed Model instances and cloth
 00049ec0 00049ec0 reviewed Motion banks, pose updates and visibility
 0004a030 0004a1b0 reviewed Model resources and channel binding
 0004a2c0 0004a2c0 reviewed Motion banks, pose updates and visibility
+0004fca0 0004fca0 reviewed Model files and caches
 0004fdd0 0004fdd0 reviewed Model instances and cloth
 0004feb0 0004feb0 library D3DX matrix product inline
 0004ff10 0004ff10 reviewed Motion banks, pose updates and visibility
@@ -55,10 +60,16 @@
 00053f70 00054010 reviewed Motion banks, pose updates and visibility
 00054030 00054380 reviewed Motion keys and bone evaluation
 000543f0 000545f0 reviewed Model instances and cloth
+00054610 00054a30 reviewed Model files and caches
+00054a60 00054a60 generated Implicit mesh cache constructor
+00054a80 00054ba0 reviewed Model files and caches
+00054bd0 00054bd0 generated Implicit motion cache constructor
+00054bf0 00054cb0 reviewed Model files and caches
 00054ce0 00054d90 reviewed Model instances and cloth
 00054e00 00054e00 generated Implicit cloth vertex constructor
 00054e30 00054e30 reviewed Model instances and cloth
 00054eb0 00054eb0 generated Implicit pose bone constructor
+00054f10 00054f30 generated Cache member destruction and vtable reset
 00054f50 00054f50 generated Model pool member destruction
 00056ee0 00056ee0 reviewed Effect drawing and screen capture
 00057150 00057150 reviewed Camera playback
@@ -69,6 +80,7 @@
 00057c90 00057c90 library D3DX three-vector addition inline
 00057e50 00058090 reviewed File and resource requests
 0005ce30 0005ce30 reviewed Effect drawing and screen capture
+0005ef20 0005ef20 reviewed Model files and caches
 0005ef30 0005efe0 reviewed Resource memory
 0005f070 0005f070 reviewed File and resource requests
 0005f120 0005f120 reviewed Texture cache

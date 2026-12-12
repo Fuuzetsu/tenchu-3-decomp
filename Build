@@ -33,7 +33,7 @@ case "${1:-}" in
         src/model/channels.cpp src/system/{game_state,input_state}.cpp src/results/score.cpp -o .build/test-events
     .build/test-events
     "${host[@]}" -fno-strict-aliasing tools/tests/model.cpp src/system/{block_pool,game_state}.cpp src/math/{copy,orientation,vector}.cpp \
-        src/model/{actor,bindings,channels,cloth,cloth_init,files,materials,pool,pool_init,resources}.cpp -o .build/test-model
+        src/model/{actor,bindings,cache,cache_init,channels,cloth,cloth_init,files,materials,open,pool,pool_init,resources}.cpp -o .build/test-model
     .build/test-model
     bash tools/tests/motion.sh
     .build/test-motion

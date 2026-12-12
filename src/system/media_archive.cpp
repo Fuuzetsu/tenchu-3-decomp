@@ -114,3 +114,7 @@ int MediaArchive::extractFile(const char *name, const char *destination, unsigne
     }
     return 0;
 }
+
+MediaArchive::~MediaArchive()
+{
+}

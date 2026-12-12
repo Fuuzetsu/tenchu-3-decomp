@@ -103,3 +103,7 @@ void MediaDirectory::getDimensions(const char *name, unsigned *width, unsigned *
     *width = (unsigned short)(dimensions[index] >> 16);
     *height = (unsigned short)(dimensions[index] & 0xffff);
 }
+
+ArchiveIndex::~ArchiveIndex()
+{
+}

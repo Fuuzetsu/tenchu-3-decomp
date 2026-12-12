@@ -294,6 +294,12 @@ def check_models(disc, sector, entries):
     files = {p for row in table for p in row if p and p not in ("tex1", "tex2")}
     variants = {f"NPC090{i}\\NPC09.v2" for i in (1, 2)}
     require(files | variants == set(entries) and len(files) == 149, "Model names")
+    # Cache hits compare only the length of the requested name.
+    names = sorted(name.lower() for name in entries)
+    require(
+        not any(b.startswith(a) for a, b in zip(names, names[1:])),
+        "Ambiguous model cache key",
+    )
     require(table[92][1] == "COMON\\MULTI.v2", "Joint motion bank")
     subprocess.run(["bash", "tools/tests/motion.sh"], check=True)
     keys = 0

@@ -1,11 +1,14 @@
 // Bind channels from a shared resource and apply poses to an independent model.
 #include "model_motion.h"
 #include "model_pool.h"
-#include <cmath>
+#include "media_archive.h"
+#include "model_cache.h"
+#include "render.h"
 #include "model_channel.h"
 #include "block_pool.h"
 #include "screen.h"
 #include <cassert>
+#include <cmath>
 #include <cstring>
 
 unsigned displayFlags;
@@ -15,7 +18,7 @@ ApiQuaternion::ApiQuaternion() {}
 
 void *graphicsDevice;
 Matrix4 identity;
-static int meshes, motions;
+static int meshes, motions, requests, releases, shaderStarts, statusChecks;
 static unsigned char animation[32];
 
 int checkModelResource(void *) { return 1; }
@@ -23,20 +26,60 @@ int checkModelResource(void *, int mode) { assert(mode == 1); return 1; }
 int LegacyModel::close(int) { assert(false); return 0; }
 void releaseLegacyInstance(LegacyModel *) { assert(false); }
 
-int Model::open(void *deviceHandle, const char *filename)
+extern "C" int _strnicmp(const char *a, const char *b, unsigned n)
 {
-    assert(filename == modelFiles[2].mesh);
-    device = deviceHandle;
-    copyModelParts(this, modelResources[2].model);
-    ++meshes;
+    return strncasecmp(a, b, n);
+}
+
+extern "C" void GlobalMemoryStatus(struct MemoryStatus *) { ++statusChecks; }
+unsigned releaseGraphicsResource(void *p) { assert(p); ++releases; return 0; }
+unsigned GraphicsBuffer::Release() { ++releases; return 0; }
+int Model::initShaders() { ++shaderStarts; return 1; }
+ApiMatrix *apiIdentity(ApiMatrix *out)
+{
+    static_cast<Matrix4 &>(*out) = identity;
+    return out;
+}
+
+// Stand in for the asynchronous media queue. A second poll supplies the file.
+ArchiveIndex::ArchiveIndex() {}
+ArchiveIndex::~ArchiveIndex() {}
+MediaArchive::MediaArchive() {}
+MediaArchive::~MediaArchive() {}
+int MediaArchive::open(const char *path)
+{
+    assert(!std::strcmp(path, "D:\\media\\m.con"));
     return 1;
 }
 
-int Model::loadMotion(const char *filename, int mode)
+void *MediaArchive::readEntry(const char *name, unsigned *size)
 {
-    assert(filename == modelFiles[2].motion && !mode);
-    animation = modelResources[2].animations;
-    ++motions;
+    if (!step) {
+        ++requests;
+        step = 1;
+        return 0;
+    }
+    step = 0;
+    *size = 32;
+    resourcePool.allocate(&retained, *size);
+    if (name == modelFiles[2].mesh)
+        ++meshes;
+    else
+        ++motions;
+    return retained;
+}
+
+int Model::loadMesh(void *bytes)
+{
+    assert(bytes && this == modelResources[2].model);
+    skeleton = modelPool.acquireSkeleton();
+    boneCount = 2;
+    groups[0].primary = this;
+    groups[0].secondary = this;
+    groups[0].indices = this;
+    static GraphicsBuffer buffer;
+    groups[0].bufferCount = 1;
+    groups[0].buffers[0] = &buffer;
     return 1;
 }
 
@@ -48,8 +91,7 @@ float apiLength3(const ApiVector3 *v)
 static void testCloth()
 {
     ModelAttachment &cloth = activeCloth[0];
-    cloth.makeGrid(10, 12, 11, 15);
-    cloth.init(graphicsDevice);
+    assert(cloth.device == graphicsDevice && activeCloth[1].device == graphicsDevice);
     assert(cloth.vertexCount == 120 && cloth.indexCount == 594 && cloth.pinCount == 2);
     assert(cloth.vertices[0].pinned && cloth.vertices[9].pinned && !cloth.vertices[119].pinned);
     assert(cloth.mesh[119].x == 99 && cloth.mesh[119].y == -165 && cloth.mesh[119].v == 1);
@@ -129,8 +171,19 @@ static void testInstance(Model &resource)
     resource.attachmentCount = 1;
     resource.attachments[0] = modelPool.acquireAttachment();
     resource.attachments[0]->vertexCount = 3;
+    assert(!resource.open(graphicsDevice, modelFiles[2].mesh));
+    assert(meshCache.phase == 2 && !meshCache.head && requests == 1);
+    assert(resource.open(graphicsDevice, modelFiles[2].mesh));
+    assert(meshCache.head->source == &resource && !meshCache.head->data);
+    assert(resource.bones[1].adjustment.w == 30000 && resource.baseSpeed == 0.5f);
+    assert(!resource.loadMotion(modelFiles[2].motion, 0));
+    assert(resource.loadMotion(modelFiles[2].motion, 0));
+    assert(resource.animation && motionCache.head->data == resource.animation);
     assert(loadActorModel(&actor, 2, 0));
-    assert(meshes == 1 && motions == 1 && actor.motion == animation);
+    assert(meshCache.head->references == 2 && motionCache.head->references == 2);
+    assert(requests == 2 && shaderStarts == 1 && statusChecks == 5);
+    assert(actor.motion == resource.animation);
+    assert(meshes == 1 && motions == 1);
     assert(actor.jointCount == 31 && actor.joints && actor.motionFlags == NoMotion);
     assert(actor.joints[33].flags == 0 && actor.lightScale.x == 128);
     assert(actor.renderFlags == 15 && actor.flags == 6 && actor.lightIndex == 1);
@@ -150,16 +203,31 @@ static void testInstance(Model &resource)
     assert(meshes == 1 && motions == 1);
     releaseActorModel(&actor);
     assert(!actor.joints && !actor.channels[1] && !actor.resource);
-    for (unsigned char bits : bitmap)
-        assert(!bits);
     assert(modelPool.acquireAttachment() == &modelPool.attachments[1]);
     assert(resource.attachments[0]->vertexCount == 3);
+    resource.close();
+    assert(!meshCache.head && !resource.groups && releases == 4);
+
+    Model extra;
+    assert(!motionCache.load("Second.v2", &extra));
+    assert(motionCache.load("Second.v2", &extra));
+    assert(motionCache.head->next && motionCache.head->next->source == &extra);
+    Model alias;
+    assert(motionCache.load("sEcOnD", &alias));
+    assert(alias.animation == extra.animation && motionCache.head->next->references == 2);
+    motionCache.release(&alias, 0);
+    assert(motionCache.head->next->references == 1);
+    extra.closeMotion();
+    assert(!motionCache.head->next && !extra.animation);
+    resource.closeMotion();
+    assert(!motionCache.head && !resource.animation);
+    for (unsigned char bits : bitmap)
+        assert(!bits);
 }
 
 int main()
 {
     graphicsDevice = &identity;
-    testCloth();
     testPool();
     alignas(16) unsigned char memory[2048], bitmap[1];
     Allocation records[8];
@@ -225,4 +293,5 @@ int main()
     instance.setChannel("Eyes", 2, 0, 0.8f, 1);
     assert(instance.blends[0].to == 2 && instance.blends[4].from == 2);
     testInstance(resource);
+    testCloth();
 }

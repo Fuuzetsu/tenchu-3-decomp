@@ -14,12 +14,14 @@ struct ModelMaterial {
     unsigned keys;
 };
 
+struct GraphicsBuffer { unsigned __stdcall Release(); };
+
 struct ModelGroup {
     unsigned unknown00, inUse;
     int materialCount, bufferCount;
     unsigned char unknown10[4];
     void *primary, *secondary, *indices;
-    void *buffers[0x78];
+    GraphicsBuffer *buffers[0x78];
     ModelMaterial materials[30];
 };
 
@@ -58,9 +60,9 @@ struct Model {
     ApiMatrix world;
     float depth;
     unsigned char poolIndex;
-    unsigned char unknown55[9];
+    unsigned char unknown55[5], unknown5a, unknown5b[3];
     signed char specialPose;
-    unsigned char unknown5f[8];
+    unsigned char unknown5f[5], unknown64, unknown65[2];
     signed char groupCount;
     unsigned char unknown68[4];
     ApiVector3 minimum, maximum;
@@ -77,7 +79,7 @@ struct Model {
     signed char bufferCount;
     unsigned char unknown2f9[0x32a - 0x2f9];
     signed char paletteCount;
-    unsigned char unknown32b[5];
+    unsigned char unknown32b, unknown32c[4];
     ApiMatrix palette[24];
     unsigned char *animation;
     unsigned char unknown934[4];
@@ -111,6 +113,8 @@ struct Model {
     int close();
     int closeMotion();
     int initRenderer();
+    int initShaders();
+    int loadMesh(void *data);
     void setCloth(int enabled);
     void selectMotion(int index);
     void advanceMotion();

@@ -1317,3 +1317,29 @@ length ordering and symmetry, both pins, and owner replacement. It
 also exhausts all four pools and checks channel and joint ownership
 through load, appearance change and release. The model file operations
 are separate from the instance logic and can be tested in isolation.
+
+## Model files and caches
+
+Three five-slot virtual method tables agree with the base cache and its
+two specializations. Model opening initializes the renderer once, then
+uses one cache for mesh files and one for motions. Each has 100 slots.
+The independent load and insertion states let reads or mesh binding
+resume on a later call. The linked list is searched using a case-blind
+prefix of the requested length. None of the 151 complete names in
+m.con collide under that rule.
+
+Binding a mesh releases its input bytes after success. Mesh reuse
+copies parts from the original model. A motion keeps the buffer and
+shares its address with each consumer. Release compares the first
+group's primary graphics resource for meshes and the animation pointer
+for motion banks. Closing a model forces the matching count to zero.
+The two cleared locals in the release routine are unused in this build.
+The host test exercises pending reads, both cache hits, a prefix alias,
+normal and forced release, and list removal at the head and tail.
+Shader setup, mesh parsing and media I/O are test doubles in this test.
+
+The cache initialization tables and the shared exception handlers
+exercise the same folding checks. Each named copy has its own source
+obligation. The release of a per-group graphics buffer uses the member
+form of the platform call. Both forms resolve to the same excluded
+Xbox entry point. No platform implementation is linked from source.

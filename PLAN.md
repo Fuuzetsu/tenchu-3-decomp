@@ -479,3 +479,10 @@ joint array and actor appearance changes.
 The build checks 243,934 code/table bytes, 98,795 data bytes, 19,648,289
 BSS bytes and 320 bytes of exception code and metadata. Follow the
 model and motion file caches, mesh loading and draw submission.
+
+## Model files and caches
+
+914 reviewed game functions and 26 generated entries match. The build
+checks 247,022 code/table bytes, 98,886 data bytes, 19,691,861 BSS bytes
+and 320 bytes of exception code and metadata. Recover the incremental
+mesh reader and compare its geometry and bone layouts to the disc files.
