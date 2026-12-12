@@ -408,4 +408,11 @@ and frame events. Actor state names remain provisional outside these uses.
 660 reviewed game functions and four generated entries match. The build
 checks 173,551 code/table bytes, 91,038 data bytes and 17,073,719 BSS bytes.
 The complete award and deduction tasks match. Follow SSDemo through
-its full-gauge sequence at 0x19d700 and the SSgau task at 0x197fd0.
+its full-gauge sequence at 0x19d700 and the SSDmn task at 0x197fd0.
+
+## Skill demonstration and reveal
+
+675 reviewed game functions and four generated entries match. The build
+checks 177,665 code/table bytes, 91,085 data bytes and 17,073,735 BSS bytes.
+Follow the remaining effects through the two view command buffers,
+including the draw callbacks stored in the buffers as pointers.

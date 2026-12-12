@@ -7,7 +7,6 @@
 DATA_SECTION int stealthAttacks[6] = {38, 42, 44, 40, 46, 48};
 DATA_SECTION int stealthReactions[6] = {39, 43, 45, 41, 47, 49};
 
-void drawScreenQuad(int depth, unsigned color, int blend, int option);
 
 int prepareStealthVictim(Actor *victim, int action, Actor *attacker)
 {

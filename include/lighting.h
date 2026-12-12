@@ -77,7 +77,8 @@ struct ModelLighting {
     int unknown64;
     float unknown68, unknown6c;
     Vec4 position, rotation;
-    unsigned char unknown90[0x44];
+    Vec4 unknown90, unknownA0;
+    unsigned char unknownB0[0x24];
     unsigned renderFlags;
     unsigned short modelId;
     unsigned char unknown0da[0x120 - 0xda];

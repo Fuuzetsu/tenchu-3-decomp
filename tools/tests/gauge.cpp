@@ -1,6 +1,9 @@
 // Run the real allocator, scheduler, scoring, skill lookup and draw queue.
-// Stand in for system input, audio, camera shake and the subsequent skill demo.
-#include "stealth_gauge.h"
+// Simulate input, audio, the camera, stand-in actor and 3D particle layers.
+#include "skill_demo.h"
+#include "clear_event.h"
+#include "player_camera.h"
+#include "scene_actor.h"
 #include "block_pool.h"
 #include "camera_control.h"
 #include "character.h"
@@ -29,17 +32,68 @@ void shakeCamera(int id, int index, int type, const Vec4 *source)
     assert(id == -1 && index == 4 && !type && source == &player.stagePosition);
     ++shakes;
 }
+static Actor standIn;
+static PlayerCamera camera;
+PlayerCamera *playerCameras[2] = {&camera};
+static ClearEvent stageClear;
+static int environment, collisionOff, flashAlpha;
+static bool animationComplete;
+static int heard[4000], stopped[4000];
+unsigned pressedButtons[2];
+int forceControllerCheck;
+
 int playEffect(unsigned short id, unsigned char source)
 {
-    assert(id == 43 && !source);
-    return ++notes;
+    assert(id < 4000 && !source);
+    if (id == 43)
+        ++notes;
+    return ++heard[id];
 }
-SkillDemo *startSkillDemo(short playerIndex)
+
+int stopEffect(unsigned short id)
 {
-    assert(playerIndex == 0);
-    ++demos;
-    return nullptr;
+    assert(id < 4000);
+    return ++stopped[id];
 }
+
+void setEnvironment(int stage) { environment = stage; }
+Actor *createScenePlayer(short index, const Vec4 *position)
+{
+    assert(!index && position->y == player.stagePosition.y - 100000.0f);
+    standIn = {};
+    standIn.lighting.position = *position;
+    ++demos;
+    return &standIn;
+}
+int activateScenePlayer(Actor *actor) { return actor == &standIn; }
+int scenePlayerFinished(Actor *) { return animationComplete; }
+void removeScenePlayer(Actor *actor) { assert(actor == &standIn); }
+void disableShotCollision(int index) { assert(!index); ++collisionOff; }
+void startCameraShot(int index, int id, int, const Vec4 *first, const Vec4 *second,
+                     const float *heading, const float *other, const Vec4 *last)
+{
+    assert(!index && id == 9 && first == &standIn.lighting.position);
+    assert(second == first && last == first && heading == &standIn.lighting.rotation.y && other == heading);
+}
+void updatePlayerCamera(int index, Vec4 *subject, float, int)
+{
+    assert(!index && subject == &standIn.lighting.position);
+}
+
+void prepareSprite(SpritePacket *, int corners) { assert(corners == 4); }
+void drawScreenQuad(int depth, unsigned color, int blend, int option)
+{
+    assert(!depth && (color & 0xffffff) == 0x808080 && blend && option);
+    flashAlpha = color >> 24;
+}
+
+Task *createSkillFragments(SkillDisplay *) { return nullptr; }
+Task *createSkillLight(SkillDisplay *) { return nullptr; }
+Task *createSkillDisc(SkillDisplay *) { return nullptr; }
+Task *createSkillRing(SkillDisplay *, float) { return nullptr; }
+Task *createSkillSymbols(SkillDisplay *) { return nullptr; }
+Task *createSkillSparks(SkillDisplay *) { return nullptr; }
+Task *createSkillParticles(SkillDisplay *) { return nullptr; }
 float randomUnit() { return 0.5f; }
 int randomBelow(int limit) { return limit - 1; }
 
@@ -55,6 +109,61 @@ static void tick()
             assert(cmd->textured[0].z <= cmd->next->textured[0].z);
     }
     assert(linked == drawQueue.count);
+}
+
+static void checkDemo(bool pal)
+{
+    const int transition = pal ? 665 : 795;
+    const int duration = pal ? 1004 : 1195;
+    const int voice = pal ? 3174 : 3877;
+    bool skip = !pal;
+    assert(gameMode == SkillDemonstration && timerFlags == 1 && eventBlockers == 1);
+    assert(!stageClear.enabled && !skillDisplay);
+    camera.mode = 1;
+    animationComplete = false;
+    collisionOff = 0;
+    tick();
+    assert(demos == 1 && gameplaySuspended() && environment == 201);
+    tick();
+    assert(!skillDisplay && standIn.group == 128);
+    standIn.flags = ActorReady;
+    tick();
+    assert(skillDisplay && skillDisplay->frame == duration && (demoFlags & 1));
+    SkillDisplay *firstDisplay = skillDisplay;
+    createSkillDisplay(nullptr, nullptr);
+    assert(skillDisplay == firstDisplay);
+    if (skip) {
+        pressedButtons[0] = Start;
+        tick();
+        pressedButtons[0] = 0;
+        assert(stopped[3172] && stopped[3173] && stopped[voice]);
+    } else {
+        for (int i = duration; i > transition; --i) {
+            tick();
+            assert(skillDisplay->frame == i - 1 && !skillDisplay->reveal);
+        }
+        assert(heard[3172] == 1 && heard[3173] == 1 && heard[voice] == 1);
+        animationComplete = true;
+        tick();
+    }
+    assert(forceControllerCheck && skillDisplay->reveal && flashAlpha == 255);
+    for (int i = 0; i < 30; ++i) {
+        tick();
+        assert(skillDisplay->frame == transition && !(activeSkills[0] & currentSkill(0)));
+        assert(drawQueue.count == 1 && drawQueue.commands[0].texture == 28);
+    }
+    assert(collisionOff >= 30);
+    pressedButtons[0] = Start;
+    tick();
+    pressedButtons[0] = 0;
+    assert(!gameplaySuspended() && !timerFlags && !eventBlockers && !demoFlags);
+    assert(camera.mode == -1 && !forceControllerCheck && stageClear.enabled);
+    assert(environment == currentStage && gameMode == InMission);
+    for (int i = 14; i >= 0; --i) {
+        assert(skillDisplay->frame == i && !(activeSkills[0] & currentSkill(0)));
+        tick();
+    }
+    assert(!skillDisplay && (activeSkills[0] & currentSkill(0)));
 }
 
 static void checkAward(bool pal, int start, int amount, int total, int symbols)
@@ -87,9 +196,12 @@ static void checkAward(bool pal, int start, int amount, int total, int symbols)
         assert(actorPauses() && !demos);
     }
     tick();
-    assert(!actorPauses() && !suspendActors && !timerFlags && !eventBlockers);
+    assert(!actorPauses() && !suspendActors);
     assert(notes == (symbols ? symbols : 1) && shakes == notes);
-    assert(demos == (total == MaxStealthGauge && !activeSkills[0]));
+    if (total == MaxStealthGauge && !(activeSkills[0] & currentSkill(0)))
+        checkDemo(pal);
+    else
+        assert(!demos && !timerFlags && !eventBlockers);
     tick();
     assert(taskCount == 2);
 }
@@ -123,13 +235,30 @@ int main()
     viewports[0].scaleY = 0.5f;
     gameSave.controls[0][1] = 1;
     currentStage = 3;
+    clearEvent = &stageClear;
+    enableClearEvent();
     checkAward(false, 0, 2, 2, 0);
     checkAward(false, 3, 1, 4, 1);
     checkAward(true, 3, 6, 9, 2);
     checkAward(true, 32, 6, 36, 1);
-    activeSkills[0] = currentSkill(0);
+    assert(activeSkills[0] == OpeningCombo);
+    missionStats[0].character = Ayame;
+    checkAward(false, 32, 6, 36, 1);
+    assert(activeSkills[0] == (OpeningCombo | Block));
+    assert(heard[39] == 2);
+    missionStats[0].character = Rikimaru;
     checkAward(false, 32, 6, 36, 1);
     checkLoss();
+    currentStage = 28;
+    assert(!startSkillDemo(0));
+    currentStage = 29;
+    short remaining = 1195;
+    stageSignals = EndStage;
+    createSkillDisplay(&player.stagePosition, &remaining);
+    tick();
+    assert(!skillDisplay && (activeSkills[0] & WallCamouflage));
+    tick();
+    stageSignals = 0;
     currentStage = 20;
     addStealthGauge(4, 0);
     assert(taskCount == 2 && !lowerGauge(1, 0));

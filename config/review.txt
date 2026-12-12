@@ -61,6 +61,8 @@
 0009bd30 0009bda0 reviewed Camera setup
 0009c020 0009c020 reviewed Projected lines and cylinders
 0009c090 0009d560 reviewed Camera setup
+0009d7f0 0009d810 reviewed Skill demonstration and reveal
+000a3540 000a3550 reviewed Skill demonstration and reveal
 000a6030 000a6090 reviewed Actor suspension and stage tasks
 000a60a0 000a6120 reviewed Actor status and positioning
 000a6ae0 000a6b70 reviewed Actor status and positioning
@@ -75,6 +77,9 @@
 0018be40 0018be40 reviewed Lighting geometry
 0018beb0 0018beb0 reviewed Vectors, angles and random numbers
 001957c0 00197610 reviewed Stealth gauge awards and fragments
+00197fd0 00198120 reviewed Skill demonstration and reveal
+0019c150 0019c700 reviewed Skill demonstration and reveal
+0019d700 0019d780 reviewed Skill demonstration and reveal
 001d9c40 001d9c40 reviewed Stealth attack classification and rewards
 001e6e10 001e6e10 reviewed Task scheduling
 001e9c00 001e9c00 reviewed Stealth attack classification and rewards

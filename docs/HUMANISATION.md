@@ -1033,7 +1033,27 @@ queue ignores.
 The host harness exercises the matching resource pool, task scheduler,
 draw queue and paused actors at both rates. It checks the fan center,
 two blend modes, three simultaneous groups of fragments, capped and
-partial awards, excluded stages and the full-gauge skill trigger. The
-test supplies the skill demo callback. The pinned compiler retains the
+partial awards, excluded stages and the full-gauge skill trigger.
+The pinned compiler retains the
 blend decoder's unused shift. Other compilers use the low byte directly
 to reproduce x86 shift-count masking without an invalid C++ shift.
+
+## Skill demonstration and reveal
+
+The SSDemo task places the stand-in 100,000 units below the player,
+selects environment 201 and starts shot 9. The timer stops at 795
+ticks in 60 Hz mode or 665 at 50 Hz. Start first advances to that
+point and then dismisses the display. SSDmn samples the timer until
+the final 15 ticks, when it runs independently. This lets SSDemo
+restore the stage and remove the stand-in before SSDmn sets the skill
+bit. EndStage also awards the skill. The effect task always uses
+player zero. It creates two rings with opposite spin, saving only the
+second pointer. Both the flash and the textured backdrop use SSDfl.
+
+The host gauge test drives the real sequence, effects controller,
+flash and backdrop. It verifies the pause at the reveal, both paths
+through Start, audio cues, stage exit, restoration of mission mode,
+camera and clear-event state, and preservation of existing skills.
+It substitutes platform calls, the stand-in actor and the 3D layers.
+The stage-clear callback and enable flag are named from their use
+by CLREVT and the demo. Most fields of that task remain unknown.

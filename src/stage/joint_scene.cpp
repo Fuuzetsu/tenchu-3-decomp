@@ -7,7 +7,6 @@
 DATA_SECTION int jointPlayback = 0;
 
 void startJointEffect(JointScene *scene, int option);
-void drawScreenQuad(int depth, unsigned color, int blend, int option);
 
 void updateJointScene(void *task)
 {

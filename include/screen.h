@@ -30,6 +30,7 @@ extern GammaRamp invertedRamp;
 extern GammaRamp normalRamp;
 extern "C" void __stdcall SetGammaRamp(unsigned flags, const GammaRamp *ramp);
 
+void drawScreenQuad(int depth, unsigned color, int blend, int option);
 void drawLetterbox();
 void enableRamp(int player);
 void disableRamp(int player);
