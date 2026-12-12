@@ -16,7 +16,8 @@ void checkEnemyBank();
 static_assert(sizeof(EnemyPlacement) == 64 && sizeof(EnemyScript) == 964);
 static unsigned char archive[2088272 + 2048];
 static int prepared, reads;
-static bool blocked;
+static bool blocked, testingPath;
+int sightClips;
 
 void prepareResource(int mode)
 {
@@ -37,6 +38,10 @@ int readResource(const char *path, void *buffer, int offset, int bytes, signed c
 
 int clipStageLine(const Vec4 *start, const Vec4 *end, Vec4 *out, Vec4 *, int mode)
 {
+    if (!testingPath) {
+        ++sightClips;
+        return 0;
+    }
     assert(!mode && start->x == 3 && end->x == 8 && end->y == 1 && end->z == 9 && end->w == 1);
     *out = {7, 1, 8, 1};
     return blocked;
@@ -47,10 +52,10 @@ static void checkPath()
     Actor actor = {};
     actor.position = {3, 1, 4, 1};
     Vec4 delta = {5, 0, 5, 22}, hit = {};
-    assert(!clipActorPath(&actor, &delta, &hit) && !hit.x);
+    assert(!clipActorPath(&actor, &delta, &hit, ~16u, 16) && !hit.x);
     blocked = true;
-    assert(clipActorPath(&actor, &delta, nullptr));
-    assert(clipActorPath(&actor, &delta, &hit) && hit.x == 7 && hit.z == 8);
+    assert(clipActorPath(&actor, &delta, nullptr, ~16u, 16));
+    assert(clipActorPath(&actor, &delta, &hit, ~16u, 16) && hit.x == 7 && hit.z == 8);
     EnemyCommand route[4] = {};
     route[0].flags = HasPosition;
     route[1].flags = HasPosition;
@@ -134,7 +139,9 @@ static void checkBank(const EnemyBlock &block)
 
 int main(int argc, char **argv)
 {
+    testingPath = true;
     checkPath();
+    testingPath = false;
     alignas(16) static unsigned char memory[262144], bitmap[128];
     static Allocation records[256];
     resourcePool.init(memory, sizeof(memory), bitmap, 256, records, 256);

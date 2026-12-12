@@ -2269,3 +2269,31 @@ timer zero, revival, duplicate defeat suppression and both delay
 lengths. Sound, light and shot requests are observed at their call
 boundaries. The helper at 0x13c50 used after revival is a shared
 empty function. Its source-level name remains provisional.
+
+## Enemy sight and target selection
+
+The body doubles as the eye during a trace. The save slot is shared,
+and both failed and successful tests put the original position back.
+Actor sight starts at 90% of the height from the stage position, with
+an extra offset for four character IDs. Object and point tests start
+at joints 9 and 11. The point test retries 150 units higher. A fade
+alpha of 128 skips the whole actor check, including the distance write.
+
+Prior sight or full alert supplies both angle bits. Range still uses a
+strict comparison. The light flag on either participant scales range
+twice by 0.3 and yaw once. An active preset's XZ radius also resets the
+behavior phase independently of the three-dimensional light check.
+All three sight bits must pass before either collision test runs.
+A nonzero group trace with no contacts leaves the full bit value 7.
+The forward probe distinguishes stage and triangle hits as 1 and 2.
+
+On ordinary split-screen stages the search alternates players every
+32 frames, staggered by actor index. Stage 24 adds the first stage
+actor and compares its squared horizontal distance directly to 600.
+The separate nearest-enemy scan includes its radius and keeps the
+last equal match. Model 71 searches 900 units instead of 800.
+
+Host checks cover range, angle bypass, light, fade, target selection,
+restored positions and a triangle blocking both object and actor
+sight while clearing the higher point probe. They use the recovered
+group collision code and a stand-in for the separate stage line test.

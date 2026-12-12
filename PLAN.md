@@ -709,3 +709,10 @@ shared alert state and its target and sight checks.
 checks 495,008 code/table bytes, 174,128 data bytes, 20,737,849 BSS bytes
 and 632 bytes of exception code and metadata. Recover the sight,
 light and target selection paths called by the local enemy update.
+
+## Enemy sight and target selection
+
+1,406 reviewed game functions and 49 generated entries match. The build
+checks 499,415 code/table bytes, 174,144 data bytes, 20,737,869 BSS bytes
+and 632 bytes of exception code and metadata. Follow the separate
+stage collision tests used by patrol and visibility probes.

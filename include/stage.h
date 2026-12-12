@@ -30,8 +30,7 @@ struct ActorAttachment : CollisionBody {
 
 struct ActorType {
     unsigned char character, appearance;
-    short category;
-    unsigned short attachmentId;
+    unsigned short category, attachmentId;
     unsigned char unknown06[10];
     void *unknown10;
     ActorAction *actions;
@@ -41,7 +40,9 @@ struct ActorType {
     float radius, height;
     unsigned char unknown2c[8];
     float health;
-    unsigned char unknown38[0x26];
+    unsigned char unknown38[0x18];
+    float sightRange, verticalFov, horizontalFov;
+    short unknown5c;
     short impactDuration;
     unsigned char unknown60[4];
     short guardDuration, textureSet;
@@ -282,6 +283,7 @@ unsigned char stageMaterial(unsigned char surface);
 unsigned char actorMaterial(Actor *actor);
 void resetSurfaceView(Actor *actor);
 unsigned actorState(Actor *actor);
+int actorEffectLevel(Actor *actor);
 unsigned char actorEffect(Actor *actor);
 void clearActorEffect(Actor *actor);
 int updateActorTimers(Actor *actor);

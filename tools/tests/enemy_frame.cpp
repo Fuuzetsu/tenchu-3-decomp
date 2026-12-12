@@ -11,9 +11,9 @@ int jointPlayback;
 unsigned demoFlags, missionFlags, heldButtons[2], recentButtons[2], pressedButtons[2];
 float healthBeforeChange[2], healthAfterChange[2];
 static Actor *victim;
-static int attachmentId, animation, blend, shared, effect, actorFrames, contacts, moves, probes;
+static int attachmentId, animation, blend, shared, effect, actorFrames, contacts, moves;
 static int voices, healthDisplays, side, healthFlags;
-static bool spotted;
+extern int sightClips;
 
 Actor *jointTarget() { return victim; }
 int legacyFileIndex(const LegacyModel *) { return attachmentId; }
@@ -25,8 +25,6 @@ void updateActorLights(Actor *) {}
 void readActorInput(Actor *, int) {}
 void resolveActorContacts(Actor *) { ++contacts; }
 void moveOnTerrain(Actor *) { ++moves; }
-void selectEnemyTarget(Actor *) {}
-int canSeeActor(float *, Actor *, Actor *, unsigned) { ++probes; return spotted; }
 int checkActorDamage(Actor *) { return 0; }
 int checkActorEffect(Actor *) { return 0; }
 int checkItemContact(Actor *) { return 0; }
@@ -221,14 +219,17 @@ static void checkLocalUpdate(ActorType *type)
     actor.pressedButtons = ButtonB;
     actor.lighting.worldMin.y = -120;
     renderFrame = 14;
-    spotted = true;
+    sightClips = 0;
+    player.lighting.position.z = -100;
+    actor.type->sightRange = 1000;
+    actor.type->horizontalFov = actor.type->verticalFov = 0.8f;
     runEnemy(&actor);
     assert(actionOrder == 123 && actor.action == 58 && actor.buttonBWindow == 6 && actor.buttonBDelay == 26);
-    assert(actorFrames == 2 && contacts == 1 && moves == 1 && probes == 1 && (actor.combatFlags & TargetVisible));
+    assert(actorFrames == 2 && contacts == 1 && moves == 1 && sightClips == 1 && (actor.combatFlags & TargetVisible));
     player.position.z = 2000;
     ++renderFrame;
     runEnemy(&actor);
-    assert(contacts == 1 && moves == 2 && probes == 1 && actor.playerDistance[1] == 2000);
+    assert(contacts == 1 && moves == 2 && sightClips == 1 && actor.playerDistance[1] == 2000);
     demoFlags = 1;
     runEnemy(&actor);
     assert(actorFrames == 3 && moves == 2);

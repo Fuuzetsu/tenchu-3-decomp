@@ -46,6 +46,10 @@ void initModelAnimation(ModelLighting *, int, int) {}
 int advanceModelAnimation(ModelLighting *) { return 1; }
 void jointPosition(Vec4 *out, ModelLighting *model, int joint)
 {
+    if (joint == 9 || joint == 11) {
+        *out = model->position;
+        return;
+    }
     if (joint == 10) {
         *out = {0, -140, 15, 1};
         return;
@@ -149,8 +153,6 @@ float floorHeightAhead(Actor *actor, float distance)
     assert(distance == 120);
     return actor->position.y - drop;
 }
-int checkEnemyTarget(Actor *) { return 0; }
-int checkEnemyLight(Actor *) { return 0; }
 int findNearbyObject(Vec4 *, Actor *) { ++objectChecks; return 1; }
 int findNearbyFallen(Vec4 *, Actor *) { ++fallenChecks; return 1; }
 short itemEffectActive() { return 0; }
@@ -389,6 +391,8 @@ static void checkMovement()
     };
     EnemyCommand *pair[] = {path, nullptr};
     Actor actor = {};
+    Actor player = {};
+    actor.enemyTarget = &player;
     actor.actorIndex = 1;
     actor.targetDistance = 5000;
     actor.enemyScripts = pair;
@@ -495,6 +499,7 @@ static void checkRoster()
 
 void checkEnemyFrames();
 void checkEnemyMaster();
+void checkSight();
 
 void checkPatrol()
 {
@@ -517,6 +522,7 @@ void checkPatrol()
     checkStartup();
     checkEnemyFrames();
     checkEnemyMaster();
+    checkSight();
     Actor fallen[64] = {};
     for (int i = 0; i < 64; ++i) {
         fallen[i].position.x = (float)i;

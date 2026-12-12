@@ -43,10 +43,11 @@ enum ScriptFlags {
     CommandStarted = 0x80000000
 };
 enum EnemyCombatFlags {
-    TrackTarget = 0x400, Hovering = 0x800,
+    InLightVolume = 0x200, TrackTarget = 0x400, Hovering = 0x800,
     RestoreRegistration = 0x2000, OutsideActiveArea = 0x4000,
     InhibitPatrolAction = 0x10000, HasPatrol = 0x40000, RecoverMovement = 0x80000,
-    FoundFallen = 0x400000, FoundObject = 0x800000, ForceInactiveArea = 0x10000000,
+    FoundFallen = 0x400000, FoundObject = 0x800000, IgnoreTarget = 0x8000000,
+    ForceInactiveArea = 0x10000000,
     TargetVisible = 0x80000000
 };
 enum EnemyFlags { RestartAtNearest = 0x400 };
@@ -118,3 +119,11 @@ void resetDefeatSource(Actor *actor);
 int playDefeatResponse(Actor *actor, int delay);
 void recordPlayerAlert();
 void playPlayerAlert();
+
+void saveSightOrigin(const Vec4 *position);
+void restoreSightOrigin(Vec4 *position);
+int canSeeObject(Actor *actor, CollisionBody *object);
+int canSeePoint(Actor *actor, const Vec4 *point);
+int checkForwardPath(Actor *actor, float distance, Vec4 *hit);
+Actor *nearestActiveEnemy(Actor *actor, float radius);
+extern unsigned activeEnemyVolumes;

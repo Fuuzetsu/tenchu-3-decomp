@@ -73,7 +73,7 @@ void releaseEnemyStageData();
 EnemyPlacement *stageEnemyPlacements();
 
 int nearestScriptPoint(struct Actor *actor);
-int clipActorPath(struct Actor *actor, const Vec4 *offset, Vec4 *hit);
+int clipActorPath(struct Actor *actor, const Vec4 *offset, Vec4 *hit, unsigned mask, unsigned flags);
 
 extern EnemyPlacement stage17Enemies[15];
 extern EnemyPlacement unassignedEnemies[8];

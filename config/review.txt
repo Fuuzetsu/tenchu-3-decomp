@@ -225,6 +225,8 @@
 001d7720 001d7720 reviewed Enemy placement and patrol commands
 001d77b0 001d77b0 reviewed Enemy updates and frame playback
 001d8140 001d8140 reviewed Enemy placement and patrol commands
+001d9260 001d9260 reviewed Enemy sight and target selection
+001d98b0 001d98b0 reviewed Enemy sight and target selection
 001d9c40 001d9c40 reviewed Stealth attack classification and rewards
 001d9da0 001d9da0 reviewed Enemy updates and frame playback
 001dad90 001dba50 reviewed Frame scripts, footsteps and model channels
@@ -238,12 +240,16 @@
 001e6e20 001e81c0 reviewed Enemy placement and patrol commands
 001e8930 001e8a20 reviewed Enemy archive and route search
 001e90d0 001e90d0 reviewed Enemy placement and patrol commands
+001e92f0 001e9a50 reviewed Enemy sight and target selection
 001e9c00 001e9c00 reviewed Stealth attack classification and rewards
 001e9da0 001ea040 reviewed Stealth attack classification and rewards
+001ea420 001ea420 reviewed Enemy sight and target selection
 001ea890 001eaa90 reviewed Enemy updates and frame playback
 001ead10 001ead10 reviewed Enemy placement and patrol commands
 001eae10 001eae10 reviewed Enemy updates and frame playback
+001eb430 001eb5e0 reviewed Enemy sight and target selection
 001ebed0 001ec070 reviewed Shared alert and defeat controller
+001ed880 001ed8d0 reviewed Enemy sight and target selection
 001ed920 001ed920 reviewed Stealth attack classification and rewards
 001f0f70 001f0f70 reviewed Enemy updates and frame playback
 001f21c0 001f2310 reviewed Game Over messages

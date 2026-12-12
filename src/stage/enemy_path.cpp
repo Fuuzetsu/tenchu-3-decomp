@@ -30,7 +30,9 @@ int nearestScriptPoint(Actor *actor)
     return bestIndex;
 }
 
-int clipActorPath(Actor *actor, const Vec4 *offset, Vec4 *hit)
+// Callers pass the same surface filters as for triangle traces. This
+// stage test ignores them and always passes zero to clipStageLine.
+int clipActorPath(Actor *actor, const Vec4 *offset, Vec4 *hit, unsigned mask, unsigned flags)
 {
     Vec4 goal, impact, face;
     addDisplacement(&goal, &actor->position, offset);
