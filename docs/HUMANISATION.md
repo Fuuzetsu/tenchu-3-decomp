@@ -748,3 +748,18 @@ the eight-row Tesshu list and the health check. Health restoration skips
 a player below one hit point. Its guard accepts index 2 even though the
 slot at 0x1bab118 is used as a separate task pointer. Callers here pass
 only player 0 or 1.
+
+## Actor suspension and stage tasks
+
+The DeadM task tracks sixteen actors and advances the current slot by
+one every tick. The test at 0x2a3ab0 is used to select actors for a
+model update at 0x1d7e06. The NEGATE task enables the inverted gamma
+ramp for one player until its frame count expires or the actor changes
+action. Negative durations run indefinitely. Actor suspension is shared
+across effects and uses a nesting count. Split-screen bypasses the count.
+Both tasks have alternate callbacks for cleanup at stage end.
+
+All thirteen functions match. The NEGATE allocator requests four bytes
+at 0x2a3f55, the size of a pointer, despite accesses through offset 0x30.
+The pool rounds allocations to whole blocks. Task destruction marks a
+task inactive, so its player index can still be read in the cleanup path.

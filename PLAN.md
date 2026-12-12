@@ -298,3 +298,10 @@ checks 101,356 code/table bytes, 78,391 data bytes and 17,072,519 BSS bytes.
 The ability debug menu, stage order, skill masks and earned state match.
 Trace the two tasks at 0x2a3ab0 through 0x2a4010 and their use of the
 actor-suspension counter at 0xa6030.
+
+## Actor suspension and stage tasks
+
+507 reviewed game functions and four generated entries match. The build
+checks 102,740 code/table bytes, 78,404 data bytes and 17,072,537 BSS bytes.
+The stage cleanup flag and both task owners match. Follow the player
+state checks, stage material maps and camera handoff at 0x295830.

@@ -38,3 +38,8 @@ int runTasks(int alternate);
 void setActorSuspension(short value);
 void setGameplaySuspension(short value);
 short gameplaySuspended();
+
+extern short actorPauseCount;
+void pauseActors();
+void resumeActors();
+short actorPauses();

@@ -14,9 +14,12 @@ struct Actor : CollisionBody {
     unsigned char unknown220[0x38];
     Vec4 stagePosition;
     Vec4 previousPosition;
-    unsigned char unknown278[0x330 - 0x278];
+    unsigned char unknown278[0x31c - 0x278];
+    unsigned flags, stateFlags;
+    int unknown324, action, unknown32c;
     ActorType *type;
-    unsigned char unknown334[0x393 - 0x334];
+    unsigned char unknown334[0x392 - 0x334];
+    unsigned char flags392;
     unsigned char playerIndex;
     unsigned char unknown394[0x544 - 0x394];
     int areaLayer;
@@ -67,3 +70,13 @@ void setStageActive(int active);
 int stageIsActive();
 int useAlternateLighting(Actor *actor);
 void updateActorLights(Actor *actor);
+
+enum { EndStage = 1 };
+extern unsigned stageSignals;
+int isPlayerActor(Actor *actor);
+int deathSlotActive(Actor *actor);
+void trackDeath(Actor *actor);
+Task *createDeathManager();
+void startNegative(Actor *actor, unsigned short pause, int frames);
+void stopNegative(int player);
+Task *createNegative(int player);

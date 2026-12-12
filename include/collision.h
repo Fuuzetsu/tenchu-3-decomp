@@ -16,7 +16,8 @@ struct CollisionBody : Task {
     signed char bodyType, shape;
     signed char contactType, unknown8b;
     CollisionBody *contact, *source;
-    unsigned char unknown94[6];
+    unsigned unknown94;
+    unsigned short serial;
     unsigned char flags9a, flags9b, flags9c;
     unsigned char unknown9d[3];
 };
