@@ -618,3 +618,10 @@ and player recovery through the checkpoint caller.
 checks 372,651 code/table bytes, 123,005 data bytes, 20,658,004 BSS bytes
 and 632 bytes of exception code and metadata. Recover the contact
 scheduler and the full interaction pass at 0x1f8dd0.
+
+## Frame contact detection and scheduler
+
+1,157 reviewed game functions and 47 generated entries match. The build
+checks 379,373 code/table bytes, 123,013 data bytes, 20,658,524 BSS bytes
+and 632 bytes of exception code and metadata. Follow the stage line
+test into the shared collision geometry.

@@ -243,6 +243,8 @@ static void checkRestore()
     releaseBodyLists();
 }
 
+void checkContactTask();
+
 int main()
 {
     alignas(16) static unsigned char memory[1024 * 1024], bitmap[512];
@@ -251,6 +253,7 @@ int main()
     initTasks();
     checkBodies();
     checkOverlap();
+    checkContactTask();
     checkContinue(23, MusicPlaying, true);
     checkContinue(24, MusicPlaying, false);
     checkContinue(0, MusicIdle, false);

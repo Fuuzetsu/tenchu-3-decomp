@@ -1850,3 +1850,24 @@ drawCylinder. A successful list query leaves its cursor on the hit.
 The compound test handles four component pointers for category 10008.
 The tests also cover self exclusion, suppressed player contact and
 one-way contact flags.
+
+## Frame contact detection and scheduler
+
+EHtTMan requests four bytes at priority -32760. The allocator hands
+out a full block, which also holds the task header. Demo flag 1 skips
+the task. Control bit 8 allows sorting and clearing but suppresses
+detection. The clear operation touches only the incoming and outgoing
+pointers of the players and the main list. Contact type survives.
+
+Player segments test the other player, then the stage, then actors.
+Stage contact requires a nonzero face count. The secondary list runs
+only if the segment is still free and keeps the last successful hit.
+Actors check outgoing and incoming shapes in separate loops. A type 1
+source blocks replacement. Category 10010 is an exception to the
+usual exclusion of targets in the 10000 to 19999 range.
+
+The recovery harness runs the scheduler through both player slots,
+the three active shapes, passive overlaps, category and flag filters,
+secondary list ordering and the sixteen-line debug limit. The stage
+trace double checks the start, segment length and displacement. The
+fourth component of the displacement comes from the start position.

@@ -226,7 +226,9 @@
 001f4ae0 001f4ae0 reviewed Terrain sampling and camera clearance
 001f4b00 001f7040 reviewed Ayame Game Over scene and cherry blossoms
 001f7ea0 001f8cc0 reviewed Continue prompt, player recovery and contact lists
+001f8d10 001f8dd0 reviewed Frame contact detection and scheduler
 001fa700 001fa720 reviewed Continue prompt, player recovery and contact lists
+001fa7e0 001fa850 reviewed Frame contact detection and scheduler
 001fa870 001fa890 reviewed Camera shake and collision
 001fabe0 001fabe0 reviewed Terrain sampling and camera clearance
 001fdce0 001fdce0 reviewed Camera shake and collision

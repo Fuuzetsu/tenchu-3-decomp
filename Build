@@ -63,9 +63,9 @@ case "${1:-}" in
         src/math/{copy,angles,distance,matrix,orientation,products,projection,rotation,transform,vector}.cpp \
         src/system/{block_pool,task}.cpp -o .build/test-water
     .build/test-water
-    "${host[@]}" -fno-strict-aliasing tools/tests/recovery.cpp \
+    "${host[@]}" -fno-strict-aliasing tools/tests/recovery.cpp tools/tests/contacts.cpp \
         src/system/{game_state,block_pool,task}.cpp src/draw/{color,instance,packet_api,queue,sprite,submit}.cpp \
-        src/results/{continue,score}.cpp src/collision/{body,body_list,contact_query,overlap}.cpp \
+        src/results/{continue,score}.cpp src/collision/{body,body_list,contact_query,contact_task,contacts,overlap}.cpp \
         src/stage/{actor_action,actor_status,actors,checkpoint,player,restore_player}.cpp \
         src/math/{copy,distance,vector}.cpp -o .build/test-recovery
     .build/test-recovery
