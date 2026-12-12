@@ -4,7 +4,10 @@ struct GammaRamp {
     unsigned char red[256], green[256], blue[256];
 };
 
-enum GameFlag { SplitScreen = 0x04000000 };
+enum GameFlag {
+    SplitScreen = 0x04000000,
+    Timing50Hz = 0x08000000
+};
 
 enum ScreenEffect {
     BlendPreviousFrame = 1,

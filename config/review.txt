@@ -1,6 +1,8 @@
 # First and last candidate starts (inclusive, hex), kind, review or evidence
 00011000 000134a0 reviewed 2D drawing
 000134f0 000139a0 library D3D state, texture, primitive and shader forwarding inlines
+00057150 00057150 reviewed Camera playback
+00057260 00057260 reviewed Camera playback
 00057350 00057350 reviewed Vectors, angles and random numbers
 000577b0 00057c40 reviewed Matrices and projection
 0006a1e0 0006a1e0 reviewed Vectors, angles and random numbers
@@ -20,12 +22,16 @@
 00099170 000991e0 reviewed Matrices and projection
 00099230 00099310 reviewed Vectors, angles and random numbers
 00099370 00099490 reviewed Matrices and projection
+00099660 00099990 reviewed Camera playback
+0009ae20 0009b0c0 reviewed Camera playback
 0009b120 0009b120 reviewed Camera setup
+0009b180 0009bc70 reviewed Camera playback
 0009bd30 0009bda0 reviewed Camera setup
 0009c020 0009c020 reviewed Projected lines and cylinders
 0009c090 0009d560 reviewed Camera setup
 000acde0 000acde0 reviewed Model lighting queries
 000c2ec0 000c2ec0 reviewed 2D drawing
+000cd4f0 000cd4f0 reviewed Camera playback
 000d2820 000d2820 reviewed Matrices and projection
 00159390 00159390 reviewed Vectors, angles and random numbers
 0018be40 0018be40 reviewed Lighting geometry
@@ -69,6 +75,10 @@
 00277d10 00277d10 reviewed Matrices and projection
 0027bac0 0027bac0 reviewed Camera setup
 0027bb30 0027bb30 reviewed Screen effects and stage setup
+0028d080 0028d080 reviewed Camera playback
+0028d340 0028d340 reviewed Camera playback
+0028db10 0028df10 reviewed Camera playback
+00294fc0 00295070 reviewed Camera playback
 002aa430 002aa5d0 reviewed 2D drawing
 002aa5e0 002aa6f0 reviewed Projected lines and cylinders
 002b1390 002b1700 reviewed Mission results

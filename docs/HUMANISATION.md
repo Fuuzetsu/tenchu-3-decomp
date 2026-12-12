@@ -320,3 +320,39 @@ view-projection matrix fields. The identity at 0x18fc198 is set at
   input W, a scaled offset clears it, the in-place sum adds it and the
   two-pointer normalizer retains it. The square function squares all four
   components. Depth uses just its first three results.
+
+## Camera playback
+
+Reviewed 36 functions. The controller allocated at 0x294d90 is named
+PlayCam in the executable. It uses the same storage at 0x284 for mode 49
+shots and mode 50 stage events. Event playback takes precedence. On exit
+a previous shot is replaced by the follow mode. The modes share a
+three-sample displacement history, weighted 50%, 30% and 20% from newest
+to oldest. Shot and event paths have distinct filter functions. The
+normal camera filter also limits the displacement except in mode 13.
+
+* The 12-step loader visits the event file, shared shots, first player
+  and optional second player. Successful reads fall through to readiness
+  checks. The file names, positions and lengths were checked against the
+  supplied disc's Media/k2/CAMERA directory and BIN/CAM.BIN. Each of the
+  15 standalone resources matches its indexed archive range. EVSTG17.CAM
+  begins at byte 39968. The stage 17 executable entry is 39967. The
+  recovered table preserves this. The 30 stage entries end before a
+  zero word whose ownership remains open.
+* The four HCM file lengths agree with a 12-byte header followed by
+  4-byte sequences, 8-byte phases, 28-byte shots, 24-byte paths and
+  16-byte orbits. Each character bank has 23 sequences and the shared
+  bank has 32. All phase ranges fit. The eleven EVSTG files contain a
+  4-byte header, 4-byte sequences and an aligned array of 80-byte keys.
+  All sequence ranges fit those arrays. No asset files enter the build.
+* Each key sets a starting eye and target. The three motion branches use
+  direct steps, weighted smoothing and proportional movement. They retain
+  the original subtraction of the hold period and the unguarded division
+  by the motion frame count. The time adjustment uses 5/6 for frame counts
+  and 1.2 for rates. The name Timing50Hz describes this inferred timing.
+  The skip test uses the release mask computed at 0x251002. A missing
+  sequence ID leaves the existing sequence index in place.
+* Orbit construction derives yaw, removes it to obtain pitch, translates
+  relative to the target and rotates both points about the anchor.
+  The heading interpolation wraps both the increment and the result.
+  The translation and vector transform API calls remain external.

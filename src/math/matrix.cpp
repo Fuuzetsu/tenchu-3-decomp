@@ -143,3 +143,22 @@ void multiplyMatrices(Matrix4 *out, const Matrix4 *a, const Matrix4 *b)
 {
     combineMatrices(out, a, b);
 }
+
+void translateMatrix(Matrix4 *out, const Matrix4 *in, const Vec4 *translation)
+{
+    ApiMatrix base, shift;
+    assignMatrix(&base, in);
+    apiTranslation(&shift, translation->x, translation->y, translation->z);
+    apiMultiply(&base, &base, &shift);
+    assignMatrix(out, &base);
+}
+
+void applyMatrix(Vec4 *out, const Matrix4 *matrix, const Vec4 *point)
+{
+    ApiMatrix base;
+    ApiVector4 v;
+    assignMatrix(&base, matrix);
+    assignVector(&v, point);
+    apiTransform4(&v, &v, &base);
+    assignVector(out, &v);
+}

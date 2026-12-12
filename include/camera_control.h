@@ -1,0 +1,105 @@
+#pragma once
+
+#include "view.h"
+
+enum CameraMode {
+    FollowCamera = 0,
+    ShotCamera = 49,
+    EventCamera = 50
+};
+
+struct EventPlayback {
+    unsigned char *finished;
+    Vec4 *eye;
+    short elapsed, frame;
+    unsigned char sequence, key, keyIndex, skippable;
+    int previousMode;
+};
+
+struct ShotPlayback {
+    const Vec4 *first, *second;
+    const float *firstHeading, *secondHeading;
+    const Vec4 *alternate;
+    unsigned char sequence, phase, shot, collision;
+    short elapsed, frame;
+};
+
+struct CameraPresets;
+
+struct CameraController {
+    unsigned char unknown00[0xa0];
+    Vec4 eyeHistory[3], targetHistory[3];
+    Vec4 eye, target;
+    Vec4 baseOffset, offset;
+    Vec4 localEye, localTarget;
+    Vec4 eyeAngles, targetAngles;
+    Matrix4 transform;
+    int transition;
+    Vec4 subject, anchor;
+    float heading, currentHeading;
+    float unknown1ec, unknown1f0;
+    float previousHeading;
+    Vec4 previousSubject;
+    float unknown208;
+    int mode, previousMode, modeParam, unknown218;
+    short state;
+    unsigned char unknown21e[4];
+    unsigned char unknown222, stateOverride;
+    float unknown224;
+    unsigned flags, unknown22c, unknown230;
+    short character, unknown236, unknown238, unknown23a;
+    short transitionFrame, modeFrame, unknown240;
+    unsigned char unknown242, player;
+    unsigned char unknown244[8];
+    signed char shakeType, shakeIndex;
+    unsigned char shakePhase, shakeCounter;
+    short shakeFrame, unknown252;
+    float shakeScale, shakeAngle;
+    Camera *camera;
+    ProjectionSettings *viewport;
+    unsigned char unknown264[0x20];
+    union {
+        EventPlayback event;
+        ShotPlayback shot;
+        unsigned char modeData[0x20];
+    };
+    CameraPresets *presets;
+};
+
+extern CameraController *cameraControllers[2];
+extern float cameraFocalLengths[2];
+extern unsigned releasedButtons[];
+
+void clearCameraHistory(CameraController *control, Vec4 *history);
+void filterEventMotion(CameraController *control, Vec4 *history, Vec4 *motion, float rate);
+void filterShotMotion(CameraController *control, Vec4 *history, Vec4 *motion, float rate);
+void filterCameraMotion(CameraController *control, Vec4 *history, Vec4 *motion, float rate);
+void recordCameraMotion(CameraController *control, Vec4 *history, Vec4 *motion, float rate);
+
+void startCameraEvent(int player, int id, unsigned char *finished, Vec4 *eye, unsigned char skippable);
+void updateCameraEvent(CameraController *control);
+void endCameraEvent(int player);
+void updateCameraShot(CameraController *control);
+void applyCameraShake(CameraController *control);
+void changeCameraMode(int player, int mode, int param, const Vec4 *subject,
+                      float heading, int unused, int reset);
+
+void setCameraFocalLength(CameraController *control, int index);
+void setCameraHeading(CameraController *control, float heading);
+void snapCameraHeading(CameraController *control);
+float followCameraHeading(CameraController *control, float rate);
+void setCameraTransition(CameraController *control, int transition);
+int cameraState(int player);
+void overrideCameraState(int player, unsigned char state);
+
+void setShotAnchors(CameraController *control, const Vec4 *first, const Vec4 *second,
+                    const float *firstHeading, const float *secondHeading, const Vec4 *alternate);
+void startCameraShot(int player, unsigned char id, int unused,
+                     const Vec4 *first, const Vec4 *second, const float *firstHeading,
+                     const float *secondHeading, const Vec4 *alternate);
+void disableShotCollision(int player);
+void selectShotAnchor(CameraController *control, unsigned char mode);
+float orbitAngles(Vec4 *angles, const Vec4 *eye, const Vec4 *target);
+void positionCameraShot(CameraController *control, const Vec4 *anchor, float heading,
+                        Vec4 *eye, Vec4 *target, const Vec4 *localEye, const Vec4 *localTarget,
+                        const Vec4 *angles);

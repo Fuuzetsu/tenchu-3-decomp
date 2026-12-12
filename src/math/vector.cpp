@@ -110,3 +110,10 @@ void addDisplacement(Vec4 *out, const Vec4 *delta, const Vec4 *base)
     out->z = delta->z + base->z;
     out->w = base->w;
 }
+
+void scaleXYZInPlace(Vec4 *v, float factor)
+{
+    v->x *= factor;
+    v->y *= factor;
+    v->z *= factor;
+}

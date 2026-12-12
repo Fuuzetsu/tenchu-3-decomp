@@ -167,3 +167,11 @@ The earlier stage parameters A and B now refer to the margins on camera
 2, and the depth maximum is named for its use in projection. Continue
 with camera controllers, scene tables and the two paths at 0x99b40
 and 0x9b3b0.
+
+## Camera playback and loading
+
+261 reviewed game functions and two generated entries match. The build
+checks 53,094 code/table bytes, 57,295 data bytes and 159,909 BSS bytes.
+The independently stored HCM and CAM files corroborate both parsers.
+Next match camera shake at 0x28df40 through 0x28e80f and collision
+handling for the weighted shot selector at 0x99b40.
