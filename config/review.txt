@@ -107,8 +107,11 @@
 00054ee0 00054ee0 generated Implicit model lighting parameter constructor
 00054f10 00054f30 generated Cache member destruction and vtable reset
 00054f50 00054f50 generated Model pool member destruction
+00054fc0 00055550 reviewed Legacy archive and stage cloth
 000564e0 000564e0 reviewed Model lighting, detail and occlusion queries
+00056740 00056740 reviewed Legacy archive and stage cloth
 000569d0 000569d0 reviewed Model lighting, detail and occlusion queries
+000569f0 00056a10 reviewed Legacy archive and stage cloth
 00056ee0 00056ee0 reviewed Effect drawing and screen capture
 00057150 00057150 reviewed Camera playback
 00057260 00057260 reviewed Camera playback

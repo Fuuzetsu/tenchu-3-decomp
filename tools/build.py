@@ -17,6 +17,7 @@ UNIT_FLAGS = {
     "model/evaluate.cpp": ["/EHsc"],
     "model/pool_init.cpp": ["/EHsc"],
     "model/cloth_init.cpp": ["/EHsc"],
+    "model/stage_cloth_init.cpp": ["/EHsc"],
     "model/detached.cpp": ["/GS"],
     "model/floor.cpp": ["/GS"],
     "model/mesh.cpp": ["/GS"],

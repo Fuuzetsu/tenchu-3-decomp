@@ -38,6 +38,8 @@ struct MediaArchive : ArchiveIndex {
     MediaArchive();
     ~MediaArchive();
     int open(const char *path);
+    void *readNow(const char *name, unsigned *size);
+    void *readNow(const char *name, unsigned *size, int keep);
     void *readEntry(const char *name, unsigned *size);
     void *pollEntry(const char *name, unsigned *size, int keep);
     int extractFile(const char *name, const char *destination, unsigned offset);

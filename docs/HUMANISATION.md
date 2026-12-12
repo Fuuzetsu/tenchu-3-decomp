@@ -1538,3 +1538,28 @@ restores the normals. Camouflage anchors the shared grids to bones
 captured frame. Its two opposite corners are clamped after projection.
 Local split screen halves the width and adds a horizontal offset for
 the second view. A connected session takes the full-width path.
+
+## Legacy archive and stage cloth
+
+The 543 legacy file slots select 505 distinct paths in i.con. Eighteen
+slots hold an empty string. Seven files with the .nu suffix use the
+same 0x3224-byte record as model attachments. Each file appends one
+position, a 32-byte texture stem and a length-prefixed DDS image.
+Only the first grid receives the texture name. The name marks the
+grid responsible for releasing the shared texture. Each call reads
+one file and returns zero. The next call after the sentinel returns
+one. The stage 6 list loads two files into adjacent groups of eight.
+
+The disc comparison exercises every distinct stage cloth list from a
+fresh pool, checks each texture release once, and validates 28 grids,
+128 pins and 4,088 rest lengths. Two grids have 96 directed links
+between coincident points. The update samples wind in game coordinates
+at the first vertex and adds one unit to the render translation in Z.
+It tests a box with 200-unit half extents before physics. Drawing
+repeats the box test and uses the legacy model lights.
+
+The immediate archive reader shares the size-based XOR mask with the
+queued reader. The keep flag chooses the retained pointer or a scratch
+buffer that the reader frees before reuse. Both modes agree with the
+queued and chunked extraction paths on the largest entry of every
+archive. File I/O is simulated in memory for these checks.

@@ -539,3 +539,10 @@ checks 290,028 code/table bytes, 101,302 data bytes, 19,696,049 BSS bytes
 and 320 bytes of exception code and metadata. Disc checks cover all
 56 cloth grids. Continue with stage draw passes and the remaining
 model resource helpers.
+
+## Legacy archive and stage cloth
+
+1,018 reviewed game functions and 33 generated entries match. The build
+checks 292,711 code/table bytes, 114,836 data bytes, 19,956,106 BSS bytes
+and 320 bytes of exception code and metadata. Continue through the
+legacy mesh loader, instance cache, materials and stage geometry.

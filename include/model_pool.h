@@ -35,7 +35,9 @@ struct ModelAttachment {
     signed char softPins, viewCount, rightView;
     unsigned char unknown3293;
     Model *owner;
-    unsigned char unknown3298[0x28];
+    Texture *stageTexture;
+    char stageTextureName[32];
+    unsigned char unknown32bc[4];
 
     ModelAttachment();
     ~ModelAttachment();

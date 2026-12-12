@@ -1,10 +1,10 @@
+#include "legacy_files.h"
 #include "linkage.h"
 #include "model.h"
 #include "model_frame.h"
 #include "skill_demo.h"
 
 extern "C" void *memset(void *dest, int value, unsigned size);
-void drawStageCloth();
 
 DATA_SECTION DeferredStageDraws deferredStage = {};
 DATA_SECTION int modelHighlight = 0;

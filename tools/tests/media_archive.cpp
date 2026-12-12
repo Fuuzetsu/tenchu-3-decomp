@@ -1,4 +1,4 @@
-// Host checks for the two directory readers and both entry transfer paths.
+// Host checks for the two directory readers and the entry transfer paths.
 // Mock the pool and the asynchronous queue. Nothing is written to disk.
 #include "media_archive.h"
 #include "file_queue.h"
@@ -45,6 +45,12 @@ void BlockPool::release(void **handle)
 unsigned FileQueue::transfer(FileOperation op, const char *, void **out,
                              unsigned size, unsigned offset)
 {
+    if (op == AllocateReadExisting) {
+        assert(offset == base && size == source.size());
+        resourcePool.allocate(out, size);
+        std::memcpy(*out, source.data(), size);
+        return size;
+    }
     assert(op == ReadExisting && size == directory.size() && offset == 0);
     std::memcpy(*out, directory.data(), size);
     return size;
@@ -119,7 +125,17 @@ int main(int argc, char **argv)
     assert(done && destination.size() == length);
     assert(!std::memcmp(entry, destination.data(), length));
     assert(std::fwrite(entry, 1, length, stdout) == length);
-    resourcePool.release(&entry);
+    resourcePool.release(&archive.retained);
+    entry = archive.readNow(name, nullptr);
+    assert(entry && entry == archive.retained && !std::memcmp(entry, destination.data(), length));
+    resourcePool.release(&archive.retained);
+    for (int pass = 0; pass < 2; ++pass) {
+        unsigned copied;
+        entry = archive.readNow(name, &copied, 0);
+        assert(entry && entry == archive.buffer && copied == length);
+        assert(!std::memcmp(entry, destination.data(), copied));
+    }
+    resourcePool.release(&archive.buffer);
     archive.close();
     textures.close();
 }

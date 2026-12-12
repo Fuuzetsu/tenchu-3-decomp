@@ -86,11 +86,13 @@ results. It compares the recovered C++ decompressor with an independent
 reader on all 48 Game Over entries in the Japanese, English
 and French archives. It also checks the directories of all six .con files
 against the two recovered readers and decodes the largest entry of
-each through both transfer paths. A separate comparison connects the
+each through the queued, immediate and file extraction paths. A separate comparison connects the
 stage, scene, player and track tables to the sound archives. In m.con,
 the host tests compare bone tracks and keys in all 69 motion banks and
 the geometry, joint hierarchy, clothing and texture uploads for all 82
 meshes with independent readers. They replay detail selection at eight
-depths and compare 9,288 material draws across three texture sets. Host tests
+depths and compare 9,288 material draws across three texture sets.
+The i.con checks cover all 543 file slots, 28 stage cloth grids and their
+shared texture uploads, including the two-file load on stage 6. Host tests
 use GCC with in-memory substitutes for the pool and queue. No original
 assets are saved.

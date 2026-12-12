@@ -122,7 +122,7 @@ class MeshReader:
             out.extend(pack("<5i", parent, child, sibling, joint, slot))
         return out
 
-    def cloth(self):
+    def cloth(self, stage=False):
         count = self.count("attachments", 0, 30)
         out = bytearray(pack("<I", count))
         for _ in range(count):
@@ -147,7 +147,9 @@ class MeshReader:
             for vertex in range(vertices):
                 offset = 0xC00 + vertex * 64
                 pin, visited = unpack_from("<BB", raw, offset + 60)
-                self.require(pin == (vertex < cols) and visited == 255, "cloth flags")
+                self.require(visited == 255 and pin in (0, 1), "cloth flags")
+                if vertex < cols or not stage:
+                    self.require(pin == (vertex < cols), "cloth pin")
                 self.counts["pins"] += pin
                 self.require(
                     unpack_from("<3f", raw, offset)
@@ -162,9 +164,12 @@ class MeshReader:
                 for neighbor, length in zip(neighbors, lengths):
                     if neighbor == 0xFFFF:
                         continue
+                    if length == 0:
+                        self.counts["coincident_links"] += 1
                     self.require(
                         neighbor < vertices
-                        and length > 0
+                        and neighbor != vertex
+                        and length >= 0
                         and abs(dist(xyz[vertex], xyz[neighbor]) - length) < 0.0001,
                         "cloth link",
                     )

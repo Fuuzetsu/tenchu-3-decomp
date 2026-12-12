@@ -278,9 +278,77 @@ def media_archive(disc, name, harness):
         result[end:] == xor_words(sample, len(sample)),
         f"Entry mismatch for {names[index]}",
     )
+    if name == "i":
+        check_legacy(disc, sector, dict(zip(names, zip(offsets, lengths))))
     if name == "m":
         check_models(disc, sector, dict(zip(names, zip(offsets, lengths))))
     return set(names)
+
+
+def check_legacy(disc, sector, entries):
+    image = disc.image
+    ptrs = unpack_from("<543I", image.read(0x458C70, 543 * 4))
+    paths = [image.read(p, 44).split(b"\0")[0].decode("ascii") for p in ptrs]
+    names = {name.lower(): name for name in entries}
+    used = {path.lower() for path in paths if path}
+    require(len(used) == 505 and used <= names.keys(), "Legacy mesh files")
+    require(paths.count("") == 18, "Empty model slots")
+    banks = unpack_from("<32I", image.read(0x459CD0, 32 * 4))
+    seen = set()
+    checked = set()
+    totals = Counter()
+    for stage, table in enumerate(banks):
+        if table in seen:
+            continue
+        seen.add(table)
+        expected = bytearray()
+        source = bytearray()
+        if table:
+            ids = unpack_from("<3i", image.read(table, 12))
+            require(-1 in ids, "Missing cloth sentinel")
+            for slot in ids[: ids.index(-1)]:
+                require(536 <= slot < 543, "Stage cloth identifier")
+                name = names[paths[slot].lower()]
+                checked.add(name)
+                offset, size = entries[name]
+                raw = read_at(disc.stream, sector + offset // SECTOR, size)
+                data = xor_words(raw, size)
+                source.extend(pack("<I", size) + data)
+                expected.extend(paths[slot].encode("ascii") + b"\0")
+                reader = MeshReader(name, data)
+                grids = reader.cloth(stage=True)
+                totals.update(reader.counts)
+                anchor = reader.take(12)
+                texture = reader.string(reader.take(32)) + b".dds\0"
+                reader.require(len(texture) <= 32, "stage cloth texture name")
+                expected.extend(grids[:4])
+                for start in range(4, len(grids), 0x3228):
+                    expected.extend(grids[start : start + 0x3228] + anchor)
+                expected.extend(texture)
+                length = unpack_from("<I", reader.take(4))[0]
+                dds = reader.take(length)
+                reader.require(
+                    dds.startswith(b"DDS ") and size - reader.pos < SECTOR,
+                    "stage cloth texture",
+                )
+                expected.extend(pack("<I", length) + dds)
+        actual = subprocess.check_output(
+            [".build/test-mesh", "stage", str(stage)], input=source, timeout=20
+        )
+        require(actual == expected, f"Stage cloth mismatch for stage {stage}")
+    require(
+        checked == {name for name in entries if name.endswith(".nu")}, "Stage cloth set"
+    )
+    require(
+        totals["attachments"] == 28
+        and totals["pins"] == 128
+        and totals["coincident_links"] == 96
+        and totals["cloth_links"] == 4088,
+        "Stage cloth geometry",
+    )
+    print(
+        f"{len(used)} distinct paths in 543 legacy model slots, {len(checked)} stage cloth files and {totals['attachments']} textured grids verified"
+    )
 
 
 def check_models(disc, sector, entries):
@@ -304,7 +372,6 @@ def check_models(disc, sector, entries):
     )
     require(table[92][1] == "COMON\\MULTI.v2", "Joint motion bank")
     subprocess.run(["bash", "tools/tests/motion.sh"], check=True)
-    subprocess.run(["bash", "tools/tests/mesh.sh"], check=True)
     geometry = Counter()
     keys = 0
     motions = {}
@@ -468,11 +535,13 @@ def media(disc):
             "tools/tests/media_archive.cpp",
             "src/system/media_index.cpp",
             "src/system/media_archive.cpp",
+            "src/system/media_read.cpp",
             "-o",
             harness,
         ],
         check=True,
     )
+    subprocess.run(["bash", "tools/tests/mesh.sh"], check=True)
     contents = {k: media_archive(disc, k, harness) for k in "egimst"}
     total = sum(map(len, contents.values()))
     require(total == 8466, "Unexpected media entry count")

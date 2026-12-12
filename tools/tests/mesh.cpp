@@ -1,5 +1,7 @@
 // Capture the buffers submitted by the game's S4 loader. check_mesh.py
 // independently parses and validates the input before running this harness.
+#include "block_pool.h"
+#include "legacy_files.h"
 #include "model_mesh.h"
 #include "model_motion.h"
 #include "model_pool.h"
@@ -210,8 +212,78 @@ static void drawVariants(Model &model)
     emitInt(model.detail);
 }
 
+static void emitCloth(const ModelAttachment *part)
+{
+    emit(part->mesh, sizeof(part->mesh));
+    emit(part->vertices, sizeof(part->vertices));
+    emit(part->indices, sizeof(part->indices));
+    emitInt(part->vertexCount);
+    emitInt(part->indexCount);
+    emit(&part->damping, 4);
+    emit(&part->gravity, 4);
+    emitInt(part->paletteSlot);
+    emitInt(part->rows);
+    emitInt(part->columns);
+    emit(&part->widthStep, 4);
+    emit(&part->heightStep, 4);
+    emitInt(part->grid);
+}
+
+BlockPool resourcePool;
+static std::vector<unsigned char> clothFile;
+static int released;
+void BlockPool::release(void **handle)
+{
+    assert(*handle == clothFile.data());
+    *handle = nullptr;
+}
+
+unsigned char *readLegacyFile(const char *path)
+{
+    unsigned size;
+    assert(std::fread(&size, 4, 1, stdin) == 1 && size > 0 && size <= 0x40000);
+    clothFile.resize(size);
+    assert(std::fread(clothFile.data(), 1, size, stdin) == size);
+    emit(path, std::strlen(path) + 1);
+    return clothFile.data();
+}
+
+unsigned releaseGraphicsResource(void *resource)
+{
+    assert(released < imageCount && resource == &images[released]);
+    ++released;
+    return 0;
+}
+
+static void stageFiles(int stage)
+{
+    int first = 0;
+    while (!loadStageCloth(stage)) {
+        assert(stageClothCount > first && stageClothCount <= 20 && stageClothFile == imageCount);
+        emitInt(stageClothCount - first);
+        for (int i = first; i < stageClothCount; ++i) {
+            assert(stageCloth[i].stageTexture == &images[imageCount - 1]);
+            assert((stageCloth[i].stageTextureName[0] != 0) == (i == first));
+            emitCloth(stageCloth + i);
+            emit(&stageCloth[i].previousAnchor, 12);
+        }
+        const char *name = stageCloth[first].stageTextureName;
+        emit(name, std::strlen(name) + 1);
+        emitInt(images[imageCount - 1].bytes);
+        emit(images[imageCount - 1].data, images[imageCount - 1].bytes);
+        first = stageClothCount;
+    }
+    assert(std::getchar() == EOF);
+    releaseStageCloth();
+    assert(!stageClothCount && !stageClothFile && released == imageCount);
+}
+
 int main(int argc, char **argv)
 {
+    if (argc == 3 && !std::strcmp(argv[1], "stage")) {
+        stageFiles(std::atoi(argv[2]));
+        return 0;
+    }
     assert(argc == 2);
     std::vector<unsigned char> data(std::atoi(argv[1]));
     assert(std::fread(data.data(), 1, data.size(), stdin) == data.size());
@@ -272,19 +344,7 @@ int main(int argc, char **argv)
     emitInt(model.attachmentCount);
     for (int i = 0; i < model.attachmentCount; ++i) {
         ModelAttachment *part = model.attachments[i];
-        emit(part->mesh, sizeof(part->mesh));
-        emit(part->vertices, sizeof(part->vertices));
-        emit(part->indices, sizeof(part->indices));
-        emitInt(part->vertexCount);
-        emitInt(part->indexCount);
-        emit(&part->damping, 4);
-        emit(&part->gravity, 4);
-        emitInt(part->paletteSlot);
-        emitInt(part->rows);
-        emitInt(part->columns);
-        emit(&part->widthStep, 4);
-        emit(&part->heightStep, 4);
-        emitInt(part->grid);
+        emitCloth(part);
     }
     assert(model.textureCount == imageCount);
     emitInt(imageCount);
