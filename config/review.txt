@@ -32,14 +32,19 @@
 0002a5b0 0002a640 reviewed Settings and game audio
 000448b0 000448b0 library D3DX in-place matrix product inline
 00046320 000466b0 reviewed Motion banks, pose updates and visibility
+00046920 00047050 reviewed Motion keys and bone evaluation
 00049ec0 00049ec0 reviewed Motion banks, pose updates and visibility
 0004a030 0004a1b0 reviewed Model resources and channel binding
 0004a2c0 0004a2c0 reviewed Motion banks, pose updates and visibility
 0004feb0 0004feb0 library D3DX matrix product inline
 0004ff10 0004ff10 reviewed Motion banks, pose updates and visibility
 00050960 00050b90 reviewed Motion banks, pose updates and visibility
+00050f50 00050f50 reviewed Motion keys and bone evaluation
+000510f0 000510f0 library D3DX three-vector lerp inline
+00051130 00051130 library D3DX quaternion identity inline
 000522d0 000522d0 library D3DX three-vector subtraction inline
 00053f70 00054010 reviewed Motion banks, pose updates and visibility
+00054030 00054380 reviewed Motion keys and bone evaluation
 00056ee0 00056ee0 reviewed Effect drawing and screen capture
 00057150 00057150 reviewed Camera playback
 00057260 00057260 reviewed Camera playback

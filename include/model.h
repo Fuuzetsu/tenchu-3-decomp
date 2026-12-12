@@ -28,10 +28,27 @@ struct ModelBlend {
     float weight;
 };
 
+struct MotionKey {
+    short x, y, z, w;
+};
+
+struct BoneDescription {
+    char name[0x40];
+    ApiMatrix inverseBind;
+    unsigned char unknown80[0x30];
+    ApiVector3 position;
+    int unknownbc;
+    ApiVector3 externalPosition;
+    signed char parent;
+    unsigned char unknowncd[2];
+    signed char paletteIndex, joint;
+    unsigned char unknownd1[0xf];
+};
+
 struct ModelBone {
-    Matrix4 transform;
-    unsigned char unknown40[0x1e];
-    short unknown5e;
+    ApiMatrix transform;
+    ApiQuaternion rotation;
+    MotionKey position, adjustment;
     signed char translation, blend;
     signed char evaluated;
     unsigned char unknown63[0xd];
@@ -59,10 +76,11 @@ struct Model {
     ModelBlend blends[30];
     void *buffers[32];
     signed char bufferCount;
-    unsigned char unknown2f9[0x930 - 0x2f9];
+    unsigned char unknown2f9[0x330 - 0x2f9];
+    ApiMatrix palette[24];
     unsigned char *animation;
     unsigned char unknown934[4];
-    void *unknown938;
+    BoneDescription *skeleton;
     unsigned char unknown93c[4];
     ModelBone bones[35];
     signed char boneCount, ended, loop, unknown1893;
@@ -70,10 +88,12 @@ struct Model {
     float time, speed, baseSpeed;
     short frameCount;
     signed char applyMotion, newMotion, unknown18ac, blending;
-    unsigned char unknown18ae[0x12];
+    unsigned char unknown18ae[2];
+    ApiVector3 rootPosition;
+    float unknown18bc;
     float blendTime;
     signed char blendFrames, blendEnabled;
-    unsigned char unknown18c6[6];
+    short previousMotion, previousFrame, unknown18ca;
     unsigned char *previousBank;
     signed char externalBank;
     unsigned char unknown18d1[3];

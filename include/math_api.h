@@ -43,3 +43,19 @@ ApiVector3 *__stdcall apiTransformCoord(ApiVector3 *out, const ApiVector3 *in, c
 ApiVector4 *__stdcall apiTransform4(ApiVector4 *out, const ApiVector4 *in, const Matrix4 *matrix);
 ApiMatrix *__stdcall apiMultiply(ApiMatrix *out, const ApiMatrix *a, const ApiMatrix *b);
 }
+
+struct ApiQuaternion {
+    ApiQuaternion();
+    float x, y, z, w;
+};
+
+extern "C" {
+ApiQuaternion *__stdcall apiSlerp(ApiQuaternion *out, const ApiQuaternion *from,
+                                  const ApiQuaternion *to, float weight);
+ApiQuaternion *__stdcall apiMultiplyRotation(ApiQuaternion *out, const ApiQuaternion *first,
+                                             const ApiQuaternion *second);
+ApiMatrix *__stdcall apiRotationMatrix(ApiMatrix *out, const ApiQuaternion *rotation);
+ApiQuaternion *apiIdentityRotation(ApiQuaternion *out);
+ApiVector3 *apiInterpolate3(ApiVector3 *out, const ApiVector3 *from,
+                            const ApiVector3 *to, float weight);
+}

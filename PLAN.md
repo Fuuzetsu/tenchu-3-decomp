@@ -456,3 +456,11 @@ directories. Continue with motion selection and model frame updates.
 checks 228,808 code/table bytes, 98,691 data bytes and 17,636,057 BSS
 bytes. The host and disc tests cover playback and the motion headers.
 Continue into bone evaluation and model-specific adjustments.
+
+## Motion keys and bone evaluation
+
+853 reviewed game functions and four generated entries match. The build
+checks 232,725 code/table bytes, 98,699 data bytes, 17,636,225 BSS bytes
+and 252 bytes of generated exception code and metadata. Both playback
+paths now evaluate bones. Follow the two pose adjustments that depend
+on stage collision, then model allocation and actor appearance changes.

@@ -296,6 +296,7 @@ def check_models(disc, sector, entries):
     require(files | variants == set(entries) and len(files) == 149, "Model names")
     require(table[92][1] == "COMON\\MULTI.v2", "Joint motion bank")
     subprocess.run(["bash", "tools/tests/motion.sh"], check=True)
+    keys = 0
     motions = {}
     for name, (offset, length) in entries.items():
         if not name.endswith(".v2"):
@@ -308,16 +309,37 @@ def check_models(disc, sector, entries):
         end = 8 + count * 4
         require(offsets[0] == end, name)
         frames = []
-        for start in offsets:
-            require(end <= start <= length - 16, name)
+        expected = bytearray()
+        for start, limit in zip(offsets, offsets[1:] + (length,)):
+            require(end == start and start + 140 <= limit <= length, name)
             tag, joints, duration, repeat = unpack_from("<4sHH4s", bank, start)
             require(tag == repeat == b"KMTv" and joints == 31 and duration, name)
             frames.append(duration)
-            end = start + 16
+            expected.extend(pack("<H", duration))
+            end = start + 16 + 4 * joints
+            for track in unpack_from("<31I", bank, start + 16):
+                require(track == end and track + 18 <= limit, name)
+                translation, rotation = unpack_from("<BB", bank, track)
+                require(translation <= 1 and rotation <= 1, name)
+                positions = (duration + 1) // 2 if translation else 1
+                rotations = (duration + 1) // 2 if rotation else 1
+                keys += positions + rotations
+                expected.extend(
+                    pack(
+                        "<4I",
+                        track + 2,
+                        track + 2 + 8 * positions,
+                        positions,
+                        rotations,
+                    )
+                )
+                end = track + 2 + 8 * (positions + rotations)
+            require(end <= limit, name)
+        require(0 <= length - end < SECTOR, name)
         result = subprocess.check_output(
             [".build/test-motion", str(length)], input=bank, timeout=20
         )
-        require(result == pack(f"<{count}H", *frames), f"Frame counts in {name}")
+        require(result == expected, f"Motion tracks in {name}")
         motions[name] = frames
 
     # Indices 0 and 1 are the bank tag and count. Each action triplet
@@ -345,8 +367,9 @@ def check_models(disc, sector, entries):
     require(sorted(selected) == list(range(2, 38)), "Joint motion coverage")
     total = sum(map(len, motions.values()))
     require(len(motions) == 69 and total == 1499, "Motion count")
+    require(keys == 1495996, "Motion keys")
     print(
-        f"{len(files)} model paths, {total:,} motion headers and all 36 joint motion indices verified"
+        f"{len(files)} model paths, {total:,} motion headers, {keys:,} keys and all 36 joint motion indices verified"
     )
 
 

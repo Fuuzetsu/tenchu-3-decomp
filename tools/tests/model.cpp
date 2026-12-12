@@ -9,6 +9,7 @@
 unsigned displayFlags;
 ApiVector3::ApiVector3() {}
 ApiMatrix::ApiMatrix() {}
+ApiQuaternion::ApiQuaternion() {}
 
 int main()
 {

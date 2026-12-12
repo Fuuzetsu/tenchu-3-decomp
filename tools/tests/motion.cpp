@@ -13,7 +13,7 @@ Matrix4 identity;
 ApiMatrix modelViewTransform;
 unsigned displayFlags;
 static Matrix4 projection;
-static int evaluations, externalEvaluations, floorTests, adjustments;
+static int evaluations, floorTests, adjustments;
 
 static void initView()
 {
@@ -98,18 +98,50 @@ float modelFloorHeight(const Vec4 *, float offset)
 void adjustSpecialPose(ModelLighting *) { ++adjustments; }
 void adjustModel54Pose(ModelLighting *) { adjustments += 10; }
 
-void Model::evaluateBone(int i)
+// The synthetic skeleton has identity rotations throughout. Verify what
+// reaches the device and let the game position and combine the bones.
+ApiQuaternion::ApiQuaternion() {}
+
+ApiQuaternion *apiIdentityRotation(ApiQuaternion *out)
 {
-    assert(!bones[i].evaluated);
-    bones[i].evaluated = 1;
-    ++evaluations;
+    out->x = out->y = out->z = 0;
+    out->w = 1;
+    return out;
 }
 
-void Model::evaluateExternalBone(int i)
+static void checkIdentity(const ApiQuaternion *q)
 {
-    assert(!bones[i].evaluated);
-    bones[i].evaluated = 1;
-    ++externalEvaluations;
+    assert(q->x == 0 && q->y == 0 && q->z == 0 && std::fabs(q->w - 1.0f) < 0.00001f);
+}
+
+ApiQuaternion *apiSlerp(ApiQuaternion *out, const ApiQuaternion *a, const ApiQuaternion *b, float t)
+{
+    assert(t >= 0 && t <= 1);
+    checkIdentity(a);
+    checkIdentity(b);
+    return apiIdentityRotation(out);
+}
+
+ApiQuaternion *apiMultiplyRotation(ApiQuaternion *out, const ApiQuaternion *a, const ApiQuaternion *b)
+{
+    checkIdentity(a);
+    checkIdentity(b);
+    return apiIdentityRotation(out);
+}
+
+ApiMatrix *apiRotationMatrix(ApiMatrix *out, const ApiQuaternion *rotation)
+{
+    checkIdentity(rotation);
+    ++evaluations;
+    static_cast<Matrix4 &>(*out) = identity;
+    return out;
+}
+
+ApiVector3 *apiInterpolate3(ApiVector3 *out, const ApiVector3 *a, const ApiVector3 *b, float t)
+{
+    assert(t >= 0 && t <= 1);
+    *out = ApiVector3(a->x + t * (b->x - a->x), a->y + t * (b->y - a->y), a->z + t * (b->z - a->z));
+    return out;
 }
 
 static void checkBounds()
@@ -156,15 +188,42 @@ static void checkSkeleton()
 static void checkPlayback()
 {
     // One short motion. The first two words are the tag and count.
-    unsigned bank[] = {0x74544c4d, 1, 12, 0x76544d4b, 31 | (7 << 16), 0x76544d4b, 0};
+    struct TestBank {
+        unsigned tag, count, first;
+        MotionTracks clip;
+        MotionTrack tracks[31];
+    } bank = {};
+    bank.tag = 0x74544c4d;
+    bank.count = 1;
+    bank.first = 12;
+    bank.clip.tag = 0x76544d4b;
+    bank.clip.jointCount = 31;
+    bank.clip.frames = 7;
     Model mesh = {};
+    BoneDescription skeleton[31] = {};
     mesh.boneCount = 31;
+    mesh.skeleton = skeleton;
     mesh.baseSpeed = 0.5f;
     static_cast<Matrix4 &>(mesh.world) = identity;
     for (int i = 0; i < 31; ++i) {
-        mesh.bones[i].transform = identity;
-        mesh.bones[i].transform.rows[3] = {(float)i, (float)i * 2, 3, 1};
+        ModelBone &bone = mesh.bones[i];
+        static_cast<Matrix4 &>(bone.transform) = identity;
+        bone.transform.rows[3] = {(float)i, (float)i * 2, 3, 1};
+        bone.adjustment.w = 30000;
+        bone.blend = 1;
+        skeleton[i].position = ApiVector3((float)i, (float)i * 2, 3);
+        skeleton[i].joint = i;
+        skeleton[i].parent = -1;
+        skeleton[i].paletteIndex = -1;
+        MotionTrack &track = bank.tracks[i];
+        bank.clip.offsets[i] = (unsigned char *)&track - (unsigned char *)&bank;
+        packPosition(&track.position, &skeleton[i].position);
+        ApiQuaternion q;
+        packRotation(&track.rotation, apiIdentityRotation(&q));
     }
+    skeleton[2].parent = 1;
+    skeleton[2].paletteIndex = 0;
+    static_cast<Matrix4 &>(skeleton[2].inverseBind) = identity;
     ModelLighting model = {};
     JointPose joints[34] = {};
     model.instance = &mesh;
@@ -173,10 +232,10 @@ static void checkPlayback()
     model.position = {20, 40, 60, 1};
     model.format = NewModel;
     model.motionFlags = HoldFinalFrame;
-    modelResources[92].animations = (unsigned char *)bank;
+    modelResources[92].animations = (unsigned char *)&bank;
     gameMode = InMission;
     initModelAnimation(&model, 92, 2);
-    assert(model.motion == (unsigned char *)&bank[3] && model.motionData == (unsigned char *)&bank[7]);
+    assert(model.motion == (unsigned char *)&bank.clip && model.motionData == model.motion + 16);
     assert(!evaluations && model.frame == 1 && mesh.frameCount == 7);
     assert(mesh.world.rows[3].y == -40 && mesh.floorHeight == -15);
     assert(!mesh.newMotion && !mesh.motionIndex && mesh.bankId == 92);
@@ -191,6 +250,8 @@ static void checkPlayback()
     assert(advanceModelAnimation(&model) && model.frame == 6 && mesh.ended && !mesh.loops());
     assert(advanceModelAnimation(&model) && (model.motionFlags & ReachedLastFrame));
     assert(floorTests == 8);
+    assert(mesh.rootPosition.y == 2 && mesh.palette[0].rows[3].x == 3);
+    assert(mesh.bones[2].transform.rows[3].y == 6 && joints[2].world.rows[3].y == 34);
 
     model.motionFlags = 0;
     gameFlags = Timing50Hz;
@@ -238,9 +299,27 @@ static void checkPlayback()
     projection = identity;
     gameFlags = 0;
     model.renderFlags = 0;
-    initExternalMotion(&model, (unsigned char *)bank, 2);
-    assert(mesh.externalBank && mesh.externalMotion == (MotionHeader *)&bank[3]);
-    assert(externalEvaluations == 31 && mesh.frameCount == 7);
+    struct ExternalBank {
+        unsigned tag, count, first;
+        MotionHeader clip;
+        MotionKey keys[4][30];
+    } external = {};
+    external.count = 1;
+    external.first = 12;
+    external.clip = bank.clip;
+    for (int i = 0; i < 4; ++i) {
+        for (MotionKey &key : external.keys[i])
+            key.w = -4096;
+        external.keys[i][1].y = (short)((i + 1) * 32);
+    }
+    before = evaluations;
+    setModelBank(&mesh, 92);
+    initExternalMotion(&model, (unsigned char *)&external, 2);
+    assert(mesh.externalBank && mesh.externalMotion == &external.clip);
+    assert(evaluations == before + 31 && mesh.frameCount == 7);
+    assert(mesh.rootPosition.y == -1);
+    advanceModelAnimation(&model);
+    assert(mesh.rootPosition.y == -1.5f);
     initModelAnimation(&model, 92, 2);
     assert(!mesh.externalBank && mesh.animation == modelResources[92].animations);
     initModelAnimation(&model, 92, 1);
@@ -277,6 +356,32 @@ static void readBank(unsigned size)
         assert(header->jointCount == 31 && header->tag == 0x76544d4b);
         short frames = motionFrames(bank.data(), i);
         assert(std::fwrite(&frames, sizeof(frames), 1, stdout) == 1);
+        for (int joint = 0; joint < header->jointCount; ++joint) {
+            const MotionKey *p = positionKeys(bank.data(), i, joint);
+            const MotionKey *r = rotationKeys(bank.data(), i, joint);
+            unsigned samples = (frames + 1) / 2;
+            unsigned positions = hasPositionKeys(bank.data(), i, joint) ? samples : 1;
+            unsigned rotations = hasRotationKeys(bank.data(), i, joint) ? samples : 1;
+            unsigned layout[] = {
+                (unsigned)((const unsigned char *)p - bank.data()),
+                (unsigned)((const unsigned char *)r - bank.data()),
+                positions, rotations
+            };
+            assert(std::fwrite(layout, sizeof(layout), 1, stdout) == 1);
+            for (unsigned k = 0; k < positions; ++k) {
+                ApiVector3 position;
+                MotionKey copy = {};
+                unpackPosition(&position, &p[k]);
+                packPosition(&copy, &position);
+                assert(copy.x == p[k].x && copy.y == p[k].y && copy.z == p[k].z);
+            }
+            for (unsigned k = 0; k < rotations; ++k) {
+                ApiQuaternion q;
+                unpackRotation(&q, &r[k]);
+                float norm = q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w;
+                assert(std::fabs(norm - 1.0f) < 0.001f);
+            }
+        }
     }
 }
 

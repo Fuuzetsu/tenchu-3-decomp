@@ -14,6 +14,7 @@ from xbe import Image, ORIGINAL, ROOT, verify
 BUILD = Path(".build")
 FLAGS = ["/nologo", "/c", "/Od", "/Z7", "/arch:SSE", "/Gy", "/GF", "/Iinclude", "/W3"]
 UNIT_FLAGS = {
+    "model/evaluate.cpp": ["/EHsc"],
     "collision/surface.cpp": ["/GS"],
     "draw/textures.cpp": ["/GS"],
     "system/archive.cpp": ["/GS"],
@@ -136,10 +137,11 @@ def check(selected: str | None = None) -> None:
             raise ValueError(f"No source unit {selected}")
         units = [selected]
     seen = set()
-    functions = code = data = bss = 0
+    functions = code = data = bss = unwind = 0
     errors = 0
     with ThreadPoolExecutor(max_workers=8) as workers:
         for unit, parts in zip(units, workers.map(compile_unit, units)):
+            sections = {p.index: place(unit, p, entries).address for p in parts}
             for part in parts:
                 try:
                     entry = place(unit, part, entries)
@@ -165,7 +167,7 @@ def check(selected: str | None = None) -> None:
                         raise ValueError(
                             f"{entry.symbol}: wrong section {section.name}"
                         )
-                    linked = part.link(va, addresses)
+                    linked = part.link(va, addresses, sections)
                     if not compare(
                         entry, image.read(va, entry.size), linked, bool(selected)
                     ):
@@ -175,7 +177,9 @@ def check(selected: str | None = None) -> None:
                         continue
                     start = image.offset(va, entry.size)
                     rebuilt[start : start + entry.size] = linked
-                    if is_code:
+                    if part.name in (".text$x", ".xdata$x"):
+                        unwind += len(linked)
+                    elif is_code:
                         functions += 1
                         code += len(linked)
                     else:
@@ -200,6 +204,10 @@ def check(selected: str | None = None) -> None:
     print(
         f"{functions} functions, {code} code/table bytes, {data} data bytes, {bss} BSS bytes verified"
     )
+    if unwind:
+        print(
+            f"{unwind} compiler-generated exception code and table bytes verified separately"
+        )
     if not selected:
         print("default.xbe matches exactly with remaining spans preserved")
 

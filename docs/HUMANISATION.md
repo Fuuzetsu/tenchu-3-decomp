@@ -1234,3 +1234,31 @@ test uses fixed bone samples and simple matrix and device stand-ins
 to check visibility, attachment axes, both frame rates, joint slots,
 bounds, pause at the last frame and blend timing. Pose evaluation and
 the two special adjustments remain separate work.
+
+## Motion keys and bone evaluation
+
+Each KMTv header is followed by 31 offsets relative to the bank.
+The first two bytes of a track specify whether the position and
+rotation have multiple samples. A constant component takes a single
+eight-byte key. An animated component has half the frame count rounded
+up. Positions use 32 units per model unit and the quaternion components
+use 30,000 units per one. The external format interleaves 30 keys per
+sample with a different quaternion scale of 4,096 and sign changes.
+
+Both evaluators replace the fixed samples in the host test. Synthetic
+bones exercise parenting, the matrix palette, interpolation, root
+translation and an external motion. Identity rotations keep the device
+stand-ins simple. For the supplied disc an independent reader walks
+all 46,469 tracks to the end of each clip and compares their positions,
+rotation offsets and sample counts to the recovered routines. Across
+1,495,996 keys every position round-trips and every rotation's squared
+length differs from one by less than 0.001. The only trailing bytes
+are the final sector padding of each bank.
+
+The model code uses four function-local static math objects per
+evaluator. With exception handling enabled the compiler emits a guard
+word, four cleanup actions and a handler per routine. The COFF reader
+resolves references to interior labels across sections and checks the
+linker-only SafeSEH record indices. The generated handlers and their
+unwind metadata match 252 bytes separately from source functions. The
+two D3DX interpolation and identity routines remain external.

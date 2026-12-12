@@ -66,6 +66,29 @@ class LinkTest(unittest.TestCase):
                     pack("<I", address),
                 )
 
+    def test_exception_labels(self):
+        unit = "model/evaluate.cpp"
+        entries = read_map(Path("config/symbols.txt"))
+        parts = compile_unit(unit)
+        addresses = {s: p.address for s, p in entries.items()}
+        sections = {p.index: place(unit, p, entries).address for p in parts}
+        cleanup = [p for p in parts if p.name == ".text$x"]
+        self.assertEqual(len(cleanup), 2)
+        for part in cleanup:
+            name = place(unit, part, entries).symbol
+            table = entries[name.replace("__unwind$", "__unwindmap$")]
+            code = part.link(sections[part.index], addresses, sections)
+            self.assertEqual(code[57:61], pack("<I", table.address + 32))
+            info = next(p for p in parts if sections[p.index] == table.address)
+            metadata = info.link(table.address, addresses, sections)
+            for action in range(4):
+                start = action * 8 + 4
+                self.assertEqual(
+                    metadata[start : start + 4],
+                    pack("<I", sections[part.index] + action * 14),
+                )
+        self.assertFalse(any(p.name == ".sxdata" for p in parts))
+
     def test_aligned_frame(self):
         parts = compile_unit("math/matrix.cpp")
         self.assertFalse(any(p.name.startswith(".debug") for p in parts))

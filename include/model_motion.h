@@ -9,10 +9,23 @@ enum MotionFlag {
     SkipJointOneBlend = 0x100, SkipRootBlend = 0x200, NoMotion = 0x80000000
 };
 
+// Two-byte alignment also covers clips starting between word boundaries.
+#pragma pack(push, 2)
 struct MotionHeader {
     unsigned tag;
     short jointCount, frames;
     unsigned unknown08, unknown0c;
+};
+
+struct MotionTracks : MotionHeader {
+    unsigned offsets[31];
+};
+#pragma pack(pop)
+
+struct MotionTrack {
+    unsigned char animatedPosition, animatedRotation;
+    MotionKey position;
+    MotionKey rotation;
 };
 
 struct JointPose {
@@ -21,10 +34,6 @@ struct JointPose {
     union { float weight; unsigned weightBits; };
     union { float step; unsigned stepBits; };
     Matrix4 previous, current, world;
-};
-
-struct BoneDescription {
-    char name[0xe0];
 };
 
 extern signed char boneToJoint[103], jointToBone[50];
@@ -58,3 +67,16 @@ extern ApiMatrix modelViewTransform;
 const MotionHeader *motionHeader(const unsigned char *bank, int index);
 short motionFrames(const unsigned char *bank, int index);
 int boundsOutsideView(const ApiVector3 &minimum, const ApiVector3 &maximum);
+
+const MotionTrack *motionTrack(const unsigned char *bank, int index, int joint);
+int hasPositionKeys(const unsigned char *bank, int index, int joint);
+int hasRotationKeys(const unsigned char *bank, int index, int joint);
+const MotionKey *rotationKeys(const unsigned char *bank, int index, int joint);
+const MotionKey *positionKeys(const unsigned char *bank, int index, int joint);
+int externalKeyIndex(int joint, int position);
+void packRotation(MotionKey *key, const ApiQuaternion *rotation);
+void unpackRotation(ApiQuaternion *rotation, const MotionKey *key);
+void unpackExternalRotation(ApiQuaternion *rotation, const MotionKey *key);
+void packPosition(MotionKey *key, const ApiVector3 *position);
+void unpackPosition(ApiVector3 *position, const MotionKey *key);
+void unpackExternalPosition(ApiVector3 *position, const MotionKey *key);

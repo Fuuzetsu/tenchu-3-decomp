@@ -92,7 +92,7 @@ int updateModelPose(ModelLighting *model)
     Model *mesh = model->instance;
     int total = 1;
     model->motionFlags &= ~BlendComplete;
-    void *vertices = mesh->unknown938;
+    BoneDescription *vertices = mesh->skeleton;
     switch (gameMode) {
     case InMission:
     case 4:

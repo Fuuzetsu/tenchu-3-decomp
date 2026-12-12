@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 from pathlib import Path
-from struct import unpack_from, pack_into
+from struct import iter_unpack, unpack_from, pack_into
 
 
 @dataclass(frozen=True)
@@ -21,7 +21,12 @@ class Contribution:
     symbols: list[Symbol]
     relocations: list[tuple[int, Symbol, int]]
 
-    def link(self, base: int, addresses: dict[str, int]) -> bytes:
+    def link(
+        self,
+        base: int,
+        addresses: dict[str, int],
+        sections: dict[int, int] | None = None,
+    ) -> bytes:
         out = bytearray(self.data)
         for off, symbol, kind in self.relocations:
             if off + 4 > len(out):
@@ -30,6 +35,10 @@ class Contribution:
             # contribution. Other symbols require a declared virtual address.
             if symbol.section == self.index:
                 target = base + symbol.value
+            elif sections and symbol.section in sections:
+                # The compiler can reference an interior label in a different
+                # section of this object, such as an unwind action or handler.
+                target = sections[symbol.section] + symbol.value
             elif symbol.section == -1:
                 target = symbol.value
             elif symbol.name in addresses:
@@ -78,10 +87,37 @@ def read_object(path: Path, unit: str = "") -> list[Contribution]:
         payload = b"" if bss else data[offset : offset + size]
         if not bss and (not offset or len(payload) != size):
             raise ValueError(f"{path}: truncated {name}")
+        if name == ".sxdata":
+            # The SafeSEH directive lists COFF symbol numbers for the linker.
+            # The Xbox image contains the handlers but no such symbol table.
+            for (number,) in iter_unpack("<I", payload):
+                if number not in symbols or not symbols[number].name.startswith(
+                    "__ehhandler$"
+                ):
+                    raise ValueError(f"{path}: unknown SafeSEH handler {number}")
+            continue
         refs = []
         for j in range(nrel):
             pos, index, kind = unpack_from("<IIH", data, relocs + 10 * j)
             refs.append((pos, symbols[index], kind))
         owners = [s for s in symbols.values() if s.section == i and s.name != name]
         result.append(Contribution(i, name, size, payload, owners, refs))
+    # Anonymous $L and $T label numbers change with header edits. Identify
+    # the pair of compiler-generated contributions by the owning function.
+    by_index = {p.index: p for p in result}
+    for code in result:
+        if code.name != ".text$x":
+            continue
+        handlers = [s.name for s in code.symbols if s.name.startswith("__ehhandler$")]
+        metadata = {
+            s.section
+            for _, s, _ in code.relocations
+            if s.section in by_index and by_index[s.section].name == ".xdata$x"
+        }
+        if len(handlers) != 1 or len(metadata) != 1:
+            raise ValueError(f"{path}: unrecognized exception contributions")
+        owner = handlers[0].removeprefix("__ehhandler$")
+        table = by_index[metadata.pop()]
+        code.symbols.insert(0, Symbol("__unwind$" + owner, 0, code.index))
+        table.symbols.insert(0, Symbol("__unwindmap$" + owner, 0, table.index))
     return result
