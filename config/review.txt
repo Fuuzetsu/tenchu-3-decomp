@@ -55,6 +55,7 @@
 00048680 000486a0 library D3D vertex shader constant inlines
 000486f0 000486f0 reviewed Model lighting, detail and occlusion queries
 00048710 00048ba0 reviewed Actor mesh and shadow passes
+000490b0 000495e0 reviewed Cloth movement, lighting and camouflage
 00049ba0 00049bc0 reviewed Model instances and cloth
 00049cf0 00049cf0 reviewed Actor mesh and shadow passes
 00049ec0 00049ec0 reviewed Motion banks, pose updates and visibility
@@ -80,7 +81,15 @@
 000511f0 000511f0 reviewed Model instances and cloth
 00051250 00051250 reviewed Model mesh and texture uploads
 00051410 00051980 reviewed Model instances and cloth
+00051a60 00051a60 reviewed Cloth movement, lighting and camouflage
+00051b60 00051b60 library D3DX three-vector subtraction assignment inline
+00051bc0 00051f50 reviewed Cloth movement, lighting and camouflage
 000522d0 000522d0 library D3DX three-vector subtraction inline
+00052330 00052330 reviewed Cloth movement, lighting and camouflage
+00052ab0 00052ab0 library D3DX three-vector cross product inline
+00052b50 00052b50 reviewed Cloth movement, lighting and camouflage
+00053030 00053030 library D3DX three-vector dot product inline
+00053060 000536a0 reviewed Cloth movement, lighting and camouflage
 00053d00 00053dc0 reviewed Model lighting, detail and occlusion queries
 00053f50 00053f50 reviewed Model instances and cloth
 00053f70 00054010 reviewed Motion banks, pose updates and visibility

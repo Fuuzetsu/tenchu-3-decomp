@@ -1509,3 +1509,32 @@ selection uses clip numbers two above the motion index. The tests
 exercise frames 53 and 54 for clips 40 through 68 across eleven banks,
 and verify that hosts and offline play keep their existing selection.
 The device tests record API arguments and use synthetic transforms.
+
+## Cloth movement, lighting and camouflage
+
+Each free point stores velocity. A pin uses the same three floats for
+its rest position. The next three floats hold a normal. On disc all
+56 attachments have eight rows, three to five columns and a pinned
+top row. The disc check confirms all 1,768 initial values, the 221 pins,
+triangle indices and 8,044 directed links against their rest lengths.
+The visited byte is initially 0xff, so the first tension pass stops
+early. Integration clears it for the following tick.
+
+The model updates attachments relative to the palette, subtracts
+motion before damping and tests the floor one unit above the supplied
+height. A stretched edge applies half the excess to each free endpoint.
+Ordinary grid constraints pull points back toward pins in their own
+column. The two camouflage grids use every pin and apply the correction
+to velocity. The retail grid normal code tests the signed remainder of
+i minus one. At the first vertex this can use the preceding 24 bytes as
+a neighbor. The host tests use a triangle for the full step, exercise
+both grid constraints separately and hold the camouflage simulation
+paused while testing the projected coordinates.
+
+For garment rendering only the first two lights contribute to the
+diffuse sum. The second draw reverses the normals and culling, then
+restores the normals. Camouflage anchors the shared grids to bones
+7 and 13, calls the regular model draw and samples a rectangle of the
+captured frame. Its two opposite corners are clamped after projection.
+Local split screen halves the width and adds a horizontal offset for
+the second view. A connected session takes the full-width path.

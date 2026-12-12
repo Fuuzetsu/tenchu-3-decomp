@@ -277,8 +277,8 @@ int main(int argc, char **argv)
         emit(part->indices, sizeof(part->indices));
         emitInt(part->vertexCount);
         emitInt(part->indexCount);
-        emit(&part->unknown3208, 4);
-        emit(&part->unknown320c, 4);
+        emit(&part->damping, 4);
+        emit(&part->gravity, 4);
         emitInt(part->paletteSlot);
         emitInt(part->rows);
         emitInt(part->columns);

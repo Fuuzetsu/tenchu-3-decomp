@@ -1,6 +1,7 @@
 """Compare the game's S4 uploads and joint bindings with the on-disc records."""
 
 from collections import Counter
+from math import dist
 from struct import iter_unpack, pack, unpack_from
 import subprocess
 
@@ -135,6 +136,39 @@ class MeshReader:
                 and cols < 128,
                 "cloth",
             )
+            self.require(vertices == rows * cols and cols >= 2, "cloth grid")
+            self.require(
+                indices == 6 * (rows - 1) * (cols - 1)
+                and max(unpack_from(f"<{indices}H", raw, 0x2C00)) < vertices,
+                "cloth indices",
+            )
+            xyz = [unpack_from("<3f", raw, i * 24) for i in range(vertices)]
+            self.counts["cloth_points"] += vertices
+            for vertex in range(vertices):
+                offset = 0xC00 + vertex * 64
+                pin, visited = unpack_from("<BB", raw, offset + 60)
+                self.require(pin == (vertex < cols) and visited == 255, "cloth flags")
+                self.counts["pins"] += pin
+                self.require(
+                    unpack_from("<3f", raw, offset)
+                    == (xyz[vertex] if pin else (0, 0, 0)),
+                    "cloth anchor or velocity",
+                )
+                self.require(
+                    unpack_from("<3f", raw, offset + 12) == (0, 0, 0), "cloth normal"
+                )
+                lengths = unpack_from("<6f", raw, offset + 24)
+                neighbors = unpack_from("<6H", raw, offset + 48)
+                for neighbor, length in zip(neighbors, lengths):
+                    if neighbor == 0xFFFF:
+                        continue
+                    self.require(
+                        neighbor < vertices
+                        and length > 0
+                        and abs(dist(xyz[vertex], xyz[neighbor]) - length) < 0.0001,
+                        "cloth link",
+                    )
+                    self.counts["cloth_links"] += 1
             out.extend(raw)
             out.extend(pack("<I", vertices == rows * cols))
         return out

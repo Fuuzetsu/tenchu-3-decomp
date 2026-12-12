@@ -24,8 +24,8 @@ void Model::setCloth(int enabled)
             clothEnabled = enabled;
             if (enabled)
                 activeCloth[i].owner = this;
-            activeCloth[i].unknown3208 = (float)(rand() % 100) / 1000.0f + 0.6f;
-            activeCloth[i].unknown320c = (float)(rand() % 1000) / 1000.0f + 0.5f;
+            activeCloth[i].damping = (float)(rand() % 100) / 1000.0f + 0.6f;
+            activeCloth[i].gravity = (float)(rand() % 1000) / 1000.0f + 0.5f;
             return;
         }
     }
@@ -34,8 +34,8 @@ void Model::setCloth(int enabled)
 void ModelAttachment::init(void *graphicsDevice)
 {
     device = graphicsDevice;
-    unknown3208 = 0.5f;
-    unknown320c = 0.5f;
+    damping = 0.5f;
+    gravity = 0.5f;
     unknown321c = 0.5f;
     buildLinks();
 }
@@ -64,9 +64,9 @@ void ModelAttachment::makeGrid(int cols, int lines, float dx, float dy)
     vertices[cols - 1].pinned = 1;
     for (row = 0; row < vertexCount; ++row) {
         if (vertices[row].pinned) {
-            vertices[row].position.x = mesh[row].x;
-            vertices[row].position.y = mesh[row].y;
-            vertices[row].position.z = mesh[row].z;
+            vertices[row].velocityOrPin.x = mesh[row].x;
+            vertices[row].velocityOrPin.y = mesh[row].y;
+            vertices[row].velocityOrPin.z = mesh[row].z;
         }
     }
 }
@@ -95,7 +95,7 @@ void ModelAttachment::buildLinks()
     float edgeLength[9];
     for (current = 0; current < vertexCount; ++current) {
         for (neighbor = 0; neighbor < 6; ++neighbor)
-            vertices[current].neighbors[neighbor] = -1;
+            vertices[current].neighbors[neighbor] = 0xffff;
         for (neighbor = 0; neighbor < 9; ++neighbor)
             ids[neighbor] = -1;
 

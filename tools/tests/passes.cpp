@@ -3,6 +3,7 @@
 #include "model_pool.h"
 #include "model_render.h"
 #include "screen_capture.h"
+#include "screen.h"
 #include "test_view.h"
 #include <cmath>
 #include <cstring>
@@ -10,9 +11,10 @@
 
 Light lights[LightCount];
 int dynamicLightCount, onlineEnabled, sessionConnected, sessionHost;
-static unsigned attachmentDraws;
+unsigned demoFlags;
+static std::vector<int> views;
+void setModelViewport(int view) { views.push_back(view); }
 int Model::releaseAttachments() { return 0; }
-void Model::drawAttachments() { ++attachmentDraws; }
 
 ApiQuaternion::ApiQuaternion() {}
 ApiVector4::ApiVector4(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
@@ -22,6 +24,36 @@ ApiVector3 &ApiVector3::operator+=(const ApiVector3 &v)
     y += v.y;
     z += v.z;
     return *this;
+}
+ApiVector3 &ApiVector3::operator-=(const ApiVector3 &v)
+{
+    x -= v.x;
+    y -= v.y;
+    z -= v.z;
+    return *this;
+}
+ApiVector3 ApiVector3::operator-(const ApiVector3 &v) const { return {x-v.x, y-v.y, z-v.z}; }
+ApiVector3 &ApiVector3::operator*=(float f)
+{
+    x *= f;
+    y *= f;
+    z *= f;
+    return *this;
+}
+float apiDot3(const ApiVector3 *a, const ApiVector3 *b)
+{
+    return a->x*b->x + a->y*b->y + a->z*b->z;
+}
+ApiVector3 *apiCross3(ApiVector3 *out, const ApiVector3 *a, const ApiVector3 *b)
+{
+    *out = ApiVector3(a->y*b->z - a->z*b->y, a->z*b->x - a->x*b->z, a->x*b->y - a->y*b->x);
+    return out;
+}
+ApiVector3 *apiNormalize3(ApiVector3 *out, const ApiVector3 *v)
+{
+    float length = apiLength3(v);
+    *out = *v * (length ? 1.0f / length : 0.0f);
+    return out;
 }
 ApiVector3 &ApiVector3::operator/=(float d)
 {
@@ -92,6 +124,28 @@ int DrawIndexedPrimitive(unsigned type, unsigned, unsigned count, unsigned, unsi
                       states[AlphaBlendEnable], states[SourceBlend], states[DestinationBlend],
                       states[CullMode], states[StencilPass], states[AlphaReference],
                       stages[AddressU], texture, streams[0], streams[2]});
+    return 0;
+}
+struct ClothPass {
+    unsigned cull, firstColor;
+    Texture *texture;
+    ClothVertex first, last;
+};
+static std::vector<ClothPass> clothPasses;
+int DrawIndexedPrimitiveUP(unsigned type, unsigned min, unsigned count, unsigned primitives,
+                           const void *indices, unsigned format, const void *vertices, unsigned stride)
+{
+    assert(type == TriangleList && !min && format == Index16 && stride == sizeof(ClothVertex));
+    assert(shader == WorldTextureFormat && states[DepthEnable] && states[DepthWriteEnable]);
+    auto *points = static_cast<const ClothVertex *>(vertices);
+    for (unsigned i = 0; i < primitives * 3; ++i)
+        assert(static_cast<const unsigned short *>(indices)[i] < count);
+    if (texture == captureTexture) {
+        assert(!states[AlphaBlendEnable] && !states[AlphaTestEnable] && stages[AddressU] == Clamp);
+    } else {
+        assert(states[AlphaBlendEnable] && states[AlphaTestEnable]);
+    }
+    clothPasses.push_back({states[CullMode], points[0].color, texture, points[0], points[count-1]});
     return 0;
 }
 int DrawPrimitiveUP(unsigned type, unsigned count, const void *vertices, unsigned stride)
@@ -170,6 +224,129 @@ static void checkLights(Model &model)
     assert(shadowDirection.x == 0.5f && shadowDirection.y == -0.75f && shadowDirection.z == -0.75f);
 }
 
+static void checkCloth()
+{
+    // A triangle with a pinned vertex and one edge stretched two units.
+    ModelAttachment part;
+    part.vertexCount = part.indexCount = 3;
+    part.indices[1] = 1;
+    part.indices[2] = 2;
+    part.mesh[1].x = 2;
+    part.mesh[2].y = 2;
+    part.vertices[0].pinned = 1;
+    part.init(&part);
+    part.mesh[1].x = 4;
+    part.vertices[0].neighbors[1] = part.vertices[1].neighbors[1] = 0xffff;
+    part.vertices[2].neighbors[0] = part.vertices[2].neighbors[1] = 0xffff;
+    part.applyTension();
+    assert(part.vertices[1].velocityOrPin.x == -1 && part.pinCount == 1);
+    assert(part.vertices[0].velocityOrPin.x == 0 && part.vertices[1].visited);
+    part.setFloor(-5);
+    part.integrate();
+    assert(part.mesh[1].x == 3 && !part.vertices[1].visited);
+    part.setFloor(10);
+    part.integrate();
+    assert(part.mesh[1].y == 11 && part.mesh[0].y == 0);
+    part.mesh[1].y = 0;
+    part.mesh[2].y = 2;
+    part.vertices[1].velocityOrPin.x = 0;
+    part.pinCount = 0;
+    part.buildLinks();
+    part.updateNormals();
+    assert(part.vertices[0].normal.z == -1);
+
+    Model actor;
+    actor.attachmentCount = 1;
+    actor.attachments[0] = &part;
+    apiIdentity(&actor.palette[0]);
+    apiIdentity(&actor.world);
+    actor.world.rows[3].x = 10;
+    actor.world.rows[3].y = 20;
+    actor.floorHeight = 0;
+    actor.updateAttachments();
+    assert(part.gravity == 1.5f && part.damping == 0.7f && part.floorY == -20);
+    assert(part.mesh[0].y == 0 && part.mesh[1].y == -1.05f && part.mesh[2].y == 2.0f - 1.05f);
+    assert(part.transform.rows[3].x == 10 && part.movement.x == 0);
+    actor.palette[0].rows[3].x = 5;
+    part.movePins(&actor.palette[0]);
+    assert(part.mesh[0].x == 5 && part.movement.x == 5);
+    actor.world.rows[3].x = 35;
+    part.moveWorld(&actor.world);
+    assert(part.movement.x == 30);
+    actor.world.rows[3].x = 36;
+    part.moveWorld(&actor.world);
+    assert(part.movement.x == 0);
+    actor.palette[0].rows[3].x = 106;
+    part.movePins(&actor.palette[0]);
+    assert(part.mesh[0].x == 106 && part.mesh[1].x == 2 - 101);
+
+    ModelAttachment grid;
+    grid.makeGrid(2, 2, 3, 4);
+    grid.mesh[2].y = -6;
+    grid.constrainGrid();
+    assert(grid.mesh[2].y == -4 && grid.pinCount == 2);
+    grid.softPins = 1;
+    grid.mesh[2].y = -6;
+    grid.constrainGrid();
+    assert(grid.mesh[2].y == -6 && grid.vertices[2].velocityOrPin.y > 0.5f);
+
+    ModelGroup group = {};
+    actor.groups = &group;
+    group.materialCount = actor.groupCount = 1;
+    std::strcpy(group.materials[0].name, "Cloth");
+    group.textures[0][0] = reinterpret_cast<Texture *>(&group);
+    part.mesh[0].x = 0;
+    part.vertices[0].normal = ApiVector3(0, 0, 1);
+    actorLights.positions[0] = ApiVector4(0, 0, -5, 10);
+    actorLights.positions[1] = ApiVector4(0, 0, 5, 10);
+    actorLights.positions[2] = ApiVector4(0, 0, -5, 10);
+    actorLights.ambient = {0, 0, 0, 1};
+    actorLights.colors[0] = {8, 4, 0, 1};
+    actorLights.colors[1] = {0, 1, 0, 1};
+    actorLights.colors[2] = {0, 0, 4, 1};
+    demoFlags = 1;
+    actor.drawAttachments();
+    assert(clothPasses.empty());
+    demoFlags = 0;
+    actor.drawAttachments();
+    assert(clothPasses.size() == 2 && clothPasses[0].texture == group.textures[0][0]);
+    assert(clothPasses[0].cull == CullCounterClockwise && clothPasses[0].firstColor == 0xffff7f00);
+    assert(clothPasses[1].cull == CullClockwise && clothPasses[1].firstColor == 0xff003f00);
+    assert(part.vertices[0].normal.z == 1);
+}
+
+static void checkCapture()
+{
+    // Hold the simulation still while checking the two projected corners.
+    Model actor;
+    actor.setCloth(1);
+    ModelAttachment &cloth = activeCloth[0];
+    cloth.makeGrid(10, 12, 11, 15);
+    cloth.init(&actor);
+    apiIdentity(&actor.world);
+    apiIdentity(&actor.bones[7].transform);
+    apiIdentity(&actor.bones[13].transform);
+    actor.bones[7].transform.rows[3].x = 0.5f;
+    actor.bones[13].transform.rows[3].x = -0.5f;
+    actor.bones[13].transform.rows[3].y = -24.5f;
+    gameFlags = GamePaused | SplitScreen;
+    clothPasses.clear();
+    drawCamouflageCloth();
+    assert((views == std::vector<int>{0, -1, 1, -1}));
+    assert(clothPasses.size() == 2 && clothPasses[0].texture == captureTexture);
+    assert(cloth.mesh[0].x == -0.5f && cloth.mesh[9].x == 0.5f && cloth.mesh[0].z == -10);
+    assert(clothPasses[0].first.u == 80 && clothPasses[0].first.v == 120);
+    assert(clothPasses[0].last.u == 320 && clothPasses[0].last.v == 480);
+    assert(clothPasses[1].first.u == 400 && clothPasses[1].last.u == 640);
+    assert(stages[AddressU] == Wrap && !texture);
+    sessionConnected = 1;
+    views.clear();
+    drawCamouflageCloth();
+    assert(views.empty() && clothPasses.size() == 3);
+    assert(clothPasses.back().first.u == 160 && clothPasses.back().last.u == 640);
+    actor.setCloth(0);
+}
+
 int main()
 {
     initView();
@@ -179,7 +356,7 @@ int main()
     mesh.world.rows[3] = {10, 20, 100, 1};
     checkLights(mesh);
     mesh.drawMesh();
-    assert(!attachmentDraws && passes.empty());
+    assert(passes.empty());
     actorShader = 1;
     poseShader = 2;
     distantShader = 3;
@@ -210,7 +387,7 @@ int main()
     body.materials[2].hidden = 1;
     body.textures[0][0] = reinterpret_cast<Texture *>(&body);
     mesh.drawMesh();
-    assert(attachmentDraws == 1 && mesh.visible && passes.size() == 1);
+    assert(mesh.visible && passes.size() == 1);
     assert(passes[0].shader == actorShader && !passes[0].blend && passes[0].depth);
     assert(passes[0].texture == body.textures[0][0] && passes[0].alpha == 127);
     assert(states[AlphaReference] == 23 && states[CullMode] == CullClockwise);
@@ -288,4 +465,6 @@ int main()
     assert(lines.size() == 8 && lines[0].end.x == 0);
     assert(lines[4].start.x == 3 && lines[4].end.x == 1);
     assert(lines[5].end.x == 8 && lines[6].end.y == 5 && lines[7].end.z == 5);
+    checkCloth();
+    checkCapture();
 }

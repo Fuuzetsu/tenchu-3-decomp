@@ -531,3 +531,11 @@ and attachment simulation.
 checks 278,905 code/table bytes, 101,290 data bytes, 19,696,049 BSS bytes
 and 320 bytes of exception code and metadata. Follow the attachment
 update, cloth solver, two-sided draws and stage rendering.
+
+## Cloth movement, lighting and camouflage
+
+1,011 reviewed game functions and 29 generated entries match. The build
+checks 290,028 code/table bytes, 101,302 data bytes, 19,696,049 BSS bytes
+and 320 bytes of exception code and metadata. Disc checks cover all
+56 cloth grids. Continue with stage draw passes and the remaining
+model resource helpers.

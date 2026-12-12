@@ -366,6 +366,9 @@ def check_models(disc, sector, entries):
             draws=9288,
             bones=2542,
             attachments=56,
+            cloth_points=1768,
+            pins=221,
+            cloth_links=8044,
             textures=268,
         ),
         "Mesh totals",
@@ -373,6 +376,11 @@ def check_models(disc, sector, entries):
     print(
         f"{geometry['meshes']} meshes, {geometry['vertices']:,} vertices, "
         f"{geometry['indices']:,} indices, {geometry['textures']} textures and {geometry['draws']:,} test draws verified"
+    )
+
+    print(
+        f"{geometry['attachments']} cloth grids, {geometry['cloth_points']:,} vertices, "
+        f"{geometry['pins']} pins and {geometry['cloth_links']:,} rest lengths verified"
     )
 
     # Indices 0 and 1 are the bank tag and count. Each action triplet

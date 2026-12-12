@@ -9,11 +9,12 @@ struct ClothVertex {
 };
 
 struct AttachmentVertex {
-    ApiVector3 position, velocity;
+    // Pinned vertices keep the original local position in the velocity slot.
+    ApiVector3 velocityOrPin, normal;
     float restLength[6];
-    short neighbors[6];
-    signed char pinned;
-    unsigned char unknown3d[3];
+    unsigned short neighbors[6];
+    signed char pinned, visited;
+    unsigned char unknown3e[2];
 };
 
 struct ModelAttachment {
@@ -21,17 +22,18 @@ struct ModelAttachment {
     AttachmentVertex vertices[128];
     unsigned short indices[768];
     int vertexCount, indexCount;
-    float unknown3208, unknown320c;
+    float damping, gravity;
     int paletteSlot;
-    unsigned char unknown3214[8];
+    float unknown3214, floorY;
     float unknown321c;
     signed char grid, pinCount, columns, rows;
     float widthStep, heightStep;
     void *device;
-    ApiVector3 start, end;
+    ApiVector3 movement, previousAnchor;
     unsigned char unknown3248[8];
     ApiMatrix transform;
-    unsigned char unknown3290[4];
+    signed char softPins, viewCount, rightView;
+    unsigned char unknown3293;
     Model *owner;
     unsigned char unknown3298[0x28];
 
@@ -40,12 +42,28 @@ struct ModelAttachment {
     void makeGrid(int cols, int rows, float dx, float dy);
     void init(void *graphicsDevice);
     void buildLinks();
+    void step();
+    void integrate();
+    void applyTension();
+    void constrainGrid();
+    void updateNormals();
+    void setFloor(float height);
+    void movePins(const ApiMatrix *palette);
+    void shift(const ApiVector3 *translation);
+    void moveWorld(const ApiMatrix *world);
+    void setCorners(const ApiVector3 *left, const ApiVector3 *right);
+    void shade(const Vec4 *ambient, const Vec4 *color0, const ApiVector4 *pos0,
+               const Vec4 *color1, const ApiVector4 *pos1, const Vec4 *color2, const ApiVector4 *pos2);
+    void drawCapture();
+    void flipNormals();
+    void draw();
     void addWind(const ApiVector3 &wind);
     int load(void *device, const unsigned char *data);
 };
 
 extern ModelAttachment activeCloth[2];
 void clearActiveAttachments();
+void drawCamouflageCloth();
 int makeClothIndices(unsigned short *out, int rows, int columns);
 
 struct ModelPool {

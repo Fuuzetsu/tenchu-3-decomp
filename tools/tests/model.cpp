@@ -252,7 +252,7 @@ static void testCloth()
     int links = 0;
     for (int i = 0; i < cloth.vertexCount; ++i) {
         const AttachmentVertex &v = cloth.vertices[i];
-        for (int j = 0; j < 6 && v.neighbors[j] >= 0; ++j) {
+        for (int j = 0; j < 6 && v.neighbors[j] != 0xffff; ++j) {
             int neighbor = v.neighbors[j];
             assert(neighbor < cloth.vertexCount && neighbor != i);
             assert(j == 0 || v.restLength[j-1] <= v.restLength[j]);

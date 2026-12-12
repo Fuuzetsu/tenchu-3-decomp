@@ -57,9 +57,9 @@ int ModelAttachment::load(void *device, const unsigned char *data)
     offset += 4;
     indexCount = *(int *)(data + offset);
     offset += 4;
-    unknown3208 = *(float *)(data + offset);
+    damping = *(float *)(data + offset);
     offset += 4;
-    unknown320c = *(float *)(data + offset);
+    gravity = *(float *)(data + offset);
     offset += 4;
     paletteSlot = *(int *)(data + offset);
     offset += 4;

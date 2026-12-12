@@ -14,7 +14,7 @@ void Model::setBlendMode(signed char mode)
 
 void ModelAttachment::addWind(const ApiVector3 &wind)
 {
-    start += wind;
+    movement += wind;
 }
 
 void renderActorModel(ModelLighting *model, int mode)
