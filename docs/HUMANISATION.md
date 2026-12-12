@@ -705,3 +705,25 @@ The purpose of the unused local 262 and the first tick argument is
 uncertain. Modes 12 and 13 resist both change and swap. The direct
 setter guards only mode 13. The host test checks the counters, reset
 and a round trip through the item screen.
+
+## Font pages and text layout
+
+Reviewed 24 functions and the two 192-entry spacing tables. The debug
+font uses 8 by 16 texel cells. Ordinary Latin text uses 16 by 32 cells.
+Both Latin paths share the same line break logic. A bar advances the
+line by glyph 1's width and backs up by glyph 32's width before drawing
+a space. The space then advances by glyph 0's width. The two widths can
+differ, so the next line can start to the left of the first one.
+
+The Japanese path reads 16-bit indices until 0xffff. Indices below 190
+use 24 by 24 texel cells starting at row 48 of page 17. Later indices
+start at the top of page 124. All four glyph routines add 12 to the
+page number for texture selection. The fixed-point Latin path resets
+page 1 to zero for Japanese. Other pages are left alone. The color
+wrappers restore the default color, even if the caller had set a
+different one.
+
+The host test captures submitted vertices. It checks both sides of
+the Japanese page boundary, the empty-string case, language rejection,
+the shifted start of the second Latin line, pixel spacing, color channel
+order and fixed-width debug text. The renderer is simulated.

@@ -284,3 +284,9 @@ debug font, pause menu and skill menu calls out of 0x2515e0.
 461 reviewed game functions and four generated entries match. The build
 checks 92,845 code/table bytes, 77,515 data bytes and 17,072,469 BSS bytes.
 Follow both font paths at 0xbf510 and the skill-menu strings at 0x2a4010.
+
+## Font pages and text layout
+
+485 reviewed game functions and four generated entries match. The build
+checks 98,458 code/table bytes, 77,955 data bytes and 17,072,483 BSS bytes.
+Use the recovered colored text functions for the pause and ability menus.

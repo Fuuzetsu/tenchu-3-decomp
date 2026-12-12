@@ -11,6 +11,10 @@ case "${1:-}" in
     g++ -O2 -std=c++17 -Iinclude -D__stdcall= '-D__declspec(x)=' tools/tests/input.cpp \
         src/system/{controller,game_state,input,input_state,input_codes,poll_input}.cpp -o .build/test-input
     .build/test-input
+    g++ -O2 -std=c++17 -ffunction-sections -Wl,--gc-sections -Iinclude -fno-builtin \
+        -D__stdcall= "-D__declspec(x)=" tools/tests/text.cpp src/math/projection.cpp \
+        src/draw/{debug_text,text,color}.cpp -o .build/test-text
+    .build/test-text
     ruff check tools
     ruff format --check tools
     ;;
