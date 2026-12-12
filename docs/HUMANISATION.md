@@ -133,3 +133,31 @@ and the pointers to active mission, trigger list and area maps.
   that order. Positions are copied in 16-byte units and matrices in
   64-byte units through the game's two wrappers around external memcpy.
   Actor and Mission describe only the fields reached so far.
+
+## Stage lighting
+
+Reviewed 13 functions in the light and area setup paths, all 35 stage
+presets, 124 light arrays with 1,470 entries, 14 ambient colors and
+two volume presets. Their disjoint definitions cover 0x4a9640 through
+0x4b52e3 continuously. The reset vectors follow them.
+
+* A preset occupies 28 bytes. Its pointers, two counts, three ambient
+  components and the special ambient slot for stage 16 are read by
+  0x212080. Stages 20 through 25 share arrays with stages 10 through
+  15. The volume pointer of stages 0, 16 and 28 is valid despite a zero
+  count. Only stage 4 loads a volume in this path.
+* A source light is 32 bytes. Position and color are copied as vectors
+  and both W components are then replaced. Only the low byte of the
+  flags becomes the light type. Area changes load additional groups into
+  slots starting at 4, clearing through slot 25. Array boundaries use
+  the immediate references and group list pointers. The list entry at
+  0x4bbd78 counts 30 lights from 0x4ad650, reaching 0x4ad9f0, which is
+  also the beginning of the next group. Two stage 17 groups have 22
+  records apiece and counts of 21. The additional records are retained.
+* There are 64 live slots. Dynamic allocation starts at 48 and rejects
+  only counts greater than 16. The original can write past the array.
+  The reset does not initialize every field. The dynamic clear touches
+  only the enable words and dynamic count.
+* The pinned compiler's selectany attribute gives each named global an
+  independent COFF section. Every section is linked and checked, including
+  pointer relocations in the stage table. The macro has no code effect.

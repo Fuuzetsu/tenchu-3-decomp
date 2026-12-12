@@ -1,0 +1,69 @@
+#pragma once
+
+#include "game_math.h"
+
+enum {
+    LightCount = 64,
+    FirstDynamicLight = 48,
+    DynamicLightCount = 16,
+    FirstAreaLight = 4,
+    AreaLightEnd = 26,
+    VolumeCount = 32
+};
+
+// The on-disc form packs radius and control bytes in the two W components.
+struct LightPreset {
+    float x, y, z, radius;
+    float red, green, blue;
+    unsigned char enabled, mode;
+    unsigned short flags;
+};
+
+struct VolumePreset {
+    float x, y, z;
+    float radius, minY;
+    unsigned mask;
+};
+
+struct StageLighting {
+    Vec4 ambient;
+    LightPreset *lights;
+    VolumePreset *volumes;
+    unsigned short lightCount, volumeCount;
+};
+
+struct Light {
+    Vec4 position, color;
+    float radius;
+    int enabled, type;
+    unsigned flags;
+};
+
+struct LightVolume {
+    Vec4 position;
+    float radius, minY;
+    unsigned mask;
+    int radiusSquared;
+};
+
+extern StageLighting stageLighting[35];
+extern Light lights[LightCount];
+extern Vec4 ambientColors[LightCount];
+extern LightVolume lightVolumes[VolumeCount];
+extern int dynamicLightCount;
+extern int lightUpdate, volumeUpdate;
+
+void resetLights();
+int loadLightVolume(int index, const VolumePreset *volume);
+int inLightVolume(const Vec4 *point);
+void loadStageLighting(int stage);
+int loadLight(int index, const LightPreset *source);
+void clearDynamicLights();
+int addDynamicLight(const Vec4 *position, const Vec4 *color, float radius, int enabled, unsigned flags);
+int setLight(int index, const Vec4 *position, const Vec4 *color, float radius, int enabled, unsigned flags);
+int setLightColor(int index, const Vec4 *color);
+int enableLight(int index, int enabled);
+int setAmbientColor(int index, const Vec4 *color);
+void loadAreaLights(const LightPreset *source, int *index, int count);
+void disableRemainingLights(int *index);
+void clearAreaLights();

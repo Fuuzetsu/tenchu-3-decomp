@@ -106,3 +106,12 @@ Map slots, player position and trigger definitions connect the item actions
 to stage events. The header describes only the known prefixes of the player
 and mission objects. Continue into stage setup and event dispatch. The
 0x217860 group updates a table of 26 entries via 0x2121b0 and 0x212490.
+
+## Stage lighting
+
+101 reviewed game functions and one generated initializer match. The
+build checks 22,253 code/table bytes, 49,136 data bytes and 156,877 BSS
+bytes. The lighting presets alone cover 48,292 bytes. The volume query,
+stage-dependent light choice and nearest two lights remain at 0x211e50,
+0x211f30 and 0x212520. They call the shared four-component vector math
+routines. Continue with these and the lighting group dispatchers.
