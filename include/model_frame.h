@@ -78,7 +78,7 @@ extern int modelHighlight, highlightLevel;
 extern ModelLighting *remoteEffectModels[32];
 extern int remoteEffectIds[32], remoteEffectCount;
 
-void initStageDraw(StageDrawNode *node, StageMesh *mesh);
+void initStageDraw(StageDrawNode *node, StageMesh *mesh, int alternate);
 void drawStageMesh(ModelDrawNode *node, int mode);
 void drawModelAxes(ModelLighting *model, int mode);
 void setModelHighlight(int level, int red, int green, int blue, int alpha);

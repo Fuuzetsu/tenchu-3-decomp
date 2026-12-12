@@ -38,7 +38,8 @@ void DeferredStageDraws::draw()
     count = 0;
 }
 
-void initStageDraw(StageDrawNode *node, StageMesh *mesh)
+// All six callers pass a third argument. This build ignores it.
+void initStageDraw(StageDrawNode *node, StageMesh *mesh, int alternate)
 {
     node->unknown710 = 0;
     node->unknown708 = 0;

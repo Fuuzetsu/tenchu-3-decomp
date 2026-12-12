@@ -135,6 +135,7 @@
 00056b80 00056b80 generated Implicit legacy cache constructor
 00056ba0 00056c90 reviewed Legacy model cache and rendering
 00056ee0 00056ee0 reviewed Effect drawing and screen capture
+00056f10 00057000 reviewed Area geometry loading and transitions
 00057110 00057110 reviewed Ayame Game Over scene and cherry blossoms
 00057150 00057150 reviewed Camera playback
 00057260 00057260 reviewed Camera playback
@@ -327,18 +328,28 @@
 00213660 00213660 reviewed Lighting geometry
 00213750 00214500 reviewed Terrain sampling and camera clearance
 00214520 00216200 reviewed Terrain line and sphere collision
+002169c0 002169c0 reviewed Area geometry loading and transitions
 00216bb0 00217620 reviewed Stage area activation and floor transitions
 00217640 00217830 reviewed Stage areas and item actions
 00217860 002178e0 reviewed Stage lighting
 00217910 00217910 reviewed Stage map loading and selection
+00217cb0 00217cb0 reviewed Area geometry loading and transitions
+00218260 00218260 reviewed Area geometry loading and transitions
 00218790 002187f0 reviewed Stage loaders and hanging props
+00218a70 00218d00 reviewed Area geometry loading and transitions
+00219250 00219370 reviewed Area geometry loading and transitions
+00219560 002195e0 reviewed Area geometry loading and transitions
 00219600 00219950 reviewed Lighting geometry
+00219ba0 00219ba0 reviewed Area geometry loading and transitions
 0021b170 0021b170 reviewed Stage map loading and selection
+0021b3c0 0021b3c0 reviewed Area geometry loading and transitions
 0021b7c0 0021b7c0 reviewed Lighting geometry
 0021c1a0 0021c1a0 reviewed Stage map loading and selection
 0021c3a0 0021cdd0 reviewed Breakable objects, debris and bamboo
+0021ce00 0021ce00 reviewed Area geometry loading and transitions
 0021ce70 0021ce70 reviewed Lighting geometry
 0021db60 0021db60 reviewed Starting an enemy task
+0021de40 0021de40 reviewed Area geometry loading and transitions
 0021e640 0021e640 reviewed Lighting geometry
 0021eb00 0021eb00 reviewed Sliding doors and keys
 0021eb70 0021eb70 reviewed Stage areas and item actions
@@ -346,15 +357,22 @@
 0021f5e0 0021f5e0 reviewed Stage map loading and selection
 0021f620 0021f620 reviewed Stage areas and item actions
 0021f6c0 0021f6c0 reviewed Breakable objects, debris and bamboo
+002203f0 002203f0 reviewed Area geometry loading and transitions
 00220910 00220910 reviewed Lighting geometry
+00222520 00222520 reviewed Area geometry loading and transitions
 00222580 00222580 reviewed Stage areas and item actions
 002225f0 002225f0 reviewed Lighting geometry
+00223350 00223350 reviewed Area geometry loading and transitions
 00224b70 00224b70 reviewed Lighting geometry
+00225480 00225480 reviewed Area geometry loading and transitions
 00225ae0 00225ae0 reviewed Stage area activation and floor transitions
 00225e60 00225e60 reviewed Stage loaders and hanging props
 00225f60 00225f60 reviewed Lighting geometry
 00226870 00226970 reviewed Stage area activation and floor transitions
+0022ab00 0022ab00 reviewed Area geometry loading and transitions
 0022ae20 0022ae20 reviewed Lighting geometry
+0022b320 0022b320 reviewed Area geometry loading and transitions
+0022bcf0 0022bcf0 reviewed Area geometry loading and transitions
 0022bd90 0022bd90 reviewed Stage map loading and selection
 0022be80 0022be80 reviewed Starting an enemy task
 0022c1d0 0022c1d0 reviewed Actor status and positioning

@@ -2367,3 +2367,38 @@ checks the requests against the executable's tables and passes every
 cell center through the recovered routines, checking 3,923,016
 terrain cells and 1,152,295 area cells across 75 layers. Counts
 exclude duplicate references and any blocks outside the load tables.
+
+## Area geometry loading and transitions
+
+Two permanent sentinel links enclose up to 14 requests. An identical
+request stays in place. Replacing the request for a mesh slot moves
+it to the back. Display bit 0x400000 holds the queue. Reads have a
+separate 16-entry pool with a shared completion byte. The area loader
+polls one at a time and requests only the first 256 bytes of each
+SMP block. Entry zero supplies a count. Subsequent eight-byte records
+assign draw slots, mesh IDs and modes. Several slots can refer to the
+same opened mesh. The high bit in each loaded ID means ready. Mode 2
+passes one as the last argument of initStageDraw. All six callers
+pass the third argument, which the executable ignores.
+
+The initial loader starts at step 200. Flag 0x10 skips a slot.
+The empty test of stageSlotIndex accounts for the register choice
+after the flag copy and emits no branch. Only stage 4 enters the
+extra-block loop, which issues no read. Transitions dim the screen
+for an unloaded destination and restore it once ready. The per-stage
+callbacks invalidate secondary draw slots when their base mesh changes.
+
+The host checks full and held queues, replacement order, retries,
+delayed completion, shared meshes, checkpoint requests and both fades.
+Mesh open and close are simulated here. The disc test checks 159
+initial and 94 dynamic requests against 107 mesh names and 161
+draw bindings in 107 distinct SMP blocks. The mesh archive tests
+separately exercise upload and drawing.
+
+The test runs all three layouts for 28 stage slots. Slot 16 has a
+layout but no mesh-name table. Slot 28 references that layout with
+its own names. Slots 19 and 27 have neither. Stages 29 and 30 skip
+SMP reads and use synthetic ready bindings in the host test. Stage
+9 permits index 6 even though its geometry table contains only six
+entries. Its map-zero request path subtracts one and the map has
+no value 7. The test leaves empty descriptors and index 6 untouched.

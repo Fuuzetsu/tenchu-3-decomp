@@ -218,7 +218,7 @@ static void frame(int connected, int host, bool twoViews, const char *expected)
     StageMesh mesh = {}, unloaded = {};
     mesh.loaded = 1;
     StageDrawNode stage;
-    initStageDraw(&stage, &mesh);
+    initStageDraw(&stage, &mesh, 0);
     submitModelNode(&stage, 0x1000);
     deferredStage.reset();
     deferredStage.enqueue(&mesh, 2, 5);

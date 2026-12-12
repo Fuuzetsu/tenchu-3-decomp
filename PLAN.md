@@ -737,3 +737,10 @@ area map resource tables and verify them against the Xbox stages.
 checks 513,502 code/table bytes, 176,749 data bytes, 20,737,929 BSS bytes
 and 632 bytes of exception code and metadata. Follow the stage controller
 and the eight slots used for neighboring area resources.
+
+## Area geometry loading and transitions
+
+1,449 reviewed game functions and 51 generated entries match. The build
+checks 518,249 code/table bytes, 186,300 data bytes, 22,831,980 BSS bytes
+and 632 bytes of exception code and metadata. Continue with stage
+relocation, fade and resource lifetime around area transitions.

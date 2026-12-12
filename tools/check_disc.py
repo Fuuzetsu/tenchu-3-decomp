@@ -8,6 +8,7 @@ import re
 from struct import pack, unpack_from
 import subprocess
 
+from check_areas import check_areas
 from check_geometry import check_geometry
 from check_maps import check_maps
 from check_mesh import MeshReader
@@ -689,6 +690,7 @@ def media(disc):
         f"{total:,} media entries verified in six directories and six extracted samples match"
     )
     check_audio(disc.image, contents)
+    check_areas(disc, contents["g"])
     check_scene_loads(disc, contents["t"])
 
 

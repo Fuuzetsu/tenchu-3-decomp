@@ -38,6 +38,8 @@ case "${1:-}" in
     .build/test-model
     bash tools/tests/loading.sh
     .build/test-loading
+    bash tools/tests/areas.sh
+    .build/test-areas
     bash tools/tests/maps.sh
     .build/test-maps
     bash tools/tests/enemies.sh
