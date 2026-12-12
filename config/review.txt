@@ -2,7 +2,9 @@
 00011000 000134a0 reviewed 2D drawing
 000134f0 000139a0 library D3D state, texture, primitive and shader forwarding inlines
 00022560 000227e0 reviewed Resource memory
+00023da0 00023e90 reviewed Texture directories
 00024230 00024740 reviewed File and resource requests
+000247e0 00024ac0 reviewed Texture directories
 00024b30 00024b30 reviewed Media containers
 000251c0 000252a0 reviewed Settings and game audio
 000258d0 000258d0 reviewed Settings and game audio

@@ -7,13 +7,13 @@ extern "C" int strcmp(const char *left, const char *right);
 
 ArchiveIndex::ArchiveIndex()
 {
-    unknown9c = 0;
+    target = 0;
     header = 0;
 }
 
 TextureIndex::TextureIndex()
 {
-    unknown9c = 0;
+    target = 0;
     header = 0;
     next = -1;
 }

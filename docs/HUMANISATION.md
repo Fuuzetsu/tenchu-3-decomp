@@ -425,11 +425,12 @@ offset 24. Its declared array occupies the remaining room in the record.
   `;1` in the camera archive name. Full arrays have no explicit rejection
   path in enqueue or the resource wrappers. Keep that behavior.
 * The 512-byte local path at 0x1f25e0, 0x1f26d0 and 0x1f2780 lies below a
-  stack cookie at EBP-8 and a slot index at EBP-4. Automatic /GS in Win32
-  cl 13.10.3077 puts the cookie at EBP-4 and the index below the buffer.
-  The 13.00.9466 probe also adds a pair of XORs absent here. The only
-  assembly in these wrappers is the common compiler prologue and return
-  convention in stack_check.h. Both reference the original CRT symbols.
+  stack cookie at EBP-8 and a slot index at EBP-4.
+  With locals named slot and filename, Win32 cl 13.10.3077 places the
+  slot above the first stack buffer. Automatic /GS then inserts the
+  cookie at the correct position and matches the check and return.
+  This supersedes the early inline assembly workaround. The 13.00.9466
+  probe also added a pair of XORs absent from the Xbox code.
   Platform and CRT code are external.
 
 ## Compressed assets
@@ -584,3 +585,19 @@ A simulated queue reports each request busy before completion. For the
 largest entry of each archive the retained read and chunked extraction
 agree with an independent Python decoder. This exercises actual multi-
 chunk reads in e.con and s.con without installing anything on a console.
+
+## Texture directories
+
+Reviewed six functions. The index search copies the final path component
+and compares it as a prefix of the stored path. Matches are counted by
+iterating the directory. Subsequent reads treat them as contiguous. The
+group loader passes zero to reserve the whole group or 0x200000 to reuse
+a bounded allocation. Polling returns -1 for pending, zero for complete
+or the number of entries decoded. The synchronous case uses an unsigned
+limit of -1. Each entry resets the XOR mask even when the I/O is shared.
+
+The compiler places the /GS cookie immediately before the first protected
+array in these frames. The names length, i, leaf, name and groupPath put
+the first three locals at -4, -8 and -12 and the two buffers at -60 and
+-192 with the automatic cookie at -16. The same naming effect explains
+the earlier resource wrapper discrepancy. All wrappers now use /GS.

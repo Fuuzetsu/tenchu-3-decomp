@@ -10,7 +10,8 @@ struct MediaDirectory {
     char (*names)[44];
     unsigned *dimensions;
     BlockPool *pool;
-    int unknown9c, unknownA0;
+    void **target;
+    int requestIndex;
     int first;
 
     void close();
@@ -41,11 +42,14 @@ struct MediaArchive : ArchiveIndex {
 };
 
 struct TextureIndex : MediaDirectory {
-    int unknownA8, unknownAC, next;
-    unsigned char unknownB4[12];
+    int consumed, remaining, next;
+    int phase, batchCount;
+    unsigned batchSize;
 
     TextureIndex();
     int loadIndex(const char *path, BlockPool *memory);
+    void begin(const char *group, void **buffer, unsigned size);
+    int poll(const char *group, void **buffer, unsigned limit);
     void describe(int index, unsigned *size, unsigned *offset, char *name);
     void basename(int index, char *name);
     int findFirst(const char *path);

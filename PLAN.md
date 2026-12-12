@@ -239,3 +239,12 @@ checks 76,281 code/table bytes, 69,500 data bytes and 17,050,929 BSS bytes.
 The disc test now covers all six container indexes, 8,466 entries and
 six sample transfers. Continue into t.con, the texture lookup and cache,
 then return to the load/save tasks and Game Over sequences.
+
+## Texture directories and stack checks
+
+423 reviewed game functions and two generated entries match. The build
+checks 78,248 code/table bytes, 69,502 data bytes and 17,050,929 BSS bytes.
+The texture prefix lookup, grouped reads and the three resource path
+builders match with compiler-generated /GS checks. Removed the last
+inline assembly. Continue with the cache at 0x8ca750, the texture table
+and the caller at 0x23760.

@@ -13,7 +13,11 @@ from xbe import Image, ORIGINAL, ROOT, verify
 
 BUILD = Path(".build")
 FLAGS = ["/nologo", "/c", "/Od", "/Z7", "/arch:SSE", "/Gy", "/GF", "/Iinclude", "/W3"]
-UNIT_FLAGS = {"system/archive.cpp": ["/GS"]}
+UNIT_FLAGS = {
+    "system/archive.cpp": ["/GS"],
+    "system/resource.cpp": ["/GS"],
+    "system/texture_index.cpp": ["/GS"],
+}
 
 
 @dataclass(frozen=True)

@@ -1,4 +1,3 @@
-#include "stack_check.h"
 #include "resource.h"
 #include "file_queue.h"
 #include "linkage.h"
@@ -37,14 +36,13 @@ int freeResourceSlot();
 
 int readResourceFile(const char *path, void *buffer, int size, signed char *ready)
 {
-    STACK_COOKIE;
     int slot = freeResourceSlot();
     char filename[512];
     RESOURCE_PATH(filename, path);
     resourceRequests[slot] = fileQueue.enqueue(ReadExisting, filename, &buffer, size, 0);
     completionFlags[slot] = ready;
     *ready = 0;
-    RETURN_CHECKED(1);
+    return 1;
 }
 
 int freeResourceSlot()
@@ -58,24 +56,22 @@ int freeResourceSlot()
 
 int allocateResource(const char *path, void **buffer, int offset, int size, signed char *ready)
 {
-    STACK_COOKIE;
     int slot = freeResourceSlot();
     char filename[512];
     RESOURCE_PATH(filename, path);
     resourceRequests[slot] = fileQueue.enqueue(AllocateReadExisting, filename, buffer, size, offset);
     completionFlags[slot] = ready;
     *ready = 0;
-    RETURN_CHECKED(1);
+    return 1;
 }
 
 int readResource(const char *path, void *buffer, int offset, int size, signed char *ready)
 {
-    STACK_COOKIE;
     int slot = freeResourceSlot();
     char filename[512];
     RESOURCE_PATH(filename, path);
     resourceRequests[slot] = fileQueue.enqueue(ReadExisting, filename, &buffer, size, offset);
     completionFlags[slot] = ready;
     *ready = 0;
-    RETURN_CHECKED(1);
+    return 1;
 }
