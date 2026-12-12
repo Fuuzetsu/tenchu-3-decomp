@@ -464,3 +464,11 @@ checks 232,725 code/table bytes, 98,699 data bytes, 17,636,225 BSS bytes
 and 252 bytes of generated exception code and metadata. Both playback
 paths now evaluate bones. Follow the two pose adjustments that depend
 on stage collision, then model allocation and actor appearance changes.
+
+## Detached joints and floor collision
+
+861 reviewed game functions and four generated entries match. The build
+checks 236,707 code/table bytes, 98,771 data bytes, 17,636,225 BSS bytes
+and 252 bytes of exception code and metadata. The motion harness runs
+both special pose updates. Follow model allocation, the lifetime of the
+joint array and actor appearance changes.

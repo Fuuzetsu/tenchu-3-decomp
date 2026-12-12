@@ -36,9 +36,22 @@ void playActorVoice(Actor *actor, int voice);
 void applyFrameEffect(Actor *actor, unsigned short effect, unsigned short value);
 void startJointDischarge(Actor *actor, float scale);
 void breakModelApart(ModelLighting *model);
-void createCutEffect(Actor *actor, ModelLighting *model, unsigned short joint, const Vec4 *direction, int flags);
+void createCutEffect(Actor *actor, ModelLighting *model, unsigned short joint, const Vec4 *direction, short flags);
 void setModelEffect(ModelLighting *model, short first, short second);
 Task *createHeart(Actor *actor, int joint, float duration);
 Task *createXRay(short type);
 void spawnMaterialEffect(Actor *actor, const Vec4 *position);
 Task *createPoem();
+
+struct CutRequest {
+    Vec4 position;
+    Vec4 unknown10, unknown20;
+    ModelLighting *model;
+    unsigned unknown34;
+    unsigned short joint;
+    short flags;
+    Actor *actor;
+};
+
+extern CutRequest cutRequest;
+int requestCut(const CutRequest *request);

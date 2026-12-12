@@ -61,6 +61,8 @@
 0005f370 0005f370 reviewed Texture cache
 0005f3c0 0005f3c0 reviewed Media containers
 0005f400 0005f400 reviewed Texture cache
+00060630 00060630 reviewed Detached joints and floor collision
+00061a60 00061a60 reviewed Detached joints and floor collision
 00062c90 00062c90 reviewed Effect drawing and screen capture
 0006a1e0 0006a1e0 reviewed Vectors, angles and random numbers
 000977e0 00097d00 reviewed Matrix inversion
@@ -186,12 +188,15 @@
 00235640 00235640 reviewed Model resources and channel binding
 00235910 002359a0 reviewed Model resources and channel binding
 00236c00 00236c00 reviewed Effect drawing and screen capture
+00237110 00237110 reviewed Detached joints and floor collision
 002384e0 002384e0 reviewed Model resources and channel binding
 0023b5e0 0023b8f0 reviewed Motion banks, pose updates and visibility
 0023bb80 0023c480 reviewed Motion banks, pose updates and visibility
+0023c620 0023caa0 reviewed Detached joints and floor collision
 0023cfd0 0023d400 reviewed Motion banks, pose updates and visibility
 0023d5c0 0023d5c0 reviewed Vector interpolation and orientation
 0023d6f0 0023d840 reviewed Motion banks, pose updates and visibility
+0023d880 0023d9a0 reviewed Detached joints and floor collision
 0023da30 0023daa0 reviewed Motion banks, pose updates and visibility
 00250490 002506d0 reviewed Settings and game audio
 00250890 00250c40 reviewed Controller polling and repeat

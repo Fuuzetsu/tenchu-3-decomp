@@ -20,6 +20,7 @@ struct ApiVector4 : Vec4 {
 
 struct __declspec(align(16)) ApiMatrix : Matrix4 {
     ApiMatrix();
+    operator float *();
     ApiMatrix &operator*=(const ApiMatrix &rhs);
     ApiMatrix operator*(const ApiMatrix &rhs) const;
 };

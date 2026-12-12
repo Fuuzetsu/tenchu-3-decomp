@@ -1,5 +1,7 @@
 // Drive the game motion code with predictable device transforms and bone samples.
+#include "actor_events.h"
 #include "model_motion.h"
+#include "settings.h"
 #include "render.h"
 #include "screen.h"
 #include "view.h"
@@ -13,7 +15,9 @@ Matrix4 identity;
 ApiMatrix modelViewTransform;
 unsigned displayFlags;
 static Matrix4 projection;
-static int evaluations, floorTests, adjustments;
+static int evaluations, floorTests, wallTests, floorResponse = 2, cuts, dust, roll;
+static bool hitWall;
+unsigned short regionalEffectMode;
 
 static void initView()
 {
@@ -88,15 +92,71 @@ ApiVector3 *apiTransformCoord(ApiVector3 *out, const ApiVector3 *in, const Matri
     return out;
 }
 
-float modelFloorHeight(const Vec4 *, float offset)
+ApiMatrix::operator float *() { return elements[0]; }
+
+ApiMatrix *apiInverse(ApiMatrix *out, float *, const ApiMatrix *in)
 {
-    assert(offset == 10);
-    ++floorTests;
-    return 15;
+    // Synthetic world matrices here only translate.
+    *out = *in;
+    for (int i = 0; i < 3; ++i) {
+        assert(in->elements[i][i] == 1);
+        out->elements[3][i] *= -1;
+    }
+    return out;
 }
 
-void adjustSpecialPose(ModelLighting *) { ++adjustments; }
-void adjustModel54Pose(ModelLighting *) { adjustments += 10; }
+ApiVector3 *apiNormalize3(ApiVector3 *out, const ApiVector3 *in)
+{
+    float n = std::sqrt(in->x * in->x + in->y * in->y + in->z * in->z);
+    assert(n != 0);
+    *out = ApiVector3(in->x / n, in->y / n, in->z / n);
+    return out;
+}
+
+int traceStageLine(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask, unsigned flags)
+{
+    assert(!flags);
+    if (mask == 0x40000) {
+        ++wallTests;
+        assert(body->category == 10031 && body->shape == 2 && body->radius == 30);
+        assert(std::abs(length(delta) - 10) < 0.0001f);
+        hit->count = hitWall;
+        hit->face.normal = {1, 0, 0, 0};
+        return hitWall;
+    }
+    assert(mask == 0x20000 && !body->height && !body->segmentRadius && !body->radius);
+    assert(std::abs(body->position.y + delta->y) < 0.0001f);
+    ++floorTests;
+    hit->count = floorResponse == 2;
+    hit->point.y = 15;
+    return floorResponse != 0;
+}
+
+float terrainHeight(const Vec4 *) { return -12; }
+float sine(float angle) { return std::sin(angle); }
+float cosine(float angle) { return std::cos(angle); }
+float randomUnit() { return 0.5f; }
+int randomBelow(int bound) { assert(bound == 100); return roll; }
+void createGroundDust2(Vec4 *) { ++dust; }
+void createCutEffect(Actor *actor, ModelLighting *model, unsigned short joint, const Vec4 *dir, short flags)
+{
+    assert(!actor && model == cutRequest.model && joint == 10 && flags == 1);
+    assert(dir->z == 1 && dir->w == 0);
+    ++cuts;
+}
+
+static void checkFloor()
+{
+    Vec4 p = {0, -20, 0, 1};
+    floorResponse = 0;
+    assert(modelFloorHeight(&p, 10) == -12);
+    p.y = -10;
+    assert(modelFloorHeight(&p, 10) == 10);
+    floorResponse = 1;
+    assert(modelFloorHeight(&p, 10) == 0);
+    floorResponse = 2;
+    floorTests = 0;
+}
 
 // The synthetic skeleton has identity rotations throughout. Verify what
 // reaches the device and let the game position and combine the bones.
@@ -280,13 +340,53 @@ static void checkPlayback()
         assert(!updateModelBlend(&model));
     assert(updateModelBlend(&model) && model.motionFlags == BlendComplete);
     assert(!mesh.blending && mesh.time == 0);
+    for (int i = 8; i <= 30; ++i) {
+        skeleton[i].paletteIndex = i - 7;
+        static_cast<Matrix4 &>(skeleton[i].inverseBind) = identity;
+    }
+    model.modelId = 35;
+    breakModelApart(&model);
+    assert(!model.renderFlags);
+    model.modelId = 1;
+    regionalEffectMode = 1;
+    roll = 39;
+    breakModelApart(&model);
+    assert(!model.renderFlags);
+    roll = 40;
+    breakModelApart(&model);
+    assert(cuts == 1 && (model.renderFlags & 0x800));
+    JointPose &part = joints[11];
+    assert(part.velocity.y == -8 && part.velocity.z == -2);
     gameMode = TitleScreen;
-    model.renderFlags = 0x800;
+    hitWall = true;
     advanceModelAnimation(&model);
-    assert(mesh.specialPose && adjustments == 1 && mesh.floorHeight == -100000);
+    assert(mesh.specialPose && wallTests == 1 && mesh.floorHeight == -100000);
+    assert(part.position.y == 10 && part.world.rows[3].y == 10);
+    assert(std::abs(part.velocity.x - 1.8f) < 0.0001f && !part.velocity.z);
+    assert(mesh.palette[4].rows[3].y == 30);
+    part.position.y = 14;
+    part.velocity.y = 2;
+    hitWall = false;
+    adjustSpecialPose(&model);
+    assert(part.position.y == 15 && part.velocity.y < 0 && (part.flags & JointBounced) && dust == 1);
+    part.velocity.y = 1;
+    adjustSpecialPose(&model);
+    assert(part.flags & JointStopped);
+    int tests = wallTests;
+    adjustSpecialPose(&model);
+    assert(wallTests == tests && dust == 2);
+
+    regionalEffectMode = 4;
     model.modelId = 54;
+    part.flags &= ~JointStopped;
+    breakModelApart(&model);
+    assert(model.viewDetail[0] == 0x83 && !(part.flags & JointBounced));
+    assert(joints[8].velocity.y == -6);
     advanceModelAnimation(&model);
-    assert(adjustments == 11);
+    assert(wallTests == tests + 23 && (part.flags & JointStopped));
+    assert((joints[9].flags & JointStopped) && !(joints[10].flags & JointStopped));
+    assert(joints[8].position.y == 5 && joints[12].position.y == 5 && dust == 4);
+    regionalEffectMode = 0;
 
     // Outside the sole viewport playback continues without refreshing the bones.
     projection.elements[3][3] = 5001;
@@ -396,6 +496,7 @@ int main(int argc, char **argv)
         return 0;
     }
     checkBounds();
+    checkFloor();
     checkSkeleton();
     checkPlayback();
 }

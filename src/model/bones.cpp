@@ -136,3 +136,29 @@ void Model::setJointTranslation(int enabled, int joint)
 {
     bones[jointToBone[joint]].translation = enabled;
 }
+
+void Model::bonePosition(Vec4 *out, int joint)
+{
+    int index = jointToBone[joint];
+    out->x = bones[index].transform.rows[3].x;
+    out->y = bones[index].transform.rows[3].y;
+    out->z = bones[index].transform.rows[3].z;
+    out->w = 1.0f;
+}
+
+void Model::shiftBones(float distance)
+{
+    int i;
+    for (i = 0; i < boneCount; ++i)
+        bones[i].transform.rows[3].y += distance;
+    for (i = 0; i < paletteCount; ++i)
+        palette[i].rows[3].y += distance;
+}
+
+void Model::updatePalette(const ApiMatrix *transform, int joint)
+{
+    int bone = jointToBone[joint];
+    int slotIndex = skeleton[bone].paletteIndex;
+    palette[slotIndex] = skeleton[bone].inverseBind;
+    palette[slotIndex] *= *transform;
+}

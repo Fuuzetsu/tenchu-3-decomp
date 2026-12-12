@@ -76,7 +76,9 @@ struct Model {
     ModelBlend blends[30];
     void *buffers[32];
     signed char bufferCount;
-    unsigned char unknown2f9[0x330 - 0x2f9];
+    unsigned char unknown2f9[0x32a - 0x2f9];
+    signed char paletteCount;
+    unsigned char unknown32b[5];
     ApiMatrix palette[24];
     unsigned char *animation;
     unsigned char unknown934[4];
@@ -114,6 +116,9 @@ struct Model {
     void setWorld(const Matrix4 *matrix);
     int motionLength();
     void boneMatrix(Matrix4 *out, int joint);
+    void bonePosition(Vec4 *out, int joint);
+    void shiftBones(float distance);
+    void updatePalette(const ApiMatrix *transform, int joint);
     void setMotionEnabled(int enabled);
     void setSpecialPose(int enabled);
     void setJointBlend(int enabled, int joint);

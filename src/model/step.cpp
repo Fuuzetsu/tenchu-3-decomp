@@ -44,7 +44,7 @@ int stepModelMotion(ModelLighting *model, int initial)
             --model->slowFrames;
         }
         for (bone = 0; bone < model->jointCount; ++bone)
-            model->joints[bone].flags &= ~1;
+            model->joints[bone].flags &= ~WorldReady;
         if (model->motionFlags & DisableMotion)
             actor->setMotionEnabled(0);
         else

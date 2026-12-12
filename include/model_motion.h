@@ -28,12 +28,15 @@ struct MotionTrack {
     MotionKey rotation;
 };
 
+enum JointFlag { WorldReady = 1, JointBounced = 2, JointStopped = 4 };
+
 struct JointPose {
     unsigned short flags;
     unsigned char unknown02[6];
     union { float weight; unsigned weightBits; };
     union { float step; unsigned stepBits; };
-    Matrix4 previous, current, world;
+    Vec4 position, velocity, unknown30, unknown40;
+    Matrix4 current, world;
 };
 
 extern signed char boneToJoint[103], jointToBone[50];

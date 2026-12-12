@@ -15,6 +15,8 @@ BUILD = Path(".build")
 FLAGS = ["/nologo", "/c", "/Od", "/Z7", "/arch:SSE", "/Gy", "/GF", "/Iinclude", "/W3"]
 UNIT_FLAGS = {
     "model/evaluate.cpp": ["/EHsc"],
+    "model/detached.cpp": ["/GS"],
+    "model/floor.cpp": ["/GS"],
     "collision/surface.cpp": ["/GS"],
     "draw/textures.cpp": ["/GS"],
     "system/archive.cpp": ["/GS"],

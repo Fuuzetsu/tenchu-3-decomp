@@ -1262,3 +1262,26 @@ resolves references to interior labels across sections and checks the
 linker-only SafeSEH record indices. The generated handlers and their
 unwind metadata match 252 bytes separately from source functions. The
 two D3DX interpolation and identity routines remain external.
+
+## Detached joints and floor collision
+
+The animation event at 0x237110 selects joint 11 except for the
+model 54 path, which launches the 23 joints named 00-jnt through
+22-jnt. Model 35 skips the effect. Regional mode 1 suppresses draws
+below 40 out of 100 and higher modes suppress the single joint path.
+The mission cut request keeps the flags already in its shared record.
+The effect consumes a signed 16-bit flag word.
+
+The two pose adjustments probe a wall along the velocity and a floor
+below the source. The floor query distinguishes a successful trace
+with no hits from a failed trace. Only the latter consults terrain.
+The first landing bounces and the next stops movement. Model 54 also
+stops indices 9 and 11 without advancing them, offsets the floor by
+ten and requests dust only for every fourth index. The shared probe
+is expanded in both functions to preserve the two original stack frames.
+
+A stopped joint still updates its palette and pose. Inverse world
+translation brings the position back into the mesh. The Y sign flips
+convert it to game coordinates for the joint matrix. The host playback
+test follows the launch event with deterministic random numbers and
+stage traces and checks both the palette and the resulting world pose.

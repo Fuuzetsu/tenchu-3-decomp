@@ -75,7 +75,7 @@ void updateJointWorld(ModelLighting *model, JointPose *pose, int bounds)
     rx.rows[3].x = model->position.x;
     rx.rows[3].y = model->position.y;
     rx.rows[3].z = model->position.z;
-    if (!(pose->flags & 1)) {
+    if (!(pose->flags & WorldReady)) {
         static_cast<Matrix4 &>(spin) = pose->current;
         spin = spin * rx;
         assignMatrix(&pose->world, &spin);
@@ -83,7 +83,7 @@ void updateJointWorld(ModelLighting *model, JointPose *pose, int bounds)
             minVector(&model->localMin, &model->localMin, &pose->world.rows[3]);
             maxVector(&model->localMax, &model->localMax, &pose->world.rows[3]);
         }
-        pose->flags |= 1;
+        pose->flags |= WorldReady;
     }
 }
 
@@ -135,7 +135,7 @@ int updateModelPose(ModelLighting *model)
             memcpy(&parts[jointIndex].current, &pose, sizeof(pose));
             if (!mesh->blending)
                 parts[jointIndex].weight = 1.0f;
-            parts[jointIndex].flags &= ~1;
+            parts[jointIndex].flags &= ~WorldReady;
         }
     }
 
