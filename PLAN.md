@@ -89,3 +89,11 @@ The direct-call audit decodes all surveyed bodies. Of 48,872 direct calls,
 at 0x134f0 through 0x139a0 forward render and texture state operations or
 dispatch them to D3D. They are excluded. Check additional library
 boundaries and the intervening .text ranges as recovery proceeds.
+
+## Inventory
+
+76 reviewed game functions and one generated initializer match. The build
+checks 19,072 code/table bytes, 736 data bytes and 151,672 BSS bytes.
+Continue through the three stage item callbacks at 0x21eb70, 0x21f620,
+0x222580 and their default at 0x232440. The area checks and event data
+are also used in the stage system. The item HUD starts near 0x2c0ef0.

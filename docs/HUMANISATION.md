@@ -81,3 +81,31 @@ limits, the two player inventories and the two mission statistics records.
   The signed limits at offsets 2 and 3 are tested at 0x2cb2ef and
   0x2b1697 respectively. The reset at 0x2c0420 clears 0x10c bytes per
   inventory including four trailing bytes outside its 66 stock entries.
+
+## Inventory and carried items
+
+Reviewed 19 functions from 0x2c0420 through 0x2c0ee0 and 0x2c3060 through
+0x2c3717, the 66 default stock records and 14 starting-item records.
+
+* The 0x38-byte per-player loadout contains a stage callback at offset
+  0x14, then four-byte slots. The seven-type limit leaves one spare
+  record. The copy in removePlayerItem includes this spare record.
+  The separate 0x1e-byte list has space for seven slots. The normal
+  loadout always starts with one copy of item zero. The checks in
+  useSelectedItem are ordered and only the first state mask applies.
+* External item codes start at 10000. Stock, rewards and slot records
+  use unbased IDs. The reusable flag prevents normal consumption.
+  Equipment exchanges replace the selected ID with the old equipment
+  and can then remove it. The count of item 33 increases by three.
+  The limit of 25 applies to an existing stack after byte conversion.
+  New stacks take the input byte directly. The stock helper checks 99
+  after storing a 16-bit quantity.
+* Two searches initialize an unused local. The discardItem search
+  tests only the list size for truth. A missing item in a nonempty
+  list can cause out-of-range reads. Preserve the original loop.
+  Selection repair in takeItem compares the removed slot with the
+  preceding slot, then either invalidates selection or steps back.
+* Stage 17 selects the four records at 0x4f2c58. Stages 20 through 25
+  use one record from 0x4f2c40. The following five records are contiguous
+  and have the same shape, but are not reached by this routine.
+  The general preset uses the four records at 0x4f2c30.
