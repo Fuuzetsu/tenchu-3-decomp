@@ -15,7 +15,8 @@ and a pinned Visual C++ 7.1 compiler running through wibo. See
 ./dev.sh ./Build test
 ```
 
-The test command also runs host checks of controller input and text layout.
+The test command also runs host checks of controller input, player status,
+text layout and camera visibility.
 
 The importer also accepts a standalone `default.xbe`. It verifies the retail
 hash before writing `discs/xbox/default.xbe`. Other game releases, including

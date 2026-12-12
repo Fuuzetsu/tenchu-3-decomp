@@ -312,3 +312,10 @@ state checks, stage material maps and camera handoff at 0x295830.
 checks 106,059 code/table bytes, 78,792 data bytes and 17,072,554 BSS bytes.
 The player and stage status code now leads into the camera controller
 at 0x294a10 and the character presets referenced from 0x4d8c54.
+
+## Player camera presets and view boxes
+
+541 reviewed game functions and four generated entries match. The build
+checks 109,330 code/table bytes, 85,788 data bytes and 17,072,942 BSS bytes.
+The mode changes and reset path match, along with the two-player view
+boxes. Continue into the fixed camera regions at 0x293ea0 and 0x4d9228.

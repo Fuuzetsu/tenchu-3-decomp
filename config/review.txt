@@ -135,7 +135,10 @@
 0028d340 0028d340 reviewed Camera playback
 0028db10 0028df10 reviewed Camera playback
 0028df40 0028e2c0 reviewed Camera shake and collision
+00293e00 00293e00 reviewed Player camera presets and view boxes
+002947e0 00294d90 reviewed Player camera presets and view boxes
 00294fc0 00295070 reviewed Camera playback
+002953c0 002955f0 reviewed Player camera presets and view boxes
 00295830 00295bb0 reviewed Actor status and positioning
 00295bd0 002960f0 reviewed Mission skills and ability menu
 00296170 00296270 reviewed Actor status and positioning

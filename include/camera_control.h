@@ -25,7 +25,22 @@ struct ShotPlayback {
     short elapsed, frame;
 };
 
-struct CameraPresets;
+struct CameraModeSettings {
+    unsigned char pose, offset, track, transition;
+    float positionRate, headingRate;
+};
+
+struct CameraPose {
+    Vec4 eye, target;
+};
+
+struct CameraPresets {
+    CameraModeSettings *modes;
+    Vec4 *offsets;
+    CameraPose *poses;
+};
+
+extern CameraPresets characterCameras[3];
 
 struct CameraController : CollisionBody {
     Vec4 eyeHistory[3], targetHistory[3];
@@ -50,7 +65,7 @@ struct CameraController : CollisionBody {
     short character, unknown236, unknown238, unknown23a;
     short transitionFrame, modeFrame, unknown240;
     unsigned char unknown242, player;
-    unsigned char unknown244[8];
+    unsigned char unknown244[6], unknown24a, unknown24b;
     signed char shakeType, shakeIndex;
     unsigned char shakePhase, shakeCounter;
     short shakeFrame, unknown252;
@@ -112,3 +127,12 @@ int clipCameraRadius(CameraController *control, const Vec4 *eye, float radius, V
 int clipCameraShot(CameraController *control, const Vec4 *target, const Vec4 *eye,
                    Vec4 *out, Vec4 *normal, int enabled);
 void resetCameraController(CameraController *control, const Vec4 *position, float heading, int mode);
+void updateCameraSequence(void *task);
+void createCameraController(int player, const Vec4 *position, float heading, int character);
+void selectCameraOffset(CameraController *control, int mode);
+void transformCameraPose(CameraController *control, float heading, Vec4 *eye, Vec4 *target,
+                         Vec4 *localEye, Vec4 *localTarget);
+
+void clearViewBoxes();
+int buildViewBoxes(float distance, int count);
+int viewBoxIndex(int player, const Vec4 *point);

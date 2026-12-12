@@ -8,14 +8,18 @@ case "${1:-}" in
   test)
     PYTHONPATH=tools python3 -m unittest discover -s tools/tests
     mkdir -p .build
-    g++ -O2 -std=c++17 -ffunction-sections -Wl,--gc-sections -Iinclude -D__stdcall= '-D__declspec(x)=' tools/tests/input.cpp \
+    host=(g++ -O2 -std=c++17 -fno-builtin -ffunction-sections -Wl,--gc-sections -Iinclude
+          -D__stdcall= '-D__declspec(x)=')
+    "${host[@]}" tools/tests/input.cpp \
         src/system/{controller,game_state,input,input_state,input_codes,poll_input}.cpp \
         src/stage/{player,skills,skill_menu,actor_status,surfaces}.cpp src/results/score.cpp -o .build/test-input
     .build/test-input
-    g++ -O2 -std=c++17 -ffunction-sections -Wl,--gc-sections -Iinclude -fno-builtin \
-        -D__stdcall= "-D__declspec(x)=" tools/tests/text.cpp src/math/projection.cpp \
+    "${host[@]}" tools/tests/text.cpp src/math/projection.cpp \
         src/draw/{debug_text,text,color}.cpp -o .build/test-text
     .build/test-text
+    "${host[@]}" tools/tests/camera.cpp src/math/{copy,vector}.cpp \
+        src/camera/{player,presets,visibility}.cpp -o .build/test-camera
+    .build/test-camera
     ruff check tools
     ruff format --check tools
     ;;

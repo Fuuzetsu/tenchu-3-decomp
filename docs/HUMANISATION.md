@@ -784,3 +784,22 @@ and model-appearance timer share bit 0x20 of the actor's status byte.
 The host tests cover this interaction, the 50 Hz duration, heading
 boundaries, and the different decrement order of two adjacent timers.
 The effect names and several status bits need further consumer evidence.
+
+## Player camera presets and view boxes
+
+The PlayCam task selects camera 2 or 3 and one of three viewports.
+The character table at 0x4d8c54 has three entries, each with a mode
+table, offsets and poses. All share 51 modes. The third entry uses its
+own offsets but points to the first character's pose bank. The adjacent
+third set of 62 poses is preserved independently. Its ownership by
+Tesshu is inferred from placement. The reset direction comes from
+pose 23 and the initial distance from pose 0. Modes 9 and 16 have a
+separate reset branch. Mode 48 can leave the current frame intact.
+
+The view test constructs expanding boxes along the normalized camera
+direction. Several callers request five boxes over 5000 units. Each
+axis uses a strict comparison and the first matching index is one-based.
+A negative player number tests both sets even when only one was populated.
+The host check exercises the boundary with opposing unit directions and
+the offset selection for all three characters. Eight functions match in
+this group. The meanings of the two rates in each mode remain tentative.
