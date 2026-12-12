@@ -8,7 +8,7 @@ enum CameraMode {
     FollowCamera = 0,
     SwayCamera = 9,
     TremorCamera = 16,
-    DescentCamera = 17,
+    VerticalCamera = 17,
     RebaseCamera = 48,
     ShotCamera = 49,
     EventCamera = 50
@@ -32,7 +32,7 @@ struct ShotPlayback {
 
 struct CameraModeSettings {
     unsigned char pose, offset, track, transition;
-    float positionRate, headingRate;
+    float poseStep, motionRate;
 };
 
 struct CameraPose {
@@ -46,6 +46,15 @@ struct CameraPresets {
 };
 
 extern CameraPresets characterCameras[3];
+
+struct CameraSway {
+    short delay, increasing, step;
+};
+
+struct CameraTremor {
+    short delay, elapsed;
+    unsigned char frame, direction, interval, unknown07;
+};
 
 struct CameraController : CollisionBody {
     Vec4 eyeHistory[3], targetHistory[3];
@@ -69,7 +78,7 @@ struct CameraController : CollisionBody {
     unsigned buttons, pressed;
     StickAxes sticks;
     short character, unknown236, unknown238, unknown23a;
-    short transitionFrame, modeFrame, unknown240;
+    short transitionFrame, modePhase, unknown240;
     unsigned char unknown242, player;
     float regionHeading;
     signed char regionIndex;
@@ -80,7 +89,12 @@ struct CameraController : CollisionBody {
     float shakeScale, shakeAmount;
     Camera *camera;
     ProjectionSettings *viewport;
-    unsigned char unknown264[0x20];
+    union {
+        CameraSway sway;
+        CameraTremor tremor;
+        short verticalDelay;
+        unsigned char motionData[0x20];
+    };
     union {
         EventPlayback event;
         ShotPlayback shot;
@@ -155,8 +169,8 @@ void updatePlayerCamera(int player, Vec4 *subject, float heading, int viewType);
 void selectCameraPose(CameraController *control, int index);
 void updateSwayCamera(CameraController *control, const Vec4 *subject, float heading);
 void updateTremorCamera(CameraController *control, const Vec4 *subject, float heading);
-void updateDescentCamera(CameraController *control, const Vec4 *subject, float heading);
-void updateFollowCamera(CameraController *control);
+void updateVerticalCamera(CameraController *control, const Vec4 *subject, float heading);
+int updateFollowCamera(CameraController *control);
 
 void orbitCameraPose(CameraController *control, Vec4 *eye, Vec4 *target,
                      const Vec4 *localEye, const Vec4 *localTarget);

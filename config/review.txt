@@ -141,7 +141,9 @@
 0028db10 0028df10 reviewed Camera playback
 0028df40 0028e2c0 reviewed Camera shake and collision
 0028e810 0028e980 reviewed Fixed cameras and region transitions
+0028f110 0028f110 reviewed Camera sway, tremor and vertical motion
 0028f520 0028f520 reviewed Fixed cameras and region transitions
+002920c0 00292550 reviewed Camera sway, tremor and vertical motion
 002928a0 002928a0 reviewed Terrain sampling and camera clearance
 00293e00 00293e00 reviewed Player camera presets and view boxes
 00293ea0 00293ea0 reviewed Fixed cameras and region transitions

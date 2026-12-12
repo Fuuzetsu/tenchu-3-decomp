@@ -133,8 +133,8 @@ void updatePlayerCamera(int player, Vec4 *subject, float heading, int viewType)
             copyVector(&s.view->eye, &s.control->eye);
             copyVector(&s.view->target, &s.control->target);
             break;
-        case DescentCamera:
-            updateDescentCamera(s.control, subject, heading);
+        case VerticalCamera:
+            updateVerticalCamera(s.control, subject, heading);
             break;
         default:
             copyVector(&s.control->anchor, subject);

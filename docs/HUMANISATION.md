@@ -846,3 +846,15 @@ orbit angles can change the view direction and set the target distance
 to 200. The follow camera grows its collision radius by a tenth of
 the remaining distance each frame but can shrink to zero at once.
 The collision result's unnamed fields still describe storage only.
+
+## Camera sway, tremor and vertical motion
+
+The three mode handlers share storage at 0x264. Mode 9 adds a signed
+lateral offset and its magnitude to pose 57. Only changes in X, Z or
+heading advance its oscillator. The comparison comes after each step,
+so it reaches both -21 and +21. Mode 16 raises the displacement to 20
+over 360 frames after the configured delay. Repeated random directions
+advance cyclically. Returning from mode 42 can resume that counter.
+Mode 17 spends up to 51 frames on the clipped pose and ends when the
+subject's Y stops changing. These names describe the observed movement.
+The motion rate at offset 8 of each mode feeds both history filters.

@@ -45,7 +45,7 @@ void changeCameraMode(int player, int mode, int param, const Vec4 *subject,
     }
     playCam->previousMode = playCam->mode;
     playCam->mode = mode;
-    playCam->modeFrame = 0;
+    playCam->modePhase = 0;
     copyVector(&playCam->subject, subject);
     playCam->heading = heading;
     selectCameraOffset(playCam, mode);

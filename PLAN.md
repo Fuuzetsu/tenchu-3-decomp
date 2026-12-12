@@ -333,3 +333,9 @@ Continue with camera modes 9, 16 and 17 and their local pose transforms.
 checks 120,300 code/table bytes, 87,488 data bytes and 17,072,948 BSS bytes.
 The pitch profiles, orbit transform, grid sampling and surface query now
 match. The camera mode handlers share the pose transform at 0x28d660.
+
+## Camera sway, tremor and vertical motion
+
+564 reviewed game functions and four generated entries match. The build
+checks 123,326 code/table bytes, 87,492 data bytes and 17,072,948 BSS bytes.
+Trace the follow update at 0x292ae0 and special handling at 0x28f580.
