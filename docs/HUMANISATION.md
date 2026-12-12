@@ -34,3 +34,27 @@ below distinguishes the compiler's static initialization code from game methods.
 * The shift by 32 in the blend decoder is specific to the pinned compiler
   and target. Its result is unused. These sources target the original x86
   behavior and make no portability guarantee.
+
+## Screen effects and stage setup
+
+Reviewed 13 functions at 0x98240, 0x27bb30 and 0x2b17c0 through 0x2b2693.
+
+* The stage selector is used both with the current stage word at 0x18e412c
+  and with special presets. It contains 25 distinct branch destinations
+  and 251 one-byte selectors. Presets 26 and 151 share the same path.
+  The original values for two unclassified stage settings are retained.
+  The squared distance limit is copied into per-view state at 0x9c52c
+  and 0x9c9a9. The two infrequently written effect parameters at 0x8e3d94
+  and 0x8e3da4 have no identified direct consumer.
+* The Xbox fog setup writes zero to all eight color bytes, even when its
+  caller supplies a color. Its start and end words use the same return
+  instruction sequence as passPacket. The two signatures share one
+  implementation in the link map.
+* At 0x2b2190, opacity and the independent dimmer are tested as integer
+  words. A float comparison changes the negative-zero case. A fade spends
+  one final frame at a zero counter before it is considered finished.
+  The fade rectangle is deferred, the dimmer is submitted immediately.
+* The gamma tables are filled by the loops at 0x5c9e0 and 0x5cab3.
+  The dispatcher at 0x212b1b combines the shared and per-player masks
+  before applying a changed ramp. The letterbox uses different top and
+  bottom bar heights.

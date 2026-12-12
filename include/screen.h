@@ -1,0 +1,29 @@
+#pragma once
+
+struct GammaRamp {
+    unsigned char red[256], green[256], blue[256];
+};
+
+enum ScreenEffect {
+    BlendPreviousFrame = 1,
+    BlendModeMask = 7,
+    InvertedRamp = 8,
+    FogOverride = 0x20,
+    FirstRamp = 0x100,
+    SecondRamp = 0x200
+};
+
+extern unsigned gameFlags;
+extern unsigned screenEffects;
+extern unsigned frameBlend;
+extern int requestedRamp;
+extern int appliedRamp;
+extern GammaRamp invertedRamp;
+extern GammaRamp normalRamp;
+extern "C" void __stdcall SetGammaRamp(unsigned flags, const GammaRamp *ramp);
+
+void drawLetterbox();
+void enableRamp(int player);
+void disableRamp(int player);
+void updateGamma();
+void setFrameBlend(unsigned mode, int amount);

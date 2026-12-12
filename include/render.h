@@ -6,7 +6,8 @@ struct Texture;
 enum RenderState {
     AlphaBlendEnable = 59, AlphaTestEnable = 60, SourceBlend = 62,
     DestinationBlend = 63, DepthWriteEnable = 64, ShadeMode = 66,
-    BlendOperation = 74, DepthEnable = 143, CullMode = 147
+    BlendOperation = 74, FogStart = 94, FogEnd = 95, FogColor = 138,
+    DepthEnable = 143, CullMode = 147
 };
 
 enum StageState {

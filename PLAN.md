@@ -51,3 +51,15 @@ at 0x134f0 are library calls, outside the drawing recovery.
 Next trace the overlay producer at 0x2b2190, its state, and the neighboring
 screen effects. Audit candidate boundaries beyond frame recognition and
 record library exclusions. Keep the match and review counts distinct.
+
+## Screen effects
+
+54 matching entries including one generated initializer. 13,682 bytes of
+code and tables, 176 initialized data bytes and 150,908 BSS bytes checked.
+The 53 game bodies have source review. The 0x2b17c0 stage switch, gamma
+selection, fades and fog all match. Stage constants are numeric until a
+level-name mapping is established from callers and resources.
+
+Next follow the results helpers at 0x2b1390 through 0x2b17b5 into scoring,
+item limits and inventory. The shared five-byte empty routine at 0x13c50
+appears in multiple call contexts. Avoid crediting each use separately.
