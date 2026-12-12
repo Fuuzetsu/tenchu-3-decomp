@@ -272,6 +272,7 @@
 001f3e80 001f4850 reviewed Ayame Game Over scene and cherry blossoms
 001f4ae0 001f4ae0 reviewed Terrain sampling and camera clearance
 001f4b00 001f7040 reviewed Ayame Game Over scene and cherry blossoms
+001f7e60 001f7e60 reviewed Area light selection and fixed scenes
 001f7ea0 001f8cc0 reviewed Continue prompt, player recovery and contact lists
 001f8d10 001f8dd0 reviewed Frame contact detection and scheduler
 001fa700 001fa720 reviewed Continue prompt, player recovery and contact lists
@@ -349,6 +350,7 @@
 00217cb0 00217cb0 reviewed Area geometry loading and transitions
 00217f80 00218200 reviewed Stage introductions and relocation
 00218260 00218260 reviewed Area geometry loading and transitions
+002182a0 00218610 reviewed Area light selection and fixed scenes
 00218790 002187f0 reviewed Stage loaders and hanging props
 00218a70 00218d00 reviewed Area geometry loading and transitions
 00219080 00219080 reviewed Stage introductions and relocation
@@ -356,7 +358,9 @@
 00219420 00219420 reviewed Stage introductions and relocation
 00219560 002195e0 reviewed Area geometry loading and transitions
 00219600 00219950 reviewed Lighting geometry
+002199d0 00219b00 reviewed Area light selection and fixed scenes
 00219ba0 00219ba0 reviewed Area geometry loading and transitions
+00219bf0 0021a010 reviewed Area light selection and fixed scenes
 0021a940 0021a940 reviewed Stage introductions and relocation
 0021ab40 0021add0 reviewed Mission events, scene files and captions
 0021b170 0021b170 reviewed Stage map loading and selection
@@ -427,6 +431,7 @@
 00232350 00232440 reviewed Stage areas and item actions
 00232450 00232450 reviewed Sliding doors and keys
 00232660 00232690 reviewed Stage lifecycle and event state
+002326b0 002326b0 reviewed Area light selection and fixed scenes
 00232860 00232e90 reviewed Sliding doors and keys
 002330a0 002330b0 reviewed Model lighting queries
 00233130 00233130 reviewed Continue prompt, player recovery and contact lists

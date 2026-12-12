@@ -682,7 +682,8 @@ DATA_SECTION LightPreset stage5Group2[] = {
 };
 
 // The group list requests 30 entries, reaching the first light of the next group.
-DATA_SECTION LightPreset stage5Group3[] = {
+// The next group starts at the final light of this one.
+DATA_SECTION LightPreset stage5SharedLights[] = {
     { 8338, -1721, -900, 200,  1.999f, 1.554f, 1.116f,  1, 0, 0x0000 },
     { 7900, -1719, -1748, 150,  1.999f, 1.498f, 1.002f,  1, 0, 0x0000 },
     { 8300, -1721, -1951, 150,  1.999f, 1.498f, 1.002f,  1, 0, 0x0000 },
@@ -711,10 +712,7 @@ DATA_SECTION LightPreset stage5Group3[] = {
     { 8300, -1721, -149, 250,  1.999f, 1.498f, 1.002f,  1, 0, 0x0000 },
     { 8661, -1720, -899, 250,  1.999f, 1.566f, 1.14f,  1, 0, 0x0000 },
     { 6100, -1721, -948, 150,  1.999f, 1.498f, 1.002f,  1, 0, 0x0000 },
-    { 4525, -2021, -1338, 150,  1.999f, 1.444f, 0.894f,  1, 0, 0x0000 }
-};
-
-DATA_SECTION LightPreset stage5Group4[] = {
+    { 4525, -2021, -1338, 150,  1.999f, 1.444f, 0.894f,  1, 0, 0x0000 },
     { 5400, -1323, -3600, 300,  1.999f, 1.498f, 1.002f,  1, 0, 0x0000 },
     { 5800, -1323, -3600, 300,  1.999f, 1.498f, 1.002f,  1, 0, 0x0000 },
     { 5860, -1230, -3100, 350,  1.999f, 1.498f, 1.002f,  1, 0, 0x0000 },

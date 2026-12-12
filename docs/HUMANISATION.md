@@ -137,7 +137,7 @@ and the pointers to active mission, trigger list and area maps.
 ## Stage lighting
 
 Reviewed 13 functions in the light and area setup paths, all 35 stage
-presets, 124 light arrays with 1,470 entries, 14 ambient colors and
+presets, 124 light ranges with 1,470 distinct entries, 14 ambient colors and
 two volume presets. Their disjoint definitions cover 0x4a9640 through
 0x4b52e3 continuously. The reset vectors follow them.
 
@@ -2547,3 +2547,31 @@ allocator, body registry, light table and effect queue. It checks 61
 packets per viewport at a fixed random input, including the wind and
 pause paths, and tests capture coordinates and clamping independently.
 The graphics device and online state are simulated.
+
+## Area light selection and fixed scenes
+
+Each area lists up to four groups, with an explicit count and sometimes
+nonempty spare entries. The 101 group records and 161 sets include the
+separate stage 16 record pointing back to stage 0. The two stage 5
+groups that share a light now use one 45-element array. The second
+pointer starts at element 29. The two stage 17 counts remain 21.
+
+The selector considers every source at most 400 units away in XZ and
+distant ones in player zero's view boxes. Only a strictly closer light
+can displace the farthest of 21 entries. The first 21 are retained in
+encounter order until a replacement. The model shadow code reads this
+same count even when a stage 4 group mask suppresses a preset during
+application. Flags choose between the two flame lists and candles.
+Flag 0x400 omits contact for the second list. Rejected placements do
+not prevent a light from taking its slot.
+
+The two scene dispatchers handle load and startup separately. Stage 12
+loads 15 torch positions and six candles, then rewrites light slots
+10 through 24 on each draw update. Each torch's Y is its light's Y
+plus 20. Stage 13 registers a moon with a different size, position and
+tint from stage 30. Stages 20 through 25 repeat stages 10 through 15.
+
+Host checks sort the distances independently for all 161 sets, exercise
+the boundary, tie, mask and capacity rules, and run the fixed scenes
+with a two-step stand-in for area loading and a captured draw callback.
+The other stage-start callbacks are checked at dispatch only.

@@ -3,7 +3,7 @@
 #include "model_render.h"
 
 DATA_SECTION Vec4 shadowDirection = {};
-DATA_SECTION int areaLightCount = 0;
+DATA_SECTION AreaLights areaLights = {};
 
 void setShadowDirection(const ModelLights *settings, const ApiMatrix *world)
 {
@@ -15,9 +15,9 @@ void setShadowDirection(const ModelLights *settings, const ApiMatrix *world)
     int number = 0;
     Light *pool[64];
 
-    for (current = 0; current < areaLightCount; ++current)
+    for (current = 0; current < areaLights.count; ++current)
         pool[number + current] = &lights[current + FirstAreaLight];
-    number += areaLightCount;
+    number += areaLights.count;
     for (current = 0; current < dynamicLightCount; ++current)
         pool[number + current] = &lights[current + FirstDynamicLight];
     number += dynamicLightCount;

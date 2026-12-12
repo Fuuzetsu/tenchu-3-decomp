@@ -217,7 +217,7 @@ static void checkLights(Model &model)
     }
     uploadLegacyLights(nullptr, &actorLights, &model.world);
     assert(constants[6].z == -100 && constants[6].w == 0.05f);
-    areaLightCount = dynamicLightCount = 2;
+    areaLights.count = dynamicLightCount = 2;
     lights[FirstAreaLight].position = {5, -20, 100, 1};
     lights[FirstAreaLight].radius = 5;
     lights[FirstDynamicLight].position = {10, -20, 105, 1};

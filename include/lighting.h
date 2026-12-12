@@ -19,6 +19,20 @@ struct LightPreset {
     unsigned short flags;
 };
 
+enum { AreaLightLimit = 21 };
+struct AreaLightEntry {
+    float distance;
+    LightPreset *preset;
+    unsigned unknown08;
+};
+
+struct AreaLights {
+    int count;
+    AreaLightEntry entries[AreaLightLimit];
+};
+
+extern AreaLights areaLights;
+
 struct VolumePreset {
     float x, y, z;
     float radius, minY;

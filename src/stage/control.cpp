@@ -1,3 +1,4 @@
+#include "area_lights.h"
 #include "area_loading.h"
 #include "bamboo.h"
 #include "block_pool.h"
@@ -27,12 +28,6 @@ DATA_SECTION int unusedStageOffset = 0;
 DATA_SECTION signed char unusedAreaSlots[8] = {};
 DATA_SECTION signed char unusedStageLayer = 0;
 DATA_SECTION signed char unusedStageMode = 0;
-
-struct Stage4Group {
-    unsigned char mask;
-    int first, second;
-    StageDrawNode nodes[2];
-};
 
 DATA_SECTION int stage4GroupCount = 0;
 Stage4Group stage4Groups[2];

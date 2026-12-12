@@ -162,6 +162,8 @@ static void tasks()
     stageWind = nullptr;
 }
 
+void checkStageLights();
+
 int main()
 {
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
@@ -171,4 +173,5 @@ int main()
     commands();
     heat();
     tasks();
+    checkStageLights();
 }

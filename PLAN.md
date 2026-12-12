@@ -779,3 +779,10 @@ interpreter, choices, camera and light data.
 checks 562,888 code/table bytes, 196,841 data bytes, 23,266,330 BSS bytes
 and 632 bytes of exception code and metadata. Trace the stage light
 placements and their connection to area changes and stage startup.
+
+## Area light selection and fixed scenes
+
+1,586 reviewed game functions and 51 generated entries match. The build
+checks 566,119 code/table bytes, 199,331 data bytes, 23,266,582 BSS bytes
+and 632 bytes of exception code and metadata. Continue with the mission
+area callbacks and stage-specific startup.

@@ -70,7 +70,9 @@ case "${1:-}" in
         -o .build/test-effects
     .build/test-effects
     "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing tools/tests/flames.cpp \
-        src/stage/{event_lights,flame_*}.cpp src/lighting/lights.cpp src/math/{angles,copy,orientation,vector}.cpp \
+        tools/tests/area_lights.cpp src/stage/{area_lights,control,event_lights,fixed_scenes,fixed_start,flame_*,light_tables,moon,start_scene}.cpp \
+        src/lighting/{lights,presets,stage}.cpp src/math/{angles,copy,distance,orientation,products,vector}.cpp \
+        src/model/local_lights.cpp src/camera/visibility.cpp \
         src/collision/{body,body_list}.cpp src/draw/{effect_queue,effect_view}.cpp \
         src/system/{block_pool,task}.cpp -o .build/test-flames
     .build/test-flames

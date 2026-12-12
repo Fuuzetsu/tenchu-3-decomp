@@ -31,3 +31,6 @@ struct LanternTask;
 CandleTask *createCandles(Vec4 *positions, short *lights, short *count, short capacity, short flags);
 TorchTask *createTorches(Vec4 *positions, short *lights, short *count, short capacity, short flags);
 LanternTask *createLanterns(Vec4 *positions, short *lights, short *count, short capacity, short flags);
+
+void placeCandles(const Vec4 *positions, int count);
+void placeTorches(const Vec4 *positions, int count, int firstLight);
