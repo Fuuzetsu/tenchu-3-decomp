@@ -1,0 +1,208 @@
+"""Compile, relocate and verify complete source contributions in default.xbe."""
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+from pathlib import Path
+import subprocess
+import sys
+
+from coff import Contribution, read_object
+from xbe import Image, ORIGINAL, ROOT, verify
+
+BUILD = Path(".build")
+FLAGS = ["/nologo", "/c", "/Od", "/arch:SSE", "/Gy", "/GF", "/Iinclude", "/W3"]
+
+
+@dataclass(frozen=True)
+class Placement:
+    address: int
+    size: int
+    unit: str
+    symbol: str
+
+
+def read_map(path: Path) -> dict[str, Placement]:
+    entries = {}
+    for number, line in enumerate(path.read_text().splitlines(), 1):
+        line = line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        va, size, unit, symbol = line.split()
+        entry = Placement(int(va, 16), int(size, 16), unit, symbol)
+        if symbol in entries or (entry.size == 0) != (unit == "-") or entry.size < 0:
+            raise ValueError(
+                f"{path}:{number}: invalid or duplicate entry for {symbol}"
+            )
+        entries[symbol] = entry
+    previous = None
+    for entry in sorted(entries.values(), key=lambda e: e.address):
+        if not entry.size:
+            continue
+        if previous and previous.address + previous.size > entry.address:
+            raise ValueError(f"{entry.symbol} overlaps {previous.symbol}")
+        previous = entry
+    return entries
+
+
+def compile_unit(unit: str) -> list[Contribution]:
+    obj = BUILD / (unit + ".obj")
+    obj.parent.mkdir(parents=True, exist_ok=True)
+    command = ["cl71", *FLAGS, f"/Fo{obj}", f"src/{unit}"]
+    proc = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    log = proc.stdout.decode("utf8", "replace").strip()
+    if proc.returncode or log != Path(unit).name:
+        print(log, file=sys.stderr)
+    proc.check_returncode()
+    return read_object(obj)
+
+
+def disassembly(data: bytes, base: int) -> list[str]:
+    from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+
+    engine = Cs(CS_ARCH_X86, CS_MODE_32)
+    engine.skipdata = True
+    return [
+        f"{mnemonic:8} {op}\n" for _, _, mnemonic, op in engine.disasm_lite(data, base)
+    ]
+
+
+def compare(entry: Placement, original: bytes, actual: bytes, detail: bool) -> bool:
+    if actual == original:
+        return True
+    offset = next(
+        (i for i, (a, b) in enumerate(zip(original, actual)) if a != b),
+        min(len(original), len(actual)),
+    )
+    print(
+        f"{entry.symbol}: first difference at {entry.address + offset:#x} (+{offset:#x}), "
+        f"expected {len(original):#x} bytes, built {len(actual):#x}"
+    )
+    if detail:
+        from difflib import unified_diff
+
+        print(
+            "".join(
+                unified_diff(
+                    disassembly(original, entry.address),
+                    disassembly(actual, entry.address),
+                    "retail",
+                    "compiled",
+                    n=2,
+                )
+            ),
+            end="",
+        )
+    return False
+
+
+def place(unit: str, part: Contribution, entries: dict[str, Placement]) -> Placement:
+    names = [s.name for s in part.symbols if s.value == 0]
+    # MSVC emits an anonymous contribution for each global initializer table.
+    names.append(f"{unit}:{part.name}")
+    found = [
+        entries[s] for s in names if s in entries and entries[s].unit in (unit, "*")
+    ]
+    if len(found) != 1:
+        raise ValueError(
+            f"{unit}: unmapped or ambiguous {part.name} size {part.size:#x} ({', '.join(names)})"
+        )
+    return found[0]
+
+
+def check(selected: str | None = None) -> None:
+    image = Image(ORIGINAL.read_bytes())
+    rebuilt = bytearray(image.data)
+    entries = read_map(ROOT / "config/symbols.txt")
+    addresses = {s: p.address for s, p in entries.items()}
+    units = sorted(
+        p.relative_to("src").as_posix()
+        for p in Path("src").rglob("*")
+        if p.suffix in (".cpp", ".c")
+    )
+    if selected:
+        selected = selected.removeprefix("src/")
+        if selected not in units:
+            raise ValueError(f"No source unit {selected}")
+        units = [selected]
+    seen = set()
+    functions = code = data = bss = 0
+    errors = 0
+    with ThreadPoolExecutor(max_workers=8) as workers:
+        for unit, parts in zip(units, workers.map(compile_unit, units)):
+            for part in parts:
+                try:
+                    entry = place(unit, part, entries)
+                    va = entry.address
+                    duplicate = entry.symbol in seen
+                    if duplicate and entry.unit != "*":
+                        raise ValueError(f"Duplicate contribution {entry.symbol}")
+                    seen.add(entry.symbol)
+                    section = image.section(va, entry.size)
+                    if part.name == ".bss":
+                        if (
+                            part.size != entry.size
+                            or va < section.address + section.raw_size
+                            or section.name != ".data"
+                        ):
+                            raise ValueError(
+                                f"{entry.symbol}: invalid BSS placement or size"
+                            )
+                        bss += entry.size
+                        continue
+                    is_code = part.name.startswith(".text")
+                    if is_code != (section.name == ".text"):
+                        raise ValueError(
+                            f"{entry.symbol}: wrong section {section.name}"
+                        )
+                    linked = part.link(va, addresses)
+                    if not compare(
+                        entry, image.read(va, entry.size), linked, bool(selected)
+                    ):
+                        errors += 1
+                        continue
+                    if duplicate:
+                        continue
+                    start = image.offset(va, entry.size)
+                    rebuilt[start : start + entry.size] = linked
+                    if is_code:
+                        functions += 1
+                        code += len(linked)
+                    else:
+                        data += len(linked)
+                except ValueError as error:
+                    errors += 1
+                    print(error, file=sys.stderr)
+    for p in entries.values():
+        if p.size and p.symbol not in seen and (not selected or selected == p.unit):
+            print(
+                f"Missing compiled contribution {p.symbol} from {p.unit}",
+                file=sys.stderr,
+            )
+            errors += 1
+    if errors or not functions:
+        raise ValueError(
+            f"Verification failed ({errors} errors, {functions} functions matched)"
+        )
+    verify(rebuilt)
+    if not selected:
+        (BUILD / "default.xbe").write_bytes(rebuilt)
+    print(
+        f"{functions} functions, {code} code/table bytes, {data} data bytes, {bss} BSS bytes verified"
+    )
+    if not selected:
+        print("default.xbe matches exactly with remaining spans preserved")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("unit", nargs="?")
+    args = parser.parse_args()
+    try:
+        check(args.unit)
+    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+        sys.exit(str(error))
+
+
+if __name__ == "__main__":
+    main()

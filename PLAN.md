@@ -21,3 +21,21 @@
 * Next recover and review the first drawing unit and vector routines,
   recording source ownership separately from preserved bytes. Verify the
   complete image on every increment.
+
+## COFF build and drawing state
+
+* 12 drawing queue methods and the generated global constructor call match
+  (1,021 text bytes). The initializer at 0x33b230 calls 0x11000 on the
+  0x24cf0-byte BSS object at 0x1bab148. Its next neighbor at 0x1bcfe38
+  and initializer table slot at 0x434ca0 agree with this extent.
+* The 0x90-byte drawing commands, 1,024-entry limit, three 266-entry arrays
+  and scratch vertices are confirmed by the submit and flush paths.
+  The 0x13170 insertion is stable at equal depth. The 0x13260 decoder
+  includes a dead 32-bit shift by 32. Preserve it for this compiler.
+  Local identifier spelling affects MSVC /Od stack order. Using the names
+  a, b, c, d, fix places the five bytes at -1, -3, -5, -4 and -2.
+* Treat the vector constructor and arithmetic used alongside D3DX-style
+  math as potential SDK inlines. They served as compiler probes only.
+  Exclude these from game counts pending boundary review.
+* Next match flush (including its two jump tables), command construction
+  and the packet API at 0x2aa430. Then extend boundary auditing and review.

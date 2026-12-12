@@ -1,0 +1,50 @@
+import tempfile
+import unittest
+from pathlib import Path
+from struct import pack
+
+from build import read_map, place, compile_unit
+from coff import Contribution, Symbol
+
+
+class LinkTest(unittest.TestCase):
+    def test_relocations(self):
+        refs = [
+            (0, Symbol("call", 0, 0), 0x14),
+            (4, Symbol("data", 0, 0), 6),
+            (8, Symbol("jump", 0x20, 1), 6),
+        ]
+        code = Contribution(1, ".text", 12, pack("<3I", 0, 4, 0), [], refs)
+        self.assertEqual(
+            code.link(0x1000, {"call": 0x800, "data": 0x2000}),
+            pack("<iII", -0x804, 0x2004, 0x1020),
+        )
+
+    def test_reject(self):
+        for kind, off in [(0, 0), (6, 1), (0x14, 0)]:
+            code = Contribution(
+                1, ".text", 4, bytes(4), [], [(off, Symbol("bad", 0, 0), kind)]
+            )
+            with self.assertRaises(ValueError):
+                code.link(0x1000, {} if kind == 0x14 else {"bad": 123})
+
+    def test_map(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "test"
+            for extra in (
+                "101 2 other bad",
+                "102 2 other name",
+                "101 0 other zero",
+                "101 1 - external",
+            ):
+                path.write_text("100 2 unit name\n" + extra)
+                with self.assertRaises(ValueError):
+                    read_map(path)
+
+    def test_cpp(self):
+        entries = read_map(Path("config/symbols.txt"))
+        parts = compile_unit("draw/queue.cpp")
+        for part in parts:
+            entry = place("draw/queue.cpp", part, entries)
+            self.assertEqual(part.size, entry.size)
+        self.assertTrue(any(p.relocations for p in parts))

@@ -1,0 +1,26 @@
+# Virtual address, size (both hex), source relative to src/, COFF symbol.
+# * shared constant, - external dependency (size 0)
+0030c680 0 - _memset
+00013810 0 - _SetTexture@8
+000134f0 0 - _SetRenderState@8
+00013830 0 - _GetStageState@12
+00013870 0 - _SetStageState@12
+00013960 0 - _DrawPrimitiveUP@16
+000139a0 0 - _SetVertexShader@4
+0005fdd0 0 - _DrawSpecialPass
+
+00011000 0c1 draw/queue.cpp ??0DrawQueue@@QAE@XZ
+000110d0 018 draw/queue.cpp ?resetBlend@DrawQueue@@QAEXXZ
+000110f0 00d draw/queue.cpp ?unusedState@DrawQueue@@QAEXI@Z
+000127d0 018 draw/queue.cpp ?beginStrip@DrawQueue@@QAEXXZ
+000130b0 022 draw/queue.cpp ?setBlend@DrawQueue@@QAEXI@Z
+000130e0 051 draw/queue.cpp ?selectTexture@DrawQueue@@QAEXH@Z
+00013140 018 draw/queue.cpp ?clearTexture@DrawQueue@@QAEXXZ
+00013160 00d draw/queue.cpp ?unusedPair@DrawQueue@@QAEXII@Z
+00013170 0ec draw/queue.cpp ?insert@DrawQueue@@QAEXPAUDrawCommand@@M@Z
+00013260 128 draw/queue.cpp ?decodeBlend@DrawQueue@@QAE?AW4Blend@@I@Z
+00013390 022 draw/queue.cpp ?bindBase@DrawQueue@@QAEXH@Z
+000133c0 022 draw/queue.cpp ?bindDetail@DrawQueue@@QAEXH@Z
+0033b230 00f draw/instance.cpp _$E1
+00434ca0 004 draw/instance.cpp _$S2
+01bab148 24cf0 draw/instance.cpp ?drawQueue@@3UDrawQueue@@A

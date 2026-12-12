@@ -18,3 +18,19 @@ and a pinned Visual C++ 7.1 compiler running through wibo. See
 The importer also accepts a standalone `default.xbe`. It verifies the retail
 hash before writing `discs/xbox/default.xbe`. Other game releases, including
 the prototype, are outside this build.
+
+## Verification
+
+```sh
+./dev.sh ./Build check-all
+./dev.sh ./Build check draw/queue.cpp  # single-unit check with differences
+```
+
+Each run recompiles the selected source files. The build maps i386 COFF
+sections at the addresses in [config/symbols.txt](config/symbols.txt),
+applies absolute and relative relocations and compares every byte, including
+embedded switch tables. Shared constants must agree in each object. BSS
+contributes layout only. The full build preserves all unowned bytes, writes
+`.build/default.xbe` and checks the complete SHA-256. The number of matched
+source functions measures recovery. An identical rebuilt executable alone
+does not establish completeness.

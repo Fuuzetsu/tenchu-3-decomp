@@ -41,3 +41,11 @@ and the Win32 7.1 compiler in the
 [20261205 tools release](https://github.com/dbalatoni13/compilers/releases/tag/compilers_20261205).
 Nix checks both hashes and extracts only the compiler and required DLLs.
 No compiler, Xbox SDK, original executable or game data is checked in.
+
+## Graphics interfaces
+
+The Xbox render and texture-stage state numbers in
+[include/render.h](include/render.h) were checked against the
+[Cxbx-Reloaded Xbox types](https://github.com/Cxbx-Reloaded/Cxbx-Reloaded/blob/585c49a50af1255ab155099e06f24505f9c5a800/src/core/hle/D3D8/XbD3D8Types.h).
+Only declarations for calls from the game are needed. Implementations stay
+in the original executable.
