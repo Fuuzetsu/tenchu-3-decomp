@@ -35,6 +35,8 @@ struct SkillDemo : Task {
     short player, remaining, phase;
 };
 
+extern short gaugeU[9], glyphV[9], glowV[9];
+
 struct GaugeFragments;
 void updateGaugeAward(void *task);
 void drawGaugeAward(void *task);

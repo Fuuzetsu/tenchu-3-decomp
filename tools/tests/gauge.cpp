@@ -1,6 +1,7 @@
 // Run the real allocator, scheduler, scoring, skill lookup and draw queue.
-// Simulate input, audio, the camera, stand-in actor and 3D particle layers.
+// Simulate input, audio, the camera, stand-in actor and platform transforms.
 #include "skill_demo.h"
+#include "effect_render.h"
 #include "clear_event.h"
 #include "player_camera.h"
 #include "scene_actor.h"
@@ -81,27 +82,101 @@ void updatePlayerCamera(int index, Vec4 *subject, float, int)
 }
 
 void prepareSprite(SpritePacket *, int corners) { assert(corners == 4); }
-void drawScreenQuad(int depth, unsigned color, int blend, int option)
+
+// Exercise command generation with the stand-in centered in an unclipped view.
+ApiMatrix::ApiMatrix() {}
+ApiVector4::ApiVector4(float x, float y, float z, float w)
 {
-    assert(!depth && (color & 0xffffff) == 0x808080 && blend && option);
-    flashAlpha = color >> 24;
+    *static_cast<Vec4 *>(this) = {x, y, z, w};
 }
+ApiMatrix *apiIdentity(ApiMatrix *out)
+{
+    *static_cast<Matrix4 *>(out) = {};
+    for (int i = 0; i < 4; ++i)
+        out->elements[i][i] = 1;
+    return out;
+}
+ApiMatrix *apiInverse(ApiMatrix *out, float *, const ApiMatrix *in)
+{
+    assert(in->rows[3].x == 0 && in->rows[3].z == 0);
+    apiIdentity(out);
+    out->rows[3].y = -in->rows[3].y;
+    return out;
+}
+ApiVector4 *apiTransform4(ApiVector4 *out, const ApiVector4 *in, const Matrix4 *m)
+{
+    out->x = in->x * m->rows[0].x + m->rows[3].x;
+    out->y = in->y * m->rows[1].y + m->rows[3].y;
+    out->z = in->z * m->rows[2].z + m->rows[3].z;
+    out->w = 1.0f;
+    return out;
+}
+int SetRenderState(RenderState, unsigned) { return 0; }
+int SetStageState(unsigned, StageState, unsigned) { return 0; }
+int SetTransform(TransformSlot, const Matrix4 *) { return 0; }
+int SetVertexShader(unsigned) { return 0; }
+int SetTexture(unsigned, Texture *) { return 0; }
+int DrawPrimitiveUP(unsigned, unsigned, const void *, unsigned) { return 0; }
+void bindScreenCapture() {}
 
 Task *createSkillFragments(SkillDisplay *) { return nullptr; }
-Task *createSkillLight(SkillDisplay *) { return nullptr; }
-Task *createSkillDisc(SkillDisplay *) { return nullptr; }
-Task *createSkillRing(SkillDisplay *, float) { return nullptr; }
 Task *createSkillSymbols(SkillDisplay *) { return nullptr; }
-Task *createSkillSparks(SkillDisplay *) { return nullptr; }
-Task *createSkillParticles(SkillDisplay *) { return nullptr; }
 float randomUnit() { return 0.5f; }
-int randomBelow(int limit) { return limit - 1; }
+static bool spawnSmoke;
+int randomBelow(int limit)
+{
+    if (!limit || (spawnSmoke && limit == 30))
+        return 0;
+    return limit - 1;
+}
+
+static int rings, panels, discs, smoke, lightPasses;
+static void checkEffects()
+{
+    rings = panels = discs = smoke = lightPasses = 0;
+    unsigned next = 0;
+    for (unsigned i = 0; i < effectCount[0]; ++i) {
+        assert(effectOffsets[i] == next);
+        const EffectWord *command = &effectWords[next];
+        next += command[0].bits;
+        assert(next <= effectWordCount[0] && command[0].bits >= 3);
+        unsigned draw = command[1].bits;
+        if (draw == EFFECT_ADDRESS((drawTextureMesh<TriangleStrip, BlendOne>))) {
+            assert(command[0].bits == 419 && command[418].bits == 66);
+            assert(command[3].bits == 2 && command[5].bits == 24);
+            assert(command[23].scalar == 0 && command[29].scalar > 0);
+            assert((command[25].bits >> 24) == 100 && !(command[31].bits >> 24));
+            ++rings;
+        } else if (draw == EFFECT_ADDRESS((drawSolidFace<TriangleStrip, BlendOne>))) {
+            assert(command[0].bits == 37 && command[3].bits == WorldColorFormat);
+            assert(command[30].scalar == -40);
+            ++panels;
+        } else if (draw == EFFECT_ADDRESS(drawTextureQuad<BlendOne>)) {
+            assert(command[0].bits == 46);
+            if (command[3].bits == 6)
+                ++smoke;
+            else if (command[25].bits == 0xa0706860) {
+                assert(command[22].scalar <= -50 && command[22].scalar >= -162);
+                ++discs;
+            }
+        } else if (draw == EFFECT_ADDRESS(drawOrthoColor<BlendOne>)) {
+            flashAlpha = command[25].bits >> 24;
+        } else if (draw == EFFECT_ADDRESS(drawOrthoTexture<BlendOne>) ||
+                   draw == EFFECT_ADDRESS(drawOrthoTexture<InverseSourceAlpha>)) {
+            assert(command[3].bits == 2 || command[3].bits == 9);
+            ++lightPasses;
+        }
+    }
+    assert(next == effectWordCount[0] && !effectCount[1]);
+}
 
 static void tick()
 {
     drawQueue.count = 0;
     drawQueue.first = nullptr;
+    resetEffectQueue();
     runTasks(0);
+    checkEffects();
     int linked = 0;
     for (DrawCommand *cmd = drawQueue.first; cmd; cmd = cmd->next) {
         assert(++linked <= drawQueue.count);
@@ -126,9 +201,12 @@ static void checkDemo(bool pal)
     assert(demos == 1 && gameplaySuspended() && environment == 201);
     tick();
     assert(!skillDisplay && standIn.group == 128);
+    spawnSmoke = false;
     standIn.flags = ActorReady;
     tick();
     assert(skillDisplay && skillDisplay->frame == duration && (demoFlags & 1));
+    assert(discs == 1 && rings == 2 && panels == 22 && !smoke && !lightPasses);
+    spawnSmoke = true;
     SkillDisplay *firstDisplay = skillDisplay;
     createSkillDisplay(nullptr, nullptr);
     assert(skillDisplay == firstDisplay);
@@ -140,12 +218,18 @@ static void checkDemo(bool pal)
     } else {
         for (int i = duration; i > transition; --i) {
             tick();
+            assert(discs == 1 && rings == 2 && panels == 22);
+            if (i == duration)
+                assert(smoke == 17);
+            int elapsed = duration - i + 1;
+            assert(lightPasses == (elapsed > 112 && elapsed <= 265 ? 2 : 0));
             assert(skillDisplay->frame == i - 1 && !skillDisplay->reveal);
         }
         assert(heard[3172] == 1 && heard[3173] == 1 && heard[voice] == 1);
         animationComplete = true;
         tick();
     }
+    assert(!rings && !panels && !discs && !smoke && !lightPasses);
     assert(forceControllerCheck && skillDisplay->reveal && flashAlpha == 255);
     for (int i = 0; i < 30; ++i) {
         tick();
@@ -232,6 +316,12 @@ int main()
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
                       resourceEntries, ResourceSlots);
     initTasks();
+    ApiMatrix view;
+    apiIdentity(&view);
+    firstViewMatrix = view;
+    firstViewMatrix.rows[3].y = -100000;
+    firstProjection.rows[0].x = firstProjection.rows[1].y = firstProjection.rows[2].z = 0.001f;
+    firstProjection.rows[3].z = 0.5f;
     viewports[0].scaleY = 0.5f;
     gameSave.controls[0][1] = 1;
     currentStage = 3;

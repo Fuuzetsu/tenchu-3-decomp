@@ -1095,3 +1095,23 @@ all thirty dispatch paths, empty batches, the two queue partitions,
 clipping, a complete trail and screen flash, state restoration,
 both history passes and failure cleanup at all six acquisitions.
 The host graphics device and matrix API are test doubles.
+
+## Skill demonstration geometry
+
+SSDen expands the floor disc from radius 50 to 162 in fourteen steps.
+The two rings use the same SSDfl task name as the overlays. Each emits
+66 points in alternating pairs, with a transparent rim displaced by
+a traveling sine wave. SSDpl updates 20 inner and 44 outer panels.
+The draw loops visit even indices 0 through 18 and 20 through 42.
+The outer loop uses 44 as an absolute index limit. A panel survives if
+any of its four corners passes the view test. SSDsm updates fifty
+smoke particles but submits only every third one. The random delay
+is assigned again on each attempt. The particle activates on zero.
+
+SSDlm flashes the nine symbols in sync with the voice cue. The pulse
+period is 20 or 17 frames depending on refresh rate. Foreground and
+background use separate blend modes. The host gauge test records the
+actual queue at each tick, including 22 panels, two closed ring strips,
+17 smoke quads on a forced zero draw, and both light passes for the
+153 ticks of the 50 Hz sequence. The test uses a fixed camera and a
+simple projection. The remaining symbols and fragment tasks are stubbed.

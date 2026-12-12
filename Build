@@ -28,9 +28,9 @@ case "${1:-}" in
         src/stage/{active,actors,actor_action,actor_animation,actor_status,joint_actions,joint_scene,joint_selection,player_input,scene_actor,stealth,stealth_check}.cpp \
         src/system/game_state.cpp src/results/score.cpp -o .build/test-joint
     .build/test-joint
-    "${host[@]}" tools/tests/gauge.cpp src/math/{angles,copy,orientation,projection,truncate}.cpp \
+    "${host[@]}" -fno-pie -no-pie tools/tests/gauge.cpp src/math/{angles,copy,distance,orientation,projection,truncate}.cpp \
         src/stage/{actor_status,actor_tasks,clear_event,player_input,skill_demo,skills,stealth_gauge}.cpp \
-        src/draw/{color,gauge_award,gauge_fragments,instance,packet_api,queue,skill_overlay,submit}.cpp \
+        src/draw/{color,effect_queue,effect_render,effect_view,gauge_award,gauge_fragments,instance,packet_api,queue,screen_quad,skill_light,skill_overlay,skill_panels,skill_rings,skill_smoke,submit}.cpp \
         src/system/{block_pool,game_state,task}.cpp src/results/score.cpp -o .build/test-gauge
     .build/test-gauge
     "${host[@]}" -fno-pie -no-pie tools/tests/effects.cpp \

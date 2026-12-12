@@ -423,3 +423,9 @@ including the draw callbacks stored in the buffers as pointers.
 are 189,606 code/table bytes, 91,117 data bytes and 17,606,788 BSS bytes
 verified. Fifteen additional graphics API helpers have been excluded.
 Return to SSDmn and follow the remaining effects into the command queue.
+
+## Skill demonstration geometry
+
+752 reviewed functions and four generated entries match. The build
+checks 200,762 code/table bytes, 91,221 data bytes and 17,606,788 BSS
+bytes. Complete the orbiting symbols and fragments for the reveal.

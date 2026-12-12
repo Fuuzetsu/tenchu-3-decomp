@@ -10,7 +10,7 @@ struct SkillDisplay : Task {
     short player, reveal;
     short *remaining;
     short frame, unknown3a;
-    Task *disc, *ring, *symbols, *particles, *light, *sparks, *flash, *backdrop;
+    Task *disc, *ring, *symbols, *panels, *light, *smoke, *flash, *backdrop;
     Task *unknown5c[3];
     Task *fragments, *unknown6c;
 };
@@ -28,8 +28,8 @@ Task *createSkillLight(SkillDisplay *display);
 Task *createSkillDisc(SkillDisplay *display);
 Task *createSkillRing(SkillDisplay *display, float spin);
 Task *createSkillSymbols(SkillDisplay *display);
-Task *createSkillSparks(SkillDisplay *display);
-Task *createSkillParticles(SkillDisplay *display);
+Task *createSkillSmoke(SkillDisplay *display);
+Task *createSkillPanels(SkillDisplay *display);
 
 struct DemoOverlay : Task {
     SkillDisplay *display;

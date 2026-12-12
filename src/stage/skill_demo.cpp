@@ -146,8 +146,8 @@ void createSkillDisplay(const Vec4 *position, short *remaining)
         display->ring = createSkillRing(display, 0.01f);
         display->ring = createSkillRing(display, -0.01f);
         display->symbols = createSkillSymbols(display);
-        display->sparks = createSkillSparks(display);
-        display->particles = createSkillParticles(display);
+        display->smoke = createSkillSmoke(display);
+        display->panels = createSkillPanels(display);
         display->player = 0;
     }
     skillDisplay = display;
