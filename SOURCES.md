@@ -72,3 +72,11 @@ and [Xbox preview](https://www.worthplaying.com/article/2004/2/19/previews/15348
 provided terminology for interpreting results. The Xbox instructions determine
 the deductions. An [Xbox cheat list](https://gamegenie.com/cheats/xbox/TenchuReturnFromDarkness.html)
 also describes a score adjustment consistent with the input handler at 0x2519d8.
+
+## File loader compiler comparison
+
+The [Black & White tool manifest](https://github.com/openblack/bw1-decomp/blob/main/tools/download_tool.py)
+identified the [Win32 7.0 compiler](https://github.com/roblabla/MSVC-7.0-Portable/releases/tag/release)
+used for a local /GS comparison. The archive SHA-256 was
+`9b995af7ff4b31f7d8cc91194f54e21a0a07ff6be360a94e9aa3686649b3f072`.
+The probe did not match. The project continues to build with 7.1.

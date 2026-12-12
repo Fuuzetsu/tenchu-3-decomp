@@ -191,3 +191,11 @@ checks 59,661 code/table bytes, 57,465 data bytes and 17,043,673 BSS bytes.
 The large BSS increase is the fixed resource buffer and its bookkeeping.
 Follow the file queue at 0x24230, 0x57e50 and 0x5f070 to distinguish
 the archive loader from the external platform APIs.
+
+## File queue and resource wrappers
+
+310 reviewed game functions and two generated entries match. The build
+checks 63,458 code/table bytes, 57,985 data bytes and 17,047,865 BSS bytes.
+A compiler ABI header models Xbox stack checks in the three path builders.
+The 0x1f29xx group references the language-dependent OVER archives.
+Trace their loader and check what they contain before classifying them.

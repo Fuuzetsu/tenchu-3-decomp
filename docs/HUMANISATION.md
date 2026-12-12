@@ -405,3 +405,29 @@ allocateTask and unlinkTask to use different local variables. Resize
 releases the old allocation even on failure and copies complete blocks
 without clearing any extra space. The pool reset frees buffers only when
 it owns them. Its delete, copy and fill operations stay external.
+
+## File and resource requests
+
+Reviewed 15 functions. The 0x1020-byte queue occupies the space between
+0x18fe6f8 and the stage byte at 0x18ff718. An event wakes a worker thread
+for one operation. Polling a completed request advances the queue and
+signals the next. The 32 records are 128 bytes each. The path starts at
+offset 24. Its declared array occupies the remaining room in the record.
+
+* Both synchronous and threaded transfers retry a short transfer once
+  when the unsigned difference reaches 2048. Their write paths set the
+  file end at different offsets. The synchronous path uses the start
+  offset and the threaded path adds the requested length first. A second
+  short threaded transfer sets the error flag but still returns one.
+* The resource API tracks eight outstanding requests and pointers to
+  one-byte completion flags. It concatenates the media root, k2 and a
+  path, then drops the last two characters. This explains the trailing
+  `;1` in the camera archive name. Full arrays have no explicit rejection
+  path in enqueue or the resource wrappers. Keep that behavior.
+* The 512-byte local path at 0x1f25e0, 0x1f26d0 and 0x1f2780 lies below a
+  stack cookie at EBP-8 and a slot index at EBP-4. Automatic /GS in Win32
+  cl 13.10.3077 puts the cookie at EBP-4 and the index below the buffer.
+  The 13.00.9466 probe also adds a pair of XORs absent here. The only
+  assembly in these wrappers is the common compiler prologue and return
+  convention in stack_check.h. Both reference the original CRT symbols.
+  Platform and CRT code are external.

@@ -2,12 +2,15 @@
 00011000 000134a0 reviewed 2D drawing
 000134f0 000139a0 library D3D state, texture, primitive and shader forwarding inlines
 00022560 000227e0 reviewed Resource memory
+00024230 00024740 reviewed File and resource requests
 00029be0 00029d50 reviewed Resource memory
 00057150 00057150 reviewed Camera playback
 00057260 00057260 reviewed Camera playback
 00057350 00057350 reviewed Vectors, angles and random numbers
 000577b0 00057c40 reviewed Matrices and projection
+00057e50 00058090 reviewed File and resource requests
 0005ef30 0005efe0 reviewed Resource memory
+0005f070 0005f070 reviewed File and resource requests
 0006a1e0 0006a1e0 reviewed Vectors, angles and random numbers
 000977e0 00097d00 reviewed Matrix inversion
 00097dc0 00097dc0 reviewed Projected lines and cylinders
@@ -41,6 +44,7 @@
 0018be40 0018be40 reviewed Lighting geometry
 0018beb0 0018beb0 reviewed Vectors, angles and random numbers
 001e6e10 001e6e10 reviewed Task scheduling
+001f2540 001f2780 reviewed File and resource requests
 001f2830 001f28c0 reviewed Camera shake and collision
 001fa870 001fa890 reviewed Camera shake and collision
 001fdce0 001fdce0 reviewed Camera shake and collision
@@ -56,6 +60,7 @@
 00212080 002124d0 reviewed Stage lighting
 00212520 00212520 reviewed Model lighting queries
 00212830 00212830 reviewed Vectors, angles and random numbers
+00212fb0 00212fb0 reviewed File and resource requests
 00213660 00213660 reviewed Lighting geometry
 00217640 00217830 reviewed Stage areas and item actions
 00217860 002178e0 reviewed Stage lighting
