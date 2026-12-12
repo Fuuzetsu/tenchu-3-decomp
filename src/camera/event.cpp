@@ -1,3 +1,4 @@
+#include "input.h"
 #include "camera_control.h"
 #include "camera_data.h"
 #include "screen.h"

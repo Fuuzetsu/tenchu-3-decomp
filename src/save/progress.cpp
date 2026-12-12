@@ -19,7 +19,7 @@ DATA_SECTION GameProgress retryProgress = {};
 DATA_SECTION SaveData newGame = {
     10, 1, 100, 100, 0,
     {DEFAULT_CONTROLS, DEFAULT_CONTROLS, DEFAULT_CONTROLS, DEFAULT_CONTROLS},
-    {1, 1, 1, 1, 1, 1, 1, 1},
+    {1, 1, 1, 1}, {1, 1, 1, 1},
     0, 1, {},
     {
         {}, 3,

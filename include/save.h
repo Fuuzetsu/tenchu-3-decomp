@@ -30,7 +30,7 @@ struct SaveData {
     int version;
     signed char difficulty, effectsVolume, musicVolume, voiceOption;
     signed char controls[4][16];
-    signed char settings[8];
+    signed char vibration[4], settings[4];
     unsigned short flags;
     signed char setting52;
     signed char settings53[5];

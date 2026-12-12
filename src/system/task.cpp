@@ -1,3 +1,4 @@
+#include "input.h"
 #include "task.h"
 #include "block_pool.h"
 #include "linkage.h"
@@ -8,8 +9,6 @@ DATA_SECTION Task *runningTask = 0;
 DATA_SECTION short suspendGameplay = 0;
 DATA_SECTION short suspendActors = 0;
 DATA_SECTION int freezeTasks = 0;
-
-extern unsigned repeatButtons[];
 
 void idleTask(void *data)
 {

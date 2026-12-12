@@ -53,7 +53,7 @@ void applySettings()
 void applyRegionalEffects()
 {
     if (releaseLanguage == Japanese) {
-        if (gameSave.settings[7])
+        if (gameSave.settings[3])
             regionalEffectMode = 0;
         else
             regionalEffectMode = 4;

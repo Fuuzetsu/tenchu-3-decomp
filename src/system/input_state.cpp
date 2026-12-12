@@ -1,0 +1,46 @@
+#include "input.h"
+#include "linkage.h"
+
+DATA_SECTION unsigned inputCodes = 0;
+DATA_SECTION unsigned short inputOption = 0;
+DATA_SECTION unsigned heldButtons[2] = {};
+DATA_SECTION unsigned pressHistory[2][6] = {};
+DATA_SECTION short keyInterval[2] = {};
+DATA_SECTION unsigned menuButtons[2] = {};
+DATA_SECTION unsigned short inputPhase[2] = {};
+DATA_SECTION unsigned short sharedPressIndex = 0;
+DATA_SECTION unsigned previousButtons[2] = {};
+DATA_SECTION unsigned sharedPressHistory[6] = {};
+DATA_SECTION unsigned previousStickButtons[2] = {};
+DATA_SECTION unsigned char padData[2][32] = {};
+DATA_SECTION unsigned recentButtons[2] = {};
+DATA_SECTION unsigned pressedButtons[2] = {};
+DATA_SECTION short padType[2] = {};
+DATA_SECTION unsigned cancelButton = 0;
+DATA_SECTION float stickHeading[2] = {};
+DATA_SECTION unsigned stickPressed[2] = {};
+DATA_SECTION short motorStrength[2][2] = {};
+DATA_SECTION unsigned sharedStickHistory[6] = {};
+DATA_SECTION unsigned sharedPrevious = 0;
+DATA_SECTION unsigned short stickIndex[2] = {};
+DATA_SECTION unsigned short pressIndex[2] = {};
+DATA_SECTION unsigned short sharedInterval = 0;
+DATA_SECTION unsigned stickButtons[2] = {};
+DATA_SECTION unsigned short repeatTimer[2] = {};
+DATA_SECTION unsigned recentStickButtons[2] = {};
+DATA_SECTION unsigned char motorMap[2][8] = {};
+DATA_SECTION StickAxes sticks[2] = {};
+DATA_SECTION unsigned short repeatInterval[2] = {};
+DATA_SECTION unsigned char motorCommand[2][8] = {};
+DATA_SECTION unsigned confirmButton = 0;
+DATA_SECTION int motorFrames[2] = {};
+DATA_SECTION unsigned stickHistory[2][6] = {};
+DATA_SECTION short rightStickMoved[2] = {};
+DATA_SECTION short motorUpdate[2] = {};
+DATA_SECTION short stickSpeed[2] = {};
+DATA_SECTION unsigned short sharedStickIndex = 0;
+DATA_SECTION short sharedKeyInterval = 0;
+DATA_SECTION unsigned releasedButtons[2] = {};
+DATA_SECTION unsigned short sharedRepeatTimer = 0;
+DATA_SECTION unsigned repeatButtons[2] = {};
+DATA_SECTION short keyTimer[16][2] = {};

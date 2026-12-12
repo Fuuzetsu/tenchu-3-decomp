@@ -650,3 +650,22 @@ port -2. The original order is preserved. The interrupting condition
 at 0x8c6614 also occurs during save prompts. The two network flags
 tested at 0x17010 are named provisionally based on their roles in
 the synchronized input and sound-event paths.
+
+## Controller polling and repeat
+
+The seven routines initialize input, poll a player, schedule vibration
+and handle menu repeat. The standard vibration call reads a setting for
+the physical port. The forced call skips that setting. Both language
+branches bind A to confirm and B to cancel.
+
+The packet has active-low buttons and four 8-bit axes. Polling keeps
+six-frame histories for both physical buttons and an alternate mask
+where left-stick directions replace the D-pad. The two speed thresholds
+are 40 and 75 on the larger axis displacement. Below the first threshold
+the heading is a full turn. The repeat code uses a separate countdown
+for each of 16 buttons on each player.
+
+The zero-returning stub at 0x22f120 is used in several roles. The motor
+configuration passes its result as the player index, even for the second
+pad. The reset path first clears the axes and then centers them at four.
+Both details are preserved.

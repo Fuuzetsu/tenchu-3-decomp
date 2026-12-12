@@ -264,3 +264,10 @@ checks 85,301 code/table bytes, 74,491 data bytes and 17,071,681 BSS bytes.
 The port adapter, warning layouts and expanding frame now match. Follow
 the buttons through the polling state machine at 0x250c40 and the repeat
 and vibration logic used by the menus.
+
+## Controller polling and repeat
+
+452 reviewed game functions and four generated entries match. The build
+checks 89,245 code/table bytes, 74,503 data bytes and 17,072,173 BSS bytes.
+Polling now connects to the task and camera controls. Trace the per-frame
+update at 0x2515e0 and the 31 input sequences it reads via 0x251fd0.

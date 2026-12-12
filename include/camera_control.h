@@ -68,7 +68,6 @@ struct CameraController : CollisionBody {
 
 extern CameraController *cameraControllers[2];
 extern float cameraFocalLengths[2];
-extern unsigned releasedButtons[];
 
 void clearCameraHistory(CameraController *control, Vec4 *history);
 void filterEventMotion(CameraController *control, Vec4 *history, Vec4 *motion, float rate);
