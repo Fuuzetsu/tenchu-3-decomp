@@ -1,6 +1,6 @@
 """Check event manager requests against the retail K2V and TCD directories."""
 
-from struct import unpack_from
+from struct import pack, unpack_from
 import subprocess
 
 from extract import SECTOR, read_at
@@ -15,7 +15,7 @@ def words(data, offset, count):
     return unpack_from(f"<{count}I", data, offset)
 
 
-def check_scene(disc, name, requested):
+def check_scene(disc, name, requested, stream):
     sector, size = disc.locate("media/k2/" + name)
     require(size >= 32, name)
     if not requested:
@@ -26,7 +26,9 @@ def check_scene(disc, name, requested):
         require(size == 55232, name)
     else:
         require(size <= requested < size + SECTOR and requested % SECTOR == 0, name)
-    header = read_at(disc.stream, sector, min(SECTOR, size))
+    require(size <= 32 * 1024 * 1024, name)
+    data = read_at(disc.stream, sector, size)
+    header = data[:SECTOR]
     count = words(header, 20, 1)[0]
     require(header[:4] == b"EVDv" and 0 < count <= (len(header) - 32) // 8, name)
     records = words(header, 32, 2 * count)
@@ -34,6 +36,8 @@ def check_scene(disc, name, requested):
     for offset, frames in zip(records[::2], records[1::2]):
         require(previous < offset < size - 32 and not offset % 16 and frames, name)
         previous = offset
+    stream.write(pack("<I", size))
+    stream.write(data)
     return count
 
 
@@ -92,7 +96,15 @@ def check_events(disc):
             require(str(exc) == f"Missing {path}", name)
         else:
             raise ValueError(f"Unexpected zero-size scene on disc {name}")
-    cuts = sum(check_scene(disc, name, size) for name, size in scenes.items())
+    with subprocess.Popen(
+        [".build/test-mission", "cuts"], stdin=subprocess.PIPE
+    ) as driver:
+        cuts = sum(
+            check_scene(disc, name, size, driver.stdin) for name, size in scenes.items()
+        )
+        driver.stdin.close()
+        require(driver.wait() == 0, "Scene playback")
+
     require(sum(size == 0 for size in scenes.values()) == 2, "Empty scene requests")
     blocks = groups = lines = 0
     banks = {}
@@ -113,7 +125,7 @@ def check_events(disc):
         "Event coverage",
     )
     print(
-        f"{len(scenes)} K2V headers ({cuts:,} cuts, 2 zero-size requests) and {blocks} TCD blocks "
+        f"{len(scenes)} K2V headers ({cuts:,} cuts, {cuts * 16:,} tracks, 2 zero-size requests) and {blocks} TCD blocks "
         f"({groups} groups, {lines:,} strings) verified. Skipped {len(absent)} empty scene requests "
         f"and {len(captions) - blocks} distinct out-of-file Japanese caption ranges."
     )

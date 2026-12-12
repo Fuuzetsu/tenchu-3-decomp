@@ -1,5 +1,6 @@
 #pragma once
 
+#include "draw_packets.h"
 #include "task.h"
 
 struct EventLight {
@@ -12,7 +13,7 @@ extern EventLight eventLights[24];
 extern unsigned short eventState, eventRequests, eventFlags;
 extern signed char eventReady, stage7EventCount;
 extern unsigned eventCapacity;
-extern short eventDelay, eventCut;
+extern short eventDelay, eventCut, eventFrame;
 extern unsigned char eventRoute[4];
 extern unsigned short eventVoice, eventText;
 extern unsigned char *eventScene, *eventCaptions;
@@ -51,11 +52,42 @@ extern StageEvents rikimaruStage8A, rikimaruStage8B, rikimaruStage9A, rikimaruSt
 extern StageEvents ayameStage8A, ayameStage8B, ayameStage9A, ayameStage9B;
 extern StageEvents *currentEvents;
 
+struct EventCaption {
+    short x, y;
+    const char *text;
+};
+
+struct SceneHeader {
+    char magic[4];
+    float origin[3];
+    int unknown10;
+    short cuts, unknown16;
+    unsigned char branching, skipCut, endA, endB;
+    unsigned char flags, options[3];
+};
+
 struct EventManager : Task {
     unsigned short phase, index, cancel, loads;
-    unsigned char unknown28[0x50];
+    short cuts, cut;
+    int duration, rateStep, elapsed, frame, nextCommand;
+    unsigned char *cameraData;
+    float cameraSpeed, cameraFrame;
+    int cameraIndex, cameraTime, cameraKeys;
+    unsigned flags;
+    unsigned char *commands;
+    short captionIndex, unknown62;
+    EventCaption top, bottom;
+    unsigned *lights;
     signed char (*trigger)();
-    unsigned char unknown7c[0xb8];
+    signed char propState[4];
+    float focalLength;
+    SpritePacket cursor;
+    SolidPacket blackout;
+    unsigned char unknown110[8];
+    unsigned char lastCut, branching, skipCut, nextCut, endA, endB;
+    unsigned char unknown11e[12];
+    short unknown12a;
+    int unknown12c, ready;
 };
 
 extern unsigned short previousEventMode;
@@ -97,6 +129,45 @@ signed char rikimaruEvent30();
 signed char alternateEvent30();
 #undef EVENT_TRIGGERS
 
+enum SceneFlag {
+    SceneRunning = 1, EndMissionAfterScene = 4, SceneStarting = 8,
+    SceneEnding = 0x10, SceneChoice = 0x20, ChangeCut = 0x40,
+    HoldScene = 0x80, ShowSceneImage = 0x100, WaitForSceneData = 0x800
+};
+
 enum EventTrigger { NoEvent = 0, FadeToEvent, ImmediateEvent };
 int stage2DefeatPending();
 int stage5EventGate(int gate);
+
+extern signed char *branchSceneSounds[4][2];
+extern signed char *stageSceneSounds[31][3];
+extern signed char *afterEventBanks[15][3];
+
+extern unsigned healthDisplayCount, secondHealthDisplayCount;
+extern unsigned char eventChannels[24];
+extern short sceneLightCount, stageLightCount, indexedLightCount;
+extern int ambienceDepth;
+
+void startStageAmbience();
+void stopStageAmbience();
+void prepareEvent(void *task);
+void playEvent(void *task);
+void exitEvent(void *task);
+void finishEvent(void *task);
+void idleEvent(void *task);
+void drawEventBlackout(EventManager *manager);
+int eventCutTrack(unsigned char **track, int cut, int index);
+
+extern unsigned *captionGroup;
+extern unsigned captionLines;
+extern unsigned short captionsEnabled, eventCameraStep;
+extern float eventCamera[3], previousEventCamera[3], eventOrigin[3];
+extern short eventCutCount;
+extern unsigned char sceneOptions[3];
+extern int previousEventFrame;
+
+void processEventCommands(void *task);
+void moveEventCamera(void *task);
+void loadEventLights(EventManager *manager);
+void updateEventChoice(EventManager *manager);
+void drawEventImage();

@@ -765,3 +765,10 @@ K2V scene and TCD caption tables, then follow per-stage setup.
 checks 531,415 code/table bytes, 195,985 data bytes, 23,264,073 BSS bytes
 and 632 bytes of exception code and metadata. Continue with the scene
 playback driver and stage-specific setup.
+
+## Scene playback and sound banks
+
+1,524 reviewed game functions and 51 generated entries match. The build
+checks 537,040 code/table bytes, 196,767 data bytes, 23,264,144 BSS bytes
+and 632 bytes of exception code and metadata. Follow the cut command
+interpreter, choices, camera and light data.

@@ -202,7 +202,9 @@
 000b7790 000b7790 reviewed Mission events, scene files and captions
 000b7970 000b79e0 reviewed Stage lifecycle and event state
 000b7a50 000b8530 reviewed Mission events, scene files and captions
+000b8610 000b99d0 reviewed Scene playback and sound banks
 000bd170 000bd4f0 reviewed Stage lifecycle and event state
+000bec40 000bec40 reviewed Scene playback and sound banks
 000bf2b0 000bf2b0 reviewed Stage lifecycle and event state
 000bf510 000c0b80 reviewed Font pages and text layout
 000c2ec0 000c2ec0 reviewed 2D drawing
@@ -564,6 +566,7 @@
 002d19f0 002d1bb0 reviewed Game Over messages
 002d1d00 002d1d00 reviewed Compressed assets
 002d1d80 002d1d80 reviewed Game Over messages
+002d21b0 002d2220 reviewed Scene playback and sound banks
 002d3fd0 002d4590 reviewed Task scheduling
 002e3210 002e5930 reviewed Water grid, ripples and falling drops
 002f1410 002f1410 reviewed Enemy updates and frame playback

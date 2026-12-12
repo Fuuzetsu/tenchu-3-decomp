@@ -2493,3 +2493,30 @@ startup defaults. Its exceptions are kept separate from valid reads.
 * The Japanese caption banks contain only one sector in total. Of
   32 nonempty table entries, 31 reference 29 distinct ranges beyond
   those files. No out-of-range data is used in the disc check.
+
+## Scene playback and sound banks
+
+The scene driver waits for area reads, stops stage ambience and clears
+health displays, light lists and 24 channel flags. It selects a scene
+bank by branch, stage, layout and clip index. The return table has
+ten main rows and five extra rows. A value of -1 selects bank zero.
+Finishing the second Rikimaru scene in stage 4 swaps two model slots,
+restores health and clears a status flag. The stage exit path instead
+stops channels 1 through 24 and waits for music and event cleanup.
+
+K2V cut records hold an offset relative to byte 32 and a frame count.
+The first 64 bytes of each cut contain 16 relative track offsets.
+The caller narrows the duration to a signed short. All 3,768 cuts
+fit, spanning 2 to 3,000 frames. Track zero drives scene commands.
+The 50 Hz path takes an extra frame every fifth tick. During a choice
+the time stands still and the caption positions and font size change.
+Start is latched until release and may skip to the branch cut before
+the last cut. The direct skip sets the global cut for command execution
+and leaves the manager's cut in place.
+
+The disc test checks 60,288 track pointers and exercises skipping in
+all 356 scenes, including 16 with branching enabled. The host also
+checks both clocks on two synthetic cuts, an empty track, the stage
+4 return, controls and ambience. The test supplies the command,
+camera, lighting, choice and drawing boundaries. Decoding a directory
+does not establish the contents of an individual track.

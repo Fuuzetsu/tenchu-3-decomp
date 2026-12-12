@@ -24,7 +24,7 @@ DATA_SECTION short eventFrame = 0;
 DATA_SECTION unsigned char *eventScene = 0;
 DATA_SECTION unsigned char *eventCaptions = 0;
 DATA_SECTION unsigned char eventRoute[4] = {};
-DATA_SECTION unsigned short eventRate = 0;
+DATA_SECTION unsigned short captionsEnabled = 0;
 DATA_SECTION unsigned short eventVoice = 0;
 DATA_SECTION unsigned short eventText = 0;
 
@@ -64,7 +64,7 @@ void resetMissionScript()
     eventRoute[1] = progress.flags[2];
     eventRoute[2] = progress.flags[4];
     eventRoute[3] = 0;
-    eventRate = 1;
+    captionsEnabled = 1;
     clearEventLights();
 
     switch (voiceLanguage) {

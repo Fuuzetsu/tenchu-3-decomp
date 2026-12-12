@@ -293,6 +293,7 @@ void resetSurfaceView(Actor *actor);
 unsigned actorState(Actor *actor);
 int actorEffectLevel(Actor *actor);
 unsigned char actorEffect(Actor *actor);
+void clearActorStatusBit0(Actor *actor);
 void clearActorEffect(Actor *actor);
 int updateActorTimers(Actor *actor);
 

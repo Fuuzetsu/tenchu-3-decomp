@@ -38,9 +38,8 @@ int closeMusic() { return 1; }
 int loadLoopingMusic(unsigned short) { return 1; }
 int loadMusic(unsigned short) { return 1; }
 int playMusic(unsigned short) { return 1; }
-void startFade(int frames, FadeMode mode) { assert(mode == ToBlack); ++fades; duration = frames; }
+void startFade(int frames, FadeMode mode) { assert(mode == ToBlack || mode == FromBlack); ++fades; duration = frames; }
 int fadeComplete() { return complete; }
-void beginEvent(void *) { assert(false); }
 void resetDoorLocks() {}
 void prepareResource(int mode) { assert(mode == 0); }
 
@@ -288,11 +287,18 @@ static void checkStart()
     }
 }
 
+void checkSceneFiles();
+void checkPlayback();
+
 int main(int argc, char **argv)
 {
     mission = &state;
     mission->player = playerActors[0] = &player;
     player.health = 10;
+    if (argc == 2 && !strcmp(argv[1], "cuts")) {
+        checkSceneFiles();
+        return 0;
+    }
     disc = argc == 2 && !strcmp(argv[1], "disc");
     allRoutes();
     disc = false;
@@ -301,4 +307,5 @@ int main(int argc, char **argv)
     runRoute(true);
     checkTriggerTiming();
     checkStart();
+    checkPlayback();
 }
