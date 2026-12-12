@@ -8,6 +8,8 @@
 
 void checkProps();
 void checkBambooDisc();
+void checkDoorMotion();
+void checkDoorDisc(int stage);
 
 static CollisionWork work;
 SpritePacket *spriteBuffer = (SpritePacket *)&work;
@@ -180,6 +182,7 @@ static void verifyArchive()
     int blocks = 0, end = 0, groups = 0, triangles = 0, degenerate = 0, overshoots = 0;
     for (int stage = 0; stage < 31; ++stage) {
         load(stage);
+        checkDoorDisc(stage);
         if (stage == 1)
             checkBambooDisc();
         int offset = collisionOffsets[stage], size = collisionSizes[stage];
@@ -330,6 +333,7 @@ int main(int argc, char **)
     checkTrace();
     checkTree();
     checkProps();
+    checkDoorMotion();
     memset(archive, 0, sizeof(archive));
     if (argc > 1)
         verifyArchive();

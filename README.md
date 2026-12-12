@@ -116,5 +116,6 @@ view. The BOH.BIN reader checks every group address in all 23 distinct
 stage blocks, all eight aliases, and the orientation of the 59,132
 nondegenerate triangles. It tests the two stage projections on each of
 these triangles in isolation and checks all 30 bamboo groups against the
-cut and debris logic. These tests use GCC and in-memory inputs.
+cut and debris logic. The disc checks also exercise door registration,
+layout-specific locks and key use. These tests use GCC and in-memory inputs.
 No original assets are saved.

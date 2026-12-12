@@ -12,7 +12,7 @@ int stage2ItemAction(int item)
     switch (item) {
     case 49:
         if (currentArea == 55 && !testPlayerBox(&stage2ItemBox, 0) &&
-            consumeAreaTrigger())
+            unlockAreaDoor())
             return 1;
         return 0;
     }
@@ -25,11 +25,11 @@ int stage3ItemAction(int item)
     case 49:
         if (currentArea == 78) {
             if (missionStats[0].character == 2 &&
-                !testPlayerBox(&stage3ItemBoxes[0], 0) && consumeAreaTrigger())
+                !testPlayerBox(&stage3ItemBoxes[0], 0) && unlockAreaDoor())
                 return 1;
         } else if (currentArea == 93) {
             if (missionStats[0].character != 2 &&
-                !testPlayerBox(&stage3ItemBoxes[1], 0) && consumeAreaTrigger())
+                !testPlayerBox(&stage3ItemBoxes[1], 0) && unlockAreaDoor())
                 return 1;
         }
         return 0;

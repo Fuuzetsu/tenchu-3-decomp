@@ -116,6 +116,7 @@ int musicState();
 
 void recordEffect(unsigned short id, unsigned source);
 int playEffect(unsigned short id, unsigned char source);
+void playPositionSound(unsigned short sound, const struct Vec4 *position);
 int playStereoEffect(unsigned short id, unsigned short left, unsigned short right, unsigned char source);
 int stopEffect(unsigned short id);
 int playOnChannel(unsigned short id, unsigned char channel);

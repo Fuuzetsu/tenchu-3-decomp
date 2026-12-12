@@ -122,9 +122,9 @@ and the pointers to active mission, trigger list and area maps.
   The 0x217830 wrapper turns this into area zero. The current area is set
   from this wrapper at 0x21a1a0 and 0x21a4e5.
 * Stage 2 and 3 item 49 checks require the current area, an inclusive
-  player box test and a matching active trigger. The first such trigger
-  is cleared. The definition index selects a 0x38-byte record. Each
-  trigger has stride 0x34c. The enclosing task is installed at 0x231d1c.
+  player box test and a matching locked door. The first such door
+  is unlocked. The definition index selects a 0x38-byte record. Each
+  door has stride 0x34c. The enclosing task is installed at 0x231d1c.
   Stage 4 checks the area at the player's position directly for character
   1 and item 50. The default action returns -1 for ordinary handling.
 * StageBox stores X limits in ascending order and Y and Z in descending
@@ -1956,3 +1956,35 @@ category from the full form even when the active body is shorter.
 The function sets a delay of 30 without counting it down here. Tests
 explicitly clear it for the second cut and check all three falling
 piece modes through the fade and slot return.
+
+## Sliding doors and keys
+
+The Door task owns 48 entries and supplies two pointers to the same
+manager. Item 49 uses the second pointer. This identified the earlier
+area trigger records as doors and their active bytes as locks. Both
+paths now use the same structures. The tables for stage 0 and 16 have
+separate file lists and definitions but share the five approach zones.
+The constructor selects stage 16's table for stage 18 too. Registration
+accepts stage 28 directly, while the group dispatcher omits it. The
+disc harness checks all 31 slots including 19, 27 and 28 which contain
+door groups skipped by that dispatcher.
+
+A closed door checks the model yaw quadrant, the player's side of the
+zone and a 100-unit height allowance. Player state bit 8 uses the two
+edge strips and the opposite facing. Once moving, the door uses the
+whole zone. Both movement routines calculate an unused squared distance.
+Types 2 to 5 stack two panels by starting the second movement halfway
+through the first. Types 0 and 1 part at the middle, while 6 to 9 have
+one panel. The opposite displacement uses a separate single-precision
+load before negation. Rendering the second panel depends on visibility
+of the first. Door sounds take the collision origin with W set to one,
+and positional sound negates X for the audio engine.
+
+Tests cover the ten types and both timing modes. The first delay
+restores collision and sets surface bit 4 on each face. The second
+clears the bit. Only then do the panels move shut. The disc checks
+exercise 49 registrations per pass over the seven supported slots,
+with additional layout trials on stages 2 and 3. Key use tests check
+the player box, character restriction, reset and the single playback
+of effect 3129. The lock task keeps its played flag after a reset.
+Rendering and audio submissions are intercepted on the host.

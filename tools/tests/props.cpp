@@ -15,9 +15,10 @@ void *graphicsDevice;
 unsigned repeatButtons[2], stageSignals, renderFrame;
 short currentStage;
 unsigned short stageLayout;
-static unsigned char objects[0x50000];
+static unsigned char objects[0xb0000];
 unsigned char *stageObjectData = objects;
-static LegacyModel meshes[32];
+unsigned char *stageEffectData = objects;
+static LegacyModel meshes[128];
 static int created, released, opens, breaks, knocks, cuts, dust, shadows;
 
 LegacyModel::LegacyModel() {}
@@ -33,11 +34,11 @@ int LegacyModel::open(void *, const char *name, int mode)
 
 void initLegacyItem(ModelLighting *m, const int *offset, unsigned, int file, signed char mode)
 {
-    assert(created < 32 && mode == 1);
+    assert(created < 128 && mode == 1);
     m->base = (void *)offset;
     m->legacy = &meshes[created++];
     m->legacy->path = legacyFiles[file];
-    m->lightScale.w = 128;
+    m->lightScale = {128, 128, 128, 128};
 }
 
 void initBaseMotion(ModelLighting *, unsigned) {}
@@ -82,13 +83,24 @@ int handleProp5(CollisionGroup *, unsigned char) { assert(false); }
 int handleProp7(CollisionGroup *) { assert(false); }
 int handleProp9(CollisionGroup *) { assert(false); }
 void createStage29Prop(CollisionGroup *) { assert(false); }
-void registerDoor(CollisionGroup *) { assert(false); }
 
-static void setup(int stage)
+void beginStageTest(int stage)
 {
     currentStage = stage;
     stageSignals = created = released = 0;
     initTasks();
+}
+
+void endStageTest()
+{
+    assert(taskCount == 2 && created == released);
+    resourcePool.release((void **)&taskHead->next);
+    resourcePool.release((void **)&taskHead);
+}
+
+static void setup(int stage)
+{
+    beginStageTest(stage);
     initBodyLists();
     initShardSlots();
     assert(taskCount == 18 && created == 16 && !freeShardSlot());
@@ -101,10 +113,8 @@ static void teardown()
     assert(shardSlots[0].task->update == releaseShard && !shardSlots[0].task->alternate);
     runTasks(0);
     runTasks(0);
-    assert(taskCount == 2 && created == released);
     releaseBodyLists();
-    resourcePool.release((void **)&taskHead->next);
-    resourcePool.release((void **)&taskHead);
+    endStageTest();
 }
 
 static void hit(CollisionBody *body, CollisionBody *source)
