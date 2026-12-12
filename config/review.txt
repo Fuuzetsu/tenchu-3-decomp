@@ -54,6 +54,7 @@
 00099370 00099490 reviewed Matrices and projection
 00099660 00099990 reviewed Camera playback
 000999c0 000999c0 reviewed Camera shake and collision
+00099b40 00099b40 reviewed Weighted camera shots and motion paths
 0009ae20 0009b0c0 reviewed Camera playback
 0009b120 0009b120 reviewed Camera setup
 0009b180 0009bc70 reviewed Camera playback

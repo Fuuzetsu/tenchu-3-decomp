@@ -893,3 +893,26 @@ falls to one fifth. The follow tests now run the real handler and
 cover entry with the controls locked and unlocked, skill activation,
 zoom limits and the delay after release at both rates. Player field
 0x4dc is cleared on exit. Its broader use remains under investigation.
+
+## Weighted camera shots and motion paths
+
+The 4,821-byte HCM update selects the player's bank for IDs below 23
+and the shared bank for later IDs. Weights are added into a signed
+short. Actual phase totals range from 70 to 400. Zero-weight records
+are skipped. A blocked candidate can be rejected at the start or end
+of its path. A failed search sets shot 255 and switches to the mutable
+fallback at 0x4db354. The explicit collision override uses 0x4db370.
+The byte at 0x8e11ea, set by JNT_S and a related scene, suppresses
+collision checks independently. The four path modes use direct steps,
+scaled deltas, filtered deltas or repeated approach to the endpoint.
+The orbit record has distance and degree changes over a duration.
+
+The disc harness visits every nonzero-weight reference in each declared
+phase at both rates. It covers 639 references across 649 stored shots.
+Nine have zero weight, two shared shots are outside declared ranges
+and shared shot 220 occurs twice. The shared sequences with zero-based
+indices 7 and 29 end on nonzero times. The update tests the phase
+count only for an empty sequence, so playback reaching those times
+advances into the following records. The test verifies this transition
+in isolation. It does not establish whether the scene runs that long.
+The elapsed and phase clocks stop together at 32000.

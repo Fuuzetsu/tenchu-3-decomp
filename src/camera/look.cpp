@@ -1,6 +1,6 @@
 #include "camera_control.h"
 #include "character.h"
-#include "screen.h"
+#include "camera_timing.h"
 #include "stage.h"
 
 void selectModePose(CameraController *control, int mode)
@@ -12,7 +12,6 @@ void selectModePose(CameraController *control, int mode)
     copyVector(&control->localTarget, &local->target);
 }
 
-#define FRAME_COUNT(frames) ((gameFlags & Timing50Hz) ? truncateFloat((frames) * (5.0f / 6.0f)) : (frames))
 #define CONTROLS_LOCKED ((controlLocks & 0x20) | ((1 << control->player) & controlLocks))
 #define REMEMBER_PITCH()                                                           \
     orbitAngles(&s.angles, &control->eye, &control->target);                       \
@@ -37,7 +36,7 @@ void selectModePose(CameraController *control, int mode)
     }
 
 #define LIMIT_AXIS(counter, maximum, frames)                                       \
-    maximum = FRAME_COUNT(frames);                                                 \
+    maximum = CAMERA_FRAMES(frames);                                                 \
     if (control->counter > maximum)                                                \
         control->counter = (short)maximum
 
@@ -129,7 +128,7 @@ int updateSpecialCamera(CameraController *control)
         (control->mode == FollowCamera || control->mode == 6 ||
          control->mode == 1 || control->mode == 2)) {
         // A tap recenters. Only a continued hold enters the look view.
-        if (control->lookFrames < FRAME_COUNT(8)) {
+        if (control->lookFrames < CAMERA_FRAMES(8)) {
             if (!control->lookFrames) {
                 REMEMBER_PITCH();
             }
@@ -218,7 +217,7 @@ int updateSpecialCamera(CameraController *control)
         if (control->state >= 1) {
             control->state = 0;
             playerActors[control->player]->unknown4dc = 0;
-            control->clipDelay = (unsigned char)FRAME_COUNT(60);
+            control->clipDelay = (unsigned char)CAMERA_FRAMES(60);
             snapCameraHeading(control);
             control->zoom = 0.0f;
         }
@@ -232,7 +231,7 @@ int updateSpecialCamera(CameraController *control)
         case 21: case 22: case 23: case 24: case 25: case 26: case 27: case 28:
         case 29: case 30: case 31: case 32: case 33: case 34: case 35:
             followCameraHeading(control, 0.5f);
-            control->clipDelay = (unsigned char)FRAME_COUNT(60);
+            control->clipDelay = (unsigned char)CAMERA_FRAMES(60);
             clearCameraHistory(control, control->eyeHistory);
             clearCameraHistory(control, control->targetHistory);
             s.pose = s.presets->modes[control->mode].pose;

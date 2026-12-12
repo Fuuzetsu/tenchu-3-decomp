@@ -47,7 +47,72 @@ class Disc:
         return read_at(self.stream, *location)
 
 
+def shot_harness():
+    harness = Path(".build/test-shots")
+    harness.parent.mkdir(exist_ok=True)
+    subprocess.run(
+        [
+            "g++",
+            "-O2",
+            "-std=c++17",
+            "-fno-strict-aliasing",
+            "-fno-builtin",
+            "-ffunction-sections",
+            "-Wl,--gc-sections",
+            "-Iinclude",
+            "-D__stdcall=",
+            "-D__declspec(x)=",
+            "tools/tests/shots.cpp",
+            *(
+                f"src/camera/{unit}.cpp"
+                for unit in ("anchors", "data", "shots", "motion")
+            ),
+            *(
+                f"src/math/{unit}.cpp"
+                for unit in ("angles", "copy", "distance", "truncate", "vector")
+            ),
+            "-o",
+            harness,
+        ],
+        check=True,
+    )
+    return harness
+
+
+def check_shots(data, name, harness):
+    _, s, p, n, q, r, _ = unpack_from("<BBhhhhh", data)
+    require(min(s, p, n, q, r) >= 0, name)
+    phases = 12 + s * 4
+    shots = phases + p * 8
+    paths = shots + n * 28
+    orbits = paths + q * 24
+    require(orbits + r * 16 == len(data), name)
+    for i in range(n):
+        _, motion, anchor, _ = unpack_from("<4B", data, shots + i * 28)
+        index = unpack_from("<h", data, shots + i * 28 + 24)[0]
+        require(anchor <= 4 and motion <= 2, name)
+        if motion == 1:
+            require(0 <= index < q, name)
+        if motion == 2:
+            require(0 <= index < r, name)
+    choices = 0
+    for i in range(s):
+        count, _, start = unpack_from("<BBh", data, 12 + i * 4)
+        require(0 <= start <= p - count, name)
+        for j in range(start, start + count):
+            end, length, _, _, first = unpack_from("<hBBhh", data, phases + j * 8)
+            require(end >= 0 and 0 <= first < first + length <= min(n, 255), name)
+            weights = [data[shots + k * 28] for k in range(first, first + length)]
+            require(0 < sum(weights) < 32768, name)
+            choices += sum(w > 0 for w in weights)
+    played = subprocess.check_output([harness, name], input=data)
+    require(int(played) == choices, name)
+    return choices
+
+
 def camera_data(disc):
+    harness = shot_harness()
+    choices = 0
     archive = disc.read("BIN/CAM.BIN")
     header = disc.read("CAMERA/CAM.H").decode("ascii")
     events = unpack_from("<30i", disc.image.read(0x4DB248, 120))
@@ -60,11 +125,7 @@ def camera_data(disc):
         require(archive[pos : pos + len(data)] == data, name)
         if ext == "HCM":
             require(pos == shots[3 if name == "CAMALL" else int(name[-2:])], name)
-            _, s, p, n, q, r, _ = unpack_from("<BBhhhhh", data)
-            require(12 + s * 4 + p * 8 + n * 28 + q * 24 + r * 16 == len(data), name)
-            for i in range(s):
-                count, _, start = unpack_from("<BBh", data, 12 + i * 4)
-                require(0 <= start <= p - count, name)
+            choices += check_shots(data, name, harness)
         else:
             # The stage 17 offset in the XBE is one byte early.
             require(pos == events[int(name[-2:])] + (name == "EVSTG17"), name)
@@ -73,6 +134,8 @@ def camera_data(disc):
             for i in range(c):
                 _, count, start, _ = unpack_from("<BBBB", data, 4 + i * 4)
                 require(start + count <= n, name)
+    require(choices == 639, "Unexpected number of weighted shot references")
+    print(f"{choices} shot references selected and played at both 50 and 60 Hz")
     print(f"{len(index)} camera files match CAM.BIN and the expected sequence layouts")
 
 

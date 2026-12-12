@@ -115,7 +115,7 @@ void recordCameraMotion(CameraController *control, Vec4 *history, Vec4 *motion, 
 void startCameraEvent(int player, int id, unsigned char *finished, Vec4 *eye, unsigned char skippable);
 void updateCameraEvent(CameraController *control);
 void endCameraEvent(int player);
-void updateCameraShot(CameraController *control);
+int updateCameraShot(CameraController *control);
 void applyCameraShake(CameraController *control);
 void changeCameraMode(int player, int mode, int param, const Vec4 *subject,
                       float heading, int unused, int reset);

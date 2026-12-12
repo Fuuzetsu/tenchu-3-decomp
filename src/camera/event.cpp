@@ -1,10 +1,9 @@
 #include "input.h"
 #include "camera_control.h"
 #include "camera_data.h"
-#include "screen.h"
+#include "camera_timing.h"
 
 #define PI 3.14159265f
-#define FRAME_COUNT(frames) ((gameFlags & Timing50Hz) ? truncateFloat((frames) * (5.0f / 6.0f)) : (frames))
 
 void startCameraEvent(int player, int id, unsigned char *finished, Vec4 *eye, unsigned char skippable)
 {
@@ -39,7 +38,7 @@ void updateCameraEvent(CameraController *control)
         *sequence->finished = 1;
     if (!*sequence->finished) {
         ++sequence->elapsed;
-        if (sequence->frame >= FRAME_COUNT(eventCameraBank.keys[sequence->key].duration)) {
+        if (sequence->frame >= CAMERA_FRAMES(eventCameraBank.keys[sequence->key].duration)) {
             if (sequence->keyIndex == eventCameraBank.sequences[sequence->sequence].keyCount - 1) {
                 *sequence->finished = 1;
             } else {
@@ -62,13 +61,13 @@ void updateCameraEvent(CameraController *control)
     if (!*sequence->finished)
         ++sequence->frame;
 
-    if (sequence->frame < FRAME_COUNT(key->duration)) {
+    if (sequence->frame < CAMERA_FRAMES(key->duration)) {
         switch (key->motion) {
         case LinearMotion:
             subtractVector(&eyeStep, &key->endEye, &key->eye);
             subtractVector(&aimStep, &key->endTarget, &key->target);
             frameCount = key->duration - (key->duration - key->moveFrames);
-            frameCount = (short)FRAME_COUNT(frameCount);
+            frameCount = (short)CAMERA_FRAMES(frameCount);
             eyeStep.x /= frameCount;
             eyeStep.y /= frameCount;
             eyeStep.z /= frameCount;
@@ -84,7 +83,7 @@ void updateCameraEvent(CameraController *control)
             subtractVector(&eyeStep, &key->endEye, &key->eye);
             subtractVector(&aimStep, &key->endTarget, &key->target);
             frameCount = key->duration - (key->duration - key->moveFrames);
-            frameCount = (short)FRAME_COUNT(frameCount);
+            frameCount = (short)CAMERA_FRAMES(frameCount);
             eyeStep.x /= frameCount;
             eyeStep.y /= frameCount;
             eyeStep.z /= frameCount;
@@ -110,7 +109,7 @@ void updateCameraEvent(CameraController *control)
             subtractVector(&eyeStep, &key->endEye, &key->eye);
             subtractVector(&aimStep, &key->endTarget, &key->target);
             frameCount = key->duration - (key->duration - key->moveFrames);
-            frameCount = (short)FRAME_COUNT(frameCount);
+            frameCount = (short)CAMERA_FRAMES(frameCount);
             eyeStep.x /= frameCount;
             eyeStep.y /= frameCount;
             eyeStep.z /= frameCount;

@@ -119,6 +119,7 @@ void positionPlayerPair(int index);
 extern unsigned short actorSerial, playerStatus[2];
 extern unsigned controlLocks;
 extern short eventBlockers;
+extern signed char jointSceneActive;
 extern Actor *defeatSource;
 extern signed char rikimaruStage9Phase;
 

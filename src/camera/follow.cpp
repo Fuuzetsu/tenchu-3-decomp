@@ -1,15 +1,14 @@
 #include "camera_control.h"
-#include "screen.h"
+#include "camera_timing.h"
 #include "stage.h"
 
 #define HALF_PI 1.57079633f
 #define TURN_85 1.4835298f
 #define TURN_175 3.0543261f
-#define FRAME_COUNT(frames) ((gameFlags & Timing50Hz) ? truncateFloat((frames) * (5.0f / 6.0f)) : (frames))
 #define TURN_STEP(step) ((gameFlags & Timing50Hz) ? (step) * 1.2f : (step))
 #define CONTROLS_LOCKED ((controlLocks & 0x20) | ((1 << control->player) & controlLocks))
 #define LIMIT_TURN(frames)                                                        \
-    turnLimit = FRAME_COUNT(frames);                                               \
+    turnLimit = CAMERA_FRAMES(frames);                                               \
     if (control->turnFrames > turnLimit)                                          \
         control->turnFrames = (short)turnLimit
 
@@ -230,7 +229,7 @@ int updateFollowCamera(CameraController *control)
     recordCameraMotion(control, control->targetHistory, &s.targetDelta, s.presets->modes[control->mode].motionRate);
     addDisplacement(&s.nextTarget, &control->target, &s.targetDelta);
     if (control->mode == 18 || control->mode == 19 || control->mode == 20)
-        control->clipDelay = (unsigned char)FRAME_COUNT(60);
+        control->clipDelay = (unsigned char)CAMERA_FRAMES(60);
 
     s.obstruction = 0;
     if (!control->clipDelay) {

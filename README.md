@@ -16,7 +16,7 @@ and a pinned Visual C++ 7.1 compiler running through wibo. See
 ```
 
 The test command also runs host checks of controller input, player status,
-text layout and camera visibility.
+text layout, terrain sampling, camera input and visibility.
 
 The importer also accepts a standalone `default.xbe`. It verifies the retail
 hash before writing `discs/xbox/default.xbe`. Other game releases, including
@@ -74,8 +74,10 @@ and pending compiler-generated entries, including the array constructor helper.
 ```
 
 This uses the game partition directly. It checks the camera files against
-the archive index and compares the recovered C++ decompressor with an
-independent reader on all 48 Game Over entries in the Japanese, English
+the archive index, then runs the recovered shot player at both frame
+rates with deterministic draws, host transforms and scripted collision
+results. It compares the recovered C++ decompressor with an independent
+reader on all 48 Game Over entries in the Japanese, English
 and French archives. It also checks the directories of all six .con files
 against the two recovered readers and decodes the largest entry of
 each through both transfer paths. A separate comparison connects the
