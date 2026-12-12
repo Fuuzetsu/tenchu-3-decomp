@@ -70,7 +70,7 @@ void transformModelLights(ModelLights *settings, const ApiMatrix *world)
         settings->colors[i].x = lights[settings->nearest[i]].color.x;
         settings->colors[i].y = lights[settings->nearest[i]].color.y;
         settings->colors[i].z = lights[settings->nearest[i]].color.z;
-        if (i == 2 && (gameMode == InMission || gameMode == SkillDemonstration || gameMode == 2)) {
+        if (i == 2 && (gameMode == InMission || gameMode == InCutscene || gameMode == 2)) {
             settings->positions[i].w = 1000000.0f;
             settings->colors[i].x *= 0.8f;
             settings->colors[i].y *= 0.8f;

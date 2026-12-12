@@ -9,6 +9,7 @@ from struct import pack, unpack_from
 import subprocess
 
 from check_areas import check_areas
+from check_events import check_events
 from check_geometry import check_geometry
 from check_maps import check_maps
 from check_mesh import MeshReader
@@ -703,6 +704,7 @@ def main():
         camera_data(disc)
         game_over(disc)
         check_enemies(disc)
+        check_events(disc)
         check_maps(disc)
         media(disc)
         subprocess.run(["bash", "tools/tests/collision.sh"], check=True)

@@ -2455,3 +2455,41 @@ switching tracks and closing immediately. A queued request takes over
 only when the active action clears. The duplicate step reset in the
 stage music restore routine occurs in the executable. Host tests cover
 the seven language settings, both kinds of music stream and retries.
+
+## Mission events, scene files and captions
+
+The EMng task chooses one of three 31-entry schedules. Rikimaru and
+Ayame have separate A and B lists for stages 8 and 9. A route byte of
+one selects A. The text selector tests for a nonzero byte instead.
+The death check consults the default schedule even on the B route.
+Each file has a flag word, an eight-byte name and six sector-rounded
+sizes. The manager allocates the maximum for the active language once,
+then overwrites the capacity variable with the selected size. Later
+scenes skip the caption read. On cancellation it still finishes both
+reads before freeing the buffers and removing the task.
+
+The 34 trigger callbacks return zero, a request for a black fade, or
+an immediate start. A blocked player defers a request until the
+eligibility check succeeds again. Mode 5 also runs these scenes, so
+the shared name is now InCutscene. Stage 2 checks six actor slots
+beginning at eight, negating flags before masking with one. Tests
+exercise that ordering, the exact stage 6 height test, a door approach,
+the stage 0 delay at both rates, the fixed 480-tick stage 3 timer,
+stage 5's area transition and the three event start paths.
+
+The host drives scene loads with rejected requests, delayed completion
+and cancellation. The disc check visits 356 EVDv headers and 3,768
+cuts, and 219 TCDt blocks with 559 groups and 7,317 string offsets.
+The language sweep includes combinations beyond this release's
+startup defaults. Its exceptions are kept separate from valid reads.
+
+* Stage 16 for Ayame and Tesshu declares five files but points to
+  Rikimaru's four RSE3 pointers. The next word is the flags field of
+  RS17D1. Tests check the counts and sharing without indexing past
+  the array. Stage 28 uses the same four clips with no trigger.
+* French and Italian RS4D2 files exist even though their sizes are
+  zero in the table. The 28 other zero-size requests in those two
+  languages, for AS8D4 and bonus stages, have no file.
+* The Japanese caption banks contain only one sector in total. Of
+  32 nonempty table entries, 31 reference 29 distinct ranges beyond
+  those files. No out-of-range data is used in the disc check.

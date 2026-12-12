@@ -57,3 +57,6 @@ extern Vec4 stage2Arrivals[3];
 extern Vec4 stage9Arrivals[1];
 extern Vec4 stage17Arrivals[1];
 void relocateStage0Player();
+
+extern unsigned short areaFadeFrames, areaChangeIndex;
+int beginAreaTransition(int frames, unsigned short index, unsigned short flags);

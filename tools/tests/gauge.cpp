@@ -219,7 +219,7 @@ static void checkDemo(bool pal)
     const int duration = pal ? 1004 : 1195;
     const int voice = pal ? 3174 : 3877;
     bool skip = !pal;
-    assert(gameMode == SkillDemonstration && timerFlags == 1 && eventBlockers == 1);
+    assert(gameMode == InCutscene && timerFlags == 1 && eventBlockers == 1);
     assert(!stageClear.enabled && !skillDisplay);
     camera.mode = 1;
     animationComplete = false;

@@ -29,7 +29,7 @@ SkillDemo *startSkillDemo(short player)
         blockActorEvents();
         timerFlags |= 1;
         disableClearEvent();
-        changeGameMode(SkillDemonstration);
+        changeGameMode(InCutscene);
     }
     return demo;
 }

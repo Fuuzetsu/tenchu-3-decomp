@@ -96,7 +96,7 @@ int updateModelPose(ModelLighting *model)
     switch (gameMode) {
     case InMission:
     case 4:
-    case SkillDemonstration:
+    case InCutscene:
         mesh->floorHeight = -modelFloorHeight(&model->position, 10.0f);
         break;
     default:

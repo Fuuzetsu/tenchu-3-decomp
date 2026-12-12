@@ -207,7 +207,7 @@ static void checkLights(Model &model)
         transformModelLights(&local, &model.world);
         assert(local.positions[1].y == 5 && local.positions[1].w == 10);
         assert(local.ambient.x == 0.475f && local.ambient.y == 0.2375f);
-        if (mode == 2 || mode == InMission || mode == SkillDemonstration) {
+        if (mode == 2 || mode == InMission || mode == InCutscene) {
             assert(local.colors[2].z == 0.4f && local.positions[2].w == 1000000);
             assert(local.ambient.z == 0.1f);
         } else {

@@ -275,6 +275,7 @@ extern StageActors stageActors;
 extern Actor *defeatSource;
 extern signed char stageEventIndex;
 
+int actorBusy(Actor *actor);
 int eventEligibility(Actor *actor);
 int beginActorEvent(Actor *actor);
 void blockActorEvents();

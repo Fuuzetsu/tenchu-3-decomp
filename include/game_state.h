@@ -3,7 +3,7 @@
 enum GameMode {
     TitleScreen = 1,
     InMission = 3,
-    SkillDemonstration = 5,
+    InCutscene = 5,
     ItemScreen = 8,
     MissionScreen = 9
 };
