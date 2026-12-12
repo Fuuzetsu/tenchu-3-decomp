@@ -1,3 +1,4 @@
+#include "body_list.h"
 #include "stage.h"
 #include "projection.h"
 #include "view.h"
@@ -38,9 +39,6 @@ void setActorAnchors(Actor *actor, int unused)
     actor->flags |= AnchorsSet;
 }
 
-void unregisterPlayer(int player);
-void unregisterActor(Actor *actor);
-
 void detachActor(Actor *actor)
 {
     if (!(actor->flags & ActorDetached)) {
@@ -62,5 +60,18 @@ void setActorBehavior(Actor *actor, int behavior)
         actor->behaviorId = behavior;
         actor->behaviorFrame = 0;
         actor->behaviorPhase = 0;
+    }
+}
+
+void reattachActor(Actor *actor)
+{
+    if (actor->flags & ActorDetached) {
+        actor->bodyType = 2;
+        actor->shape = 0;
+        actor->flags &= ~ActorDetached;
+        if (actor->playerIndex < 2)
+            registerPlayer(actor, actor->playerIndex);
+        else
+            registerActor(actor);
     }
 }

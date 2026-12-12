@@ -37,7 +37,7 @@ Flower *createFlower(AyameScene *scene, int index, int path)
     work->position.z = pointZ;
     work->position.w = 1.0f;
     work->rotation.x = 0.0f;
-    work->rotation.y = FLOWER_COMPONENT(work->angle);
+    work->rotation.y = FLOAT_COMPONENT(work->angle);
     work->rotation.z = 0.0f;
     work->rotation.w = 1.0f;
     for (orderId = 0; orderId < 3; ++orderId) {
@@ -95,7 +95,7 @@ void spreadFlowers(void *task)
     localX = cosine(work->angle) * work->radius;
     z = sine(work->angle) * work->radius;
     work->position.x = localX;
-    work->position.y = FLOWER_COMPONENT(work->position.y);
+    work->position.y = FLOAT_COMPONENT(work->position.y);
     work->position.z = z;
     work->position.w = 1.0f;
     tumbleFlower(work);

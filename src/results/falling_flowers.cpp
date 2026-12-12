@@ -137,7 +137,7 @@ void spiralFlower(void *task)
         break;
     case 30:
         work->rotation.x = 0.0f;
-        work->rotation.y = FLOWER_COMPONENT(work->rotation.y);
+        work->rotation.y = FLOAT_COMPONENT(work->rotation.y);
         work->rotation.z = 0.0f;
         work->rotation.w = 1.0f;
         work->position.y = -560.0f;
@@ -148,7 +148,7 @@ void spiralFlower(void *task)
     localX = cosine(work->angle) * work->radius;
     zPos = sine(work->angle) * work->radius;
     work->position.x = localX;
-    work->position.y = FLOWER_COMPONENT(work->position.y);
+    work->position.y = FLOAT_COMPONENT(work->position.y);
     work->position.z = zPos;
     work->position.w = 1.0f;
     drawFlower(work);
@@ -226,7 +226,7 @@ void descendFlower(void *task)
     localX = cosine(work->angle) * work->radius;
     z = sine(work->angle) * work->radius;
     work->position.x = localX;
-    work->position.y = FLOWER_COMPONENT(work->position.y);
+    work->position.y = FLOAT_COMPONENT(work->position.y);
     work->position.z = z;
     work->position.w = 1.0f;
     tumbleFlower(work);

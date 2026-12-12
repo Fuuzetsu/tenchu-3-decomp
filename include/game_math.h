@@ -2,6 +2,10 @@
 
 int truncateFloat(float value);
 
+// Preserve a single-precision load in VC7.1 before a copy or comparison.
+// Without this expression it can load the next pointer first or copy via an integer.
+#define FLOAT_COMPONENT(value) ((void)0, (value))
+
 struct Vec4 {
     float x, y, z, w;
 };

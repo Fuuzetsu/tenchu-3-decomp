@@ -1818,3 +1818,35 @@ on the alternate task pass. The checkpoint test delays capture across
 a control lock and five blocked actor states. It then checks the layer,
 position, heading, model origin, two position histories and camera
 reset on restore. Split screen skips capture requests and restores.
+
+## Continue prompt, player recovery and contact lists
+
+Continue holds the mission timer, starts a 30-frame dim and waits
+for phase frame six on actions 23 and 24. The prompt adds 16 alpha
+units per tick and saturates to 255 at 240. Confirm returns 1. Cancel
+returns 2 after polling the music state. The playing and idle paths
+differ in fade and close order. Both return paths release the lower
+three control bits. The mission callback handles bit 3 separately.
+
+Recovery records the old health before restoring 100, reattaches the
+player, clears action and effect state, zeroes the actual and displayed
+stealth gauges and restores the checkpoint and camera. Tests check
+both music paths, input precedence, the timer and control bits and
+the reset including the player collision slot. Animation playback,
+camera calls, music and the fade clock are test doubles.
+
+Player bodies have two direct slots. Both other lists grow in blocks
+of sixteen and shift later bodies down on removal. Secondary bodies
+are ordered on insertion, actors at the start of a collision pass.
+Small lists receive one forward pass. Larger lists use a heap with
+children at twice the root index and the next index. The tests check
+the partially ordered three-body case and both lists with 48 bodies.
+
+The cylinder test compares squared XZ distance with the sum of
+individually squared radii. The sphere test instead uses the sum of
+radii and expands the vertical interval. The endpoint test ignores
+segment radius. Its debug path supplies a fifth, unused argument to
+drawCylinder. A successful list query leaves its cursor on the hit.
+The compound test handles four component pointers for category 10008.
+The tests also cover self exclusion, suppressed player contact and
+one-way contact flags.

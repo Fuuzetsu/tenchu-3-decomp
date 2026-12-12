@@ -611,3 +611,10 @@ window and the other two Game Over scenes.
 checks 366,866 code/table bytes, 122,964 data bytes, 20,657,792 BSS bytes
 and 632 bytes of exception code and metadata. Trace the continue task
 and player recovery through the checkpoint caller.
+
+## Continue prompt, player recovery and contact lists
+
+1,151 reviewed game functions and 47 generated entries match. The build
+checks 372,651 code/table bytes, 123,005 data bytes, 20,658,004 BSS bytes
+and 632 bytes of exception code and metadata. Recover the contact
+scheduler and the full interaction pass at 0x1f8dd0.

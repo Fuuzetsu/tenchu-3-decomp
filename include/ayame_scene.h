@@ -89,7 +89,3 @@ struct FlowerWave : Task {
 
 FlowerWave *queueFlowerWave(Flower *flower, AyameScene *scene, int preset, int delay, int follow);
 void updateFlowerWave(void *task);
-
-// Keep the vector component copy in the floating-point expression.
-// A plain field-to-field assignment uses an integer register in VC7.1.
-#define FLOWER_COMPONENT(value) ((void)0, (value))

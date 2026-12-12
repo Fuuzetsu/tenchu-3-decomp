@@ -142,6 +142,7 @@
 00057c90 00057c90 library D3DX three-vector addition inline
 00057cf0 00057e40 reviewed Model frame and viewport passes
 00057e50 00058090 reviewed File and resource requests
+0005a610 0005ab00 reviewed Continue prompt, player recovery and contact lists
 0005ad70 0005c6e0 reviewed Pause menu, confirmation windows and checkpoint position
 0005ce30 0005ce30 reviewed Effect drawing and screen capture
 0005ee80 0005ef00 library D3D stdcall forwarding inlines
@@ -224,6 +225,8 @@
 001f3e80 001f4850 reviewed Ayame Game Over scene and cherry blossoms
 001f4ae0 001f4ae0 reviewed Terrain sampling and camera clearance
 001f4b00 001f7040 reviewed Ayame Game Over scene and cherry blossoms
+001f7ea0 001f8cc0 reviewed Continue prompt, player recovery and contact lists
+001fa700 001fa720 reviewed Continue prompt, player recovery and contact lists
 001fa870 001fa890 reviewed Camera shake and collision
 001fabe0 001fabe0 reviewed Terrain sampling and camera clearance
 001fdce0 001fdce0 reviewed Camera shake and collision
@@ -242,6 +245,7 @@
 0020cbc0 0020cbc0 reviewed Joint stealth kill choreography
 0020eb60 0020f0a0 reviewed Joint kill selection and sight lines
 0020f100 0020f100 reviewed Stealth attack classification and rewards
+0020f8a0 0020f8a0 reviewed Continue prompt, player recovery and contact lists
 0020f920 0020f920 reviewed Joint stealth kill choreography
 0020fe10 0020fe10 reviewed Lighting geometry
 0020fe70 0020fe70 reviewed Vectors, angles and random numbers
@@ -279,6 +283,7 @@
 0022faf0 0022faf0 reviewed Model lighting queries
 00232350 00232440 reviewed Stage areas and item actions
 002330a0 002330b0 reviewed Model lighting queries
+00233130 00233130 reviewed Continue prompt, player recovery and contact lists
 00233180 00233220 reviewed Stage areas and item actions
 00233ec0 00233ee0 reviewed Stage areas and item actions
 00233f00 00233f50 reviewed Saved progress

@@ -70,7 +70,7 @@ struct Actor : CollisionBody {
     unsigned char statusFlags;
     unsigned char playerIndex;
     int animationEndFrame, effectState;
-    unsigned char unknown39c[0x488 - 0x39c];
+    unsigned char unknown39c[9], unknown3a5, unknown3a6[0x488 - 0x3a6];
     Actor *shotSubject, *shotTarget, *lastAttacker;
     ActorAnimation *animations;
     void *unknown498;
@@ -104,7 +104,8 @@ struct Actor : CollisionBody {
     unsigned char unknown55c[0x24];
     unsigned short changeFlags;
     short timer582, timer584;
-    unsigned char unknown586[0x6e0 - 0x586];
+    short unknown586;
+    unsigned char unknown588[0x6e0 - 0x588];
     union { float viewX; Actor *stealthPartner; };
     float viewZ, viewDistance;
     unsigned char unknown6ec[0x730 - 0x6ec];
@@ -185,9 +186,11 @@ struct StageActors {
     short noiseTime[4], noiseActive[4];
     unsigned char unknown2b0[0x10];
     short count;
-    unsigned char unknown2c2[0x16];
+    unsigned char unknown2c2[8];
+    short playerEventFlags;
+    unsigned char unknown2cc[12];
     signed char noiseIndex;
-    unsigned char unknown2d9;
+    unsigned char playerLockFlags;
     signed char jointSceneActive;
     unsigned char unknown2db;
 };
@@ -225,6 +228,7 @@ enum ActorFlags {
 extern ActorType *actorTypes[];
 int activateActor(Actor *actor);
 void detachActor(Actor *actor);
+void reattachActor(Actor *actor);
 void setActorAction(Actor *actor, int action);
 void resetActorAction(Actor *actor, int rate, int alternateRate);
 void setActorAnchors(Actor *actor, int unused);

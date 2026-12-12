@@ -38,7 +38,7 @@ struct TrianglePoint {
 
 void drawTriangle(const TrianglePoint *points, unsigned color);
 
-void drawCylinder(const Vec4 *center, float height, float radius, unsigned color)
+void drawCylinder(const Vec4 *center, float height, float radius, unsigned color, int mode)
 {
     enum { Segments = 30, Step = 360 / Segments };
     Vec4 circle[Segments];
