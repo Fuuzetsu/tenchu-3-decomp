@@ -1373,3 +1373,24 @@ harness uses host memory for API resources and checks the pending
 phases, lock ordering and final offset. The synthetic example
 exercises two holes in the key mask and case-insensitive texture
 lookup. Buffer allocation and lock inlines are excluded as SDK code.
+
+## Model draw submission
+
+The list at 0x1ba3664 starts at key zero. Follow previous to visit
+ascending keys and next to go back. Each of eight layers has a type
+5 marker with the layer in the top nibble. The other eight markers
+all start at key 10. Type 2 enters just before the following layer.
+The 0x8000 bit prevents a second insertion, but the counters still
+include repeat submissions. Two empty conditions in insertModelMarker
+preserve VC7.1's register selection without emitting instructions.
+
+Both submission paths return projected depth in units of 256. The
+actual sort keys use four times a priority for actor models and four
+times the ID for older models. The 104 halfwords at 0x4c1be8 span the
+space to jointAxes. The final three zeros may include padding. ID
+94 always takes the older path with mode 0x1002. Static bounds use
+the stored transform and animated bounds use the position offset.
+The model test checks both results, frozen projections, fade and skip
+rules, per-view flags, list order and duplicate suppression. The
+viewport and other direct D3D forwarding inlines stay outside game
+code.

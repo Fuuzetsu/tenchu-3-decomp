@@ -494,3 +494,10 @@ checks 252,901 code/table bytes, 99,009 data bytes, 19,694,301 BSS bytes
 and 320 bytes of exception code and metadata. All 82 S4 mesh files
 and 69 V2 motion banks pass the disc comparisons. Follow model draw
 submission, per-view processing and cloth motion.
+
+## Model draw submission
+
+933 reviewed game functions and 26 generated entries match. The build
+checks 255,621 code/table bytes, 99,281 data bytes, 19,694,919 BSS bytes
+and 320 bytes of exception code and metadata. Follow the per-view draw
+loop, queued node types and cloth dynamics.

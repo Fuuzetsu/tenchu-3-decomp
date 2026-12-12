@@ -68,11 +68,13 @@ void loadAreaLights(const LightPreset *source, int *index, int count);
 void disableRemainingLights(int *index);
 void clearAreaLights();
 
-struct ModelLighting {
+struct ModelDrawNode {
     unsigned sortKey;
-    short drawType, drawMode;
-    void *next;
-    int previous;
+    unsigned short drawType, drawMode;
+    ModelDrawNode *next, *previous;
+};
+
+struct ModelLighting : ModelDrawNode {
     void *viewData[2][2];
     void *resource, *base;
     struct JointPose *joints;

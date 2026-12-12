@@ -7,11 +7,32 @@
 #include "model_channel.h"
 #include "block_pool.h"
 #include "screen.h"
+#include "model_draw.h"
+#include "fade.h"
+#include "view.h"
 #include <cassert>
 #include <cmath>
 #include <cstring>
 
 unsigned displayFlags;
+ViewState primaryView, secondaryView;
+ViewState *activeView;
+short screenFadeAlpha;
+unsigned renderFrame;
+void drawDebugBounds(const Vec4 *, const Vec4 *, unsigned, int) { assert(false); }
+
+ApiVector4::ApiVector4() {}
+ApiVector4 *apiTransform4(ApiVector4 *out, const ApiVector4 *in, const Matrix4 *matrix)
+{
+    const float source[] = {in->x, in->y, in->z, in->w};
+    float dest[4] = {};
+    for (int r = 0; r < 4; ++r)
+        for (int c = 0; c < 4; ++c)
+            dest[c] += source[r] * matrix->elements[r][c];
+    *static_cast<Vec4 *>(out) = {dest[0], dest[1], dest[2], dest[3]};
+    return out;
+}
+
 ApiVector3::ApiVector3() {}
 ApiMatrix::ApiMatrix() {}
 ApiQuaternion::ApiQuaternion() {}
@@ -157,6 +178,68 @@ static void testPool()
     }
 }
 
+static int countDrawNodes()
+{
+    int count = 0;
+    for (ModelDrawNode *node = &drawHead; node != &drawTail; node = node->previous) {
+        assert(node->previous->next == node && node->sortKey <= node->previous->sortKey);
+        assert(++count < 64);
+    }
+    return count;
+}
+
+static void testSubmission(ModelLighting &actor)
+{
+    initModelDrawList();
+    assert(countDrawNodes() == 17 && !modelDrawRequests && lastModelId == -1);
+    primaryView.viewProjection = secondaryView.viewProjection = identity;
+    secondaryView.viewProjection.elements[2][2] = 3;
+    saveModelProjection();
+    gameFlags = GamePaused;
+    primaryView.viewProjection.elements[2][2] = 5;
+    activeView = &secondaryView;
+    saveModelProjection();
+    assert(activeView == &primaryView && modelProjection[0].elements[2][2] == 1);
+    assert(modelProjection[1].elements[2][2] == 3);
+    actor.position = {1, 10, 1024, 1};
+    actor.transform = identity;
+    actor.transform.rows[3].y = 24;
+    actor.localMin = {-1, -2, -3, 1};
+    actor.localMax = {4, 5, 6, 1};
+    renderFrame = 10;
+    screenFadeAlpha = 128;
+    assert(drawModel(&actor, 2) == -1 && !modelDrawRequests);
+    screenFadeAlpha = 0;
+    actor.flags |= 0x1000;
+    gameFlags = SplitScreen;
+    assert(drawModel(&actor, 2) == -1 && skippedModels == 1 && modelDrawRequests == 1);
+    assert(actor.requestedFrame == 10 && !actor.submittedFrame && !(actor.flags & 0x1000));
+    assert(actor.worldMin.y == 22 && actor.worldMax.y == 29);
+    actor.motionFlags = 0;
+    assert(drawModel(&actor, 2) == 4 && actor.submittedFrame == 10);
+    assert(actor.worldMin.y == 8 && actor.worldMax.z == 1030);
+    assert(actor.sortKey == 0x40000000 + 73*4 && (actor.flags & 0x300) == 0x300);
+    assert(drawModel(&actor, 2) == 4 && modelDrawRequests == 3 && countDrawNodes() == 18);
+
+    ModelLighting prop = {};
+    prop.modelId = 94;
+    prop.format = NewModel;
+    assert(drawModel(&prop, 0x7000) == 0);
+    assert(prop.drawMode == 0x1002 && prop.sortKey == 0x10000000 + 94*4);
+    attachModel(&prop, &actor, 3, 2);
+    assert(prop.parent == &actor && prop.parentJoint == 3 && prop.attachmentMode == 2);
+    setModelLights(&prop, 1, 2, 3, 4, 8);
+    setModelLights(&prop, 4, 3, 2, 1, 7);
+    assert(prop.nearest[0] == 4 && prop.nearest[3] == 1 && prop.ambientIndex == 8);
+    ModelDrawNode end = {};
+    end.drawType = 2;
+    assert(submitModelNode(&end, 0x2000) && end.previous == &layerMarkers[3]);
+    assert(countDrawNodes() == 20);
+    initModelDrawList();
+    assert(countDrawNodes() == 17 && !skippedModels && !modelDrawRequests);
+    gameFlags = 0;
+}
+
 static void testInstance(Model &resource)
 {
     alignas(16) unsigned char memory[16384], bitmap[8];
@@ -193,6 +276,7 @@ static void testInstance(Model &resource)
     assert(instance->attachments[0]->vertexCount == 3);
     for (int i = 0; i < 4; ++i)
         assert(actor.channels[i]->index == i && actor.channels[i]->data == &resource);
+    testSubmission(actor);
     JointPose *joints = actor.joints;
     assert(!setActorAppearance(&actor, 3));
     modelResources[3] = modelResources[2];
@@ -227,6 +311,8 @@ static void testInstance(Model &resource)
 
 int main()
 {
+    for (int i = 0; i < 4; ++i)
+        identity.elements[i][i] = 1;
     graphicsDevice = &identity;
     testPool();
     alignas(16) unsigned char memory[2048], bitmap[1];

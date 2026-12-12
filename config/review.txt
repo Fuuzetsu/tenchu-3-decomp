@@ -86,6 +86,7 @@
 00057c90 00057c90 library D3DX three-vector addition inline
 00057e50 00058090 reviewed File and resource requests
 0005ce30 0005ce30 reviewed Effect drawing and screen capture
+0005ee80 0005ef00 library D3D stdcall forwarding inlines
 0005ef20 0005ef20 reviewed Model files and caches
 0005ef30 0005efe0 reviewed Resource memory
 0005f070 0005f070 reviewed File and resource requests
@@ -219,13 +220,21 @@
 00233ec0 00233ee0 reviewed Stage areas and item actions
 00233f00 00233f50 reviewed Saved progress
 00235640 00235640 reviewed Model resources and channel binding
+00235870 00235870 reviewed Model draw submission
 00235910 002359a0 reviewed Model resources and channel binding
 002359e0 002359e0 reviewed Model instances and cloth
+00235a30 00235a30 reviewed Model draw submission
+00236be0 00236be0 library D3D viewport forwarding inline
 00236c00 00236c00 reviewed Effect drawing and screen capture
+00236c20 002370b0 reviewed Model draw submission
 00237110 00237110 reviewed Detached joints and floor collision
+00237a40 00237a40 reviewed Model draw submission
 00237df0 00237df0 reviewed Model instances and cloth
+00238450 00238450 reviewed Model draw submission
 002384e0 002384e0 reviewed Model resources and channel binding
+00238760 00238760 reviewed Model draw submission
 002387e0 00239030 reviewed Model instances and cloth
+00239370 00239370 reviewed Model draw submission
 0023a1a0 0023a1a0 reviewed Model instances and cloth
 0023a300 0023a300 reviewed Model mesh and texture uploads
 0023b5e0 0023b8f0 reviewed Motion banks, pose updates and visibility
@@ -233,6 +242,7 @@
 0023c620 0023caa0 reviewed Detached joints and floor collision
 0023cfd0 0023d400 reviewed Motion banks, pose updates and visibility
 0023d5c0 0023d5c0 reviewed Vector interpolation and orientation
+0023d5e0 0023d5e0 reviewed Model draw submission
 0023d6f0 0023d840 reviewed Motion banks, pose updates and visibility
 0023d880 0023d9a0 reviewed Detached joints and floor collision
 0023da30 0023daa0 reviewed Motion banks, pose updates and visibility

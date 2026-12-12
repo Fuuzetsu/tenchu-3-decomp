@@ -28,7 +28,7 @@ void resetAppearance(ModelLighting *model, void *base, void *lighting)
     model->sortKey = 0;
     model->drawType = 13;
     model->next = 0;
-    model->previous = -1;
+    model->previous = (ModelDrawNode *)-1;
     model->base = base;
     model->resource = base;
     model->format = NewModel;
@@ -70,7 +70,7 @@ void initActorModel(ModelLighting *model, void *base, void *lighting)
     model->sortKey = 0;
     model->drawType = 13;
     model->next = 0;
-    model->previous = -1;
+    model->previous = (ModelDrawNode *)-1;
     model->base = base;
     model->resource = base;
     checkModelResource(base);

@@ -32,8 +32,8 @@ case "${1:-}" in
         src/stage/{actors,actor_attack,actor_events,actor_status,footsteps,joint_selection,player,stealth,surfaces}.cpp \
         src/model/channels.cpp src/system/{game_state,input_state}.cpp src/results/score.cpp -o .build/test-events
     .build/test-events
-    "${host[@]}" -fno-strict-aliasing tools/tests/model.cpp src/system/{block_pool,game_state}.cpp src/math/{copy,orientation,vector}.cpp \
-        src/model/{actor,bindings,cache,cache_init,channels,cloth,cloth_init,files,materials,open,pool,pool_init,resources}.cpp -o .build/test-model
+    "${host[@]}" -fno-strict-aliasing tools/tests/model.cpp src/system/{block_pool,game_state}.cpp src/math/{copy,orientation,projection,transform,truncate,vector}.cpp \
+        src/model/{actor,bindings,cache,cache_init,channels,cloth,cloth_init,draw_list,files,materials,open,pool,pool_init,resources,submit}.cpp -o .build/test-model
     .build/test-model
     bash tools/tests/motion.sh
     .build/test-motion
