@@ -59,3 +59,16 @@ in the original executable.
   [library signatures](https://github.com/kirklandsig/halo2-decompiled/blob/d3839e98fc2b68024c2566639fcff997e13ad63d/tools/libsig.py)
   require library objects. Here the XBE itself supplies section, call
   and .XTLID evidence. No Halo source, SDK or symbol files enter the build.
+
+## Mission results
+
+The optional PS2 comparison at SLUS_203.97 VA 0x2bed80 corroborates the
+28-byte record stride, offsets 8, 10, 12, 14 and 22 and their score weights.
+The Xbox function at 0x2b1700 has an extra test on the halfword at offset
+24. No PS2 code or data enters the build.
+
+The [PS2 manual](https://www.videogamemanual.com/PS2/Tenchu-%20Wrath%20of%20Heaven%20%28USA%29.pdf#page=13)
+and [Xbox preview](https://www.worthplaying.com/article/2004/2/19/previews/15348-xbox-preview-tenchu-return-from-darkness/)
+provided terminology for interpreting results. The Xbox instructions determine
+the deductions. An [Xbox cheat list](https://gamegenie.com/cheats/xbox/TenchuReturnFromDarkness.html)
+also describes a score adjustment consistent with the input handler at 0x2519d8.

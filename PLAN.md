@@ -63,3 +63,15 @@ level-name mapping is established from callers and resources.
 Next follow the results helpers at 0x2b1390 through 0x2b17b5 into scoring,
 item limits and inventory. The shared five-byte empty routine at 0x13c50
 appears in multiple call contexts. Avoid crediting each use separately.
+
+## Mission results
+
+57 reviewed functions and one generated initializer match. The build
+checks 14,734 code/table bytes, 416 data bytes and 151,500 BSS bytes.
+The PS2 comparison corroborated the stats layout and exposed an Xbox
+penalty. Keep its meaning open until the triggering event is identified.
+Isolated checks now support units containing only data or BSS.
+
+Next audit the unclassified text and recover inventory operations starting
+at 0x2c0420. Check each recovered function's extent against the next
+candidate, allowing for actual alignment bytes and switch tables.

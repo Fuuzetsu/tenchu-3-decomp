@@ -1,9 +1,12 @@
+from contextlib import redirect_stdout
+from io import StringIO
 import tempfile
 import unittest
 from pathlib import Path
 from struct import pack
 
-from build import read_map, place, compile_unit
+from build import check, read_map, place, compile_unit
+from xbe import ORIGINAL
 from coff import Contribution, Symbol
 
 
@@ -48,3 +51,13 @@ class LinkTest(unittest.TestCase):
             entry = place("draw/queue.cpp", part, entries)
             self.assertEqual(part.size, entry.size)
         self.assertTrue(any(p.relocations for p in parts))
+
+    @unittest.skipUnless(ORIGINAL.exists(), "requires imported retail image")
+    def test_data_only(self):
+        for unit, message in [
+            ("items/limits.cpp", "240 data bytes"),
+            ("items/inventory.cpp", "536 BSS bytes"),
+        ]:
+            with self.subTest(unit=unit), redirect_stdout(StringIO()) as output:
+                check(unit)
+                self.assertIn(message, output.getvalue())

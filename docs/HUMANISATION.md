@@ -58,3 +58,26 @@ Reviewed 13 functions at 0x98240, 0x27bb30 and 0x2b17c0 through 0x2b2693.
   The dispatcher at 0x212b1b combines the shared and per-player masks
   before applying a changed ramp. The letterbox uses different top and
   bottom bar heights.
+
+## Mission results
+
+Reviewed the four functions at 0x2b1390 through 0x2b17b5, the 60 item
+limits, the two player inventories and the two mission statistics records.
+
+* The score display at 0x25191f consumes the result of 0x2b1700. The kill
+  paths near 0x206cd4 select the counters at offsets 8, 10 and 12. The
+  first detection costs 180, further detections cost 30 and this component
+  bottoms out at zero. The input handler increments the bonus counter at
+  offset 22. The last penalty is charged only once. The event at 0x2a3583
+  increments both players' penalty counters depending on a mode bit.
+  The path at 0x2a58f6 increments only the first player's counter.
+* The score renderer caps the magnitude at four digits and reserves room
+  for a sign even for nonnegative values. The single digit routine uses a
+  different texture row. Keep the half-texel offsets. The shared empty
+  callee at 0x13c50 is a provisional declaration.
+* Reward lists are spaced 52 bytes apart in the caller near 0x2aba49.
+  The search can fall through to a fourteenth entry. The price is used
+  in the calculation at 0x2b0603 and the purchase check at 0x2cb322.
+  The signed limits at offsets 2 and 3 are tested at 0x2cb2ef and
+  0x2b1697 respectively. The reset at 0x2c0420 clears 0x10c bytes per
+  inventory including four trailing bytes outside its 66 stock entries.

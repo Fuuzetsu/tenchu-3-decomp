@@ -1,0 +1,22 @@
+#pragma once
+
+#include "draw_packets.h"
+
+struct MissionStats {
+    unsigned unknown00, unknown04;
+    unsigned short stealthKills;
+    unsigned short regularKills;
+    unsigned short innocentsKilled;
+    unsigned short timesSpotted;
+    unsigned short character;
+    unsigned short unknown12, unknown14;
+    unsigned short scoreBonuses;
+    unsigned short penaltyCount;
+    unsigned short unknown1a;
+};
+
+extern MissionStats missionStats[2];
+
+void drawScore(SpritePacket *sprite, int x, int y, short width, short height, int score);
+void drawDigit(SpritePacket *sprite, int x, int y, short width, short height, int digit);
+int missionScore(int player);

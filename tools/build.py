@@ -180,7 +180,7 @@ def check(selected: str | None = None) -> None:
                 file=sys.stderr,
             )
             errors += 1
-    if errors or not functions:
+    if errors or not seen or (not selected and not functions):
         raise ValueError(
             f"Verification failed ({errors} errors, {functions} functions matched)"
         )
