@@ -35,6 +35,8 @@ case "${1:-}" in
     "${host[@]}" -fno-strict-aliasing tools/tests/model.cpp src/system/block_pool.cpp \
         src/model/{bindings,channels,files,materials,resources}.cpp -o .build/test-model
     .build/test-model
+    bash tools/tests/motion.sh
+    .build/test-motion
     "${host[@]}" -fno-pie -no-pie tools/tests/gauge.cpp src/math/{angles,copy,distance,orientation,products,projection,vector,truncate}.cpp \
         src/stage/{actor_status,actor_tasks,clear_event,player_input,skill_demo,skills,stealth_gauge}.cpp \
         src/draw/{color,effect_queue,effect_render,effect_view,gauge_award,gauge_fragments,instance,packet_api,queue,screen_quad,skill_fragments,skill_light,skill_overlay,skill_panels,skill_rings,skill_smoke,skill_symbols,submit}.cpp \

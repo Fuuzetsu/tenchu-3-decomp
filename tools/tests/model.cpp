@@ -7,6 +7,8 @@
 #include <cstring>
 
 unsigned displayFlags;
+ApiVector3::ApiVector3() {}
+ApiMatrix::ApiMatrix() {}
 
 int main()
 {

@@ -24,18 +24,29 @@
 00026b00 00026ce0 reviewed Settings and game audio
 00027250 00027510 reviewed Settings and game audio
 00027900 00027d10 reviewed Settings and game audio
+00029630 00029630 library D3DX three-vector constructor inline
 00029990 000299c0 reviewed Media containers
 00029a10 00029a30 reviewed Media containers
 00029be0 00029d50 reviewed Resource memory
 00029dd0 0002a270 reviewed Media containers
 0002a5b0 0002a640 reviewed Settings and game audio
+000448b0 000448b0 library D3DX in-place matrix product inline
+00046320 000466b0 reviewed Motion banks, pose updates and visibility
+00049ec0 00049ec0 reviewed Motion banks, pose updates and visibility
 0004a030 0004a1b0 reviewed Model resources and channel binding
+0004a2c0 0004a2c0 reviewed Motion banks, pose updates and visibility
+0004feb0 0004feb0 library D3DX matrix product inline
+0004ff10 0004ff10 reviewed Motion banks, pose updates and visibility
+00050960 00050b90 reviewed Motion banks, pose updates and visibility
+000522d0 000522d0 library D3DX three-vector subtraction inline
+00053f70 00054010 reviewed Motion banks, pose updates and visibility
 00056ee0 00056ee0 reviewed Effect drawing and screen capture
 00057150 00057150 reviewed Camera playback
 00057260 00057260 reviewed Camera playback
 00057350 00057350 reviewed Vectors, angles and random numbers
 00057390 00057500 reviewed Controller adapter and warnings
 000577b0 00057c40 reviewed Matrices and projection
+00057c90 00057c90 library D3DX three-vector addition inline
 00057e50 00058090 reviewed File and resource requests
 0005ce30 0005ce30 reviewed Effect drawing and screen capture
 0005ef30 0005efe0 reviewed Resource memory
@@ -115,6 +126,7 @@
 001ffd20 001ffda0 reviewed Lighting geometry
 001ffe60 001ffe60 reviewed Vectors, angles and random numbers
 001ffed0 001ffed0 reviewed Vector interpolation and orientation
+001fff40 001fff40 reviewed Motion banks, pose updates and visibility
 00200080 00200080 reviewed Stealth gauge awards and fragments
 00204a80 00204a80 reviewed Joint stealth kill choreography
 002066d0 002066d0 reviewed Stealth attack classification and rewards
@@ -170,7 +182,12 @@
 00235910 002359a0 reviewed Model resources and channel binding
 00236c00 00236c00 reviewed Effect drawing and screen capture
 002384e0 002384e0 reviewed Model resources and channel binding
+0023b5e0 0023b8f0 reviewed Motion banks, pose updates and visibility
+0023bb80 0023c480 reviewed Motion banks, pose updates and visibility
+0023cfd0 0023d400 reviewed Motion banks, pose updates and visibility
 0023d5c0 0023d5c0 reviewed Vector interpolation and orientation
+0023d6f0 0023d840 reviewed Motion banks, pose updates and visibility
+0023da30 0023daa0 reviewed Motion banks, pose updates and visibility
 00250490 002506d0 reviewed Settings and game audio
 00250890 00250c40 reviewed Controller polling and repeat
 002515e0 002515e0 reviewed Button sequences and dispatch

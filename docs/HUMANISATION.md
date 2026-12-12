@@ -1198,3 +1198,39 @@ and available keys. The instance blend changes only for the first group
 containing both poses. The host test uses the recovered block pool,
 separate resource and instance records, and two view detail settings.
 Setting display bit 0x8000 bypasses the detail check in applyModelChannel.
+
+## Motion banks, pose updates and visibility
+
+The bank selector subtracts two to convert an offset-table index to
+a zero-based motion number. The header lookup adds the selected byte
+offset to the bank pointer. The disc check calls the recovered C++
+selector and header reader on 69 banks and compares every returned
+frame count to the independent Python reader. The high-level guard
+at 0x23b6a0 accepts one past the last valid index. The tests supply
+valid table entries or take an earlier exit, leaving the retail
+comparison intact.
+
+The controller uses two frames per unit of model time. It scales
+speed by 1.2 at 50 Hz, optionally multiplies it by a descending
+table index, then steps the pose. Blending retains the last speed.
+After a held motion ends, subsequent steps can return early without
+updating the origin. A looping motion reports the end once and wraps.
+The external-bank code has a redundant remainder by one.
+
+The bone map pairs root, EX-00 through EX-06 and 00-jnt through 22-jnt
+with the first model's bone names. Repeated matches take the last
+index. Skeleton poses use 33 output slots. Slots 31 and 32 copy joints
+10 and 11. Five matrix elements change sign to convert the Y axis.
+The world-space bounds exclude joint zero. Attached objects take
+their origin from the transform, while a free actor normally uses
+joint one. The two matrix operators and three vector operations are
+external graphics library inlines and excluded from game progress.
+
+The view test projects all eight corners. A box spanning the whole
+viewport survives even if every individual corner falls outside.
+Near the camera the code keeps non-flat boxes. The motion clock
+still advances when the bounds test skips bone evaluation. The host
+test uses fixed bone samples and simple matrix and device stand-ins
+to check visibility, attachment axes, both frame rates, joint slots,
+bounds, pause at the last frame and blend timing. Pose evaluation and
+the two special adjustments remain separate work.

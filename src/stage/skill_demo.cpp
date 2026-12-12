@@ -97,7 +97,7 @@ void updateSkillDemo(void *task)
         break;
     case 4:
         if (sequence->remaining <= transition)
-            zeroVector(&player->lighting.unknownA0);
+            zeroVector(&player->lighting.lightScale);
         if (sequence->remaining <= transition)
             disableShotCollision(0);
         if (sequence->remaining && sequence->remaining != transition)

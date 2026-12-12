@@ -449,3 +449,10 @@ bytes. Continue into channel resources, voice selection and effects.
 checks 217,643 code/table bytes, 98,347 data bytes and 17,635,900 BSS
 bytes. Disc coverage now includes all model names and motion bank
 directories. Continue with motion selection and model frame updates.
+
+## Motion banks, pose updates and visibility
+
+839 reviewed game functions and four generated entries match. The build
+checks 228,808 code/table bytes, 98,691 data bytes and 17,636,057 BSS
+bytes. The host and disc tests cover playback and the motion headers.
+Continue into bone evaluation and model-specific adjustments.

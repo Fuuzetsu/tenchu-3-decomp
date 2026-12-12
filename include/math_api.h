@@ -6,6 +6,7 @@
 // Several default constructors share an address in this build.
 struct ApiVector3 {
     ApiVector3();
+    ApiVector3(float x, float y, float z);
     ApiVector3 operator+(const ApiVector3 &other) const;
     ApiVector3 operator-(const ApiVector3 &other) const;
     float x, y, z;
@@ -19,6 +20,8 @@ struct ApiVector4 : Vec4 {
 
 struct __declspec(align(16)) ApiMatrix : Matrix4 {
     ApiMatrix();
+    ApiMatrix &operator*=(const ApiMatrix &rhs);
+    ApiMatrix operator*(const ApiMatrix &rhs) const;
 };
 
 void vectorToApi(ApiVector3 *out, const Vec4 *in);
@@ -36,6 +39,7 @@ ApiMatrix *__stdcall apiRotateZ(ApiMatrix *out, float angle);
 float apiDot3(const ApiVector3 *a, const ApiVector3 *b);
 ApiVector3 *apiCross3(ApiVector3 *out, const ApiVector3 *a, const ApiVector3 *b);
 ApiVector3 *__stdcall apiNormalize3(ApiVector3 *out, const ApiVector3 *in);
+ApiVector3 *__stdcall apiTransformCoord(ApiVector3 *out, const ApiVector3 *in, const Matrix4 *matrix);
 ApiVector4 *__stdcall apiTransform4(ApiVector4 *out, const ApiVector4 *in, const Matrix4 *matrix);
 ApiMatrix *__stdcall apiMultiply(ApiMatrix *out, const ApiMatrix *a, const ApiMatrix *b);
 }

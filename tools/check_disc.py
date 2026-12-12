@@ -295,6 +295,7 @@ def check_models(disc, sector, entries):
     variants = {f"NPC090{i}\\NPC09.v2" for i in (1, 2)}
     require(files | variants == set(entries) and len(files) == 149, "Model names")
     require(table[92][1] == "COMON\\MULTI.v2", "Joint motion bank")
+    subprocess.run(["bash", "tools/tests/motion.sh"], check=True)
     motions = {}
     for name, (offset, length) in entries.items():
         if not name.endswith(".v2"):
@@ -313,6 +314,10 @@ def check_models(disc, sector, entries):
             require(tag == repeat == b"KMTv" and joints == 31 and duration, name)
             frames.append(duration)
             end = start + 16
+        result = subprocess.check_output(
+            [".build/test-motion", str(length)], input=bank, timeout=20
+        )
+        require(result == pack(f"<{count}H", *frames), f"Frame counts in {name}")
         motions[name] = frames
 
     # Indices 0 and 1 are the bank tag and count. Each action triplet

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "lighting.h"
+#include "math_api.h"
 
 struct ModelMaterial {
     unsigned char unknown00[0xd];
@@ -27,13 +28,28 @@ struct ModelBlend {
     float weight;
 };
 
+struct ModelBone {
+    Matrix4 transform;
+    unsigned char unknown40[0x1e];
+    short unknown5e;
+    signed char translation, blend;
+    signed char evaluated;
+    unsigned char unknown63[0xd];
+};
+
 struct Model {
     void *device;
-    unsigned char unknown04[0x50];
+    unsigned char unknown04[12];
+    ApiMatrix world;
+    float depth;
     unsigned char poolIndex;
-    unsigned char unknown55[0x12];
+    unsigned char unknown55[9];
+    signed char specialPose;
+    unsigned char unknown5f[8];
     signed char groupCount;
-    unsigned char unknown68[0x20];
+    unsigned char unknown68[4];
+    ApiVector3 minimum, maximum;
+    float floorHeight;
     ModelGroup *groups;
     const char *path;
     unsigned char unknown90[4];
@@ -44,12 +60,44 @@ struct Model {
     void *buffers[32];
     signed char bufferCount;
     unsigned char unknown2f9[0x930 - 0x2f9];
-    void *animation;
+    unsigned char *animation;
     unsigned char unknown934[4];
     void *unknown938;
-    unsigned char unknown93c[0x18d8 - 0x93c];
+    unsigned char unknown93c[4];
+    ModelBone bones[35];
+    signed char boneCount, ended, loop, unknown1893;
+    short frame, motionIndex, bankId, unknown189a;
+    float time, speed, baseSpeed;
+    short frameCount;
+    signed char applyMotion, newMotion, unknown18ac, blending;
+    unsigned char unknown18ae[0x12];
+    float blendTime;
+    signed char blendFrames, blendEnabled;
+    unsigned char unknown18c6[6];
+    unsigned char *previousBank;
+    signed char externalBank;
+    unsigned char unknown18d1[3];
+    struct MotionHeader *externalMotion;
     int resourceId, slot;
     unsigned char unknown18e0[0x10];
+
+    void selectMotion(int index);
+    void advanceMotion();
+    void advanceExternalMotion();
+    void resetBones();
+    void evaluateBone(int index);
+    void evaluateExternalBone(int index);
+    void updateBounds();
+    void setBlendFrames(int frames);
+    void setLoop(int enabled);
+    int loops();
+    void setWorld(const Matrix4 *matrix);
+    int motionLength();
+    void boneMatrix(Matrix4 *out, int joint);
+    void setMotionEnabled(int enabled);
+    void setSpecialPose(int enabled);
+    void setJointBlend(int enabled, int joint);
+    void setJointTranslation(int enabled, int joint);
 
     void setMaterialOption(const char *name, unsigned char value);
     int hasChannel(const char *name, int variant, int key);
