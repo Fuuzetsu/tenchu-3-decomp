@@ -2092,3 +2092,35 @@ against t.con and compares 252 complete 256-byte message windows
 with AL0000.BIN and PAUSE_X.BIN. The final partial sectors are
 zero-padded for both readers in this test. The enemy stage bank is
 simulated here, as are graphics submissions and media reads.
+
+## Enemy archive and route search
+
+The reader at 0x1d4ea0 selects a bank by character, enemy layout and
+stage. The EN_SDATA.BIN tables contain 90 ordinary and 18 extra slots.
+Only Tesshu stages 1, 7, 8 and 9 lack layouts, across all three
+variants. The size rounds to a sector while the offset keeps its
+16-byte alignment. A read may return zero before accepting a request
+and can stay pending after acceptance.
+
+A four-byte header counts actors and scripts. Each script carries a
+count and 48 twenty-byte command slots. Each four-byte binding record
+names up to two scripts. The 64-byte placements begin at the next
+16-byte boundary. Binding replaces an old pointer in each placement
+with a new pair of command pointers, even for an empty binding. The
+host test uses the following zero word for the high half of a native
+pointer. Release clears the first four bank fields, leaving the last
+placement pointer stale. Callers must use the buffer as the live test.
+
+The nearest point search at 0x1e8930 uses XZ distance and a strict
+comparison. A tie keeps the earlier command. The search uses flag 2
+to stop. Three records reach that flag before the stored count. For
+Rikimaru layout 2 stage 30, script 0 says 49 but stops at 43. Ayame
+layout 2 stage 30 script 10 says 28 and stops at 24. Tesshu layout 1
+stage 2 script 8 says 12 and stops at 5. The check does not assume
+that every other consumer uses the same stopping condition.
+
+The disc test walks all 96 contiguous blocks independently and
+compares 2,470 actor and model pairs, 1,996 bindings and the nearest
+command in all 1,991 scripts with the recovered code. The counted
+prefixes have 23,028 commands. Host tests exercise delayed reads,
+the missing layouts, release, distance ties and optional hit output.

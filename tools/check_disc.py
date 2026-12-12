@@ -540,6 +540,84 @@ def check_audio(image, contents):
     )
 
 
+def check_enemies(disc):
+    data = disc.read("ARC/EN_SDATA.BIN")
+    expected = bytearray()
+    spans = []
+    actors = scripts = bindings = commands = 0
+    mismatches = []
+    for player in range(3):
+        for variant in range(3):
+            for stage in (*range(10), 29, 30):
+                row = 3 * player + variant
+                if stage < 10:
+                    address = 0x4A6248 + (row * 10 + stage) * 8
+                else:
+                    address = 0x4A6518 + (row * 2 + stage - 29) * 8
+                offset, size = unpack_from("<ii", disc.image.read(address, 8))
+                if player == 2 and stage in (1, 7, 8, 9):
+                    require((offset, size) == (-1, -1), "Absent enemy layout")
+                    continue
+                spans.append((offset, offset + size))
+                count, routes = unpack_from("<hh", data, offset)
+                actors += count
+                scripts += routes
+                expected.extend(pack("<ii", count, routes))
+                links = offset + 4 + 964 * routes
+                records = (links + 4 * count + 15) & ~15
+                require(records + 64 * count == offset + size, "Enemy block length")
+                for i in range(count):
+                    used, a, b = unpack_from("<hbb", data, links + 4 * i)
+                    require(0 <= used <= 2, "Script slot count")
+                    bindings += used
+                    ids = [a, b][:used]
+                    require(all(0 <= v < routes for v in ids), "Script binding")
+                    actor, model = unpack_from("<BB", data, records + 64 * i)
+                    ids.extend([-1] * (2 - used))
+                    expected.extend(pack("<4i", actor, model, *ids))
+                for i in range(routes):
+                    pos = offset + 4 + i * 964
+                    count_field = unpack_from("<i", data, pos)[0]
+                    points = []
+                    for j in range(48):
+                        flags, x, z = unpack_from("<Ihh", data, pos + 12 + 20 * j)
+                        if flags & 1:
+                            points.append(((10 * x - 42) ** 2 + (10 * z + 91) ** 2, j))
+                        if flags & 2:
+                            break
+                    else:
+                        raise ValueError("Enemy script without end flag")
+                    if j + 1 != count_field:
+                        mismatches.append(
+                            (player, variant, stage, i, count_field, j + 1)
+                        )
+                    commands += j + 1
+                    nearest = min(points)[1] if points else 0
+                    expected.extend(pack("<ii", j + 1, nearest))
+
+    spans.sort()
+    require(
+        spans[0][0] == 0
+        and spans[-1][1] == len(data)
+        and all(end == start for (_, end), (start, _) in zip(spans, spans[1:])),
+        "Enemy archive coverage",
+    )
+    require(
+        sorted(mismatches)
+        == [(0, 2, 30, 0, 49, 43), (1, 2, 30, 10, 28, 24), (2, 1, 2, 8, 12, 5)],
+        "Enemy script end flags",
+    )
+    subprocess.run(["bash", "tools/tests/enemies.sh"], check=True)
+    actual = subprocess.check_output(
+        [".build/test-enemies", "disc"], input=data, timeout=30
+    )
+    require(actual == expected, "Enemy placements, script bindings or nearest points")
+    print(
+        f"{len(spans)} enemy layouts, {actors:,} placements, {bindings:,} bindings, "
+        f"{scripts:,} scripts and {commands:,} commands through their end flags verified"
+    )
+
+
 def check_scene_loads(disc, textures):
     # The file tasks request sector-rounded buffers. The last message
     # selections copy a complete 256-byte window across the file tail.
@@ -621,6 +699,7 @@ def main():
         disc = Disc(stream)
         camera_data(disc)
         game_over(disc)
+        check_enemies(disc)
         media(disc)
         subprocess.run(["bash", "tools/tests/collision.sh"], check=True)
         subprocess.run(

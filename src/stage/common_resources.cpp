@@ -1,3 +1,4 @@
+#include "enemy_data.h"
 #include "linkage.h"
 #include "model.h"
 #include "resource.h"
@@ -8,8 +9,6 @@
 #include "texture_cache.h"
 
 extern "C" void *memcpy(void *dest, const void *src, unsigned size);
-int loadEnemyStageData(int stage);
-void releaseEnemyStageData();
 
 DATA_SECTION unsigned short commonResourcesReady = 0;
 DATA_SECTION unsigned char pauseMessage[256] = {};

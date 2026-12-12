@@ -120,5 +120,7 @@ cut and debris logic. The disc checks also exercise door registration,
 layout-specific locks and key use. All 23 scene loaders and their release
 callbacks run on the task scheduler. The disc check compares 141
 texture groups with t.con and all 252 pause message selections with
-the two source banks. The tests use GCC and in-memory inputs.
+the two source banks. The enemy loader checks all 96 EN_SDATA.BIN layouts,
+2,470 placements, 1,996 script bindings and the nearest point in each
+of the 1,991 scripts. The tests use GCC and in-memory inputs.
 No original assets are saved.

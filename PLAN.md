@@ -674,3 +674,10 @@ pairs remain, including the common and multiplayer loads.
 checks 460,060 code/table bytes, 144,113 data bytes, 20,683,113 BSS bytes
 and 632 bytes of exception code and metadata. Follow EN_SDATA.BIN
 through its loader at 0x1d4ea0, route binding and actor creation.
+
+## Enemy archive and route search
+
+1,328 reviewed game functions and 49 generated entries match. The build
+checks 461,427 code/table bytes, 145,001 data bytes, 20,683,149 BSS bytes
+and 632 bytes of exception code and metadata. Recover built-in actor
+placements, script tables and the ENE and EneMst task lifetimes.

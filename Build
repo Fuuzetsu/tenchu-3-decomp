@@ -38,6 +38,8 @@ case "${1:-}" in
     .build/test-model
     bash tools/tests/loading.sh
     .build/test-loading
+    bash tools/tests/enemies.sh
+    .build/test-enemies
     "${host[@]}" -fno-pie -no-pie tools/tests/frame.cpp src/system/{controller,game_state}.cpp \
         src/math/{copy,distance,orientation,vector}.cpp src/lighting/nearest.cpp \
         src/model/{detail,draw_list,frame,frame_nodes,legacy_init,lighting,materials,occlusion,pool_init,render_actor,resources,submit}.cpp \

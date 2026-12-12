@@ -213,10 +213,12 @@
 0019c150 0019c700 reviewed Skill demonstration and reveal
 0019c800 0019cec0 reviewed Orbiting symbols and reveal fragments
 0019d700 0019d780 reviewed Skill demonstration and reveal
+001d4ea0 001d51f0 reviewed Enemy archive and route search
 001d9c40 001d9c40 reviewed Stealth attack classification and rewards
 001dad90 001dba50 reviewed Frame scripts, footsteps and model channels
 001dbff0 001dbff0 reviewed Frame scripts, footsteps and model channels
 001e6e10 001e6e10 reviewed Task scheduling
+001e8930 001e8a20 reviewed Enemy archive and route search
 001e9c00 001e9c00 reviewed Stealth attack classification and rewards
 001e9da0 001ea040 reviewed Stealth attack classification and rewards
 001ed920 001ed920 reviewed Stealth attack classification and rewards

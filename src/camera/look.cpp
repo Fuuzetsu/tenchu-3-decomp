@@ -216,7 +216,7 @@ int updateSpecialCamera(CameraController *control)
     if (s.leave) {
         if (control->state >= 1) {
             control->state = 0;
-            playerActors[control->player]->unknown4dc = 0;
+            playerActors[control->player]->commandId = 0;
             control->clipDelay = (unsigned char)CAMERA_FRAMES(60);
             snapCameraHeading(control);
             control->zoom = 0.0f;
