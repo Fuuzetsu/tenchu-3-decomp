@@ -2428,3 +2428,30 @@ complete event word, with a fallback destination for other values.
 The host checks the intro tables, music retries, all eight stage 0
 arrivals at both frame rates, camera arguments, and control and
 timer release only after the fade completes.
+
+## Stage lifecycle and event state
+
+The stage driver polls maps and camera data on separate ticks before
+dispatching scene step 200. Slots 16 and 28 share the stage 0 callback.
+Slots 19 and 27 take the default success path. View boxes are cleared
+on every scene poll, even when there is no callback. Each update takes
+the supplied actor's stage position if the mission has a player, or
+camera 2's eye otherwise. The active flag guards the indirect call.
+
+Release first disables updates. An in-flight area read holds the next
+poll even when that poll finishes the read. Scripted stages also wait
+for the event manager's K2V and TCD buffers, with the original stage
+28 exception. Area maps are released in increasing order, then all
+eight meshes and the allocated height maps in decreasing order. The
+host exercises these waits, checks the release order and dispatches
+all 31 slots against delayed test callbacks.
+
+The stage 9 phase used by actor checks is the shared event index. The
+event manager uses three progress bytes to choose branches. German
+and Spanish voice settings use English scene data. Setting 6 also
+forces the text to English. The 24 light slots retain their payloads
+on reset. The music controller distinguishes stopping with a fade,
+switching tracks and closing immediately. A queued request takes over
+only when the active action clears. The duplicate step reset in the
+stage music restore routine occurs in the executable. Host tests cover
+the seven language settings, both kinds of music stream and retries.

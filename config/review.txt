@@ -197,6 +197,10 @@
 000acde0 000acde0 reviewed Model lighting queries
 000ace40 000ace40 reviewed Enemy updates and frame playback
 000b6a10 000b6a10 reviewed Stealth attack classification and rewards
+000b7500 000b76c0 reviewed Stage lifecycle and event state
+000b7970 000b79e0 reviewed Stage lifecycle and event state
+000bd170 000bd4f0 reviewed Stage lifecycle and event state
+000bf2b0 000bf2b0 reviewed Stage lifecycle and event state
 000bf510 000c0b80 reviewed Font pages and text layout
 000c2ec0 000c2ec0 reviewed 2D drawing
 000c50f0 000c50f0 reviewed Breakable objects, debris and bamboo
@@ -325,6 +329,7 @@
 00212fb0 00212fb0 reviewed File and resource requests
 00213020 00213020 reviewed Sliding doors and keys
 00213050 00213050 reviewed Breakable objects, debris and bamboo
+002130b0 00213510 reviewed Stage lifecycle and event state
 00213660 00213660 reviewed Lighting geometry
 00213750 00214500 reviewed Terrain sampling and camera clearance
 00214520 00216200 reviewed Terrain line and sphere collision
@@ -393,10 +398,12 @@
 0022fa40 0022fa40 reviewed Enemy updates and frame playback
 0022fa70 0022fa70 reviewed Starting an enemy task
 0022faa0 0022faa0 reviewed Enemy updates and frame playback
+0022fad0 0022fad0 reviewed Stage lifecycle and event state
 0022faf0 0022faf0 reviewed Model lighting queries
 0022fb20 00232200 reviewed Sliding doors and keys
 00232350 00232440 reviewed Stage areas and item actions
 00232450 00232450 reviewed Sliding doors and keys
+00232660 00232690 reviewed Stage lifecycle and event state
 00232860 00232e90 reviewed Sliding doors and keys
 002330a0 002330b0 reviewed Model lighting queries
 00233130 00233130 reviewed Continue prompt, player recovery and contact lists

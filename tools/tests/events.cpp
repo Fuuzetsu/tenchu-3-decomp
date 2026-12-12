@@ -172,7 +172,7 @@ static void checkAttacks()
     assert(!playFrameEvents(&attacker, attack) && !attacker.eventIndex);
     attacker = {};
     currentStage = 9;
-    rikimaruStage9Phase = 4;
+    stageEventIndex = 4;
     missionStats[0].character = Rikimaru;
     inputCodes = MultiplySecond | BoostDamage;
     attacker.playerIndex = 1;

@@ -273,7 +273,7 @@ struct StageActors {
 
 extern StageActors stageActors;
 extern Actor *defeatSource;
-extern signed char rikimaruStage9Phase;
+extern signed char stageEventIndex;
 
 int eventEligibility(Actor *actor);
 int beginActorEvent(Actor *actor);

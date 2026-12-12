@@ -9,7 +9,7 @@ DATA_SECTION unsigned short playerStatus[2] = {};
 DATA_SECTION short eventBlockers = 0;
 DATA_SECTION unsigned controlLocks = 0;
 DATA_SECTION Actor *defeatSource = 0;
-DATA_SECTION signed char rikimaruStage9Phase = 0;
+DATA_SECTION signed char stageEventIndex = 0;
 
 enum { RevivalItem = ItemCodeBase + 22 };
 
@@ -113,7 +113,7 @@ int isPlayerActor(Actor *actor)
 int stage9Phase()
 {
     if (missionStats[0].character == Rikimaru && currentStage == 9)
-        return rikimaruStage9Phase;
+        return stageEventIndex;
     return 0;
 }
 

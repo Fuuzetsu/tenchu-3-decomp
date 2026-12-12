@@ -38,6 +38,9 @@ case "${1:-}" in
     .build/test-model
     bash tools/tests/loading.sh
     .build/test-loading
+    "${host[@]}" tools/tests/stage.cpp src/math/copy.cpp src/system/game_state.cpp \
+        src/stage/{active,control,event_music,event_state,load}.cpp -o .build/test-stage
+    .build/test-stage
     bash tools/tests/areas.sh
     .build/test-areas
     bash tools/tests/maps.sh
