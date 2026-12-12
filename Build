@@ -41,8 +41,9 @@ case "${1:-}" in
         src/model/{detail,draw_list,frame,frame_nodes,legacy_init,lighting,materials,occlusion,pool_init,render_actor,resources,submit}.cpp \
         src/draw/{effect_pass,effect_queue,effect_view,stencil}.cpp -o .build/test-frame
     .build/test-frame
-    "${host[@]}" tools/tests/passes.cpp src/system/{controller,game_state}.cpp src/draw/{instance,queue,screen_capture}.cpp \
-        src/model/{axes,camouflage,cloth,cloth_draw,cloth_init,cloth_motion,cloth_transform,detail,legacy_draw,legacy_init,lighting,local_lights,occlusion,passes,pool_init}.cpp -o .build/test-passes
+    python3 tools/vertex_shader.py
+    "${host[@]}" -I.build/shaders tools/tests/passes.cpp src/system/{controller,game_state}.cpp src/draw/{instance,queue,screen_capture}.cpp \
+        src/model/{axes,camouflage,cloth,cloth_draw,cloth_init,cloth_motion,cloth_transform,detail,legacy_draw,legacy_init,lighting,local_lights,occlusion,passes,pool_init,shaders}.cpp -o .build/test-passes
     .build/test-passes
     bash tools/tests/motion.sh
     .build/test-motion

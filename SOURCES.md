@@ -80,3 +80,12 @@ identified the [Win32 7.0 compiler](https://github.com/roblabla/MSVC-7.0-Portabl
 used for a local /GS comparison. The archive SHA-256 was
 `9b995af7ff4b31f7d8cc91194f54e21a0a07ff6be360a94e9aa3686649b3f072`.
 The probe did not match. The project continues to build with 7.1.
+
+## Vertex shader encoding
+
+The [XboxDevWiki NV2A instruction layout](https://xboxdevwiki.net/index.php?title=NV2A/Vertex_Shader&oldid=7422)
+supplied bit positions, operation numbers, register names and the constant
+bank offset. The vertex element numbers follow the Cxbx-Reloaded types
+linked above. The programs, register choices, parallel operations and
+comments come from the game at 0x4a5b0 and its constant uploads. The
+assembler and arithmetic tests are local implementations.

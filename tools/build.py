@@ -9,11 +9,13 @@ import sys
 
 from coff import Contribution, read_object
 from regions import audit
+from vertex_shader import build_shaders
 from xbe import Image, ORIGINAL, ROOT, verify
 
 BUILD = Path(".build")
 FLAGS = ["/nologo", "/c", "/Od", "/Z7", "/arch:SSE", "/Gy", "/GF", "/Iinclude", "/W3"]
 UNIT_FLAGS = {
+    "model/shaders.cpp": ["/I.build/shaders"],
     "model/evaluate.cpp": ["/EHsc"],
     "model/pool_init.cpp": ["/EHsc"],
     "model/cloth_init.cpp": ["/EHsc"],
@@ -88,6 +90,8 @@ def read_map(path: Path) -> dict[str, Placement]:
 
 
 def compile_unit(unit: str) -> list[Contribution]:
+    if unit == "model/shaders.cpp":
+        build_shaders()
     obj = BUILD / (unit + ".obj")
     obj.parent.mkdir(parents=True, exist_ok=True)
     command = ["cl71", *FLAGS, *UNIT_FLAGS.get(unit, ()), f"/Fo{obj}", f"src/{unit}"]

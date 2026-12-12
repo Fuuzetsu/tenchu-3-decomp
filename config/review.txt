@@ -74,6 +74,7 @@
 0004a030 0004a1b0 reviewed Model resources and channel binding
 0004a2c0 0004a2c0 reviewed Motion banks, pose updates and visibility
 0004a4c0 0004a4c0 reviewed Stage visibility and motion samples
+0004a5b0 0004a5b0 reviewed Model shader setup
 0004fb10 0004fb10 library D3D stdcall forwarding inline
 0004fb30 0004fc50 library D3DX three-vector arithmetic inlines
 0004fca0 0004fca0 reviewed Model files and caches

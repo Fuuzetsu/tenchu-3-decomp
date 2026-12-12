@@ -1670,3 +1670,31 @@ disc. The reference compares strip ranges, texture slots, alpha, blend,
 depth writes, culling, transform flags and UV offsets. Separate probes
 exercise the wall override, grass clocks through frame 21, single-view
 suppression and a second split-screen view with every box rejected.
+
+## Model shader setup
+
+Model::initShaders builds nine programs and four vertex declarations on
+the stack. The original compiler stores each word separately. The game
+tests only actorShader on entry, returns 1 on success and returns E_FAIL
+at the first unsuccessful creation. A failure after the second shader
+leaves the guard set. The host checks the handle sequence, input strides,
+program sizes and termination, each failure point and the retry behavior.
+
+The 529 instruction slots in model/shaders are recovered as scheduled
+vertex operations. They preserve parallel execution, mask choices,
+relative palette addressing and the original compiler's register fields.
+The assembler consumes only the text sources. The COFF comparison checks
+all program words inside the shader creation function. The build counts
+that function once. Device calls and stack probing remain external.
+
+The vertex tests evaluate the assembled words on finite inputs. Two
+weighted joints move the character. The pose program substitutes the
+fourth offset if any of the X, Y or W offsets is at least 27 and below
+30. The key blend instead interpolates position, normal and UVs between
+two streams and uses the first joint. The standard actor lights include
+three diffuse and two specular contributions. The legacy program omits
+the third light. The highlight variant restores it and scrolls a second
+texture. Other probes cover packed colors, distant ambient shading,
+shadow extrusion in both directions and the captured screen UV offset.
+These tests model arithmetic and data flow. Hardware rounding, exceptional
+values and rasterized output remain untested.

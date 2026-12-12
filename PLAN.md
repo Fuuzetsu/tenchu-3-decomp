@@ -575,3 +575,11 @@ in g.con pass. Follow the immediate and deferred stage draw callbacks.
 checks 308,908 code/table bytes, 114,991 data bytes, 20,657,532 BSS bytes
 and 632 bytes of exception code and metadata. Recover the model vertex
 shader programs and the game-side shader creation routine.
+
+## Model shader setup
+
+1,057 reviewed game functions and 47 generated entries match. The build
+checks 330,760 code/table bytes, 114,991 data bytes, 20,657,532 BSS bytes
+and 632 bytes of exception code and metadata. All nine model shaders
+assemble from source. Follow the remaining model callers around 0x2373e0
+and the actor effects that use them.

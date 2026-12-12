@@ -47,6 +47,19 @@ does not establish completeness.
 [Source review](docs/HUMANISATION.md) records evidence, remaining unknowns
 and target-specific source forms.
 
+## Model vertex programs
+
+The nine vertex programs in [src/model/shaders](src/model/shaders) are
+assembled automatically for `./Build check model/shaders.cpp`. Each line
+specifies one NV2A instruction slot. A vertical bar separates parallel
+MAC and ILU operations. Both read before either writes. `imov` selects
+the ILU move, and a paired ILU writes temporary results to r1. A plus
+sign between destinations sends one result to a temporary and an output.
+An output suffix such as `@r10` preserves the encoded temporary selector
+when that write mask is empty. Constants use Xbox numbering, including
+the viewport scale and offset at c-38 and c-37. The assembler writes
+local initializer lists under `.build/shaders`.
+
 ## Function survey
 
 ```sh

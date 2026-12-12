@@ -376,10 +376,72 @@ static void checkCapture()
     actor.setCloth(0);
 }
 
+static unsigned *handles[] = {
+    &distantShader, &actorShader, &shadowShader, &keyBlendShader, &poseShader,
+    &camouflageShader, &legacyShader, &highlightShader, &vertexColorShader
+};
+static int created, failAt;
+int CreateVertexShader(const unsigned *layout, const unsigned *program, unsigned *out, unsigned usage)
+{
+    const unsigned counts[] = {19, 94, 28, 95, 114, 31, 62, 78, 8};
+    int i = created++;
+    assert(i < 9 && out == handles[i] && !usage);
+    assert((program[0] & 0xffff) == 0x2078 && (program[0] >> 16) == counts[i]);
+    for (unsigned j = 0; j < counts[i]; ++j) {
+        assert(program[1 + 4*j] == 0);
+        assert((program[4 + 4*j] & 1) == (j + 1 == counts[i]));
+    }
+    unsigned stream = 0, sizes[3] = {};
+    assert(layout[0] == 0x20000000);
+    for (unsigned p = 0; layout[p] != ~0u; ++p) {
+        unsigned word = layout[p];
+        if (word >> 28 == 2) {
+            stream = word & 0xff;
+            assert(stream <= 2);
+        } else {
+            assert(word >> 28 == 4);
+            switch ((word >> 16) & 255) {
+            case 0x32: sizes[stream] += 12; break;
+            case 0x22: case 0x45: sizes[stream] += 8; break;
+            case 0x40: sizes[stream] += 4; break;
+            default: assert(false);
+            }
+        }
+    }
+    assert(sizes[0] == (i == 8 ? 24 : 32));
+    assert(sizes[1] == (i < 6 ? 20 : 0) && sizes[2] == (i == 3 ? 32 : 0));
+    if (i == failAt)
+        return -1;
+    *out = 100 + i;
+    return 0;
+}
+
+static void checkShaderCreation(Model &mesh)
+{
+    for (failAt = 0; failAt <= 9; ++failAt) {
+        for (unsigned *handle : handles)
+            *handle = 0;
+        created = 0;
+        int result = mesh.initShaders();
+        assert(unsigned(result) == (failAt == 9 ? 1u : 0x80004005u));
+        assert(created == (failAt == 9 ? 9 : failAt + 1));
+        for (unsigned i = 0; i < 9; ++i)
+            assert(*handles[i] == (int(i) < failAt ? 100 + i : 0));
+        // The second handle alone guards all subsequent initialization.
+        if (failAt >= 2) {
+            int previous = created;
+            assert(mesh.initShaders() == 1 && created == previous);
+        }
+    }
+    for (unsigned *handle : handles)
+        *handle = 0;
+}
+
 int main()
 {
     initView();
     Model mesh;
+    checkShaderCreation(mesh);
     guestCloth(mesh);
     apiIdentity(&mesh.world);
     mesh.world.rows[3] = {10, 20, 100, 1};

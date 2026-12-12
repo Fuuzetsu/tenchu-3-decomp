@@ -94,3 +94,5 @@ struct SurfaceDescription {
     unsigned format, type, usage, size, multisample, width, height;
 };
 extern "C" int __stdcall GetLevelDesc(Texture *texture, unsigned level, SurfaceDescription *description);
+extern "C" int __stdcall CreateVertexShader(const unsigned *declaration, const unsigned *program,
+                                          unsigned *shader, unsigned usage);
