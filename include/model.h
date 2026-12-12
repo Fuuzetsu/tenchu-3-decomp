@@ -4,12 +4,14 @@
 #include "math_api.h"
 
 struct ModelMaterial {
-    unsigned char unknown00[0xd];
-    unsigned char option;
-    unsigned char unknown0e[6];
+    unsigned unknown00, unknown04;
+    int vertexCount;
+    unsigned char unknown0c, option;
+    signed char splitKeys, hidden;
+    unsigned unknown10;
     signed char variant;
     unsigned char unknown15[2];
-    char name[0x30];
+    char name[16], texture[32];
     unsigned char unknown47;
     unsigned keys;
 };
@@ -17,11 +19,12 @@ struct ModelMaterial {
 struct GraphicsBuffer { unsigned __stdcall Release(); };
 
 struct ModelGroup {
-    unsigned unknown00, inUse;
+    int indexCount, vertexCount;
     int materialCount, bufferCount;
-    unsigned char unknown10[4];
+    unsigned variants;
     void *primary, *secondary, *indices;
-    GraphicsBuffer *buffers[0x78];
+    GraphicsBuffer *buffers[30];
+    struct Texture *textures[3][30];
     ModelMaterial materials[30];
 };
 
@@ -35,12 +38,11 @@ struct MotionKey {
 };
 
 struct BoneDescription {
-    char name[0x40];
+    char name[32], parentName[32];
     ApiMatrix inverseBind;
     ApiMatrix bind;
     ApiVector3 externalPosition;
-    signed char parent;
-    unsigned char unknowncd[2];
+    signed char parent, firstChild, nextSibling;
     signed char paletteIndex, joint;
     unsigned char unknownd1[0xf];
 };
@@ -62,7 +64,8 @@ struct Model {
     unsigned char poolIndex;
     unsigned char unknown55[5], unknown5a, unknown5b[3];
     signed char specialPose;
-    unsigned char unknown5f[5], unknown64, unknown65[2];
+    signed char meshReady, unknown60, meshPhase, groupPhase, vertexPhase;
+    unsigned char unknown64, unknown65[2];
     signed char groupCount;
     unsigned char unknown68[4];
     ApiVector3 minimum, maximum;
@@ -75,11 +78,13 @@ struct Model {
     unsigned char unknown95[3];
     struct ModelAttachment *attachments[30];
     ModelBlend blends[30];
-    void *buffers[32];
-    signed char bufferCount;
-    unsigned char unknown2f9[0x32a - 0x2f9];
+    Texture *textures[32];
+    signed char textureCount;
+    char textureFolders[3][16];
+    unsigned char unknown329;
     signed char paletteCount;
-    unsigned char unknown32b, unknown32c[4];
+    signed char paletteBase;
+    unsigned char unknown32c[4];
     ApiMatrix palette[24];
     unsigned char *animation;
     unsigned char unknown934[4];
@@ -114,7 +119,8 @@ struct Model {
     int closeMotion();
     int initRenderer();
     int initShaders();
-    int loadMesh(void *data);
+    int loadMesh(const unsigned char *data);
+    void setTextureFolder(const char *path, int index);
     void setCloth(int enabled);
     void selectMotion(int index);
     void advanceMotion();

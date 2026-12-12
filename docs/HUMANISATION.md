@@ -1343,3 +1343,33 @@ exercise the same folding checks. Each named copy has its own source
 obligation. The release of a per-group graphics buffer uses the member
 form of the platform call. Both forms resolve to the same excluded
 Xbox entry point. No platform implementation is linked from source.
+
+## Model mesh and texture uploads
+
+The S4 reader at 0x44e60 keeps the current group, file offset and
+partially filled buffers across calls. There are four incomplete
+passes per group and one final pass for the skeleton, attachments
+and DDS data. A single 52-byte source vertex becomes 32 bytes of
+position, normal and UV data plus a separate 20-byte stream with
+four register indices and three weights. The conversion to a 16-bit
+register preserves the original arithmetic even for unused slots.
+
+The material mask expands packed key buffers into sparse indices.
+The loader copies 30 records, including unused slots. Names and
+texture stems occupy different fields. The final pass resolves up
+to three texture paths per material. The 0x110-byte file bone and
+0xe0-byte runtime bone have two matrices at the same offsets and
+share their default constructor. All 2,542 bone records agree with
+the joint names and with the first-child and next-sibling links
+derived independently from the parent indices. Two stage-four
+root records name t_1 and t_2 as their parent. All other roots
+name WORLD. The retail name mapper still walks 103 contiguous
+records on the first load, beyond a single 35-bone pool slot.
+
+The independent reader in tools/check_mesh.py preflights the data
+before invoking the C++ harness. Buffer uploads, material choices,
+skeletons, attachments and textures agree for all 82 meshes. The
+harness uses host memory for API resources and checks the pending
+phases, lock ordering and final offset. The synthetic example
+exercises two holes in the key mask and case-insensitive texture
+lookup. Buffer allocation and lock inlines are excluded as SDK code.

@@ -155,7 +155,7 @@ int MeshCache::bind()
 {
     int ok = 0;
     Model *instance = (Model *)target;
-    ok = instance->loadMesh(data);
+    ok = instance->loadMesh((const unsigned char *)data);
     if (ok)
         resourcePool.release(&data);
     return ok;

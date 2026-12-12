@@ -20,7 +20,7 @@ int Model::open(void *graphicsDevice, const char *filename)
     MemoryStatus status;
     GlobalMemoryStatus(&status);
     device = graphicsDevice;
-    unknown32b = 18;
+    paletteBase = 18;
     unknown5a = 1;
     loop = 1;
     blendEnabled = 1;
@@ -78,10 +78,10 @@ int Model::closeMotion()
 int Model::releaseBuffers()
 {
     int i, j;
-    for (i = 0; i < bufferCount; ++i) {
-        if (buffers[i]) {
-            releaseGraphicsResource(buffers[i]);
-            buffers[i] = 0;
+    for (i = 0; i < textureCount; ++i) {
+        if (textures[i]) {
+            releaseGraphicsResource(textures[i]);
+            textures[i] = 0;
         }
     }
     for (i = 0; i < groupCount; ++i) {

@@ -22,7 +22,8 @@ struct ModelAttachment {
     unsigned short indices[768];
     int vertexCount, indexCount;
     float unknown3208, unknown320c;
-    unsigned char unknown3210[12];
+    int paletteSlot;
+    unsigned char unknown3214[8];
     float unknown321c;
     signed char grid, pinCount, columns, rows;
     float widthStep, heightStep;
@@ -39,6 +40,7 @@ struct ModelAttachment {
     void makeGrid(int cols, int rows, float dx, float dy);
     void init(void *graphicsDevice);
     void buildLinks();
+    int load(void *device, const unsigned char *data);
 };
 
 extern ModelAttachment activeCloth[2];

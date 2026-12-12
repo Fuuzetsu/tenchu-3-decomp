@@ -486,3 +486,11 @@ model and motion file caches, mesh loading and draw submission.
 checks 247,022 code/table bytes, 98,886 data bytes, 19,691,861 BSS bytes
 and 320 bytes of exception code and metadata. Recover the incremental
 mesh reader and compare its geometry and bone layouts to the disc files.
+
+## Model mesh and texture uploads
+
+919 reviewed game functions and 26 generated entries match. The build
+checks 252,901 code/table bytes, 99,009 data bytes, 19,694,301 BSS bytes
+and 320 bytes of exception code and metadata. All 82 S4 mesh files
+and 69 V2 motion banks pass the disc comparisons. Follow model draw
+submission, per-view processing and cloth motion.

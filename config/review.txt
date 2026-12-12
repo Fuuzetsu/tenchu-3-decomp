@@ -32,11 +32,14 @@
 00029be0 00029d50 reviewed Resource memory
 00029dd0 0002a270 reviewed Media containers
 0002a5b0 0002a640 reviewed Settings and game audio
+00043b30 00043b60 library D3D vertex and index buffer creation inlines
+00043bf0 00043c80 library D3D vertex and index buffer lock and unlock inlines
 000448b0 000448b0 library D3DX in-place matrix product inline
 000448e0 00044900 reviewed Model instances and cloth
 00044960 00044a80 reviewed Model files and caches
 00044b20 00044b20 reviewed Model instances and cloth
 00044b70 00044bc0 reviewed Model files and caches
+00044e60 00044e60 reviewed Model mesh and texture uploads
 000462b0 000462b0 generated Implicit bone description constructor
 000462f0 000462f0 reviewed Model files and caches
 00046320 000466b0 reviewed Motion banks, pose updates and visibility
@@ -51,9 +54,12 @@
 0004ff10 0004ff10 reviewed Motion banks, pose updates and visibility
 00050960 00050b90 reviewed Motion banks, pose updates and visibility
 00050f50 00050f50 reviewed Motion keys and bone evaluation
+00050fd0 00050fd0 reviewed Model mesh and texture uploads
 000510f0 000510f0 library D3DX three-vector lerp inline
 00051130 00051130 library D3DX quaternion identity inline
+00051180 00051180 reviewed Model mesh and texture uploads
 000511f0 000511f0 reviewed Model instances and cloth
+00051250 00051250 reviewed Model mesh and texture uploads
 00051410 00051980 reviewed Model instances and cloth
 000522d0 000522d0 library D3DX three-vector subtraction inline
 00053f50 00053f50 reviewed Model instances and cloth
@@ -221,6 +227,7 @@
 002384e0 002384e0 reviewed Model resources and channel binding
 002387e0 00239030 reviewed Model instances and cloth
 0023a1a0 0023a1a0 reviewed Model instances and cloth
+0023a300 0023a300 reviewed Model mesh and texture uploads
 0023b5e0 0023b8f0 reviewed Motion banks, pose updates and visibility
 0023bb80 0023c480 reviewed Motion banks, pose updates and visibility
 0023c620 0023caa0 reviewed Detached joints and floor collision

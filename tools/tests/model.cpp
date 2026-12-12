@@ -69,7 +69,7 @@ void *MediaArchive::readEntry(const char *name, unsigned *size)
     return retained;
 }
 
-int Model::loadMesh(void *bytes)
+int Model::loadMesh(const unsigned char *bytes)
 {
     assert(bytes && this == modelResources[2].model);
     skeleton = modelPool.acquireSkeleton();
@@ -146,14 +146,14 @@ static void testPool()
         ModelGroup *groups = modelPool.acquireGroups();
         BoneDescription *bones = modelPool.acquireSkeleton();
         assert(groups == modelPool.groups[i] && bones == modelPool.skeletons[i]);
-        groups[0].inUse = groups[1].inUse = 1;
+        groups[0].vertexCount = groups[1].vertexCount = 1;
         bones[0].name[0] = bones[1].name[0] = 'X';
     }
     assert(!modelPool.acquireGroups() && !modelPool.acquireSkeleton());
     for (int i = 0; i < 20; ++i) {
         modelPool.releaseGroups(modelPool.groups[i]);
         modelPool.releaseSkeleton(modelPool.skeletons[i]);
-        assert(modelPool.groups[i][1].inUse && modelPool.skeletons[i][1].name[0] == 'X');
+        assert(modelPool.groups[i][1].vertexCount && modelPool.skeletons[i][1].name[0] == 'X');
     }
 }
 

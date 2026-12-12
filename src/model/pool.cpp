@@ -38,7 +38,7 @@ ModelGroup *ModelPool::acquireGroups()
 {
     int i;
     for (i = 0; i < 20; ++i)
-        if (!groups[i][0].inUse)
+        if (!groups[i][0].vertexCount)
             return groups[i];
     return 0;
 }

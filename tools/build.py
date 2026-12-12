@@ -19,6 +19,7 @@ UNIT_FLAGS = {
     "model/cloth_init.cpp": ["/EHsc"],
     "model/detached.cpp": ["/GS"],
     "model/floor.cpp": ["/GS"],
+    "model/mesh.cpp": ["/GS"],
     "collision/surface.cpp": ["/GS"],
     "draw/textures.cpp": ["/GS"],
     "system/archive.cpp": ["/GS"],

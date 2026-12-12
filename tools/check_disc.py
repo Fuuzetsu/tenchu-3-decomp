@@ -1,11 +1,13 @@
 """Check recovered Xbox asset readers against independent disc indexes and decoders."""
 
 import argparse
+from collections import Counter
 from pathlib import Path
 import re
 from struct import pack, unpack_from
 import subprocess
 
+from check_mesh import MeshReader
 from extract import SECTOR, entries, extract, read_at
 from xbe import Image
 
@@ -302,13 +304,17 @@ def check_models(disc, sector, entries):
     )
     require(table[92][1] == "COMON\\MULTI.v2", "Joint motion bank")
     subprocess.run(["bash", "tools/tests/motion.sh"], check=True)
+    subprocess.run(["bash", "tools/tests/mesh.sh"], check=True)
+    geometry = Counter()
     keys = 0
     motions = {}
     for name, (offset, length) in entries.items():
-        if not name.endswith(".v2"):
-            continue
         raw = read_at(disc.stream, sector + offset // SECTOR, length)
         bank = xor_words(raw, length)
+        if name.endswith(".s4"):
+            geometry.update(MeshReader(name, bank).check())
+            continue
+        require(name.endswith(".v2"), name)
         magic, count = unpack_from("<4sI", bank)
         require(magic == b"MLTt" and 0 < count < length // 4 - 2, name)
         offsets = unpack_from(f"<{count}I", bank, 8)
@@ -347,6 +353,26 @@ def check_models(disc, sector, entries):
         )
         require(result == expected, f"Motion tracks in {name}")
         motions[name] = frames
+
+    require(
+        geometry
+        == Counter(
+            meshes=82,
+            groups=251,
+            vertices=397848,
+            indices=646384,
+            animated=169,
+            materials=752,
+            bones=2542,
+            attachments=56,
+            textures=268,
+        ),
+        "Mesh totals",
+    )
+    print(
+        f"{geometry['meshes']} meshes, {geometry['vertices']:,} vertices, "
+        f"{geometry['indices']:,} indices and {geometry['textures']} textures verified"
+    )
 
     # Indices 0 and 1 are the bank tag and count. Each action triplet
     # selects lead, partner and victim from the lead's motion table.
