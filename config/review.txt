@@ -1,10 +1,22 @@
 # First and last candidate starts (inclusive, hex), kind, review or evidence
 00011000 000134a0 reviewed 2D drawing
 000134f0 000139a0 library D3D state, texture, primitive and shader forwarding inlines
+00057350 00057350 reviewed Vectors, angles and random numbers
+0006a1e0 0006a1e0 reviewed Vectors, angles and random numbers
 00098240 00098240 reviewed Screen effects and stage setup
+00098600 00098650 reviewed Vectors, angles and random numbers
+00098990 00098bc0 reviewed Vectors, angles and random numbers
+00098c40 00098c40 reviewed Vectors, angles and random numbers
+00098ca0 00098cd0 reviewed Vectors, angles and random numbers
+00099230 00099310 reviewed Vectors, angles and random numbers
 000c2ec0 000c2ec0 reviewed 2D drawing
+00159390 00159390 reviewed Vectors, angles and random numbers
+0018beb0 0018beb0 reviewed Vectors, angles and random numbers
+001ffe60 001ffe60 reviewed Vectors, angles and random numbers
+0020fe70 0020fe70 reviewed Vectors, angles and random numbers
 00211c50 00211dc0 reviewed Stage lighting
 00212080 002124d0 reviewed Stage lighting
+00212830 00212830 reviewed Vectors, angles and random numbers
 00217640 00217830 reviewed Stage areas and item actions
 00217860 002178e0 reviewed Stage lighting
 0021eb70 0021eb70 reviewed Stage areas and item actions

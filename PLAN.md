@@ -115,3 +115,10 @@ bytes. The lighting presets alone cover 48,292 bytes. The volume query,
 stage-dependent light choice and nearest two lights remain at 0x211e50,
 0x211f30 and 0x212520. They call the shared four-component vector math
 routines. Continue with these and the lighting group dispatchers.
+
+## Shared vector and angle operations
+
+126 reviewed game functions and one generated initializer match. The
+build checks 23,807 code/table bytes, 49,152 data bytes and 156,877 BSS
+bytes. The math functions serving the lighting queries are linked.
+Keep the three likely math library forwarding entries external.

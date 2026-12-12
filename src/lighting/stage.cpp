@@ -1,8 +1,6 @@
 #include "lighting.h"
 #include "linkage.h"
 
-extern void setOrigin(Vec4 *point);
-
 DATA_SECTION Vec4 initialLightPosition = {0, 0, 0, 1};
 DATA_SECTION Vec4 initialLightColor = {0, 0, 0, 1};
 DATA_SECTION LightVolume lightVolumes[VolumeCount] = {};

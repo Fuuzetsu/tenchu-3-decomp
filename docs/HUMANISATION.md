@@ -161,3 +161,23 @@ two volume presets. Their disjoint definitions cover 0x4a9640 through
 * The pinned compiler's selectany attribute gives each named global an
   independent COFF section. Every section is linked and checked, including
   pointer relocations in the stage table. The macro has no code effect.
+
+## Vectors, angles and random numbers
+
+Reviewed the 25 game functions tagged with this heading in the review map.
+
+* The distance routines use X and Z for horizontal distance, or all
+  three coordinates for spatial distance. A local float stores the
+  squared result at single precision before the x87 return. The fourth
+  component is untouched in scaleXYZ and taken from the second input
+  in subtractPosition. The full-vector versions operate on W as well.
+* The turn helper tests the direction of the signed difference and
+  reverses it only for an absolute difference greater than pi. The
+  wrap loop includes both endpoints. headingTo wraps the result again.
+  The x87 store and reload of the absolute value enforce rounding.
+* The integer limit in randomBelow multiplies the runtime random value
+  before float conversion. The factor is exactly 1/32768. The underlying
+  random generator and mathematical library calls are external. The
+  float entry points at 0x29610, 0x98670 and 0x98c70 have the same
+  float-to-double forwarding convention and remain outside the recovered
+  functions pending runtime boundary review.
