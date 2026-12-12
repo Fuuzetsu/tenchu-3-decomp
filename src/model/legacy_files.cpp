@@ -1,125 +1,18 @@
 #include "legacy_files.h"
+#include "stage_resources.h"
 #include "linkage.h"
 
+DATA_SECTION const char *itemFiles[71] = {
+#include "item_paths.inl"
+};
+
+DATA_SECTION const char *equipmentFiles[36] = {
+#include "equipment_paths.inl"
+};
+
 DATA_SECTION const char *legacyFiles[LegacyFileCount] = {
-    // 0
-    "item\\kaginawa.msh",
-    "item\\kaginawa.msh",
-    "item\\kaginawa.msh",
-    "item\\sinmeitan.msh",
-    "item\\dokumeitan.msh",
-    "item\\shuriken.msh",
-    "item\\nagebari.msh",
-    "item\\fuki.msh",
-    "item\\makibisi.msh",
-    "item\\kanshaku.msh",
-    // 10
-    "item\\jirai.msh",
-    "item\\kemuri.msh",
-    "item\\sibire.msh",
-    "item\\gosiki.msh",
-    "item\\rikimeitan.msh",
-    "item\\makimono.msh",
-    "",
-    "item\\makimono.msh",
-    "item\\hiya.msh",
-    "",
-    // 20
-    "item\\hensou.msh",
-    "item\\yoroi.msh",
-    "item\\makimono.msh",
-    "item\\happou.msh",
-    "item\\ninken.msh",
-    "item\\syunga.msh",
-    "item\\taketeppou.msh",
-    "item\\nagebari.msh",
-    "",
-    "item\\hensou.msh",
-    // 30
-    "item\\kaza_hari.msh",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    // 40
-    "",
-    "item\\torabasami1.msh",
-    "item\\hanabitutu.msh",
-    "item\\ofuda.msh",
-    "",
-    "",
-    "item\\egg1.msh",
-    "",
-    "item\\onigiri.msh",
-    "item\\key.msh",
-    // 50
-    "item\\kayakubako.msh",
-    "item\\makimono.msh",
-    "item\\tamatetu.msh",
-    "item\\hako.msh",
-    "",
-    "",
-    "item\\koban.msh",
-    "item\\senryoubako.msh",
-    "item\\tyoumyo.msh",
-    "item\\senkoud.msh",
-    // 60
-    "item\\kaza_hane.msh",
-    "item\\utusemi.msh",
-    "item\\torabasami2.msh",
-    "item\\egg2.msh",
-    "item\\hachi.msh",
-    "item\\hachinosu.msh",
-    "item\\utusemi.msh",
-    "item\\tobi01.msh",
-    "item\\jimen01.msh",
-    "item\\blackbox.msh",
-    // 70
-    "item\\sinzou.msh",
-    "item\\WEP12.msh",
-    "item\\WEP12.msh",
-    "item\\WEP23.msh",
-    "item\\WEP12.msh",
-    "item\\WEP18.msh",
-    "item\\WEP04.msh",
-    "item\\WEP23.msh",
-    "item\\WEP06.msh",
-    "item\\WEP11.msh",
-    // 80
-    "item\\WEP12.msh",
-    "item\\WEP13.msh",
-    "item\\WEP12.msh",
-    "item\\WEP15.msh",
-    "item\\WEP16.msh",
-    "item\\WEP17.msh",
-    "item\\WEP18.msh",
-    "item\\WEP19.msh",
-    "item\\WEP20.msh",
-    "item\\WEP21.msh",
-    // 90
-    "item\\WEP22.msh",
-    "item\\WEP23.msh",
-    "item\\WEP24.msh",
-    "item\\WEP25.msh",
-    "item\\WEP26.msh",
-    "item\\WEP27.msh",
-    "item\\WEP28.msh",
-    "item\\WEP29.msh",
-    "item\\WEP30.msh",
-    "item\\WEP31.msh",
-    // 100
-    "item\\WEP18.msh",
-    "item\\WEP12.msh",
-    "item\\WEP34.msh",
-    "item\\WEP15.msh",
-    "item\\WEP36.msh",
-    "item\\WEP37.msh",
-    "item\\WEP38.msh",
+#include "item_paths.inl"
+#include "equipment_paths.inl"
     "ST00\\taru1.msh",
     "ST00\\taru2.msh",
     "ST00\\tubo2.msh",

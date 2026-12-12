@@ -653,3 +653,10 @@ from 0x213050 into registration and search for the task managing them.
 checks 427,967 code/table bytes, 130,974 data bytes, 20,676,243 BSS bytes
 and 632 bytes of exception code and metadata. Follow the stage setup
 and resource callbacks for the models used by props and doors.
+
+## Model requests and scene loader
+
+1,269 reviewed game functions and 47 generated entries match. The build
+checks 432,799 code/table bytes, 139,969 data bytes, 20,676,259 BSS bytes
+and 632 bytes of exception code and metadata. Recover the individual
+scene callbacks and verify per-stage loading, retries and release.

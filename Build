@@ -36,6 +36,9 @@ case "${1:-}" in
         src/model/{actor,bindings,cache,cache_init,channels,cloth,cloth_init,draw_list,files,legacy,legacy_files,legacy_init,materials,open,pool,pool_init,resources,submit}.cpp \
         src/stage/{actor_status,fire_effect,weapon_effects,wind}.cpp -o .build/test-model
     .build/test-model
+    "${host[@]}" -fdata-sections tools/tests/loading.cpp src/model/{files,legacy_files,load_parts,locations,requests,resources,submit}.cpp \
+        src/stage/{model_lists,scene_load,startup_resources}.cpp -o .build/test-loading
+    .build/test-loading
     "${host[@]}" -fno-pie -no-pie tools/tests/frame.cpp src/system/{controller,game_state}.cpp \
         src/math/{copy,distance,orientation,vector}.cpp src/lighting/nearest.cpp \
         src/model/{detail,draw_list,frame,frame_nodes,legacy_init,lighting,materials,occlusion,pool_init,render_actor,resources,submit}.cpp \

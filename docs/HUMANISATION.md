@@ -1988,3 +1988,37 @@ with additional layout trials on stages 2 and 3. Key use tests check
 the player box, character restriction, reset and the single playback
 of effect 3129. The lock task keeps its played flag after a reset.
 Rendering and audio submissions are intercepted on the host.
+
+## Model requests and scene loader
+
+The ScRead task at 0x2b79f0 uses a pair of 23-entry callback tables.
+Callbacks advance phases on successive scheduler passes and signal
+completion through a byte pointer. The startup path polls four texture
+groups and opens 71 items and 36 equipment models, one per frame. The
+two independent path tables agree with the corresponding slices of the
+543-slot legacy table. Their last indices remain at 70 and 35. Startup
+release shares its constant return at 0x22eb40.
+
+The model request tables use pairs of unsigned shorts. A sentinel has
+both words set to 0xffff. The merger compares the supplied heads, ANDs
+flags for equal slots and overwrites the 23rd output with the sentinel
+when full. The first list poll calls a release scan at 0x2be230 with an
+unconditional early return. VC7.1 keeps the loop after the jump. The
+empty check in the source preserves the register order of that dead
+code and emits no test or memory access.
+
+The location tables supply sizes to decide whether mesh and motion
+loading run. Actual file access uses names. An override selects the
+mesh and texture folders, while the motion still uses the destination
+slot. One separate entry point ignores its source argument. Both mesh
+and motion reads can pause with a shared model pointer retained. The
+animation-only fallback in mesh setup casts the stored animations
+pointer to a model pointer. Its usefulness is uncertain. Slot 2 also
+consults saved progress and inventory code 10021. Split-screen omits
+some substitutions. An active online session prevents the alternate
+motion selection even when the language setting selects it.
+
+Host tests delay reads, check the 116 startup polls, merge cap,
+1,066 requests across the 31 by 3 table and all 96 combinations of
+layout, split-screen, online session, item, progress bit and language
+in the character substitution tests. The I/O boundary is simulated.
