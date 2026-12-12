@@ -1,6 +1,7 @@
 #pragma once
 
 #include "view.h"
+#include "collision.h"
 
 enum CameraMode {
     FollowCamera = 0,
@@ -26,8 +27,7 @@ struct ShotPlayback {
 
 struct CameraPresets;
 
-struct CameraController {
-    unsigned char unknown00[0xa0];
+struct CameraController : CollisionBody {
     Vec4 eyeHistory[3], targetHistory[3];
     Vec4 eye, target;
     Vec4 baseOffset, offset;
@@ -54,7 +54,7 @@ struct CameraController {
     signed char shakeType, shakeIndex;
     unsigned char shakePhase, shakeCounter;
     short shakeFrame, unknown252;
-    float shakeScale, shakeAngle;
+    float shakeScale, shakeAmount;
     Camera *camera;
     ProjectionSettings *viewport;
     unsigned char unknown264[0x20];
@@ -103,3 +103,12 @@ float orbitAngles(Vec4 *angles, const Vec4 *eye, const Vec4 *target);
 void positionCameraShot(CameraController *control, const Vec4 *anchor, float heading,
                         Vec4 *eye, Vec4 *target, const Vec4 *localEye, const Vec4 *localTarget,
                         const Vec4 *angles);
+
+void resetCameraShake(int player);
+void shakeCamera(int player, int index, int type, const Vec4 *source);
+void startCameraShake(CameraController *control, int index, int type, const Vec4 *source);
+
+int clipCameraLine(CameraController *control, const Vec4 *target, const Vec4 *eye, Vec4 *out, Vec4 *normal);
+int clipCameraRadius(CameraController *control, const Vec4 *eye, float radius, Vec4 *out);
+int clipCameraShot(CameraController *control, const Vec4 *target, const Vec4 *eye,
+                   Vec4 *out, Vec4 *normal, int enabled);

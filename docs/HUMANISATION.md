@@ -356,3 +356,33 @@ normal camera filter also limits the displacement except in mode 13.
   relative to the target and rotates both points about the anchor.
   The heading interpolation wraps both the increment and the result.
   The translation and vector transform API calls remain external.
+
+## Camera shake and collision
+
+Reviewed 14 functions. The 15 presets are grouped by the three ways the
+camera moves. The vertical and horizontal effects use integer division
+and spend two frames on one side of the center and three on the other.
+The upward and downward pushes use separate rise and decay intervals.
+All four attenuate between 1000 and 2000 units from the eye. The zoom
+pulse changes focal length directly and ignores distance. Reset restores
+the appropriate center for each split-screen viewport.
+
+The common 0xa0-byte collision body follows the same task layout on
+actors and cameras. A trace returns a 0xf0-byte record with a face at
+0x90. The normal helper copies three components and writes integer zero
+to W. The camera tests the line from target to eye. Face flag 4 requests
+response 2, but a subsequent stage hit always sets response 1. The result
+is placed back along the original ray at the hit distance. A clear shot
+also checks surface attributes 13 and up with a stage-dependent margin.
+Stage 4 uses an area test at a fixed point to select the margin.
+
+## Task scheduling
+
+Reviewed 11 functions. HEADER and FOOTER bound a doubly linked list by
+signed priority. Only four characters of a task name are kept. New tasks
+precede others at the same priority. The priority pass follows the moved
+node's next link. Clearing TaskActive defers unlinking and release until
+dispatch visits the task. The dispatch pass selects between two callbacks
+using the suspension state and the group byte. Group 128, used by the
+camera, continues its normal update during gameplay suspension. Both
+sentinels use the same idle callback at 0x1e6e10.

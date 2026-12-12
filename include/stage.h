@@ -2,11 +2,9 @@
 
 #include "game_math.h"
 #include "lighting.h"
+#include "collision.h"
 
-struct Actor {
-    unsigned char unknown00[0x20];
-    Vec4 position;
-    unsigned char unknown30[0x70];
+struct Actor : CollisionBody {
     ModelLighting lighting;
     unsigned char unknown220[0x38];
     Vec4 stagePosition;

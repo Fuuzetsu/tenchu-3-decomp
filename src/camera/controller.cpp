@@ -76,8 +76,6 @@ void clearCameraControllers()
         cameraControllers[i] = 0;
 }
 
-void destroyTask(void *task);
-
 void releaseCameraControllers()
 {
     for (int i = 0; i < 2; ++i) {

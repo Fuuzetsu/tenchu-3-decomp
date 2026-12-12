@@ -175,3 +175,11 @@ checks 53,094 code/table bytes, 57,295 data bytes and 159,909 BSS bytes.
 The independently stored HCM and CAM files corroborate both parsers.
 Next match camera shake at 0x28df40 through 0x28e80f and collision
 handling for the weighted shot selector at 0x99b40.
+
+## 2026-12-13 · Camera shake, collision and tasks
+
+286 reviewed game functions and two generated entries match. The build
+checks 58,122 code/table bytes, 57,465 data bytes and 159,929 BSS bytes.
+The shared collision and task prefixes now connect actors, cameras and
+the scheduler. Trace the resource pool at 0x22560 and continue with shot
+selection at 0x99b40.
