@@ -109,3 +109,27 @@ Reviewed 19 functions from 0x2c0420 through 0x2c0ee0 and 0x2c3060 through
   use one record from 0x4f2c40. The following five records are contiguous
   and have the same shape, but are not reached by this routine.
   The general preset uses the four records at 0x4f2c30.
+
+## Stage areas and item actions
+
+Reviewed the twelve functions in the stage area ranges, the three boxes
+and the pointers to active mission, trigger list and area maps.
+
+* The teardown loop at 0x213169 visits sixteen map pointers. Each map has
+  byte offsets to layers. The floor calculation clamps positive Y to zero
+  and selects a layer by truncation. The range check includes both far
+  edges. A missing map or a point out of range returns signed byte -1.
+  The 0x217830 wrapper turns this into area zero. The current area is set
+  from this wrapper at 0x21a1a0 and 0x21a4e5.
+* Stage 2 and 3 item 49 checks require the current area, an inclusive
+  player box test and a matching active trigger. The first such trigger
+  is cleared. The definition index selects a 0x38-byte record. Each
+  trigger has stride 0x34c. The enclosing task is installed at 0x231d1c.
+  Stage 4 checks the area at the player's position directly for character
+  1 and item 50. The default action returns -1 for ordinary handling.
+* StageBox stores X limits in ascending order and Y and Z in descending
+  order. The box test returns its second argument inside and one outside.
+  The midpoint function preserves subtraction, division and addition in
+  that order. Positions are copied in 16-byte units and matrices in
+  64-byte units through the game's two wrappers around external memcpy.
+  Actor and Mission describe only the fields reached so far.

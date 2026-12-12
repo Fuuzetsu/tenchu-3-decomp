@@ -1,11 +1,7 @@
 #include "loadout.h"
+#include "stage.h"
 
 extern "C" void *memset(void *dest, int value, unsigned size);
-extern short currentStage;
-extern int stage2ItemAction(int item);
-extern int stage3ItemAction(int item);
-extern int stage4ItemAction(int item);
-extern int defaultItemAction(int item);
 
 Loadout loadouts[2];
 

@@ -1,6 +1,5 @@
 #include "loadout.h"
-
-extern short currentStage;
+#include "stage.h"
 
 // The middle preset contains six records, but only its first is copied.
 struct StartingItems {

@@ -3,6 +3,13 @@
 000134f0 000139a0 library D3D state, texture, primitive and shader forwarding inlines
 00098240 00098240 reviewed Screen effects and stage setup
 000c2ec0 000c2ec0 reviewed 2D drawing
+00217640 00217830 reviewed Stage areas and item actions
+0021eb70 0021eb70 reviewed Stage areas and item actions
+0021f620 0021f620 reviewed Stage areas and item actions
+00222580 00222580 reviewed Stage areas and item actions
+00232350 00232440 reviewed Stage areas and item actions
+00233180 00233220 reviewed Stage areas and item actions
+00233ec0 00233ee0 reviewed Stage areas and item actions
 0027bb30 0027bb30 reviewed Screen effects and stage setup
 002aa430 002aa5d0 reviewed 2D drawing
 002b1390 002b1700 reviewed Mission results

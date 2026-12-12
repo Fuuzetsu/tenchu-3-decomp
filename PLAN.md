@@ -93,7 +93,16 @@ boundaries and the intervening .text ranges as recovery proceeds.
 ## Inventory
 
 76 reviewed game functions and one generated initializer match. The build
-checks 19,072 code/table bytes, 736 data bytes and 151,672 BSS bytes.
+checks 19,074 code/table bytes, 736 data bytes and 151,672 BSS bytes.
 Continue through the three stage item callbacks at 0x21eb70, 0x21f620,
 0x222580 and their default at 0x232440. The area checks and event data
 are also used in the stage system. The item HUD starts near 0x2c0ef0.
+
+## Stage area lookup and item actions
+
+88 reviewed game functions and one generated initializer match. The build
+checks 20,479 code/table bytes, 808 data bytes and 151,745 BSS bytes.
+Map slots, player position and trigger definitions connect the item actions
+to stage events. The header describes only the known prefixes of the player
+and mission objects. Continue into stage setup and event dispatch. The
+0x217860 group updates a table of 26 entries via 0x2121b0 and 0x212490.
