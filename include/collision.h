@@ -58,3 +58,4 @@ int querySurface(const Vec4 *position, float margin, float *height, unsigned cha
 
 enum PlaneSide { BehindPlane = 1, InFrontOfPlane = 16, OnPlane = 256 };
 int pointPlaneSide(const Vec4 *point, const Vec4 *origin, const Vec4 *normal);
+int traceStageLine(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask, unsigned flags);

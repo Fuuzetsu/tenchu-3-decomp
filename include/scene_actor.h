@@ -30,3 +30,8 @@ extern int jointPlayback, jointLeader;
 void updateJointScene(void *task);
 JointScene *startJointScene(Actor *first, Actor *second, Actor *victim, const Vec4 *position,
                             int action, int firstShot, int secondShot, ActorFrameEvent *events);
+
+extern JointScene *jointScene;
+int tryJointKill(Actor *attacker, Actor *victim);
+Actor *jointPlayer(int player);
+Actor *jointTarget();

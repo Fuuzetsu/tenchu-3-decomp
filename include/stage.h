@@ -221,3 +221,4 @@ void clearActiveSkills();
 ActorAttachment *createAttachment(int id, int mode, ModelLighting *model, Actor *actor);
 void setAttachmentVisibility(ModelLighting *model, int visible, int alternate);
 void queueHealthDisplay(int mode, Actor *actor, int extended, unsigned flags);
+int actorSightBlocked(Actor *actor, Actor *target, int mode);

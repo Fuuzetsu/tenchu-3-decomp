@@ -388,3 +388,10 @@ animation stubs with the actor animation update and network state writes.
 checks 157,818 code/table bytes, 87,726 data bytes and 17,073,710 BSS bytes.
 Disc tests passed with the recovered stage actor block. Trace joint scene
 selection, bank 92 and the old and new model animation loaders.
+
+## Joint kill selection and sight lines
+
+622 reviewed game functions and four generated entries match. The build
+checks 160,254 code/table bytes, 90,850 data bytes and 17,073,714 BSS bytes.
+Complete the ordinary stealth kill path reached if the partner is
+unavailable, then the common frame event dispatcher.

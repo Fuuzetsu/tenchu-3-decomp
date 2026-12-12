@@ -1,6 +1,8 @@
 // Drive the joint stealth kill task frame by frame without the renderer.
 #include "scene_actor.h"
 #include "actor_animation.h"
+#include "actor_events.h"
+#include "character.h"
 #include "player_camera.h"
 #include "camera_control.h"
 #include "save.h"
@@ -17,7 +19,20 @@ static ActorAction actions[100];
 static ActorAnimation motions[177];
 static PlayerCamera bindings[2];
 static int allocated, freed, limit, overlays, effects, shots, events;
-static bool online, host, modelEnded;
+static bool online, host, modelEnded, blocked;
+short currentStage;
+static unsigned traceMask;
+void jointPosition(Vec4 *position, ModelLighting *model, int index)
+{
+    assert(index == 1);
+    *position = model->position;
+}
+int traceStageLine(CollisionBody *, const Vec4 *, CollisionResult *hit, unsigned mask, unsigned)
+{
+    traceMask = mask;
+    hit->count = blocked;
+    return 1;
+}
 static int blends;
 static short suspended;
 
@@ -187,6 +202,81 @@ static void checkScene(int action, int animation, bool split, bool skip, int cap
     assert(!timerFlags && freed == capacity + 1);
 }
 
+static void checkSelection()
+{
+    ActorType leads[3] = {type, type, type};
+    for (int i = 0; i < 3; ++i)
+        leads[i].character = i;
+    Actor *first = cast, *second = cast + 1, *target = cast + 2;
+    first->type = &leads[Rikimaru];
+    second->type = &leads[Ayame];
+    target->type = &type;
+    first->health = second->health = 1;
+    target->category = 1200;
+    target->rotation.y = -3.1415927f;
+    first->action = second->action = 0;
+    second->position = {11, 12, 13, 1};
+    currentStage = 19;
+    assert(!tryJointKill(first, target));
+    currentStage = 20;
+    second->stagePosition.y = 200;
+    assert(!tryJointKill(first, target));
+    second->stagePosition.y = 0;
+    second->stagePosition.x = 401;
+    assert(!tryJointKill(first, target));
+    second->stagePosition.x = 400;
+    blocked = true;
+    assert(!tryJointKill(first, target));
+    assert(traceMask == 0x840000 && second->position.y == 12);
+    second->stagePosition.y = -90;
+    assert(actorSightBlocked(second, target, 3) && second->position.y == 12);
+    second->stagePosition.y = 0;
+    blocked = false;
+    assert(!actorSightBlocked(second, target, 2) && traceMask == 0x860000);
+
+    // Ordered pairs, both sides of the victim, and both lead slots.
+    int visited = 0;
+    ActorFrameEvent *tables[12];
+    int tableCount = 0;
+    for (int lead = 0; lead < 3; ++lead) {
+        for (int partner = 0; partner < 3; ++partner) {
+            if (lead == partner)
+                continue;
+            for (int side = 0; side < 2; ++side) {
+                Actor *attacker = &cast[side], *other = &cast[1 - side];
+                attacker->type = &leads[lead];
+                other->type = &leads[partner];
+                other->action = 0;
+                attacker->position = {side ? 1.0f : -1.0f, 0, 1, 1};
+                assert(tryJointKill(attacker, target));
+                assert(jointLeader == side && jointScene == &scene);
+                assert(scene.original[0] == attacker && scene.original[1] == other);
+                assert(scene.position.y == -10000);
+                bool alternate = partner == (lead == Tesshu ? Ayame : Tesshu);
+                assert(scene.action == (alternate ? (side ? 9 : 97) : (side ? 2 : 94)));
+                int i = 0;
+                while (scene.events[i].frame != -1) {
+                    assert(i < 32 && (!i || scene.events[i].frame >= scene.events[i - 1].frame));
+                    ++i;
+                }
+                assert(scene.events[i].type == FrameEnd);
+                for (int j = 0; j < tableCount; ++j)
+                    assert(tables[j] != scene.events);
+                tables[tableCount++] = scene.events;
+                visited += i + 1;
+                // End before allocation and drive the normal cleanup.
+                scene.phase = 100;
+                allocated = 0;
+                for (int j = 0; j < 7; ++j)
+                    tick();
+                assert(!stageActors.jointSceneActive && !eventBlockers && !timerFlags);
+            }
+        }
+    }
+    assert(visited == 259);
+    first->type = second->type = &type;
+}
+
 static void checkSharedMotion()
 {
     Actor *actor = cast + 2;
@@ -267,5 +357,6 @@ int main()
     checkScene(97, 110, true, true, 3);
     for (int i = 0; i < 3; ++i)
         checkScene(2, 9, false, false, i);
+    checkSelection();
     checkSharedMotion();
 }

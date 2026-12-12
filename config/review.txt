@@ -90,6 +90,7 @@
 0020bfa0 0020c480 reviewed Actor animation blending and shared motion
 0020c650 0020c650 reviewed Joint stealth kill choreography
 0020cbc0 0020cbc0 reviewed Joint stealth kill choreography
+0020eb60 0020f0a0 reviewed Joint kill selection and sight lines
 0020f920 0020f920 reviewed Joint stealth kill choreography
 0020fe10 0020fe10 reviewed Lighting geometry
 0020fe70 0020fe70 reviewed Vectors, angles and random numbers
@@ -138,6 +139,7 @@
 00251f80 00251fd0 reviewed Button sequences and dispatch
 002523d0 002523d0 reviewed Controller polling and repeat
 00263aa0 00263aa0 reviewed Terrain sampling and camera clearance
+0026d110 0026d110 reviewed Joint kill selection and sight lines
 00277d10 00277d10 reviewed Matrices and projection
 0027bac0 0027bac0 reviewed Camera setup
 0027bb30 0027bb30 reviewed Screen effects and stage setup

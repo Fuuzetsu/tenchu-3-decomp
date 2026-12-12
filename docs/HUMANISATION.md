@@ -981,3 +981,19 @@ actor array is limited to 128 entries by both creation paths. A single
 flag read by the camera. Remaining fields in the block are provisional.
 The host test uses the recovered actor logic with controlled model
 callbacks, including a cutoff before natural completion.
+
+## Joint kill selection and sight lines
+
+The partner must be in action 0, 5, 12 or 16 on stages 20 through 25.
+A vertical separation of 200 is too large, while the squared distance
+limit of 160000 is inclusive. The visibility test temporarily replaces
+the actor's collision origin and restores it even on early exit. The
+selection code places the scene 10000 units below the lead. It returns
+success once it has called the factory even if the task allocation
+failed. The sign of the approach relative to the back of the victim
+distinguishes two scenes per ordered pair. Zero follows the positive
+branch. The host test visits all twelve distinct lists of frame events
+and checks ordering and end markers. There are 247 scheduled events,
+including simultaneous sounds, voice selections, model channel changes
+and effects. FrameBreakApart is a provisional name based on the region
+check and the per-joint motion applied by 0x237110.
