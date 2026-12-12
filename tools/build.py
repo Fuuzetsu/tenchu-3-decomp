@@ -18,6 +18,7 @@ UNIT_FLAGS = {
     "system/archive.cpp": ["/GS"],
     "system/resource.cpp": ["/GS"],
     "system/texture_index.cpp": ["/GS"],
+    "system/update_input.cpp": ["/GS"],
 }
 
 

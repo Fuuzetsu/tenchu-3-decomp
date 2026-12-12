@@ -15,6 +15,7 @@ union StickAxes {
 };
 
 extern unsigned inputCodes;
+extern unsigned sharedPressed, sharedButtons;
 extern unsigned short inputOption;
 extern unsigned heldButtons[2];
 extern unsigned pressHistory[2][6];
@@ -61,10 +62,21 @@ extern short keyTimer[16][2];
 int initInput();
 void resetInput(int player);
 int pollInput(int player);
-void updateInput();
+int updateInput();
 void vibrate(int player, short small, short large, int frames);
 void forceVibration(int player, short small, short large, int frames);
 void stopVibration(int player);
 unsigned repeatKeys(int player);
 void resetInputCodes();
 unsigned checkInputCodes();
+
+enum InputCode {
+    HealFirst = 1, HealSecond = 2, ReviveFirst = 4, ReviveSecond = 8,
+    AddStealth = 0x10, FillStealth = 0x20, FirstSkillMenu = 0x40, SecondSkillMenu = 0x80,
+    ScoreDisplay = 0x100, ScoreBonus = 0x200, EnableItems = 0x400, Restock = 0x800,
+    ItemMenuOption = 0x1000, AllCharacters = 0x2000, AllMissions = 0x4000, AllLayouts = 0x8000,
+    ToggleMode = 0x20000, MultiplyFirst = 0x100000, MultiplySecond = 0x200000,
+    ReviveActors = 0x400000, SaveOption = 0x800000, UnlockAll = 0x1000000, BoostDamage = 0x2000000,
+    FirstSkills = 0x4000000, SecondSkills = 0x8000000, TitleOption = 0x10000000,
+    ExtraMission = 0x20000000, RegionalOption = 0x40000000
+};

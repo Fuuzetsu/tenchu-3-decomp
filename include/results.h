@@ -9,7 +9,7 @@ struct MissionStats {
     unsigned short innocentsKilled;
     unsigned short timesSpotted;
     unsigned short character;
-    unsigned short unknown12, unknown14;
+    unsigned short stealthGauge, unknown14;
     unsigned short scoreBonuses;
     unsigned short penaltyCount;
     unsigned short unknown1a;

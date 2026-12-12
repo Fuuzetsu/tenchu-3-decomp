@@ -669,3 +669,27 @@ The zero-returning stub at 0x22f120 is used in several roles. The motor
 configuration passes its result as the player index, even for the second
 pad. The reset path first clears the axes and then centers them at four.
 Both details are preserved.
+
+## Button sequences and dispatch
+
+Recovered the reset, recognizer and per-frame input dispatch. The 31
+sequences have 179 steps in total. Each step specifies a context, an
+edge mask, a held mask and a player selector. The high bit marks the
+last step. The recognizer ignores frames without edges but rejects
+extra held buttons. Nine slots require all 32 bits on a 16-button pad
+and lack a final step. The additional mask at 0x2516fb excludes some
+handlers even if the corresponding sequence is present.
+
+Start toggles the pause bit at 0x5eb2d. Some codes inject that button
+after changing player state. The scoring display calls missionScore,
+reads timer 2 and divides by 60 frames per second regardless of region.
+The item code consumers at 0x2caea7 add funds and replenish enabled
+items. The loops at 0x2cd839 and 0x251c45 show that a mission stores
+three layout ranks. Unlocking changes negative ranks to zero, leaving
+earned ranks alone. The character counts here are 13, 12 and 8.
+
+The host test feeds controller packets through initialization, both
+direction masks, history expiry, repeat, vibration, pause, split-screen
+and multi-button sequences. Console input, warnings, angle math and the
+shared stubs are simulated. Names for modes without active sequences,
+the save-option bit and the two multiplier effects remain provisional.

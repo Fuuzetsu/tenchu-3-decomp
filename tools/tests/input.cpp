@@ -1,0 +1,105 @@
+// Run the recovered controller adapter, polling and sequence matcher together.
+// Simulate the platform state and the two shared zero-returning stubs.
+#include "input.h"
+#include "screen.h"
+#include "save.h"
+#include <cassert>
+#include <cmath>
+#include <initializer_list>
+
+ControllerPort controllerPorts[4];
+unsigned gameFlags, missionFlags;
+unsigned short releaseLanguage;
+int onlineEnabled, sessionConnected;
+SaveData gameSave;
+static int warning;
+
+short gameplaySuspended() { return 0; }
+void setWarning(int type) { warning = type; }
+int padRequestState(unsigned, int) { return 0; }
+int setMotorMap(unsigned, int, const unsigned char *) { return 0; }
+float absoluteValue(float x) { return std::fabs(x); }
+float headingXZ(float x, float z) { return std::atan2(x, z); }
+
+static unsigned frame(int player, unsigned buttons)
+{
+    ControllerPort &port = controllerPorts[playerPort[player]];
+    port.buttons = buttons & 255;
+    for (int i = 0; i < 8; ++i)
+        port.analog[i] = (buttons & (ButtonA << i)) ? 1 : 0;
+    assert(pollInput(player));
+    return checkInputCodes();
+}
+
+static unsigned healSequence(int player)
+{
+    unsigned result = 0;
+    for (unsigned key : {Up, Down, Up, Down, ButtonX, ButtonX, ButtonX}) {
+        assert(!frame(player, 0));
+        assert(!result);
+        result = frame(player, key);
+    }
+    return result;
+}
+
+int main()
+{
+    gameMode = 3;
+    assert(initInput());
+    for (int p = 0; p < 2; ++p) {
+        playerPort[p] = 3 - p;
+        ControllerPort &port = controllerPorts[playerPort[p]];
+        port.handle = &port;
+        for (int i = 0; i < 4; ++i)
+            assert(!frame(p, 0));
+        assert(padType[p] == 7 && stickSpeed[p] == 0);
+    }
+
+    ControllerPort &first = controllerPorts[3];
+    first.leftX = 32767;
+    assert(!frame(0, Left | ButtonA));
+    assert(stickSpeed[0] == 2 && stickButtons[0] == (Right | ButtonA));
+    assert(repeatKeys(0) == (Left | Right | ButtonA));
+    assert(!frame(0, Left | ButtonA));
+    assert(!pressedButtons[0] && !repeatKeys(0));
+    first.leftX = 0;
+    assert(!frame(0, 0));
+    assert(releasedButtons[0] == (Left | ButtonA));
+    for (int i = 0; i < 3; ++i)
+        frame(0, 0);
+    assert(recentButtons[0] == (Left | ButtonA));
+    frame(0, 0);
+    assert(!recentButtons[0]);
+
+    gameSave.vibration[3] = 1;
+    vibrate(0, 0, 255, 2);
+    frame(0, 0);
+    assert(leftMotor[0] == 1 && rightMotor[0] == 1);
+    frame(0, 0);
+    assert(motorFrames[0] == 1);
+    frame(0, 0);
+    assert(leftMotor[0] == 0 && rightMotor[0] == 0);
+
+    assert(!healSequence(0));
+    gameFlags |= GamePaused;
+    assert(healSequence(0) == HealFirst);
+    frame(0, 0);
+    assert(!healSequence(1));
+    gameFlags |= SplitScreen;
+    assert(healSequence(1) == HealSecond);
+    frame(1, 0);
+    gameFlags &= ~SplitScreen;
+    for (unsigned held : {LeftTrigger | RightTrigger | WhiteButton, LeftTrigger | RightTrigger}) {
+        for (unsigned key : {Left, Left, Left, Right}) {
+            assert(!frame(0, held));
+            assert(!frame(0, held | key));
+        }
+        assert(!frame(0, held));
+        assert(frame(0, held | ButtonX) == ((held & WhiteButton) ? 0u : unsigned(FillStealth)));
+        frame(0, 0);
+    }
+
+    first.handle = 0;
+    assert(!pollInput(0));
+    assert(warning && !(gameFlags & PlayerOneConnected) && !inputPhase[0]);
+}

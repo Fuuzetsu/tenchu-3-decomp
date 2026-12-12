@@ -7,6 +7,10 @@ case "${1:-}" in
   test-disc) shift; exec python3 tools/check_disc.py "$@" ;;
   test)
     PYTHONPATH=tools python3 -m unittest discover -s tools/tests
+    mkdir -p .build
+    g++ -O2 -std=c++17 -Iinclude -D__stdcall= '-D__declspec(x)=' tools/tests/input.cpp \
+        src/system/{controller,input,input_state,input_codes,poll_input}.cpp -o .build/test-input
+    .build/test-input
     ruff check tools
     ruff format --check tools
     ;;

@@ -11,8 +11,7 @@ struct SavedInventory {
 };
 
 struct MissionRecord {
-    signed char cleared, rank;
-    short unknown02;
+    signed char cleared, rank[3];
     int score, time;
     signed char flag0c, unknown0d;
     short unknown0e;

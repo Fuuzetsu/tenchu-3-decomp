@@ -16,7 +16,7 @@ FadeState fade;
 
 void drawFade()
 {
-    if (!(gameFlags & 0x80000000)) {
+    if (!(gameFlags & GamePaused)) {
         if (fade.frames > 0) {
             --fade.frames;
             fade.opacity += fade.step;

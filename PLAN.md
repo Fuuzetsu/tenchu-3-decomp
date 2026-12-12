@@ -271,3 +271,10 @@ and vibration logic used by the menus.
 checks 89,245 code/table bytes, 74,503 data bytes and 17,072,173 BSS bytes.
 Polling now connects to the task and camera controls. Trace the per-frame
 update at 0x2515e0 and the 31 input sequences it reads via 0x251fd0.
+
+## Button sequences and dispatch
+
+455 reviewed game functions and four generated entries match. The build
+checks 92,482 code/table bytes, 77,515 data bytes and 17,072,435 BSS bytes.
+The input table, recognition and dispatch now match. Follow the timer,
+debug font, pause menu and skill menu calls out of 0x2515e0.

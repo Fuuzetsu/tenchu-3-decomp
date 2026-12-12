@@ -116,7 +116,9 @@
 0023d5c0 0023d5c0 reviewed Vector interpolation and orientation
 00250490 002506d0 reviewed Settings and game audio
 00250890 00250c40 reviewed Controller polling and repeat
+002515e0 002515e0 reviewed Button sequences and dispatch
 00251e50 00251f00 reviewed Controller polling and repeat
+00251f80 00251fd0 reviewed Button sequences and dispatch
 002523d0 002523d0 reviewed Controller polling and repeat
 00277d10 00277d10 reviewed Matrices and projection
 0027bac0 0027bac0 reviewed Camera setup

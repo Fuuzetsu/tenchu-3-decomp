@@ -5,8 +5,10 @@ struct GammaRamp {
 };
 
 enum GameFlag {
+    PlayerOneConnected = 1,
     SplitScreen = 0x04000000,
-    Timing50Hz = 0x08000000
+    Timing50Hz = 0x08000000,
+    GamePaused = 0x80000000
 };
 
 enum ScreenEffect {

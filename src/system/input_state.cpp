@@ -2,6 +2,8 @@
 #include "linkage.h"
 
 DATA_SECTION unsigned inputCodes = 0;
+DATA_SECTION unsigned sharedPressed = 0;
+DATA_SECTION unsigned sharedButtons = 0;
 DATA_SECTION unsigned short inputOption = 0;
 DATA_SECTION unsigned heldButtons[2] = {};
 DATA_SECTION unsigned pressHistory[2][6] = {};

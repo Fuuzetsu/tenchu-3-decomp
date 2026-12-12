@@ -9,12 +9,12 @@ DATA_SECTION GameProgress retryProgress = {};
 #define EMPTY_ITEM {-1, 0}
 #define EIGHT_EMPTY_ITEMS EMPTY_ITEM, EMPTY_ITEM, EMPTY_ITEM, EMPTY_ITEM, \
                           EMPTY_ITEM, EMPTY_ITEM, EMPTY_ITEM, EMPTY_ITEM
-#define INITIAL_RECORD(rank, flag) {0, rank, -1, 0, 359994, flag, 0, 0}
+#define INITIAL_RECORD(rank, flag) {0, {rank, -1, -1}, 0, 359994, flag, 0, 0}
 #define LOCKED INITIAL_RECORD(-1, 0)
 #define FIRST INITIAL_RECORD(0, 0)
 #define INITIAL_MISSIONS {FIRST, LOCKED, LOCKED, LOCKED, LOCKED, LOCKED, LOCKED, \
                           LOCKED, LOCKED, LOCKED, LOCKED, LOCKED, LOCKED, {}}
-#define EXTRA_RECORD(rank) {0, rank, -1, 0, 359994, -1, -1, 0}
+#define EXTRA_RECORD(rank) {0, {rank, -1, -1}, 0, 359994, -1, -1, 0}
 
 DATA_SECTION SaveData newGame = {
     10, 1, 100, 100, 0,
