@@ -16,7 +16,8 @@ and a pinned Visual C++ 7.1 compiler running through wibo. See
 ```
 
 The test command also runs host checks of controller input, player status,
-text layout, terrain sampling, camera input and visibility.
+text layout, terrain sampling, camera input and visibility, stealth attacks,
+gauge and skill sequences, effect dispatch and screen capture.
 
 The importer also accepts a standalone `default.xbe`. It verifies the retail
 hash before writing `discs/xbox/default.xbe`. Other game releases, including

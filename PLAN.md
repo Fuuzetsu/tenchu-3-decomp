@@ -416,3 +416,10 @@ its full-gauge sequence at 0x19d700 and the SSDmn task at 0x197fd0.
 checks 177,665 code/table bytes, 91,085 data bytes and 17,073,735 BSS bytes.
 Follow the remaining effects through the two view command buffers,
 including the draw callbacks stored in the buffers as pointers.
+
+## Effect drawing and screen capture
+
+732 game functions and four generated entries match after review. There
+are 189,606 code/table bytes, 91,117 data bytes and 17,606,788 BSS bytes
+verified. Fifteen additional graphics API helpers have been excluded.
+Return to SSDmn and follow the remaining effects into the command queue.

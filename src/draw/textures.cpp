@@ -89,7 +89,7 @@ void TextureCache::releaseGroup(const char *path)
             --slots[cached].references;
             if (slots[cached].texture && slots[cached].references == 0) {
                 drawQueue.removeTexture(textureId(file));
-                releaseTexture(slots[cached].texture);
+                releaseGraphicsResource(slots[cached].texture);
                 memset(&slots[cached], 0, sizeof(TextureSlot));
             }
         }

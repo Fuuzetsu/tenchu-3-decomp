@@ -33,6 +33,10 @@ case "${1:-}" in
         src/draw/{color,gauge_award,gauge_fragments,instance,packet_api,queue,skill_overlay,submit}.cpp \
         src/system/{block_pool,game_state,task}.cpp src/results/score.cpp -o .build/test-gauge
     .build/test-gauge
+    "${host[@]}" -fno-pie -no-pie tools/tests/effects.cpp \
+        src/math/{copy,distance,vector}.cpp src/draw/{effect_pass,effect_queue,effect_render,effect_view,instance,queue,screen_capture,screen_quad,trail}.cpp \
+        -o .build/test-effects
+    .build/test-effects
     ruff check tools
     ruff format --check tools
     ;;

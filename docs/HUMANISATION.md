@@ -1057,3 +1057,41 @@ camera and clear-event state, and preservation of existing skills.
 It substitutes platform calls, the stand-in actor and the 3D layers.
 The stage-clear callback and enable flag are named from their use
 by CLREVT and the demo. Most fields of that task remain unknown.
+
+## Effect drawing and screen capture
+
+The second rendering path records a length in words, function pointer
+and float depth before each command. The 0x40000-byte stride for words
+and 0x1000-byte stride for offsets give two independent views. Single
+player borrows the second view's storage. The reject test uses unsigned
+thresholds for both capacities and permits a ten percent horizontal and
+vertical margin. The dispatcher uses a snapshot of the command counts.
+It saves fifteen state values, leaving the last source and destination
+blend factors in place.
+
+Thirty draw callbacks cover solid, textured and screen-capture geometry.
+The world transform starts at word 5 or 6, depending on the texture
+index. The transformed quad list also includes a texture matrix. A
+variable-size command ends in a count. Fans and strips subtract two
+vertices, the trail subtracts one and the quad lists take a primitive
+count directly. The trail builder alternates two UVs every 20 units.
+It preserves the original division by the truncated segment count,
+even when a very short input would make that count zero. The separate
+billboard renderer faces the camera using an inverse view matrix.
+The viewport and texture conventions come from the game callers.
+
+The capture history blends a 1280 by 480 source into a 640 by 480
+target and draws that result back to the display. The requested
+source extents can change. The capture is suppressed during the
+skill demonstration. The other overlay flags have provisional names.
+The renderer passes graphics calls to the original device interfaces.
+The API wrappers at 0x16000 and 0x163a0 through 0x16540, the vector
+constructor at 0x16570 and the identity helper at 0x165c0 are excluded.
+They handle device forwarding, resource conversions or API math only.
+
+The effects test uses a non-PIE executable to let the host exercise
+the original 32-bit callback words. It checks the graphics calls of
+all thirty dispatch paths, empty batches, the two queue partitions,
+clipping, a complete trail and screen flash, state restoration,
+both history passes and failure cleanup at all six acquisitions.
+The host graphics device and matrix API are test doubles.

@@ -13,6 +13,7 @@ struct ApiVector3 {
 
 struct ApiVector4 : Vec4 {
     ApiVector4();
+    ApiVector4(float x, float y, float z, float w);
 };
 
 struct __declspec(align(16)) ApiMatrix : Matrix4 {
@@ -23,6 +24,9 @@ void vectorToApi(ApiVector3 *out, const Vec4 *in);
 
 extern "C" {
 ApiMatrix *apiIdentity(ApiMatrix *out);
+ApiMatrix *__stdcall apiInverse(ApiMatrix *out, float *determinant, const ApiMatrix *in);
+ApiMatrix *__stdcall apiPerspectiveOffCenter(ApiMatrix *out, float left, float right, float bottom,
+                                            float top, float nearPlane, float farPlane);
 ApiMatrix *__stdcall apiView(ApiMatrix *out, const ApiVector3 *eye, const ApiVector3 *target, const ApiVector3 *up);
 ApiMatrix *__stdcall apiTranslation(ApiMatrix *out, float x, float y, float z);
 ApiMatrix *__stdcall apiRotateX(ApiMatrix *out, float angle);
