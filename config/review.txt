@@ -61,6 +61,8 @@
 0009c020 0009c020 reviewed Projected lines and cylinders
 0009c090 0009d560 reviewed Camera setup
 000a6030 000a6090 reviewed Actor suspension and stage tasks
+000a60a0 000a6120 reviewed Actor status and positioning
+000a6ae0 000a6b70 reviewed Actor status and positioning
 000acde0 000acde0 reviewed Model lighting queries
 000bf510 000c0b80 reviewed Font pages and text layout
 000c2ec0 000c2ec0 reviewed 2D drawing
@@ -79,6 +81,7 @@
 001ffd20 001ffda0 reviewed Lighting geometry
 001ffe60 001ffe60 reviewed Vectors, angles and random numbers
 001ffed0 001ffed0 reviewed Vector interpolation and orientation
+0020bf80 0020bf80 reviewed Actor status and positioning
 0020fe10 0020fe10 reviewed Lighting geometry
 0020fe70 0020fe70 reviewed Vectors, angles and random numbers
 0020fed0 0020fed0 reviewed Lighting geometry
@@ -107,6 +110,7 @@
 00224b70 00224b70 reviewed Lighting geometry
 00225f60 00225f60 reviewed Lighting geometry
 0022ae20 0022ae20 reviewed Lighting geometry
+0022c1d0 0022c1d0 reviewed Actor status and positioning
 0022ccc0 0022ccc0 reviewed Lighting geometry
 0022d370 0022d370 reviewed Lighting geometry
 0022eb40 0022eb40 reviewed Lighting geometry
@@ -132,10 +136,14 @@
 0028db10 0028df10 reviewed Camera playback
 0028df40 0028e2c0 reviewed Camera shake and collision
 00294fc0 00295070 reviewed Camera playback
+00295830 00295bb0 reviewed Actor status and positioning
 00295bd0 002960f0 reviewed Mission skills and ability menu
+00296170 00296270 reviewed Actor status and positioning
 00296340 00296340 reviewed Mission skills and ability menu
+002963c0 002965c0 reviewed Actor status and positioning
 002a3ab0 002a3f50 reviewed Actor suspension and stage tasks
 002a4010 002a4010 reviewed Mission skills and ability menu
+002a4520 002a4520 reviewed Actor status and positioning
 002a8d10 002a8d30 reviewed Mission skills and ability menu
 002aa430 002aa5d0 reviewed 2D drawing
 002aa5e0 002aa6f0 reviewed Projected lines and cylinders

@@ -93,7 +93,7 @@ void overrideCameraState(int player, unsigned char state);
 
 void setShotAnchors(CameraController *control, const Vec4 *first, const Vec4 *second,
                     const float *firstHeading, const float *secondHeading, const Vec4 *alternate);
-void startCameraShot(int player, unsigned char id, int unused,
+void startCameraShot(int player, int id, int unused,
                      const Vec4 *first, const Vec4 *second, const float *firstHeading,
                      const float *secondHeading, const Vec4 *alternate);
 void disableShotCollision(int player);
@@ -111,3 +111,4 @@ int clipCameraLine(CameraController *control, const Vec4 *target, const Vec4 *ey
 int clipCameraRadius(CameraController *control, const Vec4 *eye, float radius, Vec4 *out);
 int clipCameraShot(CameraController *control, const Vec4 *target, const Vec4 *eye,
                    Vec4 *out, Vec4 *normal, int enabled);
+void resetCameraController(CameraController *control, const Vec4 *position, float heading, int mode);

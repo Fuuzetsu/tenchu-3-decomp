@@ -4,9 +4,10 @@
 #include "game_state.h"
 #include "lighting.h"
 #include "collision.h"
+#include "loadout.h"
 
 struct ActorType {
-    unsigned char character;
+    unsigned char character, appearance;
 };
 
 struct Actor : CollisionBody {
@@ -14,15 +15,42 @@ struct Actor : CollisionBody {
     unsigned char unknown220[0x38];
     Vec4 stagePosition;
     Vec4 previousPosition;
-    unsigned char unknown278[0x31c - 0x278];
+    unsigned char unknown278[0x10];
+    Vec4 anchorA, anchorB;
+    unsigned char unknown2a8[0x50];
+    unsigned short requests;
+    unsigned char unknown2fa[6];
+    int cameraMode, shotId;
+    unsigned char unknown308[0x14];
     unsigned flags, stateFlags;
     int unknown324, action, unknown32c;
     ActorType *type;
-    unsigned char unknown334[0x392 - 0x334];
-    unsigned char flags392;
+    unsigned char unknown334[0x50];
+    short effectTimer, effectDelay, timer388, appearanceTimer, fadeTimer, surfaceTimer;
+    unsigned char surface, unknown391;
+    unsigned char statusFlags;
     unsigned char playerIndex;
-    unsigned char unknown394[0x544 - 0x394];
+    int unknown394, effectState;
+    unsigned char unknown39c[0x488 - 0x39c];
+    Actor *shotSubject, *shotTarget, *lastAttacker;
+    unsigned char unknown494[8];
+    int unknown49c;
+    unsigned char unknown4a0[0x2c];
+    unsigned combatFlags;
+    int unknown4d0;
+    Actor *sourceActor;
+    short unknown4d8, timer4da;
+    unsigned char unknown4dc[0x10];
+    short timer4ec;
+    unsigned char unknown4ee[0x544 - 0x4ee];
     int areaLayer;
+    unsigned char unknown548[0xe];
+    unsigned char effectFlags, unknown557;
+    short unknown558, timer55a;
+    unsigned char unknown55c[0x26];
+    short timer582, timer584;
+    unsigned char unknown586[0x730 - 0x586];
+    Loadout bag;
 };
 
 struct Mission {
@@ -80,3 +108,30 @@ Task *createDeathManager();
 void startNegative(Actor *actor, unsigned short pause, int frames);
 void stopNegative(int player);
 Task *createNegative(int player);
+
+int playerSurfaceFlags(Actor *actor);
+void positionPlayerPair(int index);
+extern unsigned short actorSerial, playerStatus[2];
+extern unsigned controlLocks;
+extern short eventBlockers;
+extern Actor *defeatSource;
+extern signed char rikimaruStage9Phase;
+
+int eventEligibility(Actor *actor);
+int beginActorEvent(Actor *actor);
+void blockActorEvents();
+void allowActorEvents();
+int actorFacing(Actor *actor);
+int stage9Phase();
+int defeatState(Actor *actor);
+void requestActorAction(Actor *actor, short flags);
+int startDefeatShot(Actor *actor, Actor *target, int mode, int shot);
+void moveActor(Actor *actor, const Vec4 *position);
+void rotateActorAround(Actor *actor, const Vec4 *pivot, float angle);
+unsigned char stageMaterial(unsigned char surface);
+unsigned char actorMaterial(Actor *actor);
+void resetSurfaceTimer(Actor *actor);
+unsigned actorState(Actor *actor);
+unsigned char actorEffect(Actor *actor);
+void clearActorEffect(Actor *actor);
+int updateActorTimers(Actor *actor);

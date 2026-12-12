@@ -763,3 +763,24 @@ All thirteen functions match. The NEGATE allocator requests four bytes
 at 0x2a3f55, the size of a pointer, despite accesses through offset 0x30.
 The pool rounds allocations to whole blocks. Task destruction marks a
 task inactive, so its player index can still be read in the cleanup path.
+
+## Actor status and positioning
+
+Reviewed 26 functions. The event guard checks actor flags, action IDs,
+a nesting count and health. Both defeat checks query item 10022. Its
+revival role is inferred from the branch that keeps a defeated actor
+out of the death-camera path. The camera caller passes a full integer
+shot number. The camera stores only its low byte.
+
+The model transform starts at offset 0x110 of the actor. Repositioning
+translates six points by the same displacement. Rotation around a pivot
+preserves the stage height. The five paired start records all have the
+same two positions. Each fourth coordinate becomes the model's heading
+before the position is normalized to W = 1.
+
+A three-bit index on a face selects one of eight materials. The map
+depends on the stage, with 31 pointers to 13 arrays. The surface test
+and model-appearance timer share bit 0x20 of the actor's status byte.
+The host tests cover this interaction, the 50 Hz duration, heading
+boundaries, and the different decrement order of two adjacent timers.
+The effect names and several status bits need further consumer evidence.

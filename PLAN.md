@@ -305,3 +305,10 @@ actor-suspension counter at 0xa6030.
 checks 102,740 code/table bytes, 78,404 data bytes and 17,072,537 BSS bytes.
 The stage cleanup flag and both task owners match. Follow the player
 state checks, stage material maps and camera handoff at 0x295830.
+
+## Actor status and positioning
+
+533 reviewed game functions and four generated entries match. The build
+checks 106,059 code/table bytes, 78,792 data bytes and 17,072,554 BSS bytes.
+The player and stage status code now leads into the camera controller
+at 0x294a10 and the character presets referenced from 0x4d8c54.

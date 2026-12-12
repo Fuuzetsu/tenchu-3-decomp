@@ -69,7 +69,11 @@ void disableRemainingLights(int *index);
 void clearAreaLights();
 
 struct ModelLighting {
-    unsigned char unknown00[0x160];
+    unsigned char unknown00[0x4c];
+    unsigned flags;
+    unsigned char unknown50[0x20];
+    Vec4 position, rotation;
+    unsigned char unknown90[0xd0];
     unsigned short nearest[2];
     unsigned short lightIndex;
     unsigned char unknown166[0x18];

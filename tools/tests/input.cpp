@@ -20,6 +20,36 @@ short currentStage;
 unsigned short onlineSkills[2];
 static int linesDrawn;
 
+static int effectFrames, appearance;
+void spawnChangeEffect(const Vec4 *, int frames) { effectFrames = frames; }
+void setActorAppearance(ModelLighting *, int id) { appearance = id; }
+
+static void testStatus()
+{
+    Actor actor = {};
+    ActorType type = {};
+    actor.type = &type;
+    type.appearance = 7;
+    currentStage = 3;
+    actor.surface = 6;
+    assert(actorMaterial(&actor) == 13 && playerSurfaceFlags(&actor) == 3);
+    actor.statusFlags = 32;
+    assert(playerSurfaceFlags(&actor) == 1);
+    gameFlags = Timing50Hz;
+    actor.effectFlags = 1;
+    updateActorTimers(&actor);
+    assert(effectFrames == 75 && !appearance);
+    assert(actor.appearanceTimer == -1 && actor.effectTimer == -1);
+    assert(playerStatus[0] == 1);
+    updateActorTimers(&actor);
+    assert(appearance == 7 && !actor.statusFlags && !actorEffect(&actor));
+    assert(!playerStatus[0]);
+    actor.rotation.y = -0.7853982f;
+    assert(actorFacing(&actor) == 3);
+    actor.rotation.y = 0.7853982f;
+    assert(actorFacing(&actor) == 1);
+}
+
 int drawColoredText(int, int, const char *, int, unsigned)
 {
     ++linesDrawn;
@@ -176,4 +206,5 @@ int main()
     assert(!pollInput(0));
     assert(warning && !(gameFlags & PlayerOneConnected) && !inputPhase[0]);
     testSkills();
+    testStatus();
 }

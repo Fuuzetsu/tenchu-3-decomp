@@ -1,6 +1,6 @@
 #include "camera_control.h"
 
-void startCameraShot(int player, unsigned char id, int, const Vec4 *first, const Vec4 *second,
+void startCameraShot(int player, int id, int, const Vec4 *first, const Vec4 *second,
                      const float *firstHeading, const float *secondHeading, const Vec4 *alternate)
 {
     CameraController *playCam = cameraControllers[player];
@@ -10,7 +10,7 @@ void startCameraShot(int player, unsigned char id, int, const Vec4 *first, const
     playCam->previousMode = playCam->mode;
     playCam->mode = ShotCamera;
     setShotAnchors(playCam, first, second, firstHeading, secondHeading, alternate);
-    state->sequence = id;
+    state->sequence = (unsigned char)id;
     state->phase = 0;
     state->elapsed = 0;
     state->frame = 0;
