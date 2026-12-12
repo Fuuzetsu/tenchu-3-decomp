@@ -83,7 +83,7 @@ void resetCameraController(CameraController *control, const Vec4 *position, floa
     clearCameraHistory(control, control->eyeHistory);
     clearCameraHistory(control, control->targetHistory);
     setOrigin(&control->offset);
-    control->unknown208 = 0.0f;
+    control->clipRadius = 0.0f;
     control->unknown1ec = 0.0f;
     control->state = 0;
 

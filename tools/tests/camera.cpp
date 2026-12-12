@@ -3,7 +3,9 @@
 #include "math_api.h"
 #include "stage.h"
 #include "screen.h"
+#include "terrain.h"
 #include <cassert>
+#include <cstddef>
 
 unsigned gameFlags;
 Camera *primaryCamera, *secondaryCamera;
@@ -38,6 +40,56 @@ ApiVector3 *apiCross3(ApiVector3 *out, const ApiVector3 *a, const ApiVector3 *b)
     return out;
 }
 
+struct TestGrid {
+    HeightMap map;
+    float heights[4];
+    unsigned char materials[4];
+};
+
+static TestGrid grid;
+
+static void checkTerrain()
+{
+    Vec4 p = {105, 0, -25, 1};
+    Vec4 corners[4] = {};
+    unsigned char material = 99;
+    assert(!terrainQuad(&p, corners));
+    assert(terrainHeight(&p) == 1);
+    assert(terrainMaterialHeight(&p, &material) == 100 && material == 99);
+
+    grid.map.width = grid.map.depth = 1;
+    grid.map.spacing = 10;
+    grid.map.origin = {100, 0, -20, 1};
+    grid.map.heightOffset = offsetof(TestGrid, heights);
+    grid.map.materialOffset = offsetof(TestGrid, materials);
+    grid.heights[0] = -40;
+    grid.heights[1] = -30;
+    grid.heights[2] = -20;
+    grid.heights[3] = 900;
+    grid.materials[2] = 5;
+    grid.materials[3] = 6;
+    findHeightMap = [](Vec4 *) { return &grid.map; };
+
+    assert(terrainHeight(&p) == -25);
+    assert(terrainMaterialHeight(&p, &material) == -25 && material == 5);
+    assert(terrainQuadMaterial(&p, corners, &material) && material == 6);
+    assert(corners[3].x == 110 && corners[3].y == 900 && corners[3].z == -30);
+    assert(terrainTriangle(&p, corners, corners + 1, corners + 2));
+    int side;
+    assert(terrainTriangleSide(&p, corners, corners + 1, corners + 2, &side));
+    assert(side == InFrontOfPlane);
+
+    grid.heights[1] = 59;
+    assert(terrainHeight(&p) == 19.5f);
+    grid.heights[1] = 60;
+    assert(terrainHeight(&p) == 60);
+    assert(terrainMaterialHeight(&p, &material) == 60 && material == 6);
+    p.x = 110;
+    assert(!terrainQuad(&p, corners));
+    assert(terrainMaterialHeight(&p, &material) == 1 && material == 6);
+    findHeightMap = nullptr;
+}
+
 static void checkRegions()
 {
     assert(stageCameras[0].zones == stageCameras[16].zones);
@@ -70,6 +122,7 @@ static void checkRegions()
 
 int main()
 {
+    checkTerrain();
     checkRegions();
     assert(characterCameras[0].poses == characterCameras[2].poses);
     assert(characterCameras[1].poses != characterCameras[0].poses);

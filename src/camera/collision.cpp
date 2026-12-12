@@ -94,3 +94,47 @@ int clipCameraRadius(CameraController *control, const Vec4 *eye, float radius, V
         response = 1;
     return response;
 }
+
+int clipFollowCamera(CameraController *control, Vec4 *outputEye, Vec4 *target,
+                     const Vec4 *inputEye, const Vec4 *inputTarget)
+{
+    Vec4 eye, newPoint, look, rayDir, playerPos, plane;
+    float margin, distance;
+    int obstructed = 0;
+    copyVector(&eye, inputEye);
+    copyVector(&look, inputTarget);
+    addDisplacement(&playerPos, &control->anchor, &control->baseOffset);
+    distance = distanceXYZ(&eye, &playerPos);
+    if (distance > 10.0f)
+        distance -= 10.0f;
+    subtractPosition(&rayDir, &look, &eye);
+    normalizeXYZ(&rayDir);
+    offsetAlong(&look, &eye, &rayDir, distance);
+    if (clipCameraLine(control, &look, &eye, &newPoint, &plane)) {
+        copyVector(&eye, &newPoint);
+        obstructed = 1;
+    }
+    distance = distanceXYZ(&playerPos, &eye);
+    if (distance < 70.0f) {
+        margin = 0.0f;
+    } else if (distance < 400.0f) {
+        distance -= 70.0f;
+        margin = (60.0f / 330.0f) * distance;
+        margin += 0.0f;
+    } else {
+        margin = 60.0f;
+    }
+    // Shrink the collision sphere immediately, but ease back out.
+    if (margin > control->clipRadius)
+        control->clipRadius = (margin - control->clipRadius) * 0.1f + control->clipRadius;
+    else
+        control->clipRadius = margin;
+
+    if (control->clipRadius > 0.0f && clipCameraRadius(control, &eye, control->clipRadius, &newPoint)) {
+        copyVector(&eye, &newPoint);
+        obstructed = 1;
+    }
+    copyVector(outputEye, &eye);
+    copyVector(target, &look);
+    return obstructed;
+}

@@ -823,3 +823,26 @@ on entry, reset or a change over 120 degrees. Subject tracking also
 changes the height of the caller's vector. Host tests cover that side
 effect, the rail endpoint, distance limits, a shared boundary on stage
 26, and pose selection across the three character tables.
+
+## Terrain sampling and camera clearance
+
+Fourteen functions and three pitch profiles match. The stage callback
+at 0x19d20e4 selects a height map from a mutable copy of the position.
+Local X increases across a row and negative Z advances to the next row.
+The two height queries reuse W for intermediate extrema, then restore
+it to one for the plane projection. A spread of at least 100 returns
+the largest Y. The material variant returns 100 for a missing map
+and 1 for out-of-bounds cells. It writes a material only after a
+successful interpolation with a result other than 1. The caller at
+0x263aa0 can still use the untouched byte. The conversion to float
+also reads the unused Y and W of a partially initialized grid index.
+Host tests use a synthetic cell with distinct third and fourth corners,
+a nonzero origin and spreads of 99 and 100.
+
+The terrain pitch probe samples 110 units behind the subject, with a
+minimum horizontal clearance of 80. Two profiles also trace vertically
+and keep the smaller Y. Profile 1 bypasses that trace. Independent
+orbit angles can change the view direction and set the target distance
+to 200. The follow camera grows its collision radius by a tenth of
+the remaining distance each frame but can shrink to zero at once.
+The collision result's unnamed fields still describe storage only.

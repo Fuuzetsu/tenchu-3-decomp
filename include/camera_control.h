@@ -60,7 +60,7 @@ struct CameraController : CollisionBody {
     float unknown1ec, unknown1f0;
     float previousHeading;
     Vec4 previousSubject;
-    float unknown208;
+    float clipRadius;
     int mode, previousMode, modeParam, viewType;
     short state;
     unsigned char unknown21e[4];
@@ -157,3 +157,12 @@ void updateSwayCamera(CameraController *control, const Vec4 *subject, float head
 void updateTremorCamera(CameraController *control, const Vec4 *subject, float heading);
 void updateDescentCamera(CameraController *control, const Vec4 *subject, float heading);
 void updateFollowCamera(CameraController *control);
+
+void orbitCameraPose(CameraController *control, Vec4 *eye, Vec4 *target,
+                     const Vec4 *localEye, const Vec4 *localTarget);
+void orientCameraPose(CameraController *control, Vec4 *eye, Vec4 *target,
+                      Vec4 *localEye, Vec4 *localTarget);
+void pitchCameraEye(Vec4 *eye, const Vec4 *target, float pitch);
+float pitchForTerrain(CameraController *control, Vec4 *eye, const Vec4 *target, int profile);
+int clipFollowCamera(CameraController *control, Vec4 *eye, Vec4 *target,
+                     const Vec4 *inputEye, const Vec4 *inputTarget);

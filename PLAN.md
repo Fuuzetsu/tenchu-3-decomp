@@ -326,3 +326,10 @@ boxes. Continue into the fixed camera regions at 0x293ea0 and 0x4d9228.
 checks 114,052 code/table bytes, 87,416 data bytes and 17,072,944 BSS bytes.
 The play camera dispatch and the five stages with region data match.
 Continue with camera modes 9, 16 and 17 and their local pose transforms.
+
+## Terrain sampling and camera clearance
+
+561 reviewed game functions and four generated entries match. The build
+checks 120,300 code/table bytes, 87,488 data bytes and 17,072,948 BSS bytes.
+The pitch profiles, orbit transform, grid sampling and surface query now
+match. The camera mode handlers share the pose transform at 0x28d660.

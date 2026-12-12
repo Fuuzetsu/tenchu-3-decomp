@@ -76,6 +76,7 @@ void interpolateVector(Vec4 *out, const Vec4 *start, const Vec4 *end, float weig
 float sineDegrees(int degrees);
 float cosineDegrees(int degrees);
 float sine(float radians);
+float cosine(float radians);
 float approximateTangent(float radians);
 void invertMatrix(const Matrix4 *in, Matrix4 *out);
 

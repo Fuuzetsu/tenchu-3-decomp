@@ -23,19 +23,20 @@ struct CollisionBody : Task {
 };
 
 struct CollisionFace {
-    Vec4 vertices[3];
+    Vec4 a, b, c;
     Vec4 normal;
-    unsigned char unknown40[0x10];
+    Vec4 unknown40;
     unsigned flags;
-    unsigned char unknown54[0xc];
+    unsigned unknown54, unknown58, unknown5c;
 };
 
 struct CollisionResult {
-    unsigned char unknown00[0x10];
+    Vec4 unknown00;
     Vec4 point;
-    unsigned char unknown20[0xc];
+    unsigned unknown20, unknown24, unknown28;
     short count;
-    unsigned char unknown2e[0x62];
+    short unknown2e;
+    Vec4 unknown30, unknown40, unknown50, unknown60, unknown70, unknown80;
     CollisionFace face;
 };
 
@@ -54,3 +55,6 @@ int checkBodyRadius(CollisionBody *body, float radius, int option, CollisionResu
 int clipStageLine(const Vec4 *start, const Vec4 *end, Vec4 *out, Vec4 *normal, int option);
 int clipStageRadius(const Vec4 *position, float radius, const Vec4 *offset, Vec4 *out, int option);
 int querySurface(const Vec4 *position, float margin, float *height, unsigned char *material);
+
+enum PlaneSide { BehindPlane = 1, InFrontOfPlane = 16, OnPlane = 256 };
+int pointPlaneSide(const Vec4 *point, const Vec4 *origin, const Vec4 *normal);

@@ -76,7 +76,9 @@
 001f2540 001f2780 reviewed File and resource requests
 001f2830 001f28c0 reviewed Camera shake and collision
 001f2960 001f2c00 reviewed Game Over messages
+001f4ae0 001f4ae0 reviewed Terrain sampling and camera clearance
 001fa870 001fa890 reviewed Camera shake and collision
+001fabe0 001fabe0 reviewed Terrain sampling and camera clearance
 001fdce0 001fdce0 reviewed Camera shake and collision
 001ffd20 001ffda0 reviewed Lighting geometry
 001ffe60 001ffe60 reviewed Vectors, angles and random numbers
@@ -96,6 +98,7 @@
 00212ea0 00212ea0 reviewed Controller adapter and warnings
 00212fb0 00212fb0 reviewed File and resource requests
 00213660 00213660 reviewed Lighting geometry
+00213750 00214500 reviewed Terrain sampling and camera clearance
 00217640 00217830 reviewed Stage areas and item actions
 00217860 002178e0 reviewed Stage lighting
 00219600 00219950 reviewed Lighting geometry
@@ -127,16 +130,19 @@
 00251e50 00251f00 reviewed Controller polling and repeat
 00251f80 00251fd0 reviewed Button sequences and dispatch
 002523d0 002523d0 reviewed Controller polling and repeat
+00263aa0 00263aa0 reviewed Terrain sampling and camera clearance
 00277d10 00277d10 reviewed Matrices and projection
 0027bac0 0027bac0 reviewed Camera setup
 0027bb30 0027bb30 reviewed Screen effects and stage setup
 0028d080 0028d080 reviewed Camera playback
 0028d0e0 0028d270 reviewed Camera shake and collision
 0028d340 0028d340 reviewed Camera playback
+0028d410 0028d770 reviewed Terrain sampling and camera clearance
 0028db10 0028df10 reviewed Camera playback
 0028df40 0028e2c0 reviewed Camera shake and collision
 0028e810 0028e980 reviewed Fixed cameras and region transitions
 0028f520 0028f520 reviewed Fixed cameras and region transitions
+002928a0 002928a0 reviewed Terrain sampling and camera clearance
 00293e00 00293e00 reviewed Player camera presets and view boxes
 00293ea0 00293ea0 reviewed Fixed cameras and region transitions
 002947e0 00294d90 reviewed Player camera presets and view boxes

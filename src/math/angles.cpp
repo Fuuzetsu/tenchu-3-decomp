@@ -108,3 +108,8 @@ float approximateTangent(float radians)
         return tangent != 0.0f ? -1.0f / tangent : 0.0f;
     return tangent;
 }
+
+float cosine(float radians)
+{
+    return cosf(radians);
+}
