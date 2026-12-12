@@ -197,3 +197,28 @@ are empty. There is no clamp below zero. Both loops use the same ordered
 insertion operations. In the volume query the quadrant count is initialized
 before the outer loop and never reset between volumes. Signs are determined
 after conversion to integer, while distances use floating point.
+
+## Lighting geometry
+
+Reviewed 24 functions covering all eleven implementations assigned to
+0x19d20f4, surface tests and vector operations. The slot at actor offset
+0x544 selects the map in the stage 7 callback. Stage 3 can return values
+through four. The two final assignments at 0x22dbc2 and 0x22ed92 share
+the constant-one implementation.
+
+* The ten tables hold 104 patches of 72 bytes each. Each starts with two
+  integer heights followed by four homogeneous points. The rectangular
+  test reads X from corners 0 and 1, Z from 0 and 3. The triangle test
+  reuses the middle edge for the second triangle. Its return distinguishes
+  them. The sloped case computes a plane height and rejects a vertical
+  plane. The 0x22d370 loop processes only the first nine of ten records.
+  The three stage 3 raised areas have a separate five-float layout.
+* The default at 0x21d215 can use area minus one without a guard for area
+  zero. In stage 5, the post-incremented patch indices change even when a
+  test succeeds. The actor's stage position at offset 0x258 is separate
+  from its position at 0x20.
+* The four-component math wrappers copy XYZ to temporary API vectors.
+  Normalization retains W. The cross product explicitly clears W. The
+  D3DX-style constructor, dot product, cross product and normalizer are
+  declared externally. The direction of subtraction and the final W
+  store matter in the in-place add and subtract operations.

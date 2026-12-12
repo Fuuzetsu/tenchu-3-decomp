@@ -131,3 +131,12 @@ bytes. The callback pointer at 0x19d20f4 connects actor lighting to
 eleven distinct implementations. The geometry functions at 0x219600
 through 0x2199cc use four-corner patches and a plane height helper
 at 0x213660.
+
+## Alternate lighting
+
+157 reviewed game functions and one generated initializer match. The
+build checks 31,012 code/table bytes, 56,724 data bytes and 156,885 BSS
+bytes. The lighting geometry, 104 patch records, three raised areas,
+all 11 alternate lighting callbacks and their vector adapters now match.
+Continue with projection at 0x987c0 and 0x99490, then the related matrix
+and stage setup routines. Keep API implementations external.

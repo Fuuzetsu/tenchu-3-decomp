@@ -44,3 +44,10 @@ signed char turnDistance(float *magnitude, float from, float to);
 float relativeAngle(float x, float z, float heading);
 float headingXZ(float x, float z);
 float headingTo(const Vec4 *from, const Vec4 *to);
+
+void addVector(Vec4 *out, const Vec4 *a, const Vec4 *b);
+void addPosition(Vec4 *out, const Vec4 *delta);
+void subtractPositionInPlace(Vec4 *out, const Vec4 *other);
+void normalizeXYZ(Vec4 *v);
+float dotProduct(const Vec4 *a, const Vec4 *b);
+void perpendicularToEdge(const Vec4 *a, const Vec4 *b, const Vec4 *c, Vec4 *out);

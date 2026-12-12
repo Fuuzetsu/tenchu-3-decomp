@@ -33,6 +33,7 @@ struct AreaMap {
     int layerOffsets[1];  // Variable number, relative to start of map.
 };
 
+extern unsigned missionFlags;
 extern Mission *mission;
 extern short currentStage;
 extern signed char currentArea;

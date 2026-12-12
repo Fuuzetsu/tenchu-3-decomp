@@ -2,8 +2,6 @@
 #include "linkage.h"
 #include "screen.h"
 
-extern unsigned missionFlags;
-
 DATA_SECTION int stageActive = 0;
 DATA_SECTION int (*alternateLighting)(Actor *) = 0;
 
