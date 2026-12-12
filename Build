@@ -32,6 +32,9 @@ case "${1:-}" in
         src/stage/{actors,actor_attack,actor_events,actor_status,footsteps,joint_selection,player,stealth,surfaces}.cpp \
         src/model/channels.cpp src/system/{game_state,input_state}.cpp src/results/score.cpp -o .build/test-events
     .build/test-events
+    "${host[@]}" -fno-strict-aliasing tools/tests/model.cpp src/system/block_pool.cpp \
+        src/model/{bindings,channels,files,materials,resources}.cpp -o .build/test-model
+    .build/test-model
     "${host[@]}" -fno-pie -no-pie tools/tests/gauge.cpp src/math/{angles,copy,distance,orientation,products,projection,vector,truncate}.cpp \
         src/stage/{actor_status,actor_tasks,clear_event,player_input,skill_demo,skills,stealth_gauge}.cpp \
         src/draw/{color,effect_queue,effect_render,effect_view,gauge_award,gauge_fragments,instance,packet_api,queue,screen_quad,skill_fragments,skill_light,skill_overlay,skill_panels,skill_rings,skill_smoke,skill_symbols,submit}.cpp \

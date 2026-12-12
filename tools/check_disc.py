@@ -276,7 +276,73 @@ def media_archive(disc, name, harness):
         result[end:] == xor_words(sample, len(sample)),
         f"Entry mismatch for {names[index]}",
     )
+    if name == "m":
+        check_models(disc, sector, dict(zip(names, zip(offsets, lengths))))
     return set(names)
+
+
+def check_models(disc, sector, entries):
+    def path(ptr):
+        if not ptr:
+            return ""
+        return disc.image.read(ptr, 44).split(b"\0")[0].decode("ascii")
+
+    table = [
+        tuple(map(path, unpack_from("<4I", disc.image.read(0x458018 + 16 * i, 16))))
+        for i in range(107)
+    ]
+    files = {p for row in table for p in row if p and p not in ("tex1", "tex2")}
+    variants = {f"NPC090{i}\\NPC09.v2" for i in (1, 2)}
+    require(files | variants == set(entries) and len(files) == 149, "Model names")
+    require(table[92][1] == "COMON\\MULTI.v2", "Joint motion bank")
+    motions = {}
+    for name, (offset, length) in entries.items():
+        if not name.endswith(".v2"):
+            continue
+        raw = read_at(disc.stream, sector + offset // SECTOR, length)
+        bank = xor_words(raw, length)
+        magic, count = unpack_from("<4sI", bank)
+        require(magic == b"MLTt" and 0 < count < length // 4 - 2, name)
+        offsets = unpack_from(f"<{count}I", bank, 8)
+        end = 8 + count * 4
+        require(offsets[0] == end, name)
+        frames = []
+        for start in offsets:
+            require(end <= start <= length - 16, name)
+            tag, joints, duration, repeat = unpack_from("<4sHH4s", bank, start)
+            require(tag == repeat == b"KMTv" and joints == 31 and duration, name)
+            frames.append(duration)
+            end = start + 16
+        motions[name] = frames
+
+    # Indices 0 and 1 are the bank tag and count. Each action triplet
+    # selects lead, partner and victim from the lead's motion table.
+    selected = []
+    for base, lead in ((0x4CC530, 2), (0x4D0680, 6), (0x4D2738, 9)):
+        for first in (9, 12, 20, 110):
+            actors = []
+            for i in range(first, first + 3):
+                index, slot, actor = unpack_from(
+                    "<3H", disc.image.read(base + 6 * i, 6)
+                )
+                require(
+                    slot == 92 and 2 <= index < len(motions[table[slot][1]]) + 2,
+                    "Joint index",
+                )
+                actors.append(actor)
+                selected.append(index)
+            require(
+                actors[0] == lead
+                and actors[1] in {2, 6, 9} - {lead}
+                and actors[2] == 32,
+                "Joint cast",
+            )
+    require(sorted(selected) == list(range(2, 38)), "Joint motion coverage")
+    total = sum(map(len, motions.values()))
+    require(len(motions) == 69 and total == 1499, "Motion count")
+    print(
+        f"{len(files)} model paths, {total:,} motion headers and all 36 joint motion indices verified"
+    )
 
 
 def check_audio(image, contents):

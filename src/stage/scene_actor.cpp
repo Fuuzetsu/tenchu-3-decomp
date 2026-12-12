@@ -106,8 +106,8 @@ void loadScenePlayer(void *task)
         copyVector(&actor->lighting.position, &actor->position);
         copyVector(&actor->stagePosition, &actor->position);
         zeroVector(&actor->lighting.rotation);
-        actor->lighting.unknown17d = 0;
-        actor->lighting.unknown17c = 0;
+        actor->lighting.viewDetail[1] = 0;
+        actor->lighting.viewDetail[0] = 0;
         actor->updateAction = scenePlayerAction;
         ++actor->phase;
         // Fall through.
@@ -193,8 +193,8 @@ void loadJointActor(void *task)
         copyVector(&actor->stagePosition, &actor->position);
         zeroVector(&actor->lighting.rotation);
         zeroVector(&actor->rotation);
-        actor->lighting.unknown17d = 0;
-        actor->lighting.unknown17c = 0;
+        actor->lighting.viewDetail[1] = 0;
+        actor->lighting.viewDetail[0] = 0;
         ++actor->phase;
         // Fall through.
     case 2:

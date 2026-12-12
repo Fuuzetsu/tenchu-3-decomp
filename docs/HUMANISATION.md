@@ -1172,3 +1172,29 @@ not report overflow. The event test drives all 47 opcodes, including
 all six cut directions and the 247 events in the joint scenes. It
 checks the recovered attack, channel, healing and surface logic with
 stand-ins for audio, effects and device calls.
+
+## Model resources and channel binding
+
+The 107 model slots hold a shared model, an animation bank and slot
+flags. The reset at 0x235640 writes sentinel indices with four, two,
+nine and seven entries per group. The purpose of the remaining index
+groups is open. The swap at 0x2384e0 copies 17 bytes of each 0x110-byte
+slot and then restores each animation bank and two flag bits. This
+particular byte count crosses into the first index on 32-bit Xbox.
+The host tests leave that operation to the byte check.
+
+Each row of the file table at 0x458018 holds up to four names. The third
+field may name an alternate motion bank or a texture selector. The
+disc check finds every one of the 149 distinct file paths. The two
+additional entries in m.con are NPC0901 and NPC0902 variants of NPC09.v2.
+The check reads the index of each of the 69 motion banks, validates all
+1,499 KMTv headers and confirms that the 36 records for the joint actions
+cover the whole MULTI.v2 bank once.
+
+Model groups have a 0xae8-byte stride. The material option applies to
+every matching material in every group. A channel binds against the
+first material of a group, matching by case-sensitive name, variant
+and available keys. The instance blend changes only for the first group
+containing both poses. The host test uses the recovered block pool,
+separate resource and instance records, and two view detail settings.
+Setting display bit 0x8000 bypasses the detail check in applyModelChannel.

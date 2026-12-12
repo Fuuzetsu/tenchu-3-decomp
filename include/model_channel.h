@@ -16,7 +16,7 @@ struct ChannelCommand {
 };
 
 struct ModelChannel {
-    void *data, *resource;
+    struct Model *data, *resource;
     float weight, speed;
     short modelId, index, unknown14;
     short from, to;
@@ -28,3 +28,8 @@ struct ModelChannel {
 
 int advanceChannelSequence(ModelChannel *channel);
 int updateModelChannel(ModelChannel *channel);
+
+Model *findChannelModel(int modelId, int index, int variant, int key);
+int releaseModelChannel(ModelChannel *channel);
+ModelChannel *createModelChannel(int modelId, int index, ModelLighting *model);
+int applyModelChannel(ModelChannel *channel, ModelLighting *model);

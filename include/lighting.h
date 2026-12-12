@@ -87,8 +87,10 @@ struct ModelLighting {
     unsigned short nearest[2];
     unsigned short lightIndex;
     unsigned char unknown166[0x16];
-    unsigned char unknown17c, unknown17d;
+    unsigned char viewDetail[2];
     unsigned short ambientIndex;
+    struct Model *instance;
+    Vec4 ambient;
 };
 
 void selectStageLights(ModelLighting *model, int stage, int alternate);

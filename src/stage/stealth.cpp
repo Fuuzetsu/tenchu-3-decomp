@@ -10,8 +10,8 @@ DATA_SECTION int stealthReactions[6] = {39, 43, 45, 41, 47, 49};
 
 int prepareStealthVictim(Actor *victim, int action, Actor *attacker)
 {
-    victim->lighting.unknown17d = 0;
-    victim->lighting.unknown17c = 0;
+    victim->lighting.viewDetail[1] = 0;
+    victim->lighting.viewDetail[0] = 0;
     victim->bodyType = 0;
     victim->previousHealth = victim->health;
     victim->healthBits = 0;

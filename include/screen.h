@@ -23,6 +23,7 @@ enum ScreenEffect {
 };
 
 extern unsigned screenEffects;
+extern unsigned displayFlags;
 extern unsigned frameBlend;
 extern int requestedRamp;
 extern int appliedRamp;

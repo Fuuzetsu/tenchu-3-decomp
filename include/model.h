@@ -1,0 +1,86 @@
+#pragma once
+
+#include "lighting.h"
+
+struct ModelMaterial {
+    unsigned char unknown00[0xd];
+    unsigned char option;
+    unsigned char unknown0e[6];
+    signed char variant;
+    unsigned char unknown15[2];
+    char name[0x30];
+    unsigned char unknown47;
+    unsigned keys;
+};
+
+struct ModelGroup {
+    unsigned char unknown00[8];
+    int materialCount, bufferCount;
+    unsigned char unknown10[4];
+    void *primary, *secondary, *indices;
+    void *buffers[0x78];
+    ModelMaterial materials[30];
+};
+
+struct ModelBlend {
+    int from, to;
+    float weight;
+};
+
+struct Model {
+    void *device;
+    unsigned char unknown04[0x50];
+    unsigned char poolIndex;
+    unsigned char unknown55[0x12];
+    signed char groupCount;
+    unsigned char unknown68[0x20];
+    ModelGroup *groups;
+    const char *path;
+    unsigned char unknown90[4];
+    signed char attachmentCount;
+    unsigned char unknown95[3];
+    struct ModelAttachment *attachments[30];
+    ModelBlend blends[30];
+    void *buffers[32];
+    signed char bufferCount;
+    unsigned char unknown2f9[0x930 - 0x2f9];
+    void *animation;
+    unsigned char unknown934[4];
+    void *unknown938;
+    unsigned char unknown93c[0x18d8 - 0x93c];
+    int resourceId, slot;
+    unsigned char unknown18e0[0x10];
+
+    void setMaterialOption(const char *name, unsigned char value);
+    int hasChannel(const char *name, int variant, int key);
+    int setChannel(const char *name, int from, int to, float weight, int unused);
+};
+
+struct ModelResource {
+    Model *model;
+    void *lighting;
+    unsigned char *animations;
+    unsigned flags;
+    int parts[4];
+    int unknown20[2], unknown28, unknown2c, unknown30, unknown34;
+    int unknown38[9], unknown5c[9], unknown80[9], unknowna4[9];
+    int unknownc8[2], unknownd0[2], unknownd8[7], unknownf4[7];
+};
+
+enum { ModelResourceCount = 107, ModelUnavailable = 0x10000, ModelReady = 0x20000 };
+extern ModelResource modelResources[ModelResourceCount];
+extern int modelView;
+void resetModelResources();
+unsigned char *animationBank(int id);
+Model *getModel(unsigned id);
+int modelReady(int id);
+
+struct ModelFiles {
+    const char *mesh;
+    const char *motion;
+    const char *alternate;
+    const char *texture;
+};
+
+extern const ModelFiles modelFiles[ModelResourceCount];
+void swapModelResources(int first, int second);

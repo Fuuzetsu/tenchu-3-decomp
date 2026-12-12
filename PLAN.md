@@ -442,3 +442,10 @@ pass. Follow playFrameEvents into its actor, animation and audio paths.
 785 reviewed game functions and four generated entries match. The build
 checks 215,277 code/table bytes, 94,549 data bytes and 17,606,788 BSS
 bytes. Continue into channel resources, voice selection and effects.
+
+## Model resources and channel binding
+
+797 reviewed game functions and four generated entries match. The build
+checks 217,643 code/table bytes, 98,347 data bytes and 17,635,900 BSS
+bytes. Disc coverage now includes all model names and motion bank
+directories. Continue with motion selection and model frame updates.
