@@ -49,9 +49,14 @@
 000462f0 000462f0 reviewed Model files and caches
 00046320 000466b0 reviewed Motion banks, pose updates and visibility
 00046920 00047050 reviewed Motion keys and bone evaluation
+00047490 00048000 reviewed Actor mesh and shadow passes
 000483b0 000483b0 reviewed Model lighting, detail and occlusion queries
+00048530 00048530 reviewed Actor mesh and shadow passes
+00048680 000486a0 library D3D vertex shader constant inlines
 000486f0 000486f0 reviewed Model lighting, detail and occlusion queries
+00048710 00048ba0 reviewed Actor mesh and shadow passes
 00049ba0 00049bc0 reviewed Model instances and cloth
+00049cf0 00049cf0 reviewed Actor mesh and shadow passes
 00049ec0 00049ec0 reviewed Motion banks, pose updates and visibility
 0004a030 0004a1b0 reviewed Model resources and channel binding
 0004a2c0 0004a2c0 reviewed Motion banks, pose updates and visibility

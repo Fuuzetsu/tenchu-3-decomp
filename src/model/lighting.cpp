@@ -61,10 +61,10 @@ void drawActorMesh(ModelLighting *model, int mode, int option)
         shading.nearest[2] = model->nearest[2];
         shading.nearest[3] = model->nearest[3];
         if (missionFlags & 1)
-            shading.unknown90 = 2.0f;
+            shading.lightScale = 2.0f;
         else
-            shading.unknown90 = 5.0f;
-        shading.unknown94 = 0.05f;
+            shading.lightScale = 5.0f;
+        shading.specular = 0.05f;
         shading.ambient.x = model->ambient.x;
         shading.ambient.y = model->ambient.y;
         shading.ambient.z = model->ambient.z;
@@ -188,8 +188,8 @@ void drawLegacyMesh(ModelLighting *model, int mode, void *base)
             float strength;
             Vec4 ambient;
             shading.radiusScale = 2.5f;
-            shading.unknown90 = 2.0f;
-            shading.unknown94 = 0.05f;
+            shading.lightScale = 2.0f;
+            shading.specular = 0.05f;
             if (gameMode != 7 && gameMode != 6 && gameMode != 11)
                 nearestLights(model, &strength, &model->origin);
             else

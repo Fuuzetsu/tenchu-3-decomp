@@ -65,3 +65,5 @@ ApiQuaternion *apiIdentityRotation(ApiQuaternion *out);
 ApiVector3 *apiInterpolate3(ApiVector3 *out, const ApiVector3 *from,
                             const ApiVector3 *to, float weight);
 }
+
+extern "C" ApiMatrix *__stdcall apiTranspose(ApiMatrix *out, const ApiMatrix *in);

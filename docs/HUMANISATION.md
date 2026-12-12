@@ -1480,3 +1480,32 @@ four. The mesh verifier independently predicts the selected levels
 and 9,288 indexed draw calls, including texture binding, culling,
 primitive type and ranges. The synthetic triangle tests the list
 path and sparse animation keys. All enabled disc materials use strips.
+
+## Actor mesh and shadow passes
+
+The model uploads a transposed world-view-projection matrix at slot 0
+and three rows per palette transform. The eye uses the inverse world
+transform. The three nearest lights use a second inverse that also
+accounts for the root position. Y flips on the way from game lights to
+render space. Local light attenuates with the square of the remaining
+radius fraction. Five percent of the excess over each ambient channel
+is subtracted, clamped at zero. Modes 2, 3 and 5 handle the third light
+separately at 80% color with a radius of one million.
+
+Alpha, additive blending and an explicit depth pass all request a
+colorless pass before shaded drawing. Split keys bind streams 0 and 2
+and put the two weights in slot 17. Camouflage samples the captured
+frame with clamp addressing and restores wrap. Only detail zero casts
+a volume shadow and the minimum depth is 100. The shadow vector sums
+area and dynamic lights, with a fixed vertical contribution of -0.75.
+The first hidden material is enabled temporarily for the two opposing
+stencil passes. The original tests its hidden flag again after leaving
+the inner search loop, even on exhaustion.
+
+Joint debug lines follow parents past non-joint bones. The fallback
+endpoint is bone zero. Tests record the parent and three five-unit
+axis lines, constants, streams, blend and stencil states. Guest cloth
+selection uses clip numbers two above the motion index. The tests
+exercise frames 53 and 54 for clips 40 through 68 across eleven banks,
+and verify that hosts and offline play keep their existing selection.
+The device tests record API arguments and use synthetic transforms.

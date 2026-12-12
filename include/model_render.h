@@ -6,7 +6,7 @@ struct ModelLights {
     Vec4 ambient;
     Vec4 colors[4];
     ApiVector4 positions[4];
-    float unknown90, unknown94, radiusScale;
+    float lightScale, specular, radiusScale;
     int nearest[4];
 };
 
@@ -19,3 +19,9 @@ void setLegacyLights(const ModelLights *lights);
 void clearModelFade();
 void setModelFade(int fade);
 void setModelViewport(int view);
+extern unsigned distantShader, actorShader, shadowShader, keyBlendShader, camouflageShader, poseShader;
+extern Vec4 shadowDirection;
+extern int areaLightCount;
+void transformModelLights(ModelLights *settings, const ApiMatrix *world);
+void setShadowDirection(const ModelLights *settings, const ApiMatrix *world);
+void uploadLegacyLights(void *device, const ModelLights *settings, const ApiMatrix *world);

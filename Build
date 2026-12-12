@@ -41,6 +41,9 @@ case "${1:-}" in
         src/model/{detail,draw_list,frame,frame_nodes,lighting,materials,occlusion,pool_init,render_actor,resources,submit}.cpp \
         src/draw/{effect_pass,effect_queue,effect_view,stencil}.cpp -o .build/test-frame
     .build/test-frame
+    "${host[@]}" tools/tests/passes.cpp src/system/{controller,game_state}.cpp src/draw/screen_capture.cpp \
+        src/model/{axes,cloth,cloth_init,detail,lighting,local_lights,occlusion,passes,pool_init}.cpp -o .build/test-passes
+    .build/test-passes
     bash tools/tests/motion.sh
     .build/test-motion
     "${host[@]}" -fno-pie -no-pie tools/tests/gauge.cpp src/math/{angles,copy,distance,orientation,products,projection,vector,truncate}.cpp \
