@@ -3,6 +3,9 @@
 #include "effect_queue.h"
 #include "environment.h"
 #include "model.h"
+#include "model_render.h"
+#include "model_motion.h"
+#include "stage.h"
 #include "model_frame.h"
 #include "render.h"
 #include "screen.h"
@@ -71,11 +74,81 @@ void StageMesh::drawDeferred(unsigned group, unsigned part)
     recordDraw('D', sessionConnected && !sessionHost);
 }
 
-void renderLegacyModel(ModelLighting *, int mode) { assert(mode == 2); recordModel('L'); }
-void renderActorModel(ModelLighting *model, int mode)
+static Actor players[2];
+Actor *playerActors[2] = {players, players + 1};
+short currentStage;
+unsigned heldButtons[2];
+Vec4 ambientColors[LightCount];
+Light lights[LightCount];
+int dynamicLightCount;
+ApiMatrix modelViewTransform;
+ApiQuaternion::ApiQuaternion() {}
+ApiVector3::ApiVector3() {}
+ApiVector4::ApiVector4() {}
+ApiVector3 &ApiVector3::operator+=(const ApiVector3 &other)
 {
-    assert(mode == 3 && (model->flags & (0x100 << modelView)));
-    recordModel('A');
+    x += other.x;
+    y += other.y;
+    z += other.z;
+    return *this;
+}
+ApiMatrix *apiIdentity(ApiMatrix *out)
+{
+    static_cast<Matrix4 &>(*out) = identity;
+    return out;
+}
+static int hostChecks, localChecks, shadows, queries, results;
+static bool outside, queryReady;
+int Model::releaseAttachments() { return 1; }
+void Model::drawMesh() { recordModel('A'); }
+void Model::drawShadowVolume() { ++shadows; }
+void Model::drawCamouflaged() { recordModel('I'); }
+void LegacyModel::draw() { recordModel('L'); }
+void recordLegacyModel(ModelLighting *) {}
+void Model::updateAttachments() { assert(false); }
+void sampleClothWind(const Vec4 *, Vec4 *) { assert(false); }
+int applyModelChannel(ModelChannel *, ModelLighting *) { assert(false); return 0; }
+int updateModelChannel(ModelChannel *) { assert(false); return 0; }
+
+int boundsOutsideView(const ApiVector3 &low, const ApiVector3 &high)
+{
+    if (low.x == -200) {
+        assert(high.x == 200 && low.y == -200 && high.y == 200);
+        ++hostChecks;
+        return 1;
+    }
+    if (low.y == 0) {
+        assert(high.y == 20);
+        ++localChecks;
+        return outside;
+    }
+    assert(low.y == 20 && high.y == 0);
+    return 0;
+}
+
+int SetPixelShader(unsigned shader) { assert(!shader); return 0; }
+int BeginVisibilityTest()
+{
+    assert(!states[ColorWriteEnable] && states[DepthEnable] && !states[DepthWriteEnable]);
+    ++queries;
+    return 0;
+}
+int DrawIndexedPrimitiveUP(unsigned type, unsigned minimum, unsigned count, unsigned primitives,
+                           const void *indices, unsigned format, const void *vertices, unsigned stride)
+{
+    assert(type == TriangleList && !minimum && !count && primitives == 12 && format == Index16);
+    assert(vertices && stride == 16);
+    for (int i = 0; i < 36; ++i)
+        assert(static_cast<const unsigned short *>(indices)[i] < 8);
+    return 0;
+}
+int EndVisibilityTest(unsigned index) { assert(index < 2); return 0; }
+int GetVisibilityTestResult(unsigned index, unsigned *pixels, void *time)
+{
+    assert(index < 2 && !time);
+    ++results;
+    *pixels = 0;
+    return queryReady ? 0 : 1;
 }
 
 static void drawTestEffect(int view, unsigned offset)
@@ -93,7 +166,8 @@ int SetViewport(const Viewport *vp)
 
 int SetTransform(TransformSlot slot, const Matrix4 *matrix)
 {
-    (slot == ViewSlot ? viewSlot : projectionSlot) = matrix;
+    if (slot != WorldSlot)
+        (slot == ViewSlot ? viewSlot : projectionSlot) = matrix;
     return 0;
 }
 
@@ -115,7 +189,7 @@ int SetRenderState(RenderState id, unsigned value) { states[id] = value; return 
 int GetStageState(unsigned, StageState id, unsigned *value) { *value = stages[id]; return 0; }
 int SetStageState(unsigned, StageState id, unsigned value) { stages[id] = value; return 0; }
 int SetTexture(unsigned, Texture *texture) { assert(!texture); return 0; }
-int SetVertexShader(unsigned format) { assert(format == ColorFormat); return 0; }
+int SetVertexShader(unsigned format) { assert(format == ColorFormat || format == WorldColorFormat); return 0; }
 int DrawPrimitiveUP(unsigned type, unsigned count, const void *vertices, unsigned stride)
 {
     assert(type == TriangleStrip && count == 2 && stride == 20 && states[StencilEnable]);
@@ -151,7 +225,14 @@ static void frame(int connected, int host, bool twoViews, const char *expected)
     assert(deferredStage.count == 10);
 
     ModelLighting legacy = {}, first = {}, second = {};
+    LegacyModel legacyMesh;
+    legacy.legacy = &legacyMesh;
+    legacy.motionFlags = NoMotion;
     legacy.drawType = 1;
+    Model actorMeshes[2];
+    first.instance = &actorMeshes[0];
+    second.instance = &actorMeshes[1];
+    second.instance->poolIndex = 1;
     legacy.highlighted = 1;
     first.drawType = second.drawType = 13;
     first.flags = 0x100;
@@ -176,12 +257,65 @@ static void frame(int connected, int host, bool twoViews, const char *expected)
     assert(stage.drawType == 11 && legacy.drawType == 1 && first.drawType == 13 && second.drawType == 13);
 }
 
+static void testVisibility()
+{
+    sessionHost = 1;
+    gameFlags = 0;
+    modelView = 0;
+    activeView = &primaryView;
+    drawCamera = primaryCamera;
+    setModelViewport(-1);
+    Model mesh;
+    ModelLighting actor = {};
+    actor.instance = &mesh;
+    actor.modelId = 54;
+    actor.ambient = {1, 1, 1, 127};
+    actor.flags = 0x58000;
+    actor.renderFlags = 0x800;
+    actor.textureSet = 2;
+    mesh.depth = 700;
+    hostChecks = localChecks = shadows = queries = results = 0;
+    calls.clear();
+    outside = true;
+    renderActorModel(&actor, 0);
+    assert(hostChecks == 1 && mesh.outsideHostView && localChecks == 1 && calls.empty());
+    currentStage = 26;
+    setModelFade(1024);
+    assert(modelFade == 256);
+    setModelFade(64);
+    renderActorModel(&actor, 0);
+    assert(hostChecks == 2 && localChecks == 1 && calls == "A0" && shadows == 1);
+    assert(actorLights.ambient.w == 0.75f && mesh.lit && mesh.blendMode == 1);
+    assert(mesh.useDetail && mesh.detailOverride && mesh.detail == 3 && mesh.textureSet == 2);
+    assert(queries == 1 && !results && mesh.queryPending && mesh.queryStarted);
+    renderActorModel(&actor, 0);
+    assert(results == 1 && queries == 1 && mesh.queryPending);
+    queryReady = true;
+    renderActorModel(&actor, 0);
+    // A zero visibility count is discarded, and another query is started.
+    assert(calls == "A0A0A0" && results == 2 && queries == 2);
+    assert(states[ColorWriteEnable] == WriteAllColors && states[ShadeMode] == Gouraud);
+    mesh.clothEnabled = 1;
+    renderActorModel(&actor, 0);
+    assert(calls == "A0A0A0" && !mesh.visible);
+    mesh.clothEnabled = 0;
+    actor.flags = 0x28000;
+    heldButtons[0] = WhiteButton;
+    renderActorModel(&actor, 0);
+    assert(calls == "A0A0A0I0" && !mesh.useDetail && mesh.blendMode == 2);
+    setModelFade(-1);
+    assert(!modelFade);
+}
+
 int main()
 {
     assert((unsigned long)drawTestEffect <= 0xffffffff);
+    for (int i = 0; i < 4; ++i)
+        identity.elements[i][i] = 1;
     initModelDrawList();
     frame(0, 0, false, "FB0S0CL0QZA0A0D0E0H");
     frame(0, 0, true, "FB0B1S0CS1CL0L1QZA0A1D0E0E1H");
     frame(1, 1, true, "FB0S0CL0QZA0D0E0H");
     frame(1, 0, true, "FB1S1CL1QZA1RD1E1H");
+    testVisibility();
 }

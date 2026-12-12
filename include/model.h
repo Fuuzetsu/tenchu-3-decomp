@@ -4,13 +4,17 @@
 #include "math_api.h"
 
 struct ModelMaterial {
-    unsigned unknown00, unknown04;
+    unsigned short firstIndex, primitiveCount;
+    unsigned firstVertex;
     int vertexCount;
-    unsigned char unknown0c, option;
+    unsigned char unknown0c;
+    signed char option;
     signed char splitKeys, hidden;
-    unsigned unknown10;
+    signed char cull;
+    unsigned char unknown11[3];
     signed char variant;
-    unsigned char unknown15[2];
+    unsigned char unknown15;
+    signed char strip;
     char name[16], texture[32];
     unsigned char unknown47;
     unsigned keys;
@@ -26,6 +30,10 @@ struct ModelGroup {
     GraphicsBuffer *buffers[30];
     struct Texture *textures[3][30];
     ModelMaterial materials[30];
+
+    void bind(void *device);
+    void draw(void *device, int level, int cull, int texture);
+    void drawMaterial(void *device, int index, int cull, int texture);
 };
 
 struct ModelBlend {
@@ -61,18 +69,19 @@ struct Model {
     unsigned char unknown04[12];
     ApiMatrix world;
     float depth;
-    unsigned char poolIndex;
-    unsigned char unknown55[5], unknown5a, unknown5b[3];
+    signed char poolIndex;
+    signed char unknown55, queryPending, visible, queryStarted, unknown59;
+    signed char drawEnabled, unknown5b[3];
     signed char specialPose;
-    signed char meshReady, unknown60, meshPhase, groupPhase, vertexPhase;
-    unsigned char unknown64, unknown65[2];
+    signed char meshReady, lit, meshPhase, groupPhase, vertexPhase;
+    signed char useDetail, detailOverride, detail;
     signed char groupCount;
     unsigned char unknown68[4];
     ApiVector3 minimum, maximum;
     float floorHeight;
     ModelGroup *groups;
     const char *path;
-    unsigned char unknown90[3];
+    signed char blendMode, unknown91, outsideHostView;
     signed char clothEnabled;
     signed char attachmentCount;
     unsigned char unknown95[3];
@@ -81,7 +90,7 @@ struct Model {
     Texture *textures[32];
     signed char textureCount;
     char textureFolders[3][16];
-    unsigned char unknown329;
+    signed char textureSet;
     signed char paletteCount;
     signed char paletteBase;
     unsigned char unknown32c[4];
@@ -144,6 +153,18 @@ struct Model {
     void setJointTranslation(int enabled, int joint);
 
     void drawJointAxes();
+    void queryBounds(const ApiVector3 *minimum, const ApiVector3 *maximum, int index);
+    void beginQuery();
+    int queryResult();
+    void updateDetail();
+    void setTextureSet(int set);
+    void enableDetail(signed char enabled);
+    void forceDetail(signed char level);
+    void drawShadowVolume();
+    void drawCamouflaged();
+    void drawMesh();
+    void setBlendMode(signed char mode);
+    void updateAttachments();
     void setMaterialOption(const char *name, unsigned char value);
     int hasChannel(const char *name, int variant, int key);
     int setChannel(const char *name, int from, int to, float weight, int unused);
@@ -155,7 +176,7 @@ struct ModelResource {
     unsigned char *animations;
     unsigned flags;
     int parts[4];
-    int unknown20[2], unknown28, unknown2c, unknown30, unknown34;
+    int detailParts[2], unknown28, unknown2c, unknown30, unknown34;
     int unknown38[9], unknown5c[9], unknown80[9], unknowna4[9];
     int unknownc8[2], unknownd0[2], unknownd8[7], unknownf4[7];
 };
@@ -183,6 +204,7 @@ void releaseModel(Model *model);
 void copyModelParts(Model *out, const Model *source);
 
 struct LegacyModel {
+    void draw();
     int close(int mode);
 };
 

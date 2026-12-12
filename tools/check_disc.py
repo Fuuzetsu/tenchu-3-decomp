@@ -363,6 +363,7 @@ def check_models(disc, sector, entries):
             indices=646384,
             animated=169,
             materials=752,
+            draws=9288,
             bones=2542,
             attachments=56,
             textures=268,
@@ -371,7 +372,7 @@ def check_models(disc, sector, entries):
     )
     print(
         f"{geometry['meshes']} meshes, {geometry['vertices']:,} vertices, "
-        f"{geometry['indices']:,} indices and {geometry['textures']} textures verified"
+        f"{geometry['indices']:,} indices, {geometry['textures']} textures and {geometry['draws']:,} test draws verified"
     )
 
     # Indices 0 and 1 are the bank tag and count. Each action triplet

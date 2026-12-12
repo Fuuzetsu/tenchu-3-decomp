@@ -40,6 +40,7 @@ struct ModelAttachment {
     void makeGrid(int cols, int rows, float dx, float dy);
     void init(void *graphicsDevice);
     void buildLinks();
+    void addWind(const ApiVector3 &wind);
     int load(void *device, const unsigned char *data);
 };
 

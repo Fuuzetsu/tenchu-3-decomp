@@ -4,9 +4,11 @@
 struct Texture;
 
 enum RenderState {
-    AlphaBlendEnable = 59, AlphaTestEnable = 60, SourceBlend = 62,
+    DepthFunction = 57, AlphaFunction = 58, AlphaBlendEnable = 59, AlphaTestEnable = 60,
+    AlphaReference = 61, SourceBlend = 62,
     DestinationBlend = 63, DepthWriteEnable = 64, ShadeMode = 66,
-    StencilFunction = 70, BlendOperation = 74, FogStart = 94, FogEnd = 95, LightingEnable = 102,
+    ColorWriteEnable = 67, StencilPass = 69, StencilFunction = 70, BlendOperation = 74,
+    FogEnable = 92, FogStart = 94, FogEnd = 95, LightingEnable = 102,
     ColorVertexEnable = 105, FogColor = 138,
     DepthEnable = 143, StencilEnable = 144, CullMode = 147
 };
@@ -18,7 +20,10 @@ enum StageState {
 };
 
 enum {
-    CompareLess = 0x201, Flat = 0x1d00, Gouraud = 0x1d01,
+    CompareLess = 0x201, CompareLessEqual = 0x203, CompareAlways = 0x207,
+    StencilKeep = 0x1e00, StencilIncrement = 0x1e02, StencilDecrement = 0x1e03,
+    WriteAllColors = 0x01010101, Index16 = 0x65, CullClockwise = 0x900,
+    Flat = 0x1d00, Gouraud = 0x1d01,
     BlendOne = 1, SourceAlpha = 0x302, InverseSourceAlpha = 0x303,
     Add = 0x8006, ReverseSubtract = 0x800b,
     Wrap = 1, Clamp = 3, LinearFilter = 2, Modulate = 4, Modulate2x = 5, Modulate4x = 6,
@@ -68,3 +73,18 @@ struct Viewport {
 };
 
 extern "C" int __stdcall SetViewport(const Viewport *viewport);
+
+extern "C" {
+int __stdcall SetPixelShader(unsigned shader);
+int __stdcall BeginVisibilityTest();
+int __stdcall EndVisibilityTest(unsigned index);
+int __stdcall GetVisibilityTestResult(unsigned index, unsigned *pixels, void *time);
+int __stdcall DrawIndexedPrimitiveUP(unsigned type, unsigned minimum, unsigned count, unsigned primitives,
+                                    const void *indices, unsigned format, const void *vertices, unsigned stride);
+int __stdcall DrawIndexedPrimitive(unsigned type, unsigned minimum, unsigned count,
+                                  unsigned startIndex, unsigned primitives);
+}
+extern "C" {
+int __stdcall SetStreamSource(unsigned stream, void *buffer, unsigned stride);
+int __stdcall SetIndices(void *buffer, unsigned base);
+}

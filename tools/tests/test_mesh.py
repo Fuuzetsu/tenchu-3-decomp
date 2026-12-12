@@ -12,6 +12,7 @@ def example():
         data.extend(pack("<11f4H", i, *range(10), 0, 1, 0xFFFF, 2))
     data.extend(pack("<I3HI", 3, 2, 0, 1, 1))
     material = bytearray(76)
+    material[2] = 1
     material[8] = 3
     material[14] = 1
     material[23:27] = b"Eyes"
@@ -40,6 +41,7 @@ class MeshTest(unittest.TestCase):
         self.assertEqual(result["vertices"], 9)
         self.assertEqual(result["animated"], 1)
         self.assertEqual(result["textures"], 2)
+        self.assertEqual(result["draws"], 24)
 
     def test_preflight(self):
         data = example()

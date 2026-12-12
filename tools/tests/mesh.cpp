@@ -107,6 +107,109 @@ static void emitBuffer(void *p)
     emit(buffer->bytes.data(), buffer->bytes.size());
 }
 
+// Set the view to identity and sample either side of each detail threshold.
+ApiMatrix modelViewTransform;
+ApiMatrix ApiMatrix::operator*(const ApiMatrix &view) const
+{
+    assert(view.rows[3].w == 1 && view.rows[3].z == 0);
+    return *this;
+}
+
+int GetTransform(TransformSlot slot, Matrix4 *matrix)
+{
+    assert(slot == ViewSlot);
+    *matrix = {};
+    for (int i = 0; i < 4; ++i)
+        matrix->elements[i][i] = 1;
+    return 0;
+}
+
+static ModelGroup *boundGroup;
+static int groupIndex, textureIndex, cullMode;
+static unsigned streamMask;
+
+int SetStreamSource(unsigned stream, void *buffer, unsigned stride)
+{
+    assert(stream <= 1 && stride == (stream ? sizeof(SkinVertex) : sizeof(MeshVertex)));
+    assert(buffer == (stream ? boundGroup->secondary : boundGroup->primary));
+    streamMask |= 1 << stream;
+    return 0;
+}
+
+int SetIndices(void *buffer, unsigned base)
+{
+    assert(buffer == boundGroup->indices && !base);
+    streamMask |= 4;
+    return 0;
+}
+
+int SetPixelShader(unsigned shader)
+{
+    assert(!shader);
+    streamMask |= 8;
+    return 0;
+}
+
+int SetTexture(unsigned stage, Texture *texture)
+{
+    assert(!stage);
+    textureIndex = texture ? texture - images : -1;
+    return 0;
+}
+
+int SetRenderState(RenderState state, unsigned value)
+{
+    assert(state == CullMode);
+    cullMode = value;
+    return 0;
+}
+
+int DrawIndexedPrimitive(unsigned type, unsigned first, unsigned count, unsigned start, unsigned primitives)
+{
+    assert(streamMask == 15 && cullMode >= 0 && textureIndex >= -1);
+    emitInt(groupIndex);
+    emitInt(type);
+    emitInt(first);
+    emitInt(count);
+    emitInt(start);
+    emitInt(primitives);
+    emitInt(cullMode);
+    emitInt(textureIndex);
+    textureIndex = cullMode = -2;
+    return 0;
+}
+
+static void drawVariants(Model &model)
+{
+    model.enableDetail(1);
+    static_cast<Matrix4 &>(model.world) = {};
+    for (int i = 0; i < 4; ++i)
+        model.world.elements[i][i] = 1;
+    for (int depth : {0, 999, 1000, 1799, 1800, 2499, 2500, 4000}) {
+        model.world.rows[3].z = depth;
+        model.updateDetail();
+        emitInt(model.detail);
+        for (int layer = 0; layer < 3; ++layer) {
+            model.setTextureSet(layer);
+            for (groupIndex = 0; groupIndex < model.groupCount; ++groupIndex) {
+                boundGroup = &model.groups[groupIndex];
+                streamMask = 0;
+                boundGroup->bind(model.device);
+                assert(streamMask == 15);
+                textureIndex = cullMode = -2;
+                boundGroup->draw(model.device, model.detail, -1, model.textureSet);
+            }
+        }
+    }
+    model.enableDetail(0);
+    model.forceDetail(3);
+    model.updateDetail();
+    assert(!model.detailOverride);
+    emitInt(model.detail);
+    model.updateDetail();
+    emitInt(model.detail);
+}
+
 int main(int argc, char **argv)
 {
     assert(argc == 2);
@@ -191,4 +294,5 @@ int main(int argc, char **argv)
         emit(images[i].data, images[i].bytes);
     }
     emitInt(meshOffset);
+    drawVariants(model);
 }

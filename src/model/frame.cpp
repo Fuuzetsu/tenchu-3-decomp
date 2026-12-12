@@ -4,6 +4,7 @@
 #include "linkage.h"
 #include "model.h"
 #include "model_frame.h"
+#include "model_render.h"
 #include "screen.h"
 #include "screen_capture.h"
 
@@ -376,4 +377,21 @@ void drawModelFrame()
     remoteEffectCount = 0;
     resetEffectQueue();
     updateHostFrame();
+}
+
+void setModelViewport(int view)
+{
+    Viewport vp;
+    if (view == -1) {
+        SET_VIEWPORT(vp, 0, 640);
+        EFFECT_TRANSFORMS(first);
+    }
+    if (view == 0) {
+        SET_VIEWPORT(vp, 0, 320);
+        MODEL_TRANSFORMS(first);
+    }
+    if (view == 1) {
+        SET_VIEWPORT(vp, 320, 320);
+        MODEL_TRANSFORMS(second);
+    }
 }

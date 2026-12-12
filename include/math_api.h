@@ -9,6 +9,10 @@ struct ApiVector3 {
     ApiVector3(float x, float y, float z);
     ApiVector3 operator+(const ApiVector3 &other) const;
     ApiVector3 operator-(const ApiVector3 &other) const;
+    ApiVector3 &operator+=(const ApiVector3 &other);
+    ApiVector3 &operator*=(float factor);
+    ApiVector3 &operator/=(float divisor);
+    ApiVector3 operator*(float factor) const;
     float x, y, z;
 };
 

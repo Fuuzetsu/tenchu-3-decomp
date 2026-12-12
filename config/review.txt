@@ -34,8 +34,11 @@
 00029dd0 0002a270 reviewed Media containers
 0002a5b0 0002a640 reviewed Settings and game audio
 000428a0 000428a0 reviewed Model frame and viewport passes
+00042900 00042900 library D3D indexed draw forwarding inline
+00042940 00042960 library D3D buffer binding inlines
 00043b30 00043b60 library D3D vertex and index buffer creation inlines
 00043bf0 00043c80 library D3D vertex and index buffer lock and unlock inlines
+00044080 00044080 library D3D pixel shader forwarding inline
 000448b0 000448b0 library D3DX in-place matrix product inline
 000448e0 00044900 reviewed Model instances and cloth
 00044960 00044a80 reviewed Model files and caches
@@ -46,14 +49,23 @@
 000462f0 000462f0 reviewed Model files and caches
 00046320 000466b0 reviewed Motion banks, pose updates and visibility
 00046920 00047050 reviewed Motion keys and bone evaluation
+000483b0 000483b0 reviewed Model lighting, detail and occlusion queries
+000486f0 000486f0 reviewed Model lighting, detail and occlusion queries
 00049ba0 00049bc0 reviewed Model instances and cloth
 00049ec0 00049ec0 reviewed Motion banks, pose updates and visibility
 0004a030 0004a1b0 reviewed Model resources and channel binding
 0004a2c0 0004a2c0 reviewed Motion banks, pose updates and visibility
+0004fb10 0004fb10 library D3D stdcall forwarding inline
+0004fb30 0004fc50 library D3DX three-vector arithmetic inlines
 0004fca0 0004fca0 reviewed Model files and caches
+0004fcc0 0004fd40 reviewed Model lighting, detail and occlusion queries
 0004fdd0 0004fdd0 reviewed Model instances and cloth
 0004feb0 0004feb0 library D3DX matrix product inline
 0004ff10 0004ff10 reviewed Motion banks, pose updates and visibility
+000505f0 000505f0 reviewed Model lighting, detail and occlusion queries
+00050850 000508a0 library D3D immediate draw and visibility forwarding inlines
+000508b0 000508f0 reviewed Model lighting, detail and occlusion queries
+00050940 00050940 library D3D visibility result forwarding inline
 00050960 00050b90 reviewed Motion banks, pose updates and visibility
 00050f50 00050f50 reviewed Motion keys and bone evaluation
 00050fd0 00050fd0 reviewed Model mesh and texture uploads
@@ -64,6 +76,7 @@
 00051250 00051250 reviewed Model mesh and texture uploads
 00051410 00051980 reviewed Model instances and cloth
 000522d0 000522d0 library D3DX three-vector subtraction inline
+00053d00 00053dc0 reviewed Model lighting, detail and occlusion queries
 00053f50 00053f50 reviewed Model instances and cloth
 00053f70 00054010 reviewed Motion banks, pose updates and visibility
 00054030 00054380 reviewed Motion keys and bone evaluation
@@ -77,8 +90,11 @@
 00054e00 00054e00 generated Implicit cloth vertex constructor
 00054e30 00054e30 reviewed Model instances and cloth
 00054eb0 00054eb0 generated Implicit pose bone constructor
+00054ee0 00054ee0 generated Implicit model lighting parameter constructor
 00054f10 00054f30 generated Cache member destruction and vtable reset
 00054f50 00054f50 generated Model pool member destruction
+000564e0 000564e0 reviewed Model lighting, detail and occlusion queries
+000569d0 000569d0 reviewed Model lighting, detail and occlusion queries
 00056ee0 00056ee0 reviewed Effect drawing and screen capture
 00057150 00057150 reviewed Camera playback
 00057260 00057260 reviewed Camera playback
@@ -238,6 +254,7 @@
 00237720 00237720 reviewed Legacy joints, stage effects and cloth wind
 00237a40 00237a40 reviewed Model draw submission
 00237df0 00237df0 reviewed Model instances and cloth
+00237ed0 00238040 reviewed Model lighting, detail and occlusion queries
 002383b0 002383b0 reviewed Model frame and viewport passes
 00238450 00238450 reviewed Model draw submission
 002384e0 002384e0 reviewed Model resources and channel binding
@@ -247,6 +264,7 @@
 002387e0 00239030 reviewed Model instances and cloth
 00239370 00239370 reviewed Model draw submission
 00239570 00239570 reviewed Legacy joints, stage effects and cloth wind
+002396e0 0023a180 reviewed Model lighting, detail and occlusion queries
 0023a1a0 0023a1a0 reviewed Model instances and cloth
 0023a300 0023a300 reviewed Model mesh and texture uploads
 0023ad20 0023ad20 reviewed Legacy joints, stage effects and cloth wind

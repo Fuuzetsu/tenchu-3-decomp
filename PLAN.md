@@ -516,3 +516,11 @@ paths for individual models and their lighting, materials and cloth.
 checks 265,874 code/table bytes, 101,170 data bytes, 19,695,621 BSS bytes
 and 320 bytes of exception code and metadata. Follow per-model draw
 selection, lighting, occlusion and the cloth simulation.
+
+## Model lighting, detail and occlusion queries
+
+985 reviewed game functions and 29 generated entries match. The build
+checks 271,868 code/table bytes, 101,277 data bytes, 19,696,005 BSS bytes
+and 320 bytes of exception code and metadata. The disc comparison now
+includes 9,288 test draws. Follow actor mesh passes, the shadow volume,
+and attachment simulation.

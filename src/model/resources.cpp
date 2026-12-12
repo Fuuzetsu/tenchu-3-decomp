@@ -20,7 +20,7 @@ void resetModelResources()
         for (j = 0; j < 4; ++j)
             modelResources[i].parts[j] = -1;
         for (j = 0; j < 2; ++j)
-            modelResources[i].unknown20[j] = -1;
+            modelResources[i].detailParts[j] = -1;
         modelResources[i].unknown28 = -1;
         modelResources[i].unknown2c = -1;
         for (j = 0; j < 9; ++j) {

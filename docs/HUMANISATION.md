@@ -1448,3 +1448,35 @@ symmetric horizontal limits. Tests cover phase changes, scheduler
 dispatch, pool limits, the radius boundary, delayed fire children,
 and the two-step release of all 32 model handles. The child renderers
 and moving object callbacks are outside this check.
+
+## Model lighting, detail and occlusion queries
+
+The actor renderer at 0x2396e0 blends ambient light, updates channels,
+and evaluates the bounds in Xbox coordinates. The host records a
+separate result for a box padded by 200. The local check extends the
+upper Y bound by 20 and is skipped on stage 26. Wind accumulates on
+attachments before the pause check. Draw flags choose additive or
+half-alpha blending and enable the material named Option.
+
+The 0xac-byte light records for legacy and actor meshes use distinct
+globals and the same generated constructor. Both paths divide the
+alpha channel by 127. A model fade can override it on actors. The
+legacy path switches the sign of the Y components of its world
+transform. An empty base check preserves VC7.1 register selection
+after the squared distance calculation.
+
+Non-player meshes submit a colorless box for a visibility query.
+The retail code polls the result into a local that is never used.
+The sample threshold applies to a different variable initialized to
+100. The frame test checks that an outstanding query prevents a new
+one, a completed zero result still allows drawing, and the model
+and viewport flags take precedence. The test stubs the GPU results.
+
+Detail 0 is the closest variant. Thresholds at depths 1000, 1800
+and 2500 request levels 1, 2 and 3. Selection stops at the first
+group with any acceptable variant. Of 251 groups on disc, 197 have
+level 0 only, 29 have 0, 2 and 3, 24 have 0 and 3, and one has all
+four. The mesh verifier independently predicts the selected levels
+and 9,288 indexed draw calls, including texture binding, culling,
+primitive type and ranges. The synthetic triangle tests the list
+path and sparse animation keys. All enabled disc materials use strips.

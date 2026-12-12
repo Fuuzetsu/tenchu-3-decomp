@@ -91,7 +91,7 @@ void initActorModel(ModelLighting *model, void *base, void *lighting)
     model->slowFrames = 0;
     model->requestedFrame = 0;
     model->submittedFrame = 0;
-    model->unknownDe = 0;
+    model->textureSet = 0;
     model->scale = 1.0f;
     setOrigin(&model->localMin);
     setOrigin(&model->localMax);

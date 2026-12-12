@@ -45,3 +45,4 @@ void drawStencilShade(void *device, unsigned color);
 void renderLegacyModel(ModelLighting *model, int mode);
 void renderActorModel(ModelLighting *model, int mode);
 void drawModelFrame();
+void drawActorMesh(ModelLighting *model, int mode, int option);

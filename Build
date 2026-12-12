@@ -37,7 +37,8 @@ case "${1:-}" in
         src/stage/{actor_status,fire_effect,weapon_effects,wind}.cpp -o .build/test-model
     .build/test-model
     "${host[@]}" -fno-pie -no-pie tools/tests/frame.cpp src/system/{controller,game_state}.cpp \
-        src/math/{copy,orientation,vector}.cpp src/model/{draw_list,frame,frame_nodes,resources}.cpp \
+        src/math/{copy,distance,orientation,vector}.cpp src/lighting/nearest.cpp \
+        src/model/{detail,draw_list,frame,frame_nodes,lighting,materials,occlusion,pool_init,render_actor,resources,submit}.cpp \
         src/draw/{effect_pass,effect_queue,effect_view,stencil}.cpp -o .build/test-frame
     .build/test-frame
     bash tools/tests/motion.sh

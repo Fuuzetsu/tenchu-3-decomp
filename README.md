@@ -90,6 +90,7 @@ each through both transfer paths. A separate comparison connects the
 stage, scene, player and track tables to the sound archives. In m.con,
 the host tests compare bone tracks and keys in all 69 motion banks and
 the geometry, joint hierarchy, clothing and texture uploads for all 82
-meshes with independent readers. Host tests
+meshes with independent readers. They replay detail selection at eight
+depths and compare 9,288 material draws across three texture sets. Host tests
 use GCC with in-memory substitutes for the pool and queue. No original
 assets are saved.

@@ -96,10 +96,11 @@ struct ModelLighting : ModelDrawNode {
     Vec4 origin, lightScale;
     struct ModelChannel *channels[4];
     void *unknownC0;
-    unsigned char unknownC4[0x10];
+    unsigned char unknownC4[0xc];
+    int detailPart;
     unsigned renderFlags;
     unsigned short modelId;
-    unsigned short attachmentMode, parentJoint, unknownDe;
+    unsigned short attachmentMode, parentJoint, textureSet;
     Vec4 localMin, localMax, worldMin, worldMax;
     Matrix4 transform;
     union {

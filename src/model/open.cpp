@@ -21,13 +21,13 @@ int Model::open(void *graphicsDevice, const char *filename)
     GlobalMemoryStatus(&status);
     device = graphicsDevice;
     paletteBase = 18;
-    unknown5a = 1;
+    drawEnabled = 1;
     loop = 1;
     blendEnabled = 1;
     speed = 0.5f;
     baseSpeed = 0.5f;
     blendFrames = 1;
-    unknown64 = 1;
+    useDetail = 1;
     apiIdentity(&world);
     initRenderer();
     if (!meshCache.load(filename, this))

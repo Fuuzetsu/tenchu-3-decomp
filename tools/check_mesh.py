@@ -82,6 +82,10 @@ class MeshReader:
         result.extend(streams)
         for material in materials:
             self.require(material[20] <= 31, "variant")
+            first, primitives, base, size = unpack_from("<HHII", material)
+            self.require(material[22] in (0, 1), "primitive type")
+            used = primitives + 2 if material[22] else primitives * 3
+            self.require(first + used <= n and base + size <= vertices, "draw range")
             if mask:
                 material[13] = 1
             if material[15] or self.string(material[23:39]) == b"Cloth":
@@ -149,6 +153,46 @@ class MeshReader:
             out.extend(data)
         return out, names
 
+    def draws(self, groups, names):
+        def choose(request):
+            for _, materials in groups:
+                levels = [m[20] for m in materials if m[20] <= request]
+                if levels:
+                    return max(levels)
+            return request
+
+        out = bytearray()
+        # The host samples 0, 999, 1000, 1799, 1800, 2499, 2500 and 4000.
+        for request in (0, 0, 1, 1, 2, 2, 3, 3):
+            selected = choose(request)
+            out.extend(pack("<i", selected))
+            for folder in (b"", b"tex1\\", b"tex2\\"):
+                for group, (_, materials) in enumerate(groups):
+                    for m in materials:
+                        first, primitives, base, size = unpack_from("<HHII", m)
+                        if not (m[20] == selected and m[13] and primitives and size):
+                            continue
+                        key = folder + self.string(m[39:71]).lower() + b".dds"
+                        texture = names.index(key) if key in names else -1
+                        cull = {0: 0, 2: 0x900}.get(m[16], 0x901)
+                        out.extend(
+                            pack(
+                                "<8i",
+                                group,
+                                5 + m[22],
+                                base,
+                                size,
+                                first,
+                                primitives,
+                                cull,
+                                texture,
+                            )
+                        )
+                        self.counts["draws"] += 1
+        # An explicit override is consumed once, even with automatic detail disabled.
+        out.extend(pack("<2i", choose(3), 0))
+        return out
+
     def check(self):
         count = self.count("groups", 1, 5)
         groups = [self.group() for _ in range(count)]
@@ -170,6 +214,7 @@ class MeshReader:
         expected.extend(cloth)
         expected.extend(textures)
         expected.extend(pack("<I", self.pos))
+        expected.extend(self.draws(groups, names))
         actual = subprocess.check_output(
             [".build/test-mesh", str(len(self.data))], input=self.data, timeout=20
         )
