@@ -554,3 +554,10 @@ checks 297,709 code/table bytes, 114,889 data bytes, 20,656,315 BSS bytes
 and 380 bytes of exception code and metadata. The legacy disc comparison
 covers all 562 nonempty meshes. Follow the remaining model helpers and
 the stage geometry, drawing and deferred passes.
+
+## Stage visibility and motion samples
+
+1,045 reviewed game functions and 44 generated entries match. The build
+checks 300,167 code/table bytes, 114,897 data bytes, 20,656,315 BSS bytes
+and 380 bytes of exception code and metadata. Trace the stage geometry
+archive, its upload phases and the immediate and deferred stage passes.

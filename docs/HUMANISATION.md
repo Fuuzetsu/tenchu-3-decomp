@@ -1597,3 +1597,20 @@ supply 729 materials. One has no draw and 19 use the weap01 texture,
 which adds the detail image at slot 265 when highlighting is active.
 The host replays 1,456 material draws across both highlight settings
 and checks shader selection and the constant at slot 17 separately.
+
+## Stage visibility and motion samples
+
+The stage box check accepts everything on stage 26 or in game mode 6.
+It projects all eight corners, divides X and Y by the absolute W and
+rejects boxes entirely behind the view. Its far limit is 5,000 on stage
+30, 8,000 on stage 6 and 12,000 elsewhere. The host tests the three
+limits and the next unit beyond each, both bypasses and the difference
+from actor culling near the camera.
+
+The motion position helper subtracts two from the clip number, samples
+joint 1 at half the frame index and flips Y. The actor wrapper returns
+one even when the helper leaves the output untouched. On disc, both
+frames of every stored key on this track agree with the decoded bank
+and a frame beyond the clip length leaves the output unchanged.
+The parent attachment uses the translation of the bind matrix. The
+rotation override composes X, Y and Z before packing the adjustment.

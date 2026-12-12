@@ -57,6 +57,7 @@ struct ApiQuaternion {
 };
 
 extern "C" {
+ApiQuaternion *__stdcall apiRotationFromMatrix(ApiQuaternion *out, const ApiMatrix *matrix);
 ApiQuaternion *__stdcall apiSlerp(ApiQuaternion *out, const ApiQuaternion *from,
                                   const ApiQuaternion *to, float weight);
 ApiQuaternion *__stdcall apiMultiplyRotation(ApiQuaternion *out, const ApiQuaternion *first,

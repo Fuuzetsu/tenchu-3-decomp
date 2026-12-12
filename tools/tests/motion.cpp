@@ -12,6 +12,7 @@
 #include <cstring>
 #include <vector>
 
+short currentStage;
 unsigned displayFlags;
 static int evaluations, floorTests, wallTests, floorResponse = 2, cuts, dust, roll;
 static bool hitWall;
@@ -128,6 +129,46 @@ ApiVector3 *apiInterpolate3(ApiVector3 *out, const ApiVector3 *a, const ApiVecto
     return out;
 }
 
+ApiMatrix *apiRotateZ(ApiMatrix *out, float angle)
+{
+    applyRotationZ(out, &identity, angle);
+    return out;
+}
+
+ApiQuaternion *apiRotationFromMatrix(ApiQuaternion *out, const ApiMatrix *matrix)
+{
+    Matrix4 x, xy, expected;
+    applyRotationX(&x, &identity, 0.25f);
+    applyRotationY(&xy, &x, 0.5f);
+    applyRotationZ(&expected, &xy, 1.0f);
+    for (int i = 0; i < 4; ++i)
+        for (int j = 0; j < 4; ++j)
+            assert(std::fabs(matrix->elements[i][j] - expected.elements[i][j]) < 1e-5f);
+    return apiIdentityRotation(out);
+}
+
+static void checkStageBounds()
+{
+    for (short stage : {0, 6, 30}) {
+        currentStage = stage;
+        float limit = stage == 30 ? 5000 : stage == 6 ? 8000 : 12000;
+        projection.elements[3][3] = limit;
+        assert(!stageBoundsOutsideView({0, 0, 1}, {1, 1, 2}));
+        projection.elements[3][3] = limit + 1;
+        assert(stageBoundsOutsideView({0, 0, 1}, {1, 1, 2}));
+    }
+    projection.elements[3][3] = -100;
+    assert(stageBoundsOutsideView({0, 0, 1}, {1, 1, 2}));
+    currentStage = 26;
+    assert(!stageBoundsOutsideView({0, 0, 1}, {1, 1, 2}));
+    currentStage = 0;
+    gameMode = 6;
+    assert(!stageBoundsOutsideView({0, 0, 1}, {1, 1, 2}));
+    gameMode = 0;
+    projection = identity;
+    assert(stageBoundsOutsideView({-300, 200, 0}, {-250, 201, 1}));
+}
+
 static void checkBounds()
 {
     projection.elements[3][3] = 200;
@@ -206,7 +247,14 @@ static void checkPlayback()
         ApiQuaternion q;
         packRotation(&track.rotation, apiIdentityRotation(&q));
     }
+    mesh.rotateJoint(0.25f, 0.5f, 1.0f, 2);
+    assert(mesh.bones[2].adjustment.w == 30000);
     skeleton[2].parent = 1;
+    ModelBone attached[3];
+    attached[1].transform = mesh.bones[1].transform;
+    attachBonePosition(attached, skeleton, 2);
+    auto &p = attached[2].transform.rows[3];
+    assert(p.x == 3 && p.y == 6 && p.z == 6);
     skeleton[2].paletteIndex = 0;
     static_cast<Matrix4 &>(skeleton[2].inverseBind) = identity;
     ModelLighting model = {};
@@ -397,6 +445,18 @@ static void readBank(unsigned size)
                 ApiVector3 position;
                 MotionKey copy = {};
                 unpackPosition(&position, &p[k]);
+                if (joint == 1) {
+                    Vec4 sampled = {};
+                    int frame = 2*k;
+                    assert(actorMotionPosition(&sampled, 92, nullptr, i + 2, frame));
+                    assert(sampled.x == position.x && sampled.y == -position.y &&
+                           sampled.z == position.z && sampled.w == 1);
+                    Vec4 odd = {};
+                    sampleMotionPosition(&odd, 92, i + 2, frame + 1);
+                    assert(!std::memcmp(&sampled, &odd, sizeof(odd)));
+                    sampleMotionPosition(&sampled, 92, i + 2, frames + 1);
+                    assert(!std::memcmp(&sampled, &odd, sizeof(odd)));
+                }
                 packPosition(&copy, &position);
                 assert(copy.x == p[k].x && copy.y == p[k].y && copy.z == p[k].z);
             }
@@ -420,6 +480,7 @@ int main(int argc, char **argv)
         readBank(size);
         return 0;
     }
+    checkStageBounds();
     checkBounds();
     checkFloor();
     checkSkeleton();

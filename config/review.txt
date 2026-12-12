@@ -40,6 +40,7 @@
 00043b90 00043b90 reviewed Legacy model cache and rendering
 00043bf0 00043c80 library D3D vertex and index buffer lock and unlock inlines
 00044080 00044080 library D3D pixel shader forwarding inline
+000440a0 000440a0 reviewed Stage visibility and motion samples
 000448b0 000448b0 library D3DX in-place matrix product inline
 000448e0 00044900 reviewed Model instances and cloth
 00044960 00044a80 reviewed Model files and caches
@@ -60,8 +61,10 @@
 00049ba0 00049bc0 reviewed Model instances and cloth
 00049cf0 00049cf0 reviewed Actor mesh and shadow passes
 00049ec0 00049ec0 reviewed Motion banks, pose updates and visibility
+00049f80 00049f80 reviewed Stage visibility and motion samples
 0004a030 0004a1b0 reviewed Model resources and channel binding
 0004a2c0 0004a2c0 reviewed Motion banks, pose updates and visibility
+0004a4c0 0004a4c0 reviewed Stage visibility and motion samples
 0004fb10 0004fb10 library D3D stdcall forwarding inline
 0004fb30 0004fc50 library D3DX three-vector arithmetic inlines
 0004fca0 0004fca0 reviewed Model files and caches
@@ -76,6 +79,7 @@
 00050960 00050b90 reviewed Motion banks, pose updates and visibility
 00050f50 00050f50 reviewed Motion keys and bone evaluation
 00050fd0 00050fd0 reviewed Model mesh and texture uploads
+00051030 00051030 reviewed Stage visibility and motion samples
 000510f0 000510f0 library D3DX three-vector lerp inline
 00051130 00051130 library D3DX quaternion identity inline
 00051180 00051180 reviewed Model mesh and texture uploads
@@ -292,6 +296,7 @@
 0023a300 0023a300 reviewed Model mesh and texture uploads
 0023ad20 0023ad20 reviewed Legacy joints, stage effects and cloth wind
 0023b5e0 0023b8f0 reviewed Motion banks, pose updates and visibility
+0023bb50 0023bb50 reviewed Stage visibility and motion samples
 0023bb80 0023c480 reviewed Motion banks, pose updates and visibility
 0023c620 0023caa0 reviewed Detached joints and floor collision
 0023cfd0 0023d400 reviewed Motion banks, pose updates and visibility

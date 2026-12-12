@@ -151,6 +151,7 @@ struct Model {
     void setSpecialPose(int enabled);
     void setJointBlend(int enabled, int joint);
     void setJointTranslation(int enabled, int joint);
+    void rotateJoint(float x, float y, float z, int joint);
 
     void drawJointAxes();
     void queryBounds(const ApiVector3 *minimum, const ApiVector3 *maximum, int index);
