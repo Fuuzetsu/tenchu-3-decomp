@@ -89,3 +89,8 @@ int __stdcall SetStreamSource(unsigned stream, void *buffer, unsigned stride);
 int __stdcall SetIndices(void *buffer, unsigned base);
 }
 extern "C" int __stdcall SetVertexShaderConstant(int first, const void *values, unsigned count);
+
+struct SurfaceDescription {
+    unsigned format, type, usage, size, multisample, width, height;
+};
+extern "C" int __stdcall GetLevelDesc(Texture *texture, unsigned level, SurfaceDescription *description);

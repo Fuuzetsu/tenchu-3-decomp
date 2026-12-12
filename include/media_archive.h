@@ -25,6 +25,7 @@ struct MediaDirectory {
 struct ArchiveIndex : MediaDirectory {
     ArchiveIndex();
     ~ArchiveIndex();
+    int pollRead(const char *name, void **output);
     int loadIndex(const char *path, BlockPool *memory);
 };
 

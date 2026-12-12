@@ -66,6 +66,8 @@ void drawStageBackground(int id)
     assert(id == ((split || sessionConnected) ? (viewSlot == &firstViewMatrix ? 1 : 2) : 0));
 }
 
+StageMesh::StageMesh() : loaded(0) {}
+StageMesh::~StageMesh() {}
 void StageMesh::draw() { recordModel('S'); }
 
 void StageMesh::drawDeferred(unsigned group, unsigned part)

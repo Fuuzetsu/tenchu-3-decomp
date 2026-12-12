@@ -33,14 +33,21 @@
 00029be0 00029d50 reviewed Resource memory
 00029dd0 0002a270 reviewed Media containers
 0002a5b0 0002a640 reviewed Settings and game audio
+00041c00 00041c00 reviewed Stage geometry and batched uploads
+00041c40 00041c40 generated Implicit stage part constructor
+00041c70 00041e00 reviewed Stage geometry and batched uploads
 000428a0 000428a0 reviewed Model frame and viewport passes
 00042900 00042900 library D3D indexed draw forwarding inline
 00042940 00042960 library D3D buffer binding inlines
+000433b0 000433b0 reviewed Stage geometry and batched uploads
 00043b30 00043b60 library D3D vertex and index buffer creation inlines
 00043b90 00043b90 reviewed Legacy model cache and rendering
+00043bd0 00043bd0 library D3D texture level description forwarding inline
 00043bf0 00043c80 library D3D vertex and index buffer lock and unlock inlines
+00043c90 00043fd0 reviewed Stage geometry and batched uploads
 00044080 00044080 library D3D pixel shader forwarding inline
 000440a0 000440a0 reviewed Stage visibility and motion samples
+000447d0 000447d0 library D3DX matrix constructor with sixteen components
 000448b0 000448b0 library D3DX in-place matrix product inline
 000448e0 00044900 reviewed Model instances and cloth
 00044960 00044a80 reviewed Model files and caches

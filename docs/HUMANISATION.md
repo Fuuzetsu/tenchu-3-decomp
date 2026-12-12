@@ -1614,3 +1614,32 @@ frames of every stored key on this track agree with the decoded bank
 and a frame beyond the clip length leaves the output unchanged.
 The parent attachment uses the translation of the bind matrix. The
 rotation override composes X, Y and Z before packing the adjustment.
+
+## Stage geometry and batched uploads
+
+StageMesh opens a texture group first, then reads numbered BGM files
+from g.con. The first supplies the animated texture name and the last
+group number, inclusive. Each poll copies up to 8,192 vertices, followed
+by separate calls for indices, parts and textures. The upload offset,
+phases, archive handle and path are shared. The reader assumes the same
+name during a pending operation. Its missing-file path clears only a
+local copy of the output parameter. The loader releases the source after
+each upload and closes the texture group before releasing the buffers.
+
+Group starts are spaced 300 entries apart in each of three flat arrays.
+The last group of ST06/st06_a09_a10 has 425 entries, fitting in the
+remaining space. Of the 9,372 parts, 1,434 have no indices. The others
+are triangle strips. The part's texture field can point at an earlier
+slot or be negative. Upload still looks up each part's name in order.
+The array address test is redundant. For parts
+named 0kusa_anim, zsusuki or yajirusi, the lookup uses the animated
+name. With NONE in the header that branch would leave the filename
+untouched. None of the 28 substitutions uses NONE.
+
+The independent disc reader validates every strip against its vertex
+range, all bounding boxes and the capacity of each group. A second
+reader runs the recovered open, poll, upload and close code with delayed
+completions and simulated graphics resources. It compares every buffer,
+part and requested texture name, all 509 batch sizes through the lock
+counts and buffer extents, the poll count and release order for all 121
+meshes in 161 files.

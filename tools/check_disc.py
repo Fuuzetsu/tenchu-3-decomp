@@ -7,6 +7,7 @@ import re
 from struct import pack, unpack_from
 import subprocess
 
+from check_geometry import check_geometry
 from check_mesh import MeshReader
 from check_legacy import check_meshes
 from extract import SECTOR, entries, extract, read_at
@@ -279,6 +280,14 @@ def media_archive(disc, name, harness):
         result[end:] == xor_words(sample, len(sample)),
         f"Entry mismatch for {names[index]}",
     )
+    if name == "g":
+
+        def stage_entries():
+            for path, offset, length in zip(names, offsets, lengths):
+                data = read_at(disc.stream, sector + offset // SECTOR, length)
+                yield path, offset, data, xor_words(data, length)
+
+        check_geometry(raw, stage_entries())
     if name == "i":
         check_legacy(disc, sector, dict(zip(names, zip(offsets, lengths))))
     if name == "m":
