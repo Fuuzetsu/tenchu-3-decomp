@@ -319,3 +319,10 @@ at 0x294a10 and the character presets referenced from 0x4d8c54.
 checks 109,330 code/table bytes, 85,788 data bytes and 17,072,942 BSS bytes.
 The mode changes and reset path match, along with the two-player view
 boxes. Continue into the fixed camera regions at 0x293ea0 and 0x4d9228.
+
+## Fixed cameras and region transitions
+
+547 reviewed game functions and four generated entries match. The build
+checks 114,052 code/table bytes, 87,416 data bytes and 17,072,944 BSS bytes.
+The play camera dispatch and the five stages with region data match.
+Continue with camera modes 9, 16 and 17 and their local pose transforms.

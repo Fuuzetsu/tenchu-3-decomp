@@ -803,3 +803,23 @@ A negative player number tests both sets even when only one was populated.
 The host check exercises the boundary with opposing unit directions and
 the offset selection for all three characters. Eight functions match in
 this group. The meanings of the two rates in each mode remain tentative.
+
+## Fixed cameras and region transitions
+
+Six functions match. The player update takes the actor's remapped held
+and pressed buttons and the player's raw stick packet. Modes 49 and 50
+leave the view to the sequence task. Mode 48 converts the camera into
+its previous anchor space before resetting the anchor. A temporary
+override can keep view type 4 active while skipping its region update.
+Leaving it normally reinitializes the held mode with the region heading.
+
+The 31 stage slots reference nine distinct zones and 13 region records.
+Stages 0, 16 and 28 share a table. Stage 3 has three views and stage 26
+has two rails followed by a fixed view. When regions overlap the first
+inclusive XZ match wins. A miss records -1 but leaves the loop index
+one past the final entry for the subsequent access. The fourth vector
+components encode angles, distance and motion rate. The camera can cut
+on entry, reset or a change over 120 degrees. Subject tracking also
+changes the height of the caller's vector. Host tests cover that side
+effect, the rail endpoint, distance limits, a shared boundary on stage
+26, and pose selection across the three character tables.

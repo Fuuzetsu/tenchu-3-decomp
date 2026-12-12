@@ -28,7 +28,7 @@ void changeCameraMode(int player, int mode, int param, const Vec4 *subject,
     if (playCam->mode == EventCamera)
         return;
     playCam->modeParam = param;
-    if (mode == 48 && !reset) {
+    if (mode == RebaseCamera && !reset) {
         playCam->previousMode = playCam->mode;
         playCam->mode = mode;
         return;
@@ -50,8 +50,8 @@ void changeCameraMode(int player, int mode, int param, const Vec4 *subject,
     playCam->heading = heading;
     selectCameraOffset(playCam, mode);
     if (!table->modes[playCam->previousMode].transition || reset) {
-        if (playCam->unknown218 < 4) {
-            if (playCam->mode == 9 || playCam->mode == 16) {
+        if (playCam->viewType < 4) {
+            if (playCam->mode == SwayCamera || playCam->mode == TremorCamera) {
                 resetCameraController(playCam, &playCam->subject, playCam->heading, 1);
             } else {
                 resetCameraController(playCam, &playCam->subject, playCam->heading, 0);
@@ -61,7 +61,7 @@ void changeCameraMode(int player, int mode, int param, const Vec4 *subject,
     }
     switch (playCam->mode) {
     case 36:
-        if (!(playCam->flags & 0x2000))
+        if (!(playCam->buttons & WhiteButton))
             playCam->eyeAngles.x = -0.27925268f;
         break;
     }
@@ -147,14 +147,14 @@ void createCameraController(int player, const Vec4 *position, float heading, int
     }
     setOrigin(&playOrigin);
     initBody(current, &playOrigin, &playOrigin, 1.0f, -1.0f, 10);
-    current->unknown218 = 0;
+    current->viewType = 0;
     current->state = 0;
     setCameraTransition(current, -2);
     current->camera->focalLength = 800.0f;
     current->character = (short)character;
-    current->flags = 0;
-    current->unknown22c = 0;
-    current->unknown230 = 0;
+    current->buttons = 0;
+    current->pressed = 0;
+    current->sticks.all = 0;
     current->unknown23a = 0;
     current->unknown238 = 0;
     current->transitionFrame = 0;

@@ -25,7 +25,11 @@ struct Actor : CollisionBody {
     unsigned flags, stateFlags;
     int unknown324, action, unknown32c;
     ActorType *type;
-    unsigned char unknown334[0x50];
+    int unknown334;
+    unsigned buttons, recentButtons, pressedButtons, unknown344;
+    unsigned stickAxes;
+    short stickSpeed;
+    unsigned char unknown34e[0x36];
     short effectTimer, effectDelay, timer388, appearanceTimer, fadeTimer, surfaceTimer;
     unsigned char surface, unknown391;
     unsigned char statusFlags;

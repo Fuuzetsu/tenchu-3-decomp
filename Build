@@ -17,8 +17,8 @@ case "${1:-}" in
     "${host[@]}" tools/tests/text.cpp src/math/projection.cpp \
         src/draw/{debug_text,text,color}.cpp -o .build/test-text
     .build/test-text
-    "${host[@]}" tools/tests/camera.cpp src/math/{copy,vector}.cpp \
-        src/camera/{player,presets,visibility}.cpp -o .build/test-camera
+    "${host[@]}" tools/tests/camera.cpp src/math/{angles,copy,distance,products,vector}.cpp \
+        src/camera/{motion,player,presets,regions,tracking,visibility,zones}.cpp -o .build/test-camera
     .build/test-camera
     ruff check tools
     ruff format --check tools

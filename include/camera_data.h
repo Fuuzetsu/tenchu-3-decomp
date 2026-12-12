@@ -92,3 +92,25 @@ void releaseEventCameras();
 void clearCameraData();
 void releaseCameraData();
 int loadCameraData();
+
+// The W components hold field of view, heading, eye distance and motion rate.
+// Each rail has a second eye and target for interpolating the camera pose.
+struct CameraRegion {
+    Vec4 min, max;
+    Vec4 eye, target;
+    Vec4 endEye, endTarget;
+    unsigned char motion;
+};
+
+struct CameraZone {
+    CameraRegion *regions;
+    unsigned char count;
+};
+
+struct StageCameras {
+    CameraZone *zones;
+    int count;
+};
+
+extern StageCameras stageCameras[31];
+extern unsigned short cameraZone;

@@ -2,9 +2,14 @@
 
 #include "view.h"
 #include "collision.h"
+#include "input.h"
 
 enum CameraMode {
     FollowCamera = 0,
+    SwayCamera = 9,
+    TremorCamera = 16,
+    DescentCamera = 17,
+    RebaseCamera = 48,
     ShotCamera = 49,
     EventCamera = 50
 };
@@ -56,16 +61,19 @@ struct CameraController : CollisionBody {
     float previousHeading;
     Vec4 previousSubject;
     float unknown208;
-    int mode, previousMode, modeParam, unknown218;
+    int mode, previousMode, modeParam, viewType;
     short state;
     unsigned char unknown21e[4];
     unsigned char unknown222, stateOverride;
     float unknown224;
-    unsigned flags, unknown22c, unknown230;
+    unsigned buttons, pressed;
+    StickAxes sticks;
     short character, unknown236, unknown238, unknown23a;
     short transitionFrame, modeFrame, unknown240;
     unsigned char unknown242, player;
-    unsigned char unknown244[6], unknown24a, unknown24b;
+    float regionHeading;
+    signed char regionIndex;
+    unsigned char regionChanged, unknown24a, unknown24b;
     signed char shakeType, shakeIndex;
     unsigned char shakePhase, shakeCounter;
     short shakeFrame, unknown252;
@@ -136,3 +144,16 @@ void transformCameraPose(CameraController *control, float heading, Vec4 *eye, Ve
 void clearViewBoxes();
 int buildViewBoxes(float distance, int count);
 int viewBoxIndex(int player, const Vec4 *point);
+
+void shakePlayerView(int player);
+int cameraRegionChanged(int player);
+int updateSpecialCamera(CameraController *control);
+void updateRegionCamera(CameraController *control, Vec4 *subject, float heading, int reset);
+
+enum { RegionView = 4 };
+void updatePlayerCamera(int player, Vec4 *subject, float heading, int viewType);
+void selectCameraPose(CameraController *control, int index);
+void updateSwayCamera(CameraController *control, const Vec4 *subject, float heading);
+void updateTremorCamera(CameraController *control, const Vec4 *subject, float heading);
+void updateDescentCamera(CameraController *control, const Vec4 *subject, float heading);
+void updateFollowCamera(CameraController *control);
