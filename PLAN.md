@@ -568,3 +568,10 @@ archive, its upload phases and the immediate and deferred stage passes.
 checks 303,664 code/table bytes, 114,955 data bytes, 20,657,010 BSS bytes
 and 380 bytes of exception code and metadata. All 161 geometry entries
 in g.con pass. Follow the immediate and deferred stage draw callbacks.
+
+## Immediate and deferred stage rendering
+
+1,056 reviewed game functions and 47 generated entries match. The build
+checks 308,908 code/table bytes, 114,991 data bytes, 20,657,532 BSS bytes
+and 632 bytes of exception code and metadata. Recover the model vertex
+shader programs and the game-side shader creation routine.

@@ -10,4 +10,4 @@ g++ -O2 -std=c++17 -fno-strict-aliasing -fno-builtin -ffunction-sections -Wl,--g
     src/draw/{instance,queue,texture_cache,textures}.cpp src/system/media_index.cpp -o .build/test-legacy
 g++ -O2 -std=c++17 -fno-strict-aliasing -fno-builtin -ffunction-sections -Wl,--gc-sections \
     -Iinclude -D__stdcall= '-D__declspec(x)=' tools/tests/geometry.cpp \
-    src/model/{stage_archive,stage_geometry,stage_mesh}.cpp src/system/media_index.cpp -o .build/test-geometry
+    src/model/{frame_nodes,stage_archive,stage_draw,stage_geometry,stage_mesh}.cpp src/system/media_index.cpp -o .build/test-geometry

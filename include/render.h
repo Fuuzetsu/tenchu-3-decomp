@@ -20,7 +20,7 @@ enum StageState {
 };
 
 enum {
-    CompareLess = 0x201, CompareLessEqual = 0x203, CompareAlways = 0x207,
+    CompareLess = 0x201, CompareLessEqual = 0x203, CompareGreaterEqual = 0x206, CompareAlways = 0x207,
     StencilKeep = 0x1e00, StencilIncrement = 0x1e02, StencilDecrement = 0x1e03,
     WriteAllColors = 0x01010101, Index16 = 0x65, CullClockwise = 0x900,
     Flat = 0x1d00, Gouraud = 0x1d01,

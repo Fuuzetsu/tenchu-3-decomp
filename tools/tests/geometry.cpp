@@ -3,6 +3,7 @@
 #include "model_frame.h"
 #include "model_mesh.h"
 #include "resource.h"
+#include "screen.h"
 #include "texture_cache.h"
 #include <cassert>
 #include <cstdio>
@@ -157,6 +158,153 @@ static void emit(const void *data, unsigned length)
     assert(std::fwrite(data, 1, length, stdout) == length);
 }
 
+short currentStage;
+unsigned gameFlags, screenEffects;
+static unsigned states[148], stageStates[22];
+static unsigned streamGroup, transforms, boundsTests, pass;
+static bool reject, probe;
+static Texture *bound, *expectedWall;
+static float u, v;
+
+ApiMatrix::ApiMatrix(float a, float b, float c, float d, float e, float f, float g, float h,
+                     float i, float j, float k, float l, float m, float n, float o, float p)
+{
+    assert(a == 1 && f == 1 && k == 1 && p == 1);
+    assert(!b && !c && !d && !e && !g && !h && !i && !j && !l && !m && !n && !o);
+    std::memset(this, 0, sizeof(*this));
+    for (int t = 0; t < 4; ++t)
+        elements[t][t] = 1;
+}
+ApiVector3::ApiVector3(float x, float y, float z) : x(x), y(y), z(z) {}
+
+int SetRenderState(RenderState key, unsigned value)
+{
+    if (key == FogEnable && value)
+        assert(!(screenEffects & FogOverride));
+    states[key] = value;
+    return 0;
+}
+
+int SetStageState(unsigned stage, StageState key, unsigned value)
+{
+    assert(stage == 0);
+    stageStates[key] = value;
+    return 0;
+}
+
+int SetTransform(TransformSlot slot, const Matrix4 *matrix)
+{
+    if (slot == WorldSlot) {
+        assert(matrix->elements[3][3] == 1);
+        ++transforms;
+    } else {
+        assert(slot == TextureSlot0 && stageStates[TextureTransformFlags] == 2);
+        u = matrix->elements[2][0];
+        v = matrix->elements[2][1];
+    }
+    return 0;
+}
+int SetVertexShader(unsigned format)
+{
+    assert(format == WorldTextureFormat);
+    return 0;
+}
+int SetStreamSource(unsigned stream, void *buffer, unsigned stride)
+{
+    assert(!stream && stride == 24);
+    streamGroup = (static_cast<Buffer *>(buffer) - buffers) / 2;
+    assert(streamGroup < reads && buffer == &buffers[2 * streamGroup]);
+    return 0;
+}
+int SetIndices(void *buffer, unsigned base)
+{
+    assert(!base && buffer == &buffers[2 * streamGroup + 1]);
+    return 0;
+}
+int SetTexture(unsigned stage, Texture *texture)
+{
+    assert(!stage && texture);
+    if (expectedWall) {
+        assert(texture == expectedWall);
+        expectedWall = nullptr;
+    }
+    bound = texture;
+    return 0;
+}
+
+int stageBoundsOutsideView(const ApiVector3 &lo, const ApiVector3 &hi)
+{
+    assert(lo.x <= hi.x && lo.y <= hi.y && lo.z <= hi.z);
+    ++boundsTests;
+    return reject;
+}
+
+int DrawIndexedPrimitive(unsigned type, unsigned first, unsigned count, unsigned start, unsigned primitives)
+{
+    assert(!reject && type == TriangleStrip && bound && states[FogEnable]);
+    assert(states[AlphaTestEnable] && states[AlphaFunction] == CompareGreaterEqual);
+    assert(states[DepthEnable] && states[AlphaBlendEnable] && !states[LightingEnable]);
+    assert(stageStates[ColorOp] == Modulate && stageStates[AlphaOp] == Modulate);
+    bool transformed = stageStates[TextureTransformFlags] != 0;
+    if (probe)
+        return 0;
+    unsigned words[] = {pass, streamGroup, first, count, start, primitives,
+                        unsigned(bound - objects), states[AlphaReference], states[DestinationBlend],
+                        states[DepthWriteEnable], states[CullMode], stageStates[TextureTransformFlags]};
+    float offsets[] = {transformed ? u : 0, transformed ? v : 0};
+    emit(words, sizeof(words));
+    emit(offsets, sizeof(offsets));
+    return 0;
+}
+
+static void testDraw(StageMesh &mesh)
+{
+    unsigned active = 0;
+    for (unsigned g = 0; g < reads; ++g)
+        for (unsigned p = 0; p < mesh.partCount[g]; ++p) {
+            const StagePart &part = mesh.parts[g * StageMesh::GroupStride + p];
+            active += part.vertexCount > 0 && part.indexCount > 0;
+        }
+    deferredStage.reset();
+    mesh.draw();
+    assert(mesh.drawn && mesh.culled == 0 && mesh.visible == int(boundsTests));
+    assert(deferredStage.count <= 1 && transforms == 1 && !states[FogEnable]);
+    mesh.draw();
+    assert(transforms == 1); // Already drawn in this view.
+    pass = 1;
+    deferredStage.draw();
+    assert(!deferredStage.count && !states[FogEnable] && states[AlphaReference] == 1);
+    assert(!states[CullMode] && states[DepthWriteEnable] && !stageStates[TextureTransformFlags]);
+    assert(states[DestinationBlend] == InverseSourceAlpha);
+    probe = true;
+    if (!std::strcmp(mesh.animatedTexture, "st03suimen") && reads == 2) {
+        // Resume on a negative texture slot. This must rebind the previous wall.
+        bound = nullptr;
+        assert(mesh.parts[300].texture == -4 && mesh.parts[209].texture == 206);
+        expectedWall = mesh.textures[206];
+        mesh.drawDeferred(1, 0);
+        assert(bound && !expectedWall);
+    }
+    if (!std::strcmp(mesh.animatedTexture, "zsusuki") || !std::strcmp(mesh.animatedTexture, "st05grass")) {
+        for (unsigned g = 0; g < reads; ++g)
+            for (unsigned p = 0; p < mesh.partCount[g]; ++p) {
+                StagePart &part = mesh.parts[g * StageMesh::GroupStride + p];
+                if (std::strcmp(part.name, "0kusa_anim") && std::strcmp(part.name, "zsusuki"))
+                    continue;
+                for (int frame = 2; frame <= 21; ++frame) {
+                    mesh.drawDeferred(g, p);
+                    assert(u == float((frame - 1) / 10) * 0.25f && v == 0);
+                }
+            }
+    }
+    reject = true;
+    gameFlags = SplitScreen;
+    screenEffects = FogOverride;
+    boundsTests = 0;
+    mesh.draw();
+    assert(!mesh.visible && mesh.culled == int(active) && boundsTests == active && !deferredStage.count);
+}
+
 int main(int argc, char **argv)
 {
     assert(argc == 2 && stageArchive.loadIndex("g.con", &resourcePool));
@@ -193,6 +341,8 @@ int main(int argc, char **argv)
             emit(t->name.c_str(), t->name.size() + 1);
         }
     }
+    currentStage = !std::strncmp(argv[1], "ST", 2) ? std::atoi(argv[1] + 2) : 0;
+    testDraw(mesh);
     assert(slot == lookups && polls == expected && mesh.close() && !mesh.loaded && mesh.close());
     assert(releases == created && closed == 1);
     for (unsigned i = 0; i < reads; ++i)

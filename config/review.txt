@@ -36,9 +36,11 @@
 00041c00 00041c00 reviewed Stage geometry and batched uploads
 00041c40 00041c40 generated Implicit stage part constructor
 00041c70 00041e00 reviewed Stage geometry and batched uploads
+00041e50 00041e50 reviewed Immediate and deferred stage rendering
 000428a0 000428a0 reviewed Model frame and viewport passes
 00042900 00042900 library D3D indexed draw forwarding inline
 00042940 00042960 library D3D buffer binding inlines
+00042980 00042980 reviewed Immediate and deferred stage rendering
 000433b0 000433b0 reviewed Stage geometry and batched uploads
 00043b30 00043b60 library D3D vertex and index buffer creation inlines
 00043b90 00043b90 reviewed Legacy model cache and rendering

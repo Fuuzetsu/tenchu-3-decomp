@@ -25,6 +25,7 @@ UNIT_FLAGS = {
     "model/legacy_item.cpp": ["/GS"],
     "model/legacy_mesh.cpp": ["/GS"],
     "model/stage_mesh.cpp": ["/GS"],
+    "model/stage_draw.cpp": ["/EHsc"],
     "model/stage_geometry.cpp": ["/GS"],
     "model/mesh.cpp": ["/GS"],
     "collision/surface.cpp": ["/GS"],

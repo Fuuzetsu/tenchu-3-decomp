@@ -97,6 +97,8 @@ shared texture uploads, including the two-file load on stage 6. They
 compare buffer uploads, texture selection, reuse and 1,456 material
 draws for the 562 nonempty .msh files. The g.con comparison covers all
 161 stage groups, including the queued reads, 509 vertex batches,
-7,938 triangle strips and the texture names requested by each part. Host tests
+7,938 triangle strips and the texture names requested by each part. It
+also compares all 7,957 immediate and deferred draws in a fully visible
+view. Host tests
 use GCC with in-memory substitutes for the pool and queue. No original
 assets are saved.

@@ -1643,3 +1643,30 @@ completions and simulated graphics resources. It compares every buffer,
 part and requested texture name, all 509 batch sizes through the lock
 counts and buffer extents, the poll count and release order for all 121
 meshes in 161 files.
+
+## Immediate and deferred stage rendering
+
+The two passes share strip submission and render state changes. Each
+owns its own scroll matrices. A visible z-prefixed part in stages 1
+through 4, either grass animation or most water materials queue the
+entire remainder of the mesh. The queue includes both the group and
+the part. The immediate pass counts the first deferred part as visible
+and returns at the end of the outer loop. Keep the grass updates after
+the immediate loop exit. Sharing that code also reproduces the original
+compiler's register choices for later materials.
+
+The first deferred part can inherit a texture from an earlier group.
+ST03/st03_a00 group one starts with a negative slot. The special case
+uses group zero's part 209, which maps to wall texture 206. Other
+negative indices leave the previous binding alone. The exception for
+st01sea with starting part 12 breaks just the current group. Water
+usually draws two layers with independent vertical scrolls. Both grass
+clocks advance horizontally by one quarter every ten draws. The game's
+vertical update compares the new horizontal offset to zero without
+wrapping it first.
+
+A fully visible view produces 7,957 draws and 53 deferred sections on
+disc. The reference compares strip ranges, texture slots, alpha, blend,
+depth writes, culling, transform flags and UV offsets. Separate probes
+exercise the wall override, grass clocks through frame 21, single-view
+suppression and a second split-screen view with every box rejected.
