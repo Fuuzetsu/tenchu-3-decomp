@@ -52,6 +52,17 @@ class LinkTest(unittest.TestCase):
             self.assertEqual(part.size, entry.size)
         self.assertTrue(any(p.relocations for p in parts))
 
+    def test_aligned_frame(self):
+        parts = compile_unit("math/matrix.cpp")
+        self.assertFalse(any(p.name.startswith(".debug") for p in parts))
+        identity = next(
+            p
+            for p in parts
+            if any(s.name.startswith("?identityMatrix@") for s in p.symbols)
+        )
+        self.assertEqual(identity.size, 0x44)
+        self.assertEqual(identity.data[:3], bytes.fromhex("53 8b dc"))
+
     @unittest.skipUnless(ORIGINAL.exists(), "requires imported retail image")
     def test_data_only(self):
         for unit, message in [

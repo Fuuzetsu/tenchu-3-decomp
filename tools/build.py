@@ -12,7 +12,7 @@ from regions import audit
 from xbe import Image, ORIGINAL, ROOT, verify
 
 BUILD = Path(".build")
-FLAGS = ["/nologo", "/c", "/Od", "/arch:SSE", "/Gy", "/GF", "/Iinclude", "/W3"]
+FLAGS = ["/nologo", "/c", "/Od", "/Z7", "/arch:SSE", "/Gy", "/GF", "/Iinclude", "/W3"]
 
 
 @dataclass(frozen=True)

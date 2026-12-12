@@ -140,3 +140,13 @@ bytes. The lighting geometry, 104 patch records, three raised areas,
 all 11 alternate lighting callbacks and their vector adapters now match.
 Continue with projection at 0x987c0 and 0x99490, then the related matrix
 and stage setup routines. Keep API implementations external.
+
+## Matrix operations and projection
+
+186 reviewed game functions and one generated initializer match. The build
+checks 34,212 code/table bytes, 56,724 data bytes and 156,949 BSS bytes.
+With MSVC 7.1, /Z7 reproduces the EBX frame for aligned locals in the
+matrix helpers. Omitting it shortened the identity routine by nine bytes.
+The linker ignores the extra COFF debug sections. All earlier functions
+still match. Continue with the projected line clipper at 0x97dc0 and
+the row operations immediately before it.

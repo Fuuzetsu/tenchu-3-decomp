@@ -222,3 +222,26 @@ the constant-one implementation.
   D3DX-style constructor, dot product, cross product and normalizer are
   declared externally. The direction of subtraction and the final W
   store matter in the in-place add and subtract operations.
+
+## Matrices and projection
+
+Reviewed 29 functions. Rotation appends the new matrix to the base.
+The three-axis helper applies Z, Y then X. The general combine helper
+passes its two input matrices to the external multiplier in reverse
+order. The view helper adds the eye position to the direction to get
+the target point. Scale changes the basis and preserves the fourth row.
+
+* The shared matrix at 0x8c5f20 is written one element at a time. The
+  API transform paths use either input W or one, while the scalar
+  projection at 0x99490 takes XYZW for the first three rows and sums
+  the last row with four factors of one. It returns the undivided float
+  W alongside X and Y with four fractional bits and integer Z.
+* The bounds path at 0x987c0 assumes input W of one, derives W from
+  the point and converts W times its reciprocal to an integer. It
+  compares X against the low bound with greater-than and the high bound
+  with less-than. Y uses offset 0x10 at both addresses, beyond the
+  corresponding four-word bounds. The unused local retains four bytes
+  of frame space. Its original type and name are unknown.
+* Constructors, vector addition, API transforms, matrix setup and the
+  matrix product remain external calls. Multiple default constructors
+  have a single address at 0x301f00.
