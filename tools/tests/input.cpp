@@ -8,7 +8,6 @@
 #include <initializer_list>
 
 ControllerPort controllerPorts[4];
-unsigned gameFlags, missionFlags;
 unsigned short releaseLanguage;
 int onlineEnabled, sessionConnected;
 SaveData gameSave;
@@ -44,7 +43,21 @@ static unsigned healSequence(int player)
 
 int main()
 {
-    gameMode = 3;
+    setGameMode(InMission);
+    assert(changeGameMode(ItemScreen) == InMission);
+    assert(swapGameMode() == InMission);
+    initTimers();
+    advanceTimers(0, 0, 0);
+    gameFlags |= GamePaused;
+    advanceTimers(0, 0, 0);
+    gameFlags &= ~GamePaused;
+    timerFlags = 1;
+    advanceTimers(0, 0, 0);
+    timerFlags = 0;
+    assert(getTimer(TotalFrames) == 3 && getTimer(UnpausedFrames) == 2);
+    assert(getTimer(MissionFrames) == 1);
+    initTimers();
+    assert(!getTimer(TotalFrames) && getTimer(MissionFrames) == 1);
     assert(initInput());
     for (int p = 0; p < 2; ++p) {
         playerPort[p] = 3 - p;

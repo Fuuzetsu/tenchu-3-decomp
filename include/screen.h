@@ -1,5 +1,7 @@
 #pragma once
 
+#include "game_state.h"
+
 struct GammaRamp {
     unsigned char red[256], green[256], blue[256];
 };
@@ -20,7 +22,6 @@ enum ScreenEffect {
     SecondRamp = 0x200
 };
 
-extern unsigned gameFlags;
 extern unsigned screenEffects;
 extern unsigned frameBlend;
 extern int requestedRamp;

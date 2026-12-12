@@ -278,3 +278,9 @@ update at 0x2515e0 and the 31 input sequences it reads via 0x251fd0.
 checks 92,482 code/table bytes, 77,515 data bytes and 17,072,435 BSS bytes.
 The input table, recognition and dispatch now match. Follow the timer,
 debug font, pause menu and skill menu calls out of 0x2515e0.
+
+## Frame timers and game modes
+
+461 reviewed game functions and four generated entries match. The build
+checks 92,845 code/table bytes, 77,515 data bytes and 17,072,469 BSS bytes.
+Follow both font paths at 0xbf510 and the skill-menu strings at 0x2a4010.

@@ -87,6 +87,7 @@
 00212520 00212520 reviewed Model lighting queries
 00212830 00212830 reviewed Vectors, angles and random numbers
 00212880 00212a30 reviewed Compressed assets
+00212d10 00212e40 reviewed Frame timers and game modes
 00212ea0 00212ea0 reviewed Controller adapter and warnings
 00212fb0 00212fb0 reviewed File and resource requests
 00213660 00213660 reviewed Lighting geometry

@@ -22,7 +22,6 @@ void restoreHealth(unsigned short player);
 void addStealthGauge(short amount, short player);
 int updateSkillMenu(short player);
 int unlockSkills(int player);
-int getTimer(int timer);
 
 int updateInput()
 {
@@ -71,7 +70,7 @@ int updateInput()
         pressedButtons[1] |= Start;
     }
     if (inputCodes & FirstSkillMenu) {
-        if (getGameMode() == 3) {
+        if (getGameMode() == InMission) {
             if (updateSkillMenu(0))
                 inputCodes &= ~FirstSkillMenu;
         } else {
@@ -101,7 +100,7 @@ int updateInput()
             pressedButtons[0] |= Start;
     }
     if (inputCodes & SecondSkillMenu) {
-        if (getGameMode() == 3) {
+        if (getGameMode() == InMission) {
             if (updateSkillMenu(1))
                 inputCodes &= ~SecondSkillMenu;
         } else {
@@ -115,13 +114,13 @@ int updateInput()
         if (gameFlags & PlayerOneConnected)
             pressedButtons[0] |= Start;
     }
-    if (displayScore && getGameMode() == 3) {
+    if (displayScore && getGameMode() == InMission) {
         setTextMode(1);
         sprintf(message, "SCORE:%d", missionScore(0));
         glyphWidth = 8;
         glyphHeight = 8;
         drawDebugText(16, 148, message);
-        frames = getTimer(2);
+        frames = getTimer(MissionFrames);
         sprintf(message, "TIME %03d:%02d", frames / 3600, frames % 3600 / 60);
         drawDebugText(16, 156, message);
         glyphWidth = 12;
@@ -203,11 +202,11 @@ int updateInput()
         inputCodes ^= BoostDamage;
         pressedButtons[0] |= Start;
     }
-    if ((cheats & FirstSkills) && getGameMode() == 3) {
+    if ((cheats & FirstSkills) && getGameMode() == InMission) {
         unlockSkills(0);
         pressedButtons[0] |= Start;
     }
-    if ((cheats & SecondSkills) && getGameMode() == 3) {
+    if ((cheats & SecondSkills) && getGameMode() == InMission) {
         unlockSkills(1);
         pressedButtons[1] |= Start;
     }

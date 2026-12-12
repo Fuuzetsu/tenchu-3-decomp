@@ -693,3 +693,15 @@ direction masks, history expiry, repeat, vibration, pause, split-screen
 and multi-button sequences. Console input, warnings, angle math and the
 shared stubs are simulated. Names for modes without active sequences,
 the save-option bit and the two multiplier effects remain provisional.
+
+## Frame timers and game modes
+
+Six routines join the existing game-mode getter. Two timers advance on
+every tick. The third timer, displayed as mission time at 0x251960, stops
+on pause and while bit zero at 0x18fe69c is set. The fourth stops only
+on pause. The initialization routine leaves the mission timer intact.
+The only direct caller supplies three zero arguments for each tick.
+The purpose of the unused local 262 and the first tick argument is
+uncertain. Modes 12 and 13 resist both change and swap. The direct
+setter guards only mode 13. The host test checks the counters, reset
+and a round trip through the item screen.

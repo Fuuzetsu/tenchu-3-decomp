@@ -10,18 +10,12 @@ DATA_SECTION float rightMotor[2] = {};
 DATA_SECTION int forceControllerCheck = 0;
 DATA_SECTION int checkBothPads = 0;
 DATA_SECTION unsigned short controllerFlags = 0;
-DATA_SECTION unsigned short gameMode = 0;
 
 extern int onlineEnabled, sessionConnected;
 
 int onlineSessionActive()
 {
     return onlineEnabled && sessionConnected;
-}
-
-unsigned short getGameMode()
-{
-    return gameMode;
 }
 
 int padState(int player, int slot)

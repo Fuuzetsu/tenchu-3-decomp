@@ -1,5 +1,7 @@
 #pragma once
 
+#include "game_state.h"
+
 // Platform state consumed by the port's pad packet adapter.
 struct ControllerPort {
     unsigned short buttons;
@@ -17,10 +19,8 @@ extern int playerPort[2];
 extern float leftMotor[2], rightMotor[2];
 extern int forceControllerCheck, checkBothPads;
 extern unsigned short controllerFlags;
-extern unsigned short gameMode;
 
 int onlineSessionActive();
-unsigned short getGameMode();
 int padState(int player, int slot);
 int padInfo(int player, int slot, int query, int index);
 int setPadMotors(int player, int slot, const unsigned char *power);

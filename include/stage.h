@@ -1,6 +1,7 @@
 #pragma once
 
 #include "game_math.h"
+#include "game_state.h"
 #include "lighting.h"
 #include "collision.h"
 
@@ -31,7 +32,6 @@ struct AreaMap {
     int layerOffsets[1];  // Variable number, relative to start of map.
 };
 
-extern unsigned missionFlags;
 extern Mission *mission;
 extern short currentStage;
 extern signed char currentArea;

@@ -334,49 +334,49 @@ unsigned checkInputCodes()
             current->index = 0;
             continue;
         case Paused:
-            if (!(gameFlags & GamePaused) || getGameMode() != 3) {
+            if (!(gameFlags & GamePaused) || getGameMode() != InMission) {
                 current->index = 0;
                 continue;
             }
             break;
         case PausedSolo:
-            if (!(gameFlags & GamePaused) || getGameMode() != 3 || (gameFlags & SplitScreen)) {
+            if (!(gameFlags & GamePaused) || getGameMode() != InMission || (gameFlags & SplitScreen)) {
                 current->index = 0;
                 continue;
             }
             break;
         case PausedSplit:
-            if (!(gameFlags & GamePaused) || getGameMode() != 3 || !(gameFlags & SplitScreen)) {
+            if (!(gameFlags & GamePaused) || getGameMode() != InMission || !(gameFlags & SplitScreen)) {
                 current->index = 0;
                 continue;
             }
             break;
         case Playing:
-            if ((gameFlags & GamePaused) || getGameMode() != 3) {
+            if ((gameFlags & GamePaused) || getGameMode() != InMission) {
                 current->index = 0;
                 continue;
             }
             break;
         case PlayingSolo:
-            if ((gameFlags & GamePaused) || getGameMode() != 3 || (gameFlags & SplitScreen)) {
+            if ((gameFlags & GamePaused) || getGameMode() != InMission || (gameFlags & SplitScreen)) {
                 current->index = 0;
                 continue;
             }
             break;
         case PlayingSplit:
-            if ((gameFlags & GamePaused) || getGameMode() != 3 || !(gameFlags & SplitScreen)) {
+            if ((gameFlags & GamePaused) || getGameMode() != InMission || !(gameFlags & SplitScreen)) {
                 current->index = 0;
                 continue;
             }
             break;
         case Title:
-            if ((gameFlags & GamePaused) || getGameMode() != 1) {
+            if ((gameFlags & GamePaused) || getGameMode() != TitleScreen) {
                 current->index = 0;
                 continue;
             }
             break;
         case ItemSelection:
-            if ((gameFlags & GamePaused) || getGameMode() != 8) {
+            if ((gameFlags & GamePaused) || getGameMode() != ItemScreen) {
                 current->index = 0;
                 continue;
             }
@@ -388,7 +388,7 @@ unsigned checkInputCodes()
             }
             break;
         case MissionSelection:
-            if ((gameFlags & GamePaused) || getGameMode() != 9) {
+            if ((gameFlags & GamePaused) || getGameMode() != MissionScreen) {
                 current->index = 0;
                 continue;
             }
@@ -397,7 +397,7 @@ unsigned checkInputCodes()
 
         // The shared title-screen input is combined with itself in both paths.
         if (command->player == 2) {
-            if (getGameMode() == 1) {
+            if (getGameMode() == TitleScreen) {
                 newKeys = sharedPressed | sharedPressed;
                 mask = sharedButtons | sharedButtons;
             } else {
@@ -405,7 +405,7 @@ unsigned checkInputCodes()
                 mask = heldButtons[0] | heldButtons[1];
             }
         } else {
-            if (getGameMode() == 1) {
+            if (getGameMode() == TitleScreen) {
                 newKeys = sharedPressed | sharedPressed;
                 mask = sharedButtons | sharedButtons;
             } else {
