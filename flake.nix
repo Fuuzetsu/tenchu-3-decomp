@@ -30,7 +30,7 @@
       '';
     in {
       devShells.${system}.default = pkgs.mkShellNoCC {
-        packages = [ msvc python pkgs.ruff pkgs.git pkgs.ripgrep ];
+        packages = [ msvc pkgs.stdenv.cc python pkgs.ruff pkgs.git pkgs.ripgrep ];
       };
     };
 }

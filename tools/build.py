@@ -13,6 +13,7 @@ from xbe import Image, ORIGINAL, ROOT, verify
 
 BUILD = Path(".build")
 FLAGS = ["/nologo", "/c", "/Od", "/Z7", "/arch:SSE", "/Gy", "/GF", "/Iinclude", "/W3"]
+UNIT_FLAGS = {"system/archive.cpp": ["/GS"]}
 
 
 @dataclass(frozen=True)
@@ -49,7 +50,7 @@ def read_map(path: Path) -> dict[str, Placement]:
 def compile_unit(unit: str) -> list[Contribution]:
     obj = BUILD / (unit + ".obj")
     obj.parent.mkdir(parents=True, exist_ok=True)
-    command = ["cl71", *FLAGS, f"/Fo{obj}", f"src/{unit}"]
+    command = ["cl71", *FLAGS, *UNIT_FLAGS.get(unit, ()), f"/Fo{obj}", f"src/{unit}"]
     proc = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     log = proc.stdout.decode("utf8", "replace").strip()
     if proc.returncode or log != Path(unit).name:

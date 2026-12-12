@@ -19,10 +19,9 @@ def read_at(stream: BinaryIO, sector: int, size: int) -> bytes:
     return data
 
 
-def find_default(directory: bytes) -> tuple[int, int]:
+def entries(directory: bytes):
     pending = [0]
     seen = set()
-    matches = []
     while pending:
         off = pending.pop()
         if off in seen or off + 14 > len(directory):
@@ -34,9 +33,16 @@ def find_default(directory: bytes) -> tuple[int, int]:
         if not length or off + 14 + length > len(directory):
             raise ValueError("Invalid XDVDFS filename")
         name = directory[off + 14 : off + 14 + length]
-        if name.lower() == b"default.xbe" and not flags & 0x10:
-            matches.append((sector, size))
+        yield name.lower(), sector, size, bool(flags & 0x10)
         pending.extend(child * 4 for child in (left, right) if child)
+
+
+def find_default(directory: bytes) -> tuple[int, int]:
+    matches = [
+        (sector, size)
+        for name, sector, size, is_dir in entries(directory)
+        if name == b"default.xbe" and not is_dir
+    ]
     if len(matches) != 1:
         raise ValueError("Expected one default.xbe in XDVDFS root")
     return matches[0]

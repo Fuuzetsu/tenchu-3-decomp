@@ -63,3 +63,15 @@ function starts. A reviewed range must already have source coverage.
 Library ranges must have none. Unclassified entries include possible
 third-party code. The generated and startup rows distinguish recovered
 and pending compiler-generated entries, including the array constructor helper.
+
+## Optional disc checks
+
+```sh
+./dev.sh ./Build test-disc '/path/to/Tenchu - Return From Darkness.iso'
+```
+
+This uses the game partition directly. It checks the camera files against
+the archive index and compares the recovered C++ decompressor with an
+independent reader on all 48 Game Over entries in the Japanese, English
+and French archives. The host build uses GCC and runs only the two pure
+decoder functions. No original assets are saved.

@@ -60,6 +60,7 @@
 00212080 002124d0 reviewed Stage lighting
 00212520 00212520 reviewed Model lighting queries
 00212830 00212830 reviewed Vectors, angles and random numbers
+00212880 00212a30 reviewed Compressed assets
 00212fb0 00212fb0 reviewed File and resource requests
 00213660 00213660 reviewed Lighting geometry
 00217640 00217830 reviewed Stage areas and item actions
@@ -102,5 +103,6 @@
 002c3060 002c3620 reviewed Inventory and carried items
 002ca1b0 002ca1b0 reviewed Matrices and projection
 002d1970 002d1970 reviewed Camera setup
+002d1d00 002d1d00 reviewed Compressed assets
 002d3fd0 002d4590 reviewed Task scheduling
 002f99c0 002f99c0 reviewed Lighting geometry

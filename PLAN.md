@@ -199,3 +199,10 @@ checks 63,458 code/table bytes, 57,985 data bytes and 17,047,865 BSS bytes.
 A compiler ABI header models Xbox stack checks in the three path builders.
 The 0x1f29xx group references the language-dependent OVER archives.
 Trace their loader and check what they contain before classifying them.
+
+## Archive compression and disc checks
+
+313 reviewed game functions and two generated entries match. The build
+checks 64,215 code/table bytes, 57,985 data bytes and 17,047,865 BSS bytes.
+The disc test checks the camera index and the OVER archives. Continue with
+resource tasks and the Game Over sprite and file tables.

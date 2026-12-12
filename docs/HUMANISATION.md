@@ -431,3 +431,33 @@ offset 24. Its declared array occupies the remaining room in the record.
   assembly in these wrappers is the common compiler prologue and return
   convention in stack_check.h. Both reference the original CRT symbols.
   Platform and CRT code are external.
+
+## Compressed assets
+
+Reviewed the three functions for initialization, decoding and allocation.
+The wrapper at 0x2d1d00 uses a 0x103c-byte frame with the decoder at
+EBP-0x1038. The highest initialized word in that structure is at 0x1028.
+The final word in the declaration reserves room for possible padding.
+Here the compiler's /GS option matches directly, including the stack
+probe, cookie load and final check. Both compiler helpers stay external.
+
+The LZSS stream consumes flag words most significant bit first. A set
+bit reads a literal. A clear bit reads a pair containing an absolute
+12-bit window position and a four-bit length minus two. Position zero
+terminates the stream. The write position begins at one, wraps modulo
+4096 and advances during overlapping copies. The local stream variables
+are grouped in stack order. Initialization records the three streams
+separately, even though the decoder rereads their offsets.
+
+The OVER files belong to three Game Over sequences. The names, file
+lengths and 16-byte entry records at 0x4a6f90, 0x4a89d0 and 0x4a8c30
+describe all bytes of the nine supplied files. The last group rounds
+the read size up to a sector. The third sequence uses 540 samples in
+three arrays of 16-byte vectors after a 16-byte header. Other entries
+include K2Tx, KMDv, TEXx, MTLt and Activision PS2 MDL headers. No
+executable content was identified in these archives.
+
+The optional disc test expands all 48 entries with an independent
+backwards-distance implementation and the recovered decoder. Their
+14,189,136 output bytes agree. This is a host-side functional check.
+The Xbox code and table comparisons run separately.
