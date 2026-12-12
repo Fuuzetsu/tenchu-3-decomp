@@ -744,3 +744,10 @@ and the eight slots used for neighboring area resources.
 checks 518,249 code/table bytes, 186,300 data bytes, 22,831,980 BSS bytes
 and 632 bytes of exception code and metadata. Continue with stage
 relocation, fade and resource lifetime around area transitions.
+
+## Stage introductions and relocation
+
+1,455 reviewed game functions and 51 generated entries match. The build
+checks 519,987 code/table bytes, 188,288 data bytes, 22,832,001 BSS bytes
+and 632 bytes of exception code and metadata. Follow the stage reset,
+update and release paths and per-stage callback setup.

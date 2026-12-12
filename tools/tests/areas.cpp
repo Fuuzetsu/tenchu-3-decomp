@@ -5,6 +5,7 @@
 #include "screen.h"
 #include "stage.h"
 #include "stage_maps.h"
+#include "stage_transition.h"
 #include "test_vectors.h"
 #include <cassert>
 #include <cstdio>
@@ -18,8 +19,9 @@ Matrix4 identity;
 static Mission session;
 Mission *mission = &session;
 static Actor player;
-static int opens, reads, checkpoints, fades;
-static FadeMode lastFade;
+static int opens, reads, checkpoints;
+int fades, fadeFrames;
+FadeMode lastFade;
 static bool disc, opening, rejected;
 static signed char *waiting;
 
@@ -44,7 +46,7 @@ int StageMesh::open(void *, const char *filename)
 
 void startFade(int frames, FadeMode mode)
 {
-    assert(frames == 15);
+    fadeFrames = frames;
     ++fades;
     lastFade = mode;
 }
@@ -207,12 +209,42 @@ static void checkTransition()
     assert(!gameFlags && !fades);
     checkAreaTransition(101);
     checkAreaTransition(101);
-    assert(fades == 1 && lastFade == ToHalfBlack && gameFlags == 0x83000000);
+    assert(fades == 1 && fadeFrames == 15 && lastFade == ToHalfBlack && gameFlags == 0x83000000);
     assert(popArea() == 1 && areaQueueEmpty());
     loadedAreas[1] = AreaReady | 1;
     checkAreaTransition(101);
-    assert(fades == 2 && lastFade == FromHalfBlack && !gameFlags);
+    assert(fades == 2 && fadeFrames == 15 && lastFade == FromHalfBlack && !gameFlags);
 }
+
+template <int N>
+static void checkReplacement(int stage, AreaReplacement (&changes)[N])
+{
+    currentStage = stage;
+    stageLayout = 0;
+    initAreaLoading();
+    for (auto &change : changes) {
+        missionFlags = ReplaceStageAreas;
+        int ticks = 0;
+        int count = checkpoints;
+        if (stage == 29) {
+            auto &geometry = change.areas[0];
+            auto *data = areaBindingBuffers[geometry.slot];
+            data[0].value = 1;
+            data[1] = {32, (unsigned char)geometry.slot, (unsigned char)geometry.mesh, 0};
+        }
+        while (!replaceStageAreas(&change)) {
+            assert(++ticks < 100 && (missionFlags & ReplacingStageData));
+            complete();
+        }
+        assert(checkpoints == count + change.count);
+        assert(missionFlags == (ReplaceStageAreas | AreaFadePending));
+        if (stage == 7 && change.areas[0].mesh == 0 && disc)
+            assert(areaDrawMeshes[3] == areaMeshes && areaDrawMeshes[6] == areaMeshes);
+    }
+    missionFlags = 0;
+}
+
+void checkRelocation();
 
 int main(int argc, char **argv)
 {
@@ -230,6 +262,19 @@ int main(int argc, char **argv)
     for (int stage = 0; stage < 10; ++stage)
         checkRequests(stage);
     checkTransition();
+    checkReplacement(0, stage0AreaChanges);
+    checkReplacement(0, stage0AlternateAreaChanges);
+    checkReplacement(1, stage1AreaChanges);
+    checkReplacement(2, stage2AreaChanges);
+    checkReplacement(3, stage3AreaChanges);
+    checkReplacement(5, stage5AreaChanges);
+    checkReplacement(6, stage6AreaChanges);
+    checkReplacement(7, stage7AreaChanges);
+    checkReplacement(8, stage8AreaChanges);
+    checkReplacement(9, stage9AreaChanges);
+    checkReplacement(17, stage17AreaChanges);
+    checkReplacement(29, stage29AreaChanges);
+    checkRelocation();
     if (disc)
         assert(getchar() == EOF);
 }

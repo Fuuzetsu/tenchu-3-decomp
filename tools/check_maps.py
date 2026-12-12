@@ -93,7 +93,19 @@ def check_maps(disc):
             for i in range(area_count):
                 offset, size = unpack_from("<2I", image.read(area_blocks + 8 * i, 8))
                 submit(0x4C0860 + 4 * stage, offset, size, size, False)
-    require(len(heights) == 31 and len(areas) == 55, "Distinct stage maps")
+            if stage == 0 and layout == 0:
+                for j in range(4):
+                    count, block = unpack_from("<2I", image.read(0x4B5AA4 + 8 * j, 8))
+                    offset, size, slot = unpack_from("<3I", image.read(block, 12))
+                    require(count == 1 and slot == 3, "Stage 0 height change")
+                    submit(
+                        0x4C08E0,
+                        offset,
+                        size,
+                        pointer(height_blocks + slot * 12 + 8),
+                        True,
+                    )
+    require(len(heights) == 32 and len(areas) == 55, "Distinct stage maps")
     subprocess.run(["bash", "tools/tests/maps.sh"], check=True)
     subprocess.run([".build/test-maps", "disc"], input=requests.getvalue(), check=True)
     print(

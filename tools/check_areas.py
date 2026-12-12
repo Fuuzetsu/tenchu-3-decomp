@@ -55,7 +55,10 @@ def check_areas(disc, geometry):
                 target < 8 and target not in used and mode <= 3, f"{path} draw slot"
             )
             if not i:
-                require((target, model) == (slot, mesh), f"{path} base slot")
+                # The second stage 7 replacement draws through slots 3 and 6
+                # while loading into slot 0.
+                primary = 3 if (stage, slot, mesh) == (7, 0, 0) else slot
+                require((target, model) == (primary, mesh), f"{path} base slot")
             used.add(target)
         blocks[path, offset] = n
         requests.write(pack("<4I", stage, offset, slot, mesh))
@@ -92,9 +95,28 @@ def check_areas(disc, geometry):
             if words(table + 16 * entry + 8)[0]:
                 emit(stage, table, entry)
                 counts["dynamic"] += 1
+    for stage, changes, length in (
+        (0, 0x4B5A60, 4),
+        (0, 0x4B62E0, 1),
+        (1, 0x4B6308, 1),
+        (2, 0x4B76F8, 3),
+        (3, 0x4B8508, 3),
+        (5, 0x4BB890, 1),
+        (6, 0x4BCB68, 4),
+        (7, 0x4BD6E8, 2),
+        (8, 0x4BE990, 1),
+        (9, 0x4BEF58, 1),
+        (17, 0x4BF320, 1),
+        (29, 0x4BFBB0, 2),
+    ):
+        for j in range(length):
+            count, table = words(changes + j * 8, 2)
+            for entry in range(count):
+                emit(stage, table, entry)
+                counts["replacement"] += 1
     subprocess.run(["bash", "tools/tests/areas.sh"], check=True)
     subprocess.run([".build/test-areas", "disc"], input=requests.getvalue(), check=True)
     print(
-        f"{counts['initial']} initial and {counts['dynamic']} dynamic area requests, "
+        f"{counts['initial']} initial, {counts['dynamic']} dynamic and {counts['replacement']} replacement area requests, "
         f"{len(files)} mesh names and {sum(blocks.values())} draw bindings in {len(blocks)} SMP blocks verified"
     )

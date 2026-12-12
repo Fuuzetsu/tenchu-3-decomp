@@ -334,13 +334,17 @@
 00217860 002178e0 reviewed Stage lighting
 00217910 00217910 reviewed Stage map loading and selection
 00217cb0 00217cb0 reviewed Area geometry loading and transitions
+00217f80 00218200 reviewed Stage introductions and relocation
 00218260 00218260 reviewed Area geometry loading and transitions
 00218790 002187f0 reviewed Stage loaders and hanging props
 00218a70 00218d00 reviewed Area geometry loading and transitions
+00219080 00219080 reviewed Stage introductions and relocation
 00219250 00219370 reviewed Area geometry loading and transitions
+00219420 00219420 reviewed Stage introductions and relocation
 00219560 002195e0 reviewed Area geometry loading and transitions
 00219600 00219950 reviewed Lighting geometry
 00219ba0 00219ba0 reviewed Area geometry loading and transitions
+0021a940 0021a940 reviewed Stage introductions and relocation
 0021b170 0021b170 reviewed Stage map loading and selection
 0021b3c0 0021b3c0 reviewed Area geometry loading and transitions
 0021b7c0 0021b7c0 reviewed Lighting geometry

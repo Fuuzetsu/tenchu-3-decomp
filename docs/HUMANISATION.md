@@ -2402,3 +2402,29 @@ SMP reads and use synthetic ready bindings in the host test. Stage
 9 permits index 6 even though its geometry table contains only six
 entries. Its map-zero request path subtracts one and the map has
 no value 7. The test leaves empty descriptors and index 6 untouched.
+
+## Stage introductions and relocation
+
+The three intro steps choose fade and input state, prepare music and
+start playback. The two music calls can require more than one poll.
+Stages 0 to 9 and 29 to 30 have three layout records each. Stage 26
+uses a second record for any nonzero layout. The remaining stages
+use one record apiece. A disabled fade sets the control lock.
+
+Geometry replacement drains the area queue, clears all eight mesh
+IDs and polls the existing binding loader. Height replacement instead
+reuses the selected buffer. The four stage 0 changes all target slot
+three, with the last two pointing at the same block. They account
+for a further 58,080 cells outside the startup tables, bringing
+terrain checks to 3,981,096 cells across 32 THIT blocks. The 45
+geometry replacements bring coverage to 114 distinct SMP headers
+and 171 bindings. Stage 7 loads its second replacement into slot
+zero but routes it to draw slots 3 and 6.
+
+A destination's W holds heading. Relocation wraps it, restores W to
+one and synchronizes current, previous, model and body positions.
+The optional camera reset uses player zero. Stage 0 compares the
+complete event word, with a fallback destination for other values.
+The host checks the intro tables, music retries, all eight stage 0
+arrivals at both frame rates, camera arguments, and control and
+timer release only after the fade completes.

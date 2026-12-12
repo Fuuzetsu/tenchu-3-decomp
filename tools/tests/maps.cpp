@@ -3,6 +3,7 @@
 #include "screen.h"
 #include "stage.h"
 #include "stage_maps.h"
+#include "stage_transition.h"
 #include <cassert>
 #include <cstdio>
 #include <cstring>
@@ -11,7 +12,8 @@ static_assert(sizeof(HeightMap) == 64 && sizeof(AreaMap) == 48);
 
 short currentStage;
 unsigned short stageLayout;
-unsigned gameFlags;
+unsigned gameFlags, missionFlags;
+static signed char *swapReady;
 static bool disc, retry, pending;
 static int heights, areas;
 static Allocation records[64];
@@ -87,6 +89,17 @@ static void populate(const char *path, void *buffer, int offset, int size, int c
 
 int readResource(const char *path, void *buffer, int offset, int size, signed char *ready)
 {
+    if (missionFlags & ReplaceStageHeights) {
+        assert(path == heightMapPaths[0] && buffer == heightMaps[3] && !*ready);
+        if (!retry) {
+            retry = true;
+            return 0;
+        }
+        retry = false;
+        swapReady = ready;
+        populate(path, buffer, offset, size, records[3].count * 256);
+        return 1;
+    }
     assert(resourceLoadStep == 5 && stageMapIndex == heights && buffer == heightMaps[heights]);
     int first = (currentStage == 0 && stageLayout == 2 && !(gameFlags & SplitScreen)) ? 4 : 0;
     auto block = stageHeightSets[currentStage].blocks[first + heights];
@@ -140,6 +153,21 @@ static void loadMaps(int stage, int layout, unsigned flags)
     for (int i = 0; i < heights; ++i) {
         if (disc)
             checkHeights(heightMaps[i]);
+    }
+    if (stage == 0 && layout == 0) {
+        for (auto &change : stage0HeightChanges) {
+            missionFlags = ReplaceStageHeights;
+            assert(!replaceStageHeights(&change) && retry && !swapReady);
+            assert(!replaceStageHeights(&change) && !retry && swapReady);
+            assert(!replaceStageHeights(&change) && !*swapReady);
+            *swapReady = 1;
+            swapReady = nullptr;
+            assert(replaceStageHeights(&change) && !missionFlags);
+            if (disc)
+                checkHeights(heightMaps[3]);
+        }
+    }
+    for (int i = 0; i < heights; ++i) {
         resourcePool.release((void **)&heightMaps[i]);
     }
     for (int i = 0; i < areas; ++i) {

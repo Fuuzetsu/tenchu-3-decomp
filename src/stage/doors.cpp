@@ -4,9 +4,9 @@
 #include "model_draw.h"
 #include "model_motion.h"
 #include "stage.h"
+#include "stage_transition.h"
 
 DATA_SECTION int (*drawStageModel)(ModelLighting *model, int mode) = 0;
-extern unsigned short stageEventFlags;
 
 #define DOOR manager->doors[manager->index]
 #define SETTINGS manager->definitions[DOOR.definition]
