@@ -28,7 +28,7 @@ struct GameProgress {
 
 struct SaveData {
     int version;
-    signed char difficulty, musicVolume, effectsVolume, voiceOption;
+    signed char difficulty, effectsVolume, musicVolume, voiceOption;
     signed char controls[4][16];
     signed char settings[8];
     unsigned short flags;

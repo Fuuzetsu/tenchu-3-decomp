@@ -222,3 +222,12 @@ checks 67,111 code/table bytes, 63,350 data bytes and 17,050,913 BSS bytes.
 New game data, live and retry progress, item menu links and inventory
 persistence now match. Continue with volume and language settings and the
 save task callbacks, keeping all platform operations external.
+
+## Settings and game audio
+
+403 reviewed game functions and two generated entries match. The build
+checks 73,498 code/table bytes, 69,500 data bytes and 17,050,929 BSS bytes.
+The sound bank and music tables connect the 48 slots and the stream to
+the .con archives on disc. Verify those directories independently and
+recover the container functions around 0x29a30 and 0x29df0. Preserve
+the separation between game code and the external audio interfaces.

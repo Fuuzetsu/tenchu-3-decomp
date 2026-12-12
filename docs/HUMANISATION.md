@@ -510,3 +510,44 @@ path at 0x2aad17 compares score first and then time for equal scores.
 The default time is 359994. The record's byte at 0xc is also tested
 when selecting a mission. Its precise meaning and the group of six
 trailing records are still open.
+
+## Settings and game audio
+
+Reviewed 75 functions. The menu digit path clamps to 0 through 9 and
+selects successive 16-pixel cells at V = 196. The settings path feeds
+save byte 6 to the WMA controller and byte 5 to the effects mixer. It
+uses 164 units per step with a cap of 16383. Both level wrappers take
+two inputs but pass only the left one to the mixer. The initial release
+language is English. The language table and the archive names agree on
+the six text variants. The system language call is identified by its
+English and Japanese return values and its use in the voice selector.
+The meaning of modes 6 and 7 and the full effect of regional mode 4
+are still open.
+
+The controller occupies 0x284 bytes at the allocation in 0x2bf5e0.
+The 48 effect slots start at offset 0x24. The search origin advances
+by one even when the next available slot is further away. A request
+for an occupied channel stops the previous sound before resolving
+the bank. Ordinary stereo playback uses the greater input for level.
+Fixed channels use the left input even when the right one is louder.
+Both scale the signed difference by 6400 and divide by the peak.
+The zero-volume return precedes that division. The three inputs to
+0x2bf550 are all zero at the seven observed call sites. Their individual
+meanings are uncertain. Reset starts effect 79 at the origin.
+
+The thousands digit of each sound ID selects common, player 1, player 2,
+stage or scene. Only stage effects go through the .ext remapping table.
+The stage bank lookup has three characters, 31 stages and three variants.
+The scene lookup has seven cuts per stage. The three character and
+variant tables account for all 69 stage bank slots. There are also 18
+player bank names. The common bank always points to English. The path
+and sound interfaces in the headers describe calls only. The precise
+backend state flags are provisional.
+
+Track IDs 1 and 63 both select STM10.wma. Polling copies a file, opens
+the stream and reports completion on separate calls. The open loop
+retries until the stream is present and is followed by a redundant
+failure branch. A similar unused comparison remains in playMusic.
+The fade path clamps the mixer level at -6400 but checks the cumulative
+change for completion. In game mode 10 it also fades scene effects,
+converting frames to milliseconds using the 50/60 Hz flag.

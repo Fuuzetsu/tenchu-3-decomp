@@ -20,3 +20,4 @@ extern MissionStats missionStats[2];
 void drawScore(SpritePacket *sprite, int x, int y, short width, short height, int score);
 void drawDigit(SpritePacket *sprite, int x, int y, short width, short height, int digit);
 int missionScore(int player);
+void drawMenuDigit(SpritePacket *sprite, int x, int y, int digit);

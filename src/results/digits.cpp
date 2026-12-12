@@ -61,3 +61,21 @@ void drawDigit(SpritePacket *sprite, int x, int y, short width, short height, in
     prepareSprite(sprite, 2);
     packetCursor = submitSprite(packetCursor, sprite);
 }
+
+void drawMenuDigit(SpritePacket *sprite, int x, int y, int digit)
+{
+    if (digit < 0)
+        digit = 0;
+    if (digit > 9)
+        digit = 9;
+    sprite->corners[0].x = (x + 1728) << 4;
+    sprite->corners[0].y = ((y >> 1) + 1936) << 4;
+    sprite->corners[1].x = sprite->corners[0].x + (16 << 4);
+    sprite->corners[1].y = sprite->corners[0].y + (16 << 3);
+    sprite->uv[0].u = ((digit << 4) << 4) + 8;
+    sprite->uv[1].u = sprite->uv[0].u + (15 << 4);
+    sprite->uv[0].v = (196 << 4) + 8;
+    sprite->uv[1].v = (211 << 4) + 8;
+    prepareSprite(sprite, 2);
+    packetCursor = submitSprite(packetCursor, sprite);
+}
