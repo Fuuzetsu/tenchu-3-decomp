@@ -13,7 +13,7 @@ struct Stock {
 
 struct Inventory {
     Stock stock[66];
-    unsigned unknown108;
+    unsigned active;
 };
 
 struct Reward {
@@ -26,3 +26,10 @@ extern Inventory inventories[2];
 extern ItemLimit itemLimits[60];
 
 void addReward(int player, Reward *rewards, short item, signed char count);
+
+struct ItemMenuEntry {
+    int id;
+    signed char up, down, left, right;
+};
+
+extern ItemMenuEntry itemMenu[3][32];

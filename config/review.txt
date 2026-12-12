@@ -87,6 +87,7 @@
 002330a0 002330b0 reviewed Model lighting queries
 00233180 00233220 reviewed Stage areas and item actions
 00233ec0 00233ee0 reviewed Stage areas and item actions
+00233f00 00233f50 reviewed Saved progress
 0023d5c0 0023d5c0 reviewed Vector interpolation and orientation
 00277d10 00277d10 reviewed Matrices and projection
 0027bac0 0027bac0 reviewed Camera setup
@@ -104,6 +105,7 @@
 002c0420 002c0e20 reviewed Inventory and carried items
 002c3060 002c3620 reviewed Inventory and carried items
 002ca1b0 002ca1b0 reviewed Matrices and projection
+002cd1a0 002cd2a0 reviewed Saved progress
 002d1970 002d1970 reviewed Camera setup
 002d19f0 002d1bb0 reviewed Game Over messages
 002d1d00 002d1d00 reviewed Compressed assets

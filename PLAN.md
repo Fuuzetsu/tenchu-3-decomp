@@ -214,3 +214,11 @@ checks 66,396 code/table bytes, 61,440 data bytes and 17,047,869 BSS bytes.
 The message layouts, archive descriptors, character selector, file task
 and sprite setup are linked. Trace the saved inventory and the three
 individual Game Over sequences.
+
+## Saved progress and item selection
+
+328 reviewed game functions and two generated entries match. The build
+checks 67,111 code/table bytes, 63,350 data bytes and 17,050,913 BSS bytes.
+New game data, live and retry progress, item menu links and inventory
+persistence now match. Continue with volume and language settings and the
+save task callbacks, keeping all platform operations external.

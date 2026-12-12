@@ -486,3 +486,27 @@ in the second branch reproduces the separate ADDs in place of an LEA.
 The horizontal layouts specify texture 19. The draw path still selects
 slot 46. The game contains additional language records for absent files.
 Only the nine archives on the supplied disc enter the functional test.
+
+## Saved progress
+
+Reviewed five functions. The load path checks a 0x434-byte payload and
+a separate platform signature. Reset copies 269 words from the default
+record, then 246 words from its progress field at 0x58 to the live state.
+The same 0x3d8 bytes are copied into a separate snapshot before missions.
+The retry path at 0x2a64f9 restores only the three inventories and their
+funds. The money field for character 2 at 0x1ba2c4c starts at 1000 and
+is updated by the shop and results paths.
+
+The 32 item/count pairs per character are independent of the 66-entry
+stock array. A save needs the active flag, ownership bit and persistence
+table entry. Empty saved slots use ID -1. The all-items input at 0x251be6
+instead traverses each character's menu and uses the stock limits.
+At 0x2cb122 through 0x2cb21f, four signed links change the selection
+unless the requested neighbor is negative.
+
+Three arrays of 14 records follow the inventories. The first byte marks
+completion and the second is negative for a locked mission. The results
+path at 0x2aad17 compares score first and then time for equal scores.
+The default time is 359994. The record's byte at 0xc is also tested
+when selecting a mission. Its precise meaning and the group of six
+trailing records are still open.
