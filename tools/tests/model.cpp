@@ -9,6 +9,10 @@
 #include "screen.h"
 #include "model_draw.h"
 #include "fade.h"
+#include "stage.h"
+#include "fire_effect.h"
+#include "weapon_effects.h"
+#include <initializer_list>
 #include "view.h"
 #include <cassert>
 #include <cmath>
@@ -39,11 +43,18 @@ ApiQuaternion::ApiQuaternion() {}
 
 void *graphicsDevice;
 Matrix4 identity;
-static int meshes, motions, requests, releases, shaderStarts, statusChecks;
+static int meshes, motions, requests, releases, shaderStarts, statusChecks, offsetChecks;
 static unsigned char animation[32];
 
 int checkModelResource(void *) { return 1; }
-int checkModelResource(void *, int mode) { assert(mode == 1); return 1; }
+int checkModelResource(void *, int mode)
+{
+    if (mode == 0)
+        ++offsetChecks;
+    else
+        assert(mode == 1);
+    return 1;
+}
 int LegacyModel::close(int) { assert(false); return 0; }
 void releaseLegacyInstance(LegacyModel *) { assert(false); }
 
@@ -107,6 +118,128 @@ int Model::loadMesh(const unsigned char *bytes)
 float apiLength3(const ApiVector3 *v)
 {
     return std::sqrt(v->x * v->x + v->y * v->y + v->z * v->z);
+}
+
+static int layerChanges, draws, updates;
+unsigned stageSignals, repeatButtons[2];
+LegacyModel sharedWeaponMesh;
+void selectPacketLayer(int layer, int enabled) { assert(layer == 1 && !enabled); ++layerChanges; }
+void prepareResource(int mode) { assert(mode == 5 || mode == 6); }
+void initFlyingEffect(void *) { assert(false); }
+void updateLooseEffect(void *) { assert(false); }
+void updateFireParticles(void *) {}
+void drawFireParticles(void *) {}
+void updateFireSmoke(void *) {}
+void drawFireSmoke(void *) {}
+void updateFireFlash(void *) {}
+void drawFireFlash(void *) {}
+void updateFireTrail(void *) {}
+void drawFireTrail(void *) {}
+float randomUnit() { return 0.75f; }
+int randomBelow(int limit) { assert(limit == 40); return 3; }
+
+ApiVector3 *apiNormalize3(ApiVector3 *out, const ApiVector3 *in)
+{
+    float length = apiLength3(in);
+    assert(length > 0);
+    out->x = in->x / length;
+    out->y = in->y / length;
+    out->z = in->z / length;
+    return out;
+}
+
+static void testLegacyPose()
+{
+    JointPose joints[33] = {};
+    JointLink links[31] = {};
+    JointOffset offsets[31] = {};
+    for (int i = 0; i < 31; ++i) {
+        links[i].parent = i - 1;
+        offsets[i].x = float(i);
+    }
+    initLegacyJoints(links, offsets, 31, joints);
+    assert(joints[0].parent == (JointPose *)-1 && joints[11].parent == &joints[10]);
+    assert(joints[31].parent == &joints[9] && joints[32].parent == &joints[31]);
+    assert(joints[31].position.x == 10 && joints[32].velocity.x == 11);
+    assert(joints[10].world.rows[3].w == 1 && joints[0].position.w == 1);
+}
+
+static void testStageEffects()
+{
+    static unsigned char geometry[256 * 1024];
+    alignas(16) unsigned char memory[65536], bitmap[32];
+    Allocation records[64];
+    resourcePool.init(memory, sizeof(memory), bitmap, 256, records, 64);
+    initTasks();
+    assert(!getGust(0) && !allocateWeaponEffect(0, 0, 0, 0));
+    modelResources[94].model = (Model *)geometry;
+    initWeaponEffects();
+    WeaponMaster *system = weaponMaster;
+    assert(offsetChecks == 26);
+    assert(system->size == sizeof(*system) && system->group == 17 && taskCount == 3);
+    for (const auto &effect : system->effects) {
+        assert(!effect.active && effect.preset == 23);
+        assert(effect.model.legacy == &sharedWeaponMesh && effect.model.legacyShared);
+        assert(effect.model.jointCount == 1 && effect.model.joints->parent == (JointPose *)-1);
+    }
+    Wind *wind = startWind(2, 1, 40);
+    runTasks(0);
+    assert(wind->phase == 1 && wind->remaining == 3);
+    wind->velocity = {2, 0, -2, 0};
+    wind->change = {1, -1, -1, 0};
+    runTasks(0);
+    assert(wind->velocity.x == 2 && wind->velocity.y == 0 && wind->velocity.z == -2);
+
+    Vec4 origin = {0, 0, 0, 1}, point = {3, 4, 0, 1}, force = {0, 0, 0, 7};
+    createGust(&origin, 1, 5, 2);
+    sampleClothWind(&point, &force);
+    assert(force.x == -2 && force.y == 0 && force.z == 2 && force.w == 7);
+    for (int i = 1; i <= 8; ++i)
+        createGust(&origin, 0.1f, 2, 0);
+    assert(getGust(8) == getGust(0) && getGust(7)->flags == 1);
+    runTasks(0);
+    assert(getGust(0)->radius == 7 && getGust(0)->strength == 0.9f && !getGust(7)->flags);
+    sampleClothWind(&point, &force);
+    assert(std::fabs(force.x + 29) < 0.001 && std::fabs(force.y - 36) < 0.001);
+    runTasks(1);
+    assert(getGust(0)->radius == 7 && layerChanges == 4);
+
+    ModelLighting parent = {};
+    parent.renderFlags = ~0u;
+    for (int i = 0; i < 32; ++i) {
+        WeaponEffect *entry = allocateWeaponEffect(i ? 23 : 0, 4, &parent, 0);
+        assert(entry == &system->effects[i] && entry->joint == 4 && entry->serial == i+1);
+        assert(entry->model.base == geometry + weaponPresets[entry->preset].offset);
+        assert(entry->update == (i ? updateLooseEffect : initFlyingEffect));
+        entry->update = [](void *) { ++updates; };
+        entry->alternate = [](void *) { ++draws; };
+    }
+    assert(!allocateWeaponEffect(23, 0, 0, 0) && parent.renderFlags == 0x9fffffff);
+    FireEffect *fire = system->effects[0].fire;
+    system->effects[0].position.x = 37;
+    runTasks(0);
+    runTasks(1);
+    assert(draws == 32 && updates == 32 && fire->phase == 1);
+    runTasks(0);
+    assert(fire->phase == 2 && fire->particles->position == &system->effects[0].position);
+    assert(fire->smoke->position == fire->position && fire->flash->alpha == 255);
+    assert(fire->trail->points[19].x == 37);
+    fire->stop = 1;
+    runTasks(0);
+    assert(fire->particles->stop && fire->smoke->stop);
+    for (Task *child : { (Task *)fire->particles, (Task *)fire->smoke,
+                         (Task *)fire->trail, (Task *)fire->flash })
+        destroyTask(child);
+    stageSignals = EndStage;
+    stopWeaponEffects();
+    runTasks(0);
+    assert(!stageWind && weaponMaster == system && system->closePhase == 1);
+    runTasks(0);
+    assert(!weaponMaster && !system->effects[31].model.joints);
+    runTasks(0);
+    assert(taskCount == 2);
+    for (int i = 1; i < 32; ++i)
+        assert(!bitmap[i]);
 }
 
 static void testCloth()
@@ -380,4 +513,6 @@ int main()
     assert(instance.blends[0].to == 2 && instance.blends[4].from == 2);
     testInstance(resource);
     testCloth();
+    testLegacyPose();
+    testStageEffects();
 }

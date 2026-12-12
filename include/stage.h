@@ -245,7 +245,7 @@ void queueHealthDisplay(int mode, Actor *actor, int extended, unsigned flags);
 int actorSightBlocked(Actor *actor, Actor *target, int mode);
 void setActorBehavior(Actor *actor, int behavior);
 
-void assignActorSerial(Actor *actor);
+void assignActorSerial(CollisionBody *actor);
 int inStage9FinalPhase(Actor *actor);
 float turnHeading(float heading, float angle);
 void turnActor(Actor *actor, float angle);

@@ -152,7 +152,7 @@ static void frame(int connected, int host, bool twoViews, const char *expected)
 
     ModelLighting legacy = {}, first = {}, second = {};
     legacy.drawType = 1;
-    legacy.unknown38 = &mesh;
+    legacy.highlighted = 1;
     first.drawType = second.drawType = 13;
     first.flags = 0x100;
     second.flags = twoViews ? 0x200 : 0x100;

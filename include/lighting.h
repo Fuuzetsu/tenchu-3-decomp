@@ -79,7 +79,8 @@ struct ModelLighting : ModelDrawNode {
     void *resource, *base;
     struct JointPose *joints;
     unsigned char *motion, *motionData;
-    void *alternate, *unknown38;
+    void *alternate;
+    union { void *highlightData; int highlighted; };
     float farLimit;
     void *unknown40;
     ModelLighting *parent;
@@ -89,7 +90,7 @@ struct ModelLighting : ModelDrawNode {
     union { float motionFrame; unsigned motionFrameBits; };
     float lastFrame, motionSpeed;
     int frame;
-    int unknown64;
+    float cameraDistanceSquared;
     float unknown68, unknown6c;
     Vec4 position, rotation;
     Vec4 origin, lightScale;
@@ -111,7 +112,7 @@ struct ModelLighting : ModelDrawNode {
     unsigned requestedFrame, submittedFrame;
     unsigned char viewDetail[2];
     unsigned short ambientIndex;
-    struct Model *instance;
+    union { struct Model *instance; struct LegacyModel *legacy; };
     Vec4 ambient;
     int legacyShared;
 };

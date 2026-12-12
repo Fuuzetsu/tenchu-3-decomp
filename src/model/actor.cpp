@@ -53,10 +53,10 @@ void resetAppearance(ModelLighting *model, void *base, void *lighting)
         }
         checkModelResource(lighting, mode);
         model->alternate = lighting;
-        model->unknown38 = 0;
+        model->highlightData = 0;
         model->flags |= 2;
     } else {
-        model->alternate = model->unknown38 = 0;
+        model->alternate = model->highlightData = 0;
     }
     // An empty conditional preserves the register choice at this call in VC7.1.
     if (model->base) {}
@@ -119,11 +119,11 @@ void initActorModel(ModelLighting *model, void *base, void *lighting)
     if (lighting) {
         checkModelResource(lighting);
         model->alternate = lighting;
-        model->unknown38 = 0;
+        model->highlightData = 0;
         model->flags |= 2;
     } else {
         model->alternate = 0;
-        model->unknown38 = 0;
+        model->highlightData = 0;
     }
     model->jointCount = 31;
     resourcePool.allocate((void **)&model->joints, 34 * sizeof(JointPose));
@@ -277,8 +277,8 @@ void releaseActorModel(ModelLighting *model)
             resourcePool.release((void **)&model->joints);
             model->joints = 0;
         }
-        if (model->unknown38)
-            model->unknown38 = 0;
+        if (model->highlightData)
+            model->highlightData = 0;
         if (model->unknownC0)
             model->unknownC0 = 0;
         for (i = 0; i < 4; ++i) {

@@ -32,7 +32,8 @@ enum JointFlag { WorldReady = 1, JointBounced = 2, JointStopped = 4 };
 
 struct JointPose {
     unsigned short flags;
-    unsigned char unknown02[6];
+    unsigned short unknown02;
+    JointPose *parent;
     union { float weight; unsigned weightBits; };
     union { float step; unsigned stepBits; };
     Vec4 position, velocity, unknown30, unknown40;
@@ -83,3 +84,12 @@ void unpackExternalRotation(ApiQuaternion *rotation, const MotionKey *key);
 void packPosition(MotionKey *key, const ApiVector3 *position);
 void unpackPosition(ApiVector3 *position, const MotionKey *key);
 void unpackExternalPosition(ApiVector3 *position, const MotionKey *key);
+
+struct JointLink { unsigned short index, parent; };
+struct JointOffset { float x, y, z; };
+
+void initLegacyJoints(const JointLink *links, const JointOffset *offsets,
+                      unsigned short count, JointPose *poses);
+void initSharedModel(ModelLighting *model, const int *offset, unsigned variant,
+                     LegacyModel *mesh, int mode);
+void releaseLegacyModel(ModelLighting *model);

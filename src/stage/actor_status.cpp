@@ -28,7 +28,7 @@ int actorEffectLevel(Actor *actor)
     return 0;
 }
 
-void assignActorSerial(Actor *actor)
+void assignActorSerial(CollisionBody *actor)
 {
     ++actorSerial;
     if (actorSerial >= 50000)

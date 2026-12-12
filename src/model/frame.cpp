@@ -141,7 +141,7 @@ void drawModelFrame()
             if (draw.stagePass)
                 draw.stagePass = 0;
             if (!onlineSessionActive()) {
-                if (draw.legacy->unknown38)
+                if (draw.legacy->highlighted)
                     setModelHighlight(highlightPhase, draw.red, draw.green, draw.blue, draw.alpha);
                 else
                     modelHighlight = 0;

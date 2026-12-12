@@ -509,3 +509,10 @@ checks 260,755 code/table bytes, 99,289 data bytes, 19,695,613 BSS bytes
 and 320 bytes of exception code and metadata. Single, split, host and
 guest frame order pass the host checks. Follow the two rendering
 paths for individual models and their lighting, materials and cloth.
+
+## Legacy joints, stage effects and cloth wind
+
+962 reviewed game functions and 26 generated entries match. The build
+checks 265,874 code/table bytes, 101,170 data bytes, 19,695,621 BSS bytes
+and 320 bytes of exception code and metadata. Follow per-model draw
+selection, lighting, occlusion and the cloth simulation.

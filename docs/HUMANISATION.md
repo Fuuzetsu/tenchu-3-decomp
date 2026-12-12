@@ -1421,3 +1421,30 @@ split viewport consumes all ten deferred slots, including unloaded
 meshes, leaving none for the second. Both effect lists still run.
 The packet cursor and high-water mark calculations are present even
 though no packet writes have been observed here.
+
+## Legacy joints, stage effects and cloth wind
+
+The legacy pose constructor at 0x23ad20 initializes one identity
+pose for the shared mesh. For larger skeletons it resolves 16-bit
+parent indices to pointers and copies joints 10 and 11 to the extra
+slots 31 and 32, linking 32 to 31. The vector used for velocity in
+detached poses starts here as a second copy of the joint offset.
+
+The WepMst task allocates 32 records of 0x27c bytes. Each begins
+with the collision body shared by actors, which explains the call
+to assignActorSerial. The embedded model owns its pose and borrows
+the mesh at 0x7c101c. All 36 presets select resource 94. The
+initial scan includes the last two unusually small offsets 55 and
+56 before the -1 terminator. Entries 23 and 26 use a separate
+callback. Other entries create a fireA task, whose delayed children
+track the position by reference or take snapshots.
+
+The same task has eight gusts at offset 0x4fb0. Only its primary
+update grows their radii and multiplies strength by 0.9. Sampling
+uses a strict radius check and multiplies the outward unit vector
+by 50 times the strength. Stage wind is added before X and Z are
+negated. The wind task clamps Y to a nonnegative range and uses
+symmetric horizontal limits. Tests cover phase changes, scheduler
+dispatch, pool limits, the radius boundary, delayed fire children,
+and the two-step release of all 32 model handles. The child renderers
+and moving object callbacks are outside this check.
