@@ -16,3 +16,12 @@ extern int playbackFrame, recordingFrame, remotePlayback;
 
 void recordEnemyFrames();
 void playEnemyFrame(void *task, int index);
+
+#pragma pack(push, 1)
+struct PlayerAlertFrame {
+    float distance;
+    signed char alert;
+};
+#pragma pack(pop)
+extern PlayerAlertFrame alertFrames[PlaybackFrames];
+extern int viewPlaybackFrame;

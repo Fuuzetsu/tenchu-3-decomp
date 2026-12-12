@@ -702,3 +702,10 @@ remote actor update callbacks through the EneMst controller.
 checks 491,398 code/table bytes, 173,898 data bytes, 20,736,829 BSS bytes
 and 632 bytes of exception code and metadata. Follow EneMst, its
 shared alert state and its target and sight checks.
+
+## Shared alert and defeat controller
+
+1,396 reviewed game functions and 49 generated entries match. The build
+checks 495,008 code/table bytes, 174,128 data bytes, 20,737,849 BSS bytes
+and 632 bytes of exception code and metadata. Recover the sight,
+light and target selection paths called by the local enemy update.

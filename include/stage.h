@@ -247,9 +247,9 @@ struct StageActors {
     unsigned scriptSignal;
     short unknown298;
     unsigned short alertLevel;
-    unsigned char unknown29c[4];
+    short unknown29c, unknown29e;
     short noiseTime[4], noiseActive[4];
-    unsigned char unknown2b0[0x10];
+    short cooldowns[8];
     short count, activeEnemies;
     short defeatedEnemies;
     unsigned char unknown2c6[4];

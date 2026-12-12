@@ -133,7 +133,6 @@ static void checkEffects()
 
 int randomBelow(int limit) { return roll % limit; }
 int randomInt() { return roll; }
-void updateEnemyMaster(void *) {}
 void releaseActorModel(ModelLighting *) {}
 void unregisterActor(Actor *) { ++removals; }
 void freeAttachment(ActorAttachment *) {}
@@ -495,6 +494,7 @@ static void checkRoster()
 }
 
 void checkEnemyFrames();
+void checkEnemyMaster();
 
 void checkPatrol()
 {
@@ -516,6 +516,7 @@ void checkPatrol()
     checkRoster();
     checkStartup();
     checkEnemyFrames();
+    checkEnemyMaster();
     Actor fallen[64] = {};
     for (int i = 0; i < 64; ++i) {
         fallen[i].position.x = (float)i;

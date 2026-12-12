@@ -107,3 +107,14 @@ unsigned actorStageEvent(Actor *actor, Vec4 *position, float *heading);
 void beginActorFall(Actor *actor);
 void displayActorHealth(Actor *actor, Actor *source, int extended, unsigned flags);
 void clearAttachmentHighlight(ActorAttachment *attachment);
+
+extern int playerAlert[2];
+extern float nearestEnemyDistance[2];
+extern Vec4 enemyLightColor;
+extern short defeatSounds[];
+
+void reviveEnemy(Actor *actor);
+void resetDefeatSource(Actor *actor);
+int playDefeatResponse(Actor *actor, int delay);
+void recordPlayerAlert();
+void playPlayerAlert();

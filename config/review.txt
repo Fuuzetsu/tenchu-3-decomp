@@ -11,6 +11,7 @@
 00017010 00017010 reviewed Controller adapter and warnings
 00017040 00017050 reviewed Model frame and viewport passes
 00018c90 00019110 reviewed Enemy updates and frame playback
+0001a9b0 0001a9f0 reviewed Shared alert and defeat controller
 00022560 000227e0 reviewed Resource memory
 00022850 00023330 reviewed Controller adapter and warnings
 00023720 00023d60 reviewed Texture cache
@@ -232,6 +233,7 @@
 001dc0b0 001dc630 reviewed Enemy updates and frame playback
 001dc950 001dc950 reviewed Enemy updates and frame playback
 001e4b60 001e4b90 reviewed Enemy updates and frame playback
+001e63d0 001e63d0 reviewed Shared alert and defeat controller
 001e6e10 001e6e10 reviewed Task scheduling
 001e6e20 001e81c0 reviewed Enemy placement and patrol commands
 001e8930 001e8a20 reviewed Enemy archive and route search
@@ -241,6 +243,7 @@
 001ea890 001eaa90 reviewed Enemy updates and frame playback
 001ead10 001ead10 reviewed Enemy placement and patrol commands
 001eae10 001eae10 reviewed Enemy updates and frame playback
+001ebed0 001ec070 reviewed Shared alert and defeat controller
 001ed920 001ed920 reviewed Stealth attack classification and rewards
 001f0f70 001f0f70 reviewed Enemy updates and frame playback
 001f21c0 001f2310 reviewed Game Over messages

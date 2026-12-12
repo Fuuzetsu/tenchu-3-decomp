@@ -2240,3 +2240,32 @@ path, shared clips, visibility, fall thresholds, attachment clearing,
 local action ordering, noise and body dimensions. Model evaluation,
 terrain movement, damage, sight, network transport and individual
 effect tasks remain outside these tests.
+
+## Shared alert and defeat controller
+
+EneMst runs at priority 9000, before the individual ENE tasks. Its
+player event word marks unavailable or defeated sides in the low two
+bits and latches the response in bit two. Outside split screen it
+always marks the second side. The special response can substitute
+a pending actor and choose a voice by model or by character for model
+20. Camera shot 23 begins with animation 11 and holds its last frame.
+The delay counts the first frame of the transition to animation zero.
+The request fires after the old count reaches 75 or 90. The response
+routine returns zero even on completion.
+
+Every update sets light 30 at the primary camera, expires the four
+noise slots and decreases eight cooldowns. The controller maintains
+two player alerts and a third local slot for non-player targets.
+Only the player slots determine the global level. Stage 24 shares
+all alert changes. On other stages level 2 spreads to both sides in
+split screen, except for sides already at 8. The client copies the
+second player's recorded distance and alert after calculating the
+global level. The five-byte records use a separate playback index
+from the enemy transforms.
+
+The host checks the two contact ranges, nearest distances, per-side
+and shared alerts, all 200 alert slots, the extra frame at noise
+timer zero, revival, duplicate defeat suppression and both delay
+lengths. Sound, light and shot requests are observed at their call
+boundaries. The helper at 0x13c50 used after revival is a shared
+empty function. Its source-level name remains provisional.
