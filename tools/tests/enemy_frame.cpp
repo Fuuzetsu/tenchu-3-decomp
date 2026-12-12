@@ -13,7 +13,7 @@ float healthBeforeChange[2], healthAfterChange[2];
 static Actor *victim;
 static int attachmentId, animation, blend, shared, effect, actorFrames, contacts, moves;
 static int voices, healthDisplays, side, healthFlags;
-extern int sightClips;
+extern int terrainSamples;
 
 Actor *jointTarget() { return victim; }
 int legacyFileIndex(const LegacyModel *) { return attachmentId; }
@@ -219,17 +219,19 @@ static void checkLocalUpdate(ActorType *type)
     actor.pressedButtons = ButtonB;
     actor.lighting.worldMin.y = -120;
     renderFrame = 14;
-    sightClips = 0;
+    terrainSamples = 0;
     player.lighting.position.z = -100;
     actor.type->sightRange = 1000;
     actor.type->horizontalFov = actor.type->verticalFov = 0.8f;
     runEnemy(&actor);
     assert(actionOrder == 123 && actor.action == 58 && actor.buttonBWindow == 6 && actor.buttonBDelay == 26);
-    assert(actorFrames == 2 && contacts == 1 && moves == 1 && sightClips == 1 && (actor.combatFlags & TargetVisible));
+    // Eye at y = -108, target 100 units ahead. A 147-unit segment
+    // visits the starting cell and eight additional 20-unit samples.
+    assert(actorFrames == 2 && contacts == 1 && moves == 1 && terrainSamples == 9 && (actor.combatFlags & TargetVisible));
     player.position.z = 2000;
     ++renderFrame;
     runEnemy(&actor);
-    assert(contacts == 1 && moves == 2 && sightClips == 1 && actor.playerDistance[1] == 2000);
+    assert(contacts == 1 && moves == 2 && terrainSamples == 9 && actor.playerDistance[1] == 2000);
     demoFlags = 1;
     runEnemy(&actor);
     assert(actorFrames == 3 && moves == 2);

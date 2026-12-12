@@ -716,3 +716,10 @@ light and target selection paths called by the local enemy update.
 checks 499,415 code/table bytes, 174,144 data bytes, 20,737,869 BSS bytes
 and 632 bytes of exception code and metadata. Follow the separate
 stage collision tests used by patrol and visibility probes.
+
+## Terrain line and sphere collision
+
+1,409 reviewed game functions and 49 generated entries match. The build
+checks 508,771 code/table bytes, 174,144 data bytes, 20,737,869 BSS bytes
+and 632 bytes of exception code and metadata. Continue with the stage
+area activation tests called from the enemy and stage update paths.

@@ -3,7 +3,9 @@
 #include "resource.h"
 #include "stage.h"
 #include "stage_resources.h"
+#include "terrain.h"
 #include <cassert>
+#include <cstddef>
 #include <cstdio>
 #include <cstring>
 
@@ -16,8 +18,27 @@ void checkEnemyBank();
 static_assert(sizeof(EnemyPlacement) == 64 && sizeof(EnemyScript) == 964);
 static unsigned char archive[2088272 + 2048];
 static int prepared, reads;
-static bool blocked, testingPath;
-int sightClips;
+struct TestGrid {
+    HeightMap map;
+    float heights[4];
+};
+
+static TestGrid grid;
+int terrainSamples;
+
+static void flatTerrain(float height)
+{
+    grid.map.width = grid.map.depth = 1;
+    grid.map.origin = {-2048, 0, 2048, 1};
+    grid.map.spacing = 4096;
+    grid.map.heightOffset = offsetof(TestGrid, heights);
+    for (float &h : grid.heights)
+        h = height;
+    findHeightMap = [](Vec4 *) {
+        ++terrainSamples;
+        return &grid.map;
+    };
+}
 
 void prepareResource(int mode)
 {
@@ -36,26 +57,48 @@ int readResource(const char *path, void *buffer, int offset, int bytes, signed c
     return 1;
 }
 
-int clipStageLine(const Vec4 *start, const Vec4 *end, Vec4 *out, Vec4 *, int mode)
+static void checkGrid()
 {
-    if (!testingPath) {
-        ++sightClips;
-        return 0;
-    }
-    assert(!mode && start->x == 3 && end->x == 8 && end->y == 1 && end->z == 9 && end->w == 1);
-    *out = {7, 1, 8, 1};
-    return blocked;
+    Vec4 start = {10, -20, -20, 1}, end = {10, 20, -20, 1}, hit, normal;
+    assert(clipStageLine(&start, &end, &hit, &normal, 0) == 2 && hit.y == -20 && normal.y == -1);
+    flatTerrain(0);
+    grid.map.origin = {};
+    grid.map.spacing = 40;
+    grid.heights[3] = 20;
+    assert(clipStageLine(&start, &end, &hit, &normal, 0) == 1 && hit.y == 0 && normal.y == -1);
+    assert(clipStageDiagonals(&start, &end, &hit, &normal, 0) == 1 && hit.y > 4.99f && hit.y < 5.01f);
+    assert(!clipStageDiagonals(&end, &start, &hit, &normal, 0));
+    start.x = end.x = 30;
+    assert(clipStageLine(&start, &end, &hit, &normal, 0) == 1 && hit.y > 4.99f && hit.y < 5.01f);
+    assert(clipStageDiagonals(&start, &end, &hit, &normal, 0) == 1 && hit.y > 9.99f && hit.y < 10.01f);
+    grid.heights[1] = grid.heights[2] = 20;
+    grid.heights[3] = 0;
+    assert(clipStageDiagonals(&start, &end, &hit, &normal, 0) == 1 && hit.y > 14.99f && hit.y < 15.01f);
+    end = {70, -20, -20, 1};
+    assert(clipStageLine(&start, &end, &hit, &normal, 0) == 2 && hit.x == 50 && normal.x == -1);
+
+    flatTerrain(0);
+    Vec4 center = {0, -10, 0, 1}, offset = {0, 1, 0, 0};
+    assert(!clipStageRadius(&center, 10, nullptr, &hit, 0));
+    assert(clipStageRadius(&center, 10, &offset, &hit, 0) && hit.y == -10 && hit.w == 1);
+    center.y = 10;
+    assert(!clipStageRadius(&center, 20, nullptr, &hit, 0));
+    center.y = 9;
+    terrainSamples = 0;
+    assert(clipStageRadius(&center, 20, nullptr, &center, 0) && center.y == -20);
+    assert(terrainSamples == 5);
 }
 
 static void checkPath()
 {
     Actor actor = {};
     actor.position = {3, 1, 4, 1};
-    Vec4 delta = {5, 0, 5, 22}, hit = {};
+    flatTerrain(100);
+    Vec4 delta = {5, 10, 5, 22}, hit = {};
     assert(!clipActorPath(&actor, &delta, &hit, ~16u, 16) && !hit.x);
-    blocked = true;
+    flatTerrain(9);
     assert(clipActorPath(&actor, &delta, nullptr, ~16u, 16));
-    assert(clipActorPath(&actor, &delta, &hit, ~16u, 16) && hit.x == 7 && hit.z == 8);
+    assert(clipActorPath(&actor, &delta, &hit, ~16u, 16) && hit.x == 7 && hit.y == 9 && hit.z == 8);
     EnemyCommand route[4] = {};
     route[0].flags = HasPosition;
     route[1].flags = HasPosition;
@@ -139,9 +182,9 @@ static void checkBank(const EnemyBlock &block)
 
 int main(int argc, char **argv)
 {
-    testingPath = true;
+    checkGrid();
     checkPath();
-    testingPath = false;
+    flatTerrain(3000);
     alignas(16) static unsigned char memory[262144], bitmap[128];
     static Allocation records[256];
     resourcePool.init(memory, sizeof(memory), bitmap, 256, records, 256);

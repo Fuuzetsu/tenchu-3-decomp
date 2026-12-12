@@ -2297,3 +2297,27 @@ Host checks cover range, angle bypass, light, fade, target selection,
 restored positions and a triangle blocking both object and actor
 sight while clearing the higher point probe. They use the recovered
 group collision code and a stand-in for the separate stage line test.
+
+## Terrain line and sphere collision
+
+Two line queries step along the unit direction at 20-unit intervals,
+including one extra step of length in the budget. Both return 1 for a
+front face inside the original segment and 2 for a missing or invalid
+cell. In the latter case they write the current sample and the negative
+direction. The sample can lie past the endpoint. Each face test expands
+the cell by 20 in X and Z but keeps the diagonal side test.
+
+The ordinary query splits between B and C. The variant at 0x215120
+keeps this split only when A or D is below both B and C in world space
+(positive Y points down). Its B-C branch projects onto the second
+triangle once with the previous distance before computing the new
+one. The redundant call and the unused fourth components of corner
+vectors follow the executable. Only XYZ participate in the tests.
+
+The sphere query checks repeated cells and columns, adjusts the
+center and bounds together, and uses the A-B-C plane even when
+the fourth corner is off that plane. At 10 units behind the plane it
+stops resolving penetration. The host checks both diagonals, both
+faces, the reverse ray, a map edge, offsets, repeated samples and
+in-place sphere resolution. Patrol and sight tests now use the same
+recovered terrain queries with an adjustable synthetic height map.

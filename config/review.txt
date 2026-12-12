@@ -326,6 +326,7 @@
 00213050 00213050 reviewed Breakable objects, debris and bamboo
 00213660 00213660 reviewed Lighting geometry
 00213750 00214500 reviewed Terrain sampling and camera clearance
+00214520 00216200 reviewed Terrain line and sphere collision
 00217640 00217830 reviewed Stage areas and item actions
 00217860 002178e0 reviewed Stage lighting
 00218790 002187f0 reviewed Stage loaders and hanging props

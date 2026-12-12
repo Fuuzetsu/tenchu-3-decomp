@@ -56,6 +56,7 @@ int traceBodyFiltered(CollisionBody *body, const Vec4 *delta, CollisionResult *h
 int checkBodyRadius(CollisionBody *body, float radius, int option, CollisionResult *hit,
                     unsigned mask, unsigned flags);
 int clipStageLine(const Vec4 *start, const Vec4 *end, Vec4 *out, Vec4 *normal, int option);
+int clipStageDiagonals(const Vec4 *start, const Vec4 *end, Vec4 *out, Vec4 *normal, int option);
 int clipStageRadius(const Vec4 *position, float radius, const Vec4 *offset, Vec4 *out, int option);
 int querySurface(const Vec4 *position, float margin, float *height, unsigned char *material);
 
