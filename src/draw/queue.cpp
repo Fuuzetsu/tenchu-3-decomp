@@ -28,9 +28,9 @@ void DrawQueue::resetBlend()
 void DrawQueue::unusedState(unsigned) {}
 void DrawQueue::unusedPair(unsigned, unsigned) {}
 
-void DrawQueue::beginStrip()
+void DrawQueue::beginFan()
 {
-    stripCount = 0;
+    fanCount = 0;
 }
 
 void DrawQueue::setBlend(unsigned alpha)

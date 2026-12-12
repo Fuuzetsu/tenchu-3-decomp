@@ -39,3 +39,15 @@
   Exclude these from game counts pending boundary review.
 * Next match flush (including its two jump tables), command construction
   and the packet API at 0x2aa430. Then extend boundary auditing and review.
+
+## Drawing dispatch and packets
+
+The first 25 functions, all 14 cursor calls at 0x2aa430 and the color swap
+now match and have [source review](docs/HUMANISATION.md). Including the
+global initializer the build covers 41 entries, 9,613 code/table bytes,
+28 data bytes and 150,888 bytes of checked BSS. The state wrappers beginning
+at 0x134f0 are library calls, outside the drawing recovery.
+
+Next trace the overlay producer at 0x2b2190, its state, and the neighboring
+screen effects. Audit candidate boundaries beyond frame recognition and
+record library exclusions. Keep the match and review counts distinct.

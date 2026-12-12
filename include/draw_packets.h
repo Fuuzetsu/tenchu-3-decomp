@@ -1,0 +1,76 @@
+#pragma once
+
+// Coordinates in the game's drawing packets have four fractional bits.
+// The fourth word of each position is skipped when submitting a vertex.
+struct PacketPosition {
+    int x, y, z;
+    unsigned unknown0c;
+};
+
+struct PacketUV {
+    short u, v;
+};
+
+struct PacketColor {
+    unsigned rgba;
+    float q;
+};
+
+struct PacketST {
+    float s, t;
+};
+
+enum PacketFlag {
+    SmoothShading = 0x08,
+    EnableBlend = 0x40,
+    FixedUV = 0x100
+};
+
+struct TexturedPacket {
+    PacketPosition position[4];
+    PacketColor color[4];
+    PacketST st[4];
+    PacketUV uv[4];
+    unsigned flags;
+};
+
+struct SolidPacket {
+    PacketPosition position[4];
+    PacketColor color;
+    unsigned flags;
+};
+
+struct SpritePacket {
+    PacketPosition corners[2];
+    PacketUV uv[2];
+    unsigned rgba;
+    unsigned flags;
+    unsigned unknown30[4];
+};
+
+struct RectPacket {
+    PacketPosition corners[2];
+    unsigned rgba;
+    unsigned flags;
+    unsigned unknown28[2];
+};
+
+struct FanPoint {
+    PacketPosition position;
+    unsigned rgba;
+    unsigned flags;
+    PacketUV uv;
+};
+
+struct ScreenPoint {
+    float x, y, z;
+    unsigned color;
+};
+
+struct TexturedPoint {
+    float x, y, z;
+    unsigned color;
+    float u, v;
+};
+
+unsigned toARGB(unsigned rgba);

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "render.h"
+#include "draw_packets.h"
 
 struct ColorVertex {
     float x, y, z, rhw;
@@ -46,14 +47,22 @@ struct DrawQueue {
     unsigned width, height;
     Texture *textures[TextureCount];
     unsigned widths[TextureCount], heights[TextureCount];
-    TextureVertex strip[3];
-    int stripCount;
+    TextureVertex fan[3];
+    int fanCount;
 
     DrawQueue();
     void resetBlend();
     void unusedState(unsigned);
     void flush();
-    void beginStrip();
+    void texturedQuad(const TexturedPacket *packet);
+    void solidQuad(const SolidPacket *packet);
+    void shadedQuad(const TexturedPacket *packet);
+    void sprite(const SpritePacket *packet);
+    void rectangle(const RectPacket *packet);
+    void beginFan();
+    void fanPoint(const FanPoint *point);
+    void screenQuad(const ScreenPoint *points);
+    void screenSprite(const TexturedPoint *points);
     void setBlend(unsigned alpha);
     void selectTexture(int slot);
     void clearTexture();

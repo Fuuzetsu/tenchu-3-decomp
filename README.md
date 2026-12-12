@@ -34,3 +34,6 @@ contributes layout only. The full build preserves all unowned bytes, writes
 `.build/default.xbe` and checks the complete SHA-256. The number of matched
 source functions measures recovery. An identical rebuilt executable alone
 does not establish completeness.
+
+[Source review](docs/HUMANISATION.md) records evidence, remaining unknowns
+and target-specific source forms.

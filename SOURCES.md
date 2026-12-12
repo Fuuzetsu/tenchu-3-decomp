@@ -49,3 +49,13 @@ The Xbox render and texture-stage state numbers in
 [Cxbx-Reloaded Xbox types](https://github.com/Cxbx-Reloaded/Cxbx-Reloaded/blob/585c49a50af1255ab155099e06f24505f9c5a800/src/core/hle/D3D8/XbD3D8Types.h).
 Only declarations for calls from the game are needed. Implementations stay
 in the original executable.
+
+## Xbox matching precedents
+
+* [Halo 1 project setup](https://github.com/punpckhdq/halo/blob/31d0e6d924c1d4b4fc3def2cf3a6a71c890331fb/tools/project_x86.py)
+  targets an earlier debug executable and uses separate symbol metadata.
+* [Halo 2 function discovery](https://github.com/kirklandsig/halo2-decompiled/blob/d3839e98fc2b68024c2566639fcff997e13ad63d/tools/functions.py)
+  treats jump tables as part of their functions. Its
+  [library signatures](https://github.com/kirklandsig/halo2-decompiled/blob/d3839e98fc2b68024c2566639fcff997e13ad63d/tools/libsig.py)
+  require library objects. Here the XBE itself supplies section, call
+  and .XTLID evidence. No Halo source, SDK or symbol files enter the build.
