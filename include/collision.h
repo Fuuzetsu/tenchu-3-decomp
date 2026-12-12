@@ -8,8 +8,9 @@ struct CollisionBody : Task {
     Vec4 rotation;
     float radius, height;
     union { float health; unsigned healthBits; };
-    float unknown4c, maxHealth, previousHealth;
-    unsigned char unknown58[8];
+    float damage, maxHealth, previousHealth;
+    short unknown58, impactTime;
+    int unknown5c;
     Vec4 segmentStart, segmentEnd;
     float segmentRadius;
     short category;
@@ -17,7 +18,7 @@ struct CollisionBody : Task {
     signed char bodyType, shape;
     signed char contactType, unknown8b;
     CollisionBody *contact, *source;
-    unsigned unknown94;
+    unsigned damageFlags;
     unsigned short serial;
     unsigned char flags9a, flags9b, flags9c;
     unsigned char unknown9d[3];

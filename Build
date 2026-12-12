@@ -25,9 +25,13 @@ case "${1:-}" in
         src/camera/{controller,follow,look,modes,motion,presets,tracking}.cpp -o .build/test-follow
     .build/test-follow
     "${host[@]}" tools/tests/joint.cpp src/collision/{body,sight}.cpp src/math/{angles,copy,distance,matrix,orientation,vector}.cpp \
-        src/stage/{active,actors,actor_action,actor_animation,actor_status,joint_actions,joint_scene,joint_selection,player_input,scene_actor,stealth,stealth_check}.cpp \
-        src/system/game_state.cpp src/results/score.cpp -o .build/test-joint
+        src/stage/{active,actors,actor_action,actor_animation,actor_attack,actor_status,joint_actions,joint_scene,joint_selection,player_input,scene_actor,stealth,stealth_check}.cpp \
+        src/model/channels.cpp src/system/game_state.cpp src/results/score.cpp -o .build/test-joint
     .build/test-joint
+    "${host[@]}" -fno-pie -no-pie tools/tests/events.cpp src/math/{angles,copy,vector}.cpp \
+        src/stage/{actors,actor_attack,actor_events,actor_status,footsteps,joint_selection,player,stealth,surfaces}.cpp \
+        src/model/channels.cpp src/system/{game_state,input_state}.cpp src/results/score.cpp -o .build/test-events
+    .build/test-events
     "${host[@]}" -fno-pie -no-pie tools/tests/gauge.cpp src/math/{angles,copy,distance,orientation,products,projection,vector,truncate}.cpp \
         src/stage/{actor_status,actor_tasks,clear_event,player_input,skill_demo,skills,stealth_gauge}.cpp \
         src/draw/{color,effect_queue,effect_render,effect_view,gauge_award,gauge_fragments,instance,packet_api,queue,screen_quad,skill_fragments,skill_light,skill_overlay,skill_panels,skill_rings,skill_smoke,skill_symbols,submit}.cpp \

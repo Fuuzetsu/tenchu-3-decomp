@@ -22,8 +22,6 @@ float randomUnit() { return 0.5f; }
 void setFrameBlend(unsigned mode, int amount) { assert(mode == 1 && amount == 96); }
 void setEnvironment(int) {}
 void addStealthGauge(short amount, short player) { assert(player == 0); award += amount; }
-int blendModelChannel(ModelLighting *, int, int, float) { return 0; }
-void playModelChannel(ModelLighting *, int, int, int) {}
 int checkBodyContacts(CollisionBody *, const Vec4 *delta, CollisionResult *hit, unsigned mask, unsigned)
 {
     assert(delta->y == 15 && mask == 0x20000);
@@ -102,7 +100,6 @@ Task *createTask(TaskCallback callback, short priority, unsigned size, const cha
     return actor;
 }
 void destroyTask(Task *) { ++freed; }
-void setAttachmentVisibility(ModelLighting *, int, int) {}
 ActorAttachment *createAttachment(int id, int mode, ModelLighting *, Actor *actor)
 {
     assert(id == actor - copies && mode == 5);

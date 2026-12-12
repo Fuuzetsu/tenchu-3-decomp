@@ -97,6 +97,8 @@
 0019c800 0019cec0 reviewed Orbiting symbols and reveal fragments
 0019d700 0019d780 reviewed Skill demonstration and reveal
 001d9c40 001d9c40 reviewed Stealth attack classification and rewards
+001dad90 001dba50 reviewed Frame scripts, footsteps and model channels
+001dbff0 001dbff0 reviewed Frame scripts, footsteps and model channels
 001e6e10 001e6e10 reviewed Task scheduling
 001e9c00 001e9c00 reviewed Stealth attack classification and rewards
 001e9da0 001ea040 reviewed Stealth attack classification and rewards
@@ -119,6 +121,7 @@
 0020bfa0 0020c480 reviewed Actor animation blending and shared motion
 0020c650 0020c650 reviewed Joint stealth kill choreography
 0020c6b0 0020c6b0 reviewed Stealth attack classification and rewards
+0020c730 0020cb20 reviewed Frame scripts, footsteps and model channels
 0020cbc0 0020cbc0 reviewed Joint stealth kill choreography
 0020eb60 0020f0a0 reviewed Joint kill selection and sight lines
 0020f100 0020f100 reviewed Stealth attack classification and rewards
@@ -224,9 +227,11 @@
 002c3060 002c3620 reviewed Inventory and carried items
 002ca1b0 002ca1b0 reviewed Matrices and projection
 002cd1a0 002cd2a0 reviewed Saved progress
+002cf150 002cf5b0 reviewed Frame scripts, footsteps and model channels
 002d1970 002d1970 reviewed Camera setup
 002d19f0 002d1bb0 reviewed Game Over messages
 002d1d00 002d1d00 reviewed Compressed assets
 002d1d80 002d1d80 reviewed Game Over messages
 002d3fd0 002d4590 reviewed Task scheduling
+002f3840 002f3990 reviewed Frame scripts, footsteps and model channels
 002f99c0 002f99c0 reviewed Lighting geometry

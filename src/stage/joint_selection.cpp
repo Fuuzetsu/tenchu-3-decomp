@@ -9,8 +9,8 @@ DATA_SECTION JointScene *jointScene = 0;
 // direction behind the victim. The positive branch includes zero.
 DATA_SECTION ActorFrameEvent rikimaruAyamePositive[] = {
     {3, FrameSound, 24, 0},
-    {5, FrameBlend0, 7, 10},
-    {5, FrameBlend1, 1, 10},
+    {5, FrameBlendEyes, 7, 10},
+    {5, FrameBlendMouth, 1, 10},
     {5, FrameVoice, 8, 0},
     {35, FrameSound, 67, 0},
     {47, FrameSound, 3198, 0},
@@ -41,8 +41,8 @@ DATA_SECTION ActorFrameEvent rikimaruAyameNegative[] = {
     {22, FrameSound, 33, 0},
     {33, FrameSound, 32, 0},
     {33, FrameVoice, 9, 0},
-    {33, FrameBlend0, 7, 10},
-    {33, FrameBlend1, 1, 10},
+    {33, FrameBlendEyes, 7, 10},
+    {33, FrameBlendMouth, 1, 10},
     {90, FrameSound, 3007, 0},
     {131, FrameSound, 24, 0},
     {132, FrameSound, 57, 0},
@@ -66,8 +66,8 @@ DATA_SECTION ActorFrameEvent rikimaruAyameNegative[] = {
 
 DATA_SECTION ActorFrameEvent ayameRikimaruPositive[] = {
     {9, FrameSound, 67, 0},
-    {12, FrameBlend0, 7, 10},
-    {12, FrameBlend1, 1, 10},
+    {12, FrameBlendEyes, 7, 10},
+    {12, FrameBlendMouth, 1, 10},
     {12, FrameVoice, 8, 0},
     {22, FrameSound, 33, 0},
     {52, FrameSound, 29, 0},
@@ -84,8 +84,8 @@ DATA_SECTION ActorFrameEvent ayameRikimaruPositive[] = {
 DATA_SECTION ActorFrameEvent ayameRikimaruNegative[] = {
     {17, FrameSound, 59, 0},
     {22, FrameSound, 4, 0},
-    {22, FrameBlend0, 7, 10},
-    {22, FrameBlend1, 1, 10},
+    {22, FrameBlendEyes, 7, 10},
+    {22, FrameBlendMouth, 1, 10},
     {37, FrameSound, 57, 0},
     {41, FrameSound, 5, 0},
     {41, FrameVoice, 8, 0},
@@ -106,8 +106,8 @@ DATA_SECTION ActorFrameEvent ayameRikimaruNegative[] = {
 DATA_SECTION ActorFrameEvent ayameTesshuPositive[] = {
     {7, FrameSound, 6, 0},
     {36, FrameSound, 67, 0},
-    {36, FrameBlend0, 7, 10},
-    {36, FrameBlend1, 1, 10},
+    {36, FrameBlendEyes, 7, 10},
+    {36, FrameBlendMouth, 1, 10},
     {36, FrameVoice, 8, 0},
     {60, FrameSound, 48, 0},
     {75, FrameVoice, 8, 0},
@@ -127,8 +127,8 @@ DATA_SECTION ActorFrameEvent ayameTesshuPositive[] = {
 
 DATA_SECTION ActorFrameEvent ayameTesshuNegative[] = {
     {13, FrameSound, 67, 0},
-    {39, FrameBlend0, 7, 10},
-    {39, FrameBlend1, 1, 10},
+    {39, FrameBlendEyes, 7, 10},
+    {39, FrameBlendMouth, 1, 10},
     {39, FrameSound, 3194, 0},
     {39, FrameVoice, 8, 0},
     {53, FrameSound, 6, 0},
@@ -165,8 +165,8 @@ DATA_SECTION ActorFrameEvent tesshuAyamePositive[] = {
     {30, FrameSound, 3009, 0},
     {36, FrameSound, 33, 0},
     {40, FrameSound, 67, 0},
-    {40, FrameBlend0, 7, 10},
-    {40, FrameBlend1, 1, 10},
+    {40, FrameBlendEyes, 7, 10},
+    {40, FrameBlendMouth, 1, 10},
     {51, FrameSound, 3194, 0},
     {51, FrameVoice, 8, 0},
     {79, FrameSound, 67, 0},
@@ -186,8 +186,8 @@ DATA_SECTION ActorFrameEvent tesshuAyamePositive[] = {
 };
 
 DATA_SECTION ActorFrameEvent tesshuAyameNegative[] = {
-    {15, FrameBlend0, 7, 10},
-    {15, FrameBlend1, 1, 10},
+    {15, FrameBlendEyes, 7, 10},
+    {15, FrameBlendMouth, 1, 10},
     {15, FrameVoice, 8, 0},
     {27, FrameSound, 16, 0},
     {37, FrameSound, 24, 0},
@@ -221,8 +221,8 @@ DATA_SECTION ActorFrameEvent tesshuAyameNegative[] = {
 };
 
 DATA_SECTION ActorFrameEvent rikimaruTesshuPositive[] = {
-    {13, FrameBlend0, 7, 10},
-    {13, FrameBlend1, 1, 10},
+    {13, FrameBlendEyes, 7, 10},
+    {13, FrameBlendMouth, 1, 10},
     {13, FrameVoice, 0, 0},
     {27, FrameSound, 29, 0},
     {50, FrameSound, 57, 0},
@@ -246,8 +246,8 @@ DATA_SECTION ActorFrameEvent rikimaruTesshuNegative[] = {
     {27, FrameSound, 59, 0},
     {30, FrameSound, 29, 0},
     {32, FrameVoice, 8, 0},
-    {32, FrameBlend0, 7, 10},
-    {32, FrameBlend1, 1, 10},
+    {32, FrameBlendEyes, 7, 10},
+    {32, FrameBlendMouth, 1, 10},
     {57, FrameSound, 3009, 0},
     {92, FrameSound, 3009, 0},
     {98, FrameSound, 67, 0},
@@ -268,8 +268,8 @@ DATA_SECTION ActorFrameEvent tesshuRikimaruPositive[] = {
     {10, FrameSound, 3009, 0},
     {19, FrameSound, 3009, 0},
     {33, FrameSound, 24, 0},
-    {38, FrameBlend0, 7, 10},
-    {38, FrameBlend1, 1, 10},
+    {38, FrameBlendEyes, 7, 10},
+    {38, FrameBlendMouth, 1, 10},
     {38, FrameVoice, 8, 0},
     {55, FrameSound, 67, 0},
     {60, FrameSound, 29, 0},
@@ -286,8 +286,8 @@ DATA_SECTION ActorFrameEvent tesshuRikimaruPositive[] = {
 
 DATA_SECTION ActorFrameEvent tesshuRikimaruNegative[] = {
     {16, FrameSound, 67, 0},
-    {26, FrameBlend0, 7, 10},
-    {26, FrameBlend1, 1, 10},
+    {26, FrameBlendEyes, 7, 10},
+    {26, FrameBlendMouth, 1, 10},
     {26, FrameVoice, 8, 0},
     {57, FrameSound, 67, 0},
     {149, FrameSound, 58, 0},

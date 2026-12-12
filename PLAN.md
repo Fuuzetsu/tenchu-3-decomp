@@ -436,3 +436,9 @@ bytes. Complete the orbiting symbols and fragments for the reveal.
 checks 209,037 code/table bytes, 91,341 data bytes and 17,606,788 BSS
 bytes. All SSDmn layers now run in the gauge harness. The disc checks
 pass. Follow playFrameEvents into its actor, animation and audio paths.
+
+## Frame scripts, footsteps and model channels
+
+785 reviewed game functions and four generated entries match. The build
+checks 215,277 code/table bytes, 94,549 data bytes and 17,606,788 BSS
+bytes. Continue into channel resources, voice selection and effects.

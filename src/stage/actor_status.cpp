@@ -160,7 +160,7 @@ int eventEligibility(Actor *actor)
 int beginActorEvent(Actor *actor)
 {
     if (eventEligibility(actor) == 1) {
-        actor->flags |= 0x2000;
+        actor->flags |= ActorInEvent;
         clearActorEffect(actor);
         controlLocks |= 9;
         return 1;

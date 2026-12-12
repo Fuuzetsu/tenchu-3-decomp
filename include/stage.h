@@ -31,6 +31,8 @@ struct ActorType {
     ActorAnimation *animations;
     int unknown20;
     float radius, height;
+    unsigned char unknown2c[0x38];
+    short guardDuration, unknown66;
 };
 
 struct Actor : CollisionBody {
@@ -38,7 +40,7 @@ struct Actor : CollisionBody {
     unsigned char unknown220[0x38];
     Vec4 stagePosition;
     Vec4 previousPosition;
-    unsigned char unknown278[0x10];
+    Vec4 movement;
     Vec4 anchorA, anchorB;
     unsigned char unknown2a8[0x30];
     Vec4 localAnchor;
@@ -75,7 +77,9 @@ struct Actor : CollisionBody {
     Actor *partner;
     int pairedAction;
     float viewHeading;
-    unsigned char unknown4a8[0x16];
+    unsigned char unknown4a8[8];
+    short guardTime, guardFrame;
+    unsigned char unknown4b4[10];
     short eventIndex;
     ActorFrameEvent *events;
     unsigned short actorIndex;
@@ -94,7 +98,8 @@ struct Actor : CollisionBody {
     unsigned char unknown500[0x44];
     int areaLayer;
     unsigned char unknown548[0xe];
-    unsigned char effectFlags, behaviorId, previousBehavior, unknown559;
+    unsigned char effectFlags, behaviorId, previousBehavior;
+    signed char foot;
     short timer55a;
     unsigned char unknown55c[0x24];
     unsigned short changeFlags;
@@ -163,6 +168,7 @@ void startNegative(Actor *actor, unsigned short pause, int frames);
 void stopNegative(int player);
 Task *createNegative(int player);
 
+void recordNoise(const Vec4 *position, float rangeSquared);
 int playerSurfaceFlags(Actor *actor);
 void positionPlayerPair(int index);
 extern unsigned short actorSerial, playerStatus[2];
@@ -170,11 +176,18 @@ extern unsigned controlLocks;
 extern short eventBlockers;
 struct StageActors {
     Actor *actors[128];
-    unsigned char unknown200[0x9a];
+    unsigned char unknown200[0x40];
+    Vec4 noisePosition[4];
+    float noiseRangeSquared[4];
+    unsigned char unknown290[0xa];
     unsigned short alertLevel;
-    unsigned char unknown29c[0x24];
+    unsigned char unknown29c[4];
+    short noiseTime[4], noiseActive[4];
+    unsigned char unknown2b0[0x10];
     short count;
-    unsigned char unknown2c2[0x18];
+    unsigned char unknown2c2[0x16];
+    signed char noiseIndex;
+    unsigned char unknown2d9;
     signed char jointSceneActive;
     unsigned char unknown2db;
 };
@@ -204,7 +217,8 @@ int updateActorTimers(Actor *actor);
 
 enum ActorFlags {
     ActorReady = 1, ActorActive = 2, AnimationBlending = 4, AnimationEnded = 8,
-    AnchorsSet = 0x10, ActorDetached = 0x4000, SharedAnimation = 0x8000000,
+    AnchorsSet = 0x10, AttackActive = 0x1000, ActorInEvent = 0x2000,
+    ActorDetached = 0x4000, GuardActive = 0x10000, SharedAnimation = 0x8000000,
     ActorRemoved = 0x80000000
 };
 
@@ -230,3 +244,20 @@ void setAttachmentVisibility(ModelLighting *model, int visible, int alternate);
 void queueHealthDisplay(int mode, Actor *actor, int extended, unsigned flags);
 int actorSightBlocked(Actor *actor, Actor *target, int mode);
 void setActorBehavior(Actor *actor, int behavior);
+
+void assignActorSerial(Actor *actor);
+int inStage9FinalPhase(Actor *actor);
+float turnHeading(float heading, float angle);
+void turnActor(Actor *actor, float angle);
+void addActorMovement(Actor *actor, float heading, float distance);
+void scaleActorMovement(Actor *actor, float heading, float distance, float scale);
+void offsetActorMovement(Actor *actor, const Vec4 *offset);
+void beginAttack(Actor *actor, float damage, unsigned flags, unsigned mask, short impact);
+void endAttack(Actor *actor);
+void beginGuard(Actor *actor);
+void endGuard(Actor *actor);
+void setJointAnchors(Actor *actor);
+void setAttackMask(ModelLighting *model, unsigned mask);
+void setAttackDamage(ModelLighting *model, Actor *actor, unsigned mask, float damage, unsigned flags);
+void requestModelEffect(ModelLighting *model, int enable);
+void requestAlternateEffect(ModelLighting *model, int enable);

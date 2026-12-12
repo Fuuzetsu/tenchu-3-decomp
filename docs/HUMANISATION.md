@@ -1136,3 +1136,37 @@ explains why a host test with zero initial lifetime produces two
 3,623-word commands. The tests inspect those commands without asking
 a graphics device to read missing vertices. Both paths check the
 eighteen symbol passes and final cleanup using all original demo tasks.
+
+## Frame scripts, footsteps and model channels
+
+The dispatcher at 0x1dad90 keeps a separate cursor per actor. It
+consumes all events on the current and previous frame and stops on
+any other frame. Blending or entering with the sentinel at the cursor
+resets it. Each callback word is a 32-bit Xbox address. The second
+form gets a writable pointer to the parameter word in the script.
+The host test checks both call signatures in a low-address executable.
+
+The damage event stores base damage and impact. Enabling the attack
+applies player, mission and status multipliers in that order, changes
+the collision and model masks and issues a serial number. The guard
+names are provisional. The duration comes from actor type offset 0x64,
+is shifted left by three like attack impact, and the contact path at
+0x2072ab subtracts impact from that counter. The other window has a
+separate mask and uses the shape and damage fields on the collision body.
+
+The footstep banks have the same 31 references into 13 groups as the
+material table. Pairs at offsets 0, 2 and 4 alternate feet. The third
+pair and single sounds can also record a noise on eligible surfaces.
+The ring holds four positions with squared ranges and four or five
+ticks of lifetime. Selection 0x2001 replaces even model 54's override
+with a random choice. The test covers both branches of 0x2002 and
+checks local versus host sound routing.
+
+The channel lookup at 0x2cf0b0 names Eyes, Mouth, RHand and LHand.
+Thirteen eye and eight mouth scripts use 12-byte commands. A jump
+reuses the delay word as an absolute command index. The timer and delay
+compares use the values before decrement. An exact weight of one does
+not report overflow. The event test drives all 47 opcodes, including
+all six cut directions and the 247 events in the joint scenes. It
+checks the recovered attack, channel, healing and surface logic with
+stand-ins for audio, effects and device calls.
