@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$(readlink -f "$0")")"
+case "${1:-}" in
+  test)
+    PYTHONPATH=tools python3 -m unittest discover -s tools/tests
+    ruff check tools
+    ruff format --check tools
+    ;;
+  *) echo "Usage: ./Build test" >&2; exit 2 ;;
+esac

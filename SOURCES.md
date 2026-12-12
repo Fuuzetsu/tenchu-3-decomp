@@ -1,0 +1,43 @@
+# Evidence and tools
+
+## User-supplied files
+
+| Input | SHA-256 |
+| --- | --- |
+| Xbox game partition | `0b667b806ef14142842f04a550af81eb3d5657f4c13e945bc029e953766fbaba` |
+| Xbox default.xbe | `e7a2909056a56f38f857d9abb23724a10ae377b7dc39de3522ecac9e8915faef` |
+| Prototype default.xbe | `17dcbb79aea4767b8f25c5d0cb21750f18945d9846dd96f27777b9c7acaf6d93` |
+| PS2 SLUS_203.97 | `c2f8a5170598037573fd33d2d7a9974568d838ffa7cbe976ed21f3d8a8c1503d` |
+
+The prototype uses a different build and library revision. Its header and
+debug strings were checked for symbols. The US PS2 executable has empty
+ELF string and symbol tables. Both are optional research evidence only.
+The Xbox executable provides the addresses, instructions, layout and
+constants used for reconstruction. Names are inferred unless identified as
+original.
+
+## Precedents
+
+* [Tenchu 2](https://github.com/Fuuzetsu/tenchu-2-decomp/tree/01105dba249659c2331768510cffd78fee6daf8e)
+  at `01105dba` supplies the development shell wrapper, nixpkgs-tools
+  lock input, workflow and ignore conventions. See its dev.sh, flake.lock,
+  README.md, AGENTS.md and docs/HUMANISATION.md.
+* The first [Tenchu project](https://github.com/Fuuzetsu/tenchu-decomp/tree/78c1d9725eb5bd7da87b974ab87a3395f36619d8)
+  was inspected at `78c1d972` for layout. The earlier projects are independent
+  of the Xbox build.
+* Local nixpkgs `427458ad`, pkgs/by-name/wi/wibo/package.nix, was checked
+  for available wibo versions. The pinned executable in flake.nix is newer.
+
+## Compiler
+
+The [Halo 2 compiler notes](https://github.com/kirklandsig/halo2-decompiled)
+suggested testing MSVC 13.10.3077 for this XDK generation. The
+[Thief 3 tool survey](https://veradictus.github.io/Thief3-Decomp/research/llm-matching)
+identified the Win32 compiler bundle. Actual compiler choice and flags are
+tested against this game's own code.
+
+[flake.nix](flake.nix) pins [wibo 1.2.0](https://github.com/decompals/wibo/releases/tag/1.2.0)
+and the Win32 7.1 compiler in the
+[20261205 tools release](https://github.com/dbalatoni13/compilers/releases/tag/compilers_20261205).
+Nix checks both hashes and extracts only the compiler and required DLLs.
+No compiler, Xbox SDK, original executable or game data is checked in.
