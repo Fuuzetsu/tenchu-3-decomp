@@ -79,7 +79,8 @@ struct ModelLighting {
     unsigned char unknown90[0x44];
     unsigned renderFlags;
     unsigned short modelId;
-    unsigned char unknownda[0x160 - 0xda];
+    unsigned char unknown0da[0x120 - 0xda];
+    Matrix4 transform;
     unsigned short nearest[2];
     unsigned short lightIndex;
     unsigned char unknown166[0x16];
@@ -94,3 +95,8 @@ int loadActorModel(ModelLighting *model, int id, int option);
 void drawActorModel(ModelLighting *model, int mode);
 void releaseActorModel(ModelLighting *model);
 void initModelAnimation(ModelLighting *model, int bank, int offset);
+
+int blendModelAnimation(ModelLighting *model, int bank, unsigned offset, int frames);
+int updateModelBlend(ModelLighting *model);
+int advanceModelAnimation(ModelLighting *model);
+void jointPosition(Vec4 *position, ModelLighting *model, int joint);

@@ -1,5 +1,6 @@
 // Drive the joint stealth kill task frame by frame without the renderer.
 #include "scene_actor.h"
+#include "actor_animation.h"
 #include "player_camera.h"
 #include "camera_control.h"
 #include "save.h"
@@ -16,13 +17,13 @@ static ActorAction actions[100];
 static ActorAnimation motions[177];
 static PlayerCamera bindings[2];
 static int allocated, freed, limit, overlays, effects, shots, events;
-static bool online;
+static bool online, host, modelEnded;
+static int blends;
 static short suspended;
 
 int playerPort[2] = {2, 3};
 SaveData gameSave;
 unsigned recentButtons[2];
-signed char jointSceneActive;
 PlayerCamera *playerCameras[2] = {bindings, bindings + 1};
 Matrix4 identity;
 
@@ -87,13 +88,28 @@ void applyRotationY(Matrix4 *, const Matrix4 *, float) { assert(false); }
 void setProjection(const Matrix4 *) { assert(false); }
 void transformVector(Vec4 *, const Vec4 *) { assert(false); }
 
-void playActorAnimation(Actor *actor, int animation, int) { actor->animation = animation; }
-void playSharedAnimation(Actor *actor, int animation, int)
+Actor *playerActors[2] = {cast, cast + 1};
+AnimationChange actorAnimationChanges[12];
+SpritePacket *spriteBuffer;
+int isSessionHost() { return host; }
+int blendModelAnimation(ModelLighting *model, int, unsigned, int frames)
 {
-    assert(actor->sharedAnimations == motions);
-    actor->animation = animation;
+    assert(frames > 0 && model->frame == 0);
+    ++blends;
+    return 0;
 }
-void updateActorAnimation(Actor *actor) { actor->flags |= AnimationEnded; }
+void rotateXYZ(Matrix4 *out, const Matrix4 *in, const Vec4 *) { *out = *in; }
+int updateModelBlend(ModelLighting *) { return 1; }
+int advanceModelAnimation(ModelLighting *model)
+{
+    ++model->frame;
+    return modelEnded;
+}
+float changeModel(SpritePacket *, ModelLighting *model, int id)
+{
+    model->modelId = id;
+    return 0;
+}
 int playFrameEvents(Actor *actor, ActorFrameEvent *)
 {
     assert(actor == &copies[2]);
@@ -110,6 +126,7 @@ static void tick()
 static void checkScene(int action, int animation, bool split, bool skip, int capacity)
 {
     limit = capacity;
+    modelEnded = true;
     allocated = freed = overlays = effects = shots = events = 0;
     gameFlags = split ? SplitScreen : 0;
     recentButtons[0] = recentButtons[1] = 0;
@@ -117,7 +134,7 @@ static void checkScene(int action, int animation, bool split, bool skip, int cap
     bindings[0].mode = bindings[1].mode = 49;
     Vec4 position = {5, -10000, 2, 1};
     assert(startJointScene(cast, cast + 1, cast + 2, &position, action, 15, 16, nullptr) == &scene);
-    assert(suspended && jointSceneActive && controlLocks == 7 && timerFlags == 1 && eventBlockers == 1);
+    assert(suspended && stageActors.jointSceneActive && controlLocks == 7 && timerFlags == 1 && eventBlockers == 1);
     for (int frame = 0; frame < 10 && scene.phase < 4; ++frame)
         tick();
     if (capacity == 3) {
@@ -165,9 +182,57 @@ static void checkScene(int action, int animation, bool split, bool skip, int cap
     allocated = 0;
     for (int i = 0; i < 3; ++i)
         tick();
-    assert(!jointPlayback && !jointSceneActive && !controlLocks && timerFlags == 1);
+    assert(!jointPlayback && !stageActors.jointSceneActive && !controlLocks && timerFlags == 1);
     tick();
     assert(!timerFlags && freed == capacity + 1);
+}
+
+static void checkSharedMotion()
+{
+    Actor *actor = cast + 2;
+    actor->sharedAnimations = motions;
+    actor->shotTarget = playerActors[1];
+    actor->actorIndex = 3;
+    actor->flags = AnimationEnded;
+    actor->combatFlags = 8;
+    actor->lighting.motionFlags = 0x300;
+    actor->lighting.position = {2, 3, 4, 1};
+    actor->eventIndex = 42;
+    online = host = true;
+    modelEnded = false;
+    motions[11].modelId = 4;
+    playSharedAnimation(actor, 11, 0);
+    AnimationChange *change = &actorAnimationChanges[3];
+    assert(change->source == 1 && change->animation == 11 && change->blendFrames == 1);
+    assert(actor->flags == (AnimationBlending | SharedAnimation));
+    assert(actor->lighting.motionFlags == 16 && !actor->eventIndex);
+    updateActorAnimation(actor);
+    assert(actor->flags == SharedAnimation && actor->lighting.modelId == 4);
+    assert(actor->lighting.transform.rows[3].z == 4);
+    actor->animationEndFrame = 2;
+    updateActorAnimation(actor);
+    assert(!actor->combatFlags && !actor->lighting.motionFlags && !(actor->flags & AnimationEnded));
+    updateActorAnimation(actor);
+    assert(actor->flags & AnimationEnded);
+
+    stageActors.count = 1;
+    stageActors.actors[0] = actor;
+    Actor *player = playerActors[0];
+    player->sharedAnimations = motions;
+    player->shotTarget = actor;
+    playSharedAnimation(player, 7, 5);
+    assert(playerAnimationChanges[0].source == 2 && playerAnimationChanges[0].actorIndex == 3);
+    jointPlayback = 1;
+    jointLeader = 1;
+    playSharedAnimation(player, 8, 4);
+    assert(playerAnimationChanges[0].source == 1 && playerAnimationChanges[0].blendFrames == 4);
+    host = false;
+    playSharedAnimation(player, 20, 1);
+    assert(playerAnimationChanges[0].animation == 8);
+    host = true;
+    playActorAnimation(player, 12, 0);
+    assert(playerAnimationChanges[0].animation == 12 && !(player->flags & SharedAnimation));
+    assert(blends > 0);
 }
 
 int main()
@@ -176,6 +241,7 @@ int main()
     type.animations = motions;
     for (int i = 0; i < 3; ++i) {
         cast[i].type = &type;
+        cast[i].animations = motions;
         cast[i].attachment = &attachments[i];
         cast[i].playerIndex = i;
         attachments[i].id = i;
@@ -201,4 +267,5 @@ int main()
     checkScene(97, 110, true, true, 3);
     for (int i = 0; i < 3; ++i)
         checkScene(2, 9, false, false, i);
+    checkSharedMotion();
 }

@@ -963,3 +963,21 @@ missionScore. The host test verifies both outcomes with otherwise empty
 stats, plus local and remote skip inputs and partial allocation cleanup.
 The Xbox normally remaps eight buttons through the physical port's
 saved bindings. The second pad bypasses this step during online play.
+
+## Actor animation blending and shared motion
+
+An animation record has three halfwords. The first selects a motion
+within the bank named by the second. The third selects the model used
+to play it. The joint scenes all use bank 92, with player models 2, 6
+and 9 and victim model 32. A requested blend time of zero becomes one
+frame. After blending, either reaching the optional frame cutoff or
+the model's own completion flag ends playback.
+
+The host writes a six-byte change record. For shared motion the source
+is player 0, player 1 or a stage actor identified by an additional
+byte. During joint playback this becomes the leader index. The stage
+actor array is limited to 128 entries by both creation paths. A single
+0x2dc-byte clear at 0x1d5c60 includes its count and the joint scene
+flag read by the camera. Remaining fields in the block are provisional.
+The host test uses the recovered actor logic with controlled model
+callbacks, including a cutoff before natural completion.

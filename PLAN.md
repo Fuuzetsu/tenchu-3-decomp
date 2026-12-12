@@ -381,3 +381,10 @@ Rikimaru's, Ayame's and Tesshu's action tables.
 checks 156,127 code/table bytes, 87,726 data bytes and 17,072,963 BSS bytes.
 The complete 0x2a0db0–0x2a3aab group matches. Replace the host test's
 animation stubs with the actor animation update and network state writes.
+
+## Actor animation blending and shared motion
+
+618 reviewed game functions and four generated entries match. The build
+checks 157,818 code/table bytes, 87,726 data bytes and 17,073,710 BSS bytes.
+Disc tests passed with the recovered stage actor block. Trace joint scene
+selection, bank 92 and the old and new model animation loaders.

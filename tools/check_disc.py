@@ -63,6 +63,7 @@ def shot_harness():
             "-D__stdcall=",
             "-D__declspec(x)=",
             "tools/tests/shots.cpp",
+            "src/stage/actors.cpp",
             *(
                 f"src/camera/{unit}.cpp"
                 for unit in ("anchors", "data", "shots", "motion")

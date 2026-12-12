@@ -24,8 +24,8 @@ case "${1:-}" in
     "${host[@]}" tools/tests/follow.cpp src/math/{angles,copy,distance,truncate,vector}.cpp \
         src/camera/{controller,follow,look,modes,motion,presets,tracking}.cpp -o .build/test-follow
     .build/test-follow
-    "${host[@]}" tools/tests/joint.cpp src/math/{copy,orientation,vector}.cpp \
-        src/stage/{active,actor_action,actor_status,joint_actions,joint_scene,player_input,scene_actor}.cpp \
+    "${host[@]}" tools/tests/joint.cpp src/math/{copy,matrix,orientation,vector}.cpp \
+        src/stage/{active,actors,actor_action,actor_animation,actor_status,joint_actions,joint_scene,player_input,scene_actor}.cpp \
         src/system/game_state.cpp src/results/score.cpp -o .build/test-joint
     .build/test-joint
     ruff check tools

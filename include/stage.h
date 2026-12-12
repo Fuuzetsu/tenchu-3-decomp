@@ -11,7 +11,7 @@ struct Actor;
 typedef void (*ActorAction)(Actor *);
 
 struct ActorAnimation {
-    unsigned short offset, bank, unknown04;
+    unsigned short offset, bank, modelId;
 };
 
 struct ActorFrameEvent;
@@ -65,7 +65,7 @@ struct Actor : CollisionBody {
     unsigned char surface, unknown391;
     unsigned char statusFlags;
     unsigned char playerIndex;
-    int unknown394, effectState;
+    int animationEndFrame, effectState;
     unsigned char unknown39c[0x488 - 0x39c];
     Actor *shotSubject, *shotTarget, *lastAttacker;
     ActorAnimation *animations;
@@ -163,7 +163,16 @@ void positionPlayerPair(int index);
 extern unsigned short actorSerial, playerStatus[2];
 extern unsigned controlLocks;
 extern short eventBlockers;
-extern signed char jointSceneActive;
+struct StageActors {
+    Actor *actors[128];
+    unsigned char unknown200[0xc0];
+    short count;
+    unsigned char unknown2c2[0x18];
+    signed char jointSceneActive;
+    unsigned char unknown2db;
+};
+
+extern StageActors stageActors;
 extern Actor *defeatSource;
 extern signed char rikimaruStage9Phase;
 
@@ -187,7 +196,7 @@ void clearActorEffect(Actor *actor);
 int updateActorTimers(Actor *actor);
 
 enum ActorFlags {
-    ActorReady = 1, ActorActive = 2, AnimationPlaying = 4, AnimationEnded = 8,
+    ActorReady = 1, ActorActive = 2, AnimationBlending = 4, AnimationEnded = 8,
     AnchorsSet = 0x10, ActorDetached = 0x4000, SharedAnimation = 0x8000000,
     ActorRemoved = 0x80000000
 };
@@ -198,8 +207,8 @@ void detachActor(Actor *actor);
 void setActorAction(Actor *actor, int action);
 void resetActorAction(Actor *actor, int rate, int alternateRate);
 void setActorAnchors(Actor *actor, int unused);
-void playActorAnimation(Actor *actor, int animation, int rate);
-void playSharedAnimation(Actor *actor, int animation, int rate);
+void playActorAnimation(Actor *actor, int animation, int blendFrames);
+void playSharedAnimation(Actor *actor, int animation, int blendFrames);
 void updateActorAnimation(Actor *actor);
 int playFrameEvents(Actor *actor, ActorFrameEvent *events);
 void freeAttachment(ActorAttachment *attachment);

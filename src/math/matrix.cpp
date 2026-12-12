@@ -162,3 +162,11 @@ void applyMatrix(Vec4 *out, const Matrix4 *matrix, const Vec4 *point)
     apiTransform4(&v, &v, &base);
     assignVector(out, &v);
 }
+
+void setTranslation(Matrix4 *matrix, const Vec4 *position)
+{
+    matrix->rows[3].x = position->x;
+    matrix->rows[3].y = position->y;
+    matrix->rows[3].z = position->z;
+    matrix->rows[3].w = position->w;
+}

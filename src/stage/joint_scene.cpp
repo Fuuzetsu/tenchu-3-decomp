@@ -162,7 +162,7 @@ void updateJointScene(void *task)
         // Fall through on the last tick.
     case 103:
         controlLocks &= ~7;
-        jointSceneActive = 0;
+        stageActors.jointSceneActive = 0;
         ++sequence->phase;
         return;
     case 104:
@@ -178,7 +178,7 @@ JointScene *startJointScene(Actor *first, Actor *second, Actor *victim, const Ve
 {
     JointScene *scene = (JointScene *)createTask(updateJointScene, 150, sizeof(JointScene), "JNT_S");
     if (scene) {
-        jointSceneActive = 1;
+        stageActors.jointSceneActive = 1;
         scene->group = 0x80;
         scene->original[0] = first;
         scene->original[1] = second;

@@ -69,6 +69,7 @@
 000c2ec0 000c2ec0 reviewed 2D drawing
 000cd4f0 000cd4f0 reviewed Camera playback
 000d2820 000d2820 reviewed Matrices and projection
+00143ae0 00143ae0 reviewed Actor animation blending and shared motion
 00159390 00159390 reviewed Vectors, angles and random numbers
 0018be40 0018be40 reviewed Lighting geometry
 0018beb0 0018beb0 reviewed Vectors, angles and random numbers
@@ -86,6 +87,7 @@
 001ffed0 001ffed0 reviewed Vector interpolation and orientation
 00204a80 00204a80 reviewed Joint stealth kill choreography
 0020bf80 0020bf80 reviewed Actor status and positioning
+0020bfa0 0020c480 reviewed Actor animation blending and shared motion
 0020c650 0020c650 reviewed Joint stealth kill choreography
 0020cbc0 0020cbc0 reviewed Joint stealth kill choreography
 0020f920 0020f920 reviewed Joint stealth kill choreography

@@ -179,10 +179,10 @@ static void checkFallback(ShotBank &bank)
     disableShotCollision(0);
     updateCameraShot(&control);
     assert(hits == 5 && view.eye.y != -12345);
-    jointSceneActive = 1;
+    stageActors.jointSceneActive = 1;
     startCameraShot(0, 23, 0, &a, &a, &heading, &heading, &a);
     assert(!control.shot.collision && hits == 5);
-    jointSceneActive = 0;
+    stageActors.jointSceneActive = 0;
     blocked = false;
 }
 

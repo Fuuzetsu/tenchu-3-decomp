@@ -4,8 +4,6 @@
 #include "camera_timing.h"
 #include "stage.h"
 
-DATA_SECTION signed char jointSceneActive = 0;
-
 DATA_SECTION CameraShot fallbackShot = {
     100, 0, 2, 2, {0, -320, -50, 0}, {0, -160, 0, 0}, 60.0f, 0, 0
 };
@@ -71,7 +69,7 @@ int updateCameraShot(CameraController *control)
     s.state = &control->shot;
     s.view = control->camera;
     s.collision = 1;
-    if (jointSceneActive)
+    if (stageActors.jointSceneActive)
         s.collision = 0;
     if (s.state->sequence < 23) {
         s.bank = &shotBanks[control->player];
