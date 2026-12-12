@@ -256,3 +256,11 @@ checks 80,478 code/table bytes, 74,143 data bytes and 17,071,621 BSS bytes.
 The loader, cache and 266 slots match. The startup map supports multiple
 global objects. Follow slot 264 into the disc and controller warnings at
 0x22850 through 0x2371f.
+
+## Controller adapter and warnings
+
+445 reviewed game functions and four generated entries match. The build
+checks 85,301 code/table bytes, 74,491 data bytes and 17,071,681 BSS bytes.
+The port adapter, warning layouts and expanding frame now match. Follow
+the buttons through the polling state machine at 0x250c40 and the repeat
+and vibration logic used by the menus.

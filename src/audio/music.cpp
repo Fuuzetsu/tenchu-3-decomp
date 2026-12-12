@@ -1,9 +1,9 @@
 #include "audio.h"
 #include "audio_api.h"
+#include "controller.h"
 #include "linkage.h"
 
 extern "C" int __stdcall CreateDirectoryA(const char *path, void *attributes);
-extern unsigned short gameMode;
 
 DATA_SECTION GameAudio *gameAudio = 0;
 

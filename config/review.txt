@@ -1,7 +1,9 @@
 # First and last candidate starts (inclusive, hex), kind, review or evidence
 00011000 000134a0 reviewed 2D drawing
 000134f0 000139a0 library D3D state, texture, primitive and shader forwarding inlines
+00017010 00017010 reviewed Controller adapter and warnings
 00022560 000227e0 reviewed Resource memory
+00022850 00023330 reviewed Controller adapter and warnings
 00023720 00023d60 reviewed Texture cache
 00023da0 00023e90 reviewed Texture directories
 00024230 00024740 reviewed File and resource requests
@@ -23,6 +25,7 @@
 00057150 00057150 reviewed Camera playback
 00057260 00057260 reviewed Camera playback
 00057350 00057350 reviewed Vectors, angles and random numbers
+00057390 00057500 reviewed Controller adapter and warnings
 000577b0 00057c40 reviewed Matrices and projection
 00057e50 00058090 reviewed File and resource requests
 0005ef30 0005efe0 reviewed Resource memory
@@ -84,6 +87,7 @@
 00212520 00212520 reviewed Model lighting queries
 00212830 00212830 reviewed Vectors, angles and random numbers
 00212880 00212a30 reviewed Compressed assets
+00212ea0 00212ea0 reviewed Controller adapter and warnings
 00212fb0 00212fb0 reviewed File and resource requests
 00213660 00213660 reviewed Lighting geometry
 00217640 00217830 reviewed Stage areas and item actions

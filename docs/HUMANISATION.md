@@ -626,3 +626,27 @@ for the cache. The startup entry registers 0x33b410 with atexit. The
 two generated functions are counted separately from game code. The
 linker now qualifies these symbols with their source paths, since Visual
 C++ numbers them independently in each object.
+
+## Controller adapter and warnings
+
+Reviewed 11 functions. The port presents two player slots backed by
+four Xbox controller records at stride 0xdc. The packet adapter tests
+the eight pressure inputs against zero, inverts both button bytes and
+scales the four stick axes to 0 through 255. It writes 20 bytes and
+returns 32. A negative port returns the same count without writing.
+Motor power comes from byte 1 of the request and is copied to both
+channels. Controller data and graphics interfaces remain external.
+
+The 0x434d28 DDS header identifies the embedded 512 by 256 warning
+texture. The ten layouts specify the outer frame, one disc message
+and two sets of four controller messages. Drawing expands the frame
+from the vertical center for ten frames, limits the borders to 16 pixels
+each and adds the middle row when the half-height exceeds 16. The
+shared frame function is also called from the save screens.
+
+For a two-player warning, each unplugged controller uses a separate
+row. The single-player branch tests the handle before checking for
+port -2. The original order is preserved. The interrupting condition
+at 0x8c6614 also occurs during save prompts. The two network flags
+tested at 0x17010 are named provisionally based on their roles in
+the synchronized input and sound-event paths.
