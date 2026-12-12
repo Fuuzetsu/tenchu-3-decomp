@@ -501,3 +501,11 @@ submission, per-view processing and cloth motion.
 checks 255,621 code/table bytes, 99,281 data bytes, 19,694,919 BSS bytes
 and 320 bytes of exception code and metadata. Follow the per-view draw
 loop, queued node types and cloth dynamics.
+
+## Model frame and viewport passes
+
+947 reviewed game functions and 26 generated entries match. The build
+checks 260,755 code/table bytes, 99,289 data bytes, 19,695,613 BSS bytes
+and 320 bytes of exception code and metadata. Single, split, host and
+guest frame order pass the host checks. Follow the two rendering
+paths for individual models and their lighting, materials and cloth.

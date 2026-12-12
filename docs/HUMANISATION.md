@@ -1381,8 +1381,8 @@ ascending keys and next to go back. Each of eight layers has a type
 5 marker with the layer in the top nibble. The other eight markers
 all start at key 10. Type 2 enters just before the following layer.
 The 0x8000 bit prevents a second insertion, but the counters still
-include repeat submissions. Two empty conditions in insertModelMarker
-preserve VC7.1's register selection without emitting instructions.
+include repeat submissions. An empty test in insertModelMarker
+preserves VC7.1's register selection without emitting instructions.
 
 Both submission paths return projected depth in units of 256. The
 actual sort keys use four times a priority for actor models and four
@@ -1394,3 +1394,30 @@ The model test checks both results, frozen projections, fade and skip
 rules, per-view flags, list order and duplicate suppression. The
 viewport and other direct D3D forwarding inlines stay outside game
 code.
+
+## Model frame and viewport passes
+
+The frame at 0x235b80 starts by snapshotting effect counts. It chooses
+one full-width viewport, two half-width viewports or the full-width
+camera of the local network player. The session test here reads only
+the connected flag. The earlier onlineSessionActive also requires
+onlineEnabled. The host uses the first camera. The guest draws queued
+remote effects before the deferred stage pass.
+
+The switch consumes the low byte of each node type. Type 1 is a legacy
+model, 11 draws stage geometry and cloth, and 13 draws an actor. Types
+2, 3 and 14 only change view state. The type 5 marker has a separate
+empty branch in the jump table, reproduced with an empty test. The
+original does not initialize the four highlight color arguments when
+running. Its callee reads only the phase, which advances by four and
+wraps from above 280 to -20. The pause path sets all four to 180.
+
+The first actor triggers one full-screen stencil pass and stencil
+clear. Each actor then uses the view flags from submission. The loop
+removes queue bits, relinks the markers and dispatches effects using
+the counts captured at the start. The host test records draw order
+for all four player roles with simulated graphics calls. The first
+split viewport consumes all ten deferred slots, including unloaded
+meshes, leaving none for the second. Both effect lists still run.
+The packet cursor and high-water mark calculations are present even
+though no packet writes have been observed here.

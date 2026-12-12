@@ -9,6 +9,7 @@
 00016570 000165c0 library D3DX vector constructor and matrix identity inline
 000166d0 000169a0 reviewed Effect drawing and screen capture
 00017010 00017010 reviewed Controller adapter and warnings
+00017040 00017050 reviewed Model frame and viewport passes
 00022560 000227e0 reviewed Resource memory
 00022850 00023330 reviewed Controller adapter and warnings
 00023720 00023d60 reviewed Texture cache
@@ -32,6 +33,7 @@
 00029be0 00029d50 reviewed Resource memory
 00029dd0 0002a270 reviewed Media containers
 0002a5b0 0002a640 reviewed Settings and game audio
+000428a0 000428a0 reviewed Model frame and viewport passes
 00043b30 00043b60 library D3D vertex and index buffer creation inlines
 00043bf0 00043c80 library D3D vertex and index buffer lock and unlock inlines
 000448b0 000448b0 library D3DX in-place matrix product inline
@@ -84,6 +86,7 @@
 00057390 00057500 reviewed Controller adapter and warnings
 000577b0 00057c40 reviewed Matrices and projection
 00057c90 00057c90 library D3DX three-vector addition inline
+00057cf0 00057e40 reviewed Model frame and viewport passes
 00057e50 00058090 reviewed File and resource requests
 0005ce30 0005ce30 reviewed Effect drawing and screen capture
 0005ee80 0005ef00 library D3D stdcall forwarding inlines
@@ -92,6 +95,7 @@
 0005f070 0005f070 reviewed File and resource requests
 0005f120 0005f120 reviewed Texture cache
 0005f150 0005f2f0 reviewed Media containers
+0005f320 0005f320 reviewed Model frame and viewport passes
 0005f370 0005f370 reviewed Texture cache
 0005f3c0 0005f3c0 reviewed Media containers
 0005f400 0005f400 reviewed Texture cache
@@ -224,15 +228,19 @@
 00235910 002359a0 reviewed Model resources and channel binding
 002359e0 002359e0 reviewed Model instances and cloth
 00235a30 00235a30 reviewed Model draw submission
+00235b80 00235b80 reviewed Model frame and viewport passes
 00236be0 00236be0 library D3D viewport forwarding inline
 00236c00 00236c00 reviewed Effect drawing and screen capture
 00236c20 002370b0 reviewed Model draw submission
 00237110 00237110 reviewed Detached joints and floor collision
 00237a40 00237a40 reviewed Model draw submission
 00237df0 00237df0 reviewed Model instances and cloth
+002383b0 002383b0 reviewed Model frame and viewport passes
 00238450 00238450 reviewed Model draw submission
 002384e0 002384e0 reviewed Model resources and channel binding
+002386a0 002386a0 reviewed Model frame and viewport passes
 00238760 00238760 reviewed Model draw submission
+002387b0 002387b0 reviewed Model frame and viewport passes
 002387e0 00239030 reviewed Model instances and cloth
 00239370 00239370 reviewed Model draw submission
 0023a1a0 0023a1a0 reviewed Model instances and cloth
@@ -241,6 +249,7 @@
 0023bb80 0023c480 reviewed Motion banks, pose updates and visibility
 0023c620 0023caa0 reviewed Detached joints and floor collision
 0023cfd0 0023d400 reviewed Motion banks, pose updates and visibility
+0023d5a0 0023d5a0 reviewed Model frame and viewport passes
 0023d5c0 0023d5c0 reviewed Vector interpolation and orientation
 0023d5e0 0023d5e0 reviewed Model draw submission
 0023d6f0 0023d840 reviewed Motion banks, pose updates and visibility
@@ -314,6 +323,8 @@
 002d1d00 002d1d00 reviewed Compressed assets
 002d1d80 002d1d80 reviewed Game Over messages
 002d3fd0 002d4590 reviewed Task scheduling
+002f2960 002f2960 reviewed Model frame and viewport passes
 002f3840 002f3990 reviewed Frame scripts, footsteps and model channels
+002f7090 002f7090 reviewed Model frame and viewport passes
 002f99c0 002f99c0 reviewed Lighting geometry
 002fad50 002fad50 generated Shared empty destructor

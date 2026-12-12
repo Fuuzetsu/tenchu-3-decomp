@@ -87,9 +87,8 @@ void insertModelMarker(ModelDrawNode *node)
     ModelDrawNode *first;
     ModelDrawNode *where = &drawHead;
     int inserted = 0;
-    // The empty conditions affect VC7.1 register selection at the loop entry.
-    if (false) {}
-    if (false) {}
+    // The empty marker test preserves VC7.1 register selection at the loop entry.
+    if (node->drawType & InDrawList) {}
     do {
         if (where->sortKey > node->sortKey) {
             first = where->next;

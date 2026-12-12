@@ -143,6 +143,7 @@ struct Model {
     void setJointBlend(int enabled, int joint);
     void setJointTranslation(int enabled, int joint);
 
+    void drawJointAxes();
     void setMaterialOption(const char *name, unsigned char value);
     int hasChannel(const char *name, int variant, int key);
     int setChannel(const char *name, int from, int to, float weight, int unused);

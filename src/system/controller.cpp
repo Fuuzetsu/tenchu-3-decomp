@@ -11,11 +11,21 @@ DATA_SECTION int forceControllerCheck = 0;
 DATA_SECTION int checkBothPads = 0;
 DATA_SECTION unsigned short controllerFlags = 0;
 
-extern int onlineEnabled, sessionConnected;
+extern int onlineEnabled, sessionConnected, sessionHost;
 
 int onlineSessionActive()
 {
     return onlineEnabled && sessionConnected;
+}
+
+int isSessionConnected()
+{
+    return sessionConnected;
+}
+
+int isSessionHost()
+{
+    return sessionHost;
 }
 
 int padState(int player, int slot)

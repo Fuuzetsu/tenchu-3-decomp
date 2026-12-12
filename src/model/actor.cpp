@@ -59,7 +59,7 @@ void resetAppearance(ModelLighting *model, void *base, void *lighting)
         model->alternate = model->unknown38 = 0;
     }
     // An empty conditional preserves the register choice at this call in VC7.1.
-    if (false) {}
+    if (model->base) {}
     copyModelBounds(model);
     model->farLimit = 10000.0f;
 }

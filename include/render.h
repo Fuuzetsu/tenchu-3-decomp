@@ -6,9 +6,9 @@ struct Texture;
 enum RenderState {
     AlphaBlendEnable = 59, AlphaTestEnable = 60, SourceBlend = 62,
     DestinationBlend = 63, DepthWriteEnable = 64, ShadeMode = 66,
-    BlendOperation = 74, FogStart = 94, FogEnd = 95, LightingEnable = 102,
+    StencilFunction = 70, BlendOperation = 74, FogStart = 94, FogEnd = 95, LightingEnable = 102,
     ColorVertexEnable = 105, FogColor = 138,
-    DepthEnable = 143, CullMode = 147
+    DepthEnable = 143, StencilEnable = 144, CullMode = 147
 };
 
 enum StageState {
@@ -18,7 +18,7 @@ enum StageState {
 };
 
 enum {
-    Flat = 0x1d00, Gouraud = 0x1d01,
+    CompareLess = 0x201, Flat = 0x1d00, Gouraud = 0x1d01,
     BlendOne = 1, SourceAlpha = 0x302, InverseSourceAlpha = 0x303,
     Add = 0x8006, ReverseSubtract = 0x800b,
     Wrap = 1, Clamp = 3, LinearFilter = 2, Modulate = 4, Modulate2x = 5, Modulate4x = 6,
@@ -61,3 +61,10 @@ int __stdcall SetRenderTarget(Surface *target, Surface *depth);
 int __stdcall Clear(unsigned count, const void *rects, unsigned flags, unsigned color, float depth, unsigned stencil);
 int __stdcall SetBufferScale(float x, float y);
 }
+
+struct Viewport {
+    unsigned x, y, width, height;
+    float minDepth, maxDepth;
+};
+
+extern "C" int __stdcall SetViewport(const Viewport *viewport);
