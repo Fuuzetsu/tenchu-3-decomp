@@ -11,7 +11,7 @@ struct Actor;
 typedef void (*ActorAction)(Actor *);
 
 struct ActorAnimation {
-    unsigned short first, second, unknown04;
+    unsigned short offset, bank, unknown04;
 };
 
 struct ActorFrameEvent;
@@ -185,3 +185,25 @@ unsigned actorState(Actor *actor);
 unsigned char actorEffect(Actor *actor);
 void clearActorEffect(Actor *actor);
 int updateActorTimers(Actor *actor);
+
+enum ActorFlags {
+    ActorReady = 1, ActorActive = 2, AnimationPlaying = 4, AnimationEnded = 8,
+    AnchorsSet = 0x10, ActorDetached = 0x4000, SharedAnimation = 0x8000000,
+    ActorRemoved = 0x80000000
+};
+
+extern ActorType *actorTypes[];
+int activateActor(Actor *actor);
+void detachActor(Actor *actor);
+void setActorAnchors(Actor *actor, int unused);
+void playActorAnimation(Actor *actor, int animation, int rate);
+void playSharedAnimation(Actor *actor, int animation, int rate);
+void updateActorAnimation(Actor *actor);
+void playFrameEvents(Actor *actor, ActorFrameEvent *events);
+void freeAttachment(ActorAttachment *attachment);
+
+void loadPlayer(void *task);
+Actor *createPlayer(unsigned char player, short type);
+void startPlayerEffects(Actor *actor);
+void removePlayer(Actor *actor);
+void clearActiveSkills();

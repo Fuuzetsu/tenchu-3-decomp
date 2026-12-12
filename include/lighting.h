@@ -89,3 +89,8 @@ struct ModelLighting {
 
 void selectStageLights(ModelLighting *model, int stage, int alternate);
 void nearestLights(ModelLighting *model, float *strength, const Vec4 *position);
+
+int loadActorModel(ModelLighting *model, int id, int option);
+void drawActorModel(ModelLighting *model, int mode);
+void releaseActorModel(ModelLighting *model);
+void initModelAnimation(ModelLighting *model, int bank, int offset);

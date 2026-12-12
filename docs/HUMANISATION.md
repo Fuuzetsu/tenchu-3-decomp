@@ -929,3 +929,17 @@ view type. Stage setting 2 forces type 4, otherwise materials 13 and
 above override the stage choice with type 3. Shots 8 and 9 use a single
 body for both anchors. Shot 13 uses the two models' positions and the
 bodies' headings. The other shots track two bodies.
+
+## Player and scene actor lifetimes
+
+PLAYER, SSPLY and FAKE all allocate 0x7d8 bytes. The normal player
+factory assumes allocation succeeds. Removal returns equipment to
+stock on its first tick, then releases the model and uses the player
+index again after task destruction to clear the slot. SSPLY makes a
+stand-in using the same character and collision dimensions. It runs
+animations 173 through 176. It counts four completions of 174 before
+advancing. Its model and task are released on the same tick after a
+delay. FAKE instead releases the attachment, model and task on three
+successive ticks. The loaders fall through all the way to the active
+bit test when a model is immediately available. The first two
+halfwords of a motion record select the animation offset and bank.

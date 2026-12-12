@@ -158,7 +158,10 @@
 00296170 00296270 reviewed Actor status and positioning
 00296340 00296340 reviewed Mission skills and ability menu
 002963c0 002965c0 reviewed Actor status and positioning
+002a0db0 002a1130 reviewed Player and scene actor lifetimes
 002a1160 002a1930 reviewed Player camera subjects
+002a19a0 002a1e40 reviewed Player and scene actor lifetimes
+002a2bf0 002a2cd0 reviewed Player and scene actor lifetimes
 002a3ab0 002a3f50 reviewed Actor suspension and stage tasks
 002a4010 002a4010 reviewed Mission skills and ability menu
 002a4520 002a4520 reviewed Actor status and positioning

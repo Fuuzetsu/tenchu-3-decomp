@@ -367,3 +367,10 @@ Trace the JNT_S scene at 0x2a2e50, its three actor tasks and action table.
 checks 146,135 code/table bytes, 87,702 data bytes and 17,072,959 BSS bytes.
 The player-to-camera interface matches. Follow SSPLY and JNT_S to
 identify the scene actors' animation and camera callbacks.
+
+## Player and scene actor lifetimes
+
+595 reviewed game functions and four generated entries match. The build
+checks 149,078 code/table bytes, 87,715 data bytes and 17,072,959 BSS bytes.
+Recover the four triples of joint stealth kill actions identified in
+Rikimaru's, Ayame's and Tesshu's action tables.
