@@ -1,7 +1,15 @@
 #pragma once
 
+// Xbox handles can live in four-byte aligned records such as enemy
+// placements. Keep that alignment when testing with 64-bit pointers.
+#ifdef __GNUC__
+typedef void *PoolAddress __attribute__((aligned(4)));
+#else
+typedef void *PoolAddress;
+#endif
+
 struct Allocation {
-    void **handle;
+    PoolAddress *handle;
     unsigned first, count;
 };
 
@@ -10,13 +18,13 @@ public:
     int init(unsigned char *memory, unsigned bytes, unsigned char *bits, unsigned unit,
              Allocation *records, unsigned slots);
     void reset();
-    void allocate(void **handle, unsigned size);
-    void release(void **handle);
-    void resize(void **handle, unsigned size);
+    void allocate(PoolAddress *handle, unsigned size);
+    void release(PoolAddress *handle);
+    void resize(PoolAddress *handle, unsigned size);
 
 private:
     Allocation *freeEntry();
-    Allocation *lookup(void **handle);
+    Allocation *lookup(PoolAddress *handle);
     unsigned findRun(unsigned count);
     void toggle(unsigned first, unsigned count);
 

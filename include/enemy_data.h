@@ -5,8 +5,8 @@
 enum EnemyCommandFlags { HasPosition = 1, EndOfScript = 2 };
 
 struct EnemyCommand {
-    unsigned short action;
-    short angle, option, frames;
+    unsigned short action, angle;
+    short option, frames;
     unsigned flags;
     short x, z, unknown10, unknown12;
 };
@@ -73,3 +73,20 @@ EnemyPlacement *stageEnemyPlacements();
 
 int nearestScriptPoint(struct Actor *actor);
 int clipActorPath(struct Actor *actor, const Vec4 *offset, Vec4 *hit);
+
+extern EnemyPlacement stage17Enemies[15];
+extern EnemyPlacement unassignedEnemies[8];
+extern EnemyPlacement stage12Enemies[19];
+extern EnemyPlacement stage13Enemies[6];
+extern EnemyPlacement stage14Enemies[5];
+extern EnemyPlacement stage15Enemies[5];
+extern EnemyPlacement stage16Enemies[12];
+extern EnemyPlacement stage20Enemies[9];
+extern EnemyPlacement stage21Enemies[10];
+extern EnemyPlacement stage22Enemies[9];
+extern EnemyPlacement stage23Enemies[8];
+extern EnemyPlacement stage24Enemies[11];
+extern EnemyPlacement stage25Enemies[12];
+extern EnemyPlacement stage26Enemies[4];
+extern EnemyPlacement stage26AlternateEnemies[4];
+extern EnemyPlacement stage28Enemies[5];

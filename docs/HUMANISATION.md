@@ -2124,3 +2124,41 @@ compares 2,470 actor and model pairs, 1,996 bindings and the nearest
 command in all 1,991 scripts with the recovered code. The counted
 prefixes have 23,028 commands. Host tests exercise delayed reads,
 the missing layouts, release, distance ties and optional hit output.
+
+## Enemy placement and patrol commands
+
+The selector at 0x1d52c0 uses the disc bank for stages 0 through 9,
+29 and 30. The executable holds another 142 placements, including two
+stage 26 layouts and eight entries with no known stage. Stage 16 has
+12 placements, 11 initial tasks and an extra route in the script table.
+Stage 23 joins two routes in one placement. The 79 routes occupy 941
+command slots. A destination can lack the nearest-point flag.
+
+The counts at 0x49c890 select the initial ENE tasks. All 96 banks agree
+with their placement counts except Rikimaru stage 2, which starts 14
+of 30 slots in each variant. Event spawns enter phase one directly.
+They accept fewer stages and item types than initial setup. A zero ID
+discards the new task and decrements the active count before any
+increment. Removing a ready actor clears its visible slots immediately
+but destruction takes two task updates. The roster length stays put.
+
+An active area grants ten extra draws after the area goes inactive.
+The next call detaches the actor and runs its exit callback once.
+Reentry restores collision or adds a fallen actor back to the search
+list. Falling out of a full list can leave a duplicate at slot 63.
+Reset only clears the count.
+
+The interpreter at 0x1e6e20 starts a command through 0x1e81c0 and
+produces an input mask. Command 38 restarts at a zero-based index.
+Commands 19 and 22 mutate a counter in the command itself. A patrol
+reaches its target strictly inside 40 units. Turns snap within three
+degrees. Blocked movement can request a jump or trigger six seconds
+of recovery. Object and fallen actor searches alternate at intervals
+of 32 frames, staggered by actor index.
+
+The host checks initialize all embedded commands and 23,091 commands
+through the disc bindings, counting shared scripts once per binding.
+They cover startup counts, later spawns, suspension, area transitions,
+removal, all 100 random outcomes for the two money drops and command
+9, movement, interrupted patrols and recovery at both frame rates.
+The actor update, model, perception and sound callbacks are test doubles.

@@ -42,7 +42,8 @@ struct Actor : CollisionBody {
     Vec4 previousPosition;
     Vec4 movement;
     Vec4 anchorA, anchorB;
-    unsigned char unknown2a8[0x20];
+    unsigned char unknown2a8[0x10];
+    Vec4 routeTarget;
     Vec4 homePosition;
     Vec4 localAnchor;
     unsigned char unknown2e8[0x10];
@@ -80,7 +81,8 @@ struct Actor : CollisionBody {
     Actor *partner;
     int pairedAction;
     float viewHeading;
-    unsigned char unknown4a8[8];
+    int unknown4a8;
+    unsigned queuedInput;
     short guardTime, guardFrame;
     unsigned char unknown4b4[8];
     short enemyDelay;
@@ -92,21 +94,27 @@ struct Actor : CollisionBody {
     unsigned enemyFlags;
     union { Actor *sourceActor; struct EnemyCommand **enemyScripts; };
     unsigned short commandIndex;
-    short timer4da;
+    union { short timer4da, commandTime; };
     unsigned short commandId, scriptIndex;
     unsigned scriptFlags;
-    unsigned unknown4e4;
+    float routeHeading;
     float homeRadiusSquared;
-    short timer4ec;
-    unsigned char unknown4ee[6];
-    Actor *original;
+    union { short timer4ec; float alertRange; };
+    float targetDistance;
+    union { Actor *original, *enemyTarget; };
     int unknown4f8;
-    short behaviorPhase, behaviorFrame;
-    unsigned char unknown500[0x14];
+    unsigned short behaviorPhase;
+    short behaviorFrame;
+    int behaviorTimer, unknown504;
+    int routeStep;
+    unsigned behaviorInput;
+    int unknown510;
     unsigned short enemyVariant, enemyMode;
-    unsigned char unknown518[0x10];
+    float playerDistance[2];
+    unsigned char unknown520[8];
     short commandCounter;
-    unsigned char unknown52a[0xe];
+    unsigned char unknown52a[8];
+    short blockedFrames, recoveryFrames, unknown536;
     int unknown538, unknown53c, unknown540;
     int areaLayer;
     unsigned char unknown548[0xe];
@@ -120,7 +128,9 @@ struct Actor : CollisionBody {
     unsigned short changeFlags;
     short timer582, timer584;
     short unknown586;
-    unsigned char unknown588[0x6e0 - 0x588];
+    unsigned char unknown588[6];
+    short areaGrace;
+    unsigned char unknown590[0x6e0 - 0x590];
     union { float viewX; Actor *stealthPartner; };
     float viewZ, viewDistance;
     unsigned char unknown6ec[0x730 - 0x6ec];
@@ -128,7 +138,7 @@ struct Actor : CollisionBody {
     unsigned char unknown768[6];
     short enemyGroup;
     unsigned char unknown770[0x10];
-    ActorAction enemyUpdate, enemyAlternate;
+    TaskCallback enemyUpdate, enemyAlternate;
     unsigned char unknown788[0x50];
 };
 
@@ -200,7 +210,9 @@ struct StageActors {
     unsigned char unknown218[0x28];
     Vec4 noisePosition[4];
     float noiseRangeSquared[4];
-    unsigned char unknown290[0xa];
+    unsigned char unknown290[4];
+    unsigned scriptSignal;
+    short unknown298;
     unsigned short alertLevel;
     unsigned char unknown29c[4];
     short noiseTime[4], noiseActive[4];
@@ -208,7 +220,8 @@ struct StageActors {
     short count, activeEnemies;
     unsigned char unknown2c4[6];
     short playerEventFlags;
-    unsigned char unknown2cc[2], unknown2ce, unknown2cf[5];
+    short unknown2cc, unknown2ce;
+    unsigned char unknown2d0[4];
     unsigned char groupActive[4];
     signed char noiseIndex;
     unsigned char playerLockFlags;
@@ -242,7 +255,7 @@ int updateActorTimers(Actor *actor);
 enum ActorFlags {
     ActorReady = 1, ActorActive = 2, AnimationBlending = 4, AnimationEnded = 8,
     AnchorsSet = 0x10, AttackActive = 0x1000, ActorInEvent = 0x2000,
-    ActorDetached = 0x4000, GuardActive = 0x10000, SharedAnimation = 0x8000000,
+    ActorDetached = 0x4000, MovementBlocked = 0x8000, GuardActive = 0x10000, SharedAnimation = 0x8000000,
     ActorRemoved = 0x80000000
 };
 

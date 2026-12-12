@@ -10,6 +10,9 @@
 short currentStage, enemyLayout;
 unsigned short stageLayout;
 
+void checkPatrol();
+void checkEnemyBank();
+
 static_assert(sizeof(EnemyPlacement) == 64 && sizeof(EnemyScript) == 964);
 static unsigned char archive[2088272 + 2048];
 static int prepared, reads;
@@ -89,6 +92,7 @@ static void checkBank(const EnemyBlock &block)
     int n = bank.header->placementCount, m = bank.header->scriptCount;
     assert(n > 0 && n <= 128 && m >= 0 && m <= 128);
     assert((unsigned char *)(bank.placements + n) == (unsigned char *)bank.buffer + block.bytes);
+    checkEnemyBank();
     writeInt(n);
     writeInt(m);
     for (int i = 0; i < n; ++i) {
@@ -134,6 +138,7 @@ int main(int argc, char **argv)
     alignas(16) static unsigned char memory[262144], bitmap[128];
     static Allocation records[256];
     resourcePool.init(memory, sizeof(memory), bitmap, 256, records, 256);
+    checkPatrol();
     currentStage = 11;
     assert(loadEnemyStageData(currentStage) && !prepared && !enemyRead.phase);
     if (argc == 2 && !strcmp(argv[1], "disc")) {

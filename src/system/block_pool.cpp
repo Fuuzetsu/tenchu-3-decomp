@@ -6,7 +6,7 @@ extern "C" void *memcpy(void *dest, const void *src, unsigned size);
 
 DATA_SECTION BlockPool resourcePool;
 
-void BlockPool::allocate(void **handle, unsigned size)
+void BlockPool::allocate(PoolAddress *handle, unsigned size)
 {
     Allocation *allocation;
     unsigned start, needed;
@@ -36,7 +36,7 @@ void BlockPool::allocate(void **handle, unsigned size)
     allocation->first = start;
 }
 
-void BlockPool::release(void **handle)
+void BlockPool::release(PoolAddress *handle)
 {
     void *address = *handle;
     unsigned i;
@@ -84,7 +84,7 @@ void BlockPool::toggle(unsigned first, unsigned count)
         bitmap[(first + i) >> 3] ^= 1 << ((first + i) % 8);
 }
 
-void BlockPool::resize(void **handle, unsigned size)
+void BlockPool::resize(PoolAddress *handle, unsigned size)
 {
     void *p;
     Allocation *oldEntry, *newSlot;
@@ -123,7 +123,7 @@ void BlockPool::resize(void **handle, unsigned size)
     newSlot->first = index;
 }
 
-Allocation *BlockPool::lookup(void **handle)
+Allocation *BlockPool::lookup(PoolAddress *handle)
 {
     void *address = *handle;
     unsigned i;

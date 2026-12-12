@@ -681,3 +681,10 @@ through its loader at 0x1d4ea0, route binding and actor creation.
 checks 461,427 code/table bytes, 145,001 data bytes, 20,683,149 BSS bytes
 and 632 bytes of exception code and metadata. Recover built-in actor
 placements, script tables and the ENE and EneMst task lifetimes.
+
+## Enemy placement and patrol commands
+
+1,348 reviewed game functions and 49 generated entries match. The build
+checks 473,719 code/table bytes, 173,822 data bytes, 20,683,933 BSS bytes
+and 632 bytes of exception code and metadata. Recover the ENE updates
+and EneMst controller, then follow the patrol perception checks.

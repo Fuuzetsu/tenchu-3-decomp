@@ -214,13 +214,19 @@
 0019c800 0019cec0 reviewed Orbiting symbols and reveal fragments
 0019d700 0019d780 reviewed Skill demonstration and reveal
 001d4ea0 001d51f0 reviewed Enemy archive and route search
+001d52c0 001d6030 reviewed Enemy placement and patrol commands
+001d7720 001d7720 reviewed Enemy placement and patrol commands
+001d8140 001d8140 reviewed Enemy placement and patrol commands
 001d9c40 001d9c40 reviewed Stealth attack classification and rewards
 001dad90 001dba50 reviewed Frame scripts, footsteps and model channels
 001dbff0 001dbff0 reviewed Frame scripts, footsteps and model channels
 001e6e10 001e6e10 reviewed Task scheduling
+001e6e20 001e81c0 reviewed Enemy placement and patrol commands
 001e8930 001e8a20 reviewed Enemy archive and route search
+001e90d0 001e90d0 reviewed Enemy placement and patrol commands
 001e9c00 001e9c00 reviewed Stealth attack classification and rewards
 001e9da0 001ea040 reviewed Stealth attack classification and rewards
+001ead10 001ead10 reviewed Enemy placement and patrol commands
 001ed920 001ed920 reviewed Stealth attack classification and rewards
 001f21c0 001f2310 reviewed Game Over messages
 001f2540 001f2780 reviewed File and resource requests
@@ -259,6 +265,7 @@
 001fff40 001fff40 reviewed Motion banks, pose updates and visibility
 001ffff0 00200050 reviewed BOH collision archive and triangle geometry
 00200080 00200080 reviewed Stealth gauge awards and fragments
+00204710 00204890 reviewed Enemy placement and patrol commands
 00204a80 00204a80 reviewed Joint stealth kill choreography
 002066d0 002066d0 reviewed Stealth attack classification and rewards
 0020bf80 0020bf80 reviewed Actor status and positioning
@@ -385,6 +392,7 @@
 00277e30 00277e30 reviewed Effect drawing and screen capture
 0027bac0 0027bac0 reviewed Camera setup
 0027bb30 0027bb30 reviewed Screen effects and stage setup
+00288c70 00288c70 reviewed Enemy placement and patrol commands
 0028d080 0028d080 reviewed Camera playback
 0028d0e0 0028d270 reviewed Camera shake and collision
 0028d340 0028d340 reviewed Camera playback
@@ -409,6 +417,7 @@
 00296340 00296340 reviewed Mission skills and ability menu
 002963c0 002965c0 reviewed Actor status and positioning
 002976b0 00297a10 reviewed Stealth attack classification and rewards
+0029d4e0 0029d4e0 reviewed Enemy placement and patrol commands
 0029d540 0029d540 reviewed Joint stealth kill choreography
 002a0db0 002a1130 reviewed Player and scene actor lifetimes
 002a1160 002a1930 reviewed Player camera subjects
