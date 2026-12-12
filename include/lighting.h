@@ -67,3 +67,14 @@ int setAmbientColor(int index, const Vec4 *color);
 void loadAreaLights(const LightPreset *source, int *index, int count);
 void disableRemainingLights(int *index);
 void clearAreaLights();
+
+struct ModelLighting {
+    unsigned char unknown00[0x160];
+    unsigned short nearest[2];
+    unsigned short lightIndex;
+    unsigned char unknown166[0x18];
+    unsigned short ambientIndex;
+};
+
+void selectStageLights(ModelLighting *model, int stage, int alternate);
+void nearestLights(ModelLighting *model, float *strength, const Vec4 *position);

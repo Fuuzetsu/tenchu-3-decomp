@@ -122,3 +122,12 @@ routines. Continue with these and the lighting group dispatchers.
 build checks 23,807 code/table bytes, 49,152 data bytes and 156,877 BSS
 bytes. The math functions serving the lighting queries are linked.
 Keep the three likely math library forwarding entries external.
+
+## Actor lighting
+
+133 reviewed game functions and one generated initializer match. The
+build checks 25,304 code/table bytes, 49,164 data bytes and 156,885 BSS
+bytes. The callback pointer at 0x19d20f4 connects actor lighting to
+eleven distinct implementations. The geometry functions at 0x219600
+through 0x2199cc use four-corner patches and a plane height helper
+at 0x213660.

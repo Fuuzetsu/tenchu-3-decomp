@@ -181,3 +181,19 @@ Reviewed the 25 game functions tagged with this heading in the review map.
   float entry points at 0x29610, 0x98670 and 0x98c70 have the same
   float-to-double forwarding convention and remain outside the recovered
   functions pending runtime boundary review.
+
+## Model lighting queries
+
+Reviewed the seven functions connecting stage activity, actor state and
+the model's lighting choice. The renderers at 0x2382e4 and 0x23975c index
+ambientColors with the halfword at offset 0x17e. Both stage-selection
+branches preserve slot 8. The caller at 0xacde0 computes an unused model
+pointer before its two early exits.
+
+The proximity query considers fixed slots 0 through 31 and the dynamic
+range starting at 48. It filters at 2.5 times the radius, keeps earlier
+slots on ties and still computes a strength for slot zero if both lists
+are empty. There is no clamp below zero. Both loops use the same ordered
+insertion operations. In the volume query the quadrant count is initialized
+before the outer loop and never reset between volumes. Signs are determined
+after conversion to integer, while distances use floating point.

@@ -9,20 +9,25 @@
 00098c40 00098c40 reviewed Vectors, angles and random numbers
 00098ca0 00098cd0 reviewed Vectors, angles and random numbers
 00099230 00099310 reviewed Vectors, angles and random numbers
+000acde0 000acde0 reviewed Model lighting queries
 000c2ec0 000c2ec0 reviewed 2D drawing
 00159390 00159390 reviewed Vectors, angles and random numbers
 0018beb0 0018beb0 reviewed Vectors, angles and random numbers
 001ffe60 001ffe60 reviewed Vectors, angles and random numbers
 0020fe70 0020fe70 reviewed Vectors, angles and random numbers
 00211c50 00211dc0 reviewed Stage lighting
+00211e50 00211f30 reviewed Model lighting queries
 00212080 002124d0 reviewed Stage lighting
+00212520 00212520 reviewed Model lighting queries
 00212830 00212830 reviewed Vectors, angles and random numbers
 00217640 00217830 reviewed Stage areas and item actions
 00217860 002178e0 reviewed Stage lighting
 0021eb70 0021eb70 reviewed Stage areas and item actions
 0021f620 0021f620 reviewed Stage areas and item actions
 00222580 00222580 reviewed Stage areas and item actions
+0022faf0 0022faf0 reviewed Model lighting queries
 00232350 00232440 reviewed Stage areas and item actions
+002330a0 002330b0 reviewed Model lighting queries
 00233180 00233220 reviewed Stage areas and item actions
 00233ec0 00233ee0 reviewed Stage areas and item actions
 0027bb30 0027bb30 reviewed Screen effects and stage setup
