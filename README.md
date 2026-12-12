@@ -37,3 +37,29 @@ does not establish completeness.
 
 [Source review](docs/HUMANISATION.md) records evidence, remaining unknowns
 and target-specific source forms.
+
+## Function survey
+
+```sh
+./dev.sh ./Build survey
+./dev.sh ./Build survey --audit-calls
+./dev.sh ./Build survey --list 2b1390 2b17c0
+./dev.sh ./Build survey --function 2b1700
+./dev.sh ./Build survey --callers 2b1700
+```
+
+Addresses are hexadecimal. The survey reads the original XBE and the
+link map. Run `check-all` to verify the source behind the counts.
+The main survey covers aligned EBP and EBX frames up to the first
+.XTLID entry. A second region contains generated initializers and
+finalizers. The tool checks epilogues, strips alignment padding and
+separates embedded tables from instructions. Each owned function must
+cover an entire candidate. The direct-call audit checks that calls inside
+these two regions land on known starts. Indirect calls, data references
+and code in other regions require separate investigation.
+
+[config/review.txt](config/review.txt) records inclusive ranges of
+function starts. A reviewed range must already have source coverage.
+Library ranges must have none. Unclassified entries include possible
+third-party code. The generated and startup rows distinguish recovered
+and pending compiler-generated entries.

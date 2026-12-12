@@ -75,3 +75,17 @@ Isolated checks now support units containing only data or BSS.
 Next audit the unclassified text and recover inventory operations starting
 at 0x2c0420. Check each recovered function's extent against the next
 candidate, allowing for actual alignment bytes and switch tables.
+
+## Text inventory
+
+The two surveyed ranges are [0x11000, 0x3041e4) and [0x33aba0, 0x33b47b).
+All 6,405 aligned starts have return sequences or switch tables, except
+for the application loop at 0x302130. Its last branch targets 0x30218e.
+788 functions have tables. The final byte of .text is padding.
+
+The direct-call audit decodes all surveyed bodies. Of 48,872 direct calls,
+2,718 target addresses outside these regions. The remaining calls reach
+4,457 distinct candidates, all at the recognized starts. The nine inlines
+at 0x134f0 through 0x139a0 forward render and texture state operations or
+dispatch them to D3D. They are excluded. Check additional library
+boundaries and the intervening .text ranges as recovery proceeds.

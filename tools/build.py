@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 from coff import Contribution, read_object
+from regions import audit
 from xbe import Image, ORIGINAL, ROOT, verify
 
 BUILD = Path(".build")
@@ -114,6 +115,7 @@ def check(selected: str | None = None) -> None:
     image = Image(ORIGINAL.read_bytes())
     rebuilt = bytearray(image.data)
     entries = read_map(ROOT / "config/symbols.txt")
+    audit(image, entries.values())
     addresses = {s: p.address for s, p in entries.items()}
     units = sorted(
         p.relative_to("src").as_posix()
