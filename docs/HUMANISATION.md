@@ -1791,3 +1791,30 @@ ripple, a forced contact, the two possible return values and complete
 task cleanup. It substitutes the window acknowledgements, audio,
 resource loading, message and model drawing. Surface drawing uses
 the recovered effect queue.
+
+## Pause menu, confirmation windows and checkpoint position
+
+The three-option pause menu starts on resume and skips the middle row
+on stage 17. Stage 26 disables the menu. Stage 28 substitutes the
+second label, marker position and confirmation text. Resume injects
+Start and clears the stored confirm input. The other two choices wait
+for the confirmation window to close before setting player request
+bits 0x101 or 0x201. The tests exercise all three rows through the
+input handler, scheduler and sprite queue.
+
+Pause and exit prompts share a window count. The constructors and
+update routines differ only in their call targets and relocations.
+Each constructs nine 16-pixel tiles. Corners expand by 32 pixels per
+tick and the other tiles stretch to fit the gaps. The first and
+last acknowledgements signal different points in the same task.
+Both variants still draw the frame on the tick that marks it inactive.
+In mode 12 the early destroy skips both the acknowledgement and the
+count decrement. The type switches have only one path in this build.
+
+The Ayame test now uses the real exit prompt, including alternate
+button sequences, the eight updates to reach full width and all nine
+tiles plus the caption. The pause tests drive both question layouts
+on the alternate task pass. The checkpoint test delays capture across
+a control lock and five blocked actor states. It then checks the layer,
+position, heading, model origin, two position histories and camera
+reset on restore. Split screen skips capture requests and restores.

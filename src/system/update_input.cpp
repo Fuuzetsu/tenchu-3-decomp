@@ -3,6 +3,7 @@
 #include "debug_text.h"
 #include "input.h"
 #include "linkage.h"
+#include "pause.h"
 #include "results.h"
 #include "save.h"
 #include "screen.h"
@@ -17,7 +18,6 @@ extern unsigned localMenuButtons, localPressedButtons;
 int suppressMenuRepeat();
 void readRemoteInput();
 void updateClientInput();
-void updatePauseMenu();
 void addStealthGauge(short amount, short player);
 
 int updateInput()

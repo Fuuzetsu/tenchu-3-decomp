@@ -152,6 +152,7 @@ static void checkDrops(Water *water, AyameScene &owner)
 }
 
 void checkAyameScene();
+void checkPause();
 
 int main()
 {
@@ -188,4 +189,5 @@ int main()
     runTasks(0);
     assert(taskCount == 2);
     checkAyameScene();
+    checkPause();
 }

@@ -604,3 +604,10 @@ at 0x1f4090 to identify the splash commands and surrounding screen.
 checks 360,073 code/table bytes, 122,590 data bytes, 20,657,740 BSS bytes
 and 632 bytes of exception code and metadata. Follow the confirmation
 window and the other two Game Over scenes.
+
+## Pause menu, confirmation windows and checkpoint position
+
+1,122 reviewed game functions and 47 generated entries match. The build
+checks 366,866 code/table bytes, 122,964 data bytes, 20,657,792 BSS bytes
+and 632 bytes of exception code and metadata. Trace the continue task
+and player recovery through the checkpoint caller.

@@ -142,6 +142,7 @@
 00057c90 00057c90 library D3DX three-vector addition inline
 00057cf0 00057e40 reviewed Model frame and viewport passes
 00057e50 00058090 reviewed File and resource requests
+0005ad70 0005c6e0 reviewed Pause menu, confirmation windows and checkpoint position
 0005ce30 0005ce30 reviewed Effect drawing and screen capture
 0005ee80 0005ef00 library D3D stdcall forwarding inlines
 0005ef20 0005ef20 reviewed Model files and caches

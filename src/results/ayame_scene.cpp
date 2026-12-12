@@ -84,9 +84,9 @@ void updateAyameScene(void *task)
             layout.y = 184;
             layout.width = 544;
             layout.height = 112;
-            layout.color = 0x04ffffff;
+            layout.depth = 0x04ffffff;
             ayameWindowReady = 0;
-            ayameWindow = openMessageWindow(&layout, &ayameWindowReady);
+            ayameWindow = openMessageWindow<ExitPrompt>(&layout, &ayameWindowReady);
             job->step = 100;
             break;
         }

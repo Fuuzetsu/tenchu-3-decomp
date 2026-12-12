@@ -11,18 +11,32 @@
 #include "fade.h"
 #include "message_window.h"
 #include <cassert>
+#include <initializer_list>
 #include <cmath>
 #include <cstring>
+#include "pause.h"
+#include "screen.h"
+#include "stage.h"
+#include "camera_control.h"
 
 static Camera camera;
 Camera *primaryCamera = &camera;
 unsigned heldButtons[2], pressedButtons[2], releasedButtons[2];
-unsigned confirmButton = ButtonA, cancelButton = ButtonB, gameFlags;
+unsigned confirmButton = ButtonA, cancelButton = ButtonB;
+short currentStage;
+unsigned menuButtons[2], inputCodes, recentStickButtons[2], stickHistory[2][6], controlLocks;
+Actor *playerActors[2];
+CameraController *cameraControllers[2];
+static int cameraResets;
+void resetCameraController(CameraController *control, const Vec4 *pos, float heading, int mode)
+{
+    assert(control == cameraControllers[0] && heading == 1.25f && !mode && pos->x == 10);
+    ++cameraResets;
+}
+
+void prepareSprite(SpritePacket *, int corners) { assert(corners == 2); }
 static int textures, models, draws, music, sound, fade;
-static int *windowReady;
 static unsigned char *messageDone;
-struct MessageWindow {};
-static MessageWindow prompt;
 
 TextureCache textureCache;
 TextureCache::TextureCache() {}
@@ -51,7 +65,7 @@ int fadeComplete() { return !fade; }
 int playMusic(unsigned short track) { assert(track == 30); return ++music; }
 int playChannelEffect(unsigned short id, unsigned char channel, unsigned short left, unsigned short right)
 {
-    assert(id == 39 && left == 0x3fff && right == 0x3fff);
+    assert((id == 38 || id == 39) && left == 0x3fff && right == 0x3fff);
     sound = channel;
     return 1;
 }
@@ -64,18 +78,6 @@ Task *showGameOverMessage(int character, int delay, unsigned char *done)
     messageDone = done;
     return nullptr;
 }
-MessageWindow *openMessageWindow(const WindowLayout *layout, int *ready)
-{
-    assert(!*ready && !layout->type && layout->x == 48 && layout->y == 184);
-    assert(layout->width == 544 && layout->height == 112 && layout->color == 0x04ffffff);
-    windowReady = ready;
-    return &prompt;
-}
-void closeMessageWindow(MessageWindow *window)
-{
-    assert(!*windowReady && window == &prompt);
-}
-
 void initLegacyItem(ModelLighting *, const int *offset, unsigned variant, int file, signed char mode)
 {
     assert(!offset && !variant && file == 490 && !mode);
@@ -111,6 +113,8 @@ static void tick(unsigned keys = 0)
         --fade;
     pressedButtons[0] = keys;
     resetEffectQueue();
+    drawQueue.count = 0;
+    drawQueue.first = nullptr;
     runTasks(0);
 }
 
@@ -219,22 +223,34 @@ void checkAyameScene()
     checkLanding(scene);
     checkContact(scene);
     tick(ButtonB | Start);
-    assert(scene->step == 100);
-    tick(ButtonA);
-    assert(scene->step == 100);
-    *windowReady = 1;
+    assert(scene->step == 100 && messageWindowCount() == 1);
+    int otherReady = 0;
+    assert(!openMessageWindow<PausePrompt>(nullptr, &otherReady));
+    for (int i = 1; i < 8; ++i) {
+        assert(drawQueue.count == 9);
+        assert(drawQueue.commands[0].textured[0].x == 304 - 32 * i);
+        tick(ButtonA);
+        assert(scene->step == 100);
+    }
+    assert(drawQueue.count == 10);
+    const DrawCommand &center = drawQueue.commands[4];
+    assert(center.texture == 264 && center.textured[0].x == 64 && center.textured[3].x == 576);
+    assert(center.textured[0].y == 216 && center.textured[3].y == 296);
+    assert(center.textured[1].u == 30.0f / 256.0f);
+    assert(drawQueue.commands[9].texture == 115);
     tick();
     tick(ButtonB);
-    assert(scene->step == 102 && !sound);
-    *windowReady = 1;
+    assert(scene->step == 102 && !sound && drawQueue.count == 9);
     tick();
-    assert(scene->step == 2);
+    assert(!messageWindowCount() && drawQueue.count == 9);
+    tick();
+    assert(scene->step == 2 && !drawQueue.count);
     tick(ButtonB);
-    *windowReady = 1;
-    tick();
+    for (int i = 0; i < 8; ++i)
+        tick();
     tick(ButtonA | ButtonB);
     assert(scene->step == 103 && !fade);
-    *windowReady = 1;
+    tick();
     tick();
     finish(&result, 1);
     result = 0;
@@ -242,4 +258,109 @@ void checkAyameScene()
     tick(Start);
     assert(!music);
     finish(&result, 2);
+}
+
+static void menuTick(unsigned direction, unsigned buttons)
+{
+    drawQueue.count = 0;
+    drawQueue.first = nullptr;
+    pressedButtons[0] = buttons;
+    menuButtons[0] = direction;
+    updatePauseMenu();
+    runTasks(1);
+}
+
+static void checkCheckpoint(Actor &player)
+{
+    requestCheckpoint();
+    player.lighting.position = {3, 4, 5, 1};
+    player.areaLayer = 99;
+    controlLocks = 1;
+    saveCheckpoint();
+    controlLocks = 0;
+    for (unsigned flag : {0x200, 0x20, 0x400, 0x800000, 0x8000}) {
+        player.stateFlags = flag;
+        saveCheckpoint();
+    }
+    player.stateFlags = 0;
+    player.lighting.position = {10, 20, 30, 1};
+    player.lighting.rotation.y = 1.25f;
+    player.areaLayer = 7;
+    saveCheckpoint();
+    player.lighting.position = {-1, -1, -1, 1};
+    player.lighting.rotation.y = 0;
+    player.areaLayer = 0;
+    saveCheckpoint();
+    gameFlags = SplitScreen;
+    requestCheckpoint();
+    restoreCheckpoint();
+    assert(!cameraResets && !player.areaLayer);
+    gameFlags = 0;
+    saveCheckpoint();
+    restoreCheckpoint();
+    assert(cameraResets == 1 && player.areaLayer == 7 && player.lighting.rotation.y == 1.25f);
+    for (Vec4 p : {player.lighting.position, player.lighting.origin, player.previousPosition,
+                   player.stagePosition, player.position})
+        assert(p.x == 10 && p.y == 20 && p.z == 30 && p.w == 1);
+}
+
+void checkPause()
+{
+    static Actor player;
+    playerActors[0] = &player;
+    closePauseMenu();
+    gameFlags = SplitScreen;
+    openPauseMenu();
+    menuTick(Up, ButtonA);
+    assert(!drawQueue.count && taskCount == 2);
+    gameFlags = 0;
+    currentStage = 26;
+    openPauseMenu();
+    menuTick(Up, ButtonA);
+    assert(!drawQueue.count);
+    currentStage = 17;
+    openPauseMenu();
+    inputCodes = FirstSkillMenu;
+    menuTick(Up, ButtonA);
+    assert(!drawQueue.count && pauseSelection == 2);
+    inputCodes = 0;
+    menuTick(Up, 0);
+    assert(pauseSelection == 0 && drawQueue.count == 4);
+    assert(drawQueue.commands[0].textured[0].color == 0x80808080);
+    assert(drawQueue.commands[1].textured[0].color == 0x20202020);
+    assert(drawQueue.commands[2].textured[0].color == 0x40808080);
+    assert(drawQueue.commands[3].textured[0].x == 227);
+    menuTick(Down, 0);
+    assert(pauseSelection == 2);
+    recentStickButtons[0] = ButtonA | ButtonY;
+    for (auto &key : stickHistory[0])
+        key = ButtonA;
+    menuTick(0, ButtonA);
+    assert((pressedButtons[0] & Start) && recentStickButtons[0] == ButtonY);
+    for (auto key : stickHistory[0])
+        assert(!key);
+    closePauseMenu();
+    for (int stage : {5, 28}) {
+        currentStage = stage;
+        openPauseMenu();
+        menuTick(stage == 28 ? Up : Down, ButtonA);
+        assert(messageWindowCount() == 1 && drawQueue.count == 13);
+        for (int i = 1; i < 8; ++i)
+            menuTick(0, 0);
+        assert(drawQueue.count == 15 && drawQueue.commands[14].texture == 14);
+        assert(drawQueue.commands[13].texture == (stage == 28 ? 49 : 14));
+        assert(drawQueue.commands[1].texture == (stage == 28 ? 49 : 14));
+        assert(drawQueue.commands[3].textured[0].x == (stage == 28 ? 127 : 227));
+        menuTick(0, 0);
+        menuTick(0, ButtonA);
+        menuTick(0, 0);
+        assert(!messageWindowCount() && !player.requests);
+        menuTick(0, 0);
+        assert(player.requests == (stage == 28 ? 0x201 : 0x101));
+        assert(pressedButtons[0] & Start);
+        player.requests = 0;
+        closePauseMenu();
+    }
+    assert(taskCount == 2);
+    checkCheckpoint(player);
 }
