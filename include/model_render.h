@@ -20,6 +20,7 @@ void clearModelFade();
 void setModelFade(int fade);
 void setModelViewport(int view);
 extern unsigned distantShader, actorShader, shadowShader, keyBlendShader, camouflageShader, poseShader;
+extern unsigned legacyShader, highlightShader, vertexColorShader;
 extern Vec4 shadowDirection;
 extern int areaLightCount;
 void transformModelLights(ModelLights *settings, const ApiMatrix *world);

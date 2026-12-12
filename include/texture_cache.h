@@ -23,6 +23,7 @@ struct TextureCache {
     int loadGroup(const char *path, int mode);
     void releaseGroup(const char *path);
     int textureId(const char *name);
+    Texture *lookup(const char *name);
     int find(const char *name);
     TextureSlot *freeSlot();
     void retain(void **buffer, unsigned size, unsigned offset, const char *name);

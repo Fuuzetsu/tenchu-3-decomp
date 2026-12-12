@@ -53,3 +53,15 @@ extern MeshCache meshCache;
 extern MotionCache motionCache;
 extern struct MediaArchive modelArchive;
 void *readModelFile(const char *filename, unsigned *size);
+
+struct LegacyCache : ModelCache {
+    // The legacy pool extends the original 100 slots. Opening sets a limit of 200.
+    ModelCacheEntry additionalEntries[200];
+    void *read(const char *filename);
+    int bind();
+    void reuse();
+    int matches();
+    void discard();
+};
+
+extern LegacyCache legacyCache;

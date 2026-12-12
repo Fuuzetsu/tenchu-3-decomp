@@ -206,9 +206,49 @@ Model *acquireModel();
 void releaseModel(Model *model);
 void copyModelParts(Model *out, const Model *source);
 
-struct LegacyModel {
-    void draw();
-    int close(int mode);
+enum LegacyMeshMode { LegacyNormals, LegacyColors, LegacyHighlight };
+
+struct LegacyMaterial {
+    int firstTriangle, triangleCount, firstVertex, vertexCount;
+    int textureIndex;
+    char textureName[32];
+    unsigned color;
+    Vec4 diffuse, ambient, specular, emissive;
+    float power;
 };
+
+struct LegacyModel {
+    void *device;
+    int shared, unknown08;
+    const char *path;
+    unsigned char unknown10[12];
+    GraphicsBuffer *vertices;
+    void *indices;
+    Texture *textures[16];
+    int unknown64, vertexCount, indexCount, textureCount;
+    int unknown74, unknown78;
+    LegacyMaterial materials[16];
+    int materialCount, mode, stride, format;
+    int slot, ownsBuffers;
+
+    LegacyModel();
+    ~LegacyModel();
+    int open(void *device, const char *name, int mode);
+    int loadMesh(const unsigned char *data);
+    int releaseBuffers();
+    int close(int mode);
+    void setupColors();
+    void setupLighting();
+    void setupHighlight();
+    void draw();
+    void drawMaterial(int index);
+};
+
+extern LegacyModel legacyItems[72], legacyEquipment[36], stageProps[90];
+LegacyModel *acquireLegacyInstance();
+void drawLegacyItem(int id);
+int legacyFileIndex(const LegacyModel *model);
+int loadStageProps(int stage);
+void releaseStageProps();
 
 void releaseLegacyInstance(LegacyModel *mesh);

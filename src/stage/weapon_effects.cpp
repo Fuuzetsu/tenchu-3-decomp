@@ -6,7 +6,6 @@
 #include "resource.h"
 #include "weapon_effects.h"
 
-extern LegacyModel sharedWeaponMesh;
 int checkModelResource(void *data, int mode);
 
 DATA_SECTION int weaponOffsets[] = {
@@ -78,7 +77,7 @@ void initWeaponEffects()
     current = system->effects;
     geometry = &weaponPresets[23];
     for (index = 0; index < 32; ++index) {
-        initSharedModel(&current->model, &geometry->offset, 0, &sharedWeaponMesh, 0);
+        initSharedModel(&current->model, &geometry->offset, 0, &legacyEquipment[23], 0);
         current->frame = 0;
         current->phase = 0;
         current->preset = 23;

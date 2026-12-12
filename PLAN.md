@@ -546,3 +546,11 @@ model resource helpers.
 checks 292,711 code/table bytes, 114,836 data bytes, 19,956,106 BSS bytes
 and 320 bytes of exception code and metadata. Continue through the
 legacy mesh loader, instance cache, materials and stage geometry.
+
+## Legacy model cache and rendering
+
+1,040 reviewed game functions and 44 generated entries match. The build
+checks 297,709 code/table bytes, 114,889 data bytes, 20,656,315 BSS bytes
+and 380 bytes of exception code and metadata. The legacy disc comparison
+covers all 562 nonempty meshes. Follow the remaining model helpers and
+the stage geometry, drawing and deferred passes.

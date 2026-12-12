@@ -33,16 +33,16 @@ case "${1:-}" in
         src/model/channels.cpp src/system/{game_state,input_state}.cpp src/results/score.cpp -o .build/test-events
     .build/test-events
     "${host[@]}" -fno-strict-aliasing tools/tests/model.cpp src/system/{block_pool,game_state,task}.cpp src/math/{copy,distance,orientation,products,projection,transform,truncate,vector}.cpp \
-        src/model/{actor,bindings,cache,cache_init,channels,cloth,cloth_init,draw_list,files,legacy,materials,open,pool,pool_init,resources,submit}.cpp \
+        src/model/{actor,bindings,cache,cache_init,channels,cloth,cloth_init,draw_list,files,legacy,legacy_init,materials,open,pool,pool_init,resources,submit}.cpp \
         src/stage/{actor_status,fire_effect,weapon_effects,wind}.cpp -o .build/test-model
     .build/test-model
     "${host[@]}" -fno-pie -no-pie tools/tests/frame.cpp src/system/{controller,game_state}.cpp \
         src/math/{copy,distance,orientation,vector}.cpp src/lighting/nearest.cpp \
-        src/model/{detail,draw_list,frame,frame_nodes,lighting,materials,occlusion,pool_init,render_actor,resources,submit}.cpp \
+        src/model/{detail,draw_list,frame,frame_nodes,legacy_init,lighting,materials,occlusion,pool_init,render_actor,resources,submit}.cpp \
         src/draw/{effect_pass,effect_queue,effect_view,stencil}.cpp -o .build/test-frame
     .build/test-frame
-    "${host[@]}" tools/tests/passes.cpp src/system/{controller,game_state}.cpp src/draw/screen_capture.cpp \
-        src/model/{axes,camouflage,cloth,cloth_draw,cloth_init,cloth_motion,cloth_transform,detail,lighting,local_lights,occlusion,passes,pool_init}.cpp -o .build/test-passes
+    "${host[@]}" tools/tests/passes.cpp src/system/{controller,game_state}.cpp src/draw/{instance,queue,screen_capture}.cpp \
+        src/model/{axes,camouflage,cloth,cloth_draw,cloth_init,cloth_motion,cloth_transform,detail,legacy_draw,legacy_init,lighting,local_lights,occlusion,passes,pool_init}.cpp -o .build/test-passes
     .build/test-passes
     bash tools/tests/motion.sh
     .build/test-motion

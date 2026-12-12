@@ -93,6 +93,8 @@ the geometry, joint hierarchy, clothing and texture uploads for all 82
 meshes with independent readers. They replay detail selection at eight
 depths and compare 9,288 material draws across three texture sets.
 The i.con checks cover all 543 file slots, 28 stage cloth grids and their
-shared texture uploads, including the two-file load on stage 6. Host tests
+shared texture uploads, including the two-file load on stage 6. They
+compare buffer uploads, texture selection, reuse and 1,456 material
+draws for the 562 nonempty .msh files. Host tests
 use GCC with in-memory substitutes for the pool and queue. No original
 assets are saved.

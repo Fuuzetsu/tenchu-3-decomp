@@ -12,6 +12,8 @@
 Light lights[LightCount];
 int dynamicLightCount, onlineEnabled, sessionConnected, sessionHost;
 unsigned demoFlags;
+int modelHighlight, highlightLevel;
+extern "C" int _stricmp(const char *a, const char *b) { return strcasecmp(a, b); }
 static std::vector<int> views;
 void setModelViewport(int view) { views.push_back(view); }
 int Model::releaseAttachments() { return 0; }
@@ -104,7 +106,7 @@ int SetTexture(unsigned stage, Texture *t) { assert(!stage); texture = t; return
 int SetIndices(void *, unsigned base) { assert(!base); return 0; }
 int SetStreamSource(unsigned stream, void *buffer, unsigned stride)
 {
-    assert(stream < 3 && stride == (stream == 1 ? 20 : 32));
+    assert(stream < 3 && stride == (stream == 1 ? 20 : vertexColorShader && shader == vertexColorShader ? 24 : 32));
     streams[stream] = buffer;
     return 0;
 }
@@ -222,6 +224,33 @@ static void checkLights(Model &model)
     lights[FirstDynamicLight].radius = 10;
     setShadowDirection(&actorLights, &model.world);
     assert(shadowDirection.x == 0.5f && shadowDirection.y == -0.75f && shadowDirection.z == -0.75f);
+}
+
+static void checkLegacy()
+{
+    LegacyModel instance;
+    legacyShader = 7;
+    highlightShader = 8;
+    vertexColorShader = 9;
+    legacyLights = actorLights;
+    legacyLights.colors[0].x = 0.75f;
+    instance.mode = LegacyColors;
+    instance.stride = 24;
+    instance.draw();
+    assert(shader == vertexColorShader && constants[17].x == 0.75f && !states[LightingEnable]);
+    assert(states[ColorVertexEnable] && !states[CullMode]);
+    instance.mode = LegacyNormals;
+    instance.stride = 32;
+    instance.draw();
+    assert(shader == legacyShader && !states[ColorVertexEnable] && states[LightingEnable]);
+    assert(constants[6].w == legacyLights.specular && constants[7].x == actorLights.colors[0].x);
+    instance.mode = LegacyHighlight;
+    instance.draw();
+    assert(shader == legacyShader);
+    modelHighlight = 1;
+    highlightLevel = 192;
+    instance.draw();
+    assert(shader == highlightShader && constants[17].x == 0.75f && constants[17].w == 0);
 }
 
 static void checkCloth()
@@ -465,6 +494,7 @@ int main()
     assert(lines.size() == 8 && lines[0].end.x == 0);
     assert(lines[4].start.x == 3 && lines[4].end.x == 1);
     assert(lines[5].end.x == 8 && lines[6].end.y == 5 && lines[7].end.z == 5);
+    checkLegacy();
     checkCloth();
     checkCapture();
 }

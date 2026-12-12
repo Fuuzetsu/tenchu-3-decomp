@@ -122,7 +122,6 @@ float apiLength3(const ApiVector3 *v)
 
 static int layerChanges, draws, updates;
 unsigned stageSignals, repeatButtons[2];
-LegacyModel sharedWeaponMesh;
 void selectPacketLayer(int layer, int enabled) { assert(layer == 1 && !enabled); ++layerChanges; }
 void prepareResource(int mode) { assert(mode == 5 || mode == 6); }
 void initFlyingEffect(void *) { assert(false); }
@@ -179,7 +178,7 @@ static void testStageEffects()
     assert(system->size == sizeof(*system) && system->group == 17 && taskCount == 3);
     for (const auto &effect : system->effects) {
         assert(!effect.active && effect.preset == 23);
-        assert(effect.model.legacy == &sharedWeaponMesh && effect.model.legacyShared);
+        assert(effect.model.legacy == &legacyEquipment[23] && effect.model.legacyShared);
         assert(effect.model.jointCount == 1 && effect.model.joints->parent == (JointPose *)-1);
     }
     Wind *wind = startWind(2, 1, 40);

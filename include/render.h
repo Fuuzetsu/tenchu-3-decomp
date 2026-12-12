@@ -27,10 +27,10 @@ enum {
     BlendOne = 1, SourceAlpha = 0x302, InverseSourceAlpha = 0x303,
     Add = 0x8006, ReverseSubtract = 0x800b,
     Wrap = 1, Clamp = 3, LinearFilter = 2, Modulate = 4, Modulate2x = 5, Modulate4x = 6,
-    SelectArg2 = 3, UseTexture = 2, UseDiffuse = 0,
+    DisableStage = 1, AddSmooth = 11, SelectArg2 = 3, UseTexture = 2, UseDiffuse = 0,
     PointList = 1, LineList = 2, LineStrip = 4, TriangleList = 5, TriangleStrip = 6,
     TriangleFan = 7, QuadList = 8,
-    WorldColorFormat = 0x42, WorldTextureFormat = 0x142, ColorFormat = 0x44, TextureFormat = 0x144
+    WorldColorFormat = 0x42, WorldNormalFormat = 0x112, WorldTextureFormat = 0x142, ColorFormat = 0x44, TextureFormat = 0x144
 };
 
 struct Surface;

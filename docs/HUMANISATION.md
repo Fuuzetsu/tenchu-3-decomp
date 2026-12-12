@@ -1563,3 +1563,37 @@ queued reader. The keep flag chooses the retained pointer or a scratch
 buffer that the reader frees before reuse. Both modes agree with the
 queued and chunked extraction paths on the largest entry of every
 archive. File I/O is simulated in memory for these checks.
+
+## Legacy model cache and rendering
+
+The three global arrays contain 72 item, 36 equipment and 90 stage
+instances. Item drawing switches to equipment at ID 71. The previously
+isolated mesh used in WepMst is equipment slot 23. A separate array
+of 100 temporary instances uses one-based slot numbers. Its lazy
+construction includes a guard, unwind code, registration of a cleanup
+function and a second explicit clear. The tests exhaust these slots
+and recycle a released one.
+
+LegacyCache uses the mesh cache protocol with its own five overrides.
+Its extra storage extends the base array by 200 entries, giving a
+0xfd50-byte global. Opening sets the search limit to 200. A cache hit
+copies 0x854 bytes, restores the original slot and clears ownership.
+Closing the buffer owner sets the reference count to one before the
+common release path decrements it. A file query compares pointers
+against the 543 slots and stops at the first identical pointer.
+
+Legacy model files do not carry a stride tag. The disc verifier tries
+both interpretations and requires a unique fit for every nonempty
+file, including those outside the path table. It checks the byte extent,
+references, triangle ranges, both buffer uploads, retained colors, all
+material fields and texture lookups. The 445 meshes with vertex colors
+use 24-byte vertices and 56-byte material records. The 117 meshes with
+normals use 32-byte vertices and 120-byte records. Their loader resets
+diffuse and ambient RGB, leaving the alpha values intact. The texture
+lookup tests the address of an inline name even for an empty string.
+
+One unused file, ST04\\1wa.msh, contains only zeros. The other 562
+supply 729 materials. One has no draw and 19 use the weap01 texture,
+which adds the detail image at slot 265 when highlighting is active.
+The host replays 1,456 material draws across both highlight settings
+and checks shader selection and the constant at slot 17 separately.

@@ -37,6 +37,7 @@
 00042900 00042900 library D3D indexed draw forwarding inline
 00042940 00042960 library D3D buffer binding inlines
 00043b30 00043b60 library D3D vertex and index buffer creation inlines
+00043b90 00043b90 reviewed Legacy model cache and rendering
 00043bf0 00043c80 library D3D vertex and index buffer lock and unlock inlines
 00044080 00044080 library D3D pixel shader forwarding inline
 000448b0 000448b0 library D3DX in-place matrix product inline
@@ -108,10 +109,15 @@
 00054f10 00054f30 generated Cache member destruction and vtable reset
 00054f50 00054f50 generated Model pool member destruction
 00054fc0 00055550 reviewed Legacy archive and stage cloth
+00055830 000563d0 reviewed Legacy model cache and rendering
 000564e0 000564e0 reviewed Model lighting, detail and occlusion queries
+00056500 000565b0 reviewed Legacy model cache and rendering
 00056740 00056740 reviewed Legacy archive and stage cloth
+00056780 000569a0 reviewed Legacy model cache and rendering
 000569d0 000569d0 reviewed Model lighting, detail and occlusion queries
 000569f0 00056a10 reviewed Legacy archive and stage cloth
+00056b80 00056b80 generated Implicit legacy cache constructor
+00056ba0 00056c90 reviewed Legacy model cache and rendering
 00056ee0 00056ee0 reviewed Effect drawing and screen capture
 00057150 00057150 reviewed Camera playback
 00057260 00057260 reviewed Camera playback

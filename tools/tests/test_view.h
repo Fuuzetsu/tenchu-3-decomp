@@ -23,8 +23,8 @@ ApiMatrix::ApiMatrix() {}
 
 int GetTransform(TransformSlot slot, Matrix4 *out)
 {
-    assert(slot == ViewSlot || slot == ProjectionSlot);
-    *out = slot == ViewSlot ? identity : projection;
+    assert(slot == ViewSlot || slot == ProjectionSlot || slot == WorldSlot);
+    *out = slot == ProjectionSlot ? projection : identity;
     return 0;
 }
 

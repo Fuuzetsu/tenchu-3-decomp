@@ -8,6 +8,7 @@ from struct import pack, unpack_from
 import subprocess
 
 from check_mesh import MeshReader
+from check_legacy import check_meshes
 from extract import SECTOR, entries, extract, read_at
 from xbe import Image
 
@@ -293,6 +294,14 @@ def check_legacy(disc, sector, entries):
     used = {path.lower() for path in paths if path}
     require(len(used) == 505 and used <= names.keys(), "Legacy mesh files")
     require(paths.count("") == 18, "Empty model slots")
+
+    def meshes():
+        for name, (offset, length) in entries.items():
+            if name.lower().endswith(".msh"):
+                raw = read_at(disc.stream, sector + offset // SECTOR, length)
+                yield name, xor_words(raw, length)
+
+    check_meshes(meshes(), paths)
     banks = unpack_from("<32I", image.read(0x459CD0, 32 * 4))
     seen = set()
     checked = set()
