@@ -50,7 +50,6 @@ extern DoorDefinition doors0[5], doors16[5], doors2[13], doors3[34], doors17[1],
 extern int doorFiles0[5], doorFiles16[5], doorFiles2[13], doorFiles3[34], secondFiles3[34];
 extern int doorFiles17[1], secondFiles17[1], doorFiles29[3], secondFiles29[3], doorFiles30[1], secondFiles30[1];
 extern int (*drawStageModel)(ModelLighting *model, int mode);
-signed char areaIsActive(const Vec4 *position, const int *context);
 int animateStageModel(ModelLighting *model, int mode);
 int initStage2Lock(DoorLock *task);
 int initStage3Lock(DoorLock *task);

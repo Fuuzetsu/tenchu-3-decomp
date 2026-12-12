@@ -10,6 +10,7 @@
 #include "screen.h"
 #include "stage_resources.h"
 #include <cassert>
+#include <cstddef>
 
 unsigned repeatButtons[2], renderFrame, gameFlags;
 char debugText[256];
@@ -18,7 +19,29 @@ ActorAction enemyExitActions[116];
 extern EnemyCommand *stage16Scripts[][2];
 
 static int roll, draws, exits, registrations, removals, objectChecks, fallenChecks;
-static bool visible;
+static Mission session;
+static Actor player;
+struct TestArea {
+    AreaMap map;
+    signed char area;
+};
+
+static TestArea zones[8];
+
+static void setupZones()
+{
+    session.player = &player;
+    mission = &session;
+    for (int i = 0; i < 8; ++i) {
+        auto &map = zones[i].map;
+        map.width = map.cellSize = map.layerHeight = 40000;
+        map.minZ = -40000;
+        map.originX = map.zOffset = -10000;
+        map.layers = 1;
+        map.layerOffsets[0] = offsetof(TestArea, area);
+        areaMaps[i] = &map;
+    }
+}
 static float drop;
 
 MissionStats missionStats[2];
@@ -26,8 +49,7 @@ SaveData gameSave;
 Actor *playerActors[2];
 unsigned char *enemyPatterns[32];
 static bool online, sessionHost, modelAvailable, loadComplete;
-static int modelLoads, flies, rain, breath, bubbles, eyes, arms, auras, auraBreaths, lastMap;
-static signed char areaId;
+static int modelLoads, flies, rain, breath, bubbles, eyes, arms, auras, auraBreaths;
 static unsigned color;
 
 int onlineSessionActive() { return online; }
@@ -41,7 +63,6 @@ int loadActorModel(ModelLighting *model, int id, int option)
         model->modelId = id;
     return loadComplete;
 }
-signed char stageArea(const Vec4 *, signed char map) { lastMap = map; return areaId; }
 void initModelAnimation(ModelLighting *, int, int) {}
 int advanceModelAnimation(ModelLighting *) { return 1; }
 void jointPosition(Vec4 *out, ModelLighting *model, int joint)
@@ -85,29 +106,139 @@ static void checkLayers()
     Vec4 p = {4260, -800, -1460, 1};
     assert(enemyAreaLayer(&p, 5) == 5);
     selectEnemyLayer = stage2EnemyLayer;
-    assert(enemyAreaLayer(&p, 0) == 1 && !lastMap);
+    assert(enemyAreaLayer(&p, 0) == 1);
     p.y = -799;
-    assert(enemyAreaLayer(&p, 0) == 2 && lastMap == 2);
-    areaId = 80;
+    assert(enemyAreaLayer(&p, 0) == 2);
+    zones[0].area = 80;
     p.x = 3810;
     assert(enemyAreaLayer(&p, 1) == 1);
     p.x = 3811;
     assert(enemyAreaLayer(&p, 1) == 2);
-    areaId = 85;
+    zones[2].area = 85;
     assert(enemyAreaLayer(&p, 2) == 2);
     p.x = 3810;
     assert(enemyAreaLayer(&p, 2) == 1);
-    areaId = 0;
+    zones[0].area = 0;
     selectEnemyLayer = stage9EnemyLayer;
     p.z = -4200;
     assert(enemyAreaLayer(&p, 0) == 2);
     --p.z;
     assert(enemyAreaLayer(&p, 0) == 1);
-    areaId = 21;
+    zones[0].area = 21;
     assert(enemyAreaLayer(&p, 1) == 2);
-    areaId = 20;
+    zones[0].area = 20;
     assert(enemyAreaLayer(&p, 2) == 1);
     selectEnemyLayer = nullptr;
+}
+
+static void checkAreaActivation()
+{
+    Vec4 p = {};
+    int layer = 0;
+    currentStage = 0;
+    setStageActive(0);
+    assert(!positionIsActive(&p));
+    missionFlags = 1;
+    assert(positionIsActive(&p));
+    missionFlags = 0;
+    setStageActive(1);
+    for (int area = 1; area <= 5; ++area) {
+        zones[1].area = area;
+        for (int slot = 0; slot < 6; ++slot) {
+            loadedAreas[0] = 0x80 | slot;
+            assert(positionIsActive(&p) == (area <= 3 ? slot == area - 1 : slot == 1 || slot == 4));
+        }
+    }
+    currentStage = 1;
+    activeAreaMask = ~0u;
+    assert(!positionIsActive(&p));
+    zones[2].area = -1;
+    assert(positionIsActive(&p));
+    activeAreaMask = 1 << 5;
+    assert(!positionIsActive(&p));
+    zones[2].area = 5;
+    assert(positionIsActive(&p));
+    currentStage = 2;
+    layer = 2;
+    zones[3].area = 3;
+    assert(positionIsActive(&p) && !areaIsActive(&p, &layer));
+    currentStage = 3;
+    zones[2].area = 3;
+    // Falling through to stage 4 admits a second area at exactly 3000.
+    p.x = 3000;
+    assert(positionIsActive(&p));
+    ++p.x;
+    assert(!positionIsActive(&p));
+    setGameplaySuspension(1);
+    for (int area = 0; area < 32; ++area) {
+        zones[2].area = area;
+        assert(positionIsActive(&p) == (area == 21 || area == 25));
+    }
+    setGameplaySuspension(0);
+    p.x = 10500;
+    zones[3].area = 5;
+    assert(!positionIsActive(&p));
+    player.position = p;
+    assert(positionIsActive(&p));
+    currentStage = 4;
+    player.position = {};
+    assert(!positionIsActive(&p));
+    currentStage = 5;
+    activeAreaMask = 1 << 7;
+    assert(positionIsActive(&p));
+    activeAreaMask = 1 << 3;
+    assert(!positionIsActive(&p));
+    currentStage = 6;
+    zones[2].area = 9;
+    p = {5730, -3700, -1200, 1};
+    activeAreaMask = 1 << 10;
+    assert(positionIsActive(&p));
+    ++p.y;
+    assert(!positionIsActive(&p));
+    currentStage = 7;
+    p = {740, -1240, -1920, 1};
+    layer = 0;
+    zones[4].area = 10;
+    zones[5].area = 7;
+    zones[6].area = 16;
+    zones[7].area = 4;
+    assert(positionIsActive(&p));
+    assert(!areaIsActive(&p, &layer) && layer == 5);
+    p.y = -2940;
+    assert(stage7Area(&p, &layer) == 7 && layer == 6);
+    p.y = -5500;
+    assert(stage7Area(&p, &layer) == 16 && layer == 7);
+    p.y = 0;
+    assert(stage7Area(&p, &layer) == 4 && layer == 4);
+    p = {3600, -1459, -1920, 1};
+    assert(!stage7Floor(&p));
+    --p.y;
+    assert(stage7Floor(&p) == 1);
+    currentStage = 8;
+    assert(positionIsActive(&p) && !areaIsActive(&p, &layer));
+    currentStage = 9;
+    activeAreaMask = 1 << 9;
+    assert(positionIsActive(&p) && !areaIsActive(&p, &layer));
+    layer = 1;
+    assert(areaIsActive(&p, &layer));
+    for (int stage = 17; stage <= 29; stage += 12) {
+        currentStage = stage;
+        p.x = stage == 17 ? 10500 : 6100;
+        assert(!positionIsActive(&p));
+        player.position = p;
+        assert(positionIsActive(&p));
+        player.position = {};
+    }
+    currentStage = 30;
+    const Vec4 ring[6] = {{0, 0, -3900}, {3699, 0, -3901}, {3700, 0, -4500},
+                          {5700, 0, -5001}, {8300, 0, -5000}, {5690, 0, -3900}};
+    for (int i = 0; i < 6; ++i) {
+        player.position = ring[i];
+        for (int j = 0; j < 6; ++j)
+            assert(positionIsActive(&ring[j]) == ((j - i + 7) % 6 < 3));
+    }
+    player.position = {};
+    activeAreaMask = 0;
 }
 
 static void checkEffects()
@@ -147,7 +278,6 @@ void playModelChannel(ModelLighting *, int, int, int) {}
 int registerActor(Actor *) { ++registrations; return 0; }
 int drawActorModel(ModelLighting *, int mode) { assert(mode == 3); return ++draws; }
 int blendModelChannel(ModelLighting *, int, int, float) { return 0; }
-signed char areaIsActive(const Vec4 *, const int *) { return visible; }
 float floorHeightAhead(Actor *actor, float distance)
 {
     assert(distance == 120);
@@ -464,20 +594,21 @@ static void checkRoster()
     assert(spawnEnemy(3, 4, 0.25f, &position));
     Actor *actor = stageActors.actors[10];
     assert(actor->stagePosition.w == 1 && actor->viewHeading == 0.25f && actor->enemyId == 4);
-    visible = true;
+    setStageActive(1);
     drawEnemy(actor);
-    visible = false;
+    setStageActive(0);
     for (int i = 0; i < 10; ++i)
         drawEnemy(actor);
     assert(draws == 11 && !removals);
     drawEnemy(actor);
     drawEnemy(actor);
     assert(draws == 11 && removals == 1 && exits == 1);
-    visible = true;
+    setStageActive(1);
     setGameplaySuspension(1);
     drawEnemy(actor);
     assert(draws == 11 && registrations == 1);
     currentStage = 3;
+    zones[2].area = 21;
     drawEnemy(actor);
     assert(draws == 12);
     setGameplaySuspension(0);
@@ -516,7 +647,9 @@ void checkPatrol()
     roll = 0;
     checkPlacements();
     checkMovement();
+    setupZones();
     checkLayers();
+    checkAreaActivation();
     checkEffects();
     checkRoster();
     checkStartup();

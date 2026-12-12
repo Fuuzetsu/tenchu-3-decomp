@@ -4,8 +4,6 @@
 
 DATA_SECTION Vec4 stage4Probe = {11620.0f, -3569.0f, -7410.0f, 1.0f};
 
-signed char areaIsActive(const Vec4 *position, const int *context);
-
 int clipCameraShot(CameraController *control, const Vec4 *target, const Vec4 *eye,
                    Vec4 *out, Vec4 *normal, int enabled)
 {

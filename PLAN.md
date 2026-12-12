@@ -723,3 +723,10 @@ stage collision tests used by patrol and visibility probes.
 checks 508,771 code/table bytes, 174,144 data bytes, 20,737,869 BSS bytes
 and 632 bytes of exception code and metadata. Continue with the stage
 area activation tests called from the enemy and stage update paths.
+
+## Stage area activation and floor transitions
+
+1,414 reviewed game functions and 49 generated entries match. The build
+checks 512,103 code/table bytes, 174,328 data bytes, 20,737,881 BSS bytes
+and 632 bytes of exception code and metadata. Follow the height and
+area map resource tables and verify them against the Xbox stages.

@@ -30,7 +30,7 @@ void playPositionSound(unsigned short sound, const Vec4 *position)
     ++doorSounds;
 }
 
-signed char areaIsActive(const Vec4 *, const int *) { return 1; }
+signed char areaIsActive(const Vec4 *, int *) { return 1; }
 
 static void beginDoors(int stage, int layout, bool pal)
 {

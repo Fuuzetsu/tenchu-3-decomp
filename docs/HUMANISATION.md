@@ -2321,3 +2321,23 @@ stops resolving penetration. The host checks both diagonals, both
 faces, the reverse ray, a map edge, offsets, repeated samples and
 in-place sphere resolution. Patrol and sight tests now use the same
 recovered terrain queries with an adjustable synthetic height map.
+
+## Stage area activation and floor transitions
+
+The common test takes an optional writable layer. Stage 7 looks up
+the current area before switching maps at stairways 4, 7 and 16.
+Fixed positions instead use height and two ground-floor passage
+boxes. Stage 6 splits a corner off area 9 at a height of 3700.
+
+The low-X half of stage 3 falls through to stage 4 on an ordinary
+mask miss. This allows the map-1 test within 3000 horizontal units.
+Suspended gameplay allows only areas 21 and 25 on that side. The
+far half always returns from the map-3 path. Stage 1's all-bits mask
+accepts only a missing area. Several other stages assume valid map
+IDs for shifts or table indices. Stage 30 uses six overlapping
+coordinate tests, including distinct X boundaries at 5690 and 5700.
+
+The patrol tests now use real area lookups, stage activation and
+actor lighting. They exercise all stage branches with synthetic maps,
+the ten-frame enemy removal grace period, both stage 7 passage boxes,
+the stage 3 fallthrough and all 36 pairs around the stage 30 ring.
