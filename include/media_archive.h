@@ -47,6 +47,7 @@ struct TextureIndex : MediaDirectory {
     unsigned batchSize;
 
     TextureIndex();
+    ~TextureIndex();
     int loadIndex(const char *path, BlockPool *memory);
     void begin(const char *group, void **buffer, unsigned size);
     int poll(const char *group, void **buffer, unsigned limit);

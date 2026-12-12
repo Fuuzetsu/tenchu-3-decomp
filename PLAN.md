@@ -248,3 +248,11 @@ The texture prefix lookup, grouped reads and the three resource path
 builders match with compiler-generated /GS checks. Removed the last
 inline assembly. Continue with the cache at 0x8ca750, the texture table
 and the caller at 0x23760.
+
+## Texture cache
+
+434 reviewed game functions and four generated entries match. The build
+checks 80,478 code/table bytes, 74,143 data bytes and 17,071,621 BSS bytes.
+The loader, cache and 266 slots match. The startup map supports multiple
+global objects. Follow slot 264 into the disc and controller warnings at
+0x22850 through 0x2371f.

@@ -52,6 +52,20 @@ class LinkTest(unittest.TestCase):
             self.assertEqual(part.size, entry.size)
         self.assertTrue(any(p.relocations for p in parts))
 
+    def test_local_initializers(self):
+        entries = read_map(Path("config/symbols.txt"))
+        for unit in ("draw/instance.cpp", "draw/texture_cache.cpp"):
+            with self.subTest(unit=unit):
+                parts = compile_unit(unit)
+                start = next(p for p in parts if p.name == ".text$yc")
+                table = next(p for p in parts if p.name == ".CRT$XCU")
+                addresses = {sym: entry.address for sym, entry in entries.items()}
+                address = place(unit, start, entries).address
+                self.assertEqual(
+                    table.link(place(unit, table, entries).address, addresses),
+                    pack("<I", address),
+                )
+
     def test_aligned_frame(self):
         parts = compile_unit("math/matrix.cpp")
         self.assertFalse(any(p.name.startswith(".debug") for p in parts))

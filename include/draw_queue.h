@@ -69,6 +69,8 @@ struct DrawQueue {
     void unusedPair(unsigned, unsigned);
     void insert(DrawCommand *command, float depth);
     Blend decodeBlend(unsigned alpha);
+    void setTexture(int slot, Texture *texture, unsigned width, unsigned height);
+    void removeTexture(int slot);
     void bindBase(int slot);
     void bindDetail(int slot);
 };

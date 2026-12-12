@@ -2,10 +2,12 @@
 00011000 000134a0 reviewed 2D drawing
 000134f0 000139a0 library D3D state, texture, primitive and shader forwarding inlines
 00022560 000227e0 reviewed Resource memory
+00023720 00023d60 reviewed Texture cache
 00023da0 00023e90 reviewed Texture directories
 00024230 00024740 reviewed File and resource requests
 000247e0 00024ac0 reviewed Texture directories
 00024b30 00024b30 reviewed Media containers
+00024b90 00024cf0 reviewed Texture cache
 000251c0 000252a0 reviewed Settings and game audio
 000258d0 000258d0 reviewed Settings and game audio
 00025fb0 00025fb0 reviewed Settings and game audio
@@ -25,8 +27,11 @@
 00057e50 00058090 reviewed File and resource requests
 0005ef30 0005efe0 reviewed Resource memory
 0005f070 0005f070 reviewed File and resource requests
+0005f120 0005f120 reviewed Texture cache
 0005f150 0005f2f0 reviewed Media containers
+0005f370 0005f370 reviewed Texture cache
 0005f3c0 0005f3c0 reviewed Media containers
+0005f400 0005f400 reviewed Texture cache
 0006a1e0 0006a1e0 reviewed Vectors, angles and random numbers
 000977e0 00097d00 reviewed Matrix inversion
 00097dc0 00097dc0 reviewed Projected lines and cylinders

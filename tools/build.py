@@ -14,6 +14,7 @@ from xbe import Image, ORIGINAL, ROOT, verify
 BUILD = Path(".build")
 FLAGS = ["/nologo", "/c", "/Od", "/Z7", "/arch:SSE", "/Gy", "/GF", "/Iinclude", "/W3"]
 UNIT_FLAGS = {
+    "draw/textures.cpp": ["/GS"],
     "system/archive.cpp": ["/GS"],
     "system/resource.cpp": ["/GS"],
     "system/texture_index.cpp": ["/GS"],
@@ -60,7 +61,7 @@ def compile_unit(unit: str) -> list[Contribution]:
     if proc.returncode or log != Path(unit).name:
         print(log, file=sys.stderr)
     proc.check_returncode()
-    return read_object(obj)
+    return read_object(obj, unit)
 
 
 def disassembly(data: bytes, base: int) -> list[str]:

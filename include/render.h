@@ -26,6 +26,11 @@ enum {
 };
 
 extern "C" {
+int __stdcall D3DXCreateTextureFromFileInMemoryEx(
+    void *device, const void *data, unsigned size, unsigned width, unsigned height,
+    unsigned levels, unsigned usage, int format, int pool, unsigned filter,
+    unsigned mipFilter, unsigned colorKey, void *info, void *palette, Texture **texture);
+unsigned __stdcall releaseTexture(Texture *texture);
 int __stdcall SetRenderState(RenderState state, unsigned value);
 int __stdcall SetTexture(unsigned stage, Texture *texture);
 int __stdcall GetStageState(unsigned stage, StageState state, unsigned *value);

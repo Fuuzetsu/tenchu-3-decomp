@@ -601,3 +601,28 @@ array in these frames. The names length, i, leaf, name and groupPath put
 the first three locals at -4, -8 and -12 and the two buffers at -60 and
 -192 with the automatic cookie at -16. The same naming effect explains
 the earlier resource wrapper discrepancy. All wrappers now use /GS.
+
+## Texture cache
+
+Reviewed 11 functions. The application setup opens t.con on the object at
+0x8ca750, initialized by the entry at 0x33b120. The 0x50d4-byte object
+holds an index, a load phase and 512 cache records of 40 bytes each. The
+constructor clears all records. Each contains a 32-byte basename, a
+reference count and a platform texture pointer. A second load increases
+the count. Releasing the final reference clears the drawing queue slot,
+releases the texture and zeros the record. The free-slot search can
+return null, with no following guard in the retain path.
+
+The immediate loader polls to completion while the queued mode registers
+one batch at a time. Both form the qualified path for dimension lookup
+and use the basename alone to find the drawing ID. The 266 names at
+0x454ee8 correspond to the three 266-element arrays in DrawQueue. Empty
+names are present in six slots and name lookup defaults to zero. The
+error texture at slot 264 has an embedded DDS, separate from t.con.
+Platform resource creation and release remain external.
+
+The compiler emits a private initializer, table entry and exit handler
+for the cache. The startup entry registers 0x33b410 with atexit. The
+two generated functions are counted separately from game code. The
+linker now qualifies these symbols with their source paths, since Visual
+C++ numbers them independently in each object.

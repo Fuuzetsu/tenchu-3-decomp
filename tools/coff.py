@@ -45,7 +45,7 @@ class Contribution:
         return bytes(out)
 
 
-def read_object(path: Path) -> list[Contribution]:
+def read_object(path: Path, unit: str = "") -> list[Contribution]:
     data = path.read_bytes()
     machine, count, _, table, nsyms, optional, _ = unpack_from("<HHIIIHH", data)
     if machine != 0x14C or optional:
@@ -59,7 +59,12 @@ def read_object(path: Path) -> list[Contribution]:
         if name[:4] == bytes(4):
             start = strings + unpack_from("<I", name, 4)[0]
             name = data[start : data.index(0, start)]
-        symbols[i] = Symbol(name.rstrip(b"\0").decode("ascii"), value, section)
+        symbol = name.rstrip(b"\0").decode("ascii")
+        # Numbering restarts in each translation unit. Apply the same
+        # qualification to definitions and to all relocations that use them.
+        if unit and symbol.startswith(("_$E", "_$S")) and symbol[3:].isdigit():
+            symbol = f"{unit}:{symbol}"
+        symbols[i] = Symbol(symbol, value, section)
         i += 1 + aux
     result = []
     for i in range(1, count + 1):

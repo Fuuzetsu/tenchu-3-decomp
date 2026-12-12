@@ -8,6 +8,8 @@
 #include <cstring>
 #include <vector>
 
+TextureIndex::~TextureIndex() {}
+
 FileQueue fileQueue;
 BlockPool resourcePool;
 static std::vector<unsigned char> directory(0x81400), source, destination;

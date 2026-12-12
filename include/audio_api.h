@@ -1,5 +1,7 @@
 #pragma once
 
+#include "audio.h"
+
 // Backend interfaces used by the game's music and effects controller.
 class AudioMixer {
 public:
