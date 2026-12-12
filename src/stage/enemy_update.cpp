@@ -120,14 +120,14 @@ void updateEnemy(void *task)
         actor->recoveryFrames = 0;
         actor->blockedFrames = 0;
         actor->unknown530 = 0;
-        actor->unknown53c = 0;
+        actor->lostTargetFrames = 0;
         actor->unknown53e = 0;
         actor->alertState = 0;
         actor->unknown510 = 0;
         actor->removeRequested = 0;
         actor->stickSpeed = 0;
-        actor->unknown34f = 0;
-        actor->unknown34e = 0;
+        actor->buttonBDelay = 0;
+        actor->buttonBWindow = 0;
         actor->guardTime = actor->type->guardDuration * 8;
         actor->guardFrame = 0;
         actor->alertRange = 800.0f;
@@ -138,17 +138,17 @@ void updateEnemy(void *task)
         actor->unknown52c = 0;
         actor->unknown52a = 0;
         actor->commandCounter = 0;
-        actor->unknown34f = 0;
-        actor->unknown34e = 0;
+        actor->buttonBDelay = 0;
+        actor->buttonBWindow = 0;
         actor->timer55a = 0;
         actor->foot = 0;
         actor->unknown520[0] = 0.0f;
         actor->unknown520[1] = 0.0f;
-        actor->unknown548 = 100.0f;
+        actor->hoverOffset = 100.0f;
         actor->unknown542 = 0;
         actor->unknown540 = -1;
         actor->areaLayer = 0;
-        actor->unknown3a5 = 0;
+        actor->stageResponse = 0;
         actor->flags9c = 0;
         actor->unknown552 = 0;
         actor->effectFlags = 0;
@@ -263,12 +263,12 @@ void updateEnemy(void *task)
         actor->surface = 0;
         switch (actor->type->character) {
         default:
-            actor->combatFlags |= 0x400;
+            actor->combatFlags |= TrackTarget;
             break;
         case 10: case 61: case 63: case 67: case 68: case 69: case 70: case 79:
             break;
         case 60: case 76: case 77: case 78:
-            actor->combatFlags |= 0x800;
+            actor->combatFlags |= Hovering;
         }
         if (actor->enemyMode)
             actor->group = 128;

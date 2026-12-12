@@ -4,7 +4,8 @@
 #include "draw_packets.h"
 
 struct AnimationChange {
-    unsigned char animation, blendFrames;
+    unsigned char animation;
+    signed char blendFrames;
     unsigned char source, actorIndex;
     unsigned short unknown04;
 };

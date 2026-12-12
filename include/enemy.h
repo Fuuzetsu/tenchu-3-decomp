@@ -43,9 +43,11 @@ enum ScriptFlags {
     CommandStarted = 0x80000000
 };
 enum EnemyCombatFlags {
+    TrackTarget = 0x400, Hovering = 0x800,
     RestoreRegistration = 0x2000, OutsideActiveArea = 0x4000,
     InhibitPatrolAction = 0x10000, HasPatrol = 0x40000, RecoverMovement = 0x80000,
-    FoundFallen = 0x400000, FoundObject = 0x800000, ForceInactiveArea = 0x10000000
+    FoundFallen = 0x400000, FoundObject = 0x800000, ForceInactiveArea = 0x10000000,
+    TargetVisible = 0x80000000
 };
 enum EnemyFlags { RestartAtNearest = 0x400 };
 int turnInput(Actor *actor, float heading);
@@ -73,3 +75,35 @@ void initActorInput(ActorInputHistory *history, unsigned char **patterns);
 extern int (*selectEnemyLayer)(const Vec4 *position, int layer);
 int stage2EnemyLayer(const Vec4 *position, int layer);
 int stage9EnemyLayer(const Vec4 *position, int layer);
+
+void updateActorPosition(Actor *actor);
+void aimAtTarget(Actor *actor, const Vec4 *target);
+int facingTarget(Actor *actor, float limit);
+void rechargeActor(Actor *actor);
+void updateButtonB(Actor *actor);
+int clearMovement(Actor *actor);
+void rememberEnemyTarget(Actor *actor);
+int checkStageResponse(Actor *actor);
+int checkActorDamage(Actor *actor);
+int checkActorEffect(Actor *actor);
+int checkActorItem(Actor *actor);
+int inEffectAction(Actor *actor);
+void spawnChangeEffect(const Vec4 *position, int frames);
+void readActorInput(Actor *actor, int player);
+int checkEnemyNoise(Actor *actor);
+int applyEnemyInput(Actor *actor);
+void playEnemyAmbient(Actor *actor);
+void resolveActorContacts(Actor *actor);
+int updateFallingActor(Actor *actor);
+void moveOnTerrain(Actor *actor);
+void selectEnemyTarget(Actor *actor);
+int canSeeActor(float *distance, Actor *actor, Actor *target, unsigned previous);
+void updateEffectAction(Actor *actor);
+
+extern int (*stageFallZone)(const Vec4 *position, int layer);
+extern unsigned (*stageActorResponse)(Actor *actor, Vec4 *position, float *heading);
+int inFallZone(const Vec4 *position, int layer);
+unsigned actorStageEvent(Actor *actor, Vec4 *position, float *heading);
+void beginActorFall(Actor *actor);
+void displayActorHealth(Actor *actor, Actor *source, int extended, unsigned flags);
+void clearAttachmentHighlight(ActorAttachment *attachment);

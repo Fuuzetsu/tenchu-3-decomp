@@ -695,3 +695,10 @@ and EneMst controller, then follow the patrol perception checks.
 checks 480,190 code/table bytes, 173,854 data bytes, 20,683,937 BSS bytes
 and 632 bytes of exception code and metadata. Follow the local and
 remote actor update callbacks through the EneMst controller.
+
+## Enemy updates and frame playback
+
+1,390 reviewed game functions and 49 generated entries match. The build
+checks 491,398 code/table bytes, 173,898 data bytes, 20,736,829 BSS bytes
+and 632 bytes of exception code and metadata. Follow EneMst, its
+shared alert state and its target and sight checks.

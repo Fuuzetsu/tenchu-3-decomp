@@ -25,8 +25,8 @@
     model->motionSpeed = 1.0f;
     model->renderFlags = 0;
     model->farLimit = 0.0f;
-    model->unknown68 = 0.0f;
-    model->unknown6c = 0.0f;
+    model->lookYaw = 0.0f;
+    model->lookPitch = 0.0f;
     model->slowFrames = 0;
     model->requestedFrame = 0;
     model->submittedFrame = 0;

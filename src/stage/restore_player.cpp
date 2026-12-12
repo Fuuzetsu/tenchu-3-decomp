@@ -34,7 +34,7 @@ void restorePlayer(Actor *player)
     player->combatFlags &= ~0x40;
     player->flags &= ~ActorInEvent;
     stageActors.playerEventFlags &= ~4;
-    player->unknown3a5 = 0;
+    player->stageResponse = 0;
     player->combatFlags &= ~0x10000000;
     player->stateFlags &= ~0x8000;
     player->flags &= ~0x40000;

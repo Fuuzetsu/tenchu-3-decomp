@@ -88,7 +88,7 @@ void initEnemies()
         current->actorIndex = (unsigned short)i;
         current->enemyDelay = (short)(randomBelow(40) + 10);
         current->flags = 0;
-        current->unknown538 = 0;
+        current->hitFlags = 0;
         current->enemyMode = 0;
         current->enemyVariant = 0;
         current->previousBehavior = 0;

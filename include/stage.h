@@ -16,9 +16,16 @@ struct ActorAnimation {
 
 struct ActorFrameEvent;
 
-struct ActorAttachment {
-    unsigned char unknown00[0xa4];
+struct ActorAttachment : CollisionBody {
+    short phase, frame;
     unsigned short id;
+    short unknowna6;
+    ModelLighting lighting;
+    Actor *owner;
+    ModelLighting *parentModel;
+    short unknown248, mode;
+    ActorAttachment *children[2];
+    unsigned char unknown254[0x40];
 };
 
 struct ActorType {
@@ -73,7 +80,8 @@ struct Actor : CollisionBody {
     unsigned buttons, recentButtons, pressedButtons, unknown344;
     StickAxes stickAxes;
     short stickSpeed;
-    unsigned char unknown34e, unknown34f, unknown350[0x18];
+    signed char buttonBWindow, buttonBDelay;
+    unsigned char unknown350[0x18];
     float viewHeight;
     ActorAttachment *attachment;
     unsigned char unknown370[0x10];
@@ -84,7 +92,7 @@ struct Actor : CollisionBody {
     unsigned char statusFlags;
     unsigned char playerIndex;
     int animationEndFrame, effectState;
-    unsigned char unknown39c[8], unknown3a4, unknown3a5, unknown3a6[6];
+    unsigned char unknown39c[8], unknown3a4, stageResponse, unknown3a6[6];
     float unknown3ac, unknown3b0;
     int actorSerial;
     unsigned char unknown3b8[0x484 - 0x3b8];
@@ -129,12 +137,12 @@ struct Actor : CollisionBody {
     short commandCounter;
     short unknown52a, unknown52c, unknown52e, unknown530;
     short blockedFrames, recoveryFrames, unknown536;
-    int unknown538;
-    short unknown53c, unknown53e, unknown540;
+    unsigned hitFlags;
+    short lostTargetFrames, unknown53e, unknown540;
     signed char unknown542, removeRequested;
     int areaLayer;
-    float unknown548;
-    unsigned char unknown54c[6];
+    float hoverOffset;
+    short unknown54c, timer54e, unknown550;
     short unknown552;
     unsigned char unknown554[2];
     unsigned char effectFlags, behaviorId, previousBehavior;
@@ -235,7 +243,7 @@ struct StageActors {
     unsigned char unknown218[0x28];
     Vec4 noisePosition[4];
     float noiseRangeSquared[4];
-    unsigned char unknown290[4];
+    unsigned hitFlags;
     unsigned scriptSignal;
     short unknown298;
     unsigned short alertLevel;
@@ -243,11 +251,12 @@ struct StageActors {
     short noiseTime[4], noiseActive[4];
     unsigned char unknown2b0[0x10];
     short count, activeEnemies;
-    unsigned char unknown2c4[6];
+    short defeatedEnemies;
+    unsigned char unknown2c6[4];
     short playerEventFlags;
     short unknown2cc, unknown2ce;
-    unsigned char unknown2d0[4];
-    unsigned char groupActive[4];
+    short enemy71Timer, unknown2d2;
+    signed char groupActive[4];
     signed char noiseIndex;
     unsigned char playerLockFlags;
     signed char jointSceneActive;

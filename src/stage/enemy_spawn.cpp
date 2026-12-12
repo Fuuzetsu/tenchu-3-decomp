@@ -97,7 +97,7 @@ int spawnPlacedEnemy(int index)
     actor->alertState = 0;
     actor->viewHeading = placement->heading * 0.017453292f;
     actor->scriptIndex = 0;
-    actor->unknown538 = 0;
+    actor->hitFlags = 0;
     actor->homeRadiusSquared = placement->radius * placement->radius;
     setOrigin(&actor->homePosition);
     actor->homePosition.x = placement->homeX * 10.0f;
@@ -128,7 +128,7 @@ int spawnEnemy(int type, unsigned short id, float heading, const Vec4 *position)
     actor->enemyMode = 0;
     actor->enemyVariant = 0;
     actor->alertState = 0;
-    actor->unknown538 = 0;
+    actor->hitFlags = 0;
     zeroVector(&actor->lighting.rotation);
     copyVector(&actor->stagePosition, position);
     actor->stagePosition.w = 1.0f;

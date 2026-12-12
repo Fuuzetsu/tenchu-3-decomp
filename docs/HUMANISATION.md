@@ -2195,3 +2195,48 @@ checks every initial slot in all 96 disc layouts and counts 2,392,
 loading, network status, collision registration and individual effect
 creators are supplied by the test. Separate checks cover load retries,
 shutdown, effects, texture sets and both area layer boundaries.
+
+## Enemy updates and frame playback
+
+The local update at 0x1d77b0 measures both player distances, copies
+the first to the second outside split screen, then refreshes lights
+and area registration. It prioritizes a stage response, damage, an
+effect and item contact in that order. The first recognized queued
+action bit wins. A behavior call can alter the action that runs
+between the pre-action and post-action callbacks in the same frame.
+The input override uses controller two. The 1,000-unit contact check
+and the 3,500-unit movement check differ in whether an alert actor
+can bypass the distance test.
+
+Stage callbacks can move an actor before selecting its response.
+Falling saves Y and detaches the actor. A drop strictly greater than
+800 units clears health, updates the display and disables the actor
+in its area. For a non-player actor, change flag 4 suppresses the
+roster adjustment. Four appearances keep their original collision
+dimensions and follow joint ten. Other poses can change height and
+radius from world bounds. The copy at 0x204d6f touches XYZ only.
+
+The enemy noise check starts at slot zero and returns after the
+first active source in horizontal range. It sets a route restart
+even for the special command 14 interruption. A repeat noise in
+alert state 2 gets a randomized delay scaled by 50/60 in PAL timing.
+Target selection and sight are staggered over 16 frames. Head
+tracking limits yaw to 50 degrees on each side and pitch to -30
+through 25. The PAL turn factor is the single-precision product of
+0.1 and 1.2, one step above the nearest float to 0.12.
+
+The game stores 12 histories of 200 frames at 0x58ff30. Each frame
+uses 22 bytes including the six-byte animation change. The recording
+loop trusts the stage count. The joint playback path records just
+the paired target. An absent attachment leaves the old word intact.
+A present attachment with no model clears it. Playback at 0x19110
+writes all three components to body X in succession while filling
+the model coordinates normally. The remote update later copies the
+evaluated position back into the body. The draw callback submits a
+visible attachment only when model submission succeeds.
+
+The host tests cover all 2,400 slots with synthetic inputs, the joint
+path, shared clips, visibility, fall thresholds, attachment clearing,
+local action ordering, noise and body dimensions. Model evaluation,
+terrain movement, damage, sight, network transport and individual
+effect tasks remain outside these tests.

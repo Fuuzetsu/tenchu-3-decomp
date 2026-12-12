@@ -21,8 +21,8 @@ int prepareStealthVictim(Actor *victim, int action, Actor *attacker)
     victim->sharedAnimations = attacker->type->animations;
     victim->stealthPartner = attacker;
     victim->combatFlags &= ~0x80000000;
-    victim->lighting.unknown68 = 0.0f;
-    victim->lighting.unknown6c = 0.0f;
+    victim->lighting.lookYaw = 0.0f;
+    victim->lighting.lookPitch = 0.0f;
     setActorBehavior(victim, 6);
     victim->stateFlags |= 0x80000;
     clearActorEffect(victim);

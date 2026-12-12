@@ -17,7 +17,7 @@ ActorType *actorTypes[256];
 ActorAction enemyExitActions[116];
 extern EnemyCommand *stage16Scripts[][2];
 
-static int roll, draws, exits, registrations, removals, turns, noises, objectChecks, fallenChecks;
+static int roll, draws, exits, registrations, removals, objectChecks, fallenChecks;
 static bool visible;
 static float drop;
 
@@ -46,6 +46,10 @@ void initModelAnimation(ModelLighting *, int, int) {}
 int advanceModelAnimation(ModelLighting *) { return 1; }
 void jointPosition(Vec4 *out, ModelLighting *model, int joint)
 {
+    if (joint == 10) {
+        *out = {0, -140, 15, 1};
+        return;
+    }
     assert(joint == 1 && !model->position.x && !model->rotation.y);
     *out = {2, 10, 20, 1};
 }
@@ -57,8 +61,6 @@ ActorAttachment *createAttachment(int, int mode, ModelLighting *, Actor *)
 void setAttachmentVisibility(ModelLighting *, int, int) {}
 void idleActor(Actor *) {}
 void waitForMission(void *) {}
-void runRemoteEnemy(void *) {}
-void drawRemoteEnemy(void *) {}
 Task *createRain(int amount, ModelLighting *) { assert(amount == 8); ++rain; return taskHead; }
 void createBreath(ModelLighting *, float *) { ++breath; }
 void createBubbles(ModelLighting *, float *) { ++bubbles; }
@@ -132,16 +134,13 @@ static void checkEffects()
 int randomBelow(int limit) { return roll % limit; }
 int randomInt() { return roll; }
 void updateEnemyMaster(void *) {}
-void runEnemy(void *) {}
 void releaseActorModel(ModelLighting *) {}
 void unregisterActor(Actor *) { ++removals; }
 void freeAttachment(ActorAttachment *) {}
 void removeAttachedItems(ModelLighting *) {}
 void removeItemsByCode(int) {}
-void playActorAnimation(Actor *, int, int) {}
 void playActorSound(unsigned short, CollisionBody *) {}
 void playModelChannel(ModelLighting *, int, int, int) {}
-void recordNoise(const Vec4 *, float radius) { assert(radius == 2250000); ++noises; }
 int registerActor(Actor *) { ++registrations; return 0; }
 int drawActorModel(ModelLighting *, int mode) { assert(mode == 3); return ++draws; }
 int blendModelChannel(ModelLighting *, int, int, float) { return 0; }
@@ -156,7 +155,6 @@ int checkEnemyLight(Actor *) { return 0; }
 int findNearbyObject(Vec4 *, Actor *) { ++objectChecks; return 1; }
 int findNearbyFallen(Vec4 *, Actor *) { ++fallenChecks; return 1; }
 short itemEffectActive() { return 0; }
-void turnTowardTarget(Actor *) { ++turns; }
 
 static int scripts, commands;
 
@@ -204,7 +202,7 @@ static void freeRoster()
 
 static void checkStartup()
 {
-    static ActorAction actions[7];
+    static ActorAction actions[95];
     static ActorAnimation motions[13];
     for (auto &action : actions)
         action = idleActor;
@@ -431,7 +429,8 @@ static void checkMovement()
     actor.flags = 0;
     actor.combatFlags = 0x1000000;
     assert(playEnemyScript(&actor) == 64 && actor.alertState == 2 && actor.alertRange == 500);
-    assert(!actor.behaviorPhase && turns == 1 && noises == 1);
+    assert(!actor.behaviorPhase && stageActors.noiseIndex == 1 && stageActors.noiseRangeSquared[0] == 2250000);
+    stageActors = {};
     actor.combatFlags = 0;
     for (renderFrame = 0; renderFrame < 64; ++renderFrame) {
         playEnemyScript(&actor);
@@ -495,6 +494,8 @@ static void checkRoster()
     freeRoster();
 }
 
+void checkEnemyFrames();
+
 void checkPatrol()
 {
     EnemyCommand choice = {9};
@@ -514,6 +515,7 @@ void checkPatrol()
     checkEffects();
     checkRoster();
     checkStartup();
+    checkEnemyFrames();
     Actor fallen[64] = {};
     for (int i = 0; i < 64; ++i) {
         fallen[i].position.x = (float)i;

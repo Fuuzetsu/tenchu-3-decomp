@@ -287,7 +287,7 @@ unsigned playEnemyScript(Actor *actor)
             goto done;
         }
     }
-    if ((actor->combatFlags & 0x80000000) && CAN_INTERRUPT) {
+    if ((actor->combatFlags & TargetVisible) && CAN_INTERRUPT) {
         turnTowardTarget(actor);
         actor->alertRange = 800.0f;
         actor->alertState = 4;
@@ -328,7 +328,7 @@ unsigned playEnemyScript(Actor *actor)
     }
     if (stageActors.alertLevel == 8 && actor->targetDistance < 2000.0f) {
         mask = 64;
-        if (actor->combatFlags & 0x80000000) {
+        if (actor->combatFlags & TargetVisible) {
             actor->alertState = 8;
             actor->combatFlags &= ~0x100;
         } else {
@@ -336,7 +336,7 @@ unsigned playEnemyScript(Actor *actor)
         }
         actor->behaviorTimer = 0;
         actor->behaviorPhase = 0;
-    } else if (CAN_INTERRUPT && (actor->combatFlags & 0x80000000)) {
+    } else if (CAN_INTERRUPT && (actor->combatFlags & TargetVisible)) {
         actor->alertState = 4;
         actor->behaviorPhase = 0;
     }
