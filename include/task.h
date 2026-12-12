@@ -29,6 +29,7 @@ extern short suspendGameplay;
 extern short suspendActors;
 extern int freezeTasks;
 
+void emptyTask(void *data);
 void idleTask(void *data);
 int initTasks();
 Task *allocateTask(TaskCallback callback, short priority, unsigned size, const char *name);

@@ -62,10 +62,10 @@ unsigned char actorMaterial(Actor *actor)
     return material;
 }
 
-void resetSurfaceTimer(Actor *actor)
+void resetSurfaceView(Actor *actor)
 {
     if (actorMaterial(actor) >= 13)
-        actor->surfaceTimer = 0;
+        actor->viewType = 0;
     else
-        actor->surfaceTimer = 3;
+        actor->viewType = 3;
 }

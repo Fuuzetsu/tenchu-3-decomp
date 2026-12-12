@@ -5,9 +5,32 @@
 #include "lighting.h"
 #include "collision.h"
 #include "loadout.h"
+#include "input.h"
+
+struct Actor;
+typedef void (*ActorAction)(Actor *);
+
+struct ActorAnimation {
+    unsigned short first, second, unknown04;
+};
+
+struct ActorFrameEvent;
+
+struct ActorAttachment {
+    unsigned char unknown00[0xa4];
+    unsigned short id;
+};
 
 struct ActorType {
     unsigned char character, appearance;
+    short category;
+    unsigned char unknown04[12];
+    void *unknown10;
+    ActorAction *actions;
+    void *unknown18;
+    ActorAnimation *animations;
+    int unknown20;
+    float radius, height;
 };
 
 struct Actor : CollisionBody {
@@ -17,29 +40,44 @@ struct Actor : CollisionBody {
     Vec4 previousPosition;
     unsigned char unknown278[0x10];
     Vec4 anchorA, anchorB;
-    unsigned char unknown2a8[0x50];
+    unsigned char unknown2a8[0x30];
+    Vec4 localAnchor;
+    unsigned char unknown2e8[0x10];
     unsigned short requests;
-    unsigned char unknown2fa[6];
+    short phase, phaseFrame, releasePhase;
     int cameraMode, shotId;
-    unsigned char unknown308[0x14];
+    int unknown308;
+    ActorAction updateAction;
+    int unknown310, unknown314, animation;
     unsigned flags, stateFlags;
     int unknown324, action, unknown32c;
     ActorType *type;
-    int unknown334;
+    ActorAnimation *sharedAnimations;
     unsigned buttons, recentButtons, pressedButtons, unknown344;
-    unsigned stickAxes;
+    StickAxes stickAxes;
     short stickSpeed;
-    unsigned char unknown34e[0x36];
-    short effectTimer, effectDelay, timer388, appearanceTimer, fadeTimer, surfaceTimer;
+    unsigned char unknown34e[0x1a];
+    float viewHeight;
+    ActorAttachment *attachment;
+    unsigned char unknown370[0x14];
+    short effectTimer, effectDelay, timer388, appearanceTimer, fadeTimer;
+    unsigned short viewType;
     unsigned char surface, unknown391;
     unsigned char statusFlags;
     unsigned char playerIndex;
     int unknown394, effectState;
     unsigned char unknown39c[0x488 - 0x39c];
     Actor *shotSubject, *shotTarget, *lastAttacker;
-    unsigned char unknown494[8];
-    int unknown49c;
-    unsigned char unknown4a0[0x2c];
+    ActorAnimation *animations;
+    void *unknown498;
+    Actor *partner;
+    int unknown4a0;
+    float viewHeading;
+    unsigned char unknown4a8[0x16];
+    short eventIndex;
+    ActorFrameEvent *events;
+    unsigned short actorIndex;
+    unsigned char unknown4c6[6];
     unsigned combatFlags;
     int unknown4d0;
     Actor *sourceActor;
@@ -47,15 +85,21 @@ struct Actor : CollisionBody {
     unsigned short unknown4dc;
     unsigned char unknown4de[0xe];
     short timer4ec;
-    unsigned char unknown4ee[0x544 - 0x4ee];
+    unsigned char unknown4ee[6];
+    Actor *original;
+    unsigned char unknown4f8[0x544 - 0x4f8];
     int areaLayer;
     unsigned char unknown548[0xe];
     unsigned char effectFlags, unknown557;
     short unknown558, timer55a;
-    unsigned char unknown55c[0x26];
+    unsigned char unknown55c[0x24];
+    unsigned short changeFlags;
     short timer582, timer584;
-    unsigned char unknown586[0x730 - 0x586];
+    unsigned char unknown586[0x6e0 - 0x586];
+    float viewX, viewZ, viewDistance;
+    unsigned char unknown6ec[0x730 - 0x6ec];
     Loadout bag;
+    unsigned char unknown768[0x70];
 };
 
 struct Mission {
@@ -136,7 +180,7 @@ void moveActor(Actor *actor, const Vec4 *position);
 void rotateActorAround(Actor *actor, const Vec4 *pivot, float angle);
 unsigned char stageMaterial(unsigned char surface);
 unsigned char actorMaterial(Actor *actor);
-void resetSurfaceTimer(Actor *actor);
+void resetSurfaceView(Actor *actor);
 unsigned actorState(Actor *actor);
 unsigned char actorEffect(Actor *actor);
 void clearActorEffect(Actor *actor);

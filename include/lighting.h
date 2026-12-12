@@ -71,12 +71,19 @@ void clearAreaLights();
 struct ModelLighting {
     unsigned char unknown00[0x4c];
     unsigned flags;
-    unsigned char unknown50[0x20];
+    unsigned motionFlags;
+    unsigned char unknown54[12];
+    int frame;
+    unsigned char unknown64[12];
     Vec4 position, rotation;
-    unsigned char unknown90[0xd0];
+    unsigned char unknown90[0x44];
+    unsigned renderFlags;
+    unsigned short modelId;
+    unsigned char unknownda[0x160 - 0xda];
     unsigned short nearest[2];
     unsigned short lightIndex;
-    unsigned char unknown166[0x18];
+    unsigned char unknown166[0x16];
+    unsigned char unknown17c, unknown17d;
     unsigned short ambientIndex;
 };
 

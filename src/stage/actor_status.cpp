@@ -124,7 +124,7 @@ int actorBusy(Actor *actor)
         return 2;
     if (actor->stateFlags & 0x8c4896d4)
         return 1;
-    if (actor->unknown49c)
+    if (actor->partner)
         return 1;
     return 0;
 }

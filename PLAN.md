@@ -360,3 +360,10 @@ at 0x99b40 using the HCM banks and the two-character anchor code.
 checks 144,093 code/table bytes, 87,696 data bytes and 17,072,949 BSS bytes.
 The HCM update matches and disc checks exercise 639 weighted references.
 Trace the JNT_S scene at 0x2a2e50, its three actor tasks and action table.
+
+## Player camera subjects
+
+577 reviewed game functions and four generated entries match. The build
+checks 146,135 code/table bytes, 87,702 data bytes and 17,072,959 BSS bytes.
+The player-to-camera interface matches. Follow SSPLY and JNT_S to
+identify the scene actors' animation and camera callbacks.

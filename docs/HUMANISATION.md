@@ -916,3 +916,16 @@ count only for an empty sequence, so playback reaching those times
 advances into the following records. The test verifies this transition
 in isolation. It does not establish whether the scene runs that long.
 The elapsed and phase clocks stop together at 32000.
+
+## Player camera subjects
+
+The PLCAM task retains the player as owner while it borrows another
+actor's position. It snapshots the borrowed actor's action in a short
+and returns to the owner on a change. Mode -1 forces a refresh. The
+mode for this tick is chosen before checking White and the first stick
+axis. Those inputs can already reset the subject's mode when the
+dispatch switch is reached. The field at actor offset 0x38e selects a
+view type. Stage setting 2 forces type 4, otherwise materials 13 and
+above override the stage choice with type 3. Shots 8 and 9 use a single
+body for both anchors. Shot 13 uses the two models' positions and the
+bodies' headings. The other shots track two bodies.
