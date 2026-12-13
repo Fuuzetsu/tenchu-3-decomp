@@ -10,7 +10,7 @@ WorldItem *nextActiveMarker(WorldItem *previous)
         while (item) {
             switch (item->category) {
             case ItemCodeBase + 53:
-                if (!(item->flags & 0x100000))
+                if (!(item->flags & FromLoadout))
                     break;
             case ItemCodeBase + 13:
             case ItemCodeBase + 49:

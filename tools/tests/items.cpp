@@ -325,6 +325,11 @@ void jointPosition(Vec4 *position, ModelLighting *model, int joint)
         *position = pinJoints[joint];
         return;
     }
+    if (joint == 1) {
+        assert(model == &actor.lighting);
+        *position = {77, 88, 99, 1};
+        return;
+    }
     if (joint == 20 || joint == 17) {
         assert(model == &actor.lighting);
         *position = {3, 4, 0, 1};

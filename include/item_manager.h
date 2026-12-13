@@ -21,7 +21,18 @@ struct WorldItem : CollisionBody {
     TaskCallback action, postAction;
     short ownerAction, joint, floorTimer, unknownBA;
     int areaLayer;
-    ModelLighting lighting;
+    union {
+        ModelLighting lighting;
+        struct {
+            int index, ready;
+            struct StagePickupList *fixed;
+            struct StageBundleList *bundles;
+        } placements;
+        struct {
+            int codes[MaxCarriedTypes], counts[MaxCarriedTypes];
+            int size, index;
+        } scattered;
+    };
     Vec4 displacement;
     union { Vec4 surfaceNormal, grappleTarget; };
     float speed;
@@ -29,6 +40,7 @@ struct WorldItem : CollisionBody {
     ItemShadow shadow;
     union {
         Vec4 velocity, previousPosition, launchPosition;
+        ActorAttachment *equipment;
         struct { WorldItem *parentItem; float targetSpin, spin; short spinTime; };
     };
     union {
@@ -102,7 +114,7 @@ enum WorldItemFlags {
     ItemInFlight = 0x100, IgnoreItemOwner = 0x200, ItemCanBounce = 0x400,
     NoItemShadow = 0x800, ItemAttached = 0x1000, ItemInRing = 0x2000, ItemTriggered = 0x4000, ItemCulled = 0x8000,
     ItemConsumed = 0x10000, ItemOnSpecialFloor = 0x20000, ItemOnSpecialWall = 0x40000,
-    ItemHasFuse = 0x80000, ItemFlashed = 0x80000
+    ItemHasFuse = 0x80000, ItemFlashed = 0x80000, FromLoadout = 0x100000
 };
 
 struct ItemShadowQueue : Task {

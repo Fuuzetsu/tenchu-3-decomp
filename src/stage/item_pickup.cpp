@@ -47,7 +47,7 @@ int selectBundleItem(Actor *actor, WorldItem *item)
         case ItemCodeBase + 45:
             return 0;
         }
-        if (item->flags & 0x100000)
+        if (item->flags & FromLoadout)
             return 0;
         code = bundleAlternatives[choice];
     }

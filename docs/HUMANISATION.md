@@ -4233,3 +4233,36 @@ The fixtures cover terrain and face precedence, secondary contacts,
 exact range boundaries, all three strips, endpoint recording, hold
 and release, a failed launch and all four marker display modes.
 Normal and sanitized item tests pass.
+
+## Stage pickups, bundle layouts and equipment
+
+The two directories each have 127 slots. The first 31 cover all
+stages, including stages without pickups. Eight more combinations
+of character and enemy layouts each have entries for stages 0 to 9,
+29 and 30. The fixed lists reference 569 placements. The bundles
+have 366 active records. Slot 97 retains a pointer to one additional
+record with a count of zero.
+
+Only the host starts the placement task in an online session. Each
+update processes one placement, with fixed items first. Bundle codes
+35, 36, 38, 39 and 45 check player one's stock and carried counts.
+Code 53 chooses one of five entries and adds zero or one to the
+quantity. The early and late choice tables split at stage 28, one
+stage earlier than the placement layout split. The split-screen
+path always uses the first choice table. The tables have no range
+checks for unsupported combinations.
+
+A separate task scans carried codes 1 through 59 in ascending order,
+saves up to seven stacks, resets the bag size to one and releases
+one bundle per update at fixed coordinates. These bundles retain
+the flag tested by the pickup and attachment handlers. Equipment
+pickups instead follow joint 1 of the parent model. Losing the
+reservation restores contact, while retiring a reserved pickup hides
+the model.
+
+The item fixture exercises all 279 stage and layout combinations
+three times with empty, stocked and carried inventories. Stages 10
+through 27 use split-screen choice lookup in this test. It verifies
+the selected lists, positions, quantity, suppressed spawns, all 60
+setup codes, child blades, funds, loadout order and equipment lifetime.
+The normal and sanitized runs pass.

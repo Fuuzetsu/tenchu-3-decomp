@@ -1245,3 +1245,11 @@ checks 1,095,326 code/table bytes, 227,257 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Fifteen entries
 remain between the item manager and the end of the revival routines,
 including stage pickups, equipment and independent attack effects.
+
+## Stage pickups, bundle layouts and equipment
+
+2,604 reviewed functions and 51 generated entries match. The build
+checks 1,100,329 code/table bytes, 244,915 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Six routines
+remain in the item range, covering the contact bodies for Karyu,
+Kekkai and a ranged effect.

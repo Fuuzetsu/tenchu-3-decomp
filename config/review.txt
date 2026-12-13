@@ -783,6 +783,7 @@
 00286db0 00288af0 reviewed Held items, airborne actions and timed effects
 00288c00 00288c00 reviewed Starting an enemy task
 00288c70 00288c70 reviewed Enemy placement and patrol commands
+00288d10 00289f70 reviewed Stage pickups, bundle layouts and equipment
 0028a0e0 0028a0e0 reviewed Item placement, collection and contact rules
 0028ad80 0028b3c0 reviewed Item definitions, spawn modes and pinwheel attachments
 0028b4e0 0028bf50 reviewed Eight-part spread shot
