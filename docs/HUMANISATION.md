@@ -4439,3 +4439,31 @@ priority, all pitch paths, attack masks and the slide through return
 to idle. Joint positions, motion bank, stealth dispatch result, frame
 events, sound, noise, vibration and camera shake are supplied or
 observed at their interfaces.
+
+## Floor following, landing contact and ceiling response
+
+Vertical movement uses the state flags to distinguish ground following,
+ledge movement and free flight. Category 3400 records a hover height for
+the enemy motion controller. During animation 60 the climb check samples
+joints 1 and 25 and limits upward correction to two units per tick.
+
+Grounded actors keep the larger rise when both a stage face and the
+terrain supply support. The terrain sample still overwrites the stored
+landing point. Slow horizontal motion limits the rise or drop to 10.8
+units at 60 Hz and 12.96 at 50 Hz. Landing from a fall compares the two
+signed deltas in the other direction. The fresh face supplies the hit
+point and surface while flag 0x20000000 depends on the stored contact.
+A steep cell adds lateral movement for the next tick. If there is also
+horizontal travel, this can consume the downward movement and return
+success with the landing bit still clear.
+
+Ceiling cling requires action 62, the skill, Left Trigger and an alert
+level other than 8. The short trace requires face bit 0x80000 and rejects
+0x100000. A failed attempt can still reach a ledge with the grapple.
+The fallback begins a fall and adjusts the actor and model positions
+from the ceiling, then checks for penetration of the terrain.
+
+The host fixture exercises triangle and terrain precedence, both slope
+cases, speed and timing thresholds, loss of support, hover height, climb
+adjustment and ceiling flags. It observes the unpair request and supplies
+the three joint positions used by these probes.

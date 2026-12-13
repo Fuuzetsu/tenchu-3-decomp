@@ -117,7 +117,7 @@ void runEnemy(void *task)
                 if (actor->hoverOffset < 1.0f)
                     actor->hoverOffset = 0.0f;
             }
-            actor->movement.y = (actor->unknown520[0] - actor->position.y - actor->hoverOffset)
+            actor->movement.y = (actor->hoverGround - actor->position.y - actor->hoverOffset)
                               * 0.08f + actor->movement.y;
         }
         playEnemyAmbient(actor);

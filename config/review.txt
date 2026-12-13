@@ -743,10 +743,13 @@
 00262980 00262b50 reviewed Kumihimo, actor drops and damage credit
 00263aa0 00263aa0 reviewed Terrain sampling and camera clearance
 00263c90 00263c90 reviewed Item aiming, surface contacts and terrain sweeps
+00264150 00264150 reviewed Floor following, landing contact and ceiling response
 00264190 00264190 reviewed Stealth attack classification and rewards
 002641f0 002641f0 reviewed Actor aim, hook casts and grapple movement
 00264b40 00264b40 reviewed Enemy updates and frame playback
+00264b60 00265630 reviewed Floor following, landing contact and ceiling response
 00265b30 00265cc0 reviewed Actor aim, hook casts and grapple movement
+00265ce0 00265e50 reviewed Floor following, landing contact and ceiling response
 00267b70 00267b70 reviewed Item placement, collection and contact rules
 002696e0 002696e0 reviewed Actor aim, hook casts and grapple movement
 0026d110 0026d110 reviewed Joint kill selection and sight lines
@@ -757,6 +760,7 @@
 00270380 00270380 reviewed Ledge selection, terrain edges and clearance
 002706c0 002706c0 reviewed Actor aim, hook casts and grapple movement
 00270830 00270a10 reviewed Hanging, lateral movement and climbing
+00270dc0 00270dc0 reviewed Floor following, landing contact and ceiling response
 00271db0 00271db0 reviewed Falling, landing and Wall Kick
 00272410 00272410 reviewed Enemy updates and frame playback
 00272ad0 00272ad0 reviewed Falling, landing and Wall Kick

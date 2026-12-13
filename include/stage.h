@@ -164,7 +164,7 @@ struct Actor : CollisionBody {
     float grappleHeight, unknown3a0;
     unsigned char unknown3a4, stageResponse, unknown3a6[2];
     struct Camera **cameraSlot;
-    float unknown3ac, unknown3b0;
+    float carryX, carryZ;
     int actorSerial;
     unsigned char unknown3b8[0x484 - 0x3b8];
     Actor *unknown484;
@@ -206,7 +206,7 @@ struct Actor : CollisionBody {
     int unknown510;
     unsigned short enemyVariant, enemyMode;
     float playerDistance[2];
-    float unknown520[2];
+    float hoverGround, unknown524;
     short commandCounter;
     short unknown52a, unknown52c, unknown52e, unknown530;
     short blockedFrames, recoveryFrames, unknown536;
@@ -226,7 +226,7 @@ struct Actor : CollisionBody {
     unsigned char unknown55e, unknown55f;
     Task *enemyEffects[4];
     struct Kumihimo *cord;
-    float unknown574;
+    float ceilingHeight;
     int collectedFunds;
     int funds;
     unsigned short changeFlags;
@@ -235,7 +235,7 @@ struct Actor : CollisionBody {
     CollisionBody *damageSource;
     short damageCategory;
     short areaGrace;
-    unsigned char unknown590[0x680 - 0x590];
+    CollisionResult groundContact;
     ActorInputHistory inputHistory;
     union {
         ActorImpact impact;

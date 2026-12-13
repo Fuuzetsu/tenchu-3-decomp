@@ -1296,3 +1296,10 @@ through aerial movement, landing and its attack transitions.
 checks 1,153,317 code/table bytes, 245,306 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Continue through
 the movement dispatchers and the contacts that set the landing flag.
+
+## Floor following, landing contact and ceiling response
+
+2,683 reviewed functions and 51 generated entries match. The build
+checks 1,158,645 code/table bytes, 245,318 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Next follow the
+horizontal probes, contact normals and retained motion on both axes.

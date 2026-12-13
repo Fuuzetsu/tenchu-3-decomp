@@ -103,8 +103,8 @@ int spawnEnemy(int type, unsigned short id, float heading, const Vec4 *position)
     copyVector(&actor->anchorB, &actor->stagePosition);
     actor->viewHeading = heading;
     actor->lighting.rotation.y = heading;
-    actor->unknown3b0 = 0.0f;
-    actor->unknown3ac = 0.0f;
+    actor->carryZ = 0.0f;
+    actor->carryX = 0.0f;
     actor->enemyScripts = 0;
     actor->enemyFlags = 0;
     actor->funds = 0;

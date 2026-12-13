@@ -22,7 +22,7 @@ SpritePacket *spriteBuffer = (SpritePacket *)&work;
 static Actor actor;
 static ActorType type;
 static ActorAction actions[64];
-static Vec4 hand, root;
+static Vec4 hand, root, foot;
 static Actor target, competitor;
 static struct {
     HeightMap map;
@@ -34,6 +34,11 @@ void idleActor(Actor *) {}
 void syncCollisionWork() {}
 void jointPosition(Vec4 *point, ModelLighting *model, int joint)
 {
+    if (joint == 25) {
+        assert(model == &actor.lighting);
+        *point = foot;
+        return;
+    }
     if (joint == 1) {
         if (model == &actor.lighting)
             *point = root;
@@ -401,6 +406,7 @@ static void checkActions()
 }
 
 #include "falling.cpp"
+#include "vertical.cpp"
 
 int main()
 {
@@ -410,4 +416,5 @@ int main()
     checkMovingGrip();
     checkActions();
     checkFalling();
+    checkVertical();
 }

@@ -142,8 +142,8 @@ void updateEnemy(void *task)
         actor->buttonBWindow = 0;
         actor->timer55a = 0;
         actor->foot = 0;
-        actor->unknown520[0] = 0.0f;
-        actor->unknown520[1] = 0.0f;
+        actor->hoverGround = 0.0f;
+        actor->unknown524 = 0.0f;
         actor->hoverOffset = 100.0f;
         actor->unknown542 = 0;
         actor->unknown540 = -1;
@@ -152,7 +152,7 @@ void updateEnemy(void *task)
         actor->flags9c = 0;
         actor->unknown552 = 0;
         actor->effectFlags = 0;
-        actor->unknown574 = 0.0f;
+        actor->ceilingHeight = 0.0f;
         clearCollectedFunds(actor);
         playModelChannel(&actor->lighting, 0, 0, 1);
         playModelChannel(&actor->lighting, 1, 2, 1);
