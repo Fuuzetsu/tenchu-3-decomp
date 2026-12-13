@@ -1924,3 +1924,9 @@ Three callbacks and helpers add 7,213 matching code and table bytes
 and 4,856 bytes of artwork indexes and sprite layouts. The expanded
 results fixture passes with both sanitizers. The survey has 4,008
 reviewed functions and 1,951 unclassified entries.
+
+## Animated result backdrops
+
+The three sprite-based backdrops add 3,751 code and table bytes.
+The survey has 4,011 reviewed functions and 1,948 unclassified
+entries. The separate 3D scene remains to be checked.

@@ -6758,3 +6758,19 @@ is added and capped at 99,999,999 only once the parent posts a choice.
 Tests compare the full animation with skips at the start and during
 the refund, on both sides of each threshold. They also check negative
 scores, missing items and the eight-digit display limit.
+
+## Rank-dependent result backdrops
+
+The middle three ranks use one callback. Ten background tiles slide
+from the left and six portrait tiles enter from the right. The last
+step aligns both layers and starts a white fade. Master rank scrolls
+the texture coordinates of a shaded quad under the final sprite.
+Tesshu's lowest rank uses two moving layers and widens the crop of
+a third as they fade.
+
+Some legacy page-selection calls use texture IDs as high as 179 with
+a base shared with the nineteen result slots. The Xbox stub ignores
+the value. ResultTask exposes the underlying area through the end of
+the sprite array so the host can also model the read. Tests use the
+real sprite builder and fixed-point conversion. They verify normal
+playback, skip, the final blend, scrolling and task destruction.

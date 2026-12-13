@@ -23,14 +23,13 @@ short currentStage, enemyLayout, missionNumber;
 TextureCache textureCache;
 BlockPool resourcePool;
 PacketCursor *packetCursor;
-TaskCallback resultBackgrounds[5];
 static ResultTask screen;
 static ResultBackdrop backdrop;
 static MonzenTask monzen;
 static unsigned choice;
 static unsigned char file, expanded[14];
 static std::vector<std::string> groups;
-static int reads, pages, releases, decoded, saved, draws, labels, selection;
+static int reads, pages, releases, decoded, saved, draws, selection, flash, quads;
 static unsigned groupSize, groupOffset;
 static ArchiveEntry *expected;
 
@@ -55,13 +54,6 @@ int randomBelow(int n)
     assert(n > 0);
     ++draws;
     return selection % n;
-}
-void buildSprite(SpritePacket *p, const SpriteLayout *layout)
-{
-    p->texture = layout->texture;
-    p->width = layout->width;
-    p->height = layout->height;
-    ++labels;
 }
 void prepareSprite(SpritePacket *, int corners) { assert(corners == 2); }
 void *allocateFileBuffer(int alignment, unsigned bytes)
@@ -100,7 +92,11 @@ void BlockPool::release(PoolAddress *handle)
 void showMonzen(void *) {}
 unsigned pressedButtons[2], confirmButton = ButtonA, cancelButton = ButtonB;
 unsigned gameFlags;
-static SpritePacket numbers;
+static union {
+    SpritePacket numbers;
+    TexturedPacket scrollingPage;
+} scratch;
+static SpritePacket &numbers = scratch.numbers;
 SpritePacket *spriteBuffer = &numbers;
 static int fadeReady, stops, musicReady, fading, moneyTasks, submits, sounds[64];
 static RewardDisplay lines[16];
@@ -118,7 +114,30 @@ void finishPackets(PacketCursor *) {}
 static Task *dismissed;
 void destroyTask(Task *task) { dismissed = task; if (task == &screen) ++stops; }
 int playMusic(unsigned short track) { assert(track == 4); return musicReady; }
-void startFade(int time, FadeMode mode) { assert(mode == ToBlack && time == 40); ++fading; }
+void startFade(int time, FadeMode mode)
+{
+    if (mode == FromWhite) {
+        flash = time;
+        return;
+    }
+    assert(mode == ToBlack && time == 40);
+    ++fading;
+}
+void prepareResultQuad(TexturedPacket *p, int vertices)
+{
+    assert(p == &scratch.scrollingPage && vertices == 4);
+}
+PacketCursor *submitShadedQuad(PacketCursor *cursor, const TexturedPacket *quad)
+{
+    assert(quad == &scratch.scrollingPage);
+    assert(quad->position[1].x - quad->position[0].x == (640 << 4));
+    assert(quad->position[3].y - quad->position[1].y == (448 << 3));
+    assert(quad->st[0].s >= 0 && quad->st[0].s <= 1);
+    assert(quad->st[1].s == quad->st[0].s + 1);
+    assert(quad->st[2].t == 0.582f && quad->color[3].q == 1);
+    ++quads;
+    return cursor;
+}
 int fadeComplete() { return fadeReady; }
 int playChannelEffect(unsigned short sound, unsigned char channel, unsigned short l, unsigned short r)
 {
@@ -175,6 +194,7 @@ Task *createTask(TaskCallback fn, short priority, unsigned size, const char *nam
     assert(fn == resultBackgrounds[screen.rank - 1]);
     assert(!std::strcmp(name, "resbk") && size == sizeof(backdrop));
     backdrop = {};
+    backdrop.update = fn;
     return &backdrop;
 }
 
@@ -193,7 +213,7 @@ static void reset(int hero = Rikimaru, int stage = 0, int player = 0)
     std::memset(sounds, 0, sizeof(sounds));
     pressedButtons[0] = fadeReady = stops = musicReady = fading = moneyTasks = submits = 0;
     expected = 0;
-    reads = pages = releases = decoded = saved = draws = labels = selection = 0;
+    reads = pages = releases = decoded = saved = draws = flash = quads = selection = 0;
     missionStats[player] = {};
     missionStats[player].character = hero;
     missionStats[player].time = 360001;
@@ -249,7 +269,7 @@ static void checkRanks()
         assert(progress.missions[Rikimaru][0].rank[0] == rank);
         assert(progress.missions[Rikimaru][0].rank[1] == -1);
         assert(progress.missions[Rikimaru][1].rank[0] == -1);
-        assert(!draws && !screen.masterItem && labels == 13);
+        assert(!draws && !screen.masterItem && screen.labels[3].width == (256 << 4));
         if (rank == 1)
             advance(monzenResults[English][Rikimaru], 6, 6);
         else if (rank == 5)
@@ -301,7 +321,7 @@ static void checkRewards()
     loadouts[0].slots[3] = {27, 4, 0};
     loadouts[0].slots[4] = {31, 5, 0};
     screen.update(&screen);
-    assert(labels == 18 && screen.labels[3].width == 64);
+    assert(screen.labels[3].width == (64 << 4) && screen.labels[0].uv[0].v == (108 << 4));
     assert(screen.rank == 1 && groups[0] == "result_monzen_tetu_E.con");
     assert(loadouts[0].size == 1);
     // The first two matches come from rows 3 and 4 of the transposed scan.
@@ -576,6 +596,53 @@ static void checkFunds()
     assert(submits == 9 && numbers.uv[0].u == 9 * 19 * 16 + 8);
 }
 
+static int runBackdrop(int end, bool skip, int maxFrames)
+{
+    int frames = 0;
+    screen.skip = skip;
+    for (; frames < maxFrames && backdrop.phase != end; ++frames)
+        backdrop.update(&backdrop);
+    assert(backdrop.phase == end);
+    choice = 1;
+    backdrop.update(&backdrop);
+    assert(dismissed == &backdrop);
+    return frames;
+}
+
+static void checkBackdrops()
+{
+    for (int skip : {0, 1}) {
+        reset(Ayame);
+        missionStats[0].timesSpotted = 1;
+        tick();
+        advance(stageResults[English][Ayame][0], 19, 0);
+        assert(backdrop.update == showStageBackdrop);
+        int frames = runBackdrop(4, skip, 400);
+        assert(frames == (skip ? 2 : 355) && flash == 20);
+        assert(!backdrop.backgroundX && !backdrop.portraitX);
+        assert(backdrop.sprites[0].rgba == 0x80808080 && backdrop.sprites[15].rgba == 0x80808080);
+
+        reset();
+        tick();
+        advance(masterResults[English][Rikimaru], 11, 1);
+        assert(backdrop.update == showMasterBackdrop);
+        frames = runBackdrop(2, skip, 400);
+        assert(frames == (skip ? 1 : 321) && flash == (skip ? 10 : 0));
+        assert(quads == frames && backdrop.scroll > 0 && backdrop.scroll < 1);
+        assert(backdrop.sprites[0].rgba == 0x80808080);
+
+        reset(Tesshu);
+        missionStats[0].timesSpotted = 10;
+        tick();
+        advance(monzenResults[English][Tesshu], 9, 0);
+        assert(backdrop.update == showTesshuBackdrop);
+        frames = runBackdrop(11, skip, 600);
+        assert((skip ? frames == 2 : frames > 400) && flash == (skip ? 10 : 0));
+        assert(!backdrop.opacity && backdrop.intensity == 0x800000);
+        assert(!backdrop.sprites[0].uv[0].u && backdrop.sprites[0].uv[1].u == (640 << 4));
+    }
+}
+
 int main()
 {
     checkRanks();
@@ -584,4 +651,5 @@ int main()
     checkPresentation();
     checkRewardLine();
     checkFunds();
+    checkBackdrops();
 }

@@ -19,3 +19,4 @@ extern ArchiveEntry monzenResults[6][3][12];
 extern SpriteLayout resultLabels[17], rankLabels[5], tesshuRankLabels[5];
 
 extern SpriteLayout rewardLabels[13], moneyLabels[15], masterItemLabels[60][2];
+extern SpriteLayout tesshuBackdrop[3], stageBackdrop[16], masterBackdrop;

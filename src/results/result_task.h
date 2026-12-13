@@ -17,16 +17,26 @@ struct ResultTask : Task {
     short delay, firstLabel, lastLabel, firstNumber, lastNumber;
     unsigned char ready;
     signed char skip;
-    int slots[19];
-    SpritePacket labels[12];
+    union {
+        struct {
+            int slots[19];
+            SpritePacket labels[12];
+        };
+        // The old page-selection calls also index this area by Xbox
+        // texture ID (up to 179), well beyond the 19 archive slots.
+        int textureWords[19 + 12 * 16];
+    };
 };
 
 struct ResultBackdrop : Task {
     ResultTask *screen;
     unsigned *choice;
-    int intensity, brightness, offsetX, offsetY;
-    float scroll;
+    int intensity;
+    union { int portraitIntensity, opacity; };
+    int backgroundX, portraitX;
+    union { float speed, scroll; };
     short phase;
+    union { short delay, zoom; };
     SpritePacket sprites[16];
 };
 
@@ -65,3 +75,8 @@ extern RewardCue rewardCues[9];
 
 void showRewardLine(void *data);
 void showResultMoney(void *data);
+
+void showTesshuBackdrop(void *data);
+void showStageBackdrop(void *data);
+void showMasterBackdrop(void *data);
+void prepareResultQuad(TexturedPacket *packet, int vertices);
