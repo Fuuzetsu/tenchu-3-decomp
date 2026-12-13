@@ -7,6 +7,7 @@
 struct AudioLock {
     unsigned section[7];
     AudioLock();
+    ~AudioLock();
     void enter();
     void leave();
 };
@@ -28,6 +29,11 @@ public:
     void *soundDevice;
     unsigned char unknown34[2];
     bool pendingChanges;
+    int masterLevel, effectsLevel, musicLevel, unknown44;
+
+    void service();
+    int combinedEffectsLevel();
+    int combinedMusicLevel();
 
     void lock();
     void unlock();
@@ -38,6 +44,7 @@ public:
     bool usesBank(SoundBank *bank);
     void stopBank(SoundBank *bank);
     int createEffect(SoundBank *bank, AudioSample *sample, AudioScene *scene, SoundEffect **out);
+    int retireStream(MusicStream *stream);
     int retireEffect(SoundEffect *sound);
     void clearEffects();
     void openStream(const char *path, MusicStream **stream);
@@ -59,11 +66,29 @@ public:
 
 class MusicStream {
 public:
-    unsigned char unknown00[0x10034];
-    bool stopFlag, endFlag;
-    unsigned char unknown10036[14];
+    enum { PacketCount = 8, PacketSize = 8192 };
+    AudioMixer *mixer;
+    struct MusicDecoder *decoder;
+    SoundStream *output;
+    unsigned char packets[PacketCount][PacketSize];
+    unsigned status[PacketCount];
+    unsigned decoderStatus;
+    bool repeat, playing, paused, endOfFile, stopFlag, endFlag;
+    int level, mixerLevel, pitch;
     AudioLock guard;
 
+    MusicStream(AudioMixer *owner);
+    ~MusicStream();
+    int open(const char *path);
+    int createOutput();
+    bool canRelease();
+    int findAvailable(unsigned *index);
+    int decode(unsigned index);
+    int submit(unsigned index);
+    int update();
+    int setPitch(int value);
+    int setMixerLevel(int value);
+    int applyLevel();
     void lock();
     void unlock();
 
@@ -100,6 +125,8 @@ public:
     void lock();
     void unlock();
     int applyLevel();
+    int setPitch(int pitch);
+    int setMixerLevel(int value);
     int setFadeLevel(int value);
     int requestStop();
 

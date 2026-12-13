@@ -1763,3 +1763,10 @@ Five more reviewed functions add 1,886 instruction bytes and one
 20-byte switch table. The matching exception machinery adds 298 bytes.
 All 531 banks passed the loader test on the supplied Xbox disc. The
 survey has 3,853 reviewed and 2,124 unclassified entries.
+
+## Music packet ring and mixer levels
+
+23 functions add 2,993 instruction bytes and the stream destructor
+adds 60 verified exception bytes. With one additional SDK forwarder
+excluded, the provisional game count is 5,976. There are 3,876 reviewed
+functions and 2,100 unclassified entries.

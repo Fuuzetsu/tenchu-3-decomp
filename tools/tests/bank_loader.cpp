@@ -26,6 +26,7 @@ AudioSample *&SampleIterator::operator*() const { return *item; }
 bool SampleIterator::operator!=(const SampleIterator &other) const { return item != other.item; }
 
 AudioLock::AudioLock() {}
+AudioLock::~AudioLock() {}
 void AudioMixer::update() { ++updates; busy = false; }
 void AudioMixer::stopBank(SoundBank *) { ++stops; }
 bool AudioMixer::usesBank(SoundBank *) { return busy; }

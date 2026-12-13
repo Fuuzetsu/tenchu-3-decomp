@@ -1139,7 +1139,11 @@
 002feef0 002fef40 library VC7.1 STL out_of_range helpers
 002ff030 002ff030 reviewed Listener tracking and sound mixing
 002ff0d0 002ff130 reviewed Listener tracking and sound mixing
+002ff7d0 002ff850 reviewed Music packet ring and mixer levels
+002ff880 002ff880 library DirectSound stream pitch forwarding inline
+002ff8a0 002ff8a0 reviewed Music packet ring and mixer levels
 002ff8e0 002ff900 reviewed Listener tracking and sound mixing
+002ff920 00300440 reviewed Music packet ring and mixer levels
 00300480 003004e0 library DirectSound stream forwarding inlines
 00300500 00300520 reviewed Listener tracking and sound mixing
 00300860 00300940 reviewed PCM sample banks and playback queue

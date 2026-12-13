@@ -50,3 +50,7 @@ void MusicStream::unlock()
 {
     guard.leave();
 }
+
+AudioLock::~AudioLock()
+{
+}

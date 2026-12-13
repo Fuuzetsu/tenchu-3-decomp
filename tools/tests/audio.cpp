@@ -1,4 +1,5 @@
 #include "audio_api.h"
+#include "music_decoder.h"
 #include "audio_path.h"
 #include "block_pool.h"
 #include "file_api.h"
@@ -21,7 +22,8 @@ static bool readyFlag;
 static MediaArchive *source;
 static SoundBank *opened;
 static unsigned short mapping[] = {3002, 3001};
-static MusicStream music;
+static AudioMixer musicMixer = {};
+static MusicStream music(&musicMixer);
 
 Actor *playerActors[2];
 static int lockDepth, maxDepth, positionWrites, orientationWrites, environments;
@@ -80,8 +82,12 @@ extern "C" int createSoundStream(void *, StreamDescription *desc, SoundStream **
     *out = &deviceStream;
     return 0;
 }
+int testMusicPause(SoundStream *stream, unsigned mode);
+void checkMusicStream();
 extern "C" int pauseSoundStream(SoundStream *stream, unsigned mode)
 {
+    if (stream != &deviceStream)
+        return testMusicPause(stream, mode);
     assert(stream == &deviceStream && !mode);
     return 0;
 }
@@ -114,7 +120,6 @@ float fabs(float value) { return __builtin_fabsf(value); }
 float log10(float value) { return __builtin_log10f(value); }
 unsigned sessionMilliseconds() { return now; }
 int AudioMixer::setMusicLevel(int) { return 0; }
-int MusicStream::stop() { return 0; }
 
 extern "C" void RtlInitializeCriticalSection(void *lock) { assert(lock); }
 extern "C" void RtlEnterCriticalSection(void *)
@@ -339,7 +344,7 @@ void AudioMixer::openStream(const char *path, MusicStream **out)
     if (++opens > 1)
         *out = &music;
 }
-void MusicStream::release() { ++streamReleases; }
+int AudioMixer::retireStream(MusicStream *) { ++streamReleases; return 0; }
 
 static void checkTracks(GameAudio &audio)
 {
@@ -540,4 +545,6 @@ int main()
     checkListener();
     checkMix();
     checkSampleStream();
+    checkMusicStream();
+    assert(!lockDepth);
 }

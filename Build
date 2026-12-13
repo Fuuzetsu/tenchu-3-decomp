@@ -139,9 +139,9 @@ case "${1:-}" in
         src/stage/{knockback,knockback_landing,knockback_motion,hook_hit,wall_impact}.cpp \
         src/stage/{fall_attack,fallen,grab,grab_select,item_spread,item_use,lock_target,motion_offset,revival_action}.cpp -o .build/test-actor_contact
     .build/test-actor_contact
-    "${host[@]}" tools/tests/audio.cpp \
-        src/audio/{bank_paths,banks,effects,level,listener,locks,mix}.cpp \
-        src/audio/{music,names,playback,position,sample,spatial,track_cache}.cpp -o .build/test-audio
+    "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
+        src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \
+        src/audio/{music,names,playback,position,sample,spatial,stream,track_cache}.cpp -o .build/test-audio
     .build/test-audio
     "${host[@]}" tools/tests/bank_loader.cpp \
         src/audio/{bank_loader,sample}.cpp -o .build/test-bank_loader

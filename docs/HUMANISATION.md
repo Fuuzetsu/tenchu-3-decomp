@@ -6264,3 +6264,29 @@ into the recovered loader and checks every sample's in-memory bytes,
 offset of its first streamed read if any and decoded length. It
 compares the number of samples and total length per bank against the
 independent parser. Disk completions are simulated.
+
+## Music packet ring and mixer levels
+
+Reviewed 23 functions. The WMA stream has eight 8192-byte slots.
+Each update services the decoder, checks readiness and fills free
+slots in ascending order. The device format takes the channel count
+and rate from the decoder, with 16 bits per sample. The ready bit
+can arrive after the play request. Creation pauses the output only
+when playback has not started.
+
+A short decode rewinds a looping source and fills the remainder of
+the same packet. For a non-looping source, the game marks the packet
+as final but still submits 8192 bytes, leaving any unwritten tail
+untouched. Both interfaces receive the discontinuity. The completion
+callback stops and rewinds playback and sets the stop flag. A separate
+flag read by finished() is set on decoder creation failure. The mixer
+combines the master and category values as a product divided by 6400
+plus both inputs. The pitch setter stores its argument even before
+output creation. Pitch and the timed device calls are inferred names.
+
+Tests use a synthetic short decoder and a device recording submissions.
+They cover open failure, late readiness, packet reuse, a partial final
+packet, loop stitching, completion, pending packets, pause and resume,
+and release of both interfaces. The forwarding call at 0x2ff880 enters
+DSOUND and is excluded. The platform decoder implementation stays
+outside the project.
