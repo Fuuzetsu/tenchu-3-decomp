@@ -1848,3 +1848,9 @@ undefined behavior sanitizers.
 Six routines add 1,380 bytes of code and share the deferred overlay
 state. The survey has 3,949 reviewed and 2,010 unclassified entries.
 Screen packet tests also pass under both sanitizers.
+
+## Stage four pause objectives
+
+The task, message selector and three route or move checks add 631
+code and table bytes plus 1,017 bytes of text. The survey has 3,954
+reviewed and 2,005 unclassified entries.

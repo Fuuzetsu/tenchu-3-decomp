@@ -10,3 +10,4 @@ void requestCheckpoint();
 void saveCheckpoint();
 void restoreCheckpoint();
 void drawPauseScreen();
+int drawPauseObjective(unsigned flags);

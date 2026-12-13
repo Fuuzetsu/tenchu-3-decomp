@@ -37,3 +37,4 @@ void receivePlayerInput(PlayerInputBatch batch);
 void readRemoteInput();
 void updateClientInput();
 void recordPlayerFrames();
+int useAlternatePlayerMoves(Actor *player);

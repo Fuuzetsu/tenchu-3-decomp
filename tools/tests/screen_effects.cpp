@@ -1,3 +1,10 @@
+#include "application.h"
+#include "debug_text.h"
+#include "player_frame.h"
+#include "save.h"
+#include "settings.h"
+#include "stage_resources.h"
+#include <cstring>
 #include "controller.h"
 #include "fade.h"
 #include "game_math.h"
@@ -63,8 +70,93 @@ PacketCursor *submitSprite(PacketCursor *c, const SpritePacket *s)
     return c;
 }
 
+unsigned char pauseMessage[256];
+unsigned short stageLayout, gameLanguage;
+unsigned inputCodes;
+short currentStage;
+signed char stageEventIndex;
+GameProgress progress;
+static int messages, colors;
+static const char *lines;
+static const unsigned short *glyphs;
+
+int setTextColor(unsigned color)
+{
+    assert(color == 0x80808080);
+    return ++colors;
+}
+
+int drawMessageLines(const char *text)
+{
+    lines = text;
+    return ++messages;
+}
+
+int drawWideMessageLines(const unsigned short *text)
+{
+    glyphs = text;
+    return ++messages;
+}
+
+static void checkObjectives()
+{
+    gameFlags = PlayerOneConnected;
+    currentStage = 4;
+    stageLayout = 1;
+    stageEventIndex = 1;
+    gameLanguage = English;
+    updatePauseTask(nullptr);
+    assert(lines == (const char *)pauseMessage);
+    ++stageEventIndex;
+    const char *initials = " DDSDDD";
+    for (gameLanguage = Japanese; gameLanguage <= 6; ++gameLanguage) {
+        drawPauseObjective(0);
+        if (gameLanguage == Japanese) {
+            assert(glyphs[0] == 27 && glyphs[1] == 28);
+            const unsigned short *row = glyphs;
+            for (int i = 0; i < 8; ++i) {
+                assert((*row == 0xffff) == (i % 2 == 1));
+                while (*row++ != 0xffff) {}
+            }
+            assert(row - glyphs == 60);
+        } else {
+            assert(lines != (const char *)pauseMessage && lines[0] == initials[gameLanguage]);
+            const char *row = lines;
+            for (int i = 0; i < 8; ++i) {
+                assert(!*row == (i % 2 == 1));
+                row += std::strlen(row) + 1;
+            }
+        }
+    }
+    assert(!useAlternatePlayerMoves(nullptr));
+    stageLayout = 0;
+    assert(useAlternatePlayerMoves(nullptr));
+    gameLanguage = Japanese;
+    updatePauseTask(nullptr);
+    assert(glyphs == (const unsigned short *)pauseMessage);
+    currentStage = 28;
+    assert(!useAlternatePlayerMoves(nullptr));
+    progress.flags[1] = 1;
+    assert(useAlternatePlayerMoves(nullptr));
+    updatePauseTask(nullptr);
+    currentStage = 4;
+    inputCodes = FirstSkillMenu;
+    updatePauseTask(nullptr);
+    inputCodes = 0;
+    pauseMessage[0] = 0xff;
+    updatePauseTask(nullptr);
+    pauseMessage[0] = 0;
+    pauseMessage[1] = 0xfe;
+    updatePauseTask(nullptr);
+    pauseMessage[1] = 0;
+    gameFlags |= SplitScreen;
+    updatePauseTask(nullptr);
+    assert(messages == 9 && colors == 18);
+}
+
 int main()
 {
+    checkObjectives();
     gameFlags = SplitScreen | PlayerOneConnected;
     screenEffects = SecondRamp | BlendPreviousFrame;
     missionFlags = 1;

@@ -640,6 +640,7 @@
 00212880 00212a30 reviewed Compressed assets
 00212b10 00212b10 reviewed Frame effects, pause label and overlay
 00212c50 00212c50 reviewed Game entry and initialization
+00212cf0 00212cf0 reviewed Stage four pause objectives
 00212d10 00212e40 reviewed Frame timers and game modes
 00212ea0 00212ea0 reviewed Controller adapter and warnings
 00212fb0 00212fb0 reviewed File and resource requests
@@ -740,6 +741,7 @@
 00222520 00222520 reviewed Area geometry loading and transitions
 00222580 00222580 reviewed Stage areas and item actions
 002225f0 002225f0 reviewed Lighting geometry
+00222640 00222670 reviewed Stage four pause objectives
 002229c0 002229c0 reviewed Mission alignment boxes and garden areas
 00222e40 00222e40 reviewed Mission loaders, fall zones and event gates
 00222f20 00223330 reviewed Multi-step startup and animated scenery
@@ -910,6 +912,7 @@
 00251f80 00251fd0 reviewed Button sequences and dispatch
 002523d0 002523d0 reviewed Controller polling and repeat
 00256260 00256260 reviewed Frame effects, pause label and overlay
+00256410 002565f0 reviewed Stage four pause objectives
 00257430 00257580 reviewed Knockdown and recovery
 00257690 00257b10 reviewed Falling, landing and Wall Kick
 002581c0 002581c0 reviewed Knockdown and recovery

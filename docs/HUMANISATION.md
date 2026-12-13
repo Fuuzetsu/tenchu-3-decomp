@@ -6530,3 +6530,21 @@ angles. The game fades the last strength by a factor of 0.8 until it
 drops to one or less. The style argument is passed through but unused.
 The host test checks packet coordinates, colors, texture selection,
 blink timing, controller loss and suppression of the divider.
+
+## Stage four pause objectives
+
+The alternate task checks the two marker bytes independently. Either
+the first byte being FF or the second being FE suppresses the message.
+Stage 28, split-screen and the first skill menu also suppress it. The
+later check for the skill menu still appears before the normal color
+write even though the earlier return normally prevents this path.
+
+On stage four, layout one switches at event index two to a local set
+of eight rows. Four are blank. The five Latin variants preserve the
+single-byte accents and original spacing. Japanese uses 60 glyph and
+terminator words. Invalid languages fall back to English. The other
+route uses the same event threshold when choosing between player
+move tables, with an override in the progress flags.
+
+The screen fixture checks both sides of the threshold, each language
+and the fallback, row counts, both markers and the suppressions.
