@@ -101,6 +101,8 @@ static void auraBreath()
     cleanup();
 }
 
+static void primaryAura();
+
 void checkAuras()
 {
     assert(taskCount == 2);
@@ -115,4 +117,91 @@ void checkAuras()
     }
     secondAura();
     auraBreath();
+    primaryAura();
+}
+
+static void auraTick(unsigned first, unsigned second, int alternate = 0)
+{
+    resetEffectQueue();
+    clearDynamicLights();
+    runTasks(alternate);
+    assert(effectCount[0] == first && effectCount[1] == second);
+}
+
+static EffectWord *packet(int view, int index)
+{
+    assert(index >= 0 && unsigned(index) < effectCount[view]);
+    return EFFECT_WORDS(view) + EFFECT_OFFSETS(view)[index];
+}
+
+static void primaryAura()
+{
+    auto *model = &actor.lighting;
+    model->viewDetail[0] = 1;
+    model->viewDetail[1] = 3;
+    model->position = {0, 0, 200, 1};
+    gameFlags = SplitScreen;
+    auto *aura = static_cast<Aura *>(createAura(model, &actor.health, 0xab301e2d));
+    assert(aura->color == 0x301e2d && aura->life == 40);
+    // Per view there are two layers on each of fourteen joints, one arc
+    // list, 21 glows along those arcs and three bursts of eight lines.
+    auraTick(249, 81);
+    assert(dynamicLightCount == 1 && lights[48].radius == 200);
+    assert(lights[48].color.x == 45.0f/25 && lights[48].color.z == 48.0f/25);
+    for (int view = 0; view < 2; ++view) {
+        int index = view ? 56 : 224;
+        auto *arcs = packet(view, index);
+        assert(arcs[1].bits == EFFECT_ADDRESS((drawSolidList<LineList, BlendOne>)));
+        assert(arcs[0].bits == 190 && arcs[189].bits == 21);
+        assert(arcs[24].bits == 0xc82d1e30 && arcs[76].bits == 0x002d1e30);
+        assert(packet(view, index+1)[25].bits == 0x082d1e30);
+        auto *burst = packet(view, index+22);
+        assert(burst[0].bits == 86 && burst[85].bits == 8);
+    }
+    float x = aura->glow[0].position[0].x;
+    joints[8].world.rows[3].x += 12;
+    auraTick(249, 81);
+    assert(aura->glow[0].position[0].x == x + 12);
+    assert(packet(0, 0)[25].bits == 0x06020202 && packet(0, 8)[25].bits == 0x022d1e30);
+    model->viewDetail[0] = 2;
+    auraTick(137, 81);
+    auraTick(137, 81);
+    auraTick(116, 60);
+    auraTick(116, 60);
+    assert(!aura->arcs.phase[0] && aura->arcs.delay[0] == 29);
+    assert(aura->mist[0].timer[0] == 15 && aura->mist[0].alpha[0] == 30);
+    joints[8].world.rows[3].x += 3;
+    auraTick(116, 60);
+    assert(aura->glow[0].position[0].x == x + 12 && aura->mist[0].alpha[0] == 36);
+    model->modelId = 18;
+    missionFlags = 1;
+    eventCut = 6;
+    auraTick(0, 0, 1);
+    eventCut = 7;
+    auraTick(116, 60, 1);
+    assert(!dynamicLightCount && packet(0, 0)[25].bits == 0x12101010);
+    model->modelId = 0;
+    missionFlags = eventCut = 0;
+    actor.health = 0;
+    auraTick(0, 0, 1);
+    assert(dynamicLightCount == 1);
+    actor.health = 80;
+    for (int t = 7; t <= 10; ++t)
+        auraTick(116, 60);
+    auraTick(113, 57);
+    assert(aura->mist[0].alpha[0] == 60 && aura->mist[0].timer[0] == 9);
+    auraTick(113, 57);
+    assert(aura->mist[0].alpha[0] == 54 && aura->glow[0].alpha[0] == 18);
+    cleanup();
+    gameFlags = 0;
+
+    void (*presets[])(ModelLighting *, float *) = {createPurpleAura, createGreenAura, createBlueAura};
+    unsigned colors[] = {0x301e2d, 0x30500a, 0x28283c};
+    for (int i = 0; i < 3; ++i) {
+        presets[i](model, &actor.health);
+        auto *breath = static_cast<AuraBreath *>(taskHead->next);
+        aura = static_cast<Aura *>(breath->next);
+        assert(breath->color == colors[i] && aura->color == colors[i]);
+        cleanup();
+    }
 }

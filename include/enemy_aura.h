@@ -57,3 +57,54 @@ Task *createAuraBreath(ModelLighting *model, float *health, unsigned color);
 void updateAuraBreath(void *task);
 void drawAuraBreath(void *task);
 void renderAuraBreath(AuraBreath *smoke);
+
+struct AuraLayer {
+    Vec4 position[8], velocity[8];
+    short tile[8];
+    float size[8];
+    unsigned char alpha[8];
+    short timer[8], phase[8];
+};
+
+struct AuraArcs {
+    Vec4 points[3][8];
+    unsigned char alpha[3][8];
+    short life[3], delay[3], phase[3];
+};
+
+struct AuraBurst {
+    Vec4 center, segment[8][2], velocity[8];
+    unsigned char alpha[8];
+    short life[8], timer, phase;
+};
+
+struct Aura : Task {
+    ModelLighting *model;
+    float *health;
+    unsigned color;
+    Vec4 position[14], previous[14];
+    short life, fading;
+    AuraLayer glow[14], mist[14];
+    AuraArcs arcs;
+    AuraBurst bursts[3];
+};
+
+Task *createAura(ModelLighting *model, float *health, unsigned color);
+void updateAura(void *task);
+void drawAura(void *task);
+void stepAuraGlow(Aura *emitter, AuraLayer *effect, int joint);
+void stepAuraMist(Aura *emitter, AuraLayer *effect, int joint);
+void drawAuraGlow(Aura *emitter, AuraLayer *effect, int joint);
+void drawAuraMist(Aura *emitter, AuraLayer *effect, int joint);
+void renderAuraGlow(Aura *emitter, AuraLayer *effect, int joint, int screen);
+void renderAuraMist(Aura *emitter, AuraLayer *effect, int joint, int screen);
+void stepAuraArcs(Aura *emitter, AuraArcs *arcs);
+void stepAuraBurst(Aura *emitter, AuraBurst *burst);
+void drawAuraArcs(Aura *emitter, AuraArcs *arcs);
+void drawAuraBurst(Aura *emitter, AuraBurst *burst);
+void renderAuraArcs(Aura *emitter, AuraArcs *arcs);
+void renderAuraNodes(Aura *emitter, AuraArcs *arcs, int screen);
+void renderAuraBurst(Aura *emitter, AuraBurst *burst);
+void createPurpleAura(ModelLighting *model, float *health);
+void createGreenAura(ModelLighting *model, float *health);
+void createBlueAura(ModelLighting *model, float *health);

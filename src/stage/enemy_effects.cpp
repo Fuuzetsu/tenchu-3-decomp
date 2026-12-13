@@ -11,27 +11,8 @@ void createOniAura(ModelLighting *model);
 void createEyeEffect(ModelLighting *model, float *health);
 void createArmEffect(ModelLighting *model, float *health);
 void createAttachmentDust(ActorAttachment *attachment, unsigned *flags, float scale);
-void createAura(ModelLighting *model, float *health, unsigned color);
 void createHeadEffect(ModelLighting *model, float *health);
 void createSkullAura(ModelLighting *model, float *health);
-
-void createPurpleAura(ModelLighting *model, float *health)
-{
-    createAura(model, health, 0x301e2d);
-    createAuraBreath(model, health, 0x301e2d);
-}
-
-void createGreenAura(ModelLighting *model, float *health)
-{
-    createAura(model, health, 0x30500a);
-    createAuraBreath(model, health, 0x30500a);
-}
-
-void createBlueAura(ModelLighting *model, float *health)
-{
-    createAura(model, health, 0x28283c);
-    createAuraBreath(model, health, 0x28283c);
-}
 
 void startSkullAura(ModelLighting *model, float *health)
 {

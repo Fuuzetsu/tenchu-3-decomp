@@ -3378,3 +3378,25 @@ Tests follow both child tasks, move a joint in wind, check 64 capture
 quads, verify the packed colors and track breath through initialization,
 delayed launch, visibility, tile changes and fade. The task constructors
 return their allocated records. The earlier enemy call sites ignore them.
+
+## Colored enemy aura and arc lighting
+
+The purple, green and blue presets start the same two tasks with
+different RGB values. The main task updates two eight-particle layers
+at each of fourteen joints. The glow adds two units of alpha per tick,
+the mist six. Each then falls with its remaining timer. Joint motion
+stops contributing at fifteen ticks remaining. Both layers continue
+to drift with the wind. Aura2 uses the same movement for heat shimmer.
+
+The first detail byte affects eligibility, then each view makes its
+own choice of eight, four or two particles per layer. Each active arc
+emits seven line segments and seven billboards. The final endpoint is
+transparent. Each of three bursts sends one line list even after its
+last segment has expired. The point light uses the low byte for red
+and divides by 25. It can be added even when the health check prevents
+the geometry from being drawn.
+
+The tests track light state, line counts, arc expiry, joint following,
+alpha limits and the model 18 event exception. A full first view and
+a reduced second view receive 249 and 81 initial submissions. All three
+preset pairs are checked against the task queue.
