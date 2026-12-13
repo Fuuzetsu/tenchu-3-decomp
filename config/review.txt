@@ -746,11 +746,14 @@
 00264150 00264150 reviewed Floor following, landing contact and ceiling response
 00264190 00264190 reviewed Stealth attack classification and rewards
 002641f0 002641f0 reviewed Actor aim, hook casts and grapple movement
+00264240 00264a10 reviewed Horizontal sweeps and wall contacts
 00264b40 00264b40 reviewed Enemy updates and frame playback
 00264b60 00265630 reviewed Floor following, landing contact and ceiling response
 00265b30 00265cc0 reviewed Actor aim, hook casts and grapple movement
 00265ce0 00265e50 reviewed Floor following, landing contact and ceiling response
+002660e0 00266870 reviewed Horizontal sweeps and wall contacts
 00267b70 00267b70 reviewed Item placement, collection and contact rules
+002683e0 00268d40 reviewed Horizontal sweeps and wall contacts
 002696e0 002696e0 reviewed Actor aim, hook casts and grapple movement
 0026d110 0026d110 reviewed Joint kill selection and sight lines
 0026d520 0026e250 reviewed Ledge selection, terrain edges and clearance

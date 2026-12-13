@@ -1303,3 +1303,10 @@ the movement dispatchers and the contacts that set the landing flag.
 checks 1,158,645 code/table bytes, 245,318 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Next follow the
 horizontal probes, contact normals and retained motion on both axes.
+
+## Horizontal sweeps and wall contacts
+
+2,694 reviewed functions and 51 generated entries match. The build
+checks 1,169,753 code/table bytes, 245,318 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Continue through
+movement accumulation, paired actors and special collision paths.

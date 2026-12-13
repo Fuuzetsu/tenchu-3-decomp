@@ -4467,3 +4467,29 @@ The host fixture exercises triangle and terrain precedence, both slope
 cases, speed and timing thresholds, loss of support, hover height, climb
 adjustment and ceiling flags. It observes the unpair request and supplies
 the three joint positions used by these probes.
+
+## Horizontal sweeps and wall contacts
+
+The height map sweep runs at 30 units of horizontal travel or more.
+It tests the axis with the larger displacement first, choosing Z for
+ties. Each probe walks one cell at a time including the destination.
+A steep cell can block travel on either side. The returned boundary
+is adjusted by the actor radius. Even short movements run a second
+scan over the cells around the destination. On each axis it keeps
+the extreme pushes. Opposing pushes are averaged and set a flag
+that the caller strips from the result.
+
+The triangle probes use the line intersection and up to 16 normal
+projections. A stationary grounded actor still probes forward. The
+airborne handler uses a second, lower probe that includes walkable
+surfaces. Only the upper probe classifies a ceiling by normal Y
+above 0.7. It records the contact height and can inhibit Wall Kick.
+Lower projected contacts contribute to the accumulated normal twice.
+A short actor can encounter the same ceiling in both probes and set
+both the wall and ceiling bits.
+
+The synthetic tests cover all four step directions, the travel
+threshold, a narrow slot, missing map cells, stationary and moving
+wall contact, the climb origin, two actor heights under the same
+ceiling, and a landing where one line and one projected contact
+contribute a total Y normal of -3.
