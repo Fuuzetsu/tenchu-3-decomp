@@ -53,6 +53,10 @@ int terrainTriangle(const Vec4 *, Vec4 *a, Vec4 *b, Vec4 *c)
 int traceBodyFiltered(CollisionBody *, const Vec4 *step, CollisionResult *hit,
                       unsigned mask, unsigned flags, int strict)
 {
+    if (mask == 0x40000) {
+        assert(!step->x && step->y == -40 && !step->z && !step->w && !flags && !strict);
+        return traceHit;
+    }
     if (mask == 0x60000) {
         assert(!step->x && step->y == 1000 && !step->z && !step->w && !flags && !strict);
         *hit = placementFloor;

@@ -25,8 +25,8 @@ struct WorldItem : CollisionBody {
         Vec4 velocity;
         struct { WorldItem *parentItem; float targetSpin, spin; short spinTime; };
     };
-    float bounceSpeed;
-    unsigned char unknown2BC[4];
+    union { float bounceSpeed, fuseHeight; };
+    float riseDistance;
     short timer;
     union { short flashTime, actionTime; };
     float heading;
@@ -37,6 +37,7 @@ struct WorldItem : CollisionBody {
         };
         int actionState;
         CollisionBody *hitBody;
+        Actor *trappedActor;
         float scatterAngle;
     };
     union {
@@ -72,7 +73,7 @@ enum WorldItemFlags {
     KeepItem = 1, SkipItemModelRelease = 2, ActiveItem = 4, RetireItem = 8,
     FallenItem = 0x10, ItemReserved = 0x20, ItemRegistered = 0x40, ItemNoticeable = 0x80,
     ItemInFlight = 0x100, IgnoreItemOwner = 0x200, ItemCanBounce = 0x400,
-    NoItemShadow = 0x800, ItemAttached = 0x1000, ItemInRing = 0x2000, ItemCulled = 0x8000,
+    NoItemShadow = 0x800, ItemAttached = 0x1000, ItemInRing = 0x2000, ItemTriggered = 0x4000, ItemCulled = 0x8000,
     ItemOnSpecialFloor = 0x20000, ItemOnSpecialWall = 0x40000, ItemHasFuse = 0x80000
 };
 

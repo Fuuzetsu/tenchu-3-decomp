@@ -3997,3 +3997,34 @@ face flags, height limits, all five placement codes, refund timing,
 the 114 character indices, all 60 item codes for the alert response,
 two-player contention, bundle counts and the money cap. It passes
 address and undefined-behavior checks.
+
+## Ground devices and firework effects
+
+The mine and trap both drop back into flight on losing their support.
+The mine checks the contact source. The trap waits for the triggered
+bit and then replaces its model with mesh 62 attached to joint 24 of
+the victim. Action 89 keeps it in place. The broken egg uses mesh 63
+at the saved impact position. The powder box waits for animation 157
+to end before its fuse begins to shrink.
+
+A firework waits three seconds, launches the FireW2 trail and checks
+each 40-unit step for a ceiling. Obstruction changes the travelling
+body into a stationary explosion. A clear ascent passes 3000 units on
+step 76 and starts two FireW tasks. Each clamps the requested count
+to 100. The streak renderer builds two strips and a diamond. It
+submits the vertical strip twice and never submits the diamond.
+
+Only the first view advances time. The burst restarts its particle
+cursor for each view. The trail keeps the cursor, which can advance
+past the allocation on the second view. Rejecting smoke also skips
+the cursor increment. The trail takes its light color from locals
+written only while its duration is nonzero. The burst uses the last
+active spark's color, even if no spark wrote it this frame.
+
+The host fixtures use extra storage to check the split trail cursor
+and zero-initialize automatic storage to avoid depending on stack
+residue. They check both launch outcomes, contact and fade timing at
+both rates, model replacements, task releases, smoke delays, lights
+and individual queue words. Address and undefined-behavior checks
+pass for these fixtures. The extra storage and initialization apply
+only to the tests.

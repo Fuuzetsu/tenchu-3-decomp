@@ -14,7 +14,6 @@ void throwNeedle(void *) { assert(false); }
 void deflectNeedle(void *) { assert(false); }
 void landNeedle(void *) { assert(false); }
 void fireBlowpipe(void *) { assert(false); }
-void armMine(void *) { assert(false); }
 void useRevivalItem(void *) { assert(false); }
 void bounceRevivalItem(void *) { assert(false); }
 void landRevivalItem(void *) { assert(false); }
@@ -27,8 +26,4 @@ void fireBambooGun(void *) { assert(false); }
 void launchPinwheel(void *) { assert(false); }
 void bouncePinwheel(void *) { assert(false); }
 void landPinwheel(void *) { assert(false); }
-void openTrap(void *) { assert(false); }
-void launchFireworks(void *) { assert(false); }
-void breakEgg(void *) { assert(false); }
-void armPowderBox(void *) { assert(false); }
 void hitDart(void *) { assert(false); }

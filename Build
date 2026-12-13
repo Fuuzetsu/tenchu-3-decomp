@@ -53,6 +53,10 @@ case "${1:-}" in
         src/stage/{recorded_ids,smoke_ball,smoke_ball_draw,smoke_shadow,fuse,fuse_draw}.cpp \
         src/stage/{effect_slots,explosion,explosion_draw,explosion_flash,explosion_lines,explosion_smoke,explosion_sparks}.cpp -o .build/test-explosions
     .build/test-explosions
+    "${host[@]}" -fno-pie -no-pie -ftrivial-auto-var-init=zero tools/tests/fireworks.cpp src/system/{block_pool,task}.cpp \
+        src/math/{angles,copy,distance,orientation,products,truncate,vector}.cpp src/draw/{effect_queue,effect_view}.cpp \
+        src/stage/{fireworks,firework_draw,firework_trail_draw,firework_streak}.cpp -o .build/test-fireworks
+    .build/test-fireworks
     "${host[@]}" -fno-pie -no-pie -ftrivial-auto-var-init=zero tools/tests/power_effects.cpp src/system/{block_pool,task}.cpp \
         src/math/{angles,copy,vector}.cpp src/draw/{effect_queue,effect_view}.cpp \
         src/stage/{effect_slots,effect_camera,sinm,sinm_motion,sinm_draw,power_aura,power_aura_draw}.cpp \
@@ -151,6 +155,7 @@ case "${1:-}" in
         src/math/{copy,distance,vector}.cpp -o .build/test-recovery
     .build/test-recovery
     "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing tools/tests/items.cpp tools/tests/item_actions.cpp \
+        src/stage/{item_devices,item_transform,item_fireworks}.cpp \
         src/stage/{caltrop_group,item_bait,item_caltrop,item_whistle}.cpp \
         src/stage/{enemy_init,item_collect,item_pickup,item_place,item_placement,terrain_contact}.cpp \
         src/items/{carried,selection}.cpp src/lighting/patch.cpp \
