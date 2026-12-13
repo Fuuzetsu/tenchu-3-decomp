@@ -65,7 +65,7 @@ void checkEnemyMaster()
     stageActors = {};
     stageActors.count = 1;
     stageActors.actors[0] = &enemy;
-    stageActors.cooldowns[7] = 3;
+    stageActors.voiceCooldowns[7] = 3;
     for (auto &time : stageActors.noiseTime)
         time = -1;
     nearestEnemyDistance[0] = nearestEnemyDistance[1] = 5000;
@@ -75,7 +75,7 @@ void checkEnemyMaster()
     updateEnemyMaster(&task);
     assert(playerAlert[0] == 8 && playerAlert[1] == 1 && stageActors.alertLevel == 8);
     assert(nearestEnemyDistance[0] == 300 && nearestEnemyDistance[1] == 200);
-    assert(stageActors.cooldowns[7] == 2 && stageActors.noiseTime[0] == 4);
+    assert(stageActors.voiceCooldowns[7] == 2 && stageActors.noiseTime[0] == 4);
     currentStage = 24;
     updateEnemyMaster(&task);
     assert(playerAlert[0] == 8 && playerAlert[1] == 8);
@@ -86,7 +86,7 @@ void checkEnemyMaster()
     assert(playerAlert[0] == 1 && playerAlert[1] == 4);
     enemy.alertState = 2;
     updateEnemyMaster(&task);
-    assert(playerAlert[0] == 2 && playerAlert[1] == 2 && !stageActors.cooldowns[7]);
+    assert(playerAlert[0] == 2 && playerAlert[1] == 2 && !stageActors.voiceCooldowns[7]);
     enemy.enemyTarget = &enemy;
     enemy.alertState = 8;
     updateEnemyMaster(&task);

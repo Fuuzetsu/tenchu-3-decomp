@@ -269,6 +269,7 @@
 001d98b0 001d98b0 reviewed Enemy sight and target selection
 001d9c40 001d9c40 reviewed Stealth attack classification and rewards
 001d9da0 001d9da0 reviewed Enemy updates and frame playback
+001da0c0 001da990 reviewed Actor voices, frame effects and snow
 001dad90 001dba50 reviewed Frame scripts, footsteps and model channels
 001dbf70 001dbf70 reviewed Enemy updates and frame playback
 001dbff0 001dbff0 reviewed Frame scripts, footsteps and model channels
@@ -288,6 +289,7 @@
 001ead10 001ead10 reviewed Enemy placement and patrol commands
 001eae10 001eae10 reviewed Enemy updates and frame playback
 001eb430 001eb5e0 reviewed Enemy sight and target selection
+001eb940 001eb940 reviewed Actor voices, frame effects and snow
 001ebed0 001ec070 reviewed Shared alert and defeat controller
 001ed880 001ed8d0 reviewed Enemy sight and target selection
 001ed920 001ed920 reviewed Stealth attack classification and rewards
@@ -707,6 +709,8 @@
 002cf0b0 002cf130 reviewed Model resources and channel binding
 002cf150 002cf5b0 reviewed Frame scripts, footsteps and model channels
 002cf620 002cf6e0 reviewed Model resources and channel binding
+002d01e0 002d1370 reviewed Actor voices, frame effects and snow
+002d1880 002d1880 reviewed Actor voices, frame effects and snow
 002d1970 002d1970 reviewed Camera setup
 002d19f0 002d1bb0 reviewed Game Over messages
 002d1d00 002d1d00 reviewed Compressed assets

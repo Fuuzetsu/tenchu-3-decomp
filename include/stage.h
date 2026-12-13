@@ -31,7 +31,8 @@ struct ActorAttachment : CollisionBody {
 struct ActorType {
     unsigned char character, appearance;
     unsigned short category, attachmentId;
-    unsigned char unknown06[10];
+    unsigned char unknown06[6];
+    unsigned short *voices;
     void *unknown10;
     ActorAction *actions;
     ActorAction *behaviors;
@@ -257,7 +258,7 @@ struct StageActors {
     unsigned short alertLevel;
     short unknown29c, unknown29e;
     short noiseTime[4], noiseActive[4];
-    short cooldowns[8];
+    short voiceCooldowns[8];
     short count, activeEnemies;
     short defeatedEnemies;
     unsigned char unknown2c6[4];

@@ -3052,3 +3052,37 @@ packets and clipping with zero or one visible corner, and follow
 the joint source. They exercise both spread settings, negative
 regions, stage 5 tint and the difference in final draw counts
 between the standing and moving variants.
+
+## Actor voices, frame effects and snow
+
+An actor type holds a pointer to four sound IDs per voice group.
+Groups zero through seven share eight cooldowns across the stage.
+The enemy master decrements them. Groups 0 and 1 use a weighted
+choice for character IDs 46–53 and 108–110 unless the target
+category is 4. Groups 3 and 20 select a pair by target category.
+A missing table returns before touching the timer, while a silent
+entry (65535) is checked after selection. The 9000–9200 actor
+categories use global playback except on the session host.
+
+The frame dispatcher covers nine operations. The six preset rows
+supply joint numbers. Rotation and duration are inferred from the
+values and layout. Only the joint field is read here. Directed
+effects normalize the vector from the target to the joint. Model
+IDs 43, 44 and 54 suppress the preset sound. The step variants
+gate their work on squared distance strictly below 1300 squared.
+The spray functions take an integer spread argument and store a
+short. Passing the frame parameter zero-extends it at the call.
+
+Material 11 occurs on stage 1. Snow is an interpretation of the
+material and tasks. The two sprays reuse the water layout, cycle
+four tiles and also start six drifting dust particles. The dust
+task moves to group 17 on its first update. It doubles the shared
+wind displacement. The separate material event scatters three
+requests in a square and returns immediately in split screen.
+
+Host tests run the nine operations with the real water, surface,
+snow, joint, model sound and cut request code. They check the
+voice thresholds and timer behavior using a synthetic sound bank,
+capture audio and cut calls, and verify both snow task lifetimes,
+wind, layer colors and UVs. Ground dust and spark requests are
+observed at their call boundaries.

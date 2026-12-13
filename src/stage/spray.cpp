@@ -25,7 +25,7 @@ void createStandingSpray(const Vec4 *position)
     }
 }
 
-void createWaterSpray(Vec4 *position, short spread)
+void createWaterSpray(Vec4 *position, int spread)
 {
     WaterSpray *spray;
     switch (currentStage) {
@@ -37,7 +37,7 @@ void createWaterSpray(Vec4 *position, short spread)
             spray->group = 17;
             position->w = 1;
             copyVector(&spray->center, position);
-            spray->spread = spread;
+            spray->spread = (short)spread;
             spray->region = (short)waterRegion(&spray->center, &spray->center.y);
             if (spray->region)
                 spray->life[0] = 25;

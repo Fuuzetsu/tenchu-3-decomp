@@ -39,7 +39,7 @@ struct WaterSpray : Task {
 };
 
 void createStandingSpray(const Vec4 *position);
-void createWaterSpray(Vec4 *position, short spread);
+void createWaterSpray(Vec4 *position, int spread);
 void createFineSpray(const Vec4 *position);
 void updateStandingSpray(void *task);
 void updateWaterSpray(void *task);

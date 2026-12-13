@@ -29,7 +29,7 @@ case "${1:-}" in
         src/model/channels.cpp src/system/game_state.cpp src/results/score.cpp -o .build/test-joint
     .build/test-joint
     "${host[@]}" -fno-pie -no-pie tools/tests/events.cpp src/math/{angles,copy,vector}.cpp \
-        src/stage/{actors,actor_attack,actor_events,actor_status,footsteps,joint_selection,player,stealth,surfaces}.cpp \
+        src/stage/{actors,actor_attack,actor_events,model_sounds,actor_status,footsteps,joint_selection,player,stealth,surfaces}.cpp \
         src/model/channels.cpp src/system/{game_state,input_state}.cpp src/results/score.cpp -o .build/test-events
     .build/test-events
     "${host[@]}" -fno-strict-aliasing tools/tests/model.cpp src/system/{block_pool,game_state,task}.cpp src/math/{copy,distance,orientation,products,projection,transform,truncate,vector}.cpp \
@@ -87,6 +87,7 @@ case "${1:-}" in
         src/stage/{firefly_group,firefly_motion,firefly_sites}.cpp \
         tools/tests/model_effects.cpp src/stage/{breath,breath_draw,bubbles,foot_splash,foot_splash_draw,water_region}.cpp \
         tools/tests/stage_ripple.cpp src/stage/{ripple_source,ripple_motion,ripple_draw,spray,spray_motion,spray_draw}.cpp \
+        tools/tests/frame_effects.cpp src/stage/{actor_voice,actors,model_sounds,frame_effects,frame_steps,material_effect,snow,snow_draw,snow_motion,surfaces}.cpp src/model/break_apart.cpp \
         src/stage/{lightning,rain,rain_draw,rain_particles,rain_splash,thunder,weather_region}.cpp src/math/truncate.cpp \
         tools/tests/{area_lights,scenery,stage_effects}.cpp src/stage/{area_lights,area_moon,control,cut_tasks,event_lights,flame_*}.cpp \
         src/stage/{fixed_flames,fixed_scenes,fixed_start,light_tables,moon,start_missions,start_scene,visible_flames}.cpp \

@@ -1,8 +1,8 @@
 #include "collision.h"
+#include "ground_effects.h"
 #include "model_motion.h"
 
 extern "C" void *memcpy(void *out, const void *source, unsigned size);
-void createGroundDust2(Vec4 *position);
 
 // Both paths sweep ten units along the flight direction. At a wall,
 // redirect the horizontal speed along the normal and restore the fall.

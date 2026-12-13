@@ -273,8 +273,8 @@ void updateEnemyMaster(void *task)
             playPlayerAlert();
     }
     for (s.i = 0; s.i < 8; ++s.i) {
-        if (stageActors.cooldowns[s.i] > 0)
-            --stageActors.cooldowns[s.i];
+        if (stageActors.voiceCooldowns[s.i] > 0)
+            --stageActors.voiceCooldowns[s.i];
     }
     if (enemyShutdown)
         destroyTask(s.control);
