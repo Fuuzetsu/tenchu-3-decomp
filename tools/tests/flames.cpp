@@ -463,6 +463,7 @@ void checkCrystalEffects();
 void checkFoliage();
 void checkPortal();
 void checkWaterfall();
+void checkWaterPillar();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -514,6 +515,7 @@ int main()
     checkFoliage();
     checkPortal();
     checkWaterfall();
+    checkWaterPillar();
     checkCutParticles();
     checkRibbons();
 }

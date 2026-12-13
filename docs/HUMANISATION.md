@@ -6061,3 +6061,32 @@ shutdown. The pool task suppresses foam on the first end
 signal and clears the shared pointer on the second. The
 stream releases both arrays. Tests count allocations before
 and after the run.
+
+## Water pillar, joint spray and river flash
+
+The waterfall spray updates 100 slots, draws at most 50 and
+skips odd slots during cut 2. The pillar launches 32 vertical
+jets and 32 drifting puffs. Each jet stretches between the
+launch point and its moving tip. When their timers reach zero,
+jets can restart above 50 ticks remaining and puffs at 60 or
+more. Three expanding rings have their own 100 tick task and
+stop restarting below 40. Their corner layout is shared with
+the pool rings.
+
+The cutscene spray follows joints 23 and 28. Its lifetime
+field stays at 150 until something else changes it. The body
+spray chooses joints 8 through 29, updates 32 slots and draws
+20. It can continue through four more cuts. Outside scenes,
+the foot emitter waits four ticks between ground checks and
+two after a miss. A hit creates a rising splash and a surface
+ring at Y -70. Both draw tests use the splash lifetime. The
+first transform reads an uninitialised point and the second
+uses the previous result. The host test exercises movement
+and expiry without relying on that point for visibility.
+
+The three river flash layers share the lens flare tiles.
+In cut 2 the pulse peaks on draw 130. The draw callback also
+runs during suspension. Split screen advances twice and sends
+both sets to view zero. Scheduler tests cover this timing,
+alpha saturation, both spray limits, tile selection, joint
+positions, respawn thresholds and the independent lifetimes.

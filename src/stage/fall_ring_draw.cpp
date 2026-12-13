@@ -41,20 +41,8 @@ void renderFallRings(FallRings *effect)
             continue;
         for (int j = 0; j < 4; ++j) {
             int k, clipped[4];
-            v[0].x = FLOAT_COMPONENT(effect->corners[i][j].x);
-            v[0].y = -effect->corners[i][j].y + 5;
-            v[0].z = FLOAT_COMPONENT(effect->corners[i][j].z);
-            v[1].x = FLOAT_COMPONENT(effect->position[i].x);
-            v[1].y = -effect->position[i].y + 5;
-            v[1].z = FLOAT_COMPONENT(effect->position[i].z);
-            v[2].x = FLOAT_COMPONENT(effect->position[i].x);
-            v[2].y = -effect->position[i].y + 5;
-            v[2].z = FLOAT_COMPONENT(effect->position[i].z);
-            v[3].x = FLOAT_COMPONENT(effect->position[i].x);
-            v[3].y = -effect->position[i].y + 5;
-            v[3].z = FLOAT_COMPONENT(effect->position[i].z);
-            v[1].x = FLOAT_COMPONENT(effect->corners[i][j].x);
-            v[2].z = FLOAT_COMPONENT(effect->corners[i][j].z);
+#define POOL_Y(y) -y + 5
+#include "pool_quadrant.inl"
             for (k = 0; k < 4; ++k) {
                 CHECK_CORNER(k);
             }

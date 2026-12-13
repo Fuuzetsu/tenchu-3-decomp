@@ -1702,3 +1702,9 @@ totals are 3,668 reviewed and 51 generated functions.
 
 Thirty-two functions and the stream source position match.
 The totals are 3,700 reviewed and 51 generated functions.
+
+## Water pillar, joint spray and river flash
+
+Thirty-five functions and the three river layers match. The
+totals are 3,735 reviewed and 51 generated functions. The
+remaining 2,491 entries still need classification or recovery.

@@ -313,7 +313,9 @@
 00103190 00103190 reviewed Portal rings, spotlight, trails and cutscene cues
 00103680 00103680 reviewed Stage cut commands and particle tasks
 001036a0 00105930 reviewed Portal rings, spotlight, trails and cutscene cues
+001059f0 00105a40 reviewed Water pillar, joint spray and river flash
 00105b90 00109c70 reviewed Waterfall stream, pool rings, mist and foam
+0010a260 0010d9e0 reviewed Water pillar, joint spray and river flash
 0010df50 0010e340 reviewed Portal rings, spotlight, trails and cutscene cues
 0010e3d0 0010e3d0 reviewed Wind presets, cherry petals and maple leaves
 0010e640 0010e730 reviewed Legacy joints, stage effects and cloth wind
@@ -1082,6 +1084,7 @@
 002d21b0 002d2220 reviewed Scene playback and sound banks
 002d3fd0 002d4590 reviewed Task scheduling
 002e3210 002e5930 reviewed Water grid, ripples and falling drops
+002ed3f0 002edf00 reviewed Water pillar, joint spray and river flash
 002ee600 002ee9e0 reviewed Breath, water regions and foot splashes
 002f1410 002f1410 reviewed Enemy updates and frame playback
 002f1450 002f1450 reviewed Revival, placement searches and the complete item dispatcher

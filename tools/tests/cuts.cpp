@@ -113,7 +113,7 @@ Task *attachWaterfallSpray(ModelLighting *model)
     assert(model == &player.lighting);
     return record(Attached);
 }
-Task *createStage26RiverFlash() { return record(River); }
+void createStage26RiverFlash() { record(River); }
 Task *startStage26Spray(ModelLighting *model, int cut)
 {
     assert(model == &player.lighting);
@@ -124,7 +124,7 @@ Task *startStage26Fall(ModelLighting *model, int cut)
     assert(model == &player.lighting);
     return record(Fall, nullptr, cut);
 }
-Task *createStage26FallWater() { return record(FallWater); }
+void createStage26FallWater() { record(FallWater); }
 Task *createWaterPillar(const Vec4 *p) { return record(Pillar, p); }
 Portal *createPortal(const Vec4 *p, float heading)
 {
