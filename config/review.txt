@@ -482,7 +482,9 @@
 0020fe70 0020fe70 reviewed Vectors, angles and random numbers
 0020fed0 0020fed0 reviewed Lighting geometry
 0020ff30 0020ff70 reviewed Matrices and projection
+00210000 00210000 reviewed Actor command histories
 00210190 00210190 reviewed Starting an enemy task
+002101d0 002106d0 reviewed Actor command histories
 00211c50 00211dc0 reviewed Stage lighting
 00211e50 00211f30 reviewed Model lighting queries
 00212080 002124d0 reviewed Stage lighting
@@ -883,6 +885,7 @@
 00296340 00296340 reviewed Mission skills and ability menu
 002963c0 002965c0 reviewed Actor status and positioning
 002967b0 002967b0 reviewed Falling, landing and Wall Kick
+00296880 00296880 reviewed Actor command histories
 002968d0 00296920 reviewed Wall actions, camouflage and directional jumps
 00296a10 00296ad0 reviewed Actor aim, hook casts and grapple movement
 00296c50 00296cc0 reviewed Starting an enemy task
@@ -890,7 +893,9 @@
 002976b0 00297a10 reviewed Stealth attack classification and rewards
 00298f50 0029b290 reviewed Wall actions, camouflage and directional jumps
 0029c7a0 0029c7a0 reviewed Wall probing, alignment and attachment
+0029cdc0 0029d0f0 reviewed Actor command histories
 0029d340 0029d340 reviewed Enemy updates and frame playback
+0029d430 0029d430 reviewed Actor command histories
 0029d4e0 0029d4e0 reviewed Enemy placement and patrol commands
 0029d510 0029d510 reviewed Revival, placement searches and the complete item dispatcher
 0029d540 0029d540 reviewed Joint stealth kill choreography

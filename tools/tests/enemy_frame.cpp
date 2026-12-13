@@ -21,7 +21,7 @@ void playActorAnimation(Actor *, int id, int duration) { animation = id; blend =
 void playSharedAnimation(Actor *, int id, int duration) { shared = id; blend = duration; }
 void queueRemoteEffect(ModelLighting *, int id) { effect = id; }
 void updateActorAnimation(Actor *) { ++actorFrames; }
-void readActorInput(Actor *, int) {}
+int readActorInput(Actor *, int) { return 0; }
 void resolveActorContacts(Actor *) { ++contacts; }
 void moveOnTerrain(Actor *) { ++moves; }
 int checkActorDamage(Actor *) { return 0; }

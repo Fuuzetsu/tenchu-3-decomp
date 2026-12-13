@@ -4809,3 +4809,27 @@ The host fixture runs creation, replacement, shutdown and alternate
 frames through the task pool. It records model, attack and effect
 calls and checks the two reflection paths, frame gates, area culling,
 ring wrap, midpoint selection and local versus remote dispatch.
+
+## Actor command histories
+
+Digital input keeps the low eight held bits for 64 frames and starts
+matching at the newest byte. The caller passes player 1 in the enemy
+loop, but the matcher receives player 0. The stick ring holds 60
+headings. The scan decrements the slot before reading and only stick
+speed 2 supplies a heading. Other speeds store a full turn as neutral.
+Two full turns are skipped and three mark the end of a sequence.
+
+Both paths try up to eight sequences in one of four groups and stop at
+the first null. Nonmatching frames count against the budget. The base
+stick profile therefore cannot reach its populated slot 10. The
+alternate set adds turns relative to the first sampled heading and
+sequences prefixed by -1 that require the right trigger. The latter
+measure the bearing from camera to actor facing, taking the absolute
+value before subtracting the requested angle. The view's own yaw
+supplies the bearing when the horizontal eye and target coincide.
+
+Tests cover the two ring boundaries, group priority, exact time budget,
+the inactive slot, control locks and the direction change for a queued
+attack. Action 58 is selected in the helper and then a second time in
+the caller. Three adjacent digital sequences and one heading sequence
+have no pointer in the recovered groups.

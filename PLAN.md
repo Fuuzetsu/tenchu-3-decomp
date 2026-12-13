@@ -1386,3 +1386,9 @@ Twelve functions match for model creation, reuse, update, redraw and
 retirement, including remote and empty-hand variants. There are 2,810
 reviewed and 51 generated functions. The trail and attack routines
 called by the task still need recovery.
+
+## Actor command histories
+
+Seven functions match for digital and analogue commands, camera-relative
+directions, and selection of actions including Ninja Mind Control.
+The totals are 2,817 reviewed and 51 generated functions.

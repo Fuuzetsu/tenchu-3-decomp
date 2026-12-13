@@ -78,7 +78,7 @@ void runEnemy(void *task)
     }
 
     if (!(missionFlags & 1)) {
-        actor->inputHistory.unknown04 = 0;
+        actor->inputHistory.matches = 0;
         actor->queuedInput = 0;
         actor->buttons = 0;
         if (enemyMode > 1) {
@@ -93,7 +93,7 @@ void runEnemy(void *task)
                     checkEnemyNoise(actor);
             }
             if (controlLocks & 4) {
-                actor->inputHistory.unknown04 = 0;
+                actor->inputHistory.matches = 0;
                 actor->queuedInput = 0;
                 actor->behaviorInput = 0;
                 actor->buttons = 0;

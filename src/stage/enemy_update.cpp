@@ -104,7 +104,7 @@ void updateEnemy(void *task)
         actor->unknown586 = 0;
         actor->effectState = 0;
         actor->requests = 0;
-        actor->inputHistory.unknown04 = 0;
+        actor->inputHistory.matches = 0;
         actor->queuedInput = 0;
         actor->buttons = 0;
         actor->recentButtons = 0;
@@ -255,7 +255,7 @@ void updateEnemy(void *task)
             actor->lighting.textureSet = actor->type->textureSet;
         startEnemyEffects(actor);
         actor->queuedInput = 0;
-        actor->unknown4a8 = 0;
+        actor->directions = 0;
         initActorInput(&actor->inputHistory, enemyPatterns);
         assignActorSerial(actor);
         actor->actorSerial = actor->serial;

@@ -57,7 +57,8 @@ struct ActorType {
 
 struct ActorInputHistory {
     unsigned char **patterns;
-    int unknown04, index, unknown0c;
+    unsigned matches;
+    int index, unknown0c;
     union { float headings[16]; unsigned char bytes[64]; };
 };
 
@@ -218,7 +219,7 @@ struct Actor : CollisionBody {
     Actor *partner;
     int pairedAction;
     float viewHeading;
-    int unknown4a8;
+    struct DirectionHistory *directions;
     unsigned queuedInput;
     short guardTime, guardFrame;
     unsigned char unknown4b4[8];

@@ -90,7 +90,7 @@ int checkActorEffect(Actor *actor);
 int checkItemContact(Actor *actor);
 int checkActorItem(Actor *actor);
 int inEffectAction(Actor *actor);
-void readActorInput(Actor *actor, int player);
+int readActorInput(Actor *actor, int player);
 int checkEnemyNoise(Actor *actor);
 int applyEnemyInput(Actor *actor);
 void playEnemyAmbient(Actor *actor);
