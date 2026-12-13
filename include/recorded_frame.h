@@ -35,3 +35,16 @@ extern unsigned char recordedEffectId;
 extern unsigned recordedEffectMask;
 unsigned char allocateEffectId();
 void freeEffectId(unsigned char id);
+
+struct RecordedView {
+    float focalLength;
+    float startEye[3], endEye[3];
+    float startTarget[3], endTarget[3];
+    unsigned unknown34;
+};
+
+extern RecordedView recordedViews[PlaybackFrames];
+void recordCameraStart();
+void playCameraStart();
+void recordCameraEnd();
+void playCameraEnd();

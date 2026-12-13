@@ -9,3 +9,4 @@ void updatePauseMenu();
 void requestCheckpoint();
 void saveCheckpoint();
 void restoreCheckpoint();
+void drawPauseScreen();

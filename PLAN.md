@@ -1834,3 +1834,11 @@ survey now has 3,937 reviewed functions and 2,022 unclassified entries.
 The 3,314-byte update callback matches. The survey has 3,938 reviewed
 and 2,021 unclassified entries. Both the startup and frame fixtures
 now exercise the game's application table with host platform stubs.
+
+## Frame rendering and second camera playback
+
+Five functions add 2,422 code and table bytes and the 200-view
+recording buffer. The survey has 3,943 reviewed functions and 2,016
+unclassified entries. With compiler-generated functions included,
+4,000 addresses now match. The frame fixture passes with address and
+undefined behavior sanitizers.

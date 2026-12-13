@@ -6490,3 +6490,27 @@ second local controller, changed and unchanged motor values, completion
 of a pending request and the story movie transition. The final
 zero-argument call shares the constant-success stub also used by
 startup resource release. Its original name is unknown.
+
+## Frame rendering and second camera playback
+
+The host records the second camera in a ring of 200 views. Tasks
+see the initial eye and target. After drawing and advancing timers
+the game saves the final pair and focal length alongside the player
+and enemy records. The guest reads a separate frame index and resets
+the viewport center to (2208, 2048) at each pass. The last word of
+the record is still unidentified.
+
+A stalled menu session returns before drawing. A stalled game session
+skips polling and keeps the last task pause mask. Local split-screen
+combines the Start presses but remembers which pad opened the menu.
+A message box prevents closing it. The reset chord requires Start,
+Black and both triggers on one pad for a timer difference above 30.
+The optional pause sound call folds to a false return, so retail
+uses channel zero. The roles of the write-only render bank, a second
+pause mask and some zero-initialized override flags remain tentative.
+
+The host fixture exercises these paths with the real timer, mode,
+controller and camera code. It checks both samples, held inputs, a
+joint playback change, and the order from model submission through
+history, queue flush and presentation. Session and device calls are
+simulated.

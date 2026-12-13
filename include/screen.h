@@ -37,3 +37,6 @@ void enableRamp(int player);
 void disableRamp(int player);
 void updateGamma();
 void setFrameBlend(unsigned mode, int amount);
+void drawFrameEffects();
+void pulseIndicator(int x, int y, int style, int restart);
+void fadeIndicator(int x, int y, int style);

@@ -98,3 +98,20 @@ int linkActive();
 int sendHeartbeat();
 void sendSessionRecords();
 int updateMenuSession();
+
+struct VoiceService {
+    void *unknown00, *engine;
+    void pump();
+};
+
+struct OnlineTasks {
+    void *mainTask;
+    int state[4];
+    void *task[4];
+    int pump();
+};
+
+extern VoiceService voiceService;
+extern OnlineTasks onlineTasks;
+extern int voiceActive, onlineTasksActive, sessionConnected;
+int updateGameSession();

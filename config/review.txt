@@ -13,6 +13,7 @@
 00017040 00017050 reviewed Model frame and viewport passes
 00017060 000170d0 reviewed Stage player and session frames
 00018c90 00019110 reviewed Enemy updates and frame playback
+000192f0 00019490 reviewed Frame rendering and second camera playback
 000198a0 000199b0 reviewed Consumables, placed items and health notices
 00019aa0 00019aa0 reviewed Recording and replaying item and effect frames
 00019fc0 00019fc0 reviewed Ground dust, sparks and recorded effects
@@ -185,6 +186,7 @@
 0005ce30 0005ce30 reviewed Effect drawing and screen capture
 0005ce60 0005ce60 reviewed Application frame update
 0005db60 0005dc70 reviewed Shared menu input and controller selection
+0005e720 0005e720 reviewed Frame rendering and second camera playback
 0005ee80 0005ef00 library D3D stdcall forwarding inlines
 0005ef20 0005ef20 reviewed Model files and caches
 0005ef30 0005efe0 reviewed Resource memory
