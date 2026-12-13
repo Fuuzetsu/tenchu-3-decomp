@@ -35,7 +35,7 @@
 
 extern "C" void *memcpy(void *dest, const void *source, unsigned size);
 
-DATA_SECTION unsigned char splitScreenStarts = 0;
+DATA_SECTION VersusRecord versusRecord = {};
 DATA_SECTION int missionModelCounter = 0;
 
 void startStageLights();
@@ -110,7 +110,7 @@ void runMission(void *data)
             break;
         if (gameFlags & SplitScreen) {
             activateActor(flow->secondPlayer);
-            ++splitScreenStarts;
+            ++versusRecord.starts;
             if (!onlineSessionActive()) {
                 gameAudio->setDistanceOnly(true);
                 gameAudio->setListener(2);

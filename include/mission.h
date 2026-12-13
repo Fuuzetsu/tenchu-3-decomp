@@ -2,6 +2,7 @@
 
 #include "application.h"
 #include "stage.h"
+#include "sprite.h"
 
 extern int titleReturn;
 void resetMissionDisplay();
@@ -23,12 +24,29 @@ void setSessionExit(int value);
 extern int sessionExit;
 extern int sessionInterrupted;
 
+struct VersusRecord {
+    unsigned unknown00[3];
+    unsigned char starts, firstWins, secondWins, streak, winner;
+    unsigned char unknown11[3];
+};
+
+extern VersusRecord versusRecord;
+struct TitleLayer;
 struct TitleTask : Task {
     unsigned *choice;
-    unsigned unknown24[3];
-    int timeout, unknown34;
-    unsigned phase;
-    unsigned char unknown3c[0x500 - 0x3c];
+    int unknown24, submenu, result;
+    unsigned timeout, startTime, phase;
+    float opacity, unknown40;
+    unsigned short music;
+    short cursor, unknown48, frames, delay, unknown4e, unknown50;
+    unsigned char ready, layers;
+    short unknown54;
+    signed char unknown56, display, blink, lastItem, hidden, unknown5b;
+    short direction, previous;
+    unsigned char progress, unknown61[3];
+    void *pages[6];
+    unsigned unknown7c;
+    SpritePacket sprites[18];
 };
 
 extern Loadout backupLoadouts[2];

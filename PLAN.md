@@ -2003,3 +2003,11 @@ The six emitter and particle routines add 5,369 matching code and
 table bytes. The effects harness passes under both sanitizers.
 There are 4,081 reviewed game functions, 57 generated matches
 and 1,878 unclassified entries.
+
+## Title setup and animated layers
+
+Both initializers and twelve animation callbacks match across
+7,686 code and table bytes. The title tests pass under both
+sanitizers and the full disc test passes. The survey has 4,095
+reviewed game functions, 57 generated matches and 1,864 unclassified
+entries.

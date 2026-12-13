@@ -1,5 +1,10 @@
 #pragma once
 
+struct SceneFile {
+    const char *path;
+    unsigned size;
+};
+
 struct ArchiveEntry {
     unsigned offset, packedSize, size, unknown0c;
 };

@@ -6,11 +6,6 @@
 #include "task.h"
 #include "settings.h"
 
-struct SceneFile {
-    const char *path;
-    unsigned size;
-};
-
 enum MessageLayout { VerticalText, HorizontalText };
 extern SpriteLayout gameOverLayouts[2][3][7];
 extern SceneFile rikimaruFiles[8], ayameFiles[6], tesshuFiles[6];

@@ -6963,3 +6963,26 @@ more ticks with fixed random inputs. It checks both face colors,
 the UV inset, the upward gust and the last quad submitted when a
 leaf lands. The scene finish flag suppresses the quad and leaves
 the emitters alive while their children unlink.
+
+## Title setup and animated layers
+
+The release language selects two initializers. Both load title_E.con
+and clear the same 20-byte versus record. Its starts byte is updated
+by runMission. The round result branch at 0xa4830 also references the
+two win counts, streak and last winner. The six TITLE*.BIN names,
+sector counts and seven-entry archive tables survive in the executable.
+The initializers read the size and continue immediately. The tests
+exercise the active texture-group path with a stand-in for the cache.
+
+The Japanese title layers have individual tasks. The scrolling
+backdrop switches texture slots on entering the menu. The flash
+moves 84 pixels per frame. The three main glyphs and nine smaller
+ones use different zoom rates. The two lettering layers hold for
+30 frames before fading their second sprite. The Start prompt uses
+a two-sprite alternate callback even though its normal draw uses one.
+
+The host tests run the background through the real scheduler, compare
+the skipped and animated logo positions, verify sound channels and
+watch the prompt and flash retire. They also test hiding the background
+during both update and alternate draws. The two menu loops are stubbed
+at this stage.

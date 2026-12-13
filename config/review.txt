@@ -1160,6 +1160,8 @@
 002d3fd0 002d4590 reviewed Task scheduling
 002d45a0 002d47a0 reviewed Mission timer and session controls
 002d47c0 002d47c0 reviewed Title and mission selection flow
+002d4850 002d4850 reviewed Title setup and animated layers
+002d6430 002d7f20 reviewed Title setup and animated layers
 002e3210 002e5930 reviewed Water grid, ripples and falling drops
 002e5950 002ecaf0 reviewed River grids, mist and splash sites
 002ed3f0 002edf00 reviewed Water pillar, joint spray and river flash
