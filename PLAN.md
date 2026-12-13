@@ -857,3 +857,10 @@ checks 608,763 code/table bytes, 215,857 data bytes, 23,266,692 BSS bytes
 and 632 bytes of exception code and metadata. All mission area update
 callbacks now match. Trace the storm mesh switch through the thunder
 task and its render packets.
+
+## Thunder and lightning
+
+1,753 reviewed game functions and 51 generated entries match. The build
+checks 614,241 code/table bytes, 215,929 data bytes, 23,266,696 BSS bytes
+and 632 bytes of exception code and metadata. Follow the Rains task
+through its particle updates and draw calls.

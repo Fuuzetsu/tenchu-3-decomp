@@ -217,6 +217,7 @@
 000cd4f0 000cd4f0 reviewed Camera playback
 000d2820 000d2820 reviewed Matrices and projection
 000e3740 000e3740 library D3DX four-vector scalar division inline
+000fb2f0 000fc490 reviewed Thunder and lightning
 0010e640 0010e730 reviewed Legacy joints, stage effects and cloth wind
 00143ae0 00143ae0 reviewed Actor animation blending and shared motion
 00159390 00159390 reviewed Vectors, angles and random numbers

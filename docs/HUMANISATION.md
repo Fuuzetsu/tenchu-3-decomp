@@ -2836,3 +2836,24 @@ affected and unaffected binding buffers. They also cover 28 rooms,
 the nine event masks, suspension, the height limits and the persistent
 zone after a horizontal miss. Action and animation requests are
 observed at their interfaces.
+
+## Thunder and lightning
+
+The THUNDER task samples the ground at its source, picks separate X
+and Z radii and builds a 40-point strike on alternate updates. The
+intensity walks between 0 and 29. Stage 2 reads values below two
+as a signal to change meshes. Only value one can start a sound. The
+300-tick delay starts before either of the camera and event checks
+can hide the bolt.
+
+The renderer projects 39 line segments into the first view and
+clips each endpoint against the overscan bounds. The flash height
+depends on the inverse view matrix. The glow uses four different
+points and a different texture region for stage 2. Its depth comes
+from the fourth projected vertex even though it computes a center.
+
+Host tests drive both scheduler callbacks, check the two stereo
+modes, clipping, texture coordinates, all segment positions and
+colors, both limits of the intensity walk and both removal paths.
+Terrain height, the sound device, matrix operations and the backdrop
+callback use test doubles.

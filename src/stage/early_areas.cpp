@@ -10,6 +10,7 @@
 #include "stage_callbacks.h"
 #include "stage_control.h"
 #include "stage_resources.h"
+#include "thunder.h"
 
 DATA_SECTION unsigned stage1DrawMasks[] = {
     1, 5, 7, 13, 6, 0x3e, 0x2e, 0x8b, 0xcc, 0x31, 0x32, 0x11, 3, 6, 3, 3, 5, 14, 0x83, 1, 2, 1, 1
@@ -166,7 +167,6 @@ DATA_SECTION Vec4 stage2EnemyArrivals[] = {
 extern unsigned stageEventMask;
 extern LightPreset stage2Group1[1];
 void selectSky(int index);
-int thunderFlashActive();
 
 signed char checkStage2Transition()
 {

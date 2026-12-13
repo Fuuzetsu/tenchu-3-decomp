@@ -6,6 +6,10 @@
 #include "mission_event.h"
 #include "screen.h"
 #include "stage.h"
+#include "stage_control.h"
+#include "stage_resources.h"
+#include "thunder.h"
+#include "view.h"
 #include "wind.h"
 #include "test_view.h"
 
@@ -15,7 +19,8 @@ Wind *stageWind;
 static int online;
 int onlineSessionActive() { return online; }
 void emptyTask(void *) {}
-float randomUnit() { return 0.5f; }
+static float roll = 0.5f;
+float randomUnit() { return roll; }
 int randomBelow(int n) { return n / 2; }
 ApiVector4::ApiVector4(float a, float b, float c, float d)
 {
@@ -162,6 +167,133 @@ static void tasks()
     stageWind = nullptr;
 }
 
+static ModelLighting stormSource;
+static int sounds, backdrops;
+static unsigned leftVolume, rightVolume;
+
+ApiMatrix *apiIdentity(ApiMatrix *out)
+{
+    static_cast<Matrix4 &>(*out) = identity;
+    return out;
+}
+
+ApiVector4 &ApiVector4::operator/=(float divisor)
+{
+    x /= divisor;
+    y /= divisor;
+    z /= divisor;
+    w /= divisor;
+    return *this;
+}
+
+template <> void drawSolidList<LineList, BlendOne>(int, unsigned) { assert(false); }
+
+float terrainHeight(const Vec4 *position)
+{
+    assert(position == &stormSource.origin);
+    return 100;
+}
+
+int playStereoEffect(unsigned short id, unsigned short left, unsigned short right, unsigned char source)
+{
+    assert(id == 3023 && !source);
+    ++sounds;
+    leftVolume = left;
+    rightVolume = right;
+    return 0;
+}
+
+void drawThunderBackdrop(Thunder *bolt)
+{
+    assert(bolt == activeThunder);
+    ++backdrops;
+}
+
+static void storm()
+{
+    initTasks();
+    resetEffectQueue();
+    stageSignals = missionFlags = stageLayout = stageEventIndex = gameFlags = 0;
+    currentStage = 2;
+    stageViewMode = 1;
+    primaryCamera->eye = {0, 0, 0, 1};
+    firstViewMatrix = firstProjection = identity;
+    firstProjection.rows[0].x = firstProjection.rows[1].y = 1.0f / 4096;
+    stormSource.origin = {10, 20, 30, 1};
+    assert(!thunderFlashActive());
+    Thunder *bolt = createThunder(&stormSource);
+    assert(bolt == activeThunder && bolt->priority == 55 && bolt->group == 17);
+    runTasks(0);
+    assert(bolt->parity == 1 && bolt->intensity == 10 && !effectCount[0]);
+    bolt->intensity = 0;
+    runTasks(0);
+    assert(!bolt->parity && bolt->intensity == 1 && thunderFlashActive());
+    assert(bolt->ground == 100 && bolt->soundDelay == 300 && sounds == 1);
+    assert(leftVolume == 4095 && rightVolume == 2047);
+    assert(effectCount[0] == 41 && !effectCount[1]);
+    auto flash = packet(0, 0, 50, drawTextureQuad<BlendOne>);
+    assert(flash[3].bits == 4 && flash[26].bits == 0x80ffffff);
+    assert(flash[43].scalar == 640 && flash[44].scalar == 240 && flash[47].bits == 0xffffff);
+    for (int i = 0; i < 40; ++i) {
+        const Vec4 &v = bolt->points[i];
+        assert(v.x == 2260 && v.z == 30 && v.y == -1450 + 24*i && v.w == 1);
+        assert(bolt->alpha[i] == (40 - i) * 5);
+        if (i == 39)
+            break;
+        auto p = packet(0, i + 1, 32, drawSolidList<LineList, BlendOne>);
+        assert(p[2].scalar == 0 && p[31].bits == 1);
+        assert(p[21].scalar == 320 + 320*v.x/4096 && p[22].scalar == 240 + 240*v.y/4096);
+        assert(p[25].bits == (unsigned(bolt->alpha[i]) << 24 | 0xaaaa60));
+        assert(p[30].bits == p[25].bits - 0x05000000);
+    }
+    auto glow = packet(0, 40, 50, drawTextureQuad<BlendOne>);
+    assert(glow[2].scalar == 30 && glow[26].bits == 0x40ffffbb);
+    assert(glow[27].scalar == 48.5f/256 && glow[28].scalar == 16.5f/256);
+    resetEffectQueue();
+    bolt->points[3].z = 50;
+    stageViewMode = currentStage = 0;
+    runTasks(1);
+    assert(effectCount[0] == 41 && !bolt->parity && bolt->soundDelay == 300 && sounds == 1);
+    assert(glow[2].scalar == 50 && glow[27].scalar == 64.5f/256);
+    resetEffectQueue();
+    primaryCamera->eye = {9000, 0, -2601, 1};
+    bolt->soundDelay = 1;
+    runTasks(0);
+    assert(!effectCount[0] && sounds == 2 && leftVolume == 16383 && rightVolume == 16383);
+    primaryCamera->eye.x = 8400;
+    stageLayout = 2;
+    stageEventIndex = 4;
+    missionFlags = 1;
+    runTasks(1);
+    assert(!effectCount[0]);
+    missionFlags = 0;
+    bolt->intensity = 0;
+    roll = 0.25f;
+    runTasks(0);
+    assert(!bolt->intensity && backdrops == 1 && bolt->soundDelay == 299);
+    roll = 0.5f;
+    bolt->intensity = 29;
+    runTasks(0);
+    runTasks(0);
+    assert(bolt->intensity == 29 && !thunderFlashActive());
+    resetEffectQueue();
+    bolt->points[1].x = 10000;
+    drawThunderSegment(bolt, 0);
+    drawThunderSegment(bolt, 1);
+    drawThunderGlow(bolt);
+    assert(!effectCount[0]);
+    stormSource.renderFlags = 0x400;
+    runTasks(0);
+    runTasks(0);
+    assert(!activeThunder && taskCount == 2);
+    stormSource.renderFlags = 0;
+    createThunder(&stormSource);
+    stageSignals = EndStage;
+    runTasks(0);
+    runTasks(0);
+    assert(!activeThunder && taskCount == 2);
+}
+
 void checkStageLights();
 void checkStageEffects();
 
@@ -176,4 +308,5 @@ int main()
     tasks();
     checkStageLights();
     checkStageEffects();
+    storm();
 }
