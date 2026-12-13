@@ -10,7 +10,7 @@ static int blendFrames, grabs, viewOverride;
 static bool canGrab, ceiling;
 static ActorFrameEvent *eventList;
 static ActorType typeForUse;
-static ActorAnimation animationsForUse[208];
+static ActorAnimation animationsForUse[256];
 static ActorAction actionsForUse[100];
 static ActionBlend blendsForUse[100];
 static ActorAttachment equipmentForUse;
@@ -354,6 +354,7 @@ static void checkAimHelpers()
 }
 
 #include "item_dispatch.cpp"
+#include "item_recovery.cpp"
 
 static void checkItemUse()
 {
@@ -362,5 +363,6 @@ static void checkItemUse()
     checkPullEnd();
     checkAimHelpers();
     checkItemDispatch();
+    checkItemRecovery();
     playerCameras[0] = nullptr;
 }

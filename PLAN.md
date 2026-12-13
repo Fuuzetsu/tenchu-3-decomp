@@ -1338,3 +1338,10 @@ from the wall and the other player actions to the loadout dispatcher.
 checks 1,208,294 code/table bytes, 246,262 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Continue through
 the action 90 handlers, then use the complete callback table in tests.
+
+## Consumables, placed items and health notices
+
+2,758 reviewed functions and 51 generated entries match. The build
+checks 1,213,918 code/table bytes, 246,334 data bytes, 23,385,999 BSS
+bytes and 632 bytes of exception code and metadata. Follow pending
+health notices through the per-screen lists, bars and digits.

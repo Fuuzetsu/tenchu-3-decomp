@@ -143,7 +143,6 @@ extern signed char *branchSceneSounds[4][2];
 extern signed char *stageSceneSounds[31][3];
 extern signed char *afterEventBanks[15][3];
 
-extern unsigned healthDisplayCount, secondHealthDisplayCount;
 extern unsigned char eventChannels[24];
 extern int ambienceDepth;
 

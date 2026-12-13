@@ -95,7 +95,7 @@ void updateEnemy(void *task)
         actor->sharedAnimations = 0;
         actor->partner = 0;
         actor->interactionItem = 0;
-        actor->unknown380 = 0;
+        actor->strengthAura = 0;
         actor->damageSource = 0;
         actor->damageCategory = -1;
         actor->timer582 = 0;

@@ -12,6 +12,7 @@
 00017010 00017010 reviewed Controller adapter and warnings
 00017040 00017050 reviewed Model frame and viewport passes
 00018c90 00019110 reviewed Enemy updates and frame playback
+000198a0 000199b0 reviewed Consumables, placed items and health notices
 00019aa0 00019aa0 reviewed Recording and replaying item and effect frames
 00019fc0 00019fc0 reviewed Ground dust, sparks and recorded effects
 0001a090 0001a090 reviewed Recording and replaying item and effect frames
@@ -226,6 +227,7 @@
 000ae670 000ae670 library C math inline for atanf
 000ae690 000af250 reviewed Actor aim, hook casts and grapple movement
 000b32a0 000b3db0 reviewed Inventory dispatch and throws from cover
+000b4060 000b50b0 reviewed Consumables, placed items and health notices
 000b5960 000b5d50 reviewed Inventory dispatch and throws from cover
 000b5e00 000b5e00 reviewed Item placement, collection and contact rules
 000b5f60 000b5f60 reviewed Actor aim, hook casts and grapple movement
@@ -426,6 +428,7 @@
 001fff40 001fff40 reviewed Motion banks, pose updates and visibility
 001ffff0 00200050 reviewed BOH collision archive and triangle geometry
 00200080 00200080 reviewed Stealth gauge awards and fragments
+00203670 00203830 reviewed Consumables, placed items and health notices
 00204580 00204700 reviewed World item lifetime, enemy attention and visibility
 00204710 00204890 reviewed Enemy placement and patrol commands
 00204a00 00204a00 reviewed Fire breath and moving contacts

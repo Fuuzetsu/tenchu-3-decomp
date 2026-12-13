@@ -1,3 +1,4 @@
+#include "health_display.h"
 #include "area_loading.h"
 #include "audio.h"
 #include "controller.h"
@@ -8,8 +9,6 @@
 #include "stage_lights.h"
 #include "stage_props.h"
 
-DATA_SECTION unsigned healthDisplayCount = 0;
-DATA_SECTION unsigned secondHealthDisplayCount = 0;
 DATA_SECTION unsigned char eventChannels[24] = {};
 DATA_SECTION int ambienceDepth = 0;
 
@@ -70,7 +69,7 @@ void prepareEvent(void *task)
     eventState = 4;
     switch (manager->phase) {
     case 0:
-        healthDisplayCount = secondHealthDisplayCount = 0;
+        pendingHealth.count = healthLists[0].count = 0;
         stopStageAmbience();
         missionFlags |= SceneRunning | SceneStarting;
         eventRequests |= 2;

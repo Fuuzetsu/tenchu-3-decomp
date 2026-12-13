@@ -121,7 +121,11 @@ struct LedgeGrab {
 
 // Throwing from cover keeps the wall state in the first 64 bytes.
 struct ItemMotion {
-    unsigned char work[0x40];
+    unsigned char work[0x28];
+    float recovery;
+    unsigned char unknown2c[8];
+    int applied;
+    unsigned char unknown38[8];
     short unknown40, blendFrames;
     unsigned short item;
     short side;
@@ -178,8 +182,8 @@ struct Actor : CollisionBody {
     float dropAcceleration, speedDecay;
     float dropSpeed;
     float slideSpeed;
-    int unknown380;
-    short effectTimer, effectDelay, timer388, appearanceTimer, fadeTimer;
+    Task *strengthAura;
+    short effectTimer, effectDelay, strengthTime, appearanceTimer, fadeTimer;
     unsigned short viewType;
     unsigned char surface, landingBlend;
     unsigned char statusFlags;
@@ -212,15 +216,15 @@ struct Actor : CollisionBody {
     unsigned short enemyId, alertState, unknown4ca;
     unsigned combatFlags;
     unsigned enemyFlags;
-    union { Actor *sourceActor; struct EnemyCommand **enemyScripts; };
+    union { Task *goldAura; struct EnemyCommand **enemyScripts; };
     unsigned short commandIndex;
-    union { short timer4da, commandTime; };
+    union { short goldTime, commandTime; };
     unsigned short commandId;
     union { unsigned short scriptIndex, usingCamouflage; };
     unsigned scriptFlags;
     float routeHeading;
     float homeRadiusSquared;
-    union { short timer4ec; float alertRange; };
+    float alertRange;
     float targetDistance;
     union { Actor *original, *enemyTarget; };
     int unknown4f8;

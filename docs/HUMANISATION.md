@@ -4632,3 +4632,34 @@ to action 22. The inventory fixture supplies each tested action callback
 directly and observes the equipment handoff. It exercises the use cap,
 failed selection, an exchange, six items on three animation models,
 wall and ceiling throws and the caltrop group.
+
+## Consumables, placed items and health notices
+
+Food and potions share animation 53. An egg restores 50 health and
+a rice ball restores 30. Food disappears at the recovery frame.
+Potions take effect once at frame 63 or 82 and release at 111 or 133.
+Healing adds 10,000 before capping to maximum health. The antidote
+clears the actor effect and player status. The red and gold effects
+receive 15 seconds at the active frame rate. Item 58 reduces health
+to one. Healing past one clears its status and sets the linked gold
+aura's life to zero. Following the task pointer corrected the type
+of a field previously interpreted as a pointer to another actor.
+
+The five animation 157 callbacks unhide the placed item at frame 32.
+The coloured rice path tests the frame even on entry. The charm
+uses animation 218 and creates a barrier contact at frame 102 or 110.
+
+The health queue has ten entries. When full it rejects even an update
+for an existing actor. Otherwise the actor index selects the entry
+to replace. Requests for different screens combine into one shared
+entry. Two separate ten-entry lists hold the screen state. The event
+setup clears the pending count and only the first screen count.
+
+An online host records requests for screen 1 in a 200-frame buffer.
+Each nine-byte frame holds a count, four actor selectors and four
+flag bytes. Playback resolves players from the two high bits or an
+enemy from the low nibble and skips absent actors. Recording preserves
+only whether the flags were nonzero, so playback can lose bit 5.
+The item tests exercise both limits, cross-screen merging, playback
+at frame 199, both potion timings, status expiry, food, placements and
+the two charm event lists. Effect creation is observed at its interface.

@@ -1,3 +1,4 @@
+#include "sinm.h"
 #include "character.h"
 #include "linkage.h"
 #include "results.h"
@@ -59,14 +60,14 @@ int updateActorTimers(Actor *actor)
             --actor->effectDelay;
     }
     if (actor->statusFlags & 4) {
-        if (--actor->timer388 < 0)
+        if (--actor->strengthTime < 0)
             actor->statusFlags &= ~4;
     }
     if (actor->statusFlags & 2) {
         if (actor->health > 1.0f) {
             actor->statusFlags &= ~2;
-            actor->sourceActor->timer4ec = 0;
-            actor->timer4da = 0;
+            ((PowerAura *)actor->goldAura)->life = 0;
+            actor->goldTime = 0;
         }
     }
     if (actor->statusFlags & 32) {

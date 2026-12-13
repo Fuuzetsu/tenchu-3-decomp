@@ -73,3 +73,7 @@ void useFlashBomb(Actor *actor);
 extern ActorFrameEvent throwingEvents[], whistleEvents[];
 void tossHandItem(Actor *actor);
 void throwHandItem(Actor *actor);
+
+extern ActorFrameEvent charmEvents[], ayameCharmEvents[];
+void restoreActorHealth(Actor *actor, float amount);
+void eatFood(Actor *actor);
