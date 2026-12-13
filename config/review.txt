@@ -241,6 +241,7 @@
 000cd540 000cd540 reviewed Stage rain and weather regions
 000d2820 000d2820 reviewed Matrices and projection
 000d82b0 000d8e60 reviewed Burning manager and joint flames
+000dd590 000dd590 reviewed SINM bursts, power auras and change clouds
 000de6e0 000deb50 reviewed Ground dust, sparks and recorded effects
 000e3740 000e3740 library D3DX four-vector scalar division inline
 000f27a0 000f27a0 reviewed LifeC and Mystic particles
@@ -250,6 +251,7 @@
 000f7290 000f7d90 reviewed Breath, water regions and foot splashes
 000f7e80 000fafa0 reviewed Stage ripples and spray
 000fb2f0 000fc490 reviewed Thunder and lightning
+00101f00 00101f00 library D3DX four-vector scale inline
 0010e640 0010e730 reviewed Legacy joints, stage effects and cloth wind
 0010f6c0 0010fb80 reviewed Ground dust, sparks and recorded effects
 001185b0 00118a70 reviewed Ground dust, sparks and recorded effects
@@ -294,6 +296,7 @@
 00177d40 00177d40 reviewed Starting an enemy task
 00180150 00184680 reviewed Live and recorded explosions
 00184ac0 00186580 reviewed Smoke ball and fuse tracking
+001868c0 0018b6c0 reviewed SINM bursts, power auras and change clouds
 0018be40 0018be40 reviewed Lighting geometry
 0018beb0 0018beb0 reviewed Vectors, angles and random numbers
 0018f710 0018f770 reviewed Legacy joints, stage effects and cloth wind

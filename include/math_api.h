@@ -53,6 +53,7 @@ float apiDot3(const ApiVector3 *a, const ApiVector3 *b);
 ApiVector3 *apiCross3(ApiVector3 *out, const ApiVector3 *a, const ApiVector3 *b);
 ApiVector3 *__stdcall apiNormalize3(ApiVector3 *out, const ApiVector3 *in);
 ApiVector4 *__stdcall apiNormalize4(ApiVector4 *out, const ApiVector4 *in);
+ApiVector4 *apiScale4(ApiVector4 *out, const ApiVector4 *in, float scale);
 ApiVector3 *__stdcall apiTransformCoord(ApiVector3 *out, const ApiVector3 *in, const Matrix4 *matrix);
 ApiVector4 *__stdcall apiTransform4(ApiVector4 *out, const ApiVector4 *in, const Matrix4 *matrix);
 ApiMatrix *__stdcall apiMultiply(ApiMatrix *out, const ApiMatrix *a, const ApiMatrix *b);

@@ -21,7 +21,7 @@ unsigned short onlineSkills[2];
 static int linesDrawn;
 
 static int effectFrames, appearance;
-void spawnChangeEffect(const Vec4 *, int frames) { effectFrames = frames; }
+Task *spawnChangeEffect(const Vec4 *, int frames) { effectFrames = frames; return nullptr; }
 int setActorAppearance(ModelLighting *, int id) { appearance = id; return 1; }
 
 static void testStatus()

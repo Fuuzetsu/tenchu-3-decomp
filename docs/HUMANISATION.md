@@ -3552,3 +3552,33 @@ Tests cover both smoke timings, the shadow and particle packets,
 staggered spark starts in both views, owner dismissal, slot release
 and replay timeouts. The tests use deterministic random and floor
 samples and exercise the real task list, ID pool and effect queue.
+
+## SINM bursts, power auras and change clouds
+
+The four efSINM colors drive both the upward light and the child
+specks. The violet wrapper changes the blue task after it has recorded
+effect 27. Red records 28 with the model and duration. Reusing a red
+aura skips the usual seventy-tick delay and resets its life. Gold leaves
+an existing link alone and only decrements its delay. TAura reads an
+external short and can resume after the timer becomes positive again.
+
+Each aura follows six joints, four particles apiece. The first drawing
+pass finds their average and batches the visible quads. The glow pass
+keeps the inner index at four, so it selects the following joint's
+first slot. The final sample falls on the first velocity and the low
+byte of the first remaining counter. The source addresses these through
+the backing bytes of the adjacent arrays. The game selects the eye
+for the requested screen and offsets the glow thirty units toward it.
+The four-vector scale helper follows the D3DX interface and stays
+external.
+
+The ef_utu cloud ignores the requested duration. Thirty particles
+expand in a ring, with fifty ticks of expansion and ten more ticks
+before removal. The decrement precedes the sound test, which also fires
+at zero. The constructor returns the task even though callers discard it.
+
+Host tests cover the four colors, sixteen child groups per burst,
+red and gold link reuse, external timing, joint motion, redraw gates,
+both camera positions and the final glow reads. The four requested
+cloud durations all give the same five sound ticks. The fixtures pass
+with address and undefined-behavior sanitizers.

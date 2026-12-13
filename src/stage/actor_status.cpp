@@ -13,8 +13,6 @@ DATA_SECTION signed char stageEventIndex = 0;
 
 enum { RevivalItem = ItemCodeBase + 22 };
 
-void spawnChangeEffect(const Vec4 *position, int frames);
-
 int actorEffectLevel(Actor *actor)
 {
     if (actor->stateFlags & 0x200000)

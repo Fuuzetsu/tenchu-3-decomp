@@ -27,7 +27,7 @@ void moveOnTerrain(Actor *) { ++moves; }
 int checkActorDamage(Actor *) { return 0; }
 int checkActorEffect(Actor *) { return 0; }
 int checkItemContact(Actor *) { return 0; }
-void spawnChangeEffect(const Vec4 *, int) {}
+Task *spawnChangeEffect(const Vec4 *, int) { return nullptr; }
 int setActorAppearance(ModelLighting *, int) { return 0; }
 void playActorVoice(Actor *, int) { ++voices; }
 int deathSlotActive(Actor *) { return 0; }

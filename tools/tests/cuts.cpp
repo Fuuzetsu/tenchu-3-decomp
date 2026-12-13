@@ -51,7 +51,7 @@ static CutExplosion *record(Action action, const Vec4 *position = nullptr, int v
     return &request.task;
 }
 
-void spawnChangeEffect(const Vec4 *p, int frames) { record(Change, p, frames); }
+Task *spawnChangeEffect(const Vec4 *p, int frames) { record(Change, p, frames); return nullptr; }
 Task *createDeathEffect(Vec4 *p) { return record(Death, p); }
 CutExplosion *createCutExplosion(const Vec4 *p, short delay) { return record(Explosion, p, delay); }
 Task *createShimmer(const Vec4 *p) { return record(Shimmer, p); }

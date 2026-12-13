@@ -1067,3 +1067,10 @@ neighboring effects and the fire bursts used by the stage 8 cut.
 checks 877,703 code/table bytes, 224,362 data bytes, 23,383,339 BSS bytes
 and 632 bytes of exception code and metadata. Follow recorded effects
 27 and 28 into the four-color bursts and attached auras.
+
+## SINM bursts, power auras and change clouds
+
+2,217 reviewed game functions and 51 generated entries match. The build
+checks 899,553 code/table bytes, 224,447 data bytes, 23,383,339 BSS bytes
+and 632 bytes of exception code and metadata. Recover the four layers
+of effect 29 and reconnect the fire burst path to stage 8.

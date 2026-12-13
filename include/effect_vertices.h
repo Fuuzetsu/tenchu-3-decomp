@@ -21,3 +21,7 @@
     emit(vertices[1]);                  \
     emit(vertices[2]);                  \
     emit(vertices[3])
+
+#define APPEND_SOLID_VERTEX(p) \
+    appendEffectPosition((p).x, (p).y, (p).z); \
+    appendEffectWord((p).color)

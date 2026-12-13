@@ -89,7 +89,6 @@ int checkActorDamage(Actor *actor);
 int checkActorEffect(Actor *actor);
 int checkActorItem(Actor *actor);
 int inEffectAction(Actor *actor);
-void spawnChangeEffect(const Vec4 *position, int frames);
 void readActorInput(Actor *actor, int player);
 int checkEnemyNoise(Actor *actor);
 int applyEnemyInput(Actor *actor);

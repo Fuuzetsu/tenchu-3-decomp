@@ -49,6 +49,7 @@ extern ViewState primaryView, secondaryView;
 extern ProjectionSettings viewports[3];
 extern Camera cameras[4];
 extern Camera *primaryCamera, *secondaryCamera;
+void effectCameraPosition(int screen, Vec4 *out);
 
 void initCameras();
 void updatePrimaryView(Camera *camera);

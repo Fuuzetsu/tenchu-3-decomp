@@ -6,10 +6,6 @@
 
 extern int effectViewIndex;
 
-#define APPEND_SOLID_VERTEX(p) \
-    appendEffectPosition((p).x, (p).y, (p).z); \
-    appendEffectWord((p).color)
-
 void drawRfsCharge(void *task)
 {
     RfsCharge *charge = (RfsCharge *)task;

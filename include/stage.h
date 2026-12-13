@@ -324,6 +324,7 @@ void startPlayerEffects(Actor *actor);
 void removePlayer(Actor *actor);
 void clearActiveSkills();
 ActorAttachment *createAttachment(int id, int mode, ModelLighting *model, Actor *actor);
+Task *spawnChangeEffect(const Vec4 *position, int frames);
 void setAttachmentVisibility(ModelLighting *model, int visible, int alternate);
 void queueHealthDisplay(int mode, Actor *actor, int extended, unsigned flags);
 int actorSightBlocked(Actor *actor, Actor *target, int mode);
