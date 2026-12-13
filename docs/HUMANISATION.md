@@ -6212,3 +6212,31 @@ three critical section imports. Fifteen short stack forwarders target
 DSOUND directly, and the vector comparison is an inline three-float
 inequality. These remain external. The VC7.1 probes also verify all ten
 tagged math wrappers including both log10 overloads.
+
+## PCM sample banks and playback queue
+
+Reviewed 13 functions. Each .mlp holds a count, 36 bytes per header,
+then the start of each sample. Each .mls holds the remaining audio in
+the same order, padded to 512 bytes per tail. The 531 file pairs contain
+20,742 mono PCM entries, 16 bits per sample. The decoded lengths total
+1,012,961,770 bytes, of which 102,526,546 are resident. Only 394 entries
+fit entirely in memory. The directory tests verify every header, offset,
+format, length and split against the disc. The small header accessor at
+0x41a20 shares a body with other first-field getters and a library method.
+The call at 0x30096e uses it for the sample format.
+
+A read starting in memory ends at the split even if there is room in
+the destination. Subsequent disk reads advance by the requested chunk.
+Submission clamps to both the PCM length and the completed byte count.
+The queue drains in issue order and stalls if the oldest completion is
+zero. Only the last non-looping packet signals a discontinuity. The
+completion routine ignores its error argument. A read error requests
+a stop but leaves the same slot available for another attempt.
+
+The stream stays alive for two grace periods. One counts updates and
+the other counts inactive status checks. A fade completion can return
+on either device error with the lock still held. The host tests exercise
+unaligned requests, short copies, failed and reordered reads, playback
+lengths, loop reset, the fade midpoint and both grace periods. They
+supply the stream interface and emulate completions without touching
+disk. Names for the two timed device operations are provisional.

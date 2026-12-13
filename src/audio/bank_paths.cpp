@@ -27,11 +27,11 @@ bool inBankRange(const int &low, const int &value, const int &limit)
 
 #define BANK_FILES(name)                                                  \
     sprintf(bankName, "%s.mlp", name);                                    \
-    sprintf(indexFile, "%s.mls", name)
+    sprintf(tailFile, "%s.mls", name)
 
 void GameAudio::loadStageBank(int stage, int character, int variant, int language)
 {
-    char bankName[256], directory[256], indexFile[256];
+    char bankName[256], directory[256], tailFile[256];
 
     stopBank(stageBank);
     stageIndex = ((const unsigned char *)stageBankIndices[character])[stage * 3 + variant];
@@ -56,12 +56,12 @@ void GameAudio::loadStageBank(int stage, int character, int variant, int languag
 #undef STAGE_BANK
 
     stageBank->open((AudioPath("z:\\") + directory).c_str(), directory, mapFiles,
-                    bankName, indexFile);
+                    bankName, tailFile);
 }
 
 void GameAudio::loadSceneBank(int cut, int stage, int character, int language)
 {
-    char bankName[256], directory[256], indexFile[256];
+    char bankName[256], directory[256], tailFile[256];
 
     stopBank(sceneBank);
     this->cut = cut;
@@ -83,12 +83,12 @@ void GameAudio::loadSceneBank(int cut, int stage, int character, int language)
 #undef SCENE_BANK
 
     sceneBank->open((AudioPath("z:\\") + directory).c_str(), directory, source,
-                    bankName, indexFile);
+                    bankName, tailFile);
 }
 
 void GameAudio::loadPlayerBank(int character, int player, int language)
 {
-    char bankName[256], directory[256], indexFile[256];
+    char bankName[256], directory[256], tailFile[256];
 
     for (int i = 0; i < 2; ++i)
         stopBank(playerBanks[i]);
@@ -128,7 +128,7 @@ void GameAudio::loadPlayerBank(int character, int player, int language)
 #undef PLAYER_BANK
 
     playerBanks[this->player]->open((AudioPath("z:\\") + directory).c_str(), directory, source,
-                              bankName, indexFile);
+                              bankName, tailFile);
 }
 
 void GameAudio::clearBankCache()

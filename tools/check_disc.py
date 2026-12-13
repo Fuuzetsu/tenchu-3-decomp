@@ -293,6 +293,8 @@ def media_archive(disc, name, harness):
                 yield path, offset, data, xor_words(data, length)
 
         check_geometry(raw, stage_entries())
+    if name in ("e", "s"):
+        check_samples(disc, sector, dict(zip(names, zip(offsets, lengths))))
     if name == "i":
         check_legacy(disc, sector, dict(zip(names, zip(offsets, lengths))))
     if name == "m":
@@ -590,6 +592,49 @@ def check_models(disc, sector, entries):
     require(keys == 1495996, "Motion keys")
     print(
         f"{len(files)} model paths, {total:,} motion headers, {keys:,} keys and all 36 joint motion indices verified"
+    )
+
+
+def check_samples(disc, sector, entries):
+    """Reconcile the preload headers with every aligned stream tail."""
+    banks = count = streamed = total = 0
+    for name, (offset, length) in entries.items():
+        if not name.endswith(".mlp"):
+            continue
+        _, stream_length = entries[name[:-1] + "s"]
+        raw = read_at(disc.stream, sector + offset // SECTOR, length)
+        data = xor_words(raw, length)
+        n = unpack_from("<I", data)[0]
+        cursor = 4 + n * 36
+        require(0 < n and cursor <= length, f"Invalid sound directory in {name}")
+        stream_cursor = 0
+        for i in range(n):
+            record = unpack_from("<IIIHHIIHHHHI", data, 4 + 36 * i)
+            start, resident, stream, tag, channels, rate, bps = record[:7]
+            width, bits, extra, format_size, frames = record[7:]
+            require(
+                (tag, channels, width, bits, extra, format_size) == (1, 1, 2, 16, 0, 18)
+                and bps == rate * width,
+                f"Unexpected PCM format at {name} sample {i}",
+            )
+            size = frames * channels * (bits // 8)
+            require(
+                start == cursor and 0 < resident <= size and stream == stream_cursor,
+                f"Invalid sound extent at {name} sample {i}",
+            )
+            cursor += resident
+            if size > resident:
+                require(resident % 512 == 0, f"Unaligned split at {name} sample {i}")
+                stream_cursor += (size - resident + 511) & ~511
+                streamed += 1
+            total += size
+        require(
+            cursor <= length and stream_cursor <= stream_length, f"Overrun in {name}"
+        )
+        count += n
+        banks += 1
+    print(
+        f"{banks} banks, {count} samples, {streamed} streamed, {total} PCM bytes verified"
     )
 
 

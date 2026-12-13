@@ -14,7 +14,7 @@ using std::vector;
 // Stub the two library objects and all platform file operations in memory.
 static vector<TrackEntry> entries;
 static vector<string> removed, patterns;
-static string name, folder, language, samples, indexName;
+static string name, folder, language, samples, tailName;
 static int releases, searchStep, closes, requests, opens, streamReleases;
 static bool readyFlag;
 static MediaArchive *source;
@@ -29,6 +29,73 @@ static float sourceX, sourceY, sourceZ;
 static MixLevel channels[7];
 static SoundEffect effect;
 static unsigned now;
+struct TestStream : SoundStream {
+    unsigned state, endings;
+    vector<unsigned> sizes, contexts;
+    unsigned retain() { return 1; }
+    unsigned release() { return 0; }
+    int getInfo(void *) { return 0; }
+    int getStatus(unsigned *flags) { *flags = state; return 0; }
+    int process(StreamPacket *packet, StreamPacket *out)
+    {
+        assert(!out && packet->data && packet->status && !packet->completed);
+        sizes.push_back(packet->size);
+        contexts.push_back(packet->context);
+        *packet->status = 0x8000000a;
+        return 0;
+    }
+    int discontinuity() { ++endings; return 0; }
+};
+
+static TestStream deviceStream;
+static vector<unsigned> queue;
+static vector<AudioRead *> reads;
+static AudioReadCallback completion;
+static int retirements, flushes, stops;
+unsigned SampleQueue::size() const { return queue.size(); }
+void SampleQueue::push_back(const unsigned &index) { queue.push_back(index); }
+unsigned &SampleQueue::operator[](unsigned i) { return queue.at(i); }
+void SampleQueue::pop_front() { queue.erase(queue.begin()); }
+int AudioMixer::retireEffect(SoundEffect *) { ++retirements; return 0; }
+
+extern "C" int ReadFileEx(int file, void *, unsigned size, AudioRead *read, AudioReadCallback callback)
+{
+    assert(size == 512 && !read->completed && !read->offsetHigh);
+    if (file == -1)
+        return 0;
+    reads.push_back(read);
+    completion = callback;
+    return 1;
+}
+extern "C" unsigned SleepEx(unsigned delay, int alertable)
+{
+    assert(!delay && alertable);
+    return 0;
+}
+extern "C" int createSoundStream(void *, StreamDescription *desc, SoundStream **out, void *)
+{
+    assert(desc->packets == 2 && desc->flags == 16 && desc->format->sampleRate == 11025);
+    assert(desc->callback == soundCallback && desc->context && !desc->routing);
+    *out = &deviceStream;
+    return 0;
+}
+extern "C" int pauseSoundStream(SoundStream *stream, unsigned mode)
+{
+    assert(stream == &deviceStream && !mode);
+    return 0;
+}
+extern "C" int flushSoundStream(SoundStream *, long long time, unsigned flags)
+{
+    assert(!time && flags == 1);
+    ++flushes;
+    return 0;
+}
+extern "C" int stopSoundStream(SoundStream *, long long time, unsigned flags)
+{
+    assert(!time && flags == 1);
+    ++stops;
+    return 0;
+}
 
 ApiVector3::ApiVector3() {}
 ApiMatrix::ApiMatrix() {}
@@ -123,11 +190,6 @@ int SoundBank::getSound(SoundEffect **out, unsigned sample, AudioScene *scene)
     *out = &effect;
     return 0;
 }
-void SoundEffect::play(bool loop, int flags)
-{
-    assert(!loop && !flags);
-    playFlag = true;
-}
 BlockPool resourcePool;
 
 AudioPath::AudioPath() { storage[0] = 0; }
@@ -210,16 +272,15 @@ void BlockPool::release(PoolAddress *handle)
     assert(handle && *handle == mapping);
     ++releases;
 }
-void SoundEffect::stop() {}
 void SoundBank::open(const char *root, const char *dir, MediaArchive *archive,
-                     const char *data, const char *index)
+                     const char *data, const char *tail)
 {
     opened = this;
     folder = root;
     language = dir;
     source = archive;
     samples = data;
-    indexName = index;
+    tailName = tail;
 }
 bool SoundBank::ready() { return readyFlag; }
 
@@ -234,6 +295,9 @@ static void checkBanks(GameAudio &audio)
     audio.musicFiles = &japanese;
     audio.voiceFiles = &english;
     SoundEffect sound;
+    AudioMixer mixer = {};
+    sound.mixer = &mixer;
+    sound.buffer = 0;
     sound.owner = &stage;
     audio.effects[47].sound = &sound;
     for (int lang = -1; lang <= 7; ++lang) {
@@ -243,7 +307,7 @@ static void checkBanks(GameAudio &audio)
         assert(!audio.effects[47].active() && !audio.stageMap && audio.stageIndex == 28);
         assert(opened == &stage && source == (jp ? &japanese : &english));
         assert(language == dir && folder == "z:\\" + dir);
-        assert(samples == "RSTAGE1_1.mlp" && indexName == "RSTAGE1_1.mls");
+        assert(samples == "RSTAGE1_1.mlp" && tailName == "RSTAGE1_1.mls");
         readyFlag = false;
         assert(!audio.stageBankReady() && !audio.stageMap);
         readyFlag = true;
@@ -254,12 +318,12 @@ static void checkBanks(GameAudio &audio)
         audio.loadSceneBank(1, 1, 0, lang);
         assert(opened == &scene && source == (jp ? &japanese : &english));
         assert(language == (lang == 6 ? "English2\\" : dir) && folder == "z:\\" + language);
-        assert(samples == "RST01CUT2.mlp" && indexName == "RST01CUT2.mls");
+        assert(samples == "RST01CUT2.mlp" && tailName == "RST01CUT2.mls");
 
         audio.loadPlayerBank(105, 1, lang);
         assert(language == dir && folder == "z:\\" + dir);
         assert(opened == &players[1] && source == (jp ? &japanese : &english));
-        assert(samples == "PlayYuge.mlp" && indexName == "PlayYuge.mls");
+        assert(samples == "PlayYuge.mlp" && tailName == "PlayYuge.mls");
     }
     assert(releases == 8);
     audio.loadSceneBank(7, -1, 3, 1);
@@ -336,7 +400,7 @@ static void checkListener()
     audio.scene = &scene;
     audio.listenerPosition = ApiVector3(0, 0, 0);
     effect.mixer = &mixer;
-    effect.buffer = &common;
+    effect.buffer = &deviceStream;
 
     Actor actors[2] = {};
     actors[0].position = {3, 4, 0};
@@ -384,7 +448,7 @@ static void checkMix()
 {
     SoundEffect sound = {};
     assert(sound.setPan(0) < 0 && sound.requestStop() < 0 && sound.setMinDistance(1) < 0);
-    sound.buffer = &sound;
+    sound.buffer = &deviceStream;
     assert(sound.setPan(0) < 0);
     sound.setLevel(2);
     assert(!sound.level && !level);
@@ -414,6 +478,74 @@ static void checkMix()
     assert(!sound.fade(20) && sound.fadeTime == 200 && !lockDepth && maxDepth == 3);
 }
 
+static void checkSampleStream()
+{
+    static_assert(sizeof(SampleHeader) == 36 && sizeof(SampleSlot) == 32);
+    SampleHeader header = {40, 512, 4096, {1, 1, 11025, 22050, 2, 16, 0, 18}, 650};
+    unsigned char preload[512] = {53}, data[1024] = {};
+    AudioSample sample(&header, preload, 3, 512);
+    AudioRead read = {};
+    unsigned actual = 0;
+    assert(sample.info() == &header && sample.byteCount() == 1300);
+    assert(sample.read(1, data, 512, &read, &actual) < 0);
+    assert(!sample.read(0, data, sizeof(data), &read, &actual));
+    assert(actual == 512 && read.completed == actual && data[0] == 53 && reads.empty());
+    sample.file = -1;
+    assert(sample.read(512, data, 512, &read, &actual) < 0 && !read.completed);
+    sample.file = 3;
+
+    SampleSlot slots[2] = {};
+    SoundEffect sound = {};
+    AudioMixer mixer = {};
+    sound.mixer = &mixer;
+    sound.sample = &sample;
+    sound.data = data;
+    sound.slots = slots;
+    sound.slotCount = 2;
+    sound.chunkSize = 512;
+    sound.startGrace = 10;
+    assert(!sound.createStream(16));
+    assert(!sound.play(false, false) && !sound.canRelease());
+    assert(!sound.update() && reads.size() == 1 && reads[0]->offset == 4096);
+    assert(deviceStream.sizes.size() == 1 && deviceStream.sizes[0] == 512);
+    assert(sound.offset == 1024 && slots[1].reading && !sound.findAvailable(0));
+    slots[0].status = 0;
+    assert(!sound.update() && reads.size() == 2 && reads[1]->offset == 4608);
+    assert(sound.endOfSample && sound.offset == 1536 && queue.size() == 2);
+
+    // A late first read must hold back a completed second read.
+    completion(0, 512, reads[1]);
+    sound.update();
+    assert(queue.size() == 2 && deviceStream.sizes.size() == 1);
+    completion(0, 480, reads[0]);
+    sound.update();
+    assert(queue.empty() && deviceStream.sizes == vector<unsigned>({512, 480, 276}));
+    assert(deviceStream.contexts == vector<unsigned>({0, 0, 1}) && deviceStream.endings == 1);
+
+    now = 50;
+    sound.stop();
+    assert(sound.fading && sound.playing() && sound.fadeStart == now);
+    now = 150;
+    sound.update();
+    assert(sound.fadeLevel == -3200 && sound.playing());
+    now = 250;
+    sound.update();
+    assert(!sound.playing() && !sound.fading && flushes == 1 && stops == 1);
+    assert(!sound.canRelease() && sound.stopGrace == 4 && sound.startGrace == 4);
+    for (int i = 0; i < 4; ++i)
+        sound.update();
+    assert(sound.canRelease() && retirements == 2 && !lockDepth);
+    deviceStream.state = 0x10000;
+    assert(!sound.canRelease());
+
+    sound.offset = 1024;
+    sound.endOfSample = false;
+    sound.repeat = true;
+    assert(!sound.queueRead(0) && !sound.offset && !sound.endOfSample && slots[0].size == 276);
+    queue.clear();
+    reads.clear();
+}
+
 int main()
 {
     GameAudio audio = {};
@@ -421,4 +553,5 @@ int main()
     checkTracks(audio);
     checkListener();
     checkMix();
+    checkSampleStream();
 }

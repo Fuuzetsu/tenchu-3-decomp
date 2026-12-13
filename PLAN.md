@@ -1750,3 +1750,9 @@ and two math wrappers. Compiler probes now check 241 library entries.
 3,835 of 5,977 likely game entries are reviewed, covering 1,826,376 of
 2,965,138 instruction bytes. The 2,142 remaining entries may include
 more library functions.
+
+## PCM sample banks and playback queue
+
+13 functions add 2,137 instruction bytes. The survey counts 3,848
+reviewed entries and 2,129 unclassified. The expanded disc check verifies
+all 531 preload/stream pairs including 20,348 samples with disk tails.

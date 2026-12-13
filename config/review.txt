@@ -65,6 +65,7 @@
 0002a560 0002a590 reviewed Sound bank languages and music cache
 0002a5b0 0002a640 reviewed Settings and game audio
 0003e1f0 0003e1f0 reviewed Stage player and session frames
+00041a20 00041a20 reviewed PCM sample banks and playback queue
 00041c00 00041c00 reviewed Stage geometry and batched uploads
 00041c40 00041c40 generated Implicit stage part constructor
 00041c70 00041e00 reviewed Stage geometry and batched uploads
@@ -1129,7 +1130,9 @@
 002f9a30 002f9a70 reviewed Attachment contact bounds and remote draws
 002fa2c0 002fabd0 library VC7.1 STL vector and string operations
 002fac10 002faca0 reviewed Listener tracking and sound mixing
+002fad10 002fad10 reviewed PCM sample banks and playback queue
 002fad50 002fad50 generated Shared empty destructor
+002fad60 002fad70 reviewed PCM sample banks and playback queue
 002fbf40 002fee90 library VC7.1 STL map, deque, stack and related iterators and algorithms
 002feef0 002fef40 library VC7.1 STL out_of_range helpers
 002ff030 002ff030 reviewed Listener tracking and sound mixing
@@ -1137,9 +1140,13 @@
 002ff8e0 002ff900 reviewed Listener tracking and sound mixing
 00300480 003004e0 library DirectSound stream forwarding inlines
 00300500 00300520 reviewed Listener tracking and sound mixing
+00300860 00300940 reviewed PCM sample banks and playback queue
 003009b0 003009b0 reviewed Listener tracking and sound mixing
+00300a00 00300c90 reviewed PCM sample banks and playback queue
 00300cf0 00300cf0 reviewed Listener tracking and sound mixing
+00300d40 00300d40 reviewed PCM sample banks and playback queue
 00300f90 00301560 reviewed Listener tracking and sound mixing
 003015a0 00301c80 library VC7.1 STL deque, allocators and fill_n
 00301cb0 00301d70 library DirectSound stream and device forwarding inlines
+00301d90 00301d90 reviewed PCM sample banks and playback queue
 00301dd0 00301dd0 reviewed Listener tracking and sound mixing

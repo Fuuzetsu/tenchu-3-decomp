@@ -1,6 +1,7 @@
 #pragma once
 
 #include "audio.h"
+#include "audio_sample.h"
 
 // Backend interfaces used by the game's music and effects controller.
 struct AudioLock {
@@ -33,6 +34,7 @@ public:
     void *device();
     void markChanged();
     void setEnvironment(const AudioEnvironment *settings);
+    int retireEffect(SoundEffect *sound);
     void clearEffects();
     void openStream(const char *path, MusicStream **stream);
     int setEffectsLevel(int level);
@@ -75,17 +77,20 @@ public:
     AudioMixer *mixer;
     void *device;
     SoundBank *owner;
-    void *sample;
+    AudioSample *sample;
     AudioScene *scene;
-    void *buffer;
-    int unknown18;
-    bool started, playFlag, repeat, unknown1f, fading;
+    SoundStream *buffer;
+    unsigned offset;
+    bool repeat, playFlag, endOfSample, unknown1f, fading;
     int fadeTime;
     unsigned fadeStart;
     int level, mixerLevel, fadeLevel;
     int startGrace, stopGrace;
     bool stereo, spatial;
-    unsigned char unknown44[0x24];
+    unsigned chunkSize, slotCount;
+    unsigned char *data;
+    SampleSlot *slots;
+    SampleQueue ready;
     AudioLock guard;
 
     void lock();
@@ -99,7 +104,13 @@ public:
     int setMaxDistance(float distance);
     int setRolloff(float factor);
     void stop();
-    void play(bool loop, int flags);
+    int play(bool loop, bool flag);
+    int createStream(unsigned flags);
+    int findAvailable(unsigned *index);
+    int queueRead(unsigned index);
+    int sendPacket(unsigned index, bool last);
+    bool canRelease();
+    int update();
     int setSpatial(bool enabled);
     void setLevel(int level);
     int setPan(int pan);
@@ -114,7 +125,7 @@ class SoundBank {
 public:
     int getSound(SoundEffect **out, unsigned sample, AudioScene *scene);
     void open(const char *folder, const char *language, MediaArchive *archive,
-              const char *samples, const char *index);
+              const char *preload, const char *tail);
     void close();
     bool ready();
 };
