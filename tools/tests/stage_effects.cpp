@@ -40,7 +40,6 @@ void createStage26Grass() {}
 void createStage26River() {}
 void createStage29Lamps() {}
 void createHangingProps() {}
-void createStage30Particles() {}
 
 #define CUT(n) void updateStage##n##Cuts(void *task) { trackCutTime(task); }
 CUT(0) CUT(1) CUT(3) CUT(4) CUT(5) CUT(6) CUT(7) CUT(8) CUT(9) CUT(16) CUT(26) CUT(30)

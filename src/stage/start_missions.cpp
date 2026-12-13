@@ -1,5 +1,6 @@
 #include "camera_data.h"
 #include "cut_effects.h"
+#include "firefly_group.h"
 #include "fixed_flames.h"
 #include "linkage.h"
 #include "mission_event.h"
@@ -19,7 +20,6 @@ void createStage17Effect();
 void createStage26Grass();
 void createStage26River();
 void createStage29Lamps();
-void createStage30Particles();
 
 int startStage2()
 {

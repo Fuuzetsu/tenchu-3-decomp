@@ -2977,3 +2977,25 @@ per group at the four stage 4 sites and the two sites shared by
 stages 12 and 22. They exercise both views, the full scatter cycle,
 a moving joint, the 2,000-unit boundary and scheduler cleanup. The
 host supplies active-area answers and deterministic random samples.
+
+## Stage 30 firefly groups
+
+The fourth coordinate of each of the 31 sites selects a color.
+FF2_M saves that value, restores w to one and seeds zero to nine
+slots. A group adds at most one firefly per tick at a probability
+of 0.025 while below ten active slots. The free slot search relies
+on that count. A child marked for removal still occupies its slot
+until the next update.
+
+Two draws of the initial radius have different uses. The first
+sets the starting offset and selects stationary motion below
+100 units. The second sets the orbit radius. The two moving phases
+share a body which scales the orbit to the site, including the
+bias terms in the random increments. Both variants draw brightness
+30 before assigning 90. The alternate pass can see the new value
+on the same tick. Drawing always uses view zero.
+
+With five children per site the host test inspects 155 quads from
+eight negative, nine zero and fourteen positive color sites. A
+controlled pair checks the 100-unit boundary, a 230-tick scatter
+counter, brightness through removal, slot reuse and the full pool.

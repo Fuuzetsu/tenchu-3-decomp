@@ -1,3 +1,4 @@
+#include "firefly_group.h"
 #include "effect_render.h"
 #include "effect_vertices.h"
 #include "flying_effects.h"
@@ -8,7 +9,7 @@
 
 DATA_SECTION unsigned short fireflyUV[8] = {3080, 8, 3576, 8, 3080, 504, 3576, 504};
 
-#define SUBMIT_FIREFLY() \
+#define SUBMIT_FIREFLY(screen) \
     beginEffect(screen); \
     appendEffectWord(EFFECT_ADDRESS(drawTextureQuad<BlendOne>)); \
     appendEffectFloat(center.z); \
@@ -62,7 +63,7 @@ void drawFirefly(void *task)
             apiTransform4(&center, &center, &view);
             if (rejectEffect(screen, center))
                 continue;
-            SUBMIT_FIREFLY();
+            SUBMIT_FIREFLY(screen);
         }
     }
 }
@@ -98,10 +99,9 @@ void renderFireflyGlow(FireflyGlow *glow, int screen)
     apiTransform4(&center, &center, &view);
     if (rejectEffect(screen, center))
         return;
-    SUBMIT_FIREFLY();
+    SUBMIT_FIREFLY(screen);
 }
 
-#undef SUBMIT_FIREFLY
 
 void drawFireflyGlow(void *task)
 {
@@ -115,3 +115,47 @@ void drawFireflyGlow(void *task)
             renderFireflyGlow(glow, screen);
     }
 }
+void drawGroupFirefly(void *data)
+{
+    GroupFirefly *bug = (GroupFirefly *)data;
+    FireflyGroup *cloud = bug->group;
+    ApiMatrix world, view;
+    ApiVector4 center;
+    TexturedPoint v[4];
+    if (!bug->phase)
+        return;
+    v[0].z = v[1].z = v[2].z = v[3].z = 0;
+    center = ApiVector4(0, 0, 0, 1);
+    effectView(0, &view);
+    apiInverse(&world, 0, &view);
+    world.rows[3].x = FLOAT_COMPONENT(bug->position.x);
+    world.rows[3].y = -bug->position.y;
+    world.rows[3].z = FLOAT_COMPONENT(bug->position.z);
+    world.rows[3].w = 1;
+    v[0].x = -8;
+    v[0].y = -8;
+    v[1].x = 8;
+    v[1].y = -8;
+    v[2].x = -8;
+    v[2].y = 8;
+    v[3].x = 8;
+    v[3].y = 8;
+    v[0].u = v[2].u = 128.5f / 256;
+    v[1].u = v[3].u = 255.5f / 256;
+    v[0].v = v[1].v = 128.5f / 256;
+    v[2].v = v[3].v = 255.5f / 256;
+    if (cloud->color < 0)
+        v[0].color = ((unsigned)bug->brightness * 2 << 24) | 0x324b9b;
+    else if (cloud->color > 0)
+        v[0].color = ((unsigned)bug->brightness * 2 << 24) | 0x9b4b64;
+    else
+        v[0].color = ((unsigned)bug->brightness * 2 << 24) | 0x9b9b32;
+    v[1].color = v[2].color = v[3].color = v[0].color;
+    apiTransform4(&center, &center, &world);
+    apiTransform4(&center, &center, &view);
+    if (rejectEffect(0, center))
+        return;
+    SUBMIT_FIREFLY(0);
+}
+
+#undef SUBMIT_FIREFLY

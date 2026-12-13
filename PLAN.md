@@ -899,3 +899,10 @@ effects attached to actors and placed by stage startup.
 checks 660,026 code/table bytes, 221,044 data bytes, 23,328,296 BSS bytes
 and 632 bytes of exception code and metadata. Follow the separate
 stage 30 FF2_M particle manager and its five phases.
+
+## Stage 30 firefly groups
+
+1,836 reviewed game functions and 51 generated entries match. The build
+checks 664,609 code/table bytes, 221,926 data bytes, 23,328,296 BSS bytes
+and 632 bytes of exception code and metadata. Follow the model-based
+breath and bubble effects from the enemy startup calls.
