@@ -2,6 +2,7 @@
 #include "explosion.h"
 #include "enemy_aura.h"
 #include "model_draw.h"
+#include "model_motion.h"
 #include "replay_effects.h"
 #include "stage_props.h"
 #include "appear.h"
@@ -233,7 +234,6 @@ static void checkAppearances()
 }
 
 static int bursts;
-static ModelLighting *auraModel;
 static Vec4 *explosion;
 
 void createFireBurst(Vec4 *p)
@@ -243,12 +243,6 @@ void createFireBurst(Vec4 *p)
 }
 
 void startExplosion(Vec4 *position) { explosion = position; }
-void createSkullAura(ModelLighting *model, float *health)
-{
-    assert(health == &playerActors[0]->health);
-    auraModel = model;
-}
-
 static void checkCircle()
 {
     stageLayout = 0;
@@ -294,14 +288,21 @@ static void checkMirror()
     Vec4 center = {50, -40, 200, 1};
     triggerCutEffect(&actor, &center, 0, 0);
     assert(explosion != &center && explosion == &cutExplosionPosition && explosion->x == 50);
+    static JointPose poses[34];
+    Actor *savedPlayer = playerActors[0];
+    playerActors[0] = &actor;
+    actor.lighting.joints = poses;
+    actor.lighting.viewDetail[0] = 1;
     actor.lighting.position = center;
     actor.lighting.submittedFrame = renderFrame;
     missionFlags = 1;
     firstProjection.rows[2].z = 0.001f;
     triggerCutEffect(&actor, &center, 0, 1);
-    auto *mirror = static_cast<MirrorEffect *>(taskHead->next);
+    auto *aura = static_cast<SkullAura *>(taskHead->next);
+    auto *mirror = static_cast<MirrorEffect *>(aura->next);
     assert(mirror->update == updateMirrorEffect && actor.lighting.lightScale.w == 32);
-    assert(auraModel == &actor.lighting);
+    assert(aura->update == updateSkullAura && aura->model == &actor.lighting);
+    assert(aura->health == &playerActors[0]->health);
     for (int j = 0; j < 60; ++j) {
         assert(mirror->height[j] == (j % 30) * -5);
         assert(mirror->position[j].y == center.y + mirror->height[j]);
@@ -326,6 +327,7 @@ static void checkMirror()
     tick();
     tick();
     assert(taskCount == 2 && !effectCount[0]);
+    playerActors[0] = savedPlayer;
     missionFlags = 0;
 }
 

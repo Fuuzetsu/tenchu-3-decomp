@@ -100,7 +100,7 @@ Task *createAura(ModelLighting *, float *, unsigned tint) { color = tint; ++aura
 Task *createAuraBreath(ModelLighting *, float *, unsigned tint) { assert(tint == color); ++auraBreaths; return nullptr; }
 Task *createSecondAura(ModelLighting *, float *) { return nullptr; }
 void createHeadEffect(ModelLighting *, float *) {}
-void createSkullAura(ModelLighting *, float *) {}
+Task *createSkullAura(ModelLighting *, float *) { return nullptr; }
 FlyEffect *createFly(ModelLighting *) { ++flies; return nullptr; }
 
 static void checkLayers()

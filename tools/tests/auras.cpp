@@ -102,6 +102,7 @@ static void auraBreath()
 }
 
 static void primaryAura();
+static void skullAura();
 
 void checkAuras()
 {
@@ -118,6 +119,7 @@ void checkAuras()
     secondAura();
     auraBreath();
     primaryAura();
+    skullAura();
 }
 
 static void auraTick(unsigned first, unsigned second, int alternate = 0)
@@ -204,4 +206,55 @@ static void primaryAura()
         assert(breath->color == colors[i] && aura->color == colors[i]);
         cleanup();
     }
+}
+
+static void skullAura()
+{
+    auto *model = &actor.lighting;
+    model->viewDetail[0] = 1;
+    model->viewDetail[1] = 3;
+    gameFlags = SplitScreen;
+    auto *aura = static_cast<SkullAura *>(createSkullAura(model, &actor.health));
+    assert(aura && aura->group == 3 && !aura->ready);
+    auraTick(0, 0, 1);
+    auraTick(0, 0);
+    assert(aura->ready);
+    for (int joint = 0; joint < 11; ++joint) {
+        assert(aura->center[joint].x == skullJoints[joint] && aura->center[joint].y == -5);
+        for (int i = 0; i < 4; ++i) {
+            assert(aura->life[joint][i] == 16 && aura->size[joint][i] == 23);
+            assert(aura->position[joint][i].z == 200 && aura->velocity[joint][i].y == -4.5f);
+        }
+    }
+    auraTick(44, 11, 1);
+    auto *p = packet(0, 0);
+    assert(p[1].bits == EFFECT_ADDRESS(drawCaptureQuad));
+    assert(p[21].scalar == -23 && !p[22].scalar && p[24].bits == 0x80ffffff);
+    assert(!p[27].scalar && p[28].scalar == -23 && p[34].scalar == 23 && p[39].scalar == 23);
+    model->viewDetail[0] = 2;
+    joints[20].world.rows[3].x = 30;
+    auraTick(22, 11);
+    assert(aura->life[0][0] == 15 && aura->position[0][0].x == 20);
+    assert(aura->position[0][0].y == -9.45f);
+    for (int cycle = 0; cycle < 3; ++cycle) {
+        for (int life = 23; life >= 15; --life) {
+            auraTick(22, 11);
+            assert(aura->life[0][0] == life && aura->position[0][0].x == 30);
+        }
+    }
+    actor.health = 0;
+    auraTick(0, 0);
+    assert(aura->life[0][0] == 15);
+    ++model->submittedFrame;
+    actor.health = 80;
+    auraTick(0, 0);
+    model->viewDetail[0] = 0;
+    auraTick(44, 11);
+    assert(aura->life[0][0] == 23);
+    model->submittedFrame = renderFrame;
+    aura->stop = 1;
+    auraTick(0, 0);
+    auraTick(0, 0);
+    assert(taskCount == 2);
+    gameFlags = 0;
 }

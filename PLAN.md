@@ -1102,3 +1102,10 @@ gap between the matched gauge fragments and skill demonstration.
 checks 939,285 code/table bytes, 224,506 data bytes, 23,383,339 BSS bytes
 and 632 bytes of exception code and metadata. Trace the skull effect
 and the other cutscene tasks between the cues and explosion effects.
+
+## Skull aura and capture detail
+
+2,277 reviewed game functions and 51 generated entries match. The build
+checks 943,325 code/table bytes, 224,535 data bytes, 23,383,339 BSS bytes
+and 632 bytes of exception code and metadata. Follow the HeadA layers
+and their Sphe2 child through the enemy effect dispatch.

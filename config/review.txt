@@ -293,6 +293,7 @@
 00172260 00172320 reviewed Mission effect startup, fixed flames and moon rendering
 00172370 00172370 reviewed Mission cutscene effects
 001725d0 001725d0 reviewed Ground probes and death marks
+00176d40 001774f0 reviewed Skull aura and capture detail
 00177d40 00177d40 reviewed Starting an enemy task
 00180150 00184680 reviewed Live and recorded explosions
 00184ac0 00186580 reviewed Smoke ball and fuse tracking

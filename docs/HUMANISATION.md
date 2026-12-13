@@ -3668,3 +3668,21 @@ all 31 stage numbers and checks the draw queue through a full cycle
 at each of 37 scores. It also covers fade, mission and suspension
 gates, alternate draws and shutdown. The tests pass with address
 and undefined-behavior sanitizers.
+
+## Skull aura and capture detail
+
+Model 44 and the TRmir cutscene use skAura. The mirror binds the
+cutscene model and the first player's health independently. Each of
+11 joints supplies four capture diamonds. The first update samples
+the pose and seeds the array without drawing. Later updates replace
+lifetimes below 16 with 16 through 31 before moving the particles.
+The joint displacement path accepts lifetimes 49 through 238. Neither
+seed path reaches it, and sampling copies the current center to the
+previous center before stepping.
+
+A zero detail byte on the first view bypasses both the health and
+frame tests. Each viewport chooses four, two or one particles per
+joint. The projection, texture jitter and clipping code is shared
+with mirrors, torches and Aura2. Tests run the mirror with its real
+child, check three respawn cycles, verify the two view counts and
+inspect the captured quad. Address and undefined-behavior checks pass.

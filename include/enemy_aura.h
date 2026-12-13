@@ -108,4 +108,22 @@ void renderAuraBurst(Aura *emitter, AuraBurst *burst);
 void createPurpleAura(ModelLighting *model, float *health);
 void createGreenAura(ModelLighting *model, float *health);
 void createBlueAura(ModelLighting *model, float *health);
-void createSkullAura(ModelLighting *model, float *health);
+
+struct SkullAura : Task {
+    ModelLighting *model;
+    float *health;
+    Vec4 center[11], previous[11];
+    Vec4 position[11][4], velocity[11][4];
+    float size[11][4];
+    unsigned char life[11][4];
+    short ready, stop;
+};
+
+extern short skullJoints[11];
+Task *createSkullAura(ModelLighting *model, float *health);
+void updateSkullAura(void *task);
+void sampleSkullJoint(SkullAura *aura, int joint);
+void seedSkullParticle(SkullAura *aura, int i, int joint, int respawn);
+void stepSkullParticle(SkullAura *aura, int i, int joint);
+void drawSkullAura(void *task);
+void renderSkullAura(SkullAura *aura, int viewIndex);
