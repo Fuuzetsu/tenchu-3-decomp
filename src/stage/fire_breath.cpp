@@ -74,65 +74,19 @@ void stopFireBreath(FireBreath *flame)
         flame->life = 40;
 }
 
-void stepFireBreath(FireBreath *flame)
+void stepFireBreath(FireBreath *mist)
 {
-    Vec4 delta;
+    Vec4 axis;
     int j;
-    if (!flame->life) {
-        fireBreaths->active[flame->slot] = 0;
+    if (!mist->life) {
+        fireBreaths->active[mist->slot] = 0;
         return;
     }
-    for (j = 0; j < 60; ++j) {
-        switch (flame->phase[j]) {
-        case 0:
-            jointPosition(&flame->origin, flame->model, 10);
-            delta.x = -sine(flame->model->rotation.y) * 8;
-            delta.y = 0;
-            delta.z = -cosine(flame->model->rotation.y) * 8;
-            delta.w = 0;
-            addVector(&flame->position[j], &flame->origin, &delta);
-            flame->velocity[j].x = -0.5f + randomUnit();
-            flame->velocity[j].y = -0.7f + randomUnit();
-            flame->velocity[j].z = -0.5f + randomUnit();
-            flame->velocity[j].w = 0;
-            scaleXYZ(&flame->velocity[j], &flame->velocity[j], 2);
-            addVector(&flame->velocity[j], &flame->velocity[j], &delta);
-            flame->angle[j] = (-0.5f + randomUnit()) * 6.2831855f;
-            flame->spin[j] = (-0.5f + randomUnit()) * 0.05f;
-            flame->timer[j] = randomBelow(40);
-            flame->size[j] = randomUnit() * 5 + 2;
-            flame->tile[j] = randomBelow(4);
-            if (j < 30)
-                flame->alpha[j] = (unsigned char)(120 - (40 - flame->timer[j]) * 2);
-            else
-                flame->alpha[j] = (unsigned char)(60 - (40 - flame->timer[j]));
-            ++flame->phase[j];
-            break;
-        case 1:
-            flame->velocity[j].y -= 0.05f;
-            addVector(&flame->position[j], &flame->position[j], &flame->velocity[j]);
-            flame->angle[j] = wrapAngle(flame->angle[j] + flame->spin[j]);
-            if (flame->timer[j])
-                --flame->timer[j];
-            flame->size[j] += 2;
-            if (!(flame->timer[j] % 5))
-                ++flame->tile[j];
-            if (flame->tile[j] > 3)
-                flame->tile[j] = 0;
-            if (j < 30 && flame->alpha[j] >= 2)
-                flame->alpha[j] -= 2;
-            else if (flame->alpha[j] >= 1)
-                flame->alpha[j] -= 1;
-            if (flame->life < 40 && flame->alpha[j] >= 1)
-                flame->alpha[j] -= 1;
-            if (!flame->timer[j] && flame->life > 40)
-                flame->phase[j] = 0;
-            break;
-        }
-    }
-    drawFireBreath(flame);
-    if (flame->life)
-        --flame->life;
+    enum { Lifetime = 40, Spread = 2, Growth = 2 };
+#include "breath_particles.inl"
+    drawFireBreath(mist);
+    if (mist->life)
+        --mist->life;
 }
 
 void drawFireBreath(FireBreath *flame)

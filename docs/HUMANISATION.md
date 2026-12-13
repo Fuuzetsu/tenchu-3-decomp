@@ -5749,3 +5749,29 @@ The failed allocation path writes ID 255 through the null task.
 Tests cover all modes, the 199 commands per view for the ring,
 the order of both camera passes, replay, arc widths and opacity,
 sphere collapse and the separate fade on landing.
+
+## Poison cloud and TeIce
+
+Poizon starts at joint 10 with sixty rotating particles and
+records the requested duration in word three of replay 91.
+It shares the fire breath update loop but uses a 60-tick tail,
+a spread of three and four units of growth per update. Both
+views get their own queue. All three atlas rows use additive
+blending, including the two with identical colors.
+
+TeIce initializes legacy model 67 and follows its live source.
+A break leaves four more model draws, while thirty mist sprites
+and sixteen chips finish their timers. The chip layer still rolls
+a tile even though its renderer uses fixed coordinates. TICru
+scatters twenty spinning triangles. The first vertex has half
+the alpha of the others. Phase 100 runs one more particle update,
+then phase 101 releases the model. The allocation failure path
+retains the write of ID 255 through the null pointer.
+
+The sender records 92, 93 and 94 for creation, movement and
+shattering. The receiver in playRecordedEffect only updates
+positions for 92 and 93 and has no case for 94. A client task
+that does exist sees an expired timer before copying its current
+source, so the fragments use the preceding position. Tests check
+that order, host recording, opacity, both views, deferred model
+release and the independent task lifetimes.

@@ -183,6 +183,7 @@ case "${1:-}" in
         tools/tests/bo_blood.cpp src/stage/{bo_blood,bo_draw,bo_ground}.cpp \
         tools/tests/gatotu.cpp src/stage/{gatotu,gatotu_layers,gatotu_draw}.cpp \
         tools/tests/ofuda.cpp src/stage/{ofuda_flight,ofuda_flight_draw,ofuda_ring,ofuda_sphere,ofuda_sphere_draw}.cpp \
+        tools/tests/ice.cpp src/stage/{poison_effect,ice_effect,ice_particles,ice_fragments}.cpp \
         src/stage/{mc_gun,mc_particles,mc_draw}.cpp \
         src/stage/{cut_orb,cut_orb_draw}.cpp \
         src/stage/{enchant_burst,enchant_draw,enchant_motion,enchantment}.cpp \

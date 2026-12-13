@@ -449,6 +449,7 @@ void checkKimTo();
 void checkBoBlood();
 void checkGatotu();
 void checkOfuda();
+void checkIce();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -487,6 +488,7 @@ int main()
     checkBoBlood();
     checkGatotu();
     checkOfuda();
+    checkIce();
     checkCutParticles();
     checkRibbons();
 }

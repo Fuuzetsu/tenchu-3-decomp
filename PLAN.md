@@ -1632,3 +1632,9 @@ The totals are 3,407 reviewed and 51 generated functions.
 Twenty-one functions match for three flight modes, replay events
 83 through 86, the five orbiting sheets and the sphere. The
 totals are 3,428 reviewed and 51 generated functions.
+
+## Poison cloud and TeIce
+
+Nineteen functions match, including the shared particle motion
+with fire breath and the TeIce fragment renderer. The totals are
+3,447 reviewed and 51 generated functions.
