@@ -5928,3 +5928,26 @@ outside a radius of 240. It honors both the stage 9 ground-mark
 exception and mission bit 2. Tests cover region overlap, the
 rectangle, wind, packed point counts, the flash, the two draw
 gates, drift beyond the radius and stage end.
+
+## Steam vents, lava spray, smoke and doors
+
+The stage 7 timers each pick a single site after a 50-tick
+delay. The next delay is random even if the site lies outside
+the strict 2000-unit camera radius. The sixteen channels blow
+wide steam upward. The seventeen pipes emit narrower puffs
+downward. Both clouds drift with the wind and stop replacing
+spent particles in the last 60 ticks. The ten lava vents share
+that cutoff and split their spray between two blend modes.
+
+The background smoke freezes below target Y -1250. At eye Z
+-2700 the second origin takes over, but the renderer still
+draws all eligible slots. Above that threshold only the last
+two of each four draw. Smoke and the ten horizontal door
+decals use view zero even in split screen. Doors draw their
+additive layer first, then a shifted subtractive layer. Any
+visible corner admits the whole quad. Depth comes from the
+fourth corner regardless of its visibility.
+
+Tests exercise the vent radius, drift, replacement cutoff,
+tile changes, split views, both camera thresholds, area
+activity, the two passes, partial clipping and stage end.

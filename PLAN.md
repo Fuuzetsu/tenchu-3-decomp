@@ -1674,3 +1674,8 @@ now match. The totals are 3,572 reviewed and 51 generated functions.
 
 Twenty functions and the ten snow regions match. The totals
 are 3,592 reviewed and 51 generated functions.
+
+## Steam vents, lava spray, smoke and doors
+
+Twenty-four functions and 53 fixed positions match. The totals
+are 3,616 reviewed and 51 generated functions.

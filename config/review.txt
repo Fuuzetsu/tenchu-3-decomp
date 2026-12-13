@@ -313,6 +313,7 @@
 0010e640 0010e730 reviewed Legacy joints, stage effects and cloth wind
 0010f6c0 0010fb80 reviewed Ground dust, sparks and recorded effects
 001185b0 00118a70 reviewed Ground dust, sparks and recorded effects
+00119050 0011b860 reviewed Steam vents, lava spray, smoke and doors
 0011f740 00121500 reviewed LifeC and Mystic particles
 00121a70 00123850 reviewed Hya sprays and stage 5 appearances
 00123de0 001250e0 reviewed Ground circle and mirror capture
