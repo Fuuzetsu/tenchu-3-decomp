@@ -31,12 +31,19 @@ struct WorldItem : CollisionBody {
     union { short flashTime, actionTime; };
     float heading;
     union {
-        struct { short unknown2C8, ringIndex; };
+        struct {
+            short unknown2C8;
+            union { short ringIndex; unsigned short contents; };
+        };
         int actionState;
         CollisionBody *hitBody;
         float scatterAngle;
     };
-    union { struct CompoundBody *compound; short alternateRingIndex, variant; };
+    union {
+        struct CompoundBody *compound;
+        short alternateRingIndex, variant;
+        unsigned short quantity;
+    };
     int settledCount;
     short part, scatterMode;
     unsigned char unknown2D8[0xc];

@@ -212,6 +212,7 @@
 000a6ec0 000a6ec0 reviewed Enemy updates and frame playback
 000acde0 000acde0 reviewed Model lighting queries
 000ace40 000ace40 reviewed Enemy updates and frame playback
+000b5e00 000b5e00 reviewed Item placement, collection and contact rules
 000b6a10 000b6a10 reviewed Stealth attack classification and rewards
 000b7500 000b76c0 reviewed Stage lifecycle and event state
 000b7790 000b7790 reviewed Mission events, scene files and captions
@@ -360,6 +361,7 @@
 001eae10 001eae10 reviewed Enemy updates and frame playback
 001eae90 001eae90 reviewed World item lifetime, enemy attention and visibility
 001eb430 001eb5e0 reviewed Enemy sight and target selection
+001eb880 001eb880 reviewed Item placement, collection and contact rules
 001eb940 001eb940 reviewed Actor voices, frame effects and snow
 001ebe50 001ebe50 reviewed Fire breath and moving contacts
 001ebed0 001ec070 reviewed Shared alert and defeat controller
@@ -416,8 +418,10 @@
 002060e0 002060e0 reviewed Enemy updates and frame playback
 002066d0 002066d0 reviewed Stealth attack classification and rewards
 00206f80 00206f80 reviewed Enemy updates and frame playback
+002070f0 002070f0 reviewed Item placement, collection and contact rules
 00208d90 00208f30 reviewed Item arcs, flash visibility and actor hit attribution
 0020b730 0020b730 reviewed Item arcs, flash visibility and actor hit attribution
+0020b840 0020bb20 reviewed Item placement, collection and contact rules
 0020bf50 0020bf50 reviewed Enemy updates and frame playback
 0020bf80 0020bf80 reviewed Actor status and positioning
 0020bfa0 0020c480 reviewed Actor animation blending and shared motion
@@ -713,6 +717,7 @@
 00263c90 00263c90 reviewed Item aiming, surface contacts and terrain sweeps
 00264190 00264190 reviewed Stealth attack classification and rewards
 00264b40 00264b40 reviewed Enemy updates and frame playback
+00267b70 00267b70 reviewed Item placement, collection and contact rules
 0026d110 0026d110 reviewed Joint kill selection and sight lines
 00272410 00272410 reviewed Enemy updates and frame playback
 00273250 00273980 reviewed World item pool, timers and shadows
@@ -734,8 +739,14 @@
 0027bac0 0027bac0 reviewed Camera setup
 0027bb30 0027bb30 reviewed Screen effects and stage setup
 0027bb40 0027bb40 reviewed Held items, airborne actions and timed effects
+0027bc10 0027be50 reviewed Item placement, collection and contact rules
 0027bf00 0027bf00 reviewed Held items, airborne actions and timed effects
+0027bf70 0027bf70 reviewed Item placement, collection and contact rules
+0027c420 0027c420 reviewed Item placement, collection and contact rules
+0027ccb0 0027ccb0 reviewed Item placement, collection and contact rules
+0027d250 0027d250 reviewed Item placement, collection and contact rules
 0027d7c0 0027d800 reviewed Item definitions, spawn modes and pinwheel attachments
+0027d840 0027d970 reviewed Item placement, collection and contact rules
 002813c0 002816a0 reviewed Held items, airborne actions and timed effects
 002822e0 002822e0 reviewed Held items, airborne actions and timed effects
 00282480 00283520 reviewed Item arcs, flash visibility and actor hit attribution
@@ -752,6 +763,7 @@
 00286db0 00288af0 reviewed Held items, airborne actions and timed effects
 00288c00 00288c00 reviewed Starting an enemy task
 00288c70 00288c70 reviewed Enemy placement and patrol commands
+0028a0e0 0028a0e0 reviewed Item placement, collection and contact rules
 0028ad80 0028b3c0 reviewed Item definitions, spawn modes and pinwheel attachments
 0028bf70 0028c010 reviewed Bait, dog whistle and caltrop groups
 0028d080 0028d080 reviewed Camera playback

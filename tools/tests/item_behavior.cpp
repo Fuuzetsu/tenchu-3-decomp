@@ -329,6 +329,7 @@ static void checkPinwheelTriggering()
 
 #include "item_bombs.cpp"
 #include "item_scatter.cpp"
+#include "item_placement.cpp"
 
 static void checkBehavior()
 {
@@ -345,6 +346,9 @@ static void checkBehavior()
     checkBait();
     checkWhistle();
     checkCaltrops();
+    checkTerrainContact();
+    checkPlacements();
+    checkPickups();
     assert(!actorBodyCount);
     finish();
 }

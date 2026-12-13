@@ -27,6 +27,7 @@ static int online, host, layout, lastSound, roll, sounds;
 static Actor actor;
 static Vec4 triangle[3];
 static bool traceHit;
+static CollisionResult placementFloor;
 static float floorHeight;
 
 int onlineSessionActive() { return online; }
@@ -52,6 +53,11 @@ int terrainTriangle(const Vec4 *, Vec4 *a, Vec4 *b, Vec4 *c)
 int traceBodyFiltered(CollisionBody *, const Vec4 *step, CollisionResult *hit,
                       unsigned mask, unsigned flags, int strict)
 {
+    if (mask == 0x60000) {
+        assert(!step->x && step->y == 1000 && !step->z && !step->w && !flags && !strict);
+        *hit = placementFloor;
+        return hit->count;
+    }
     assert(!step->x && step->y == 300 && !step->z && !step->w);
     assert(mask == 0x20000 && !flags && !strict);
     if (traceHit) {

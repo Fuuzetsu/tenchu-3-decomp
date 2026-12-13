@@ -31,3 +31,5 @@ enum TerrainEdge {
 };
 
 int terrainEdges(const Vec4 *point, Vec4 *crossing, Vec4 *normal, int axes);
+
+float terrainContactHeight(const Vec4 *point, Vec4 *normal, int *steep, unsigned char *material);

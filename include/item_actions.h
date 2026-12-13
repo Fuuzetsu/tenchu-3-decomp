@@ -139,3 +139,16 @@ struct CaltropGroup : CompoundBody {
 
 CaltropGroup *createCaltropGroup(Actor *owner, ModelLighting *model, int mode);
 void updateCaltropGroup(void *data);
+
+int itemPlacementBlocked(WorldItem *item, const Vec4 *step);
+int findPlacementFloor(WorldItem *item, const Vec4 *position, float *height);
+float itemBlastDamage(const Vec4 *position, float bodyRadius, const CollisionBody *source);
+int tryPlaceItem(WorldItem *item);
+void alertOnPickup(Actor *actor);
+void collectWorldItem(Actor *actor, WorldItem *item);
+int classifyItemContact(Actor *actor, CollisionBody *body);
+int canEatBait(Actor *actor);
+int selectBundleItem(Actor *actor, WorldItem *item);
+int pickupRestriction(int character);
+int canPickUpItem(Actor *actor, WorldItem *item);
+void reserveEquipment(WorldItem *item, Actor *actor);

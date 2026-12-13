@@ -31,7 +31,13 @@ struct Loadout {
     int unknown08, unknown0c;
     int equipped;
     int (*stageAction)(int item);
-    ItemSlot slots[MaxCarriedTypes + 1];
+    union {
+        ItemSlot slots[MaxCarriedTypes + 1];
+        struct {
+            ItemSlot carried[MaxCarriedTypes];
+            short pickupTimer, pickupStatus;
+        };
+    };
 };
 
 struct ItemList {

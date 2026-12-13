@@ -3966,3 +3966,34 @@ The scheduler tests run all four part indices in six release modes,
 online and offline groups through removal, a full pool, successful
 and failed summons, early landings and both rate paths for bait.
 The tests pass address and undefined-behavior checks.
+
+## Item placement, collection and contact rules
+
+Placement starts 100 units above the owner and checks horizontal
+clearance 20 units past the intended position. A downward sweep can
+land on a collision face or a higher terrain surface. The map helper
+selects the corner plane from the height differences and clamps the
+projection to the four corner heights. Its steep flag and normal are
+separate outputs. On missing cells it returns 1.0 and leaves the
+normal alone.
+
+The shared callbacks separate failed placement, waiting for refund
+and activating the ground handler. The trap refund tests an integer
+against 14.4 at 50 Hz, so that branch never succeeds. At 60 Hz the
+old counter must equal 12. Colored rice skips the draw while placing
+and starts a normal pickup after success.
+
+The active contact path reserves the item for the actor animation.
+A second actor cannot claim a reserved item. Equipment, bait and
+money use distinct rules. The last four bytes of the bag double as
+pickup timer and status. The alternative bundle search is present
+but bypassed by a constant condition. The first code can still
+change from 5 to 6 for character 2 outside split screen. Collection
+checks addItem against -1 even though a full stack or bag returns
+zero. A listed pickup can therefore leave the bag unchanged.
+
+The item fixture tests terrain interpolation, steep corner selection,
+face flags, height limits, all five placement codes, refund timing,
+the 114 character indices, all 60 item codes for the alert response,
+two-player contention, bundle counts and the money cap. It passes
+address and undefined-behavior checks.

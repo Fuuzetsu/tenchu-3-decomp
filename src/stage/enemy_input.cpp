@@ -1,8 +1,6 @@
 #include "enemy.h"
 #include "screen.h"
 
-int checkItemContact(Actor *actor);
-
 int checkActorItem(Actor *actor)
 {
     int result = 0;

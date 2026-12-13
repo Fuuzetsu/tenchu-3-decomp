@@ -94,7 +94,7 @@ void updateEnemy(void *task)
         actor->lastAttacker = 0;
         actor->sharedAnimations = 0;
         actor->partner = 0;
-        actor->unknown324 = 0;
+        actor->interactionItem = 0;
         actor->unknown380 = 0;
         actor->unknown588 = 0;
         actor->unknown58c = -1;

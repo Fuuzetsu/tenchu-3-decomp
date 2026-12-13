@@ -87,6 +87,7 @@ void rememberEnemyTarget(Actor *actor);
 int checkStageResponse(Actor *actor);
 int checkActorDamage(Actor *actor);
 int checkActorEffect(Actor *actor);
+int checkItemContact(Actor *actor);
 int checkActorItem(Actor *actor);
 int inEffectAction(Actor *actor);
 void readActorInput(Actor *actor, int player);

@@ -90,7 +90,8 @@ struct Actor : CollisionBody {
     ActorAction behavior;
     int animation;
     unsigned flags, stateFlags;
-    int unknown324, action, previousAction;
+    struct WorldItem *interactionItem;
+    int action, previousAction;
     ActorType *type;
     ActorAnimation *sharedAnimations;
     unsigned buttons, recentButtons, pressedButtons, unknown344;
@@ -107,7 +108,8 @@ struct Actor : CollisionBody {
     unsigned char surface, unknown391;
     unsigned char statusFlags;
     unsigned char playerIndex;
-    int animationEndFrame, effectState;
+    int animationEndFrame;
+    union { int effectState; Actor *baitOwner; };
     unsigned char unknown39c[8], unknown3a4, stageResponse, unknown3a6[2];
     struct Camera **cameraSlot;
     float unknown3ac, unknown3b0;

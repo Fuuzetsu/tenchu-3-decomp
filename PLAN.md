@@ -1179,3 +1179,10 @@ the remaining item callbacks and actor contact rules.
 checks 1,024,128 code/table bytes, 226,110 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Continue with the
 ground placement traces and shared item collection paths.
+
+## Item placement, collection and contact rules
+
+2,480 reviewed functions and 51 generated entries match. The build
+checks 1,030,157 code/table bytes, 226,122 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Recover the
+remaining ground actions and the effects they schedule.
