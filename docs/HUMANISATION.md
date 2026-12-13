@@ -5978,3 +5978,26 @@ Tests cover delayed visibility, the odd vertical cutoff,
 ripple creation, material and area checks, both radii, pulse
 timing, depth reuse, falling and splash lifetimes, the wind
 coordinates, texture switch and cleanup.
+
+## Wind presets, cherry petals and maple leaves
+
+The wind dispatcher sets the horizontal and vertical limits and
+the reroll period. It starts extra tasks on stages 3, 4, 6 and 7.
+Only layout zero adds the two portals on stages 4 and 17.
+
+Cherry measures horizontal distance before moving. The airborne
+opacity formula clamps to 64 over the ordinary distance range,
+then adds 55. A petal at that exact value makes a ripple on
+contact with the pond. It rests at Y -1020 and fades by one per
+tick. Leaving either permitted volume can force a new position.
+The extra 500-unit cutoff applies only in the positive X direction.
+
+Maple moves a leaf immediately after placing it. The six closed
+boxes control drawing. A separate 700-unit radius controls fading.
+The other stage 6 effect, WWind, shares the stage 4 wind motion.
+All ten sources move off screen. Drawing tests the first particle
+in each group for area activity, then draws the active slots.
+
+Tests exercise both layouts, the wind settings and portal calls,
+the pond edges, single ripple, maple boxes, immediate motion, color
+pairs, fade and recycling, offscreen wind and the redraw path.

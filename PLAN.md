@@ -1685,3 +1685,9 @@ are 3,616 reviewed and 51 generated functions.
 Twenty-two functions, 78 sites, column heights and wind
 parameters match. The totals are 3,638 reviewed and 51
 generated functions.
+
+## Wind presets, cherry petals and maple leaves
+
+Fourteen functions, both leaf shapes, the cherry texture columns,
+six maple regions and ten wind sources match. The totals are
+3,652 reviewed and 51 generated functions.

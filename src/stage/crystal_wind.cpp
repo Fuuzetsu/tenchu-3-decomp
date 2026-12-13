@@ -43,27 +43,12 @@ void updateCrystalWind(void *data)
         if (!positionIsActive(&crystalWindSites[j]))
             continue;
         for (i = 0; i < 16; ++i) {
-            switch (current->phase[j][i]) {
-            case 0:
-                copyVector(&current->position[j][i], &crystalWindSites[j]);
-                if (!crystalWindMotion[j].x)
-                    current->position[j][i].x += (randomUnit() + -0.5f) * crystalWindWidth[j];
-                if (!crystalWindMotion[j].z)
-                    current->position[j][i].z += (randomUnit() + -0.5f) * crystalWindWidth[j];
-                current->position[j][i].y += (randomUnit() + -0.5f) * crystalWindHeight[j];
-                current->size[j][i] = randomUnit() * 40 + 100;
-                current->tile[j][i] = (short)randomBelow(4);
-                current->timer[j][i] = (short)randomBelow(30);
-                current->alpha[j][i] = 32;
-                ++current->phase[j][i];
-                break;
-            case 1:
-                addVector(&current->position[j][i], &current->position[j][i], &crystalWindMotion[j]);
-                if (current->timer[j][i])
-                    --current->timer[j][i];
-                else
-                    current->phase[j][i] = 0;
-            }
+#define SITES crystalWindSites
+#define MOTION crystalWindMotion
+#define HEIGHTS crystalWindHeight
+#define WIDTHS crystalWindWidth
+#define WIND_TILES
+#include "wind_particles.inl"
         }
     }
     drawCrystalWind(data);

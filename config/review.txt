@@ -310,8 +310,11 @@
 000fb2f0 000fc490 reviewed Thunder and lightning
 00101f00 00101f00 library D3DX four-vector scale inline
 00103680 00103680 reviewed Stage cut commands and particle tasks
+0010e3d0 0010e3d0 reviewed Wind presets, cherry petals and maple leaves
 0010e640 0010e730 reviewed Legacy joints, stage effects and cloth wind
+0010e9b0 0010f1b0 reviewed Wind presets, cherry petals and maple leaves
 0010f6c0 0010fb80 reviewed Ground dust, sparks and recorded effects
+00117090 00118020 reviewed Wind presets, cherry petals and maple leaves
 001185b0 00118a70 reviewed Ground dust, sparks and recorded effects
 00119050 0011b860 reviewed Steam vents, lava spray, smoke and doors
 0011bd70 0011f0f0 reviewed Stage 4 drips, glints, water columns and wind
