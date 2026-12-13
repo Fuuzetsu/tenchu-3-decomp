@@ -217,6 +217,7 @@
 000b7970 000b79e0 reviewed Stage lifecycle and event state
 000b7a50 000b8530 reviewed Mission events, scene files and captions
 000b8610 000b99d0 reviewed Scene playback and sound banks
+000bc560 000bc560 reviewed Ground circle and mirror capture
 000bd170 000bd4f0 reviewed Stage lifecycle and event state
 000bd580 000bd580 reviewed Flame tasks, event lights and heat shimmer
 000bec40 000bec40 reviewed Scene playback and sound banks
@@ -254,6 +255,7 @@
 001185b0 00118a70 reviewed Ground dust, sparks and recorded effects
 0011f740 00121500 reviewed LifeC and Mystic particles
 00121a70 00123850 reviewed Hya sprays and stage 5 appearances
+00123de0 001250e0 reviewed Ground circle and mirror capture
 0012ec40 0012ec40 reviewed Joint bleeding and cut timing
 00143ae0 00143ae0 reviewed Actor animation blending and shared motion
 00159290 00159290 reviewed Falling paper charm and surface alignment

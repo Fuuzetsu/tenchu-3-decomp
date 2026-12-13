@@ -108,3 +108,4 @@ void renderAuraBurst(Aura *emitter, AuraBurst *burst);
 void createPurpleAura(ModelLighting *model, float *health);
 void createGreenAura(ModelLighting *model, float *health);
 void createBlueAura(ModelLighting *model, float *health);
+void createSkullAura(ModelLighting *model, float *health);

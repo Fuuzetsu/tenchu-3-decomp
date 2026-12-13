@@ -3484,3 +3484,25 @@ regional suppression for the Hya pair. For all six appearances they
 check the two circuits of the ring, the slot positions, initial alpha,
 the 30-frame ramp and the transition from twelve to 132 draws. Both
 timeout and an earlier cut change retire all tasks.
+
+## Ground circle and mirror capture
+
+GCircle is restricted to layout one. In stage 7 it waits for event
+three before either update or redraw. It builds sixteen separate wall
+quads from a rim sampled with a half-speed timer. Each quad is culled
+using the average of its four vertices. Stage 8's separate scatter
+helper requests three fire bursts, jittering a fresh copy of the
+position on every iteration.
+
+TRmir keeps two particles per height for thirty levels of the model.
+Motion continues between model submissions. Rendering requires a
+submission in the current frame and uses sixty square samples of the
+first view. The capture arithmetic is shared with the torch and Aura2
+paths. The companion skull aura follows the supplied model but reads
+player zero's health. The three-way cut action also copies a position
+into persistent storage for a delayed explosion or starts a joint spray.
+
+Tests check rim continuity and the countdown, hold the stage 7 gate,
+move a model between submissions, and verify the mirror capture
+corners, UV orientation, companion binding and hidden-model removal.
+The delayed task and companion are recorded at their call boundaries.

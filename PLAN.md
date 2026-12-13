@@ -1046,3 +1046,10 @@ effects and the six appearances requested from mission cuts.
 checks 846,452 code/table bytes, 224,100 data bytes, 23,383,323 BSS bytes
 and 632 bytes of exception code and metadata. Continue with the GCircle
 and TRmir tasks and stage 8 fire burst scatter.
+
+## Ground circle and mirror capture
+
+2,149 reviewed game functions and 51 generated entries match. The build
+checks 851,473 code/table bytes, 224,122 data bytes, 23,383,339 BSS bytes
+and 632 bytes of exception code and metadata. Follow the live and
+recorded constructors for the nine explosion layers.

@@ -8,10 +8,10 @@ void drawAuraHeat(SecondAura *emitter, AuraHeat *effect, int joint)
     renderAuraHeat(emitter, effect, joint);
 }
 
-#define AURA_HEAT
+#define FULL_CAPTURE
 void renderAuraHeat(SecondAura *emitter, AuraHeat *effect, int joint)
 #include "capture_diamond.inl"
-#undef AURA_HEAT
+#undef FULL_CAPTURE
 
 void drawAuraSmoke(void *task)
 {

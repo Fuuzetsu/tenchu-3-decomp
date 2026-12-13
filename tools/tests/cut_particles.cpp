@@ -1,3 +1,8 @@
+#include "cut_circle.h"
+#include "enemy_aura.h"
+#include "model_draw.h"
+#include "replay_effects.h"
+#include "stage_props.h"
 #include "appear.h"
 #include "effect_render.h"
 #include "life_effects.h"
@@ -226,9 +231,108 @@ static void checkAppearances()
     assert(!effectCount[0] && taskCount == 2);
 }
 
+static int bursts;
+static ModelLighting *auraModel;
+static Vec4 *explosion;
+
+void createFireBurst(Vec4 *p)
+{
+    assert(p->x == 5285 && p->y == -2900 && p->z == -13700);
+    ++bursts;
+}
+
+void startExplosion(Vec4 *position) { explosion = position; }
+void createSkullAura(ModelLighting *model, float *health)
+{
+    assert(health == &playerActors[0]->health);
+    auraModel = model;
+}
+
+static void checkCircle()
+{
+    stageLayout = 0;
+    assert(!startGroundCircle() && taskCount == 2);
+    stageLayout = 1;
+    currentStage = 7;
+    stageEventIndex = 2;
+    auto *circle = static_cast<GroundCircle *>(startGroundCircle());
+    assert(circle && circle->radius == 250 && circle->wallHeight == 100);
+    tick();
+    tick(1);
+    assert(!effectCount[0] && !circle->rim.phase);
+    stageEventIndex = 3;
+    tick();
+    assert(effectCount[0] == 16 && circle->rim.phase && !circle->rim.timer);
+    for (int i = 0; i < 16; ++i) {
+        auto *p = packet(i, drawTextureQuad<BlendOne>);
+        auto *next = packet((i + 1) % 16, drawTextureQuad<BlendOne>);
+        assert(p[3].bits == 2 && p[25].bits == 0x50404060 && p[37].bits == 0x404060);
+        assert(p[28].scalar == next[22].scalar && p[30].scalar == next[24].scalar);
+        assert(p[41].scalar == next[35].scalar && p[35].scalar == -circle->rim.height[i]);
+    }
+    tick();
+    assert(circle->rim.timer == 120);
+    tick(1);
+    assert(circle->rim.timer == 120);
+    for (int i = 0; i < 120; ++i)
+        tick();
+    assert(!circle->rim.timer);
+    stageSignals = EndStage;
+    tick();
+    tick();
+    assert(taskCount == 2);
+    stageSignals = 0;
+    Vec4 center = {5285, -2900, -13700, 1};
+    scatterFireBursts(&center);
+    assert(bursts == 3);
+}
+
+static void checkMirror()
+{
+    static Actor actor;
+    Vec4 center = {50, -40, 200, 1};
+    triggerCutEffect(&actor, &center, 0, 0);
+    assert(explosion != &center && explosion == &cutExplosionPosition && explosion->x == 50);
+    actor.lighting.position = center;
+    actor.lighting.submittedFrame = renderFrame;
+    missionFlags = 1;
+    firstProjection.rows[2].z = 0.001f;
+    triggerCutEffect(&actor, &center, 0, 1);
+    auto *mirror = static_cast<MirrorEffect *>(taskHead->next);
+    assert(mirror->update == updateMirrorEffect && actor.lighting.lightScale.w == 32);
+    assert(auraModel == &actor.lighting);
+    for (int j = 0; j < 60; ++j) {
+        assert(mirror->height[j] == (j % 30) * -5);
+        assert(mirror->position[j].y == center.y + mirror->height[j]);
+        assert(mirror->position[j].z == center.z + 50);
+    }
+    tick();
+    assert(effectCount[0] == 60);
+    auto *p = EFFECT_WORDS(0);
+    assert(p[0].bits == 45 && p[1].bits == EFFECT_ADDRESS(drawCaptureQuad));
+    assert(p[21].scalar == -8 && p[22].scalar == -8 && p[24].bits == 0x80ffffff);
+    assert(p[27].scalar == 8 && p[28].scalar == -8 && p[33].scalar == -8 && p[34].scalar == 8);
+    assert(p[25].scalar < p[31].scalar && p[26].scalar > p[38].scalar);
+    actor.lighting.position.x = 80;
+    mirror->spin[0] = 1.5707963f;
+    ++renderFrame;
+    tick();
+    assert(!effectCount[0] && absoluteValue(mirror->position[0].x - 130) < 0.001f);
+    actor.lighting.submittedFrame = renderFrame;
+    tick(1);
+    assert(effectCount[0] == 60 && absoluteValue(mirror->position[0].x - 130) < 0.001f);
+    actor.lighting.renderFlags = 0x400;
+    tick();
+    tick();
+    assert(taskCount == 2 && !effectCount[0]);
+    missionFlags = 0;
+}
+
 void checkCutParticles()
 {
     checkLifeEffects();
     checkHyaEffects();
     checkAppearances();
+    checkCircle();
+    checkMirror();
 }
