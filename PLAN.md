@@ -1500,3 +1500,8 @@ The totals are 3,029 reviewed and 51 generated functions.
 Thirteen functions match for player, enemy and model damage selection,
 including short recoil and guard timing. The totals are 3,042 reviewed
 and 51 generated functions.
+
+## Actor damage dispatcher
+
+The 4,504-byte checkActorDamage matches with its switch table.
+The totals are 3,043 reviewed and 51 generated functions.

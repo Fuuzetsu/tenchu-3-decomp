@@ -494,6 +494,7 @@
 00207170 00208c40 reviewed Model-specific damage reactions
 00208d90 00208f30 reviewed Item arcs, flash visibility and actor hit attribution
 00209190 00209310 reviewed Item and hazard hit dispatch
+0020a450 0020a450 reviewed Actor damage dispatcher
 0020b5f0 0020b5f0 reviewed Guard impact, breaks and parries
 0020b730 0020b730 reviewed Item arcs, flash visibility and actor hit attribution
 0020b840 0020bb20 reviewed Item placement, collection and contact rules

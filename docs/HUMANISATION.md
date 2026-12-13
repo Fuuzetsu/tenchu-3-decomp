@@ -5281,3 +5281,19 @@ stage 5 the paired attack only proceeds inside an open rectangle.
 The fixture checks each edge and its adjacent interior point,
 the sight test, lethal threshold, prone hits, and the dispatch
 of all exceptional model slots.
+
+## Actor damage dispatcher
+
+The top-level check filters contacts by action, grace time, contact
+type and attacker serial. It handles stage 9 deflections, special item
+responses, equipment modifiers and guard reactions before selecting
+model-specific damage. The result can start an action, install another
+actor's paired animation callbacks, or only display health and effects.
+A handled action returns 2. The defeat case stores bit 8 of the attack
+flags in an eight-bit field, so the stored value is always zero.
+
+The contact fixture runs the recovered selectors together. It exercises
+new and repeated serials, the fourth flinch, all three equipment
+modifiers, defeat truncation, guard breaks, parries, stage 9, paired
+actions, puppet suppression, breath and trap hits. Fixed damage and
+effect recorders isolate dispatch from scoring and rendering.
