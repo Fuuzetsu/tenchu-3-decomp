@@ -32,7 +32,6 @@ void startStageAmbience() { ++ambience; }
 void createStage3Lamps() {}
 void createStage3Splash() { ++splash; }
 void createStage3Npc() {}
-void createMoths() {}
 void createSlidingScreen(const Vec4 *point, int offset)
 {
     assert(point->y == -490 && offset > 320000);
@@ -40,8 +39,6 @@ void createSlidingScreen(const Vec4 *point, int offset)
 }
 void createTransom(const Vec4 *point) { assert(point->x == 15256 && screens == 7); }
 void createStage3Dust() {}
-void createFireflies() {}
-void createBats() {}
 void createStage4Locks() {}
 void createStage4Splash() { ++splash; }
 void createStage4Bodies() {}

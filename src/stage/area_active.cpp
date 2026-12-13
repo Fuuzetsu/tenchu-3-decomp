@@ -222,7 +222,7 @@ signed char areaIsActive(const Vec4 *position, int *layer)
 }
 #undef PLAYER
 
-signed char positionIsActive(const Vec4 *position)
+unsigned char positionIsActive(const Vec4 *position)
 {
     return areaIsActive(position, 0);
 }

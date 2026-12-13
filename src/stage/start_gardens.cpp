@@ -2,6 +2,7 @@
 #include "area_loading.h"
 #include "cut_effects.h"
 #include "fixed_flames.h"
+#include "flying_effects.h"
 #include "linkage.h"
 #include "mission_event.h"
 #include "model_rain.h"
@@ -32,8 +33,6 @@ DATA_SECTION TreePlacement stage5Trees[] = {
     {99, {5493, -1200, -6219, 1}, 0}
 };
 
-void createFireflies();
-void createBats();
 void createStage4Locks();
 void createStage4Splash();
 void createStage4Bodies();

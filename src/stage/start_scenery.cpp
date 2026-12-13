@@ -1,6 +1,7 @@
 #include "camera_data.h"
 #include "cut_effects.h"
 #include "fixed_flames.h"
+#include "flying_effects.h"
 #include "legacy_files.h"
 #include "linkage.h"
 #include "mission_event.h"
@@ -33,7 +34,6 @@ void createStage3Lamps();
 void createStage3Splash();
 void createStage3Props();
 void createStage3Npc();
-void createMoths();
 void createSlidingScreen(const Vec4 *position, int offset);
 void createTransom(const Vec4 *position);
 void createStage3Dust();

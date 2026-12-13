@@ -221,6 +221,8 @@
 000cd540 000cd540 reviewed Stage rain and weather regions
 000d2820 000d2820 reviewed Matrices and projection
 000e3740 000e3740 library D3DX four-vector scalar division inline
+000f2840 000f4870 reviewed Flies, moths, fireflies, bats and mosquitoes
+000f5e60 000f6ff0 reviewed Flies, moths, fireflies, bats and mosquitoes
 000fb2f0 000fc490 reviewed Thunder and lightning
 0010e640 0010e730 reviewed Legacy joints, stage effects and cloth wind
 00143ae0 00143ae0 reviewed Actor animation blending and shared motion

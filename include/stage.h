@@ -208,7 +208,7 @@ signed char stageArea(const Vec4 *position, signed char map);
 extern unsigned char loadedAreas[8];
 extern unsigned activeAreaMask;
 signed char areaIsActive(const Vec4 *position, int *layer);
-signed char positionIsActive(const Vec4 *position);
+unsigned char positionIsActive(const Vec4 *position);
 signed char stage6Area(const Vec4 *position);
 signed char stage7Floor(const Vec4 *position);
 signed char stage7Area(const Vec4 *position, int *layer);

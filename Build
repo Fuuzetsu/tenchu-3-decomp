@@ -83,6 +83,7 @@ case "${1:-}" in
         tools/tests/sky.cpp src/stage/{sky,sky_color,sky_grid,sky_points,sky_tables}.cpp src/draw/color.cpp \
         tools/tests/sky_render.cpp src/stage/{landscape,sky_draw,sky_stars}.cpp src/camera/anchors.cpp \
         tools/tests/model_rain.cpp src/stage/{model_rain,model_rain_draw}.cpp src/model/step.cpp \
+        tools/tests/flying.cpp src/stage/{actor_status,fireflies,fly,flying_groups,flying_motion,flying_wings,mosquito}.cpp \
         src/stage/{lightning,rain,rain_draw,rain_particles,rain_splash,thunder,weather_region}.cpp src/math/truncate.cpp \
         tools/tests/{area_lights,scenery,stage_effects}.cpp src/stage/{area_lights,area_moon,control,cut_tasks,event_lights,flame_*}.cpp \
         src/stage/{fixed_flames,fixed_scenes,fixed_start,light_tables,moon,start_missions,start_scene,visible_flames}.cpp \

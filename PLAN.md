@@ -892,3 +892,10 @@ task attached to enemy models and scenery.
 checks 645,812 code/table bytes, 220,264 data bytes, 23,328,296 BSS bytes
 and 632 bytes of exception code and metadata. Trace the airborne
 effects attached to actors and placed by stage startup.
+
+## Flies, moths, fireflies, bats and mosquitoes
+
+1,829 reviewed game functions and 51 generated entries match. The build
+checks 660,026 code/table bytes, 221,044 data bytes, 23,328,296 BSS bytes
+and 632 bytes of exception code and metadata. Follow the separate
+stage 30 FF2_M particle manager and its five phases.

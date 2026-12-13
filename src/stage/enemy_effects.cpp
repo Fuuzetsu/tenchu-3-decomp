@@ -1,4 +1,5 @@
 #include "enemy.h"
+#include "flying_effects.h"
 #include "model_rain.h"
 #include "screen.h"
 #include "stage_resources.h"
@@ -15,7 +16,6 @@ void createAuraBreath(ModelLighting *model, float *health, unsigned color);
 void createSecondAura(ModelLighting *model, float *health);
 void createHeadEffect(ModelLighting *model, float *health);
 void createSkullAura(ModelLighting *model, float *health);
-void createFly(ModelLighting *model);
 
 void createPurpleAura(ModelLighting *model, float *health)
 {

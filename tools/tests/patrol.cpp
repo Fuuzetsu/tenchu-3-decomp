@@ -3,6 +3,7 @@
 #include "body_list.h"
 #include "doors.h"
 #include "enemy.h"
+#include "flying_effects.h"
 #include "model_draw.h"
 #include "model.h"
 #include "results.h"
@@ -99,7 +100,7 @@ void createAuraBreath(ModelLighting *, float *, unsigned tint) { assert(tint == 
 void createSecondAura(ModelLighting *, float *) {}
 void createHeadEffect(ModelLighting *, float *) {}
 void createSkullAura(ModelLighting *, float *) {}
-void createFly(ModelLighting *) { ++flies; }
+FlyEffect *createFly(ModelLighting *) { ++flies; return nullptr; }
 
 static void checkLayers()
 {

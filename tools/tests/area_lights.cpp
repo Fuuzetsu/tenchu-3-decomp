@@ -12,12 +12,16 @@
 #include "stage_moon.h"
 #include <algorithm>
 #include <cassert>
+#include <cmath>
 #include <vector>
 
 ApiVector3 *apiNormalize3(ApiVector3 *out, const ApiVector3 *in)
 {
-    assert(!in->x && !in->y && in->z > 0);
-    *out = ApiVector3(0, 0, 1);
+    float length = std::sqrt(in->x*in->x + in->y*in->y + in->z*in->z);
+    if (length == 0)
+        *out = ApiVector3(0, 0, 0);
+    else
+        *out = ApiVector3(in->x/length, in->y/length, in->z/length);
     return out;
 }
 

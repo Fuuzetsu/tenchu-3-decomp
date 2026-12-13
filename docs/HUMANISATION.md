@@ -2954,3 +2954,26 @@ synthetic world matrices. The stage startup tests check both
 27-drop tree allocations, their source models and cleanup. The
 standalone task test covers the five-drop request, visibility,
 stage restrictions, the small-count fallback and both stop paths.
+
+## Flies, moths, fireflies, bats and mosquitoes
+
+A Fly task follows joint 20 in steps of five and alternates two
+frames. Its constructor returns the task pointer, though the enemy
+effect caller discards it. Moths, bats, mosquitoes and fireflies
+have fixed centers. Their shared motion update uses the unsigned
+byte result of positionIsActive. An active player state bit within
+120 units of the elevated test point starts a 110-tick scatter.
+The extra radius grows for ten ticks, then contracts. Bats and
+mosquitoes apply the distance cutoff a second time to the orbit.
+
+The moth and bat draw paths change the wing pose every three ticks,
+perturb each corner independently per view and use different UVs.
+Mosquitoes draw as single points. The firefly alpha wraps in eight
+bits over 11 frames. Each placement group also creates one larger
+glow with a different UV orientation.
+
+Tests count 18 moths, 22 bats, nine mosquitoes and three fireflies
+per group at the four stage 4 sites and the two sites shared by
+stages 12 and 22. They exercise both views, the full scatter cycle,
+a moving joint, the 2,000-unit boundary and scheduler cleanup. The
+host supplies active-area answers and deterministic random samples.

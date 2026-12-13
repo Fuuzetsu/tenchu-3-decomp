@@ -19,10 +19,9 @@
 
 unsigned short stageLayout, stageView, cameraZone, gameMode;
 short eventCut, eventFrame, currentStage;
-signed char stageEventIndex;
 int stageActive, moonDraws;
 Mission *mission;
-unsigned controlLocks, missionFlags, activeAreaMask;
+unsigned missionFlags, activeAreaMask;
 ProjectionSettings viewports[3];
 int events;
 static int bosses, sprites;

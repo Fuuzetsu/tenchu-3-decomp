@@ -431,6 +431,7 @@ void checkStageLights();
 void checkSky();
 void checkSkyDraws();
 void checkModelRain();
+void checkFlying();
 void checkStageEffects();
 
 int main()
@@ -450,4 +451,5 @@ int main()
     weatherRegions();
     rain();
     checkModelRain();
+    checkFlying();
 }
