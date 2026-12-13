@@ -1,13 +1,4 @@
-#include "cut_effects.h"
-#include "game_state.h"
-#include "mission_event.h"
-#include "stage.h"
-#include "stage_props.h"
-
-#define SAVE_CUT(effect) \
-    effect->event = stageEventIndex; \
-    effect->cut = eventCut; \
-    effect->frame = eventFrame
+#include "cut_cues.h"
 
 #define START_CUTS(stage, callback, label) \
     void startStage##stage##Cuts() \

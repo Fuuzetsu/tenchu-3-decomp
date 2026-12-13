@@ -262,17 +262,29 @@
 0016b650 0016d430 reviewed Second aura, capture shimmer and colored breath
 0016d9b0 0016e4f0 reviewed Poem reveal and fade
 0016e820 0016e820 reviewed Mission effect startup, fixed flames and moon rendering
+0016e870 0016e870 reviewed Mission cutscene effects
 0016f020 0016f020 reviewed Mission effect startup, fixed flames and moon rendering
+0016f070 0016f070 reviewed Mission cutscene effects
 0016f540 0016f590 reviewed Mission effect startup, fixed flames and moon rendering
+0016f5e0 0016f5e0 reviewed Mission cutscene effects
 0016fc80 0016fc80 reviewed Mission effect startup, fixed flames and moon rendering
+0016fcd0 0016fcd0 reviewed Mission cutscene effects
 001702c0 001702c0 reviewed Mission effect startup, fixed flames and moon rendering
+00170310 00170310 reviewed Mission cutscene effects
 00170450 00170450 reviewed Mission effect startup, fixed flames and moon rendering
+001704a0 001704a0 reviewed Mission cutscene effects
 00170730 00170730 reviewed Mission effect startup, fixed flames and moon rendering
+00170780 00170780 reviewed Mission cutscene effects
 00170ce0 00170ce0 reviewed Mission effect startup, fixed flames and moon rendering
+00170d30 00170d30 reviewed Mission cutscene effects
 00170fb0 00170fb0 reviewed Mission effect startup, fixed flames and moon rendering
+00171000 00171000 reviewed Mission cutscene effects
 00171ea0 00171ea0 reviewed Mission effect startup, fixed flames and moon rendering
+00171ef0 00171ef0 reviewed Mission cutscene effects
 00172160 00172160 reviewed Mission effect startup, fixed flames and moon rendering
+001721b0 001721b0 reviewed Mission cutscene effects
 00172260 00172320 reviewed Mission effect startup, fixed flames and moon rendering
+00172370 00172370 reviewed Mission cutscene effects
 001725d0 001725d0 reviewed Ground probes and death marks
 00177d40 00177d40 reviewed Starting an enemy task
 0018be40 0018be40 reviewed Lighting geometry

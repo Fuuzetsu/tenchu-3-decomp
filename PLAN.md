@@ -1025,3 +1025,10 @@ and its frame event into the remaining cut-specific effects.
 checks 814,078 code/table bytes, 223,336 data bytes, 23,383,319 BSS bytes
 and 632 bytes of exception code and metadata. Next trace the actions
 triggered by the per-stage cutscene callbacks.
+
+## Mission cutscene effects
+
+2,098 reviewed game functions and 51 generated entries match. The build
+checks 828,566 code/table bytes, 223,944 data bytes, 23,383,323 BSS bytes
+and 632 bytes of exception code and metadata. Follow LifeC and Mystic
+from the cut callbacks into particle updates and rendering.

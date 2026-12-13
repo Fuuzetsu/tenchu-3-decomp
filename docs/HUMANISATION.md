@@ -3415,3 +3415,27 @@ fixed. The task draws the last transparent frame before removing itself.
 The host test follows all 320 updates, checking strip order, coverage,
 texture coordinates and alpha. It also redraws partway through a reveal
 without advancing time and interrupts a second task at stage end.
+
+## Mission cutscene effects
+
+Each of the twelve callbacks acts on its saved event, cut and frame,
+then samples the current time even when the mission playback bit is
+clear. Stage 0 starts the same five death effects 158 frames earlier in
+Japanese. Stage 4 assumes the portal exists in the opening and restores
+visibility from the previous event number outside playback. Stage 6 sets
+the hide flag on the first model 18. Stage 7 schedules bursts at cut 2
+and six LifeC tasks seven cuts later. Only the last LifeC handle survives
+for later mode changes. Stage 30 retains that handle even at teardown.
+
+The first stage 9 layout selects the ending with progress byte zero.
+Both branches use the same seven positions, offset by one cut. The
+final Mystic position also differs. The other layout reads byte two.
+Stage 16 calls a return-zero routine twice at frame ten and once at
+thirty. Its body folds with several unrelated routines. The name given
+here describes the call site, as the intended visual effect is unknown.
+
+The cut tests sample the callbacks through the real scheduler, recording
+requests at the effect boundary. They cover all six language settings,
+the two waterfall initializations, portal visibility, burst extents,
+the last-handle rule, the four ending branches and stage cleanup. The
+individual particle systems are separate from these timing checks.

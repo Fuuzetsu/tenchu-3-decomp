@@ -45,6 +45,9 @@ case "${1:-}" in
         src/system/{block_pool,game_state,task}.cpp src/stage/{active,actor_fall,area,area_layers,control,enemy_layer}.cpp \
         src/stage/{event_gates,fall_zones,init_stage,map_select,prop_task}.cpp -o .build/test-stage_callbacks
     .build/test-stage_callbacks
+    "${host[@]}" tools/tests/cuts.cpp src/system/{block_pool,task}.cpp \
+        src/stage/{cut_tasks,cut_bursts,cut_endings,cut_life,cut_portal}.cpp -o .build/test-cuts
+    .build/test-cuts
     "${host[@]}" -fno-strict-aliasing tools/tests/area_update.cpp src/math/{angles,copy,distance,orientation,products,truncate,vector}.cpp \
         src/stage/{active,actor_status,area,area_active,area_layers,bonus_areas,bounds,control,event_transition,extra_areas}.cpp \
         src/stage/{box_queries,early_areas,enemy_roster,event_state,garden_areas,init_stage,late_areas,rain,stage0_areas,stage3_areas,stage6_areas,stage7_areas}.cpp \
