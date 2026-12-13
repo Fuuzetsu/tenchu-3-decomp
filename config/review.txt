@@ -1087,6 +1087,7 @@
 002e5950 002ecaf0 reviewed River grids, mist and splash sites
 002ed3f0 002edf00 reviewed Water pillar, joint spray and river flash
 002ee600 002ee9e0 reviewed Breath, water regions and foot splashes
+002eef60 002f13c0 reviewed Stage splash pools, bursts and layer selection
 002f1410 002f1410 reviewed Enemy updates and frame playback
 002f1450 002f1450 reviewed Revival, placement searches and the complete item dispatcher
 002f1490 002f1ef0 reviewed Attachment contact bounds and remote draws

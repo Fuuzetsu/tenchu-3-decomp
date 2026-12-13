@@ -9,6 +9,7 @@
 #include "model_draw.h"
 #include "model_motion.h"
 #include "stage.h"
+#include "stage_splash.h"
 #include "stage_control.h"
 #include "stage_scenery.h"
 #include "stage_transition.h"
@@ -34,7 +35,6 @@ DATA_SECTION TreePlacement stage5Trees[] = {
 };
 
 void createStage4Locks();
-void createStage4Splash();
 void createStage4Bodies();
 void createStage5Npc();
 

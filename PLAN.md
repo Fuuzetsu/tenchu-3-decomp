@@ -1714,3 +1714,8 @@ remaining 2,491 entries still need classification or recovery.
 Twenty-eight functions match from 0x2e5950 through 0x2ed3e0.
 The totals are 3,763 reviewed and 51 generated functions.
 The disc tests passed at 3c79cdb with the known exceptions.
+
+## Stage splash pools, bursts and layer selection
+
+Twenty-two functions match from 0x2eef60 through 0x2f1401.
+The totals are 3,785 reviewed and 51 generated functions.

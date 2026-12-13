@@ -1,4 +1,9 @@
 #include "effect_render.h"
+#include "block_pool.h"
+#include "screen.h"
+#include "stage_layers.h"
+#include "stage_splash.h"
+#include "tracked_effects.h"
 #include "stage3_dust.h"
 #include "stage17_effects.h"
 #include "view.h"
@@ -111,6 +116,8 @@ static void checkStage17()
     visible = beams = false;
 }
 
+static void checkSplashes();
+
 void checkSceneryParticles()
 {
     auto savedView = firstViewMatrix, savedProjection = firstProjection;
@@ -121,7 +128,135 @@ void checkSceneryParticles()
     firstProjection.rows[0].x = firstProjection.rows[1].y = firstProjection.rows[2].z = 0.00004f;
     checkDust();
     checkStage17();
+    checkSplashes();
     firstViewMatrix = savedView;
     firstProjection = savedProjection;
     effectRoll = savedRoll;
+}
+
+static int allocations()
+{
+    int n = 0;
+    for (auto &entry : resourceEntries)
+        n += entry.handle != nullptr;
+    return n;
+}
+
+static void finishSplashes(int before)
+{
+    visible = false;
+    stageSignals = EndStage;
+    tick(1);
+    tick();
+    stageSignals = 0;
+    assert(taskCount == 2 && allocations() == before);
+}
+
+static void checkStageLayers()
+{
+    auto stage = currentStage;
+    currentStage = 5;
+    stageLayerState.offset[0] = stageLayerState.offset[1] = 1;
+    stageLayerState.phase[0] = stageLayerState.phase[1] = 3;
+    resetStageLayers();
+    assert(stageLayerState.preset == 29 && !stageLayerState.explicitPreset);
+    assert(!stageLayerState.offset[0] && !stageLayerState.phase[1]);
+    currentStage = 6;
+    resetStageLayers();
+    assert(stageLayerState.preset == 30);
+    currentStage = 7;
+    resetStageLayers();
+    assert(stageLayerState.preset == 6);
+    selectStageLayers(28);
+    assert(stageLayerState.explicitPreset && stageLayerState.preset == 28);
+    assert(!stageLayerState.offset[1] && !stageLayerState.phase[0]);
+    currentStage = stage;
+}
+
+static void checkSplashes()
+{
+    auto flags = gameFlags;
+    auto view = effectViewIndex;
+    auto camera = primaryCamera;
+    Camera local = {};
+    primaryCamera = &local;
+    gameFlags = 0;
+    firstViewMatrix.rows[3].z = 23000;
+    firstProjection.rows[0].x = firstProjection.rows[1].y = firstProjection.rows[2].z = 0.00003f;
+    int before = allocations();
+    createStage0Splash();
+    auto *group = (Stage0Splash *)taskHead->next;
+    assert(allocations() == before + 6);
+    tick();
+    assert(queries == 10 && !group->pools[0][0].delay);
+    visible = true;
+    for (int i = 0; i < 16; ++i)
+        tick();
+    assert(!effectCount[0] && group->pools[0][0].delay == 16);
+    tick();
+    assert(effectCount[0] == 34 && queries == 10);
+    auto &first = group->pools[0][0];
+    assert(first.life[0] == 59 && first.tile[0] == 2 && first.position[0].x < 900);
+    assert(packet(0)[25].bits == 0x09101010 && packet(0)[26].scalar == 64.5f / 256);
+    assert(packet(0)[22].scalar == -31 && packet(10)[22].scalar == -41.5f);
+    for (int i = 0; i < 7; ++i)
+        tick();
+    assert(packet(0)[25].bits == 0x4e101010 && first.life[0] == 52);
+    gameFlags = SplitScreen;
+    tick(1);
+    assert(first.life[0] == 52 && queries == 5 && effectCount[0] == 68 && effectViewIndex == 1);
+    gameFlags = 0;
+    finishSplashes(before);
+
+    createStage1Splash();
+    createStage3Splash();
+    visible = true;
+    for (int i = 0; i < 17; ++i)
+        tick();
+    assert(effectCount[0] == 20 && queries == 4);
+    finishSplashes(before);
+
+    createStage4Splash();
+    auto *pool = (Stage4Splash *)taskHead->next;
+    assert(allocations() == before + 3);
+    local.eye.x = 2701;
+    tick();
+    assert(!effectCount[0] && !pool->pool[0].delay);
+    local.eye.x = 2702;
+    tick();
+    auto &burst = pool->bursts[0];
+    assert(effectCount[0] == 24 && burst.life == 239 && burst.surfaceLife[0] == -1);
+    assert(burst.position[0].x == 11668 && burst.velocity[0].y == -20);
+    assert(packet(0)[22].scalar == -50 && packet(0)[25].bits == 0x80202020);
+    tick();
+    assert(effectCount[0] == 48 && burst.surfaceLife[0] == 120 && burst.size[0] == 53);
+    assert(packet(1)[25].bits == 0x78202020 && packet(1)[23].scalar == 3260);
+    // The next vertical face retains the previous surface's Z coordinates.
+    assert(packet(2)[24].scalar == -53);
+    local.eye.x = 10314;
+    tick();
+    assert(!effectCount[0] && pool->pool[0].delay == 2);
+    local.eye.x = 5000;
+    local.eye.z = -7258;
+    tick();
+    local.eye.z = 5000;
+    tick();
+    assert(!effectCount[0] && burst.life == 238);
+    visible = true;
+    local.eye.z = 4999;
+    for (auto &site : pool->bursts)
+        site.life = 1;
+    pool->pool[0].delay = pool->stream[0].delay = 16;
+    tick();
+    assert(!pool->pool[0].velocity[0].z && pool->pool[0].life[0] == 39);
+    assert(pool->stream[0].life[0] == 59 && !burst.life);
+    gameFlags = SplitScreen;
+    resetEffectQueue();
+    runTasks(0);
+    assert(effectCount[0] == 28 && effectCount[1] == 24 && burst.life == 239);
+    finishSplashes(before);
+    gameFlags = flags;
+    effectViewIndex = view;
+    primaryCamera = camera;
+    checkStageLayers();
 }

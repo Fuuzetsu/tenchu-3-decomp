@@ -6121,3 +6121,35 @@ Tests exercise the stage creator and check all eight sites,
 the 361, 207, 45 and 14 grid points, staggered rows, texture
 wrap, fades, layers, clipping, scene suppression, split screen
 and end of stage cleanup.
+
+## Stage splash pools, bursts and layer selection
+
+Stages 0, 1, 3 and 4 share 12 presets and 76 splash sites.
+Stage 0 starts five separately allocated groups. Each group
+queries its first site's area before moving and again before
+drawing. A site with direction zero stays still. Other sites use
+one of eight compass directions. Spawning moves a new ripple
+and decrements its timer immediately. Alpha rises for the first
+eight ticks in steps calculated by integer division. Both
+split-screen passes of these ripples use the first view.
+
+Stage 4 gates the larger pool and its bursts on the camera
+rectangle. Edges are excluded. Three groups of eight drops
+select one position per group from 12 choices. The surface
+timer starts at -1 and becomes 120 on contact. The renderer
+emits both layers at the same depth. It sets Z to zero only
+before the loops, so the next vertical face can inherit Z from
+the previous horizontal face. This pass uses distinct views.
+
+The two following routines select a preset and clear two
+float offsets and two bytes. Stage startup reads the signed
+index map and the Tesshu scene explicitly selects 28. No Xbox
+reader for the nearby colors and rates has been identified.
+The names of the table fields and the association of the three
+extra color pairs with indices 28 through 30 remain tentative.
+
+The scheduler tests check the five area queries, inactive
+groups, spawn timing, alpha, view selection, corner reuse,
+camera boundaries, automatic and explicit preset selection,
+and release of every pool. The stage startup tests now use
+the recovered splash tasks.

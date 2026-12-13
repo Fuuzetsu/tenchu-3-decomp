@@ -10,6 +10,7 @@
 #include "model_rain.h"
 #include "screen.h"
 #include "stage.h"
+#include "stage_splash.h"
 #include "stage_control.h"
 #include "stage_scenery.h"
 #include "stage_transition.h"
@@ -20,17 +21,14 @@ extern int events;
 extern unsigned stageBlockCount;
 extern void *stageBlocks[16];
 unsigned short stageEventFlags;
-static int rain, splash, ambience, screens, files, boss, largeGear;
+static int rain, ambience, screens, files, boss, largeGear;
 static int background, closed, submitted, models, draws, advanced;
 static unsigned char objects[0x110000];
 
-void createStage0Splash() { ++splash; }
-void createStage1Splash() { ++splash; }
 void createStage0Boss() { ++boss; }
 void createStage1Door() {}
 void startStageAmbience() { ++ambience; }
 void createStage3Lamps() {}
-void createStage3Splash() { ++splash; }
 void createStage3Npc() {}
 void createSlidingScreen(const Vec4 *point, int offset)
 {
@@ -39,7 +37,6 @@ void createSlidingScreen(const Vec4 *point, int offset)
 }
 void createTransom(const Vec4 *point) { assert(point->x == 15256 && screens == 7); }
 void createStage4Locks() {}
-void createStage4Splash() { ++splash; }
 void createStage4Bodies() {}
 void createStage5Npc() {}
 void createStage6Lamps() {}
@@ -163,7 +160,7 @@ void checkScenery()
         for (stageLayout = 0; stageLayout < 3; ++stageLayout) {
             int ticks = slot == 1 ? 4 : slot == 3 || slot == 6 || slot == 7 ? 1 : 6;
             stageLoadStep = stageEventFlags = stageEventIndex = missionFlags = 0;
-            events = rain = splash = ambience = screens = files = boss = largeGear = 0;
+            events = rain = ambience = screens = files = boss = largeGear = 0;
             background = closed = submitted = draws = advanced = 0;
             stageBlockCount = slot == 6 ? 2 : slot == 4 || slot == 5 ? 0 : 1;
             activeAreaMask = ~0u;
@@ -173,6 +170,11 @@ void checkScenery()
             }
             assert(events == 1 && stageBlockCount == (unsigned)background);
             stageActive = 1;
+            int splash = 0;
+            for (auto *job = taskHead; job; job = job->next)
+                if (job->update == updateStage0Splash || job->update == updateStage1Splash ||
+                    job->update == updateStage3Splash || job->update == updateStage4Splash)
+                    ++splash;
             switch (slot) {
             case 0: case 16: case 28:
                 assert(ambience == (slot != 0 || stageLayout != 0));

@@ -84,6 +84,14 @@ The optional PS2 comparison at SLUS_203.97 VA 0x2bed80 corroborates the
 The Xbox function at 0x2b1700 has an extra test on the halfword at offset
 24. No PS2 code or data enters the build.
 
+The 28 paired layer records and three additional color pairs at
+Xbox VA 0x4fb1a8 match 696 bytes at file offset 0x353c60 in
+SLUS_203.97. The PS2 file has eight padding bytes before the
+32-byte map at offset 0x353f20. The Xbox map follows immediately
+at VA 0x4fb460. Both the map and the records are checked against
+the Xbox executable. The comparison supports the boundaries and
+does not establish the purpose of unused entries.
+
 The [PS2 manual](https://www.videogamemanual.com/PS2/Tenchu-%20Wrath%20of%20Heaven%20%28USA%29.pdf#page=13)
 and [Xbox preview](https://www.worthplaying.com/article/2004/2/19/previews/15348-xbox-preview-tenchu-return-from-darkness/)
 provided terminology for interpreting results. The Xbox instructions determine

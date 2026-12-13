@@ -3,13 +3,12 @@
 #include "mission_event.h"
 #include "player_camera.h"
 #include "stage.h"
+#include "stage_splash.h"
 #include "stage_control.h"
 #include "stage_lights.h"
 #include "stage_scenery.h"
 
 extern Vec4 stage0Ambient3, stage1Ambient3;
-void createStage0Splash();
-void createStage1Splash();
 void createStage0Boss();
 void createStage1Door();
 
