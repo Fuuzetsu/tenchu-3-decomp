@@ -442,6 +442,7 @@ void checkCutCommands();
 void checkCutDebris();
 void checkEndingEffects();
 void checkSceneryParticles();
+void checkStage9Boss();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -473,6 +474,7 @@ int main()
     checkCutDebris();
     checkEndingEffects();
     checkSceneryParticles();
+    checkStage9Boss();
     checkCutParticles();
     checkRibbons();
 }

@@ -5564,3 +5564,27 @@ group. Each beam has four tapered faces, clipped at the four
 corners and sorted using the last corner. Tests include both
 rotation directions, the alternate draw pass, all 97 submissions,
 inactive areas and releasing the block allocations on shutdown.
+
+## Stage 9 boss effects
+
+St09StageBoss places a red light and three floor layers at
+(1500, -1035, -940). The two spinning layers share the Kekkai
+corner and center visibility tests. Three counters staggered by
+40 frames wrap after 120. The flare uses the larger camera angle
+error and disappears at 45 degrees. Every third active update
+tries to add a mist particle ahead of the camera. All 20 slots
+advance toward the flare, but only the first ten draw.
+
+MAYUSPARK starts 200 units behind the flare on Z. Its four trails
+move before event 2 unlocks drawing. Each live trail emits twelve
+sprites and eleven more at half the point differences, followed
+by eleven connecting quads. A zero life drops the sprites one
+frame before resetting the trail.
+
+Every seventh update checks the player and the clear event actor
+against a strict 500-unit horizontal radius. The surface height
+and joint 8 select a single expanding mark or a pair at joints
+29 and 24 or 28 and 23. These tasks continue aging during scenes.
+Both split-screen submissions use view zero. Scheduler tests
+cover these timing differences, angle gating, lighting, spark
+batches, the mist limit, both actor paths and stage teardown.

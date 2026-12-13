@@ -335,6 +335,7 @@
 00138d30 00139970 reviewed Directional lens flares
 00139af0 00139bc0 reviewed Stage 26 sun flare
 0013a3f0 0013b710 reviewed Stage 3 dust and stage 17 beams
+0013c3f0 0013fdb0 reviewed Stage 9 boss effects
 00140250 00141160 reviewed Kagura and wolf scene effects
 00141cd0 001421c0 reviewed Player joint scene overlay
 00143ae0 00143ae0 reviewed Actor animation blending and shared motion

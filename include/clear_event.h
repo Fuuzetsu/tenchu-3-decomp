@@ -4,7 +4,9 @@
 
 struct ClearEvent : Task {
     void (*callback)(ClearEvent *);
-    unsigned char unknown24[0x24];
+    unsigned char unknown24[4];
+    struct Actor *actor;
+    unsigned char unknown2c[0x1c];
     short enabled;
     unsigned char unknown4a[6];
 };

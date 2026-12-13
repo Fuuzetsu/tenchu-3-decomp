@@ -1584,3 +1584,9 @@ reviewed and 51 generated functions.
 
 Six functions and 45 site records match. The totals are 3,261
 reviewed and 51 generated functions.
+
+## Stage 9 boss effects
+
+Fourteen functions, both red light presets and the two effect
+origins match. The totals are 3,275 reviewed and 51 generated
+functions.

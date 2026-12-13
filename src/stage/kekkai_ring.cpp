@@ -1,20 +1,5 @@
 #include "kekkai_quad.h"
 
-#define DRAW_BASE_TILE(slot)                                                               \
-    for (i = 0; i < 4; ++i) {                                                              \
-        CHECK_EFFECT_CORNER(i, world, 0);                                                   \
-    }                                                                                      \
-    test.x = (corners[0].x + corners[1].x + corners[2].x + corners[3].x) / 4;               \
-    test.y = (corners[0].y + corners[1].y + corners[2].y + corners[3].y) / 4;               \
-    test.z = (corners[0].z + corners[1].z + corners[2].z + corners[3].z) / 4;               \
-    test.w = 1;                                                                            \
-    apiTransform4(&test, &test, &world);                                                    \
-    apiTransform4(&test, &test, &viewMatrix);                                               \
-    clipped[4] = rejectEffect(0, test);                                                     \
-    if (!clipped[0] || !clipped[1] || !clipped[2] || !clipped[3] || !clipped[4]) {          \
-        SUBMIT_BARRIER_QUAD(slot);                                                          \
-    }
-
 #define CORE_SIZE (extent / 128.0f * 56.0f)
 #define BASE_QUARTER(edgeX, edgeZ)              \
     corners[0].x = corners[2].x = edgeX;        \
@@ -22,19 +7,6 @@
     corners[0].z = corners[1].z = edgeZ;        \
     corners[2].z = corners[3].z = 0;            \
     DRAW_BASE_TILE(2)
-
-#define ROTATED_BASE(angle)                                                \
-    x = sine(angle) * CORE_SIZE - cosine(angle) * CORE_SIZE;                \
-    z = cosine(angle) * CORE_SIZE + sine(angle) * CORE_SIZE;                \
-    corners[0].x = FLOAT_COMPONENT(x);                                      \
-    corners[0].z = FLOAT_COMPONENT(z);                                      \
-    corners[1].x = -z;                                                     \
-    corners[1].z = FLOAT_COMPONENT(x);                                      \
-    corners[2].x = FLOAT_COMPONENT(z);                                      \
-    corners[2].z = -x;                                                     \
-    corners[3].x = -x;                                                     \
-    corners[3].z = -z;                                                     \
-    DRAW_BASE_TILE(8)
 
 void drawKekkaiBase(Kekkai *effect)
 {
@@ -68,8 +40,8 @@ void drawKekkaiBase(Kekkai *effect)
     SET_UV(0.5f, 128.5f, 111.5f, 239.5f);
     TINT((effect->color & 0xff000000) | ((effect->color & 0xff0000) >> 16) |
          (effect->color & 0xff00) | ((effect->color & 0xff) << 16));
-    ROTATED_BASE(effect->innerAngle);
-    ROTATED_BASE(effect->outerAngle);
+    ROTATED_BASE(effect->innerAngle, CORE_SIZE, 8);
+    ROTATED_BASE(effect->outerAngle, CORE_SIZE, 8);
 }
 
 #define DRAW_RING_TILE(slot)                                                \
