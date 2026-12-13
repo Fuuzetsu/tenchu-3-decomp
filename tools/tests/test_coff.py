@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from struct import pack
 
-from build import check, read_map, place, compile_unit
+from build import check, read_map, place, compile_unit, handler_sections
 from xbe import ORIGINAL
 from coff import Contribution, Symbol
 
@@ -22,6 +22,49 @@ class LinkTest(unittest.TestCase):
             code.link(0x1000, {"call": 0x800, "data": 0x2000}),
             pack("<iII", -0x804, 0x2004, 0x1020),
         )
+
+    def test_weak_destructors(self):
+        parts = compile_unit("audio/thread.cpp")
+        table = next(
+            p for p in parts if any(s.name == "??_7AudioThread@@6B@" for s in p.symbols)
+        )
+        weak = table.relocations[0][1]
+        self.assertEqual(weak.fallback, "??_GAudioThread@@UAEPAXI@Z")
+        addresses = {weak.fallback: 36, "__purecall": 18}
+        self.assertEqual(table.link(0, addresses), pack("<II", 36, 18))
+        addresses[weak.name] = 54
+        self.assertEqual(table.link(0, addresses), pack("<II", 54, 18))
+
+    def test_shared_cleanup_with_two_maps(self):
+        class Fixture:
+            def read(self, address, size):
+                return pack("<I", address)
+
+        owner = "__unwind$first"
+        folded = "__unwind$second"
+        maps = ["__unwindmap$first", "__unwindmap$second"]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "test"
+            path.write_text(
+                f"100 4 unit {owner}\n100 4 =unit {folded}\n"
+                f"200 4 unit {maps[0]}\n300 4 unit {maps[1]}\n"
+            )
+            entries = read_map(path)
+        table = Contribution(
+            3,
+            ".xdata$x",
+            4,
+            bytes(4),
+            [Symbol(maps[1], 0, 3)],
+            [(0, Symbol("self", 0, 3), 6)],
+        )
+        sections = {3: 0x300}
+        args = entries[folded], [table], entries, sections, {}, Fixture()
+        self.assertEqual(handler_sections(*args), {3: 0x200})
+        self.assertEqual(sections, {3: 0x300})
+        table.data = pack("<I", 1)
+        with self.assertRaises(ValueError):
+            handler_sections(*args)
 
     def test_reject(self):
         for kind, off in [(0, 0), (6, 1), (0x14, 0)]:

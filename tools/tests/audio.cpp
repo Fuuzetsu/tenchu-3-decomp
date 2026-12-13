@@ -550,3 +550,6 @@ int main()
     checkMusicStream();
     assert(!lockDepth);
 }
+
+AudioService::~AudioService() {}
+void AudioMixer::update() {}

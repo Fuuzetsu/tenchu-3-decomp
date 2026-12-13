@@ -35,6 +35,7 @@ EXTERNAL = {
     0x30E270: "_sqrt",
     0x30E318: "_atan2",
     0x30E32C: "_atan",
+    0x30E4CC: "_modf",
     0x315480: "?_Xran@",
     0x3154C0: "?_Xlen@",
     0x4032D8: "??_7length_error@",
@@ -56,6 +57,7 @@ MATH_INLINES = {
     "_sqrtf",
     "_atan2f",
     "_atanf",
+    "_modff",
 }
 
 

@@ -1777,3 +1777,12 @@ functions and 2,100 unclassified entries.
 deleting destructors, 88 bytes in total, are counted separately.
 With two more SDK forwarders excluded there are 3,892 reviewed and
 2,080 unclassified entries. The current game estimate is 5,972.
+
+## Mixer thread and fractional timer
+
+17 reviewed functions bring the total to 3,909. Three more deleting
+destructors are tracked as generated code. The device and math
+exclusions leave 2,058 unclassified entries and a provisional total
+of 5,967 game functions. The build checks the worker's vtables, type
+descriptor, throw metadata and both copies of the folded handler's
+exception tables.

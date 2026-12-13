@@ -10,6 +10,7 @@ class Symbol:
     name: str
     value: int
     section: int
+    fallback: str | None = None
 
 
 @dataclass
@@ -43,6 +44,8 @@ class Contribution:
                 target = symbol.value
             elif symbol.name in addresses:
                 target = addresses[symbol.name]
+            elif symbol.fallback is not None and symbol.fallback in addresses:
+                target = addresses[symbol.fallback]
             else:
                 raise ValueError(f"Unknown symbol {symbol.name} at {base + off:#x}")
             value = unpack_from("<I", out, off)[0] + target
@@ -61,10 +64,11 @@ def read_object(path: Path, unit: str = "") -> list[Contribution]:
         raise ValueError(f"{path} is not an i386 COFF object")
     strings = table + 18 * nsyms
     symbols = {}
+    weak = {}
     i = 0
     while i < nsyms:
         off = table + 18 * i
-        name, value, section, _, _, aux = unpack_from("<8sIhHBB", data, off)
+        name, value, section, _, storage, aux = unpack_from("<8sIhHBB", data, off)
         if name[:4] == bytes(4):
             start = strings + unpack_from("<I", name, 4)[0]
             name = data[start : data.index(0, start)]
@@ -74,7 +78,18 @@ def read_object(path: Path, unit: str = "") -> list[Contribution]:
         if unit and symbol.startswith(("_$E", "_$S")) and symbol[3:].isdigit():
             symbol = f"{unit}:{symbol}"
         symbols[i] = Symbol(symbol, value, section)
+        if storage == 105:  # IMAGE_SYM_CLASS_WEAK_EXTERNAL
+            if aux != 1 or section != 0:
+                raise ValueError(f"{path}: invalid weak external {symbol}")
+            weak[i] = unpack_from("<II", data, off + 18)
         i += 1 + aux
+    # VC7.1 emits weak references to vector deleting destructors in
+    # vtables. If absent, the auxiliary record names the scalar variant.
+    for index, (target, search) in weak.items():
+        sym = symbols[index]
+        if search not in (1, 2, 3) or target not in symbols or target in weak:
+            raise ValueError(f"{path}: invalid fallback for {sym.name}")
+        symbols[index] = Symbol(sym.name, sym.value, sym.section, symbols[target].name)
     result = []
     for i in range(1, count + 1):
         raw, _, _, size, offset, relocs, _, nrel, _, flags = unpack_from(

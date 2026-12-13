@@ -21,6 +21,7 @@ UNIT_FLAGS = {
     "audio/mixer_create.cpp": ["/EHsc"],
     "audio/sound.cpp": ["/EHsc"],
     "audio/stream.cpp": ["/EHsc"],
+    "audio/thread.cpp": ["/EHsc"],
     "audio/track_cache.cpp": ["/EHsc"],
     "stage/area_meshes.cpp": ["/EHsc"],
     "stage/arm_spark.cpp": ["/GS"],
@@ -209,6 +210,28 @@ def place(unit: str, part: Contribution, entries: dict[str, Placement]) -> Place
     return found[0]
 
 
+def handler_sections(entry, parts, entries, sections, addresses, image):
+    """A shared exception handler points at the first of two identical maps."""
+    owner = next(
+        e
+        for e in entries.values()
+        if not e.folded and e.size and e.address == entry.address
+    )
+    owner_map = entries[owner.symbol.replace("__unwind$", "__unwindmap$", 1)]
+    name = entry.symbol.replace("__unwind$", "__unwindmap$", 1)
+    if entries[name].address == owner_map.address:
+        return sections
+
+    # The two maps can both survive code folding. Check the second one
+    # relocated to the first address before sharing the handler. The main
+    # link still emits and compares each map at its own address.
+    table = next(p for p in parts if any(s.name == name for s in p.symbols))
+    linked = table.link(owner_map.address, addresses, sections)
+    if linked != image.read(owner_map.address, owner_map.size):
+        raise ValueError(f"{name}: different exception maps for a shared handler")
+    return {**sections, table.index: owner_map.address}
+
+
 def check(selected: str | None = None) -> None:
     image = Image(ORIGINAL.read_bytes())
     rebuilt = bytearray(image.data)
@@ -259,7 +282,12 @@ def check(selected: str | None = None) -> None:
                         raise ValueError(
                             f"{entry.symbol}: wrong section {section.name}"
                         )
-                    linked = part.link(va, addresses, sections)
+                    targets = sections
+                    if part.name == ".text$x" and entry.folded:
+                        targets = handler_sections(
+                            entry, parts, entries, sections, addresses, image
+                        )
+                    linked = part.link(va, addresses, targets)
                     if not compare(
                         entry, image.read(va, entry.size), linked, bool(selected)
                     ):

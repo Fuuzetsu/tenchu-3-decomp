@@ -1137,10 +1137,18 @@
 002fad60 002fad70 reviewed PCM sample banks and playback queue
 002fb3f0 002fbe60 reviewed Mixer allocation and retirement
 002fbf40 002fee90 library VC7.1 STL map, deque, stack and related iterators and algorithms
+002feeb0 002feeb0 library DirectSound device forwarding inline
 002feec0 002feee0 library DirectSound mixer forwarding inlines
 002feef0 002fef40 library VC7.1 STL out_of_range helpers
+002fef70 002fef70 reviewed Mixer thread and fractional timer
 002ff030 002ff030 reviewed Listener tracking and sound mixing
+002ff050 002ff050 reviewed Mixer thread and fractional timer
 002ff0d0 002ff130 reviewed Listener tracking and sound mixing
+002ff150 002ff300 reviewed Mixer thread and fractional timer
+002ff360 002ff3f0 reviewed Mixer thread and fractional timer
+002ff470 002ff470 library VC7.1 math inline for modff
+002ff4a0 002ff6d0 reviewed Mixer thread and fractional timer
+002ff750 002ff750 reviewed Mixer thread and fractional timer
 002ff7d0 002ff850 reviewed Music packet ring and mixer levels
 002ff880 002ff880 library DirectSound stream pitch forwarding inline
 002ff8a0 002ff8a0 reviewed Music packet ring and mixer levels

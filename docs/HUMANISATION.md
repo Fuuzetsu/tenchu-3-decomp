@@ -6315,3 +6315,24 @@ iteration, automatic and requested retirement, category volumes and
 error paths. It supplies container behavior and device operations and
 controls release eligibility. The two deleting destructors are counted
 as generated code. Two more device forwarders enter DSOUND directly.
+
+## Mixer thread and fractional timer
+
+The service starts a worker whose timer defaults to 60 Hz. The mixer
+requests 30 Hz. Each tick adds the integral part of the interval and
+carries whole milliseconds out of the accumulated fraction. More than
+ten intervals of lag reset the deadline. The sample counter reports
+the measured frequency over successive one-second windows.
+
+The worker checks for shutdown with the service locked, then releases
+the lock before calling the virtual service routine. Destruction sets
+the quit flag and waits for the thread before closing its handle. The
+throw on creation failure retains the ayachi namespace and exception
+name from the executable's type descriptor. The linker folded two
+cleanup handlers while leaving their separate exception tables in
+place. Both copies are verified with their own relocations.
+
+The host fixture advances a simulated clock through rollover, fractional
+ticks and a stall. It exercises priority changes, sleep, shutdown and
+the typed exception. The device forwarder and compiler's modff wrapper
+are excluded from game progress.

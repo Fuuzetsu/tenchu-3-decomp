@@ -2,17 +2,10 @@
 
 #include "audio.h"
 #include "audio_sample.h"
+#include "audio_thread.h"
 #include "mixer_lists.h"
 
 // Backend interfaces used by the game's music and effects controller.
-struct AudioLock {
-    unsigned section[7];
-    AudioLock();
-    ~AudioLock();
-    void enter();
-    void leave();
-};
-
 struct MixLevel {
     int channel, volume;
 };
@@ -22,11 +15,8 @@ struct MixBins {
     MixLevel *levels;
 };
 
-class AudioMixer {
+class AudioMixer : public AudioService {
 public:
-    unsigned char unknown00[4];
-    AudioLock guard;
-    unsigned char unknown20[0x10];
     void *soundDevice;
     unsigned char unknown34[2];
     bool pendingChanges;
@@ -44,8 +34,6 @@ public:
     int combinedEffectsLevel();
     int combinedMusicLevel();
 
-    void lock();
-    void unlock();
     void *device();
     void markChanged();
     void setEnvironment(const AudioEnvironment *settings);

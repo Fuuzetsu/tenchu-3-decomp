@@ -21,12 +21,12 @@ void AudioLock::leave()
     RtlLeaveCriticalSection(section);
 }
 
-void AudioMixer::lock()
+void AudioService::lock()
 {
     guard.enter();
 }
 
-void AudioMixer::unlock()
+void AudioService::unlock()
 {
     guard.leave();
 }

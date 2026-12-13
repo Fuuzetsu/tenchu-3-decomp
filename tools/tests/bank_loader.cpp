@@ -171,3 +171,6 @@ int main(int argc, char **)
     bank.open("z:\\Japan\\", "Japan\\", &archive, "bank.mlp", "bank.mls");
     assert(errors == 1 && !bank.close());
 }
+
+AudioService::~AudioService() {}
+void AudioMixer::service() { update(); }

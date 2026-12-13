@@ -53,6 +53,7 @@ std::string joinFile(const std::string &a, const char *b) { return a + b; }
 
 float mathInlines(float x, float y)
 {
+    float whole;
     return cosf(x) + sinf(x) + fabs(x) + log10(y)
-           + acosf(x) + sqrtf(y) + atan2f(x, y) + atanf(y);
+           + acosf(x) + sqrtf(y) + atan2f(x, y) + atanf(y) + modff(x, &whole);
 }
