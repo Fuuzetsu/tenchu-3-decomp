@@ -3529,3 +3529,26 @@ replay with fixed random values. It checks the light pulse, floor
 scaling, spark pairs, paused redraws, texture packets and the two
 different split-screen line paths. The last unlinked task disappears
 on the next scheduler pass.
+
+## Smoke ball and fuse tracking
+
+Both effects receive a model and a borrowed point. Live item callers
+pass the model at offset 0xc0 and can pass its position at 0x130.
+The stop test reads the same render flag at model offset 0xd4 as
+other model effects. The recording host assigns an ID for the start,
+position and stop packets (21 through 23 for douka, 24 through 26 for
+SBall). Playback supplies a null model and the address of a recorded
+position. The allocation failure branches retain the original null
+writes. The scheduler itself assumes allocation succeeds.
+
+SBall updates forty particles, submitting even slots only, and starts
+a separate shadow with the same initial lifetime. When a replay timer
+expires, the shadow keeps sampling the point until its own timer ends.
+A fuse holds its countdown at fifty while emitting. Each spark keeps
+four positions and draws a line between the oldest and newest samples.
+Stopping cuts the light immediately and starts the countdown.
+
+Tests cover both smoke timings, the shadow and particle packets,
+staggered spark starts in both views, owner dismissal, slot release
+and replay timeouts. The tests use deterministic random and floor
+samples and exercise the real task list, ID pool and effect queue.

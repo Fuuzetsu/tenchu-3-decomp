@@ -1060,3 +1060,10 @@ recorded constructors for the nine explosion layers.
 checks 870,109 code/table bytes, 224,336 data bytes, 23,383,339 BSS bytes
 and 632 bytes of exception code and metadata. Continue through the
 neighboring effects and the fire bursts used by the stage 8 cut.
+
+## Smoke ball and fuse tracking
+
+2,190 reviewed game functions and 51 generated entries match. The build
+checks 877,703 code/table bytes, 224,362 data bytes, 23,383,339 BSS bytes
+and 632 bytes of exception code and metadata. Follow recorded effects
+27 and 28 into the four-color bursts and attached auras.

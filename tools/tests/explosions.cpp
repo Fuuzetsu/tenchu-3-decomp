@@ -6,6 +6,8 @@
 #include "effect_surface.h"
 #include "explosion.h"
 #include "screen.h"
+#include "tracked_effects.h"
+#include "recorded_frame.h"
 #include "test_view.h"
 #include <initializer_list>
 
@@ -28,6 +30,11 @@ float effectClearance(const Vec4 *, float radius)
 
 int addDynamicLight(const Vec4 *position, const Vec4 *color, float radius, int enabled, unsigned flags)
 {
+    if (radius == 100) {
+        assert(enabled && !flags && color->x == 4 && color->y == 2.4f && color->z == 1.5f && color->w == 3);
+        lightPosition = *position;
+        return ++lightsAdded;
+    }
     assert(radius == 500 && enabled && !flags);
     assert(color->x == 2 && color->y == 1.8f && color->z == 1.16f && color->w == 4);
     lightPosition = *position;
@@ -53,6 +60,7 @@ ApiMatrix *apiTranslation(ApiMatrix *out, float x, float y, float z)
 }
 
 
+template <> void drawSolidList<LineList, BlendOne>(int, unsigned) { assert(false); }
 template <> void drawTextureQuad<BlendOne>(int, unsigned) { assert(false); }
 template <> void drawTextureQuad<InverseSourceAlpha>(int, unsigned) { assert(false); }
 void subtractTextureQuad(int, unsigned) { assert(false); }
@@ -218,6 +226,131 @@ static void checkViews()
         assert(effectCount[view] == 1 && EFFECT_WORDS(view)[26].scalar == 0.75f);
 }
 
+static void checkSmoke()
+{
+    Vec4 center = {10, -100, 500, 1};
+    ModelLighting model = {};
+    for (int rate : {0, 1}) {
+        clearRecordedEffects();
+        gameFlags = rate ? Timing50Hz : 0;
+        host = online = 1;
+        floorLevel = 6;
+        createSmokeBall(&model, &center);
+        auto *ball = static_cast<SmokeBall *>(find(updateSmokeBall));
+        auto *shadow = static_cast<SmokeShadow *>(find(updateSmokeShadow));
+        int life = rate ? 300 : 360;
+        assert(ball->life == life && shadow->life == life && ball->id == 0);
+        assert(recordedEffectMask == 1 && shortEffectCount == 1 && shortEffects[0].type == 24);
+        center.x = 14;
+        tick();
+        assert(shortEffectCount == 2 && shortEffects[1].type == 25 && shortEffects[1].value[0] == 14);
+        assert(ball->remaining[39] == 78 && ball->center.x == 14 && shadow->position.y == 0);
+        assert(effectCount[0] == 21 && !effectCount[1]);
+        auto *p = EFFECT_WORDS(0);
+        assert(p[1].bits == EFFECT_ADDRESS(subtractTextureQuad) && p[25].bits == 0x20303030);
+        for (int i = 1; i <= 20; ++i) {
+            auto *q = p + EFFECT_OFFSETS(0)[i];
+            assert(q[1].bits == EFFECT_ADDRESS(drawTextureQuad<InverseSourceAlpha>));
+            assert(q[25].bits == 0x585246 && q[26].scalar == 65.0f / 256);
+        }
+        tick();
+        assert(!ball->phase[0] && ball->remaining[0] == 75 && ball->remaining[1] == 1);
+        assert(ball->alpha[38] == 77 && ball->alpha[39] == 81);
+        assert(effectCount[0] == 20);
+        for (int frame = 3; frame <= life; ++frame) {
+            clearRecordedEffects();
+            tick();
+            assert(shortEffectCount == 1 && shortEffects[0].type == 25);
+        }
+        assert(!ball->life && !shadow->life && shadow->alpha == 1);
+        tick();
+        assert(!recordedEffectMask && shortEffectCount == 2 && shortEffects[1].type == 26);
+        tick();
+        assert(taskCount == 2);
+    }
+
+    // A replay timeout drops the emitter. Its shadow has its own lifetime.
+    clearRecordedEffects();
+    gameFlags = 0;
+    host = 0;
+    recordedEffectId = 17;
+    recordedTimers[17] = 1;
+    createSmokeBall(nullptr, &center);
+    tick();
+    auto *ball = static_cast<SmokeBall *>(find(updateSmokeBall));
+    assert(ball->id == 17 && ball->life == 359);
+    tickRecordedTimers();
+    tick();
+    assert(!ball->life);
+    tick();
+    tick();
+    assert(!find(updateSmokeBall) && find(updateSmokeShadow) && !shortEffectCount);
+    stageSignals = EndStage;
+    tick();
+    tick();
+    assert(taskCount == 2);
+    stageSignals = 0;
+}
+
+static void checkFuse()
+{
+    gameFlags = SplitScreen;
+    online = host = 1;
+    lightsAdded = 0;
+    Vec4 center = {15, -100, 500, 1};
+    ModelLighting model = {};
+    clearRecordedEffects();
+    recordedEffectMask = 3;
+    auto *fuse = static_cast<Fuse *>(createFuse(&model, &center));
+    assert(shortEffectCount == 1 && shortEffects[0].type == 21 && shortEffects[0].option == 2);
+    assert(fuse->delay[19] == 57 && recordedEffectMask == 7);
+    for (int frame = 1; frame <= 58; ++frame) {
+        center.x += 1;
+        clearRecordedEffects();
+        resetEffectQueue();
+        runTasks(0);
+        assert(lightsAdded == frame && lightPosition.x == center.x);
+        assert(fuse->life == 50 && !fuse->stopped);
+        assert(shortEffectCount == 1 && shortEffects[0].type == 22);
+        assert(shortEffects[0].option == 2 && shortEffects[0].value[0] == center.x);
+        for (int screen : {0, 1}) {
+            auto *p = EFFECT_WORDS(screen);
+            assert(effectCount[screen] == 1 && p[0].bits == effectWordCount[screen]);
+            assert(p[1].bits == EFFECT_ADDRESS((drawSolidList<LineList, BlendOne>)));
+            unsigned lines = p[p[0].bits - 1].bits;
+            assert(p[0].bits == 22 + 8 * lines && lines == unsigned((frame + 2) / 3));
+            if (frame == 1) {
+                assert(p[21].scalar == 16 && p[22].scalar == 105 && p[25].scalar == 16);
+                assert(p[26].scalar == 106.5f && p[24].bits == 0xf7ff8850);
+            }
+        }
+    }
+    model.renderFlags |= 0x400;
+    runTasks(0);
+    assert(fuse->stopped && fuse->life == 49 && lightsAdded == 58);
+    assert(shortEffectCount == 3 && shortEffects[1].type == 22 && shortEffects[2].type == 23);
+    assert(recordedEffectMask == 3 && shortEffects[2].option == 2);
+    for (int frame = 0; frame < 51; ++frame) {
+        resetEffectQueue();
+        runTasks(0);
+    }
+    assert(taskCount == 2 && shortEffectCount == 3 && lightsAdded == 58);
+
+    clearRecordedEffects();
+    host = 0;
+    recordedEffectId = 7;
+    recordedTimers[7] = 0;
+    fuse = static_cast<Fuse *>(createFuse(nullptr, &center));
+    resetEffectQueue();
+    runTasks(0);
+    assert(fuse->stopped && fuse->life == 49 && !fuse->phase[0]);
+    assert(!shortEffectCount && effectWordCount[0] == 22 && EFFECT_WORDS(0)[21].bits == 0);
+    stageSignals = EndStage;
+    runTasks(0);
+    runTasks(0);
+    assert(taskCount == 2);
+}
+
 int main()
 {
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
@@ -230,5 +363,7 @@ int main()
     initTasks();
     checkLive();
     checkReplay();
+    checkSmoke();
+    checkFuse();
     checkViews();
 }

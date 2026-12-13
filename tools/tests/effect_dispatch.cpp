@@ -92,8 +92,8 @@ Task *createSpecialDamage(ModelLighting *m, short joint, short duration)
 }
 
 void createExplosion(Vec4 *p) { position(p); observe(20); }
-Task *createFuse(Task *owner, Vec4 *p) { assert(!owner); return tracked(21, p); }
-void createSmokeBall(Task *owner, Vec4 *p) { assert(!owner); tracked(24, p); }
+Task *createFuse(ModelLighting *owner, Vec4 *p) { assert(!owner); return tracked(21, p); }
+void createSmokeBall(ModelLighting *owner, Vec4 *p) { assert(!owner); tracked(24, p); }
 Task *attachSinm(Vec4 *p, ModelLighting *m, int duration, Task **linked)
 {
     assert(m == model && duration == -256 && !*linked);

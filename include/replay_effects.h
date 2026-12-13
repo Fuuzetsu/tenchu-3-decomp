@@ -13,8 +13,8 @@ Task *createGuardCancel(ActorAttachment *attachment, ModelLighting *model, short
 Task *createSpecialDamage(ModelLighting *model, short joint, short duration);
 
 void createExplosion(Vec4 *position);
-Task *createFuse(Task *owner, Vec4 *position);
-void createSmokeBall(Task *owner, Vec4 *position);
+Task *createFuse(ModelLighting *owner, Vec4 *position);
+void createSmokeBall(ModelLighting *owner, Vec4 *position);
 Task *createSinm(Vec4 *position);
 Task *attachSinm(Vec4 *position, ModelLighting *model, int duration, Task **linked);
 void createFireBurst(Vec4 *position);
