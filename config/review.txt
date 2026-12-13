@@ -364,6 +364,7 @@
 00218260 00218260 reviewed Area geometry loading and transitions
 002182a0 00218610 reviewed Area light selection and fixed scenes
 00218790 002187f0 reviewed Stage loaders and hanging props
+00218830 00218990 reviewed Multi-step startup and animated scenery
 00218a70 00218d00 reviewed Area geometry loading and transitions
 00219080 00219080 reviewed Stage introductions and relocation
 00219250 00219370 reviewed Area geometry loading and transitions
@@ -374,12 +375,16 @@
 00219ba0 00219ba0 reviewed Area geometry loading and transitions
 00219bf0 0021a010 reviewed Area light selection and fixed scenes
 0021a590 0021a590 reviewed Mission loaders, fall zones and event gates
+0021a670 0021a670 reviewed Multi-step startup and animated scenery
 0021a940 0021a940 reviewed Stage introductions and relocation
 0021ab40 0021add0 reviewed Mission events, scene files and captions
+0021b160 0021b160 reviewed Multi-step startup and animated scenery
 0021b170 0021b170 reviewed Stage map loading and selection
+0021b260 0021b380 reviewed Multi-step startup and animated scenery
 0021b3c0 0021b3c0 reviewed Area geometry loading and transitions
 0021b7c0 0021b7c0 reviewed Lighting geometry
 0021bc70 0021bc70 reviewed Mission loaders, fall zones and event gates
+0021bcf0 0021bcf0 reviewed Multi-step startup and animated scenery
 0021be10 0021be10 reviewed Mission loaders, fall zones and event gates
 0021bfd0 0021c040 reviewed Mission events, scene files and captions
 0021c1a0 0021c1a0 reviewed Stage map loading and selection
@@ -396,28 +401,36 @@
 0021eb00 0021eb00 reviewed Sliding doors and keys
 0021eb70 0021eb70 reviewed Stage areas and item actions
 0021f0e0 0021f0e0 reviewed Mission loaders, fall zones and event gates
+0021f180 0021f180 reviewed Multi-step startup and animated scenery
 0021f300 0021f300 reviewed Sliding doors and keys
 0021f5e0 0021f5e0 reviewed Stage map loading and selection
 0021f620 0021f620 reviewed Stage areas and item actions
 0021f6c0 0021f6c0 reviewed Breakable objects, debris and bamboo
 0021fab0 0021fc60 reviewed Mission events, scene files and captions
+0021ff00 0021ff70 reviewed Multi-step startup and animated scenery
 00220130 00220130 reviewed Mission effect startup, fixed flames and moon rendering
 002203f0 002203f0 reviewed Area geometry loading and transitions
+002206d0 002206d0 reviewed Multi-step startup and animated scenery
 00220910 00220910 reviewed Lighting geometry
 00220bc0 00220c70 reviewed Mission effect startup, fixed flames and moon rendering
 00221190 00221220 reviewed Mission loaders, fall zones and event gates
 002214e0 002215e0 reviewed Mission events, scene files and captions
+00221610 00221670 reviewed Multi-step startup and animated scenery
 002218b0 00221ab0 reviewed Mission loaders, fall zones and event gates
+00222410 00222410 reviewed Multi-step startup and animated scenery
 00222520 00222520 reviewed Area geometry loading and transitions
 00222580 00222580 reviewed Stage areas and item actions
 002225f0 002225f0 reviewed Lighting geometry
 00222e40 00222e40 reviewed Mission loaders, fall zones and event gates
+00222f20 00223330 reviewed Multi-step startup and animated scenery
 00223350 00223350 reviewed Area geometry loading and transitions
 002233c0 00223490 reviewed Mission events, scene files and captions
 002235d0 002235d0 reviewed Mission events, scene files and captions
+002245a0 00224700 reviewed Multi-step startup and animated scenery
 00224860 00224a20 reviewed Mission effect startup, fixed flames and moon rendering
 00224b70 00224b70 reviewed Lighting geometry
 00225300 00225300 reviewed Mission loaders, fall zones and event gates
+00225380 00225380 reviewed Multi-step startup and animated scenery
 00225480 00225480 reviewed Area geometry loading and transitions
 002259a0 002259a0 reviewed Mission loaders, fall zones and event gates
 00225ae0 00225ae0 reviewed Stage area activation and floor transitions
@@ -426,6 +439,7 @@
 00225f60 00225f60 reviewed Lighting geometry
 00225fb0 00226080 reviewed Mission effect startup, fixed flames and moon rendering
 002266f0 002266f0 reviewed Mission loaders, fall zones and event gates
+00226780 00226780 reviewed Multi-step startup and animated scenery
 00226850 00226850 reviewed Mission loaders, fall zones and event gates
 00226870 00226970 reviewed Stage area activation and floor transitions
 00226a90 00226a90 reviewed Mission loaders, fall zones and event gates
@@ -458,6 +472,7 @@
 0022d0c0 0022d0c0 reviewed Mission loaders, fall zones and event gates
 0022d150 0022d150 reviewed Mission effect startup, fixed flames and moon rendering
 0022d1c0 0022d210 reviewed Mission events, scene files and captions
+0022d240 0022d240 reviewed Multi-step startup and animated scenery
 0022d370 0022d370 reviewed Lighting geometry
 0022db60 0022db60 reviewed Mission loaders, fall zones and event gates
 0022dc00 0022dc00 reviewed Mission effect startup, fixed flames and moon rendering
@@ -487,6 +502,7 @@
 00232660 00232690 reviewed Stage lifecycle and event state
 002326b0 002326b0 reviewed Area light selection and fixed scenes
 00232860 00232e90 reviewed Sliding doors and keys
+00232ef0 00232ef0 reviewed Multi-step startup and animated scenery
 002330a0 002330b0 reviewed Model lighting queries
 00233130 00233130 reviewed Continue prompt, player recovery and contact lists
 00233180 00233220 reviewed Stage areas and item actions
@@ -495,6 +511,7 @@
 00233500 00233880 reviewed Mission effect startup, fixed flames and moon rendering
 00233a30 00233a30 reviewed Sliding doors and keys
 00233af0 00233c40 reviewed Flame tasks, event lights and heat shimmer
+00233e30 00233e30 reviewed Multi-step startup and animated scenery
 00233ec0 00233ee0 reviewed Stage areas and item actions
 00233f00 00233f50 reviewed Saved progress
 00235640 00235640 reviewed Model resources and channel binding

@@ -45,10 +45,6 @@ int submitModelNode(ModelDrawNode *node, int mode)
     return 1;
 }
 
-#define START(i) int startStage##i() { return 100 + i; }
-START(0) START(1) START(3) START(4) START(5) START(6) START(7)
-#undef START
-
 // Check every group combination from the stage tables. Use a view box
 // containing every source so that even distant ties enter the comparison.
 template <int N, int M>
@@ -152,12 +148,7 @@ void checkStageLights()
 {
     gameFlags = stageSignals = 0;
     selectLights();
-    for (int i = 0; i <= 30; ++i) {
-        if (i == 2 || (i >= 8 && i != 16 && i != 19 && i != 27 && i != 28))
-            continue;
-        int expected = i == 19 || i == 27 ? 0 : i == 16 || i == 28 ? 100 : 100 + i;
-        assert(startStageScene(i) == expected);
-    }
+    assert(!startStageScene(19) && !startStageScene(27));
     assert(!startStageScene(-1) && !startStageScene(31));
     initBodyLists();
     for (int i = 10; i <= 15; ++i) {

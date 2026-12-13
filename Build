@@ -74,9 +74,10 @@ case "${1:-}" in
         -o .build/test-effects
     .build/test-effects
     "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing tools/tests/flames.cpp \
-        tools/tests/{area_lights,stage_effects}.cpp src/stage/{area_lights,area_moon,control,cut_tasks,event_lights,flame_*}.cpp \
+        tools/tests/{area_lights,scenery,stage_effects}.cpp src/stage/{area_lights,area_moon,control,cut_tasks,event_lights,flame_*}.cpp \
         src/stage/{fixed_flames,fixed_scenes,fixed_start,light_tables,moon,start_missions,start_scene,visible_flames}.cpp \
-        src/camera/projection.cpp src/math/{clip,matrix,projection}.cpp \
+        src/stage/{background,event_door,object_buffers,prop_task,scenery_files,scenery_tasks,start_early,start_gardens,start_scenery}.cpp \
+        src/model/legacy_files.cpp src/camera/projection.cpp src/math/{clip,matrix,projection}.cpp \
         src/lighting/{lights,presets,stage}.cpp src/math/{angles,copy,distance,orientation,products,vector}.cpp \
         src/model/local_lights.cpp src/camera/visibility.cpp \
         src/collision/{body,body_list}.cpp src/draw/{effect_queue,effect_view}.cpp \

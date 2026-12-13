@@ -800,3 +800,10 @@ startup callbacks, stage props and per-frame area updates.
 checks 578,243 code/table bytes, 211,369 data bytes, 23,266,618 BSS bytes
 and 632 bytes of exception code and metadata. Follow the remaining
 seven stage starts and scripted effects.
+
+## Multi-step startup and animated scenery
+
+1,683 reviewed game functions and 51 generated entries match. The build
+checks 584,043 code/table bytes, 212,113 data bytes, 23,266,682 BSS bytes
+and 632 bytes of exception code and metadata. Follow the area updates
+from stage startup through room changes, view selection and lighting.

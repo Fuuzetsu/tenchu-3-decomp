@@ -2633,3 +2633,29 @@ The host tests run eight stage starts across three layouts, all fixed
 batch registrations, every single bit of the stage 5 mask, the shared
 cut callback, and moon rendering up to the packet or billboard call.
 The other cut actions and unrelated scene props are simulated here.
+
+## Multi-step startup and animated scenery
+
+Slots 0, 16 and 28 share a six-tick startup. Slot 16 creates a girl
+and the two bell tower pieces. The event index hides the tower from
+event 1 and the girl from event 3. Slots 0 and 28 both create the
+splash, but only 0 starts its cut task. Slot 0 skips ambience on
+layout zero. Stage 1 uses four ticks. Stages 4 and 5 take six each.
+
+The two stage 4 trees and three stage 5 trees carry a model at 0x28
+in tasks of different sizes. Rain receives the model address on
+stage 4. The stage 5 bird counts down only once the swing has come
+within one angular step of its target. Stage 3's event door has two
+panels, using legacy models 312 and 311. Later events suppress the
+door. Its release spans two ticks.
+
+The five BgClt tables supply masks for up to 16 background entries
+per task. Stage 6 has two descriptors. The four Xbox work hooks are
+folded stubs. The tests supply blocks and a nonzero count to exercise
+the loop since no direct assignment to the count has been identified.
+
+The scheduler tests now cover all 31 slots, including the two empty
+slots. The new cases run nine slots on all three layouts and check
+startup timing, tree and bird updates, event gating, background masks
+and teardown. Model I/O, drawing and some effect factories and cut
+callbacks still use stand-ins.

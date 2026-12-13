@@ -24,7 +24,8 @@ int stageActive, moonDraws;
 Mission *mission;
 unsigned controlLocks, missionFlags, activeAreaMask;
 ProjectionSettings viewports[3];
-static int events, bosses, sprites;
+int events;
+static int bosses, sprites;
 static Vec4 moonCenter;
 static float moonExtent;
 static unsigned moonColor;
@@ -273,6 +274,8 @@ static void starts()
     }
 }
 
+void checkScenery();
+
 void checkStageEffects()
 {
     stageSignals = 0;
@@ -280,5 +283,6 @@ void checkStageEffects()
     moons();
     visibility();
     starts();
+    checkScenery();
     releaseBodyLists();
 }
