@@ -80,13 +80,13 @@ void loadCharacterMenu(void *data)
         startSelectionScenery(menu, 4);
         if (!menu->layout) {
             startSelectionScenery(menu, 5);
-            startSelectionEffect(menu, 0, 12);
-            startSelectionEffect(menu, 1, 12);
+            startSelectionWave(menu, 0, 12);
+            startSelectionWave(menu, 1, 12);
         } else {
-            startSelectionEffect(menu, 10, 12);
-            startSelectionEffect(menu, 11, 12);
-            startSelectionEffect(menu, 12, 12);
-            startSelectionEffect(menu, 13, 12);
+            startSelectionWave(menu, 10, 12);
+            startSelectionWave(menu, 11, 12);
+            startSelectionWave(menu, 12, 12);
+            startSelectionWave(menu, 13, 12);
         }
 
         cam = (SelectionCamera *)createTask(applySelectionCamera, 16, sizeof(SelectionCamera), "camera");

@@ -1,3 +1,6 @@
+#include "effect_render.h"
+#include "model_motion.h"
+#include <initializer_list>
 #include "audio.h"
 #include "block_pool.h"
 #include "character.h"
@@ -30,7 +33,7 @@ TextureCache::~TextureCache() {}
 
 static CharacterMenu *menu;
 static int loaded, released, pages, prepared, texture, drawn, channel, sound;
-static int scenery, effects, figures, shadows;
+static int scenery, figures;
 static bool musicReady, allowFade;
 static unsigned char *ready;
 static SpritePacket labels[7];
@@ -100,21 +103,65 @@ PacketCursor *submitSprite(PacketCursor *p, const SpritePacket *sprite)
     return p;
 }
 
-SelectionScenery *startSelectionScenery(CharacterMenu *parent, int index)
+ApiMatrix::ApiMatrix() {}
+ApiMatrix *apiIdentity(ApiMatrix *out)
 {
-    assert(parent == menu && index == scenery++);
-    return nullptr;
+    for (int i = 0; i < 4; ++i)
+        for (int j = 0; j < 4; ++j)
+            out->elements[i][j] = i == j;
+    return out;
 }
-SelectionEffect *startSelectionEffect(CharacterMenu *parent, int index, int duration)
+void subtractTextureQuad(int, unsigned) { assert(false); }
+static int removed, pieces, redraws, flares;
+void initLegacyItem(ModelLighting *model, const int *offset, unsigned variant, int file, signed char mode)
 {
-    assert(parent == menu && duration == 12 && index == effects++ + (menu->layout ? 10 : 0));
-    return nullptr;
+    const unsigned offsets[] = {0, 0x2690, 0x4d20, 0x60cc0, 0xae230, 0xae030};
+    assert(file >= 493 && file <= 498 && mode == 1 && !variant);
+    assert((unsigned long)offset == offsets[file - 493]);
+    model->modelId = file;
+    scenery |= 1 << (file - 493);
 }
-SelectionShadow *startSelectionShadow(CharacterMenu *parent, int index)
+void initBaseMotion(ModelLighting *model, unsigned offset)
 {
-    assert(parent == menu && !index);
-    ++shadows;
-    return nullptr;
+    assert(!offset && model->ambientIndex == 1);
+    int index = model->modelId - 493;
+    int x = !menu->layout || index > 3 ? 0 : (index & 1) ? 60 : -60;
+    assert(model->position.x == x && model->rotation.w == 1);
+}
+int advanceModelAnimation(ModelLighting *) { return 1; }
+void updateModelBounds(ModelLighting *) {}
+void releaseLegacyModel(ModelLighting *) { ++removed; }
+int drawModel(ModelLighting *model, int mode)
+{
+    assert(model->modelId >= 493 && model->modelId <= 498);
+    if (mode) {
+        assert(mode == 2 && model->origin.x == model->position.x);
+        pieces |= 1 << (model->modelId - 493);
+    } else {
+        ++redraws;
+    }
+    return 1;
+}
+void drawDirectionalEffect(int id, float strength, Vec4 *source, int fromCamera)
+{
+    assert(menu->layout && !id && strength == 1 && source->x < 0 && !fromCamera);
+    ++flares;
+}
+
+static void checkWave()
+{
+    for (int i : {0, 1, 10, 11, 12, 13, 20}) {
+        auto *wave = startSelectionWave(nullptr, i, 12);
+        assert(wave->index == (i < 10 ? i : i - 10) && wave->parameter == 12);
+        assert(wave->verticesX == (i >= 10 && i < 20 ? 16 : 31) && wave->verticesY == 21);
+        for (auto &p : wave->buffers)
+            resourcePool.allocate(&p, 64);
+        runTasks(0);
+        for (auto p : wave->buffers)
+            assert(!p);
+        runTasks(0);
+        assert(taskCount == 2);
+    }
 }
 CharacterFigure *startCharacterFigure(CharacterMenu *parent, int index)
 {
@@ -138,6 +185,7 @@ static void frame(unsigned button = 0, unsigned stick = 0)
 {
     pressedButtons[0] = button;
     stickPressed[0] = stick;
+    resetEffectQueue();
     ++frameTimers[UnpausedFrames];
     runTasks(0);
 }
@@ -146,7 +194,8 @@ static void checkMenu(bool unlocked, int target)
 {
     unsigned result = 0;
     loaded = released = pages = prepared = drawn = 0;
-    scenery = effects = figures = shadows = 0;
+    scenery = figures = removed = pieces = redraws = flares = 0;
+    selectionWaveColor = 0;
     ready = nullptr;
     musicReady = allowFade = false;
     stageLayout = 99;
@@ -162,11 +211,12 @@ static void checkMenu(bool unlocked, int target)
     assert(!menu->archive && *(unsigned *)menu->motion == 0xf44c544d && pages == 5 && loaded == 2);
     assert(!(gameFlags & 0x1800000) && menu->phase == 2);
     frame();
-    assert(menu->update == updateCharacterMenu && shadows == 1);
-    assert(scenery == (layout ? 5 : 6) && effects == (layout ? 4 : 2) && figures == (layout ? 3 : 2));
-    assert(ambientColors[1].y == 0.319f && prepared == (releaseLanguage ? 9 : 12));
+    assert(menu->update == updateCharacterMenu && selectionWaveColor == 0x808080);
+    assert(figures == (layout ? 3 : 2));
+    assert(ambientColors[1].y == 0.319f && prepared == (releaseLanguage ? 11 : 14));
     frame();
     assert(camera.focalLength == 800 && camera.eye.y == -134.22202f);
+    assert(scenery == (layout ? 31 : 63));
     Light saved[17];
     std::memcpy(saved, lights, sizeof(saved));
     frame();
@@ -184,13 +234,22 @@ static void checkMenu(bool unlocked, int target)
     frame();
     assert(menu->phase == 100 && drawn == (unlocked ? 7 : 6));
     frame();
+    assert(pieces == scenery && menu->lightScale == 1 && effectCount[0] == 1);
+    assert(effectWordCount[0] == 50 && effectWords[1].bits == EFFECT_ADDRESS(subtractTextureQuad));
+    assert(effectWords[3].bits == 232 && effectWords[5].bits == 28);
+    assert(effectWords[22].scalar == -76 && effectWords[23].scalar == -96);
+    assert(effectWords[25].scalar == 1 && effectWords[26].bits == 0xd0766b67);
+    runTasks(1);
+    assert(redraws == (layout ? 5 : 6));
     assert(menu->flame->count == (releaseLanguage ? 300 : 205));
     assert(menu->haze->count == (releaseLanguage ? 20 : 15));
     assert(labels[drawn - 2].rgba == selectedColors[1]);
     assert(labels[drawn - 2].corners[0].x == (1728 + (releaseLanguage ? 48 : 80)) * 16);
     frame(0, Right);
     assert(menu->cursor == (unlocked ? 1 : 2) && sound == 38);
+    assert(effectCount[0] == (unlocked ? 0 : 1));
     frame(Right);
+    assert(effectCount[0] == 1 && effectWords[22].scalar == 288);
     assert(menu->cursor == 2 && menu->pose[Ayame] == 2 && menu->lightSets[3][0] == 4);
     frame(Left);
     frame(Left);
@@ -209,6 +268,7 @@ static void checkMenu(bool unlocked, int target)
     }
     for (int i = 0; !result && i < 24; ++i)
         frame();
+    assert(removed == (layout ? 5 : 6) && !!flares == !!layout);
     assert(result == (target < 0 ? 1u : 2u) && released == 2 && !stageWind);
     frame();
     assert(taskCount == 2);
@@ -219,6 +279,7 @@ int main()
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
                       resourceEntries, ResourceSlots);
     initTasks();
+    checkWave();
     confirmButton = ButtonA;
     cancelButton = ButtonB;
     primaryView.viewProjection.rows[3].w = 1;

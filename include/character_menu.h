@@ -8,7 +8,7 @@
 struct CharacterFigure;
 struct SelectionShadow;
 struct SelectionScenery;
-struct SelectionEffect;
+struct SelectionWave;
 struct PortraitFlame;
 
 struct CharacterMenu : Task {
@@ -20,7 +20,9 @@ struct CharacterMenu : Task {
     signed char closing, layout, unknown33;
     short cursor, previous;
     unsigned signals, visible, color;
-    unsigned char *motion, *background, *textures, *equipment, *unknown54;
+    unsigned char *motion;
+    unsigned long background;
+    unsigned char *textures, *equipment, *unknown54;
     CharacterFigure *figures[3];
     Wind *wind;
     PortraitFlame *flame, *haze;
@@ -67,7 +69,7 @@ void applySelectionCamera(void *data);
 void drawSelectionLabels(void *data);
 void updateSelectionLights(void *data);
 SelectionScenery *startSelectionScenery(CharacterMenu *menu, int index);
-SelectionEffect *startSelectionEffect(CharacterMenu *menu, int index, int duration);
+SelectionWave *startSelectionWave(CharacterMenu *menu, int index, int parameter);
 SelectionShadow *startSelectionShadow(CharacterMenu *menu, int index);
 CharacterFigure *startCharacterFigure(CharacterMenu *menu, int index);
 
@@ -83,3 +85,49 @@ extern short selectionOrder[3];
 
 SelectionSound *delaySelectionSound(CharacterMenu *menu, int sound, int channel, unsigned delay);
 void playSelectionSound(void *data);
+
+enum SelectionPiece { LeftPaper, RightPaper, LeftScreen, RightScreen, ScreenFrame, TesshuShadow };
+
+struct SelectionScenery : Task {
+    short phase, piece;
+    CharacterMenu *menu;
+    unsigned long geometry;
+    unsigned char *textures;
+    ModelLighting model;
+};
+
+void updateSelectionScenery(void *data);
+void redrawSelectionScenery(void *data);
+void releaseSelectionScenery(void *data);
+
+struct SelectionWave : Task {
+    short phase, unknown22;
+    CharacterMenu *menu;
+    float x, y;
+    void *buffers[5];
+    unsigned unknown44;
+    float scale, stepX, stepY;
+    int unknown54, index, parameter;
+    unsigned unknown60[4];
+    int columns, rows, verticesX, verticesY;
+};
+
+extern unsigned selectionWaveColor;
+void releaseSelectionWave(void *data);
+
+struct ShadowSize {
+    int center, bottom, width, height;
+    unsigned tint;
+    float scale, target;
+};
+
+struct SelectionShadow : Task {
+    int phase;
+    CharacterMenu *menu;
+    int index, frame;
+    SpritePacket sprites[4];
+    ShadowSize sizes[4];
+};
+
+void drawSelectionShadow(void *data);
+void initSelectionShadow(SelectionShadow *task, int side);

@@ -230,6 +230,7 @@ case "${1:-}" in
     .build/test-multiplayer_menu
     "${host[@]}" tools/tests/character_menu.cpp \
         src/title/{character_menu,character_art,character_load,character_lights,character_labels}.cpp \
+        src/title/{character_scenery,character_wave,character_shadow}.cpp src/draw/effect_queue.cpp \
         src/lighting/{stage,lights,presets}.cpp src/draw/sprite.cpp src/model/mark_motion.cpp \
         src/math/{angles,copy,orientation,vector,projection,truncate}.cpp src/stage/wind.cpp src/save/progress.cpp \
         src/system/{block_pool,task,game_state,input_state}.cpp -o .build/test-character_menu

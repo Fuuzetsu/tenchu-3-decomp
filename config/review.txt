@@ -1157,8 +1157,10 @@
 002c3060 002c3620 reviewed Inventory and carried items
 002c4a10 002c5160 reviewed Character portrait flames
 002c56f0 002c57b0 reviewed Single-player character selection
+002c5d00 002c63b0 reviewed Character selection scenery and shadows
 002c7420 002c74d0 reviewed Single-player character selection
 002c80f0 002c87a0 reviewed Character portrait heat haze
+002c8dc0 002c9a20 reviewed Character selection scenery and shadows
 002c9ac0 002ca120 reviewed Single-player character selection
 002ca1b0 002ca1b0 reviewed Matrices and projection
 002ccfe0 002ccfe0 reviewed Reward rows and Tesshu payout

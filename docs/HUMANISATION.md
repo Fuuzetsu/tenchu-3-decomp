@@ -7318,3 +7318,23 @@ five texture pages, model, textures and 46 animation tracks across
 the three shipped archives. The Japanese file also contains a
 packed 640 by 448 texture after the last listed entry. The loader
 never requests that trailing page through the directory.
+
+## Character selection scenery and shadows
+
+Legacy mesh IDs 493 through 498 name the two paper panels, the
+two shoji, the frame and Tesshu's silhouette. The loader retains
+the old offsets but opens individual meshes. The wider layout
+moves the two sides out by 60 units and omits the silhouette.
+Both layouts start wave tasks whose first callback releases up
+to five buffers. No grid is allocated on this path.
+
+The shadow task resizes both sprites around their bottom centers.
+On odd frames it picks two random scales and interpolates halfway.
+On even frames it adopts the targets directly. The second sprite's
+scale reaches the light task even when the first sprite is visible.
+The left and right choices queue a subtractive quad. The center
+choice and the confirmation sequence omit the shadow.
+
+The scheduler fixture checks model IDs, legacy offsets, placement,
+visibility, alternate redraw, the two outer quads and the missing
+center shadow. It also checks cleanup with populated wave buffers.

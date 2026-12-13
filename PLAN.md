@@ -2127,3 +2127,10 @@ The menu harness passes 60 scheduler cases and both sanitizers.
 The selector archive checks pass on the supplied Xbox disc.
 The survey has 4,158 reviewed functions, 57 generated matches
 and 1,801 unclassified entries.
+
+## Character selection scenery and shadows
+
+Nine more functions match across 5,116 bytes. Both sanitizers pass
+with the actual scenery, wave and shadow tasks. The survey has
+4,167 reviewed functions, 57 generated matches and 1,792
+unclassified entries.
