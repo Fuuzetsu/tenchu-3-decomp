@@ -117,18 +117,7 @@ void renderDischarge(Discharge *bolt)
         appendEffectMatrix(&identityMatrix);
         int drawn = 0;
         for (int j = 0; j < 7; ++j) {
-            corners[0].x = FLOAT_COMPONENT(bolt->point[arc][j].x);
-            corners[1].x = FLOAT_COMPONENT(bolt->point[arc][j].x);
-            corners[2].x = FLOAT_COMPONENT(bolt->point[arc][j + 1].x);
-            corners[3].x = FLOAT_COMPONENT(bolt->point[arc][j + 1].x);
-            corners[0].y = -bolt->point[arc][j].y - bolt->width[arc][j];
-            corners[1].y = -bolt->point[arc][j].y + bolt->width[arc][j];
-            corners[2].y = -bolt->point[arc][j + 1].y - bolt->width[arc][j + 1];
-            corners[3].y = -bolt->point[arc][j + 1].y + bolt->width[arc][j + 1];
-            corners[0].z = FLOAT_COMPONENT(bolt->point[arc][j].z);
-            corners[1].z = FLOAT_COMPONENT(bolt->point[arc][j].z);
-            corners[2].z = FLOAT_COMPONENT(bolt->point[arc][j + 1].z);
-            corners[3].z = FLOAT_COMPONENT(bolt->point[arc][j + 1].z);
+#include "arc_segment.inl"
             int parity = bolt->life[arc] % 2;
             corners[0].v = corners[1].v = (parity * 32 + 128.5f) / 256;
             corners[2].v = corners[3].v = corners[0].v + 31.0f / 256;

@@ -255,10 +255,12 @@
 000b7a50 000b8530 reviewed Mission events, scene files and captions
 000b8610 000b99d0 reviewed Scene playback and sound banks
 000bc560 000bc560 reviewed Ground circle and mirror capture
+000bc6c0 000bc6c0 reviewed Cutscene light commands and attachments
 000bd170 000bd4f0 reviewed Stage lifecycle and event state
 000bd580 000bd580 reviewed Flame tasks, event lights and heat shimmer
 000bec40 000bec40 reviewed Scene playback and sound banks
 000bf2b0 000bf2b0 reviewed Stage lifecycle and event state
+000bf3d0 000bf4b0 reviewed Cutscene light commands and attachments
 000bf510 000c0b80 reviewed Font pages and text layout
 000c0bb0 000c2e70 reviewed Sky domes and landscape selection
 000c2ec0 000c2ec0 reviewed 2D drawing
@@ -290,6 +292,7 @@
 000ee210 000ee560 reviewed Fixed spheres and cutscene discharge
 000eef00 000ef280 reviewed Head aura and spherical glow
 000efc20 000f0730 reviewed Equipment changes and timed particles
+000f1040 000f2070 reviewed Cutscene light commands and attachments
 000f27a0 000f27a0 reviewed LifeC and Mystic particles
 000f2840 000f4870 reviewed Flies, moths, fireflies, bats and mosquitoes
 000f4c50 000f59d0 reviewed Stage 30 firefly groups
@@ -304,8 +307,11 @@
 0011f740 00121500 reviewed LifeC and Mystic particles
 00121a70 00123850 reviewed Hya sprays and stage 5 appearances
 00123de0 001250e0 reviewed Ground circle and mirror capture
+00126730 001276a0 reviewed Cutscene light commands and attachments
 00127b60 00128200 reviewed Fixed spheres and cutscene discharge
+0012e020 0012e0f0 reviewed Cutscene light commands and attachments
 0012ec40 0012ec40 reviewed Joint bleeding and cut timing
+00131450 00132140 reviewed Cutscene light commands and attachments
 001349e0 00134ab0 reviewed Electrical damage and cutscene arcs
 00134b00 00134dc0 reviewed Fixed spheres and cutscene discharge
 00134ee0 00134ee0 reviewed Directional lens flares

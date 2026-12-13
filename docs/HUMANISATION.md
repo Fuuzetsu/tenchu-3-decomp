@@ -5420,3 +5420,32 @@ queues a separate light at all ten points.
 The host test follows the 57 commands per view, joint change, life
 and repeat timers. It checks recorded effect 11, breath-hit color,
 and the two cutscene wrappers ending their children on a cut change.
+
+## Cutscene light commands and attachments
+
+The stage 9 callback selects 14 commands. Five track the named
+Jewel and Bell lights. BellF grows from 5 to 305, then stops its
+child. Early cancellation drops the controller without setting
+the stop flag. The test verifies that flag and ends the stage
+before any stale pointer is dereferenced. The healing variants
+follow eight joints and update opacity from the remaining time.
+An increment on multiples of three takes precedence over the
+final fade. The model fade saturates at 255. CutFz supplies a live
+joint offset to a fuse. Its 400 counter is initialized and checked
+but never decremented by this callback.
+
+TWand samples the second trail endpoint with a wrapped index.
+Its particles compute the center, then use the origin for clipping.
+The radius reaches 202 on frame 48. AyaSpk instead reads the
+previous trail slot without masking the index. Index zero would
+read before the array. The host tests exercise a valid index for
+AyaSpk and the wrap for TWand and IzaEf. AyaSpk aims ten arcs
+toward the attachment and ten toward joint 9. Its timer only
+runs if the countdown flag is set. IzaEf trims both ends of the
+trail and runs three arcs around a random point on the remainder.
+
+The command fixture exercises all 14 branches, including the
+two SPdmg variants, and the out-of-range case. It checks real
+child tasks, fades, endpoint geometry, queue lengths, split-screen
+commands, cut changes and shutdown. The two spark renderers share
+the eight-point batch code, with separate matching compiled bodies.

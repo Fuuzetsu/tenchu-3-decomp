@@ -171,6 +171,8 @@ case "${1:-}" in
         tools/tests/fire_breath.cpp src/math/transform.cpp src/stage/{fire_action,fire_breath,fire_breath_draw,actor_action,actor_animation,enemy_attention}.cpp \
         tools/tests/gero.cpp src/stage/{gero,gero_action,gero_draw,gero_ground,gero_marks,oni_mist,item_contact}.cpp \
         tools/tests/auras.cpp src/stage/{aura_breath,aura_smoke,second_aura,second_aura_draw,skull,skull_draw,head_aura,head_draw,sphere_draw,sphere_glow}.cpp \
+        tools/tests/cut_lights.cpp src/model/lighting.cpp src/stage/{cut_fade,cut_fuse,cut_light_commands,cut_lights,fuse,fuse_draw}.cpp \
+        src/stage/{ayame_sparks,ayame_sparks_draw,iza_light,iza_light_draw,wand_light}.cpp \
         src/stage/{cut_sphere,discharge}.cpp \
         tools/tests/cut_particles.cpp src/stage/{appear,appear_draw,cut_circle,hya_draw,hya_effects,life_draw,life_effects,life_motion,mirror}.cpp src/draw/textured_point.cpp \
         src/stage/{aura,aura_draw,aura_lines,aura_motion,aura_presets}.cpp \

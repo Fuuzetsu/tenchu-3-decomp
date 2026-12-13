@@ -1550,3 +1550,9 @@ generated functions.
 Nine functions match including recorded effect 11 and the breath
 and cutscene variants. The totals are 3,101 reviewed and 51 generated
 functions.
+
+## Cutscene light commands and attachments
+
+Forty functions match for the stage 9 callback, joint lights,
+healing, model fade, fuse, wand, AyaSpk and IzaEf. The totals are
+3,141 reviewed and 51 generated functions.
