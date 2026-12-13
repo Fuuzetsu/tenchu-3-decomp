@@ -14,8 +14,8 @@ struct SkyPreset {
 struct LandscapePreset {
     int offset, height, width, horizon;
     unsigned color;
-    unsigned char textures, columns;
-    signed char repeats, fixed;
+    unsigned char textures, rows;
+    signed char repeats, alternateTexture;
     unsigned char flags;
 };
 

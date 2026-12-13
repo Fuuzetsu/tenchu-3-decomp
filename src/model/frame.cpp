@@ -7,11 +7,11 @@
 #include "model_render.h"
 #include "screen.h"
 #include "screen_capture.h"
+#include "sky_render.h"
 
 extern "C" int sprintf(char *dest, const char *format, ...);
 extern void *graphicsDevice;
 void flushModelPass();
-void drawStageBackground(int view);
 void drawRemoteEffects();
 void updateHostFrame();
 
@@ -114,22 +114,22 @@ void drawModelFrame()
     if (draw.layout == SplitViews) {
         SET_VIEWPORT(vp, 0, 320);
         MODEL_TRANSFORMS(first);
-        drawStageBackground(1);
+        drawSky(1);
         SET_VIEWPORT(vp, 320, 320);
         MODEL_TRANSFORMS(second);
-        drawStageBackground(2);
+        drawSky(2);
     } else if (draw.layout == SingleView) {
         SET_VIEWPORT(vp, 0, 640);
         MODEL_TRANSFORMS(first);
-        drawStageBackground(0);
+        drawSky(0);
     } else {
         SET_VIEWPORT(vp, 0, 640);
         if (isSessionHost()) {
             MODEL_TRANSFORMS(first);
-            drawStageBackground(1);
+            drawSky(1);
         } else {
             MODEL_TRANSFORMS(second);
-            drawStageBackground(2);
+            drawSky(2);
         }
     }
     modelPacketCursor = (modelPacketOffset + (modelPacketBank ? modelPacketStride : 0)) | 0x30000000;

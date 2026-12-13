@@ -2909,3 +2909,28 @@ the wrap seam and the pole for the ring presets. It exercises all
 among the 372 combinations, plus scroll wrap, layout fallback, the
 visibility boundary and scheduler cleanup. The unused alternate
 builder is a folded empty function.
+
+## Sky and landscape drawing
+
+The model frame calls drawSky with viewport zero, one or two. A
+landscape draws first, then the dome, 32 stars for flagged presets
+and the moon billboard. The dome follows the eye and can mirror its
+second layer, use a separate height and draw twice with different
+texture offsets. The first matching blend flag wins, leaving the
+combined-flag fallback unreachable. The caller restores six texture
+stage states and re-enables depth at the end.
+
+The landscape wraps a screen-space strip by the camera yaw and shifts
+its horizon by pitch. It uses the first texture in the selected pair
+even when computing a cell within the strip. Presets 30, 31 and 35
+choose texture 234. Local split views have a half-width of 160 for
+the dome. Connected views use 320. The star positions are camera
+relative, with the fourth coordinate supplying half the sprite size.
+
+Host tests intercept device submissions in all three viewports,
+cover all presets, both connectivity states and the texture changes
+in later sky variants. They verify draw order, projection restoration,
+culling, geometry and texture selection, including side and tilted
+landscape views. Device calls, the session check and the moon
+submission are observed at their interfaces. The separate model
+frame test also uses the shared drawSky entry point.

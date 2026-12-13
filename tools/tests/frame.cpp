@@ -60,7 +60,7 @@ static void recordModel(char kind)
     recordDraw(kind, modelView);
 }
 
-void drawStageBackground(int id)
+void drawSky(int id)
 {
     recordDraw('B', id == 2);
     assert(id == ((split || sessionConnected) ? (viewSlot == &firstViewMatrix ? 1 : 2) : 0));

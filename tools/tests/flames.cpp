@@ -429,6 +429,7 @@ static void rain()
 
 void checkStageLights();
 void checkSky();
+void checkSkyDraws();
 void checkStageEffects();
 
 int main()
@@ -444,6 +445,7 @@ int main()
     checkStageEffects();
     storm();
     checkSky();
+    checkSkyDraws();
     weatherRegions();
     rain();
 }

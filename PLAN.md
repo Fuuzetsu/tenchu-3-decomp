@@ -878,3 +878,10 @@ its stage-specific presets.
 checks 637,430 code/table bytes, 219,578 data bytes, 23,327,892 BSS bytes
 and 632 bytes of exception code and metadata. Follow the dome buffers
 and landscape presets through the render passes and split views.
+
+## Sky and landscape drawing
+
+1,802 reviewed game functions and 51 generated entries match. The build
+checks 642,798 code/table bytes, 220,106 data bytes, 23,328,296 BSS bytes
+and 632 bytes of exception code and metadata. Trace the smaller rains
+task attached to enemy models and scenery.
