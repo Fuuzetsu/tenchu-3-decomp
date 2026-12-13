@@ -7,11 +7,13 @@
 #include "input.h"
 #include "multiplayer_menu.h"
 #include "packet_api.h"
+#include "portrait_flame.h"
 #include "save.h"
 #include "session_packet.h"
 #include "texture_cache.h"
 #include "view.h"
 #include "wind.h"
+#include "test_view.h"
 #include <cassert>
 #include <cstring>
 
@@ -26,18 +28,35 @@ SpritePacket *spriteBuffer = &output;
 PacketCursor *packetCursor;
 DrawQueue drawQueue;
 DrawQueue::DrawQueue() {}
-Wind *stageWind;
+unsigned stageSignals;
+float captureWidth = 1280, captureHeight = 480;
+static int texture, loads, draws, flameDraws, lastPacketBlend, randomCalls;
+static bool testParticle;
+float randomUnit() { ++randomCalls; return .5f; }
+int randomBelow(int n) { return n / 2; }
+void effectProjection(int index, Matrix4 *m) { assert(!index); *m = projection; }
+void effectView(int index, Matrix4 *m) { assert(!index); *m = identity; }
 void setSessionExit(int value) { sessionExit = value; }
-PortraitFlame *startPortraitFlame(const Vec4 *origin, float size, int count)
+
+void DrawQueue::screenSprite(const TexturedPoint *points)
 {
-    assert((origin->x == 20 || origin->x == -20) && origin->y == -126.5f && origin->z == -150);
-    assert(size == 14.5f && count == 180);
-    PortraitFlame *flame = (PortraitFlame *)createTask(0, 28000, sizeof(PortraitFlame), "lifeF");
-    flame->origin = *origin;
-    return flame;
+    if (texture == ErrorTexture)
+        return;
+    assert(texture == 6);
+    int index = flameDraws++ % 90;
+    assert(lastPacketBlend == (index < 45 ? 68 : 72));
+    unsigned tint = index % 3 ? 0x753f19 : 0x7f3f1f;
+    for (int i = 0; i < 4; ++i) {
+        assert((points[i].color & 0xffffff) == tint);
+        assert(points[i].z == 0xffc00 / 150994944.0f);
+        assert(points[i].v == (i < 2 ? 160.5f : 191.5f) / 256);
+        if (testParticle) {
+            assert((points[i].color >> 24) == 120);
+            assert(points[i].u == ((i & 1) ? 95.5f : 64.5f) / 256);
+            assert(points[i].x == 320 * (1 + (i == 0 ? -8 : i == 3 ? 8 : 0)));
+        }
+    }
 }
-static int texture, loads, draws;
-void DrawQueue::screenSprite(const TexturedPoint *) { assert(texture == ErrorTexture); }
 static bool musicReady;
 
 TextureCache textureCache;
@@ -54,12 +73,11 @@ int TextureCache::loadGroup(const char *name, int mode)
 }
 int playMusic(unsigned short track) { assert(track == 10); return musicReady; }
 void finishFade(FadeMode mode) { assert(mode == ToBlack || mode == FromBlack); }
-Wind *startWind(float x, float y, int ticks) { assert(x == .1f && !y && ticks == 3000); return 0; }
 MenuSmoke *startMenuSmoke(int depth) { assert(depth == 0xff200); return 0; }
 void prepareSprite(SpritePacket *, int corners) { assert(corners == 2); }
 void uploadResultPage(void *, int mode) { assert(mode == 0); }
 PacketCursor *resetPacketBlend(PacketCursor *p) { return p; }
-PacketCursor *setPacketBlend(PacketCursor *p, unsigned mode) { assert(mode == 68); return p; }
+PacketCursor *setPacketBlend(PacketCursor *p, unsigned mode) { assert(mode == 68 || mode == 72); lastPacketBlend = mode; return p; }
 PacketCursor *clearPacketTexture(PacketCursor *p) { texture = -1; return p; }
 PacketCursor *setPacketTexture(PacketCursor *p, int slot) { texture = slot; return p; }
 PacketCursor *packetState(PacketCursor *p, unsigned mode) { assert(mode <= 1); return p; }
@@ -166,6 +184,8 @@ static void checkSetup(unsigned mode)
     }
     assert(!output.height && output.corners[0].y > 2192 * 16);
     result = 2;
+    destroyTask(stageWind);
+    stageWind = 0;
     destroyTask(menu);
     runTasks(0);
     runTasks(0);
@@ -330,7 +350,7 @@ static MultiplayerMenu *openRoster(bool versus, unsigned mask, int online, int h
     allowFade = fadeDone = false;
     MultiplayerMenu *menu = openMultiplayerMenu(&result);
     runTasks(0);
-    stageWind = (Wind *)createTask(0, 20000, sizeof(Wind), "Wind");
+    assert(stageWind && stageWind->horizontal == .1f && stageWind->period == 3000);
     for (int tick = 0; tick < (versus ? 16 : 10); ++tick)
         runTasks(0);
     assert(!result && menu->phase == 10 && loads == 3 && !padDialogOpen);
@@ -373,6 +393,7 @@ static void finishRoster(MultiplayerMenu *menu, int first, int second)
 {
     assert(menu->phase == 100 && menu->confirmed[0] && menu->confirmed[1]);
     assert(menu->flames[0]->origin.x == -20 && menu->flames[1]->origin.x == 20);
+    assert(menu->flames[0]->width == 14.5f && menu->flames[1]->count == 180);
     menuButtons[0] = menuButtons[1] = pressedButtons[0] = pressedButtons[1] = 0;
     runTasks(0);
     assert(menu->phase == 101 && menu->timer == 19);
@@ -478,11 +499,43 @@ static void checkSessionRoster()
     cancelRoster(menu);
 }
 
+static void checkFlame()
+{
+    startWind(.1f, 0, 3000);
+    Vec4 center = {0, 0, -150, 0};
+    PortraitFlame *flame = startPortraitFlame(&center, 14.5f, 180);
+    assert(flame->burst == 15 && flame->origin.w == 1 && flame->count == 180);
+    randomCalls = flameDraws = 0;
+    testParticle = true;
+    runTasks(0);
+    testParticle = false;
+    assert(flameDraws == 90 && randomCalls == 3 + 180 * 6);
+    assert(flame->burst == 14 && flame->life[179] == 15 && flame->size[179] == 8);
+    assert(!flame->active[180] && flame->active[179]);
+    runTasks(1);
+    assert(flameDraws == 180 && flame->burst == 14);
+    stageWind->velocity.x = .0625f;
+    runTasks(0);
+    assert(flame->alpha[0] == 112 && flame->life[0] == 14 && flame->position[0].x == .0625f);
+    for (int i = 0; i < 15; ++i)
+        runTasks(0);
+    assert(!flame->burst && !flame->active[0]);
+    runTasks(0);
+    assert(flame->active[0] && flame->size[0] == 4 && flame->alpha[0] == 15 * 8);
+    stageSignals = 1;
+    runTasks(0);
+    runTasks(0);
+    stageSignals = 0;
+    assert(!stageWind && taskCount == 2);
+}
+
 int main()
 {
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
                       resourceEntries, ResourceSlots);
     initTasks();
+    initView();
+    checkFlame();
     for (int mask = 0; mask < 8; ++mask) {
         setMenuRepeatBlock(mask & 1);
         sessionClosing = mask & 2;

@@ -6,6 +6,7 @@
 #include "multiplayer_menu.h"
 #include "packet_api.h"
 #include "player_frame.h"
+#include "portrait_flame.h"
 #include "results.h"
 #include "save.h"
 #include "session_packet.h"

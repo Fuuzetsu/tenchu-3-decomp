@@ -2098,3 +2098,10 @@ The two roster functions add 13,655 code and table bytes. The
 local and session tests pass under both sanitizers. The survey
 has 4,137 reviewed functions, 57 generated matches and 1,822
 unclassified entries.
+
+## Character portrait flames
+
+Four functions match across 3,273 code bytes. Both menu paths
+run with the recovered portrait and wind updates in the native
+fixture. Sanitizer checks pass. The survey has 4,141 reviewed
+functions, 57 generated matches and 1,818 unclassified entries.

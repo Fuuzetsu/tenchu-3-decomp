@@ -7248,3 +7248,19 @@ The native fixture checks all twenty portrait and name pairings,
 grid wrap, locked cells, duplicate picks, unconfirming a portrait,
 the missing-controller dialog and both local and network handoffs.
 The packet tests capture the host and guest sends locally.
+
+## Character portrait flames
+
+The shared character-selection effect has 500 slots. Multiplayer
+uses 180 per player. Every slot in the requested count consumes
+random values and responds to wind, while the drawing loop uses
+only the first half. The blend switches at one quarter of the
+count. Every third sprite has brighter low color bits.
+
+A fifteen-frame burst changes the spawn area, initial velocity,
+damping, size and alpha. Each particle cycles through four cells
+on texture six. The renderer builds a camera-facing quad around
+the position, rotates it in the camera plane and projects the
+corners into screen coordinates at a fixed depth. The native
+fixture checks both blends, color, projection, particle recycling,
+wind, stage exit and the draw-only scheduler pass.

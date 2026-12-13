@@ -1154,6 +1154,7 @@
 002c0400 002c0400 reviewed Actor sound range and room selection
 002c0420 002c0e20 reviewed Inventory and carried items
 002c3060 002c3620 reviewed Inventory and carried items
+002c4a10 002c5160 reviewed Character portrait flames
 002ca1b0 002ca1b0 reviewed Matrices and projection
 002ccfe0 002ccfe0 reviewed Reward rows and Tesshu payout
 002cd1a0 002cd2a0 reviewed Saved progress
