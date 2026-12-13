@@ -1867,3 +1867,11 @@ entries.
 The four storage helpers add 1,887 matching instruction bytes and
 the save paths. The survey has 3,969 reviewed functions and 1,990
 unclassified entries. Host failure tests pass under both sanitizers.
+
+## Startup, opening sequence and mission loading
+
+Eleven functions add 2,861 bytes of code and jump tables. The mission
+record now extends Task and the preload table covers all 31 stages.
+Startup, skips, delayed loading and the peer handoff pass host and
+sanitizer tests. The survey has 3,980 reviewed functions and 1,979
+unclassified entries.

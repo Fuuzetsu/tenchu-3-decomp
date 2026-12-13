@@ -313,9 +313,20 @@ struct Actor : CollisionBody {
     unsigned char unknown788[0x50];
 };
 
-struct Mission {
-    unsigned char unknown00[0x3c];
-    Actor *player;
+struct Mission : Task {
+    unsigned frames;
+    unsigned substep, phase;
+    unsigned resumePhase;
+    int menuChoice, unknown34;
+    Task *scene;
+    Actor *player, *secondPlayer;
+    Task *unknown44;
+    float loadProgress;
+    unsigned unknown4c;
+    signed char sceneReady, unknown51[3];
+    int loadingScreen;
+    short mode, option;
+    signed char skipIntro, unknown5d, nextMode, titleCycle;
 };
 
 struct StageBox {

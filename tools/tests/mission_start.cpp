@@ -1,0 +1,246 @@
+#include "area_loading.h"
+#include "audio.h"
+#include "body_list.h"
+#include "draw_queue.h"
+#include "enemy.h"
+#include "environment.h"
+#include "fade.h"
+#include "item_manager.h"
+#include "linkage.h"
+#include "mission.h"
+#include "movie.h"
+#include "packet_api.h"
+#include "save_task.h"
+#include "session_packet.h"
+#include "settings.h"
+#include "stage_collision.h"
+#include "stage_control.h"
+#include "stage_props.h"
+#include "stage_resources.h"
+#include "texture_cache.h"
+#include "view.h"
+#include "weapon_effects.h"
+#include <cassert>
+#include <cstring>
+#include <initializer_list>
+
+static Mission proc;
+Mission *mission;
+short currentStage, missionNumber, storyMoviePlaying;
+signed char movieStopRequested, storyMovie;
+unsigned stageSignals, displayFlags, screenEffects, frameBlend, controlLocks;
+unsigned short commonResourcesReady, stageLayout, secondLayout;
+int stageLoadStep, stageValue674, onlineEnabled, cableConnected, sessionInterrupted, peerReady;
+Task *activeSaveTask;
+Actor *playerActors[2];
+static Actor actors[2];
+static Camera camera;
+Camera *primaryCamera = &camera;
+TextureCache textureCache;
+DrawQueue drawQueue;
+static int saves, resets, releases, regions, ratings, music, lightResets, soundStage, soundReady;
+static int scene, loaded, collisions, props, players, effects, stageStarted, sessionResets;
+static unsigned signals;
+static signed char *ready;
+static int *loading;
+
+Task *createTask(TaskCallback callback, short priority, unsigned size, const char *name)
+{
+    assert(!std::strcmp(name, "Procs") && size == sizeof(proc) && priority == -32766);
+    proc = {};
+    proc.update = callback;
+    return &proc;
+}
+
+void resetProcessEffects() { ++resets; }
+void finishFade(FadeMode mode) { assert(mode == FromBlack); }
+void beginAutoLoad() { ++saves; activeSaveTask = &proc; }
+void applyRegionalEffects() { ++regions; }
+StageLoad *startSceneLoad(unsigned short index, signed char *done)
+{
+    scene = index;
+    ready = done;
+    assert(!*ready);
+    return nullptr;
+}
+int stageResourceIndex() { return currentStage + 4; }
+void releaseScene(int index) { assert(index == currentStage + 4); ++releases; }
+TextureIndex::TextureIndex() {}
+TextureIndex::~TextureIndex() {}
+TextureCache::TextureCache() {}
+TextureCache::~TextureCache() {}
+void TextureCache::releaseGroup(const char *name)
+{
+    assert(!std::strcmp(name, "ESRB.con") && ratings % 240 == 0);
+    ++releases;
+}
+DrawQueue::DrawQueue() {}
+void DrawQueue::screenSprite(const TexturedPoint *v)
+{
+    assert(v[0].x == 0 && v[0].y == 0 && v[3].x == 640 && v[3].y == 480);
+    assert(v[1].u == 1 && v[2].v == 1 && v[3].color == 0x80808080);
+    ++ratings;
+}
+PacketCursor *setPacketTexture(PacketCursor *c, int texture) { assert(texture == 73); return c; }
+PacketCursor *setPacketBlend(PacketCursor *c, unsigned blend) { assert(blend == 0x44); return c; }
+void updateTitle(void *) { assert(false); }
+void runMission(void *) { assert(false); }
+
+void loadStageSounds(int stage) { soundStage = stage; }
+int stageSoundsReady() { return soundReady; }
+void startFade(int frames, FadeMode mode)
+{
+    assert((frames == 5 && mode == ToBlack) || (frames == 60 && mode == FromBlack));
+}
+void resetLights() { ++lightResets; }
+void startBodyContacts() {}
+void beginCollisionLoad(short stage) { assert(stage == currentStage); }
+void resetNoticeableItems() {}
+void resetFallenActors() {}
+void openLoadingScreen(int *status, int stage)
+{
+    assert(stage == currentStage && !*status);
+    loading = status;
+}
+void resetStage() {}
+int loadStage() { return loaded; }
+int loadCollision() { return collisions; }
+void createStageProps() { ++props; }
+Actor *createPlayer(unsigned char player, short layout)
+{
+    assert(layout == (player ? secondLayout : stageLayout));
+    ++players;
+    return &actors[player];
+}
+void initWeaponEffects() { ++effects; }
+void loadStageLighting(int stage) { assert(stage == currentStage); }
+int startStageScene(int stage) { assert(stage == currentStage); return stageStarted; }
+void queueSessionSignal(unsigned flags) { assert(flags == 2); }
+unsigned sessionSignals() { return signals; }
+void clearSessionSignal(unsigned flags) { signals &= ~flags; }
+void resetSessionFrames() { ++sessionResets; }
+int musicState() { return music; }
+
+static void tick() { proc.update(&proc); }
+
+static void checkOpening(int skip)
+{
+    changeMissionProcess(&proc, playOpening);
+    tick();
+    assert(gameMode == TitleScreen && storyMovie == 1 && !movieStopRequested);
+    for (int movie : {1, 4, 6}) {
+        assert(storyMovie == movie);
+        tick();
+        assert(storyMovie == movie);
+        storyMovie = 0;
+        movieStopRequested = movie == skip;
+        tick();
+        if (movie != 6)
+            tick();
+        if (movieStopRequested)
+            break;
+    }
+    assert(proc.phase == 50 && !proc.frames);
+    int before = ratings;
+    for (int i = 0; i < 240; ++i)
+        tick();
+    assert(ratings == before + 240 && proc.frames == 240);
+    tick();
+    tick();
+    tick();
+    assert(proc.update == updateTitle && !proc.frames && !proc.phase);
+}
+
+int main()
+{
+    resetSaveData();
+    gameSave.progress.unlocks = 17;
+    createMission(3, 9);
+    assert(mission == &proc && proc.mode == 3 && proc.option == 9 && proc.group == 1);
+    assert(progress.unlocks == 17 && proc.update == beginStartup);
+    tick();
+    assert(!scene && ready == &proc.sceneReady && proc.update == loadStartupSave);
+    tick();
+    assert(!saves);
+    *ready = 1;
+    tick();
+    tick();
+    assert(saves == 1 && gameMode == 14 && !regions);
+    gameSave.musicVolume = gameSave.effectsVolume = 19;
+    activeSaveTask = nullptr;
+    tick();
+    assert(gameSave.musicVolume == 100 && gameSave.effectsVolume == 100 && regions == 1);
+    tick();
+    assert(proc.update == playOpening);
+    checkOpening(0);
+    checkOpening(1);
+    checkOpening(4);
+    assert(releases == 3);
+    releaseMissionScene();
+    assert(releases == 4);
+    setNextMode(3);
+    assert(proc.nextMode == 3);
+
+    changeMissionProcess(&proc, loadMission);
+    currentStage = 2;
+    stageLayout = 3;
+    tick();
+    assert(proc.phase == 10 && !soundStage);
+    currentStage = 4;
+    stageLayout = 1;
+    secondLayout = 2;
+    gameFlags = SplitScreen;
+    resetMissionProcess(&proc);
+    tick();
+    assert(proc.phase == 1 && soundStage == 4);
+    soundReady = 1;
+    tick();
+    tick();
+    assert(lightResets == 1 && scene == 1 && proc.phase == 11);
+    tick();
+    assert(!loading);
+    commonResourcesReady = 1;
+    tick();
+    assert(loading == &proc.loadingScreen && proc.phase == 12);
+    *ready = 1;
+    tick();
+    assert(scene == 8 && !*ready && proc.phase == 13);
+    *ready = 1;
+    tick();
+    tick();
+    assert(!proc.loadProgress && proc.phase == 14);
+    loaded = 1;
+    tick();
+    tick();
+    assert(proc.loadProgress == 1 && !props);
+    collisions = 1;
+    tick();
+    tick();
+    assert(props == 1 && *loading == 1 && players == 2);
+    assert(playerActors[0] == proc.player && playerActors[1] == proc.secondPlayer);
+    tick();
+    assert(!effects);
+    *loading = -1;
+    tick();
+    tick();
+    assert(effects == 1 && proc.phase == 18);
+    onlineEnabled = cableConnected = stageStarted = peerReady = 1;
+    tick();
+    tick();
+    assert(proc.phase == 19 && !sessionResets);
+    signals = 3;
+    tick();
+    assert(!signals && !peerReady && sessionResets == 1 && proc.update == runMission);
+    proc.update = loadMission;
+    proc.phase = 18;
+    onlineEnabled = 0;
+    tick();
+    assert(!proc.phase && proc.update == runMission && sessionResets == 1);
+    proc.update = loadMission;
+    proc.phase = 20;
+    tick();
+    assert(proc.phase == 20);
+    music = MusicIdle;
+    tick();
+    assert(proc.update == updateTitle);
+}

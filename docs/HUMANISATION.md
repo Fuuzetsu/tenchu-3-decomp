@@ -6589,3 +6589,26 @@ the previous voice setting after a successful read. An unexpected
 file size returns before closing the handle. Both transfer functions
 report success if the initial directory operation fails. The separate
 existence check returns false in that case.
+
+## Startup, opening sequence and mission loading
+
+The 96-byte Procs task owns the mission, its two player references,
+the current process phase and the flags shared with scene loading.
+The initial callback starts scene zero. When the scene reports ready
+the next callback enters mode 14 and starts automatic loading. Once
+that task ends, startup restores the default music and effects levels,
+swaps back to the preceding game mode and applies regional effects.
+
+Opening playback requests movie IDs 1, 4 and 6. Skipping the first
+or second bypasses the remaining movies. All paths draw the rating
+texture for 240 frames before releasing ESRB.con and entering the
+title process. The test exercises completion and both skips.
+
+Mission loading checks a 31 by 3 sound table, falling back to column
+zero for higher layouts. Common textures allow the loading screen
+to start before all common data is ready. Stage data, collision and
+player creation follow in order. The loading screen must acknowledge
+completion before lighting and the stage scene start. A connected
+session also waits for signal 2 or the session override. The fixture
+uses simulated completion flags to test each wait and both handoffs.
+The exact purpose of some title fields and the override is tentative.

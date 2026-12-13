@@ -1077,6 +1077,8 @@
 002a3ab0 002a3f50 reviewed Actor suspension and stage tasks
 002a4010 002a4010 reviewed Mission skills and ability menu
 002a4520 002a4520 reviewed Actor status and positioning
+002a4a70 002a4e00 reviewed Startup, opening sequence and mission loading
+002a7330 002a7330 reviewed Startup, opening sequence and mission loading
 002a8d10 002a8d30 reviewed Mission skills and ability menu
 002aa430 002aa5d0 reviewed 2D drawing
 002aa5e0 002aa6f0 reviewed Projected lines and cylinders
