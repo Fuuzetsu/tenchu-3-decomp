@@ -24,7 +24,7 @@ void updateEmptyAttachment(void *data)
 
 void redrawPairedAttachment(void *data)
 {
-    ActorAttachment *item = (ActorAttachment *)data;
+    AttachedBody *item = (AttachedBody *)data;
     if (!item->parentModel)
         drawModel(&item->lighting, 0x1002);
     else if (!(item->parentModel->renderFlags & 0x80000000) &&

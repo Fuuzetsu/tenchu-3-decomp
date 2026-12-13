@@ -111,6 +111,11 @@ case "${1:-}" in
         src/math/{copy,matrix,projection,transform,vector}.cpp src/collision/body.cpp \
         src/model/{frame_nodes,remote_equipment,step}.cpp src/stage/{attack_segment,attachment_transform}.cpp -o .build/test-segments
     .build/test-segments
+    "${host[@]}" tools/tests/arrows.cpp \
+        src/math/{angles,copy,distance,matrix,orientation,products,projection,rotation,transform,vector}.cpp \
+        src/model/step.cpp src/stage/{actor_status,arrow_flight,arrow_start,attachment_pair,attachment_transform,bow,flying_model,weapon_effects,wind}.cpp \
+        src/collision/{body,body_list}.cpp src/system/block_pool.cpp -o .build/test-arrows
+    .build/test-arrows
     "${host[@]}" tools/tests/commands.cpp \
         src/math/angles.cpp src/stage/{actor_commands,command_actions,command_patterns,enemy_init,item_use}.cpp -o .build/test-commands
     .build/test-commands

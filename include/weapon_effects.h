@@ -1,7 +1,6 @@
 #pragma once
 
-#include "collision.h"
-#include "lighting.h"
+#include "attached_body.h"
 #include "wind.h"
 
 struct WeaponPreset {
@@ -11,22 +10,17 @@ struct WeaponPreset {
     Vec4 start, end;
 };
 
-struct WeaponEffect : CollisionBody {
-    unsigned short phase, frame, preset, timer;
-    ModelLighting model;
-    struct Actor *owner;
-    ModelLighting *parent;
-    unsigned short unknown248, joint;
+struct WeaponEffect : AttachedBody {
     unsigned flags;
     int active;
-    unsigned unknown254;
+    float jointDistanceSquared;
     struct FireEffect *fire;
     Vec4 velocity, target;
 };
 
 struct WeaponMaster : Task {
     unsigned short closePhase, unknown22;
-    int unknown24;
+    int embeddingCount;
     unsigned char unknown28[8];
     WeaponEffect effects[32];
     Gust gusts[8];
@@ -44,3 +38,11 @@ WeaponEffect *allocateWeaponEffect(int preset, unsigned short joint, ModelLighti
 void cancelWeaponEffect(void *data);
 void initFlyingEffect(void *data);
 void updateLooseEffect(void *data);
+
+void drawFlyingModel(WeaponEffect *effect);
+int findContactJoint(WeaponEffect *effect);
+int traceFlyingModel(WeaponEffect *effect, int sound);
+void updateFireArrow(void *data);
+void burstFireArrow(void *data);
+void updateArrow(void *data);
+void updateEmbeddedArrow(void *data);

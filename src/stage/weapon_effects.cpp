@@ -63,7 +63,7 @@ void initWeaponEffects()
     int index;
     system = (WeaponMaster *)createTask(updateWeaponEffects, 0x23f0, sizeof(WeaponMaster), "WepMst");
     system->group = 17;
-    system->unknown24 = 0;
+    system->embeddingCount = 0;
     system->unknown22 = 0;
     system->closePhase = 0;
     resource = (unsigned char *)modelResources[94].model;
@@ -83,7 +83,7 @@ void initWeaponEffects()
         current->preset = 23;
         current->timer = 0;
         current->flags = 0;
-        current->unknown248 = 0;
+        current->embeddingIndex = 0;
         current->active = 0;
         current->owner = 0;
         current->parent = 0;
@@ -203,7 +203,7 @@ WeaponEffect *allocateWeaponEffect(int preset, unsigned short joint, ModelLighti
                     (unsigned char *)modelResources[geometry->modelId].model + geometry->offset;
                 record->timer = 0;
                 record->flags = 0;
-                record->unknown248 = 0;
+                record->embeddingIndex = 0;
                 record->owner = owner;
                 record->parent = parent;
                 record->model.parent = 0;

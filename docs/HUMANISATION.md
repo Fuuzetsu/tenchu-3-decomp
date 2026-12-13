@@ -4909,3 +4909,25 @@ Tests drive all eight joint pairs, body fallback, history reset,
 paired binding selection and the two frame parities. They also check
 the queued draws, null entries, special rotations and the 32-entry
 limit through the joint and matrix functions.
+
+## Airborne model effects
+
+The two ordinary presets wait on a parent joint for a release flag.
+One flag clears the aimed shot bit. Both leave four moving frames before
+collision registration. Fire arrows start on a joint or at the owner's
+position. A hit on an actor starts the burst immediately, while a hit on
+the stage backs up one step and starts the burst on the next tick.
+
+The trace spans two and a half velocity steps at the tip of the model.
+A terrain-side check follows a missed line trace. The Y cutoff can return
+with the collision position still at the start of the trace. The other
+paths restore the current tip. The nearest joint search starts at joint
+eight with a strict squared-distance limit of one million. The game stores
+an embedded arrow relative to that joint, then rebuilds its transform on
+each frame. Its sequence number lets the fifth embedding shorten the
+first one's lifetime, even across different targets.
+
+Tests cover the two release flags, both burst timings, stage and terrain
+sounds, the Y cutoff, a moving joint, hiding and retiring the parent,
+both routes to fading, and cleanup in the collision registry. The shared
+alternate draw callback uses the common prefix of both effect types.

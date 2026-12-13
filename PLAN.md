@@ -1410,3 +1410,9 @@ strips, droplets and eTuba sparks. The total is 2,847 reviewed and
 Eight more functions match for contact bounds, model transforms and
 the remote drawing queue. The totals are 2,855 reviewed and 51 generated
 functions.
+
+## Airborne model effects
+
+Nine functions match for ordinary and fire arrows, collision traces,
+embedding and removal. There are 2,864 reviewed and 51 generated
+functions.

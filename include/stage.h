@@ -3,7 +3,7 @@
 #include "game_math.h"
 #include "game_state.h"
 #include "lighting.h"
-#include "collision.h"
+#include "attached_body.h"
 #include "loadout.h"
 #include "input.h"
 
@@ -16,16 +16,7 @@ struct ActorAnimation {
 
 struct ActorFrameEvent;
 
-struct ActorAttachment : CollisionBody {
-    unsigned short phase;
-    short frame;
-    unsigned short id;
-    short trailIndex;
-    ModelLighting lighting;
-    Actor *owner;
-    ModelLighting *parentModel;
-    short trailFrame;
-    unsigned short mode;
+struct ActorAttachment : AttachedBody {
     ActorAttachment *children[2];
     union {
         struct { Vec4 endpoints[2], previousEndpoints[2]; };
