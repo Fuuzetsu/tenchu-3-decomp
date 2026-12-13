@@ -143,10 +143,11 @@ void startBodyContacts() {}
 void beginCollisionLoad(short stage) { assert(stage == currentStage); }
 void resetNoticeableItems() {}
 void resetFallenActors() {}
-void openLoadingScreen(int *status, int stage)
+LoadingScreen *openLoadingScreen(int *status, unsigned stage)
 {
     assert(stage == currentStage && !*status);
     loading = status;
+    return nullptr;
 }
 void resetStage() {}
 int loadStage() { return loaded; }

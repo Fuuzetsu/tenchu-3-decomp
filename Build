@@ -217,6 +217,10 @@ case "${1:-}" in
         src/title/{preview,preview_data}.cpp src/stage/skills.cpp \
         src/system/{block_pool,task,game_state}.cpp src/draw/sprite.cpp -o .build/test-preview
     .build/test-preview
+    "${host[@]}" tools/tests/loading_screen.cpp \
+        src/title/{loading_start,loading_path,loading_routes,loading_hints}.cpp \
+        src/system/{block_pool,task,game_state}.cpp src/draw/sprite.cpp src/math/truncate.cpp -o .build/test-loading_screen
+    .build/test-loading_screen
     "${host[@]}" tools/tests/mission_run.cpp \
         src/stage/{mission_failure,footprints,mission_end,mission_timer}.cpp src/save/progress.cpp src/system/game_state.cpp -o .build/test-mission_run
     .build/test-mission_run

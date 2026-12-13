@@ -2063,3 +2063,10 @@ Both narration functions match across 2,412 code and table bytes.
 The timing, music and sheet tables add 1,412 bytes. The preview tests
 pass with both sanitizers. The survey has 4,121 reviewed functions,
 57 generated matches and 1,838 unclassified entries.
+
+## Loading routes, spline and hints
+
+Five functions match across 2,578 code and table bytes. The
+route data adds 1,872 verified bytes. The native tests pass under
+both sanitizers. The survey has 4,126 reviewed functions, 57
+generated matches and 1,833 unclassified entries.

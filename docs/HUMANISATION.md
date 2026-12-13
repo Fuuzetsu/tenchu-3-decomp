@@ -7140,3 +7140,23 @@ the extra 64 pixels of travel, and tests Start during B-side playback.
 The audio and drawing calls are simulated. It delays music and scene
 readiness, checks the two scrolling layers and verifies channel and
 bank teardown before the task returns control.
+
+## Loading routes, spline and hints
+
+Each character has ten ordinary route pointers and two for stages
+29 and 30. The data is arranged by travel sequence, while callers
+index the pointers by stage ID. Stage nine uses the stage eight
+destination label. Stages ten through 28 use the first route as a
+fallback. An origin of 255 hides the start label and trail.
+
+The route reader can reposition the start, set a destination and
+pan, pan independently, or end the script. All 36 supplied routes
+specify a duration of 300. The interpolation step is half the
+reciprocal of that value. A quadratic B-spline with four control
+points supplies two continuous trail segments.
+
+The hint strip uses texture 19. The upper 72 pixels stay visible
+and three 48-pixel bands fade in succession over 960 time units
+each. The character-specific strip index is still computed. The
+native fixture checks route selection for every stage ID, command
+completion, spline endpoints, opacity clamps and hint strip UVs.
