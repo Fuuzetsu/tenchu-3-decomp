@@ -1,3 +1,4 @@
+#include "oni_effect.h"
 #include "enemy_aura.h"
 #include "enemy.h"
 #include "flying_effects.h"
@@ -6,8 +7,6 @@
 #include "screen.h"
 #include "stage_resources.h"
 
-void createOniEffects(ModelLighting *model, float *health);
-void createOniAura(ModelLighting *model);
 void createEyeEffect(ModelLighting *model, float *health);
 void createArmEffect(ModelLighting *model, float *health);
 void createAttachmentDust(ActorAttachment *attachment, unsigned *flags, float scale);

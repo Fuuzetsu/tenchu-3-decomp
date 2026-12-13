@@ -1605,3 +1605,8 @@ The totals are 3,299 reviewed and 51 generated functions.
 
 Twenty-two functions match including all five tasks for effect 63.
 The totals are 3,321 reviewed and 51 generated functions.
+
+## Oni bands, drops, flames and ribbons
+
+Twenty-three functions and the two-slot aura registry match.
+The totals are 3,344 reviewed and 51 generated functions.

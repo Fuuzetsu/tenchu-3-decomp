@@ -1,3 +1,4 @@
+#include "oni_effect.h"
 #include "model_effects.h"
 #include "actor_events.h"
 #include "block_pool.h"
@@ -92,7 +93,7 @@ Task *createRain(int amount, ModelLighting *) { assert(amount == 8); ++rain; ret
 Breath *createBreath(ModelLighting *, float *) { ++breath; return nullptr; }
 Bubbles *createBubbles(ModelLighting *, float *) { ++bubbles; return nullptr; }
 void createOniEffects(ModelLighting *, float *) {}
-void createOniAura(ModelLighting *) {}
+OniAura *createOniAura(ModelLighting *) { return nullptr; }
 void createEyeEffect(ModelLighting *, float *) { ++eyes; }
 void createArmEffect(ModelLighting *, float *) { ++arms; }
 void createAttachmentDust(ActorAttachment *, unsigned *, float) {}

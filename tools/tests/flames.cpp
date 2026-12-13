@@ -444,6 +444,7 @@ void checkEndingEffects();
 void checkSceneryParticles();
 void checkStage9Boss();
 void checkGunEffect();
+void checkOni();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -477,6 +478,7 @@ int main()
     checkSceneryParticles();
     checkStage9Boss();
     checkGunEffect();
+    checkOni();
     checkCutParticles();
     checkRibbons();
 }

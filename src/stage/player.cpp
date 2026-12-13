@@ -1,3 +1,4 @@
+#include "oni_effect.h"
 #include "character.h"
 #include "player_camera.h"
 #include "linkage.h"
@@ -5,8 +6,6 @@
 extern "C" void *memcpy(void *dest, const void *source, unsigned size);
 extern "C" void *memset(void *dest, int value, unsigned size);
 
-void createOniEffects(ModelLighting *model, float *health);
-void createOniAura(ModelLighting *model);
 void createEyeEffect(ModelLighting *model, float *health);
 void createArmEffect(ModelLighting *model, float *health);
 

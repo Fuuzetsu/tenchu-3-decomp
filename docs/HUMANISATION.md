@@ -5637,3 +5637,25 @@ The joint test now drives all five tasks, checking the packed
 coordinates, each screen's first 18 submissions, both hidden gas
 slots, delayed activation, segment motion, fading, host selection
 and expiry through frame 122.
+
+## Oni bands, drops, flames and ribbons
+
+Model 17 starts ten snake bands spaced along joint 14, a falling
+drop from joint 15, twenty flames and ten capture quads. Their
+shared gate first requires a submission this frame. It then
+accepts stage 8 layout 1 unconditionally and rejects stage 9
+layout 1. Elsewhere it rejects health below one. Invisibility
+freezes simulation. Removal and stage exit still end the tasks.
+The drop takes half the change in joint position. Its delay starts
+counting down at the first splash, which creates one oniB2 mist.
+
+Models 16 and 17 also use oniKK. Two slots track eight samples
+each of joints 30/28 and 25/23. The animation command selects the
+two sides independently. New endpoints are read before history
+shifts, so the first two samples agree. Each strip alternates
+edges through seven cubic spline spans with six subdivisions.
+Projection reuses the preceding U and V for each edge. The alpha
+expression multiplies the span number by the local vertex index.
+Host tests cover the stage exceptions, drops and wind, the 41
+initial draws per view, split and online capture coordinates,
+84-vertex strips, slot limits and task removal.
