@@ -73,6 +73,8 @@ struct TexturedPoint {
     float x, y, z;
     unsigned color;
     float u, v;
+
+    void set(float x, float y, float z, unsigned color, float u, float v);
 };
 
 unsigned toARGB(unsigned rgba);

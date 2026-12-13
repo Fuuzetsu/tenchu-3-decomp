@@ -1032,3 +1032,10 @@ triggered by the per-stage cutscene callbacks.
 checks 828,566 code/table bytes, 223,944 data bytes, 23,383,323 BSS bytes
 and 632 bytes of exception code and metadata. Follow LifeC and Mystic
 from the cut callbacks into particle updates and rendering.
+
+## LifeC and Mystic particles
+
+2,115 reviewed game functions and 51 generated entries match. The build
+checks 837,548 code/table bytes, 223,961 data bytes, 23,383,323 BSS bytes
+and 632 bytes of exception code and metadata. Next follow the two Hya
+effects and the six appearances requested from mission cuts.

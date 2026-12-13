@@ -3439,3 +3439,26 @@ requests at the effect boundary. They cover all six language settings,
 the two waterfall initializations, portal visibility, burst extents,
 the last-handle rule, the four ending branches and stage cleanup. The
 individual particle systems are separate from these timing checks.
+
+## LifeC and Mystic particles
+
+Both cut effects allocate the same two layers. Forty sparks wait
+until the startup timer reaches thirty. LifeC emits twenty smoke
+particles from the first update. Mystic resets the smoke phases but
+never runs that layer. Steady mode holds the timer at twenty. During
+shutdown the timer counts through zero and the task leaves on the
+following update. A newly emitted spark can call randomBelow(0) on
+that last tick. The game scales the random sample by the limit.
+
+The spark motion shares a phase machine. Mystic has larger particles,
+stronger wind and a different palette. Stage 6 halves LifeC's initial
+speed and size. Only the smoke uses inverse source alpha. All three
+renderers submit to view zero. The first two build their corners
+through the same six-argument textured vertex setter. The vector
+conversion is an external platform interface.
+
+Tests follow both variants and the stage 6 exception through startup,
+redraw, steady mode and timed removal. They check wind displacement,
+particle sizes, blend callbacks, atlas coordinates, alternating tints
+and the loss of smoke in steady mode. Clearing the playback bit removes
+both tasks immediately.

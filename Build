@@ -99,6 +99,7 @@ case "${1:-}" in
         tools/tests/wrath.cpp src/stage/{wrath,wrath_arcs,wrath_draw,wrath_lightning,wrath_motion,wrath_smoke,wrath_sprites}.cpp \
         tools/tests/blood.cpp src/stage/{bleed,bleed_draw,bleed_motion,death,death_draw}.cpp \
         tools/tests/auras.cpp src/stage/{aura_breath,aura_smoke,second_aura,second_aura_draw}.cpp \
+        tools/tests/life.cpp src/stage/{life_draw,life_effects,life_motion}.cpp src/draw/textured_point.cpp \
         src/stage/{aura,aura_draw,aura_lines,aura_motion,aura_presets}.cpp \
         src/stage/{blood_draw,blood_marks,blood_surface,cut_draw,cut_motion,cut_spray}.cpp \
         src/draw/gauge_uv.cpp src/system/empty_task.cpp \
