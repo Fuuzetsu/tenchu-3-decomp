@@ -66,46 +66,7 @@ void loadTutorial(void *data)
     }
 }
 
-void updateTutorialBackground(void *data)
-{
-    TutorialBackground *back = (TutorialBackground *)data;
-    int slot;
-    SpritePacket *packet;
-    if (*back->result) {
-        destroyTask(back);
-        return;
-    }
-    switch (back->phase) {
-    case 0:
-        for (slot = 0; slot < 4; ++slot) {
-            packet = &back->sprites[slot];
-            buildSprite(packet, &tutorialBackdrop[slot]);
-            prepareSprite(packet, 2);
-        }
-        back->scroll = 0;
-        ++back->phase;
-        break;
-    }
-    packet = &back->sprites[1];
-    packet->uv[0].u = back->scroll;
-    packet->uv[1].u = back->scroll + 0x1010;
-    back->scroll -= 1;
-    if (back->scroll < 0)
-        back->scroll += 0x1000;
-    for (slot = 0; slot < 4; ++slot) {
-        packet = &back->sprites[slot];
-        uploadResultPage(back->menu->legacySlots[packet->texture], 0);
-        packetCursor = resetPacketBlend(packetCursor);
-        packetCursor = clearPacketTexture(packetCursor);
-        packetCursor = setPacketTexture(packetCursor, packet->texture);
-        if (slot == 1) {
-            packetCursor = passPacket(packetCursor, 0x1ff3);
-            packetCursor = setPacketBlend(packetCursor, 66);
-        } else {
-            packetCursor = passPacket(packetCursor, 0);
-            packetCursor = setPacketBlend(packetCursor, 68);
-        }
-        packetCursor = submitSprite(packetCursor, packet);
-        packetCursor = packetState(packetCursor, 0);
-    }
-}
+typedef TutorialBackground Background;
+#define UPDATE_BACKGROUND updateTutorialBackground
+#define BACKGROUND_ART tutorialBackdrop
+#include "menu_background.inl"

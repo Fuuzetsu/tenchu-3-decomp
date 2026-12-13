@@ -915,6 +915,9 @@
 0023da30 0023daa0 reviewed Motion banks, pose updates and visibility
 002454c0 00245700 reviewed Frame effects, pause label and overlay
 00245aa0 00245dd0 reviewed Mission endings and staff roll
+00249a60 0024b1f0 reviewed Options pages and save choices
+0024ea90 0024f280 reviewed Options pages and save choices
+00250140 002503e0 reviewed Options pages and save choices
 00250490 002506d0 reviewed Settings and game audio
 00250890 00250c40 reviewed Controller polling and repeat
 002515e0 002515e0 reviewed Button sequences and dispatch

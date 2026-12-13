@@ -7048,3 +7048,28 @@ entries and checks their paths, illustration IDs, viewport, rate
 and stop controls. It tests category wrapping and restoration of
 the title cursor. The movie decoder and graphics calls are simulated.
 The separate disc tests check the XMV files through the movie code.
+
+## Options pages and save choices
+
+The Optio task loads option_E.con, sharing the four-layer Scren
+background with the tutorial. Each release has twelve descriptors.
+The first five restore the main options menu from different submenus
+and choose a regional callback and sprite table. The other seven
+are shared. The destination descriptor specifies both the moves for
+the old page and the moves for the new page. Each row slides over
+eight frames after its own delay. It borrows the sprite height to
+remember the target opacity. The last three sprites are a separate
+array for contextual help.
+
+The labels in optn1.dds and optn2.dds identify settings[0] as the
+stealth kill switch. The Japanese menu inserts a regional effects
+toggle and puts save and load last. The brightness chart displays
+bright.dds until canceled. The save menu can switch auto-save, run
+a manual save or load, and apply settings when a load task finishes.
+SELop repeats the sound preview while either horizontal direction
+is held and counts the playback tick in its interval.
+
+The host fixture runs the allocator and task scheduler with simulated
+graphics, audio, save operations and input. It checks a delayed group
+load, menu wrapping, accepting and reverting settings, both transfer
+directions, brightness, controller release and 50/60 Hz sound timing.

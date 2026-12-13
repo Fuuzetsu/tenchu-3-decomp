@@ -27,13 +27,7 @@ struct TutorialMenu : Task {
     };
 };
 
-struct TutorialBackground : Task {
-    TutorialMenu *menu;
-    int *result;
-    int phase;
-    short scroll, unknown2e;
-    SpritePacket sprites[4];
-};
+typedef MenuBackground<TutorialMenu> TutorialBackground;
 
 struct TutorialClip {
     unsigned offset, size;

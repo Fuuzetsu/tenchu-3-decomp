@@ -45,3 +45,12 @@ struct OptionsTask;
 struct TutorialMenu;
 OptionsTask *openOptions(int *result);
 TutorialMenu *openTutorialMenu(int *result);
+
+template <class Menu>
+struct MenuBackground : Task {
+    Menu *menu;
+    int *result;
+    int phase;
+    short scroll, unknown2e;
+    SpritePacket sprites[4];
+};

@@ -46,7 +46,7 @@ struct SpritePacket {
     PacketUV uv[2];
     unsigned rgba;
     unsigned flags;
-    int texture, width, height, unknown3c;
+    int texture, width, height, delay;
 };
 
 struct RectPacket {

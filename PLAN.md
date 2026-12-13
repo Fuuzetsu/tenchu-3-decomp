@@ -2034,3 +2034,10 @@ The tutorial data and labels add 6,499 verified data bytes. The
 scheduler tests pass with both sanitizers. The survey has 4,103
 reviewed functions, 57 generated matches and 1,856 unclassified
 entries.
+
+## Options pages and save choices
+
+Twelve functions match across 12,386 code and table bytes, with
+15,758 additional data bytes. The native menu tests pass under
+both sanitizers. The survey has 4,115 reviewed functions, 57
+generated matches and 1,844 unclassified entries.

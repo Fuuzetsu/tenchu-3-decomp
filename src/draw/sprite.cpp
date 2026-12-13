@@ -22,7 +22,7 @@ void buildSpriteTiles(SpritePacket *out, const SpriteTile *tiles, int count)
         sprite->corners[1].w = 1.0f;
         sprite->width = 0;
         sprite->height = 0;
-        sprite->unknown3c = 0;
+        sprite->delay = 0;
         prepareSprite(sprite, 2);
         ++sprite;
     }
