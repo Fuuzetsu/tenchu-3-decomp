@@ -5525,3 +5525,23 @@ particle lifetimes and sizes, negative capture U at the left edge,
 both RDust modes with wind, all seven model IDs, overshoot and
 two-stage cleanup. The shared effect fixture supplies the model
 and graphics interfaces and runs the recovered scheduler.
+
+## Spotlights and ending effects
+
+SpotL uses a six-sided cone, ten rings and a twenty-point spiral.
+It samples each face at the corners and the center before deciding
+whether to submit it. Depth comes from the center. The rings can
+drift and wrap along the light axis. The spiral rotates around that
+axis. Stage 26 suppresses the normal pass from cut 1 of event 1 and
+suppresses the alternate pass for the entire running scene. Both
+passes use the same activity and distance tests.
+
+The tests check the two stage 6 placements, packet colors, the
+3000-unit range, ring wrap, stage 26 gating and rings which cross the
+screen with all four corners outside. TeEne accelerates the spotlight
+after frame 150 of cut 4. TeSho sets up a tracked Encha, waits and
+moves 18 times before starting its fade. The child retains a pointer
+into the parent. The test ends the stage before another read of the
+released position. PWind emits 16 diamonds in front of the camera.
+The first frame outside radius 240 still submits the old position.
+The test covers all three tints, both tile sizes and cut cancellation.

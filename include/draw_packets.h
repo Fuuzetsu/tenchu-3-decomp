@@ -67,6 +67,8 @@ struct FanPoint {
 struct ScreenPoint {
     float x, y, z;
     unsigned color;
+
+    void setPosition(float x, float y, float z);
 };
 
 struct TexturedPoint {

@@ -291,12 +291,14 @@
 000de6e0 000deb50 reviewed Ground dust, sparks and recorded effects
 000e0f50 000e21e0 reviewed Fire arrow hit and attached effects
 000e3740 000e3740 library D3DX four-vector scalar division inline
+000eaac0 000eca00 reviewed Spotlights and ending effects
 000ecb30 000ee1d0 reviewed Electrical damage and cutscene arcs
 000ee210 000ee560 reviewed Fixed spheres and cutscene discharge
 000eef00 000ef280 reviewed Head aura and spherical glow
 000efc20 000f0730 reviewed Equipment changes and timed particles
 000f1040 000f2070 reviewed Cutscene light commands and attachments
 000f27a0 000f27a0 reviewed LifeC and Mystic particles
+000f2800 000f2800 reviewed Spotlights and ending effects
 000f2840 000f4870 reviewed Flies, moths, fireflies, bats and mosquitoes
 000f4c50 000f59d0 reviewed Stage 30 firefly groups
 000f5e60 000f6ff0 reviewed Flies, moths, fireflies, bats and mosquitoes
@@ -311,6 +313,7 @@
 0011f740 00121500 reviewed LifeC and Mystic particles
 00121a70 00123850 reviewed Hya sprays and stage 5 appearances
 00123de0 001250e0 reviewed Ground circle and mirror capture
+00125170 00125bd0 reviewed Spotlights and ending effects
 00125db0 00126200 reviewed Stage cut commands and particle tasks
 00126730 001276a0 reviewed Cutscene light commands and attachments
 00127b60 00128200 reviewed Fixed spheres and cutscene discharge

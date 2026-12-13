@@ -9,3 +9,10 @@ void TexturedPoint::set(float x, float y, float z, unsigned color, float u, floa
     this->u = u;
     this->v = v;
 }
+
+void ScreenPoint::setPosition(float x, float y, float z)
+{
+    this->x = x;
+    this->y = y;
+    this->z = z;
+}

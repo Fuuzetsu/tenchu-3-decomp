@@ -1573,3 +1573,9 @@ Enced, including tracked effects 98 through 101. The totals are
 
 Thirty functions and the seven rubble file IDs match. The totals are
 3,232 reviewed and 51 generated functions.
+
+## Spotlights and ending effects
+
+Twenty-three functions match, including SpotL, the solid vertex
+position setter, PWind, TeEne and TeSho. The totals are 3,255
+reviewed and 51 generated functions.
