@@ -1261,3 +1261,10 @@ checks 1,103,424 code/table bytes, 244,915 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. All 241 surveyed
 entries from 00273250 to 0028d080 are reviewed. Continue with the
 Kekkai task and its three render passes.
+
+## Kekkai barrier and central spiral
+
+2,616 reviewed functions and 51 generated entries match. The build
+checks 1,119,222 code/table bytes, 244,954 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Continue with
+the actor actions for aiming, casting and recovering the hook.

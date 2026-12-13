@@ -43,6 +43,7 @@ ApiMatrix *__stdcall apiInverse(ApiMatrix *out, float *determinant, const ApiMat
 ApiMatrix *__stdcall apiPerspectiveOffCenter(ApiMatrix *out, float left, float right, float bottom,
                                             float top, float nearPlane, float farPlane);
 ApiMatrix *__stdcall apiView(ApiMatrix *out, const ApiVector3 *eye, const ApiVector3 *target, const ApiVector3 *up);
+ApiMatrix *__stdcall apiScaling(ApiMatrix *out, float x, float y, float z);
 ApiMatrix *__stdcall apiTranslation(ApiMatrix *out, float x, float y, float z);
 ApiMatrix *__stdcall apiRotateX(ApiMatrix *out, float angle);
 ApiMatrix *__stdcall apiRotateY(ApiMatrix *out, float angle);

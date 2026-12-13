@@ -3,6 +3,9 @@
 #include "effect_render.h"
 #include "fire_effect.h"
 #include "karyu.h"
+#include "kekkai.h"
+#include "view.h"
+#include <cstring>
 #include "wind.h"
 #include "effect_playback.h"
 #include <cmath>
@@ -13,6 +16,7 @@
 static bool active;
 Wind *stageWind;
 static Karyu *ringTask;
+static Kekkai *shield;
 static int activityChecks;
 static Vec4 origin = {20, -40, 500, 1};
 
@@ -25,7 +29,7 @@ unsigned char positionIsActive(const Vec4 *p)
         assert(found);
         return active;
     }
-    assert(p == &origin);
+    assert(p == (shield ? &shield->center : &origin));
     ++activityChecks;
     return active;
 }
@@ -224,10 +228,13 @@ static void checkKaryu()
     gameFlags = 0;
 }
 
+#include "kekkai.cpp"
+
 void checkFireEffects()
 {
     checkParent();
     checkTrail();
     checkCutFlash();
     checkKaryu();
+    checkKekkai();
 }

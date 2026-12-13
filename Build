@@ -62,6 +62,7 @@ case "${1:-}" in
         src/stage/{effect_slots,effect_camera,sinm,sinm_motion,sinm_draw,power_aura,power_aura_draw}.cpp \
         src/stage/{cut_circle,fire_burst,burst_fire,burst_trails,burst_draw,burst_spark_draw}.cpp \
         src/math/distance.cpp src/stage/{karyu,karyu_motion,karyu_center,karyu_draw}.cpp \
+        src/math/matrix.cpp src/stage/{kekkai,kekkai_light,kekkai_ring}.cpp \
         tools/tests/fire_effects.cpp src/draw/{instance,queue,submit,packet_api}.cpp \
         src/stage/{fire_effect,fire_sprites,fire_sprite_draw,fire_trail,fire_trail_draw,cut_flash}.cpp \
         src/stage/{change_cloud,change_cloud_draw}.cpp -o .build/test-power_effects

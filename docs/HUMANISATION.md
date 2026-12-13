@@ -4288,3 +4288,27 @@ update. The fixture checks both timing rates, camera override, the
 transition after 1,000 units of travel, the recorded noise call and
 the effect, sound and body registration boundaries. Karyu and Kekkai
 are simulated at the effect boundary to test exact threshold values.
+
+## Kekkai barrier and central spiral
+
+The named task contracts the floor disc for 41 updates and expands
+it for another six. Its two angles then turn in opposite directions.
+Each fourth frame emits two points on opposite sides of the ring.
+They lose height and intensity on the emission frame itself. At full
+occupancy the oldest pair goes dark one frame before its slots are
+reused. Expiry sets the stop flag, the next update clears TaskActive
+and the scheduler unlinks the task on the following tick.
+
+The seven floor quads use a fifth clip test at their centers. Ring
+strips and the two halves of each spiral segment use corner tests
+only. The lower half reuses the middle edge with reversed texture
+orientation and is skipped when the upper half is fully clipped.
+The active view's horizontal distance controls the extra billboards
+below 1,500 and culls the entire effect beyond 4,000. Both split
+screen iterations read the same eye and submit to queue zero.
+
+The power effect fixture checks 180 frames, including the two radius
+thresholds, point reuse, opacity and scale limits, command counts,
+sample vertices, colors and texture slots. It compares both passes
+word for word on a split screen redraw and tests stage exit with
+an unlimited duration. The matrix API is simulated on the host.
