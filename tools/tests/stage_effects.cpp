@@ -35,7 +35,6 @@ void createStage2Boss() { ++bosses; }
 void createStage2Doors() {}
 void createStage2Props() {}
 void createStage8Fence() {}
-void createStage17Effect() {}
 void createStage26Grass() {}
 void createStage26River() {}
 void createStage29Lamps() {}

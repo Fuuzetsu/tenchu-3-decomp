@@ -38,7 +38,6 @@ void createSlidingScreen(const Vec4 *point, int offset)
     ++screens;
 }
 void createTransom(const Vec4 *point) { assert(point->x == 15256 && screens == 7); }
-void createStage3Dust() {}
 void createStage4Locks() {}
 void createStage4Splash() { ++splash; }
 void createStage4Bodies() {}

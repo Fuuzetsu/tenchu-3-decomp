@@ -7,6 +7,7 @@
 #include "mission_event.h"
 #include "player_camera.h"
 #include "stage.h"
+#include "stage3_dust.h"
 #include "stage_control.h"
 #include "stage_moon.h"
 #include "stage_scenery.h"
@@ -36,7 +37,6 @@ void createStage3Props();
 void createStage3Npc();
 void createSlidingScreen(const Vec4 *position, int offset);
 void createTransom(const Vec4 *position);
-void createStage3Dust();
 void createStage6Lamps();
 void createStage6Fire();
 void createStage7Actors();

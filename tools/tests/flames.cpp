@@ -307,8 +307,11 @@ ApiMatrix *apiTranslation(ApiMatrix *out, float x, float y, float z)
 
 ApiMatrix *apiYawPitchRoll(ApiMatrix *out, float yaw, float pitch, float roll)
 {
-    assert(!yaw && !pitch && !roll);
-    return apiIdentity(out);
+    apiIdentity(out);
+    applyRotationY(out, out, yaw);
+    applyRotationX(out, out, pitch);
+    applyRotationZ(out, out, roll);
+    return out;
 }
 
 static void weatherRegions()
@@ -438,6 +441,7 @@ void checkCutLights();
 void checkCutCommands();
 void checkCutDebris();
 void checkEndingEffects();
+void checkSceneryParticles();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -468,6 +472,7 @@ int main()
     checkCutCommands();
     checkCutDebris();
     checkEndingEffects();
+    checkSceneryParticles();
     checkCutParticles();
     checkRibbons();
 }

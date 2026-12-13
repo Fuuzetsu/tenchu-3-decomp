@@ -5545,3 +5545,22 @@ into the parent. The test ends the stage before another read of the
 released position. PWind emits 16 diamonds in front of the camera.
 The first frame outside radius 240 still submits the old position.
 The test covers all three tints, both tile sizes and cut cancellation.
+
+## Stage 3 dust and stage 17 beams
+
+Dust03 allocates two sets of four puffs and four points. Inactive
+sites freeze both timers. The emission intervals are 61 and 11
+active calls. Puffs peak at alpha 90. Points jump from alpha 19
+to 60 and retain it. The point list uses a textured format and
+stride but emits solid vertices. It reuses the previous transform
+for its depth and leaves W untouched. Before the first transformed
+puff those values can be undefined. The host fixture schedules a
+puff on the first active frame and checks depth reuse.
+
+Stage 17 alternates the brightness of two sets of lamps on a
+61-tick cycle. Each of the 25 lamps has its own area test. The
+first of 18 rotating beams controls area visibility for the entire
+group. Each beam has four tapered faces, clipped at the four
+corners and sorted using the last corner. Tests include both
+rotation directions, the alternate draw pass, all 97 submissions,
+inactive areas and releasing the block allocations on shutdown.

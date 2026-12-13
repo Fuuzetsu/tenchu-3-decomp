@@ -175,6 +175,7 @@ case "${1:-}" in
         tools/tests/cut_commands.cpp src/stage/{cut_commands,cut_moth,cut_dust,cut_aura,cut_curse,cut_sprites_draw,wind}.cpp \
         tools/tests/cut_debris.cpp src/stage/{cut_blast_draw,cut_blast_motion,cut_debris,cut_explosion,cut_rubble,cut_shimmer}.cpp \
         tools/tests/ending_effects.cpp src/stage/{ending_effects,spotlight,spotlight_draw}.cpp \
+        tools/tests/scenery_particles.cpp src/stage/{stage3_dust,stage17_effects}.cpp \
         src/stage/{cut_orb,cut_orb_draw}.cpp \
         src/stage/{enchant_burst,enchant_draw,enchant_motion,enchantment}.cpp \
         src/stage/{ayame_sparks,ayame_sparks_draw,iza_light,iza_light_draw,wand_light}.cpp \

@@ -1579,3 +1579,8 @@ Thirty functions and the seven rubble file IDs match. The totals are
 Twenty-three functions match, including SpotL, the solid vertex
 position setter, PWind, TeEne and TeSho. The totals are 3,255
 reviewed and 51 generated functions.
+
+## Stage 3 dust and stage 17 beams
+
+Six functions and 45 site records match. The totals are 3,261
+reviewed and 51 generated functions.
