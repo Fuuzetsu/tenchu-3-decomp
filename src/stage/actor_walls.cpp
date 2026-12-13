@@ -1,37 +1,7 @@
 #include "actor_walls.h"
 #include "stage_collision.h"
 
-// Retain the largest displacement on each side of the actor. Opposing
-// horizontal pushes are averaged. Vertical pushes are always summed.
-#define START_AXIS(axis, low, high)                   \
-    if (0.0f > actor->movement.axis) {                \
-        s.low = FLOAT_COMPONENT(actor->movement.axis);\
-        s.high = 0;                                   \
-    } else {                                          \
-        s.low = 0;                                    \
-        s.high = FLOAT_COMPONENT(actor->movement.axis);\
-    }
-
-#define KEEP_EXTREMES(low, high)                     \
-    if (s.low > s.push)                              \
-        s.low = FLOAT_COMPONENT(s.push);              \
-    else if (s.push > s.high)                        \
-        s.high = FLOAT_COMPONENT(s.push)
-
-#define PUSH_LINE(axis, low, high)                   \
-    s.push = s.normal.axis * s.overlap;               \
-    s.end.axis += s.push;                            \
-    KEEP_EXTREMES(low, high)
-
-#define PUSH_NORMAL(axis, low, high)                 \
-    s.push = s.normal.axis * s.overlap;               \
-    KEEP_EXTREMES(low, high)
-
-#define RESOLVE_AXIS(axis, low, high)                \
-    if (0.0f > s.low && s.high > 0.0f)               \
-        actor->movement.axis = (s.low + s.high) * 0.5f;\
-    else                                             \
-        actor->movement.axis = s.low + s.high
+#include "actor_wall_push.h"
 
 int resolveGroundWalls(Actor *actor, const Vec4 *start)
 {
@@ -122,35 +92,35 @@ int resolveGroundWalls(Actor *actor, const Vec4 *start)
     return 0;
 }
 
-#define CHECK_LINE_OVERLAP()                                         \
-    if (actor->radius > s.hit.distance) {                            \
-        s.overlap = actor->radius - s.hit.distance;                    \
-        s.touching = 1;                                              \
-    } else {                                                         \
-        s.overlap = distanceXYZ(&s.hit.point, &s.end);                \
-        if (s.overlap >= actor->radius) {                            \
-            s.touching = 0;                                          \
-        } else {                                                     \
-            s.overlap = actor->radius - s.overlap;                    \
-            s.touching = 1;                                          \
-        }                                                            \
+#define CHECK_LINE_OVERLAP()                            \
+    if (actor->radius > s.hit.distance) {               \
+        s.overlap = actor->radius - s.hit.distance;     \
+        s.touching = 1;                                 \
+    } else {                                            \
+        s.overlap = distanceXYZ(&s.hit.point, &s.end);  \
+        if (s.overlap >= actor->radius) {               \
+            s.touching = 0;                             \
+        } else {                                        \
+            s.overlap = actor->radius - s.overlap;      \
+            s.touching = 1;                             \
+        }                                               \
     }
 
-#define CHECK_NORMAL_OVERLAP(contact)                                \
-    if (actor->radius > s.contact->distance) {                       \
-        s.overlap = actor->radius - s.contact->distance;              \
-    } else {                                                         \
-        s.overlap = distanceXYZ(&s.contact->point, &s.end);            \
-        if (s.overlap >= actor->radius)                              \
-            continue;                                                \
-        s.overlap = actor->radius - s.overlap;                        \
-    }                                                                \
+#define CHECK_NORMAL_OVERLAP(contact)                        \
+    if (actor->radius > s.contact->distance) {               \
+        s.overlap = actor->radius - s.contact->distance;     \
+    } else {                                                 \
+        s.overlap = distanceXYZ(&s.contact->point, &s.end);  \
+        if (s.overlap >= actor->radius)                      \
+            continue;                                        \
+        s.overlap = actor->radius - s.overlap;               \
+    }                                                        \
     getTriangleFace(&s.hit.normalFace, s.contact->triangle)
 
-#define CHECK_WALL_FLAGS(faceType)                                   \
-    if (s.hit.faceType.flags & 32)                                   \
-        actor->combatFlags |= 0x1000;                                \
-    if (s.hit.faceType.flags & 0x8000)                               \
+#define CHECK_WALL_FLAGS(faceType)      \
+    if (s.hit.faceType.flags & 32)      \
+        actor->combatFlags |= 0x1000;   \
+    if (s.hit.faceType.flags & 0x8000)  \
         actor->changeFlags |= 2
 
 int resolveAirWalls(Actor *actor, const Vec4 *start)

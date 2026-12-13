@@ -2,12 +2,6 @@
 #include "actor_terrain.h"
 
 StageActors stageActors;
-static int unpairs;
-void unpairActors(Actor *owner)
-{
-    assert(owner == &actor);
-    ++unpairs;
-}
 
 static void flatTerrain(float y)
 {
@@ -60,8 +54,9 @@ static void checkGround()
     assert(actor.action == 28 && actor.updateAction == playerFallAction);
     actor.action = 3;
     actor.health = 0;
+    pairActors(&actor, &target);
     checkVerticalMotion(&actor);
-    assert(unpairs == 1 && (actor.stateFlags & 0x200) && actor.action == 3);
+    assert(!actor.partner && !target.partner && (actor.stateFlags & 0x200) && actor.action == 3);
 
     setupFall();
     type.category = 3400;

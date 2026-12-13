@@ -1310,3 +1310,10 @@ horizontal probes, contact normals and retained motion on both axes.
 checks 1,169,753 code/table bytes, 245,318 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Continue through
 movement accumulation, paired actors and special collision paths.
+
+## Movement carry, cautious steps and paired actors
+
+2,706 reviewed functions and 51 generated entries match. The build
+checks 1,183,542 code/table bytes, 245,318 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Next follow wall
+attachment and movement through the side and corner probes.

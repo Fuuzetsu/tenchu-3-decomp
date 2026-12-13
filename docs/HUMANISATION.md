@@ -4493,3 +4493,36 @@ threshold, a narrow slot, missing map cells, stationary and moving
 wall contact, the climb origin, two actor heights under the same
 ceiling, and a landing where one line and one projected contact
 contribute a total Y normal of -3.
+
+## Movement carry, cautious steps and paired actors
+
+The terrain update tries paired motion, applies the single-actor path
+if needed, then checks vertical motion. The single-actor path applies
+the raw displacement first and derives X and Z from the previous stage
+position. It adjusts both stage and lighting positions by the difference
+between requested and accepted movement. Large corrections in the
+opposite direction carry over, with a 5-unit step (6 at 50 Hz) or an
+8-unit step after an air contact (9.6 at 50 Hz). Same-direction motion
+can take the entire retained value.
+
+Player action 12 checks footing ten units beyond the destination.
+Ceiling movement checks 50 units ahead and samples the final height
+again. Both can cancel just one component. The wall-following calls
+are forwarding functions. Their target routines are a separate group.
+
+Pairing expires on either action mismatch or over 60 units of model
+height difference. The first sweep uses half the larger horizontal
+model extent as the actor radius. The second uses the midpoint and
+both radii plus the actor separation. Opposing corrections can restore
+the partner's original X and Z, zero both cameras and unpair the actors.
+Otherwise the second shift is limited to three units per axis for both
+participants. The moving actor retains its recalculated radius while
+the partner recovers the original value. The midpoint calculation
+leaves W unspecified. The fixture avoids relying on it.
+
+The host tests link the original pairing routines, split out of the
+stealth unit. They cover both timings, carry in either direction,
+attachment 5, cautious movement, overhead support loss on one axis,
+the height and action checks, pair shifts and a narrow slot forcing
+separation. The earlier ground fixture also checks that unpairing
+clears both links. Wall following is outside these cases.

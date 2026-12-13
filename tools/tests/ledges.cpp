@@ -408,6 +408,7 @@ static void checkActions()
 #include "falling.cpp"
 #include "vertical.cpp"
 #include "walls.cpp"
+#include "actor_movement.cpp"
 
 int main()
 {
@@ -419,4 +420,5 @@ int main()
     checkFalling();
     checkVertical();
     checkWalls();
+    checkMovement();
 }

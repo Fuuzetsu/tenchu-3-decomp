@@ -25,11 +25,11 @@ case "${1:-}" in
         src/camera/{controller,follow,look,modes,motion,presets,tracking}.cpp -o .build/test-follow
     .build/test-follow
     "${host[@]}" tools/tests/joint.cpp src/collision/{body,sight}.cpp src/math/{angles,copy,distance,matrix,orientation,vector}.cpp \
-        src/stage/{active,actors,actor_action,actor_animation,actor_attack,actor_status,joint_actions,joint_scene,joint_selection,player_input,scene_actor,stealth,stealth_check}.cpp \
+        src/stage/{active,actors,actor_action,actor_animation,actor_attack,actor_status,joint_actions,joint_scene,joint_selection,player_input,scene_actor,actor_pairing,stealth,stealth_check}.cpp \
         src/model/channels.cpp src/system/game_state.cpp src/results/score.cpp -o .build/test-joint
     .build/test-joint
     "${host[@]}" -fno-pie -no-pie tools/tests/events.cpp src/math/{angles,copy,vector}.cpp \
-        src/stage/{actors,actor_attack,actor_events,model_sounds,actor_status,footsteps,joint_selection,player,stealth,surfaces}.cpp \
+        src/stage/{actors,actor_attack,actor_events,model_sounds,actor_status,footsteps,joint_selection,player,actor_pairing,stealth,surfaces}.cpp \
         src/model/channels.cpp src/system/{game_state,input_state}.cpp src/results/score.cpp -o .build/test-events
     .build/test-events
     "${host[@]}" -fno-strict-aliasing tools/tests/model.cpp src/system/{block_pool,game_state,task}.cpp src/math/{copy,distance,orientation,products,projection,transform,truncate,vector}.cpp \
@@ -175,6 +175,7 @@ case "${1:-}" in
     .build/test-items
     "${host[@]}" -ffp-contract=off -fno-pie -no-pie -fno-strict-aliasing -ftrivial-auto-var-init=zero tools/tests/ledges.cpp \
         src/stage/{actor_action,actor_attack,actor_status,aim_turn,grapple_ground,surfaces}.cpp \
+        src/stage/{actor_footing,actor_movement,actor_pair_motion,actor_pairing,enemy_init}.cpp \
         src/stage/{actor_steps,actor_walls,terrain_walls}.cpp \
         src/stage/{actor_ground,actor_position,actor_vertical,terrain_contact}.cpp \
         src/stage/{fall_action,fall_motion,fall_attack,wall_kick}.cpp src/model/submit.cpp \
@@ -185,7 +186,7 @@ case "${1:-}" in
     .build/test-ledges
     "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing tools/tests/combat.cpp \
         src/stage/{actor_action,actor_animation,actor_attack,actor_damage,actor_drop,actor_status,actors}.cpp \
-        src/stage/{cord_action,damage_credit,item_pickup,kumihimo,stealth,stealth_check}.cpp \
+        src/stage/{cord_action,damage_credit,item_pickup,kumihimo,actor_pairing,stealth,stealth_check}.cpp \
         src/model/cloth.cpp src/draw/{effect_queue,effect_view}.cpp \
         src/math/{angles,copy,distance,matrix,orientation,products,projection,rotation,transform,vector}.cpp \
         src/system/{block_pool,empty_task,task}.cpp -o .build/test-combat
