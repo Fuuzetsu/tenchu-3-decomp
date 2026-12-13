@@ -1,3 +1,4 @@
+#include "mission_preview.h"
 #include "audio.h"
 #include "character.h"
 #include "environment.h"
@@ -18,7 +19,6 @@ void openItemSelection(unsigned *choice);
 void openCoopSelection(unsigned *choice);
 void openCharacterSelection(unsigned *choice, int mode);
 void openMissionSelection(unsigned *choice);
-void openMissionPreview(unsigned *choice, int stage);
 
 int sessionExitRequested()
 {

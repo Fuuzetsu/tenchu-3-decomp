@@ -1,3 +1,4 @@
+#include "mission_preview.h"
 #include "area_loading.h"
 #include "character.h"
 #include "enemy_data.h"
@@ -83,7 +84,7 @@ void openItemSelection(unsigned *choice) { selection = choice; }
 void openCoopSelection(unsigned *choice) { selection = choice; *selection = 0; }
 void openCharacterSelection(unsigned *choice, int mode) { assert(!mode); selection = choice; }
 void openMissionSelection(unsigned *choice) { selection = choice; *selection = 0; }
-void openMissionPreview(unsigned *choice, int stage) { selection = choice; menuStage = stage; }
+MissionPreview *openMissionPreview(unsigned *choice, int stage) { selection = choice; menuStage = stage; return nullptr; }
 
 Task *createTask(TaskCallback callback, short priority, unsigned size, const char *name)
 {

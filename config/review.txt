@@ -913,6 +913,7 @@
 0023d6f0 0023d840 reviewed Motion banks, pose updates and visibility
 0023d880 0023d9a0 reviewed Detached joints and floor collision
 0023da30 0023daa0 reviewed Motion banks, pose updates and visibility
+00242570 002425b0 reviewed Mission narration and scrolling text
 002454c0 00245700 reviewed Frame effects, pause label and overlay
 00245aa0 00245dd0 reviewed Mission endings and staff roll
 00249a60 0024b1f0 reviewed Options pages and save choices

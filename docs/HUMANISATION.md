@@ -7121,3 +7121,22 @@ The options fixture opens all 30 descriptions, checks the locked
 states, and captures the packets for the scores and times using the
 recovered digit renderer. It verifies character wrapping, scroll
 repeat, the last rank column, missing values and the slide endpoints.
+
+## Mission narration and scrolling text
+
+The Narra task chooses music by character and mission. It waits for
+the scene bank and starts channel one after the screen fades in.
+The first sheet stays fixed and up to four text sheets move over
+two translucent scrolling layers. A Japanese release moves the text
+to the right. Other releases move it up. The distance depends on the
+text language, and the duration comes from the voice language. Both
+selectors use English timings for B-side. The 50 Hz conversion
+truncates and adds a frame.
+
+The preview fixture drives all 31 narrated mission slots using the
+recovered mission list and scheduler. It pairs each of the six text
+languages with a different voice language, follows the scroll through
+the extra 64 pixels of travel, and tests Start during B-side playback.
+The audio and drawing calls are simulated. It delays music and scene
+readiness, checks the two scrolling layers and verifies channel and
+bank teardown before the task returns control.

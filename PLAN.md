@@ -2056,3 +2056,10 @@ The last two options callbacks add 7,562 matched bytes. All sixteen
 options functions now match. The expanded tests pass under both
 sanitizers. The survey has 4,119 reviewed functions, 57 generated
 matches and 1,840 unclassified entries.
+
+## Mission narration and scrolling text
+
+Both narration functions match across 2,412 code and table bytes.
+The timing, music and sheet tables add 1,412 bytes. The preview tests
+pass with both sanitizers. The survey has 4,121 reviewed functions,
+57 generated matches and 1,838 unclassified entries.
