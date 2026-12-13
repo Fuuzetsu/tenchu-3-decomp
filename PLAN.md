@@ -906,3 +906,10 @@ stage 30 FF2_M particle manager and its five phases.
 checks 664,609 code/table bytes, 221,926 data bytes, 23,328,296 BSS bytes
 and 632 bytes of exception code and metadata. Follow the model-based
 breath and bubble effects from the enemy startup calls.
+
+## Breath, water regions and foot splashes
+
+1,847 reviewed game functions and 51 generated entries match. The build
+checks 673,196 code/table bytes, 222,320 data bytes, 23,328,296 BSS bytes
+and 632 bytes of exception code and metadata. Follow the two stage
+ripple variants that also consult the water region query.

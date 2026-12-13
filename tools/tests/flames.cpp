@@ -432,6 +432,7 @@ void checkSky();
 void checkSkyDraws();
 void checkModelRain();
 void checkFlying();
+void checkModelEffects();
 void checkStageEffects();
 
 int main()
@@ -452,4 +453,5 @@ int main()
     rain();
     checkModelRain();
     checkFlying();
+    checkModelEffects();
 }

@@ -1,11 +1,10 @@
 #include "enemy.h"
 #include "flying_effects.h"
+#include "model_effects.h"
 #include "model_rain.h"
 #include "screen.h"
 #include "stage_resources.h"
 
-void createBreath(ModelLighting *model, float *health);
-void createBubbles(ModelLighting *model, float *health);
 void createOniEffects(ModelLighting *model, float *health);
 void createOniAura(ModelLighting *model);
 void createEyeEffect(ModelLighting *model, float *health);

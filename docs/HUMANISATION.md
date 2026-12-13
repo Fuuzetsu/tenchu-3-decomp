@@ -2999,3 +2999,30 @@ With five children per site the host test inspects 155 quads from
 eight negative, nine zero and fourteen positive color sites. A
 controlled pair checks the 100-unit boundary, a 230-tick scatter
 counter, brightness through removal, slot reuse and the full pool.
+
+## Breath, water regions and foot splashes
+
+Breath emits six particles from a transformed offset on joint 11.
+The allocation starts with a zero interval. On the first tick the
+task seeds the slots and immediately resets their phases, so it
+seeds them again on the following tick. The interval reloads to
+120. Wind displaces the growing particles after the damped velocity
+step. Health above zero and submission on the current render frame
+gate drawing. The bubble task checks submission and at least one
+unit of health before advancing its 20-tick timer.
+
+The water query returns -1, 0 or 1. Its optional height can remain
+untouched even on a positive result for stages 0 and 16. In that
+case the bubble caller can read an uninitialized local. The source
+retains both behaviors. Tests use a sentinel at the query boundary
+and only exercise the caller where the query writes the height.
+Stage 28 has the same boxes but returns -1 on the corresponding
+paths. Stage 4 has two additional terrain-relative bounds.
+
+FootWaterSplash uses joint 8 as the height reference. The signed
+distance selects joint 8 alone, joints 28 and 23 or joints 29 and
+24. A directional offset advances before drawing. The two-ring task
+lives 40 ticks, the single ring 60. Their alpha ramps use truncated
+integer division. Tests cover 23 water sites, the three joint
+choices, every visible tick in both views, redraws without motion,
+model submission, health, wind and a full breath interval.
