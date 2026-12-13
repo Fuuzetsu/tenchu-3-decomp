@@ -1600,3 +1600,8 @@ are 3,277 reviewed and 51 generated functions.
 
 Twenty visual effect functions and two distance helpers match.
 The totals are 3,299 reviewed and 51 generated functions.
+
+## McGun replay layers
+
+Twenty-two functions match including all five tasks for effect 63.
+The totals are 3,321 reviewed and 51 generated functions.

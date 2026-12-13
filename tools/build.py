@@ -35,6 +35,7 @@ UNIT_FLAGS = {
     "stage/item_sound.cpp": ["/GS"],
     "stage/wire_effect.cpp": ["/GS"],
     "stage/karyu.cpp": ["/GS"],
+    "stage/mc_gun.cpp": ["/GS"],
     "stage/recorded_effects.cpp": ["/GS"],
     "stage/stage26_flare.cpp": ["/GS"],
     "stage/special_damage.cpp": ["/GS"],

@@ -292,6 +292,7 @@
 000de6e0 000deb50 reviewed Ground dust, sparks and recorded effects
 000e0f50 000e21e0 reviewed Fire arrow hit and attached effects
 000e3740 000e3740 library D3DX four-vector scalar division inline
+000e8460 000ea5c0 reviewed McGun replay layers
 000eaac0 000eca00 reviewed Spotlights and ending effects
 000ecb30 000ee1d0 reviewed Electrical damage and cutscene arcs
 000ee210 000ee560 reviewed Fixed spheres and cutscene discharge

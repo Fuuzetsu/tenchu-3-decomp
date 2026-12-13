@@ -1,6 +1,7 @@
 #include "effect_playback.h"
 #include "effect_render.h"
 #include "gun_effect.h"
+#include "mc_gun.h"
 #include "model_motion.h"
 #include "screen.h"
 #include "view.h"
@@ -15,14 +16,6 @@ extern unsigned smokeStatePairs;
 
 static Actor actor;
 static JointPose joints[34];
-static bool jointEffect;
-
-void createMcGunEffect(Vec4 *position, Vec4 *direction, int option)
-{
-    assert(position->x == 34 && position->y == 52 && position->z == 200);
-    assert(direction->x == 6 && direction->y == 8 && option == 2);
-    jointEffect = true;
-}
 
 static void tick(int mode = 0)
 {
@@ -134,6 +127,58 @@ static void checkTiming(unsigned timing, const int (&frames)[5], int last)
     finish();
 }
 
+static void checkJointEffectLayers()
+{
+    Vec4 direction = {3, 4, 0, 0};
+    createJointMcGunEffect(&actor.lighting, 5, &direction, 2);
+    assert(longEffectCount == 1 && !shortEffectCount && longEffects[0].type == 63);
+    const short *record = longEffects[0].value;
+    assert(record[0] == 34 && record[1] == 52 && record[2] == 200);
+    assert(record[3] == 6 && record[4] == 8 && !record[5] && !longEffects[0].option);
+    auto *gas = static_cast<McGas *>(taskHead->next);
+    auto *smoke = static_cast<McSmoke *>(gas->next);
+    auto *flash = static_cast<McFlash *>(smoke->next);
+    auto *sparks = static_cast<McSparks *>(flash->next);
+    auto *effect = static_cast<McGun *>(sparks->next);
+    assert(taskCount == 7 && gas->timer == 120 && smoke->timer == 60);
+    assert(effect->origin.x == 34 && effect->position.x == 40 && effect->position.y == 60);
+    gameFlags = SplitScreen;
+    tick();
+    assert(effect->position.x == 46 && effect->trail.delay[9] == 18);
+    assert(smoke->life[5] == 30 && gas->life[6] == 60 && gas->life[7] == 60 && gas->alpha[7] == 30);
+    assert(flash->radius[3] == 7.5f && sparks->alpha[9] == 100);
+    for (unsigned view = 0; view < 2; ++view) {
+        assert(effectCount[view] == 18);
+        assert(packet(view, 0)[1].bits == EFFECT_ADDRESS(drawTextureQuad<BlendOne>));
+        assert(packet(view, 5)[25].bits == 0x1e101010);
+        assert(packet(view, 6)[1].bits == EFFECT_ADDRESS(drawTextureQuad<InverseSourceAlpha>));
+        assert(packet(view, 12)[25].bits == 0x64ff9000);
+        assert(packet(view, 16)[101].bits == 10 && !packet(view, 17)[21].bits);
+    }
+    tick(1);
+    assert(effect->timer == 29 && effectCount[0] == 18 && effectCount[1] == 18);
+    gameFlags = 0;
+    tick();
+    assert(effect->trail.phase[0] == 2 && effect->trail.position[0].x == 52);
+    assert(effect->trail.delay[1] == 1 && gas->life[7] == 59 && !effectCount[1]);
+    assert(packet(0, 17)[29].bits == 1 && packet(0, 17)[24].bits == 0x64ff9000);
+    tick();
+    assert(effect->trail.alpha[0] == 90 && effect->trail.previous[0].x == 52);
+    assert(std::fabs(effect->trail.position[0].x - 53.2f) < 0.00001f);
+    for (int i = 3; i < 20; ++i)
+        tick();
+    assert(!effect->trail.alpha[0] && effect->trail.alpha[9] == 100);
+    assert(!flash->alpha[0] && taskCount == 6);
+    for (int i = 20; i < 122; ++i)
+        tick();
+    assert(taskCount == 2 && !effectCount[0]);
+    clearRecordedEffects();
+    setTestSessionHost(false);
+    createJointMcGunEffect(&actor.lighting, 5, &direction, 2);
+    assert(!longEffectCount && taskCount == 7);
+    finish();
+}
+
 void checkGunEffect()
 {
     auto view = firstViewMatrix, projection = firstProjection;
@@ -160,9 +205,7 @@ void checkGunEffect()
     checkLayers();
     checkTiming(Timing50Hz, {62, 73, 84, 95, 114}, 115);
     checkTiming(0, {75, 88, 101, 114, 137}, 137);
-    Vec4 direction = {3, 4, 0, 0};
-    createJointMcGunEffect(&actor.lighting, 5, &direction, 2);
-    assert(jointEffect);
+    checkJointEffectLayers();
     smokePass = false;
     setTestSessionHost(false);
     playerActors[0] = player;

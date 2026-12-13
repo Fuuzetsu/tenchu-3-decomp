@@ -5621,3 +5621,19 @@ sequences through teardown, check split-screen packets, model
 selection, trail cutoffs and joint-to-effect coordinates. The
 nearby math pair computes XYZ length and absolute Y distance
 with the original square root operations.
+
+## McGun replay layers
+
+Effect 63 packs two vectors in a long record. The caller's option
+does not enter the record. The main task advances by the supplied
+vector and starts ten line segments two ticks apart. Each segment
+gets one fifth of that vector plus its own drift. Four independent
+tasks share the normalized direction. MGspk draws ten lines,
+MGfir expands four diamonds and MGsmk and MGgas recycle puffs as
+their task timers count down. Gas updates eight slots and draws
+six. The two puff layers use different blends.
+
+The joint test now drives all five tasks, checking the packed
+coordinates, each screen's first 18 submissions, both hidden gas
+slots, delayed activation, segment motion, fading, host selection
+and expiry through frame 122.
