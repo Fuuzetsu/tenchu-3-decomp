@@ -31,12 +31,12 @@ void updateSharedInput()
             pad.normalizedRightX += controllerPorts[i].normalizedRightX;
             pad.normalizedRightY += controllerPorts[i].normalizedRightY;
             pad.buttons |= controllerPorts[i].buttons;
-            pad.previous |= controllerPorts[i].previous;
             pad.pressed |= controllerPorts[i].pressed;
+            pad.previous |= controllerPorts[i].previous;
             for (unsigned j = 0; j < 8; ++j) {
                 pad.analog[j] |= controllerPorts[i].analog[j];
-                pad.analogPrevious[j] |= controllerPorts[i].analogPrevious[j];
                 pad.analogPressed[j] |= controllerPorts[i].analogPressed[j];
+                pad.analogPrevious[j] |= controllerPorts[i].analogPrevious[j];
             }
         }
     }

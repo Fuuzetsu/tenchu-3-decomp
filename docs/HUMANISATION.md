@@ -6467,3 +6467,26 @@ pause task in the real scheduler. It uses the recovered block pool.
 The platform framework, archive operations and most other subsystem
 calls are simulated. The game update and render callbacks are still
 external references in this group.
+
+## Application frame update
+
+The game polls resource reads and clears recorded effects before
+looking for a second local pad. In local split-screen it builds two
+320-wide views. In a connected session the host builds the first
+640-wide view and both peers build the second. Single-player uses
+viewport zero and also installs the projection directly on the device.
+The offsets 1888, 2048 and 2208 center the coordinate system for the
+left half, full screen and right half respectively.
+
+Story movie IDs start at one. Beginning playback replaces the gamma
+ramp with an identity ramp, sets the capture size and selects 25 or
+30 Hz. Start and A request a stop before advancing the decoder.
+Completion restores the normal ramp and capture size. Controller
+feedback skips negative assignments, disconnected pads and pending
+requests. Online play sends feedback only to the first local pad.
+
+The application fixture checks all four camera paths, joining the
+second local controller, changed and unchanged motor values, completion
+of a pending request and the story movie transition. The final
+zero-argument call shares the constant-success stub also used by
+startup resource release. Its original name is unknown.

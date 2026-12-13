@@ -183,6 +183,7 @@
 0005ad70 0005c6e0 reviewed Pause menu, confirmation windows and checkpoint position
 0005c860 0005c9a0 reviewed Game entry and initialization
 0005ce30 0005ce30 reviewed Effect drawing and screen capture
+0005ce60 0005ce60 reviewed Application frame update
 0005db60 0005dc70 reviewed Shared menu input and controller selection
 0005ee80 0005ef00 library D3D stdcall forwarding inlines
 0005ef20 0005ef20 reviewed Model files and caches

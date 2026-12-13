@@ -3,16 +3,23 @@
 #include "game_state.h"
 
 // Platform state consumed by the port's pad packet adapter.
+struct ControllerFeedback {
+    unsigned status;
+    unsigned char header[62];
+    unsigned short left, right;
+};
 struct ControllerPort {
     unsigned short buttons;
     unsigned char analog[8];
     short leftX, leftY, rightX, rightY;
     float normalizedLeftX, normalizedLeftY, normalizedRightX, normalizedRightY;
-    unsigned short pressed;
-    unsigned analogPressed[8];
     unsigned short previous;
     unsigned analogPrevious[8];
-    unsigned char unknown6C[0x64];
+    unsigned short pressed;
+    unsigned analogPressed[8];
+    unsigned packet;
+    ControllerFeedback feedback;
+    unsigned char unknownB8[0x18];
     void *handle;
     unsigned char unknownD4[8];
 };

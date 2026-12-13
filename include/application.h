@@ -1,6 +1,7 @@
 #pragma once
 
 #include "controller.h"
+#include "screen.h"
 
 struct LaunchData {
     unsigned reason, context, target, parameter;
@@ -36,7 +37,7 @@ class GameApplication : public PlatformApplication {
 public:
     int controllerCount;
     ControllerPort *activePort;
-    unsigned char unknown18C[0x300];
+    GammaRamp movieRamp;
     float black, white;
 
     GameApplication();

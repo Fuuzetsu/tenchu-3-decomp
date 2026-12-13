@@ -1828,3 +1828,9 @@ The entry, constructor, setup and drawing defaults add 1,617 matched
 instruction bytes. The application table and two gamma ramps match
 and the empty draw-queue initializer shares an existing address. The
 survey now has 3,937 reviewed functions and 2,022 unclassified entries.
+
+## Application frame update
+
+The 3,314-byte update callback matches. The survey has 3,938 reviewed
+and 2,021 unclassified entries. Both the startup and frame fixtures
+now exercise the game's application table with host platform stubs.
