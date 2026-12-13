@@ -402,6 +402,7 @@
 001e2150 001e2150 reviewed Fire arrow hit and attached effects
 001e23c0 001e33e0 reviewed Traps, barriers and timed damage
 001e4b60 001e4b90 reviewed Enemy updates and frame playback
+001e4e60 001e50f0 reviewed Guard impact, breaks and parries
 001e59c0 001e59c0 reviewed Character grab actions
 001e59f0 001e6380 reviewed Dragging and blade clash actions
 001e63d0 001e63d0 reviewed Shared alert and defeat controller
@@ -484,11 +485,13 @@
 00206000 00206000 reviewed Hit reactions and Ukemi
 002060e0 002060e0 reviewed Enemy updates and frame playback
 002061f0 002061f0 reviewed Character contact, targeting and grab selection
+002062a0 002064a0 reviewed Guard impact, breaks and parries
 002066d0 002066d0 reviewed Stealth attack classification and rewards
 00206850 00206f60 reviewed Kumihimo, actor drops and damage credit
 00206f80 00206f80 reviewed Enemy updates and frame playback
 002070f0 002070f0 reviewed Item placement, collection and contact rules
 00208d90 00208f30 reviewed Item arcs, flash visibility and actor hit attribution
+0020b5f0 0020b5f0 reviewed Guard impact, breaks and parries
 0020b730 0020b730 reviewed Item arcs, flash visibility and actor hit attribution
 0020b840 0020bb20 reviewed Item placement, collection and contact rules
 0020bf50 0020bf50 reviewed Enemy updates and frame playback
@@ -804,6 +807,7 @@
 00257430 00257580 reviewed Knockdown and recovery
 00257690 00257b10 reviewed Falling, landing and Wall Kick
 002581c0 002581c0 reviewed Knockdown and recovery
+0025a440 0025a440 reviewed Guard impact, breaks and parries
 0025b830 0025b830 reviewed Falling, landing and Wall Kick
 0025c110 0025c740 reviewed Character grab actions
 0025e8a0 0025eb90 reviewed Hit reactions and Ukemi

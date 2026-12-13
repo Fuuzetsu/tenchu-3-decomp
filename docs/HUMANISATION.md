@@ -5220,3 +5220,23 @@ Tests cover all three trap escape rates, both timing modes, the 80%
 repeat threshold, barrier expiry and launch, the drag exception to
 the effect mask, both delay intervals, health indicators, recovery
 and fatal transitions.
+
+## Guard impact, breaks and parries
+
+The two guard checks return a reaction to the damage dispatcher.
+Both debit impact time on a frontal block, refill the guard meter
+when it breaks, and honor a forced break. A player can parry during
+the Button B window with Block enabled. Enemy behavior 7 can set
+the button before the check. Attachments 22 and 24 exclude the enemy
+from this path.
+
+Action 29 moves once at entry and twice per subsequent update before
+applying the speed multiplier. Models 12 and 21 emit a magic guard
+at a rotated offset. Action 82 reduces the speed by two units per
+tick regardless of the reaction timer. Action 86 covers the parry,
+while 87 is the ordinary recoil for a grounded attacker. The airborne
+and model-specific exceptions reuse existing hit reactions.
+
+Host fixtures check frontal and rear attacks, the random threshold,
+meter use and recovery, both timing modes, deflection choices,
+animation and channel changes, recoil distance and the effect offset.

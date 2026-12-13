@@ -1484,3 +1484,8 @@ layers. The totals are 3,011 reviewed and 51 generated functions.
 
 Six functions match for the effect selector and actions 68, 69, 89,
 91 and 92. The totals are 3,017 reviewed and 51 generated functions.
+
+## Guard impact, breaks and parries
+
+Seven functions match for guard selection, deflection and four
+actions. The totals are 3,024 reviewed and 51 generated functions.

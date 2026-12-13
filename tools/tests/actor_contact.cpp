@@ -339,6 +339,7 @@ static void drag()
 #include "knockback.cpp"
 #include "wall_impact.cpp"
 #include "status_hits.cpp"
+#include "guard.cpp"
 
 int main()
 {
@@ -357,4 +358,5 @@ int main()
     knockback();
     hookAndWallImpact();
     statusHits();
+    guardActions();
 }

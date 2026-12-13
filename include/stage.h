@@ -77,7 +77,7 @@ struct ActorRevival {
 
 struct ActorImpact {
     Vec4 offset;
-    CollisionBody *source;
+    union { CollisionBody *source; Actor *attacker; };
     short category, reactionDelay;
     float angle;
     unsigned char unknown6ec[8], reaction, unknown6f5;
