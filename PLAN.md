@@ -1074,3 +1074,10 @@ and 632 bytes of exception code and metadata. Follow recorded effects
 checks 899,553 code/table bytes, 224,447 data bytes, 23,383,339 BSS bytes
 and 632 bytes of exception code and metadata. Recover the four layers
 of effect 29 and reconnect the fire burst path to stage 8.
+
+## Stage 8 fire burst and recorded effect 29
+
+2,230 reviewed game functions and 51 generated entries match. The build
+checks 913,804 code/table bytes, 224,480 data bytes, 23,383,339 BSS bytes
+and 632 bytes of exception code and metadata. Follow the nearby fireA
+children back into the model effect controller.

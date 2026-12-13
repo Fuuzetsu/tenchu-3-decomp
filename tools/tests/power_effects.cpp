@@ -2,6 +2,8 @@
 // positions. Keep the scheduler, motion, recording slots and queues live.
 #include "block_pool.h"
 #include "change_effect.h"
+#include "cut_actions.h"
+#include "fire_burst.h"
 #include "effect_render.h"
 #include "recorded_frame.h"
 #include "screen.h"
@@ -260,6 +262,96 @@ static void checkChanges()
     }
 }
 
+ApiVector4 &ApiVector4::operator/=(float divisor)
+{
+    x /= divisor;
+    y /= divisor;
+    z /= divisor;
+    w /= divisor;
+    return *this;
+}
+
+ApiMatrix *apiIdentity(ApiMatrix *out)
+{
+    static_cast<Matrix4 &>(*out) = identity;
+    return out;
+}
+
+static void checkFireBursts()
+{
+    clearRecordedEffects();
+    gameFlags = SplitScreen;
+    scatterFireBursts(&origin);
+    assert(taskCount == 14 && shortEffectCount == 3 && !longEffectCount);
+    for (int i = 0; i < 3; ++i) {
+        auto &e = shortEffects[i];
+        assert(e.type == 29 && !e.option);
+        assert(e.value[0] == 15 && e.value[1] == -100 && e.value[2] == 500);
+    }
+    auto *sparks = static_cast<BurstSparks *>(taskHead->next);
+    auto *plume = static_cast<BurstFire *>(sparks->next);
+    auto *fire = static_cast<BurstFire *>(plume->next);
+    BurstSmoke *smoke = nullptr;
+    for (Task *p = taskHead->next; p; p = p->next) {
+        if (p->update == updateBurstSmoke)
+            smoke = static_cast<BurstSmoke *>(p);
+        if (p->update == updateBurstPlume) {
+            // The first empty plume packet precedes particle initialization.
+            for (auto &v : static_cast<BurstFire *>(p)->position)
+                v = {};
+        }
+    }
+    assert(sparks->update == updateBurstSparks && sparks->life == 240);
+    assert(plume->update == updateBurstPlume && plume->life == 80);
+    assert(fire->update == updateBurstFire && fire->life == 60);
+    assert(smoke && smoke->update == updateBurstSmoke && smoke->life == 160 && smoke->priority == 23001);
+    for (int frame = 1; frame <= 240; ++frame) {
+        tick();
+        unsigned groups = (frame <= 60 ? 2 : 0) + (frame >= 10 && frame <= 80) +
+            (frame >= 11 && frame <= 160) + (frame > 1 ? 15 : 0);
+        for (int screen : {0, 1}) {
+            assert(effectCount[screen] == groups * 3);
+            for (unsigned n = 0; n < effectCount[screen]; ++n) {
+                auto *p = packet(screen, n);
+                assert(p[3].bits == 6 && p[5].bits == 24);
+                if (p[1].bits == EFFECT_ADDRESS(drawTextureQuad<BlendOne>)) {
+                    assert(p->bits == 46);
+                    assert(p[25].bits == (unsigned(sparks->alpha[0]) << 24 | 0x807070));
+                    assert(p[31].bits == (unsigned(sparks->alpha[0] / 2) << 24 | 0x806060));
+                } else {
+                    assert(p->bits == 23 + 24 * p[p->bits - 1].bits);
+                }
+            }
+        }
+        if (frame == 1) {
+            assert(fire->group == 17 && plume->group == 2 && smoke->group == 2);
+            assert(fire->alpha[0] == 50 && fire->remaining[19] == 10);
+            auto *first = packet(0, 0);
+            auto *second = packet(0, 1);
+            assert(first[1].bits == EFFECT_ADDRESS(drawTextureQuads<InverseSourceAlpha>));
+            assert(second[1].bits == EFFECT_ADDRESS(drawTextureQuads<BlendOne>));
+            assert(first[2].scalar == 0 && second[2].scalar == 500);
+            assert(first->bits == 263 && second->bits == 263 && second[25].bits == 0x32605050);
+        }
+        if (frame == 10)
+            assert(packet(0, 15)->bits == 23 && !plume->phase[0] && !smoke->phase[0]);
+        if (frame == 11) {
+            assert(plume->phase[0] && smoke->phase[0] && !fire->phase[0]);
+            assert(plume->size[0] == 92.5f && smoke->size[0] == 42.5f);
+            assert(packet(0, 15)->bits == 263 && packet(0, 16)->bits == 23);
+            auto *p = packet(0, effectCount[0] - 1);
+            assert(p->bits == 383 && p[25].bits == 0x1e0a0a0a);
+        }
+        if (frame == 240)
+            assert(taskCount == 5 && sparks->alpha[29] == 2 && !sparks->life);
+    }
+    tick();
+    tick();
+    assert(taskCount == 2 && !effectCount[0]);
+    createFireBurst(&origin);
+    stop();
+}
+
 int main()
 {
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
@@ -275,4 +367,5 @@ int main()
     checkTimers();
     checkGlows();
     checkChanges();
+    checkFireBursts();
 }

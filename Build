@@ -53,9 +53,10 @@ case "${1:-}" in
         src/stage/{recorded_ids,smoke_ball,smoke_ball_draw,smoke_shadow,fuse,fuse_draw}.cpp \
         src/stage/{effect_slots,explosion,explosion_draw,explosion_flash,explosion_lines,explosion_smoke,explosion_sparks}.cpp -o .build/test-explosions
     .build/test-explosions
-    "${host[@]}" -fno-pie -no-pie tools/tests/power_effects.cpp src/system/{block_pool,task}.cpp \
+    "${host[@]}" -fno-pie -no-pie -ftrivial-auto-var-init=zero tools/tests/power_effects.cpp src/system/{block_pool,task}.cpp \
         src/math/{angles,copy,vector}.cpp src/draw/{effect_queue,effect_view}.cpp \
         src/stage/{effect_slots,effect_camera,sinm,sinm_motion,sinm_draw,power_aura,power_aura_draw}.cpp \
+        src/stage/{cut_circle,fire_burst,burst_fire,burst_trails,burst_draw,burst_spark_draw}.cpp \
         src/stage/{change_cloud,change_cloud_draw}.cpp -o .build/test-power_effects
     .build/test-power_effects
     "${host[@]}" -fno-strict-aliasing tools/tests/area_update.cpp src/math/{angles,copy,distance,orientation,products,truncate,vector}.cpp \

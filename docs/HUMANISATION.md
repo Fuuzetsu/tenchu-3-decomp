@@ -3582,3 +3582,27 @@ red and gold link reuse, external timing, joint motion, redraw gates,
 both camera positions and the final glow reads. The four requested
 cloud durations all give the same five sound ticks. The fixtures pass
 with address and undefined-behavior sanitizers.
+
+## Stage 8 fire burst and recorded effect 29
+
+Every call records one short point on the host and starts four tasks.
+The stage 8 scatter therefore creates twelve tasks and sends three
+records. The two fires live for 60 and 80 ticks, smoke for 160 and
+sparks for 240. The delayed fire decrements before drawing, so its
+first packet can precede the initialization of its positions. Smoke
+decrements afterward. Both start moving on the eleventh update.
+
+The first fire sends ten quads with individual clipping and another ten
+as an additive group with one center test. The delayed fire only sends
+the first ten. Smoke and sparks each submit fifteen of thirty particles.
+Smoke uses diamonds. The streaks stretch both ends of the last step by
+a factor of eight and keep the leading depth for all four vertices.
+The streak calculation only initializes XYZ before the vector scale.
+The host fixture zeroes automatic storage for the unspecified W and
+seeds the empty plume positions before the first update.
+
+The split-screen test runs the actual stage 8 scatter through removal,
+checking per-view command counts, blend callbacks, first and last
+alpha values, delays, position recording, smoke geometry counts and
+the separate stage-end path. Address and undefined-behavior checks
+also pass.

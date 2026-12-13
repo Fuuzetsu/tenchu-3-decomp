@@ -21,6 +21,7 @@ UNIT_FLAGS = {
     "stage/death.cpp": ["/GS"],
     "stage/effect_surface.cpp": ["/GS"],
     "stage/explosion.cpp": ["/GS"],
+    "stage/fire_burst.cpp": ["/GS"],
     "stage/fuse.cpp": ["/GS"],
     "stage/hit_spark.cpp": ["/GS"],
     "stage/recorded_effects.cpp": ["/GS"],
