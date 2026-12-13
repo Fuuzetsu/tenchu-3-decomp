@@ -1151,3 +1151,10 @@ the 60 item definitions, spawn callbacks, model and aim selection.
 verified totals are 984,352 code/table bytes, 226,046 data bytes,
 23,383,595 BSS bytes and 632 bytes of exception code and metadata.
 Follow the action arrays through release, aiming, contact and landing.
+
+## Item aiming, surface contacts and terrain sweeps
+
+2,408 reviewed game functions and 51 generated entries match. Verified
+totals are 992,732 code/table bytes, 226,050 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Continue from the
+shared held, thrown, dropped and settled actions in the item tables.

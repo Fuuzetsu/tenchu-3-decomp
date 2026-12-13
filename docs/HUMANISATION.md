@@ -3853,3 +3853,28 @@ Host tests check action and model selection for 60 codes in 12 modes.
 They use stand-ins for pending item actions. The tests also exercise
 the complete color cycle and the blade's spin, position, attachment,
 cull and shutdown paths. Address and undefined-behavior checks pass.
+
+## Item aiming, surface contacts and terrain sweeps
+
+Manual throws aim at a point 2,000 units along the owner's camera ray.
+The pinwheel uses the locked view and samples terrain for 1,000 units
+from the camera target. A body trace can replace the sample with an
+earlier intersection. This probe restores the item's position. In
+contrast, movement subtracts 10 from the body's Y and writes the new
+position separately. Its flag mask attempts to clear bits 17 and 18
+through a short pointer, which preserves both bits.
+
+The full motion path collects up to 16 nearby triangles, combines the
+largest push along each signed axis and sweeps the item radius against
+steep height map edges. The final floor probe allows a gradient of 1.72.
+The edge routine also includes equality on its steep side. The X pass
+reports a perpendicular corner as a wall. The Z pass marks the same
+case as a floor. An output normal is only written when requested by a
+contact. The short step probe can instead return the unchanged point
+on a terrain hit.
+
+Host tests use controlled hits and height cells to check camera
+ownership, clipping, restore behavior, the slope threshold, both signs
+on both axes, perpendicular corners, simultaneous contacts, an
+untouched output normal, a full hit list and special face flags. The
+motion suite passes address and undefined-behavior checks.

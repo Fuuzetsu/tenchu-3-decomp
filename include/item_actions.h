@@ -84,3 +84,19 @@ void drawPinwheelBlade(void *data);
 void drawAttachedBlade(void *data);
 void drawFreeBlade(void *data);
 void drawHeldBlade(void *data);
+
+void itemHeading(Vec4 *direction, float heading);
+void aimThrownItem(WorldItem *item, Vec4 *direction, float heading);
+int traceItemAim(WorldItem *item, Vec4 *out, float range);
+void aimPinwheel(WorldItem *item, Vec4 *direction, float heading);
+float turnItemFromSurface(WorldItem *item, Vec4 *direction);
+float itemPower(Actor *actor);
+int itemShuttingDown(WorldItem *item);
+int checkItemFloor(const Vec4 *position, float *height);
+int traceItemStep(WorldItem *item, const Vec4 *delta, Vec4 *out);
+void playItemFlash(CollisionBody *body, Vec4 *position);
+float itemPulse(int frame);
+
+enum ItemImpact { ItemHitWall = 1, ItemHitFloor = 2, ItemHitCeiling = 4 };
+int moveWorldItem(WorldItem *item, const Vec4 *delta, Vec4 *out, Vec4 *normal,
+                  float offset, short *flags);

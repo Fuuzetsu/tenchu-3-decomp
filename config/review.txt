@@ -146,6 +146,7 @@
 00056f10 00057000 reviewed Area geometry loading and transitions
 00057110 00057110 reviewed Ayame Game Over scene and cherry blossoms
 00057150 00057150 reviewed Camera playback
+000571d0 000571d0 reviewed Item aiming, surface contacts and terrain sweeps
 00057260 00057260 reviewed Camera playback
 00057350 00057350 reviewed Vectors, angles and random numbers
 00057390 00057500 reviewed Controller adapter and warnings
@@ -705,6 +706,7 @@
 00251f80 00251fd0 reviewed Button sequences and dispatch
 002523d0 002523d0 reviewed Controller polling and repeat
 00263aa0 00263aa0 reviewed Terrain sampling and camera clearance
+00263c90 00263c90 reviewed Item aiming, surface contacts and terrain sweeps
 00264190 00264190 reviewed Stealth attack classification and rewards
 00264b40 00264b40 reviewed Enemy updates and frame playback
 0026d110 0026d110 reviewed Joint kill selection and sight lines
@@ -715,11 +717,14 @@
 00273dc0 00274ca0 reviewed World item pool, timers and shadows
 00274d40 00275290 reviewed Item definitions, spawn modes and pinwheel attachments
 002753d0 00275c40 reviewed World item lifetime, enemy attention and visibility
+00275cf0 00276020 reviewed Item aiming, surface contacts and terrain sweeps
 002760c0 002760c0 reviewed World item lifetime, enemy attention and visibility
 00276140 00276140 reviewed Item definitions, spawn modes and pinwheel attachments
 002761a0 002761a0 reviewed World item lifetime, enemy attention and visibility
+00276240 00276670 reviewed Item aiming, surface contacts and terrain sweeps
 00277ca0 00277ca0 reviewed World item pool, timers and shadows
 00277d10 00277d10 reviewed Matrices and projection
+00277d40 00277d70 reviewed Item aiming, surface contacts and terrain sweeps
 00277e30 00277e30 reviewed Effect drawing and screen capture
 00279ac0 00279ac0 reviewed Item definitions, spawn modes and pinwheel attachments
 0027bac0 0027bac0 reviewed Camera setup

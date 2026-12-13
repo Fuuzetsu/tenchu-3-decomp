@@ -9,7 +9,7 @@ struct ItemShadow {
 };
 
 struct WorldItem : CollisionBody {
-    unsigned flags;
+    union { unsigned flags; short lowFlags; };
     short phase;
     signed char spawnMode, unknownA7;
     Actor *owner;

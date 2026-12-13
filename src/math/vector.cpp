@@ -130,3 +130,10 @@ void addScaledVector(Vec4 *dest, const Vec4 *src, float amount)
     dest->z += src->z * amount;
     dest->w = src->w;
 }
+
+void blendXYZ(Vec4 *out, const Vec4 *a, const Vec4 *b, float weight)
+{
+    out->x = a->x * weight + (1.0f - weight) * b->x;
+    out->y = a->y * weight + (1.0f - weight) * b->y;
+    out->z = a->z * weight + (1.0f - weight) * b->z;
+}

@@ -25,3 +25,9 @@ int terrainTriangleSide(const Vec4 *position, Vec4 *a, Vec4 *b, Vec4 *c, int *si
 int terrainTriangle(const Vec4 *position, Vec4 *a, Vec4 *b, Vec4 *c);
 int terrainQuadMaterial(const Vec4 *position, Vec4 *corners, unsigned char *material);
 int terrainQuad(const Vec4 *position, Vec4 *corners);
+
+enum TerrainEdge {
+    EdgeX = 1, EdgeZ = 2, InsideEdgeX = 4, InsideEdgeZ = 8
+};
+
+int terrainEdges(const Vec4 *point, Vec4 *crossing, Vec4 *normal, int axes);

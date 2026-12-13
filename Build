@@ -157,6 +157,11 @@ case "${1:-}" in
         src/draw/{effect_queue,effect_view}.cpp src/collision/{body,body_list}.cpp \
         src/math/{angles,copy,distance,matrix,orientation,rotation,vector}.cpp src/system/{block_pool,empty_task,task}.cpp -o .build/test-items
     .build/test-items
+    "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing tools/tests/item_motion.cpp \
+        src/stage/{actor_status,item_aim,item_move,player_camera,terrain_edges}.cpp \
+        src/collision/{body,triangle}.cpp \
+        src/math/{angles,copy,distance,matrix,orientation,products,vector}.cpp -o .build/test-item_motion
+    .build/test-item_motion
     bash tools/tests/collision.sh
     .build/test-collision
     ruff check tools
