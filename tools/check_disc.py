@@ -181,7 +181,78 @@ def reference(data, size):
     raise ValueError("Missing terminator")
 
 
-def game_over(disc):
+def result_archives(disc, harness):
+    """Check every localized results group, including the release 6 alternate art."""
+    seen = {}
+    total = count = 0
+    for language in range(3):
+        path = unpack_from("<I", disc.image.read(0x4DB468 + 4 * language, 4))[0]
+        name = disc.image.read(path, 20).split(b"\0")[0].decode("ascii")
+        require(name.endswith(";1"), name)
+        archive = disc.read(name[1:-2].replace("\\", "/"))
+        cursor = 0
+        for character in range(3):
+            slot = language * 3 + character
+            for group in range(13):
+                start, length = unpack_from(
+                    "<II", disc.image.read(0x4DB480 + (slot * 13 + group) * 8, 8)
+                )
+                if group < 11:
+                    table, n = 0x4DBC10 + (slot * 11 + group) * 304, 19
+                elif group == 11:
+                    table, n = 0x4EA730 + slot * 224, 12
+                else:
+                    table, n = 0x4EB990 + slot * 192, 9 if character == 2 else 12
+                if start == 0xFFFFFFFF:
+                    require(length == start and group < 11, name)
+                    require(
+                        disc.image.read(table, n * 16)
+                        == pack("<4I", start, start, start, 0) * n,
+                        "Missing stage",
+                    )
+                    continue
+                require(start == cursor and length % SECTOR == 0, name)
+                cursor += length
+                spans = [disc.image.read(table + i * 16, 16) for i in range(n)]
+                if group == 11 and language == 1:
+                    # The last row reuses ten English pages. Its other two
+                    # entries start immediately after the regular twelve.
+                    extra = 0x4EA730 + (6 * 3 + character) * 224
+                    alternate = [disc.image.read(extra + i * 16, 16) for i in range(n)]
+                    require(
+                        [i for i in range(n) if alternate[i] != spans[i]] == [7, 8],
+                        name,
+                    )
+                    spans.extend(alternate[7:9])
+                end = 0
+                for row in spans:
+                    off, packed, size, _ = unpack_from("<4I", row)
+                    require(off == end and 0 < packed <= length - off, name)
+                    end += packed
+                    data = archive[start + off : start + end]
+                    require(len(data) == packed, name)
+                    if data not in seen:
+                        expected = reference(data, size)
+                        actual = subprocess.check_output(
+                            [harness, str(packed), str(size)], input=data
+                        )
+                        require(
+                            actual == expected,
+                            f"{name} group {group} at {off} mismatch",
+                        )
+                        seen[data] = size
+                    require(seen[data] == size, name)
+                    total += size
+                    count += 1
+                require(0 <= length - end < SECTOR, name)
+        require(cursor == len(archive), name)
+    require((count, len(seen)) == (1752, 165), "Results archive coverage")
+    print(
+        f"{count} results entries ({len(seen)} distinct) verified across three archives, {total} expanded bytes"
+    )
+
+
+def check_archives(disc):
     harness = Path(".build/decode-entry")
     harness.parent.mkdir(exist_ok=True)
     subprocess.run(
@@ -199,6 +270,11 @@ def game_over(disc):
         ],
         check=True,
     )
+    game_over(disc, harness)
+    result_archives(disc, harness)
+
+
+def game_over(disc, harness):
     count = total = 0
     for files, table, n in [
         (0x4A6F90, 0x4A6FC0, 3),
@@ -933,7 +1009,7 @@ def main():
         disc = Disc(stream)
         check_movies(disc)
         camera_data(disc)
-        game_over(disc)
+        check_archives(disc)
         check_enemies(disc)
         check_events(disc)
         check_maps(disc)

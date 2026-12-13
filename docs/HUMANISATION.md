@@ -6675,3 +6675,21 @@ all three ranks are negative it opens the first layout by writing
 rank zero. The fixture uses the recovered stage order and supplies
 menu choices. It checks the tutorial route, next mission, locked
 layouts, save wait, retry and final mission.
+
+## Results archive indexes and artwork
+
+Each RES file has one group per character and stage, followed by two
+special scenes for ranks five and one. The stage index has eleven
+slots, with the last reserved for stage 17. A missing group has all
+bits set in both sector fields and in each corresponding entry's
+offset and sizes. Normal scenes share six localized pages, eight
+background tiles and five portrait pages. Ayame has alternate
+backgrounds for stages 5 and 7. Tesshu shares the alternate stage 5.
+
+The release 6 row for the top rank takes pages 7 and 8 from the
+end of each English master group. Checking these entries accounts
+for the extra sectors after page 11. The disc test checks 1,752
+entries against the three shipped archives. It compares the game's
+decoder with an independent decoder once for each distinct packed
+payload. The executable also has German, Spanish and Italian indexes.
+Only the executable comparison covers those three.

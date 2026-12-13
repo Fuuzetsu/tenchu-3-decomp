@@ -1896,3 +1896,9 @@ The result task constructor and process add 2,267 code and table bytes.
 The survey now has 4,000 reviewed functions, 57 compiler-generated
 matches and 1,959 unclassified entries. The two screen callbacks
 are still separate targets.
+
+## Results archives
+
+The path, group, entry, texture count and label tables add 71,286
+verified data bytes. The disc test covers 165 distinct packed entries
+across the three RES archives including the alternate master artwork.
