@@ -63,7 +63,7 @@ void checkPinwheelTrigger(void *data)
     if (!areaIsActive(&ITEM->position, &ITEM->areaLayer))
         return;
     owner->pressedButtons &= ~RightThumb;
-    ITEM->flags |= 0x10000 | ItemReserved;
+    ITEM->flags |= ItemConsumed | ItemReserved;
     ITEM->bodyType = 0;
     setItemAction(ITEM, explodePinwheel);
     ITEM->postAction = emptyTask;

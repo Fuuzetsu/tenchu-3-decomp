@@ -146,7 +146,7 @@ void holdWorldItem(void *data)
         playItemSound(ITEM, 7, 2, 18);
     case 5:
         if (itemOwnerMovedOn(ITEM)) {
-            if (ITEM->flags & 0x10000) {
+            if (ITEM->flags & ItemConsumed) {
                 retireWorldItem(ITEM);
             } else {
                 dropWorldItem(ITEM);

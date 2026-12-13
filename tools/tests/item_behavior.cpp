@@ -8,7 +8,7 @@ static CollisionBody *contacts[3];
 int moveWorldItem(WorldItem *item, const Vec4 *step, Vec4 *out, Vec4 *normal,
                   float offset, short *flags)
 {
-    assert(flags == &item->lowFlags && offset == 10);
+    assert(flags == &item->lowFlags && (offset == 10 || offset == 0 || offset == 100));
     ++motions;
     motionStart = item->position;
     motionRadius = item->radius;
@@ -43,7 +43,7 @@ void startExplosion(Vec4 *point)
 }
 void recordNoise(const Vec4 *, float limit)
 {
-    assert(limit == 6250000);
+    assert(limit == 6250000 || limit == 1000000);
     ++noises;
 }
 
@@ -331,6 +331,7 @@ static void checkPinwheelTriggering()
 #include "item_scatter.cpp"
 #include "item_placement.cpp"
 #include "item_devices.cpp"
+#include "item_projectile.cpp"
 
 static void checkBehavior()
 {
@@ -352,6 +353,10 @@ static void checkBehavior()
     checkPickups();
     checkDevices();
     checkTransformations();
+    checkPotions();
+    checkAimModes();
+    checkProjectileFlight();
+    checkFlightLimits();
     assert(!actorBodyCount);
     finish();
 }

@@ -304,7 +304,7 @@ int advanceModelAnimation(ModelLighting *) { return ++advances; }
 void updateModelBounds(ModelLighting *) { ++bounds; }
 int drawModel(ModelLighting *, int mode)
 {
-    assert(mode == 0x1002 && bounds == draws + 1);
+    assert((mode == 0x1002 || mode == 0x1000) && bounds == draws + 1);
     return ++draws;
 }
 float randomUnit() { return 0.0f; }
@@ -316,6 +316,11 @@ void attachModel(ModelLighting *item, ModelLighting *parent, int joint, int mode
 }
 void jointPosition(Vec4 *position, ModelLighting *model, int joint)
 {
+    if (joint == 20) {
+        assert(model == &actor.lighting);
+        *position = {3, 4, 0, 1};
+        return;
+    }
     assert(model == &actor.lighting && (joint == 7 || joint == 9));
     *position = {11, 12, 13, joint == 7 ? 1.0f : 0.0f};
 }

@@ -752,6 +752,7 @@
 0027d7c0 0027d800 reviewed Item definitions, spawn modes and pinwheel attachments
 0027d840 0027d970 reviewed Item placement, collection and contact rules
 0027da70 0027da70 reviewed Ground devices and firework effects
+0027dcc0 00281090 reviewed Potion bounces and projectile callbacks
 002813c0 002816a0 reviewed Held items, airborne actions and timed effects
 002822e0 002822e0 reviewed Held items, airborne actions and timed effects
 00282480 00283520 reviewed Item arcs, flash visibility and actor hit attribution

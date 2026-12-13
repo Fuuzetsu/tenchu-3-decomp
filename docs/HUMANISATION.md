@@ -4054,3 +4054,33 @@ activation, the separate overlay flag, color boundaries, task
 cleanup and the two-view vertex streams through twelve frames and
 a pause. The effect and item fixtures pass address and undefined-
 behavior checks.
+
+## Potion bounces and projectile callbacks
+
+Potions and antidotes share the same release and landing actions.
+The first three floor contacts start new bounces. Both horizontal
+components use the sine of the same heading. On settling, consumed
+items blink for the remainder of their 40-frame timer. The others
+become ordinary pickups and continue checking their support.
+
+The four related projectile routines share their arc calculation,
+ring allocation and first sweep from the owner's model. Needles
+and darts skip the drift calculation during the upward arc. The
+other two enter it immediately. The dart applies its travel scale
+once, the others twice. The original leaves W unwritten in the
+first step and allows division by a zero vertical component. The
+host fixture initializes stack storage for the former and uses
+ordinary IEEE floating-point behavior for the latter.
+
+Shuriken and needles flash once on deflection. Their floor actions
+switch to ordinary pickup rendering and remove the motion trail.
+The magazine moves to the notice list, which registers its body
+again after ordinary registration is removed. The dart stops on
+the first stage trace hit. The bamboo gun counts travel only after
+the first sweep and ignores the return code from the movement
+solver.
+
+The item tests cover all five releases, both frame rates, camera
+lock, enemy targets, power scaling, contact changes, model and trail
+selection, the vertical step limit and retirement. Both normal and
+sanitized runs pass.

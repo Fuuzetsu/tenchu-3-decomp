@@ -154,7 +154,8 @@ case "${1:-}" in
         src/stage/{actor_action,actor_status,actors,checkpoint,player,restore_player}.cpp \
         src/math/{copy,distance,vector}.cpp -o .build/test-recovery
     .build/test-recovery
-    "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing tools/tests/items.cpp tools/tests/item_actions.cpp \
+    "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing -ftrivial-auto-var-init=zero tools/tests/items.cpp tools/tests/item_actions.cpp \
+        src/stage/{item_potion,item_projectile,item_projectile_aim,item_projectile_draw,item_projectile_hit,player_camera}.cpp \
         src/stage/motion_trail.cpp src/math/{projection,transform}.cpp \
         src/stage/{item_devices,item_transform,item_fireworks}.cpp \
         src/stage/{caltrop_group,item_bait,item_caltrop,item_whistle}.cpp \
