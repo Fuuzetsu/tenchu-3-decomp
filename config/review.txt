@@ -243,7 +243,9 @@
 000b5960 000b5d50 reviewed Inventory dispatch and throws from cover
 000b5e00 000b5e00 reviewed Item placement, collection and contact rules
 000b5f60 000b5f60 reviewed Actor aim, hook casts and grapple movement
+000b67e0 000b67e0 reviewed Airborne hit reactions and lost items
 000b6a10 000b6a10 reviewed Stealth attack classification and rewards
+000b6a30 000b6a30 reviewed Airborne hit reactions and lost items
 000b6cc0 000b7010 reviewed Revival, placement searches and the complete item dispatcher
 000b7500 000b76c0 reviewed Stage lifecycle and event state
 000b7790 000b7790 reviewed Mission events, scene files and captions
@@ -391,6 +393,7 @@
 001dcc00 001dcc00 reviewed Character grab actions
 001dcc30 001dcc30 reviewed Knockdown and recovery
 001dd230 001ddce0 reviewed Hit reactions and Ukemi
+001ddea0 001dedb0 reviewed Airborne hit reactions and lost items
 001e4b60 001e4b90 reviewed Enemy updates and frame playback
 001e59c0 001e59c0 reviewed Character grab actions
 001e59f0 001e6380 reviewed Dragging and blade clash actions
@@ -493,6 +496,7 @@
 0020cda0 0020cda0 reviewed Gero spray, trails and ground marks
 0020ce20 0020ce20 reviewed Starting an enemy task
 0020cf10 0020cf70 reviewed Actor aim, hook casts and grapple movement
+0020d030 0020d030 reviewed Airborne hit reactions and lost items
 0020d130 0020d130 reviewed Character grab actions
 0020d200 0020e290 reviewed Character contact, targeting and grab selection
 0020e2f0 0020e2f0 reviewed Falling, landing and Wall Kick

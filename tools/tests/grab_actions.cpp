@@ -20,7 +20,7 @@ void playActorVoice(Actor *actor, int voice)
 {
     if (voice == 12)
         ++defeatVoices;
-    else if (voice == 8 || voice == 9)
+    else if (voice == 8 || voice == 9 || (actor == &player && (voice == 10 || voice == 11)))
         hitVoice = voice;
     else
         assert(actor == &first && voice == 10);

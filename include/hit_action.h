@@ -23,3 +23,12 @@ void playSimpleFlinch(Actor *actor);
 void playFlinch(Actor *actor);
 void flinchAction(Actor *actor);
 void proneHitAction(Actor *actor);
+
+extern ActorFrameEvent thrownLandingEvents[];
+void moveLaunchedActor(Actor *actor);
+void alignLandingMotion(Actor *actor, int animation);
+void landFromHit(Actor *actor);
+void landFromSpin(Actor *actor);
+void launchHitAction(Actor *actor);
+void spinningHitAction(Actor *actor);
+void droppedHitAction(Actor *actor);

@@ -19,6 +19,7 @@ int checkAerialAttack(Actor *target, Actor *attacker);
 Actor *tryStealthAttack(Actor *actor, Actor **targets, int count);
 int prepareStealthVictim(Actor *victim, int action, Actor *attacker);
 void healAttacker(Actor *attacker, float amount);
+void destroyOnStageEnd(void *task);
 void updateStealthEffect(void *task);
 void unpairActors(Actor *actor);
 void pairActors(Actor *attacker, Actor *victim);

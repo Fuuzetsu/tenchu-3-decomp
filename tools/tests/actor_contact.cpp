@@ -28,7 +28,26 @@ static constexpr float pi = 3.14159265f;
 
 void standByAction(Actor *) {}
 static void active(Actor *) {}
-int randomBelow(int range) { assert(range == 100 || range == 42 || range == 8 || range == 3); return roll % range; }
+struct Draw { int range, value; };
+static Draw draws[32];
+static int drawIndex, drawCount;
+static void scriptDraws(std::initializer_list<Draw> values)
+{
+    assert(drawIndex == drawCount && values.size() <= 32);
+    drawIndex = drawCount = 0;
+    for (auto value : values)
+        draws[drawCount++] = value;
+}
+int randomBelow(int range)
+{
+    if (drawIndex < drawCount) {
+        Draw draw = draws[drawIndex++];
+        assert(range == draw.range && draw.value >= 0 && draw.value < range);
+        return draw.value;
+    }
+    assert(range == 100 || range == 42 || range == 8 || range == 3);
+    return roll % range;
+}
 int onlineSessionActive() { return online; }
 int actorSightBlocked(Actor *, Actor *, int mode) { sight = mode; return blocked; }
 int traceEffectGround(float *height, float, float, float, Vec4 *normal)
@@ -311,6 +330,7 @@ static void drag()
 #include "grab_actions.cpp"
 #include "knockdown.cpp"
 #include "hit_actions.cpp"
+#include "hit_launch.cpp"
 
 int main()
 {
@@ -325,4 +345,5 @@ int main()
     grabActions();
     knockdown();
     hitActions();
+    hitLaunch();
 }

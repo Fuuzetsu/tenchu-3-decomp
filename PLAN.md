@@ -1452,3 +1452,9 @@ totals are 2,949 reviewed and 51 generated functions.
 Nineteen functions match for impact presentation, standing and prone
 hits and both Ukemi actions. The totals are 2,968 reviewed and 51
 generated functions.
+
+## Airborne hit reactions and lost items
+
+Nine functions match for three launches, two landings, motion
+alignment, gravity and the dropItm task. The totals are 2,977
+reviewed and 51 generated functions.

@@ -132,6 +132,7 @@ case "${1:-}" in
         src/stage/{ayame_grab,grab_action,rikimaru_grab,tesshu_grab,thrown_actor}.cpp \
         src/stage/{enemy_attention,enemy_knockdown,get_up_events,get_up_target,player_knockdown}.cpp \
         src/stage/{flinch,frame_effects,hit_animation,hit_effects,hit_setup,model_sounds,prone_hit,ukemi}.cpp \
+        src/items/carried.cpp src/stage/{hit_landing,hit_launch,item_loss,stealth}.cpp \
         src/stage/{fall_attack,fallen,grab,grab_select,item_spread,item_use,lock_target,motion_offset,revival_action}.cpp -o .build/test-actor_contact
     .build/test-actor_contact
     "${host[@]}" tools/tests/commands.cpp \

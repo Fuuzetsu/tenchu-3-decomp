@@ -85,8 +85,8 @@ struct ActorImpact {
     unsigned char unknown6f8[4];
     int knockedDown;
     union { float drift, grabHeading; };
-    int delay;
-    int unknown708;
+    union { int delay, landingPhase; };
+    ActorAction landing;
     int count;
     int unknown710, launchAnimation;
     int fallAnimation, downAnimation, getUpAnimation;
@@ -207,7 +207,7 @@ struct Actor : CollisionBody {
     unsigned char playerIndex;
     int animationEndFrame;
     union { Actor *effectSource, *baitOwner; };
-    float grappleHeight;
+    union { float grappleHeight, launchHeading; };
     union { float jumpHeading, lastStickHeading; };
     unsigned char lockPhase, stageResponse, unknown3a6[2];
     struct Camera **cameraSlot;

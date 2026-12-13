@@ -1,6 +1,7 @@
 #include "actor_animation.h"
 #include "actor_events.h"
 #include "model.h"
+#include "item_loss.h"
 #include "timed_flash.h"
 #include <cstring>
 
@@ -8,6 +9,8 @@ AnimationChange actorAnimationChanges[12];
 unsigned stageSignals;
 int jointPlayback;
 static ClashWatch watch;
+static LostItems lost;
+static bool rejectLoss;
 static int sounds, lastSound, flashCount, destroyed, lastEvent;
 static float jointTurn;
 
@@ -45,12 +48,20 @@ TimedFlash *startTimedFlash(short hold, short fade)
 }
 Task *createTask(TaskCallback callback, short priority, unsigned size, const char *name)
 {
+    if (callback == dropLostItems) {
+        assert(priority == 9350 && size == sizeof(lost) && !std::strcmp(name, "dropItm"));
+        if (rejectLoss)
+            return nullptr;
+        lost = {};
+        lost.update = callback;
+        return &lost;
+    }
     assert(callback == watchClash && priority == 9101 && size == sizeof(watch));
     assert(!std::strcmp(name, "TubChk"));
     watch.update = callback;
     return &watch;
 }
-void destroyTask(Task *task) { assert(task == &watch); ++destroyed; }
+void destroyTask(Task *task) { assert(task == &watch || task == &lost); ++destroyed; }
 
 static void dragActions()
 {

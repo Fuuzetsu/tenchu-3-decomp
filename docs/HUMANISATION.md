@@ -5089,3 +5089,32 @@ Tests combine hit recording, animation changes and recovery. They
 cover all 16 sound categories, source and target effects, high and
 low hits from the front, hits from behind, camera selection, prone
 recovery on either side, frame 16 versus 17, and the nine Ukemi lists.
+
+## Airborne hit reactions and lost items
+
+Actions 73, 85 and 88 share vertical acceleration and horizontal
+decay. The first two skip their opening animation when the victim
+is already airborne. Normal hits allow a recovery roll on landing.
+A spinning hit waits for the launch animation to end, then aligns
+motion 161 to a point four units inside its first horizontal offset.
+The downward hit starts at a fixed offset with no horizontal travel.
+
+The retail roll check reads activeSkills before testing the actor's
+action table. For enemy slot 2 this falls beyond the two-element
+array at 0x18e4144 and reads textLanguage at 0x18e4148. The host
+fixture exercises that landing with player indices only.
+
+A player who misses the roll can lose carried items. An initial draw
+of 0 through 10 out of 320 starts selection, except for character 100.
+The first one to three eligible codes fill the available slots. Later
+candidates challenge one randomly chosen slot and must beat its score.
+Codes 10003 and 10009 through 10011 draw from twice the usual range.
+The dropItm task takes each item just before spawning it. If the item
+has already gone, the task ends. Caltrops release as a group. Other
+items leave in a random direction.
+
+The tests run all eight combinations of direction, strength and
+initial airborne state, plus a spin, downward launch and recovery roll.
+Scripted draws check the probability boundary, exclusions, replacement
+and ties, task allocation failure, inventory changes, delays and stage
+shutdown. The inventory routines run directly in the fixture.
