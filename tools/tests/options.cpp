@@ -55,11 +55,33 @@ PacketCursor *clearPacketTexture(PacketCursor *p) { return p; }
 PacketCursor *setPacketTexture(PacketCursor *p, int id) { lastTexture = id; return p; }
 PacketCursor *packetStatePair(PacketCursor *p, unsigned a, unsigned b) { assert(a == 1 && b == 1); return p; }
 PacketCursor *packetState(PacketCursor *p, unsigned value) { assert(value == 0); return p; }
-PacketCursor *setPacketBlend(PacketCursor *p, unsigned mode) { assert(mode == 68 || mode == 66); return p; }
-PacketCursor *passPacket(PacketCursor *p, unsigned value) { assert(!value || value == 0x1ff3); return p; }
+PacketCursor *setPacketBlend(PacketCursor *p, unsigned mode) { assert(mode == 68 || mode == 66 || mode == 0xaa); return p; }
+PacketCursor *passPacket(PacketCursor *p, unsigned value)
+{
+    assert(!value || value == 0x1ff3 || value == (unsigned)(unsigned long)spriteBuffer);
+    return p;
+}
+
+static SpritePacket recordTiles[8][20];
+static int recordRows, tileCount[8], tileStart;
+static bool captureRecords;
+void finishPackets(PacketCursor *)
+{
+    assert(recordRows < 8);
+    tileCount[recordRows] = sprites - tileStart;
+    tileStart = sprites;
+    ++recordRows;
+}
 PacketCursor *submitSprite(PacketCursor *p, const SpritePacket *sprite)
 {
     assert(lastTexture == sprite->texture);
+    if (captureRecords && sprite == spriteBuffer) {
+        // Only collect the rows after the page header and scroll arrows.
+        if (tileStart < 0)
+            tileStart = sprites + menu->count + (menu->row == 2 ? 0 : 2);
+        if (recordRows < 8 && sprites >= tileStart && sprites - tileStart < 20)
+            recordTiles[recordRows][sprites - tileStart] = *sprite;
+    }
     ++sprites;
     return p;
 }
@@ -91,7 +113,6 @@ void beginSave(signed char confirm) { assert(!confirm); ++saves; activeSaveTask 
 void beginLoad(signed char confirm) { assert(!confirm); ++loads; activeSaveTask = menu; }
 void applySettings() { ++applied; }
 void applyRegionalEffects() { ++regional; }
-void runMissionRanks(void *) { assert(false); }
 SaveData newGame;
 GameAudio *gameAudio;
 static int bankStep, restarts;
@@ -109,12 +130,14 @@ int closeMusic() { closed = true; return 1; }
 int musicState() { return closed ? MusicIdle : MusicPlaying; }
 int loadLoopingMusic(unsigned short track) { assert(track == 28 && closed); return 1; }
 int playMusic(unsigned short track) { assert(track == 28); ++restarts; return 1; }
-void runSkillList(void *) { assert(false); }
 
 static void tick(unsigned press = 0, unsigned move = 0)
 {
     pressedButtons[0] = sharedPressed = sharedButtons = press;
     menuButtons[0] = stickPressed[0] = sharedMenuButtons = sharedStickPressed = sharedStickButtons = move;
+    recordRows = 0;
+    tileStart = -1;
+    captureRecords = menu && menu->update == runMissionRanks;
     runTasks(0);
 }
 
@@ -162,6 +185,7 @@ static void closeMenu()
     assert(lastSound == 52 && menu->phase == 100);
     tick();
     assert(result == 1 && releases == before + 1 && direction == ToBlack && frames == 30);
+    menu = nullptr;
     tick();
     tick();
     assert(taskCount == 2);
@@ -377,6 +401,129 @@ static void checkControls()
     closeMenu();
 }
 
+static void checkSkills()
+{
+    progress = {};
+    openMenu(English);
+    tick(0, Up);
+    tick(ButtonA);
+    waitFor(runSkillList, 10);
+    assert(menu->art.sprites[5].rgba == 0x808080);
+    assert(menu->art.sprites[10].uv[0].v == 297 * 16 + 8);
+    tick(0, Up);
+    assert(menu->row == 1);
+    tick(0, Down);
+    tick(ButtonA);
+    tick(ButtonA);
+    assert(!menu->showingSkill && lastSound == 20 && menu->listFocus);
+    tick(Back);
+    tick(Back);
+    waitFor(runLocalizedOptions, 2);
+    assert(menu->cursor == 7);
+    progress.unlocks = 7;
+    for (auto &missions : progress.missions)
+        for (auto &mission : missions)
+            mission.skillEarned = 1;
+    tick(ButtonA);
+    waitFor(runSkillList, 10);
+    assert(menu->art.sprites[5].rgba == 0x30808080);
+    int checked = 0;
+    for (int player = 0; player < 3; ++player) {
+        int count = player == 2 ? 8 : 11;
+        assert(menu->row == player);
+        tick(ButtonA);
+        tick(0, Up);
+        assert(menu->column == count - 1);
+        tick(0, Down);
+        for (int i = 0; i < count; ++i) {
+            assert(menu->column == i);
+            tick(ButtonA);
+            assert(menu->showingSkill && !menu->listFocus && lastSound == 39);
+            for (int layer = 0; layer < 2; ++layer) {
+                auto &part = menu->art.help[layer];
+                auto &art = skillPanelArt[layer * 30 + checked];
+                assert(part.texture == art.texture && part.uv[0].u == art.u * 16 && part.uv[0].v == art.v * 16);
+            }
+            ++checked;
+            tick(Back);
+            assert(!menu->showingSkill && menu->listFocus);
+            tick(0, Down);
+        }
+        tick(Back);
+        tick(0, Down);
+    }
+    assert(checked == 30 && !menu->row);
+    tick(Back);
+    waitFor(runLocalizedOptions, 2);
+    closeMenu();
+}
+
+static void checkRecords()
+{
+    progress = {};
+    const int count[] = {13, 12, 8};
+    for (int player = 0; player < 3; ++player) {
+        for (int i = 0; i < 14; ++i)
+            progress.missions[player][i].rank[0] = i < count[player] ? 1 : -1;
+    }
+    MissionRecord &first = progress.missions[0][0];
+    first.cleared = first.skillEarned = 1;
+    first.score = 420;
+    first.time = (12 * 60 + 34) * 60 + 30;
+    openMenu(English);
+    tick(ButtonA);
+    waitFor(runMissionRanks, 2);
+    assert(menu->recordCount == 13 && menu->alpha == 128);
+    tick();
+    // One earned-skill marker, mission name, three ranks and ten numeric tiles.
+    assert(recordRows == 8 && tileCount[0] == 15);
+    const int digits[] = {4, 2, 0, 1, 2, 10, 3, 4, 11, 5};
+    const int positions[] = {490, 499, 508, 539, 548, 557, 560, 569, 578, 581};
+    for (int i = 0; i < 10; ++i) {
+        const SpritePacket &tile = recordTiles[0][i + 5];
+        assert(tile.corners[0].x == (1728 + positions[i]) * 16);
+        assert(tile.uv[0].u == digits[i] * 256 + 8 && tile.uv[0].v == 196 * 16 + 8);
+    }
+    assert(tileCount[1] == 6 && recordTiles[1][4].uv[0].u == 346 * 16 + 8);
+    assert(recordTiles[3][0].uv[0].u == rankArt[31].u * 16 + 8);
+    assert(recordTiles[3][0].uv[0].v == rankArt[31].v * 16 + 8);
+
+    tick(0, Up);
+    assert(!menu->scroll && lastSound == 20);
+    tick();
+    tick(0, Down);
+    assert(menu->scroll == 1 && menu->scrollDelay == 30);
+    for (int i = 0; i < 28; ++i)
+        tick(0, Down);
+    assert(menu->scroll == 1);
+    tick(0, Down);
+    assert(menu->scroll == 2 && menu->scrollDelay == 10);
+    for (int i = 0; i < 4; ++i) {
+        tick();
+        tick(0, Down);
+    }
+    assert(menu->scroll == 5 && lastSound == 20 && tileCount[7] == 4);
+    tick(Right);
+    for (int i = 0; i < 8; ++i)
+        tick();
+    assert(menu->phase == 4 && menu->slide == 192 && !menu->alpha);
+    tick();
+    assert(menu->slide == -192 && menu->row == 1 && !menu->scroll && menu->recordCount == 12);
+    waitFor(runMissionRanks, 2);
+    tick(Right);
+    waitFor(runMissionRanks, 2);
+    assert(!menu->row);
+    progress.unlocks |= 4;
+    tick(Left);
+    waitFor(runMissionRanks, 2);
+    assert(menu->row == 2 && menu->recordCount == 8 && recordRows == 8);
+    tick(0, Down);
+    assert(!menu->scroll && lastSound == 20);
+    tick(Back);
+    waitFor(runLocalizedOptions, 2);
+    closeMenu();
+}
+
 int main()
 {
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
@@ -385,5 +532,7 @@ int main()
     checkOptions();
     checkSound();
     checkControls();
+    checkSkills();
+    checkRecords();
     checkRepeat();
 }

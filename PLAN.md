@@ -2049,3 +2049,10 @@ save references still match after accounting for the 24 bytes of
 zero-filled storage preceding the file. Native tests pass under both
 sanitizers. The survey has 4,117 reviewed functions, 57 generated
 matches and 1,842 unclassified entries.
+
+## New abilities and mission records
+
+The last two options callbacks add 7,562 matched bytes. All sixteen
+options functions now match. The expanded tests pass under both
+sanitizers. The survey has 4,119 reviewed functions, 57 generated
+matches and 1,840 unclassified entries.

@@ -7098,3 +7098,26 @@ The native tests check both volume extremes, repeat task ownership,
 locked and unlocked voices, bank cleanup, the retained music restart,
 button remapping, motor pulses, default settings and the final icon
 positions. The audio, vibration and storage interfaces are simulated.
+
+## New abilities and mission records
+
+The New Abilities menu has eleven entries each for Rikimaru and
+Ayame, then eight for Tesshu. It checks the earned flag for each
+mission. The two halves of the detail artwork use the same order,
+30 entries apart. Locked skills share a strip on the character
+sheet and play the error sound on confirmation. The cursor receives
+two consecutive vertical positions. The second one reaches the
+renderer.
+
+Records shows up to eight rows, ending at the first negative rank
+in layout one. Each character has a separate mission label order.
+Row twelve draws a single rank, and Tesshu needs no scroll arrows.
+Cleared missions show the score without leading zeros and the best
+time in minutes, seconds and tenths. Uncleared rows repeat a blank
+tile in the two numeric columns. The character transition slides the
+old column 192 pixels and brings the next one in from the other side.
+
+The options fixture opens all 30 descriptions, checks the locked
+states, and captures the packets for the scores and times using the
+recovered digit renderer. It verifies character wrapping, scroll
+repeat, the last rank column, missing values and the slide endpoints.
