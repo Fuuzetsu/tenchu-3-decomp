@@ -81,6 +81,18 @@ struct ActorFall {
     float startHeight;
 };
 
+struct WallCling {
+    short box, alignmentTime, alignmentPhase, direction;
+    float heading, turn;
+    unsigned char unknown10[8];
+    int animation;
+    signed char edgeDelay, unknown1d;
+    short unknown1e;
+    float targetHeading;
+    unsigned char unknown24[16];
+    short ahead, missingFrames;
+};
+
 struct WallKickMotion {
     Vec4 direction;
     float heading;
@@ -241,6 +253,7 @@ struct Actor : CollisionBody {
         ActorImpact impact;
         ActorFall fall;
         WallKickMotion wallKick;
+        WallCling wall;
         struct { int unknown6d0Word, fallState; };
         struct {
             unsigned char actionWork[0x42];

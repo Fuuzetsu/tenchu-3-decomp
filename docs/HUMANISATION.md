@@ -4526,3 +4526,38 @@ attachment 5, cautious movement, overhead support loss on one axis,
 the height and action checks, pair shifts and a narrow slot forcing
 separation. The earlier ground fixture also checks that unpairing
 clears both links. Wall following is outside these cases.
+
+## Wall probing, alignment and attachment
+
+Wall entry is restricted to players and fails at alert level 8. It
+replaces the heading argument with the current yaw or the stick heading.
+The stick takes over above speed 1, extending the reach from 1.2 to 1.6
+times the body radius. The optional angle check rejects a difference
+under 80 degrees from the reversed face normal. The terrain search
+skips axes pointing the same way as the tested displacement in this mode.
+Each terrain probe advances half a cell and visits a tile when either
+truncated coordinate changes.
+
+The first test is 170 units above the character's feet. The two lateral
+probes use 86 percent of the type radius on either side at a height of 60.
+Terrain contacts need support above them. Triangle flag 0x100000 blocks
+attachment. A difference over 48 degrees between the normals rejects the
+pair. The line through the two contacts gives the tangent. The actor
+moves one type radius away from its midpoint and enters action 63.
+
+While moving sideways the leading shoulder still needs support. A missing
+trailing face gets a substitute point on the current wall. A turn over
+60 degrees stops the movement. A further probe looks for the end of the
+wall and counts misses up to 100. The step clipping helper temporarily
+uses the body for wall and ground queries and restores position and
+movement before returning the corrected displacement.
+
+On selected stages a box query can take priority. After entry, alignment
+requires four qualifying updates at 60 Hz or three at 50 Hz. A wrong
+angle pauses the count. Leaving the box resets the phase. The game writes
+the heading to the target vector before clearing it and keeping only
+the sideways correction. The fixture checks the stage 0 area 15 centre
+at X=3205, all three entry animations, the alert and angle restrictions,
+triangle and height map attachment, lateral travel, loss of support and
+a clipped step. The two collision projections require a nonzero flag
+on every preceding triangle in the test group.

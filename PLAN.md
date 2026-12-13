@@ -1317,3 +1317,10 @@ movement accumulation, paired actors and special collision paths.
 checks 1,183,542 code/table bytes, 245,318 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Next follow wall
 attachment and movement through the side and corner probes.
+
+## Wall probing, alignment and attachment
+
+2,716 reviewed functions and 51 generated entries match. The build
+checks 1,193,230 code/table bytes, 245,338 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Follow action 63
+through sideways movement, camera changes and release.

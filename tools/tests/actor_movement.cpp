@@ -1,8 +1,5 @@
 #include "actor_movement.h"
 
-// This fixture takes the single, paired, ceiling and careful-step paths.
-int followWall(Actor *) { assert(false); return 0; }
-
 static void checkCarry()
 {
     for (unsigned rate : {0u, unsigned(Timing50Hz)}) {

@@ -742,6 +742,7 @@
 0025b830 0025b830 reviewed Falling, landing and Wall Kick
 00262980 00262b50 reviewed Kumihimo, actor drops and damage credit
 00263aa0 00263aa0 reviewed Terrain sampling and camera clearance
+00263be0 00263be0 reviewed Wall probing, alignment and attachment
 00263c90 00263c90 reviewed Item aiming, surface contacts and terrain sweeps
 00264150 00264150 reviewed Floor following, landing contact and ceiling response
 00264190 00264190 reviewed Stealth attack classification and rewards
@@ -752,11 +753,14 @@
 00265b30 00265cc0 reviewed Actor aim, hook casts and grapple movement
 00265ce0 00265e50 reviewed Floor following, landing contact and ceiling response
 002660e0 00266870 reviewed Horizontal sweeps and wall contacts
+00267970 00267970 reviewed Wall probing, alignment and attachment
 00267b70 00267b70 reviewed Item placement, collection and contact rules
+00267ec0 00267ec0 reviewed Wall probing, alignment and attachment
 002683e0 00268d40 reviewed Horizontal sweeps and wall contacts
 00268e10 00268f30 reviewed Movement carry, cautious steps and paired actors
 002696e0 002696e0 reviewed Actor aim, hook casts and grapple movement
 002697e0 00269a20 reviewed Movement carry, cautious steps and paired actors
+0026ad10 0026bce0 reviewed Wall probing, alignment and attachment
 0026c800 0026c840 reviewed Movement carry, cautious steps and paired actors
 0026d110 0026d110 reviewed Joint kill selection and sight lines
 0026d520 0026e250 reviewed Ledge selection, terrain edges and clearance
@@ -864,6 +868,7 @@
 00296c50 00296cc0 reviewed Starting an enemy task
 00296f60 00296f60 reviewed Falling, landing and Wall Kick
 002976b0 00297a10 reviewed Stealth attack classification and rewards
+0029c7a0 0029c7a0 reviewed Wall probing, alignment and attachment
 0029d340 0029d340 reviewed Enemy updates and frame playback
 0029d4e0 0029d4e0 reviewed Enemy placement and patrol commands
 0029d540 0029d540 reviewed Joint stealth kill choreography
