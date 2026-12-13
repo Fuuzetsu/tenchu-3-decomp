@@ -92,7 +92,7 @@ void receiveMenuConfirmation(ConfirmationMessage choice)
     setSessionSignal(8);
 }
 
-void receiveMenuCursor(short cursor)
+void receiveMenuCursor(int cursor)
 {
     remoteSelection = cursor;
 }

@@ -2091,3 +2091,10 @@ One function adds 4,158 code and table bytes and two fields add
 eight BSS bytes. The scheduler and local message tests pass under
 both sanitizers. The survey has 4,135 reviewed functions, 57
 generated matches and 1,824 unclassified entries.
+
+## Cooperative and versus roster controllers
+
+The two roster functions add 13,655 code and table bytes. The
+local and session tests pass under both sanitizers. The survey
+has 4,137 reviewed functions, 57 generated matches and 1,822
+unclassified entries.

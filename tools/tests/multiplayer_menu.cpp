@@ -1,3 +1,5 @@
+#include "draw_queue.h"
+#include "results.h"
 #include "audio.h"
 #include "block_pool.h"
 #include "controller.h"
@@ -22,7 +24,20 @@ Camera *primaryCamera = &camera;
 static SpritePacket output;
 SpritePacket *spriteBuffer = &output;
 PacketCursor *packetCursor;
+DrawQueue drawQueue;
+DrawQueue::DrawQueue() {}
+Wind *stageWind;
+void setSessionExit(int value) { sessionExit = value; }
+PortraitFlame *startPortraitFlame(const Vec4 *origin, float size, int count)
+{
+    assert((origin->x == 20 || origin->x == -20) && origin->y == -126.5f && origin->z == -150);
+    assert(size == 14.5f && count == 180);
+    PortraitFlame *flame = (PortraitFlame *)createTask(0, 28000, sizeof(PortraitFlame), "lifeF");
+    flame->origin = *origin;
+    return flame;
+}
 static int texture, loads, draws;
+void DrawQueue::screenSprite(const TexturedPoint *) { assert(texture == ErrorTexture); }
 static bool musicReady;
 
 TextureCache textureCache;
@@ -38,18 +53,16 @@ int TextureCache::loadGroup(const char *name, int mode)
     return 1;
 }
 int playMusic(unsigned short track) { assert(track == 10); return musicReady; }
-void finishFade(FadeMode mode) { assert(mode == ToBlack); }
+void finishFade(FadeMode mode) { assert(mode == ToBlack || mode == FromBlack); }
 Wind *startWind(float x, float y, int ticks) { assert(x == .1f && !y && ticks == 3000); return 0; }
 MenuSmoke *startMenuSmoke(int depth) { assert(depth == 0xff200); return 0; }
-void selectVersusRoster(void *) { assert(false); }
-void selectCoopRoster(void *) { assert(false); }
 void prepareSprite(SpritePacket *, int corners) { assert(corners == 2); }
 void uploadResultPage(void *, int mode) { assert(mode == 0); }
 PacketCursor *resetPacketBlend(PacketCursor *p) { return p; }
 PacketCursor *setPacketBlend(PacketCursor *p, unsigned mode) { assert(mode == 68); return p; }
 PacketCursor *clearPacketTexture(PacketCursor *p) { texture = -1; return p; }
 PacketCursor *setPacketTexture(PacketCursor *p, int slot) { texture = slot; return p; }
-PacketCursor *packetState(PacketCursor *p, unsigned mode) { assert(mode == 0); return p; }
+PacketCursor *packetState(PacketCursor *p, unsigned mode) { assert(mode <= 1); return p; }
 PacketCursor *submitSprite(PacketCursor *p, const SpritePacket *sprite)
 {
     assert(texture == sprite->texture);
@@ -61,6 +74,8 @@ static int previews, confirmations, releases, smokeStops, effects;
 static bool allowFade, fadeDone;
 static int fadeFrames;
 static FadeMode fade;
+static int finalChoices;
+static ChoiceMessage lastChoice;
 static PreviewMessage lastPreview;
 static ConfirmationMessage lastConfirmation;
 
@@ -70,6 +85,12 @@ SessionAddress *SessionAddress::get() { return this; }
 int sendSessionPacket(SessionPacket *packet, SessionAddress *to)
 {
     switch (packet->kind()) {
+    case MenuChoice:
+        if (!to) {
+            memcpy(&lastChoice, packet->data(), sizeof(lastChoice));
+            ++finalChoices;
+        }
+        break;
     case MenuPreview:
         assert(to && to->address == guestAddress && to->port == 1000);
         memcpy(&lastPreview, packet->data(), sizeof(lastPreview));
@@ -98,7 +119,7 @@ int musicState() { return MusicPlaying; }
 int fadeMusic(unsigned short rate) { assert(rate == 550); return allowFade; }
 int playChannelEffect(unsigned short id, unsigned char channel, unsigned short left, unsigned short right)
 {
-    assert(id == 38 || id == 39 || id == 52);
+    assert(id == 20 || id == 38 || id == 39 || id == 52);
     assert(channel == (id == 39 ? 2 : 1) && left == 0x3fff && right == 0x3fff);
     ++effects;
     return 1;
@@ -291,6 +312,172 @@ static void checkSessionStages()
     runTasks(0);
 }
 
+static MultiplayerMenu *openRoster(bool versus, unsigned mask, int online, int host)
+{
+    sessionHost = host;
+    sessionConnected = onlineEnabled = online;
+    playerPort[1] = 1;
+    playerFramesReady = sessionExit = remoteSignals = queuedSignals = pendingActions = 0;
+    menuButtons[0] = menuButtons[1] = pressedButtons[0] = pressedButtons[1] = 0;
+    releases = smokeStops = loads = effects = finalChoices = 0;
+    sessionFrame = 1;
+    progress.unlocks = online ? 0 : mask;
+    progress.flags[1] = 1;
+    sessionRosterMask = mask;
+    sessionCharacterFlags = 0;
+    result = versus;
+    musicReady = true;
+    allowFade = fadeDone = false;
+    MultiplayerMenu *menu = openMultiplayerMenu(&result);
+    runTasks(0);
+    stageWind = (Wind *)createTask(0, 20000, sizeof(Wind), "Wind");
+    for (int tick = 0; tick < (versus ? 16 : 10); ++tick)
+        runTasks(0);
+    assert(!result && menu->phase == 10 && loads == 3 && !padDialogOpen);
+    runTasks(0);
+    assert(menu->cursor[0] == (versus ? 1 : 0) && menu->cursor[1] == (versus ? 2 : 1));
+    assert(menu->phase == (online ? 5 : 11));
+    assert(menu->art.sprites[versus ? 25 : 8].texture == (online ? 103 : 83));
+    if (online) {
+        assert(queuedSignals == 0x100);
+        queuedSignals = 0;
+        receiveSessionSignals(0x100);
+        runTasks(0);
+        assert(menu->phase == 11 && !sessionSignals());
+        assert(menu->timer == (versus ? 0 : 1));
+    }
+    return menu;
+}
+
+static void cancelRoster(MultiplayerMenu *menu)
+{
+    if (onlineSessionActive())
+        sessionExit = 1;
+    else
+        pressedButtons[0] = cancelButton;
+    runTasks(0);
+    assert(menu->phase == 200 && !sessionExit);
+    pressedButtons[0] = 0;
+    allowFade = true;
+    runTasks(0);
+    assert(menu->phase == 201 && fade == ToBlack && fadeFrames == 20);
+    fadeDone = true;
+    runTasks(0);
+    assert(!stageWind && result == 2 && releases == 3 && smokeStops == 1);
+    runTasks(0);
+    runTasks(0);
+    assert(taskCount == 2);
+}
+
+static void finishRoster(MultiplayerMenu *menu, int first, int second)
+{
+    assert(menu->phase == 100 && menu->confirmed[0] && menu->confirmed[1]);
+    assert(menu->flames[0]->origin.x == -20 && menu->flames[1]->origin.x == 20);
+    menuButtons[0] = menuButtons[1] = pressedButtons[0] = pressedButtons[1] = 0;
+    runTasks(0);
+    assert(menu->phase == 101 && menu->timer == 19);
+    assert(taskCount == 7 + (menu->versus ? 20 : 3));
+    int ticks = 0;
+    while (menu->update != selectMultiplayerStage) {
+        assert(++ticks < 150);
+        runTasks(0);
+    }
+    assert(!menu->flames[0] && !menu->flames[1] && !menu->phase);
+    assert(missionStats[0].character == first && missionStats[1].character == second);
+    assert(!result && !releases && !smokeStops);
+    result = 1;
+    destroyTask(menu);
+    destroyTask(stageWind);
+    stageWind = 0;
+    runTasks(0);
+    runTasks(0);
+    assert(taskCount == 2);
+}
+
+static void checkRosters()
+{
+    MultiplayerMenu *menu = openRoster(false, 7, 0, 0);
+    playerPort[1] = UnassignedPort;
+    runTasks(0);
+    assert(padDialogOpen && !padDialog.frame);
+    for (int i = 0; i < 11; ++i)
+        runTasks(0);
+    assert(texture == missingPadArt.texture && padDialog.frame == 10);
+    playerPort[1] = 1;
+    menuButtons[1] = Left;
+    pressedButtons[0] = pressedButtons[1] = confirmButton;
+    runTasks(0);
+    assert(menu->cursor[1] == 0 && menu->confirmed[0] && !menu->confirmed[1]);
+    pressedButtons[0] = 0;
+    runTasks(0);
+    assert(menu->cursor[1] == 2);
+    finishRoster(menu, 0, 2);
+
+    menu = openRoster(true, 3, 0, 0);
+    assert(versusGrid[16] == -1 && versusGrid[19] == -1);
+    assert(!menu->art.sprites[17].uv[1].u && menu->art.sprites[3].uv[0].u == 400 * 16 + 8);
+    menuButtons[0] = Left;
+    runTasks(0);
+    assert(menu->cursor[0] == 2);
+    menuButtons[0] = Up;
+    pressedButtons[0] = confirmButton;
+    runTasks(0);
+    assert(menu->cursor[0] == 22 && !menu->confirmed[0]);
+    menuButtons[0] = Down;
+    runTasks(0);
+    assert(menu->cursor[0] == 2 && menu->confirmed[0]);
+    pressedButtons[1] = confirmButton;
+    runTasks(0);
+    finishRoster(menu, 1, 1);
+
+    menu = openRoster(true, 0xfffff, 0, 0);
+    assert(versusGrid[16] == 16 && versusGrid[19] == 17);
+    for (int cell = 0; cell < 24; ++cell) {
+        if (versusGrid[cell] < 0)
+            continue;
+        menu->cursor[0] = cell;
+        runTasks(0);
+        int index = versusGrid[cell];
+        assert(menu->art.sprites[25].texture == 83 + index);
+        int row = index == 18 ? 1 : index == 19 ? 8 : index % 9;
+        assert(menu->art.sprites[27].uv[0].v == row * 48 * 16 + 8);
+        assert(menu->art.sprites[27].uv[0].u == index / 9 * 200 * 16 + 8);
+    }
+    cancelRoster(menu);
+
+    menu = openRoster(false, 3, 0, 0);
+    pressedButtons[1] = confirmButton;
+    runTasks(0);
+    assert(menu->confirmed[1]);
+    pressedButtons[1] = cancelButton;
+    runTasks(0);
+    assert(!menu->confirmed[1] && menu->phase == 11);
+    pressedButtons[1] = 0;
+    cancelRoster(menu);
+}
+
+static void checkSessionRoster()
+{
+    for (int host = 0; host < 2; ++host) {
+        MultiplayerMenu *menu = openRoster(true, 0xfffff, 1, host);
+        receiveMenuChoice({0x80000001, 5});
+        pressedButtons[0] = confirmButton;
+        runTasks(0);
+        assert(!playerFramesReady && !remoteSignals && finalChoices == 1);
+        assert(lastChoice.value == (host ? 1 : 2) && (lastChoice.actions & 0x80000001) == 0x80000001);
+        assert(menu->confirmed[0] && menu->confirmed[1]);
+        pressedButtons[0] = 0;
+        for (int t = 0; t < 21; ++t)
+            runTasks(0);
+        assert(queuedSignals == 32 && menu->phase == 11);
+        receiveSessionSignals(32);
+        runTasks(0);
+        finishRoster(menu, host ? 0 : 2, host ? 2 : 1);
+    }
+    MultiplayerMenu *menu = openRoster(false, 7, 1, 1);
+    cancelRoster(menu);
+}
+
 int main()
 {
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
@@ -311,4 +498,6 @@ int main()
     cancelButton = ButtonB;
     checkStages();
     checkSessionStages();
+    checkRosters();
+    checkSessionRoster();
 }

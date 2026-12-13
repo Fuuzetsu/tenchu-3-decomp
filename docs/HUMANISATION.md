@@ -7222,3 +7222,29 @@ Native tests use the game packet encoders with a local capture
 function. They check both peers, the interrupt path back to the
 roster, all twelve stage mappings, time wrap, row skipping, input
 suppression, cancellation, and cleanup after the fade.
+
+## Cooperative and versus roster controllers
+
+The two controllers share their input, portrait, confirmation and
+drawing logic in roster.inl. Co-op cycles through three slots and
+rejects a duplicate confirmed character. Versus walks a four-column
+grid, wraps on each axis and skips negative cells. Locked faces
+use a question mark except for the two hidden dog cells. The extra
+names Mifuyu and Yuge use separate coordinates outside the two
+nine-row columns. The falling tiles have individual delays and
+speeds. The first name label crossing the exit threshold triggers
+the handoff to stage selection.
+
+Online play uses the local pad in the host or guest slot. The
+controllers interpret a changed remote cursor as a cancellation
+before applying the peer's confirmation and cancellation signals.
+The call sites sign-extend the cursor to an int. The receiver
+stores the low half. Co-op increments the retry timer even on
+the frame it receives the ready signal. Versus resets the cursors
+and leaves immediately. Co-op alone releases 33 old page slots
+on exit. Both release the three Xbox texture groups.
+
+The native fixture checks all twenty portrait and name pairings,
+grid wrap, locked cells, duplicate picks, unconfirming a portrait,
+the missing-controller dialog and both local and network handoffs.
+The packet tests capture the host and guest sends locally.

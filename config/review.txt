@@ -915,6 +915,7 @@
 0023d880 0023d9a0 reviewed Detached joints and floor collision
 0023da30 0023daa0 reviewed Motion banks, pose updates and visibility
 0023dad0 0023db30 reviewed Multiplayer menu setup and panel animation
+0023dd80 0023fa20 reviewed Cooperative and versus roster controllers
 002412e0 002412e0 reviewed Multiplayer stage and time selection
 00242320 002423e0 reviewed Multiplayer menu setup and panel animation
 00242570 002425b0 reviewed Mission narration and scrolling text

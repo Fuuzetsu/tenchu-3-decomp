@@ -70,3 +70,12 @@ void dropRosterPanel(void *data);
 
 extern signed char sessionStageRanks[6];
 extern short versusTimeChoice;
+
+extern signed char sessionCharacterFlags;
+extern unsigned sessionRosterMask;
+
+// The selection flame is shared with the single-player character screen.
+struct PortraitFlame : Task {
+    Vec4 origin;
+};
+PortraitFlame *startPortraitFlame(const Vec4 *origin, float size, int count);

@@ -77,7 +77,7 @@ void receiveMenuPreview(PreviewMessage menu);
 void sendMenuConfirmation(short first, short second);
 void receiveMenuConfirmation(ConfirmationMessage choice);
 void sendMenuCursor(short cursor);
-void receiveMenuCursor(short cursor);
+void receiveMenuCursor(int cursor);
 
 struct SessionTimer {
     float secondsPerTick;
