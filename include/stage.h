@@ -77,10 +77,12 @@ struct ActorImpact {
 
 struct GrappleTarget {
     Vec4 position;
-    unsigned char unknown10[0x14];
+    Vec4 direction;
+    float unknown20;
     float progress, range, heading;
     unsigned surface;
     int timer;
+    float targetHeight;
 };
 
 struct Actor : CollisionBody {
@@ -112,7 +114,8 @@ struct Actor : CollisionBody {
     StickAxes stickAxes;
     short stickSpeed;
     signed char buttonBWindow, buttonBDelay;
-    unsigned char unknown350[0x18];
+    float offsetGoal, forwardOffset, offsetStep;
+    float turnGoal, turnStep, turned;
     float viewHeight;
     ActorAttachment *attachment;
     unsigned char unknown370[8];
@@ -126,7 +129,8 @@ struct Actor : CollisionBody {
     unsigned char playerIndex;
     int animationEndFrame;
     union { int effectState; Actor *baitOwner; };
-    unsigned char unknown39c[8], unknown3a4, stageResponse, unknown3a6[2];
+    float grappleHeight, unknown3a0;
+    unsigned char unknown3a4, stageResponse, unknown3a6[2];
     struct Camera **cameraSlot;
     float unknown3ac, unknown3b0;
     int actorSerial;
@@ -144,7 +148,7 @@ struct Actor : CollisionBody {
     unsigned queuedInput;
     short guardTime, guardFrame;
     unsigned char unknown4b4[8];
-    short enemyDelay;
+    union { short enemyDelay, pullFrames; };
     short eventIndex;
     ActorFrameEvent *events;
     unsigned short actorIndex;
@@ -203,6 +207,10 @@ struct Actor : CollisionBody {
     ActorInputHistory inputHistory;
     union {
         ActorImpact impact;
+        struct {
+            unsigned char actionWork[0x42];
+            short itemBlendFrames;
+        };
         GrappleTarget grapple;
         struct {
             unsigned char unknown6d0[0x10];
@@ -210,7 +218,9 @@ struct Actor : CollisionBody {
             float viewZ, viewDistance;
         };
     };
-    unsigned char unknown724[0xc];
+    unsigned char unknown724[4];
+    unsigned short itemReleaseFrame;
+    unsigned char unknown72a[6];
     Loadout bag;
     unsigned char unknown768[6];
     short enemyGroup;

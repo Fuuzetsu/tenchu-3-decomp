@@ -28,6 +28,7 @@
 unsigned gameFlags, stageSignals, repeatButtons[2];
 static int online, host, layout, lastSound, roll, sounds;
 static Actor actor, pinTarget;
+static float jointFourY;
 static Vec4 pinJoints[12];
 static Vec4 triangle[3];
 static bool traceHit;
@@ -57,6 +58,11 @@ int terrainTriangle(const Vec4 *, Vec4 *a, Vec4 *b, Vec4 *c)
 int traceBodyFiltered(CollisionBody *, const Vec4 *step, CollisionResult *hit,
                       unsigned mask, unsigned flags, int strict)
 {
+    if (mask == 0x20000 && (step->y == 50 || step->y == 70)) {
+        assert(!flags && !strict && !step->x && !step->z);
+        *hit = placementFloor;
+        return hit->count;
+    }
     if (mask == 0x40000) {
         assert(!step->x && step->y == -40 && !step->z && !step->w && !flags && !strict);
         return traceHit;
@@ -328,6 +334,11 @@ void jointPosition(Vec4 *position, ModelLighting *model, int joint)
     if (joint == 1) {
         assert(model == &actor.lighting);
         *position = {77, 88, 99, 1};
+        return;
+    }
+    if (joint == 4) {
+        assert(model == &actor.lighting);
+        *position = {0, jointFourY, 0, 1};
         return;
     }
     if (joint == 20 || joint == 17) {

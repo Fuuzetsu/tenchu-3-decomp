@@ -1268,3 +1268,10 @@ Kekkai task and its three render passes.
 checks 1,119,222 code/table bytes, 244,954 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Continue with
 the actor actions for aiming, casting and recovering the hook.
+
+## Actor aim, hook casts and grapple movement
+
+2,641 reviewed functions and 51 generated entries match. The build
+checks 1,129,150 code/table bytes, 245,070 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Follow the
+grapple landing path into the actor's ledge tests.

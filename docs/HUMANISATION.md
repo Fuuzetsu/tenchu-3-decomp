@@ -4312,3 +4312,37 @@ thresholds, point reuse, opacity and scale limits, command counts,
 sample vertices, colors and texture slots. It compares both passes
 word for word on a split screen redraw and tests stage exit with
 an unlimited duration. The matrix API is simulated on the host.
+
+## Actor aim, hook casts and grapple movement
+
+The actor waits on a postincremented timer after the ready animation.
+This takes 21 updates for the grapple and four for the iron spike and
+retrieving hook. The grapple tests the vertical component of a unit
+sight vector against a six degree angle using atan2 with a fixed
+second argument of one. It tests again from the hand height when
+frame 18 arrives and launches even if that second trace fails. The
+launch point leaves W unwritten. The item fixture initializes unused
+stack storage to zero and checks only XYZ here.
+
+The iron spike releases on frame 16. The retrieving hook consults
+animation 102 even though the cast itself plays animation 104. It
+releases on frame 13 for model 6 and 14 otherwise. The two items'
+input paths share the event list and recovery checks. On success
+the queued attacks at indices 58 and 59 take priority at frame 20.
+Their implementations vary by character and equipment, so the names
+retain the table indices. The tests exercise the skill, equipment and
+fallback action gates and check cancellation refunds in the real bag.
+
+A grapple attachment hands both actor and item to action 62. The
+approach shortens the horizontal target by 30 and advances in steps of
+20. Stage 4 skips the extra forward offset. A blocked turn of more
+than 30 degrees forces the timeout. The item harness checks early
+release after ten pull frames, ceiling correction, landing exactly at
+the 50 unit limit, pitch recovery, a miss and both ledge outcomes.
+It supplies synthetic joint and stage contacts and substitutes the
+ledge decision, frame event playback, sound and motion bank calls.
+
+The float overloads and conversion wrappers for the standard math
+functions remain external. Eight such entries are classified as
+library code. The game's two heading helpers retain their special
+zero Z choices, including a negative quarter turn for a zero vector.

@@ -2,7 +2,6 @@
 #include "grapple.h"
 #include "packet_api.h"
 
-AnimationChange playerAnimationChanges[2];
 PacketCursor *packetCursor;
 static bool connected;
 static int markers, packetStep;

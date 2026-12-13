@@ -335,6 +335,7 @@ static void checkPinwheelTriggering()
 #include "item_grapple.cpp"
 #include "stage_pickups.cpp"
 #include "item_effect_contacts.cpp"
+#include "item_use.cpp"
 
 static void checkBehavior()
 {
@@ -369,6 +370,7 @@ static void checkBehavior()
     checkAimMarker();
     checkStagePickups();
     checkItemEffectContacts();
+    checkItemUse();
     assert(!actorBodyCount);
     finish();
 }
