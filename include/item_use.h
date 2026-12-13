@@ -33,3 +33,4 @@ int probeActorGround(Actor *actor, float *height);
 int reachFromGrapple(Actor *actor, float height);
 int correctActorCeiling(Actor *actor, const Vec4 *at, short movementOnly);
 int clearActorCeiling(Actor *actor);
+int useActorItem(Actor *actor);

@@ -4561,3 +4561,44 @@ at X=3205, all three entry animations, the alert and angle restrictions,
 triangle and height map attachment, lateral travel, loss of support and
 a clipped step. The two collision projections require a nonzero flag
 on every preceding triangle in the test group.
+
+## Wall actions, camouflage and directional jumps
+
+All three player tables use the same handler at action 63. The first
+12 updates after selection turn the player into place. The next one
+snaps to the wall heading, leaves the timer at -1 and enables the
+wall collision path. Releasing the trigger runs that timer back up
+and restores the entry heading. Each of the three view profiles
+specifies two directions, a camera for each end, and the animations
+and side codes for using an item. The last profile reverses the two
+directions. The inlined slide code uses the profile order throughout.
+The two event lists reverse the order of the foot effects at frames
+38 and 57. Three missing probes can change the camera before the edge
+actually stops movement.
+
+The stage zone callback takes priority over ordinary sliding. It sets
+the high bit in the stage effect flags after blending and waits for it
+to clear before reversing the wall heading. The player can also push
+against the wall for 21 qualifying updates to enter action 16.
+
+Mimic Animals and Wall Camouflage both preserve the current animation
+and wall state. The call plays after frame 32. Camouflage enables cloth
+after frame 53 for Ayame or 78 otherwise, then sets the hidden state
+after frame 115. Both exits clear that state after frame 6 and remove
+the cloth after frame 8 for Ayame or 10 otherwise. Pressing the left
+stick again adds a folding animation. Releasing the trigger skips it.
+
+Actions 64 through 67 set up four camera-relative directions and event
+lists. The shared handler chooses a speed and decay from the animation
+model. It scales movement in the air, checks for an attack from frame
+32 and distinguishes a completed landing from motion ending in the
+air. The attack test tries stealth first. The first eligible downed
+actor within reach decides the facing check, even when the next actor
+would have been a better target.
+
+The host fixture runs the wall controls from collision through action
+selection, with camera calls, sound and item dispatch observed at their
+interfaces. It checks both slide directions, edge and passage changes,
+the trigger release, both camouflage exits with real cloth registration,
+the animal call, all four jump callbacks, the two attack branches,
+landing, falling, and the effect of actor list order.

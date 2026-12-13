@@ -84,13 +84,14 @@ struct ActorFall {
 struct WallCling {
     short box, alignmentTime, alignmentPhase, direction;
     float heading, turn;
-    unsigned char unknown10[8];
+    float entryHeading, unknown14;
     int animation;
     signed char edgeDelay, unknown1d;
-    short unknown1e;
+    short state;
     float targetHeading;
-    unsigned char unknown24[16];
-    short ahead, missingFrames;
+    float jumpSpeed, jumpDirection;
+    unsigned char unknown2c[8];
+    short ahead, missingFrames, viewDelay, lastDirection;
 };
 
 struct WallKickMotion {
@@ -162,7 +163,7 @@ struct Actor : CollisionBody {
     float turnGoal, turnStep, turned;
     float viewHeight;
     ActorAttachment *attachment;
-    float dropAcceleration, unknown374;
+    float dropAcceleration, speedDecay;
     float dropSpeed;
     float slideSpeed;
     int unknown380;
@@ -173,7 +174,7 @@ struct Actor : CollisionBody {
     unsigned char playerIndex;
     int animationEndFrame;
     union { int effectState; Actor *baitOwner; };
-    float grappleHeight, unknown3a0;
+    float grappleHeight, jumpHeading;
     unsigned char unknown3a4, stageResponse, unknown3a6[2];
     struct Camera **cameraSlot;
     float carryX, carryZ;
@@ -202,7 +203,8 @@ struct Actor : CollisionBody {
     union { Actor *sourceActor; struct EnemyCommand **enemyScripts; };
     unsigned short commandIndex;
     union { short timer4da, commandTime; };
-    unsigned short commandId, scriptIndex;
+    unsigned short commandId;
+    union { unsigned short scriptIndex, usingCamouflage; };
     unsigned scriptFlags;
     float routeHeading;
     float homeRadiusSquared;
@@ -258,6 +260,9 @@ struct Actor : CollisionBody {
         struct {
             unsigned char actionWork[0x42];
             short itemBlendFrames;
+            short unknown714, itemSide;
+            unsigned char unknown718[8];
+            short itemAnimation, resumeAnimation;
         };
         GrappleTarget grapple;
         LedgeGrab ledge;
@@ -267,9 +272,9 @@ struct Actor : CollisionBody {
             float viewZ, viewDistance;
         };
     };
-    unsigned char unknown724[4];
+    short resumeAction, unknown726;
     unsigned short itemReleaseFrame;
-    unsigned char unknown72a[6];
+    short selectedItem, resumeState, unknown72e;
     Loadout bag;
     unsigned char unknown768[6];
     short enemyGroup;
@@ -457,6 +462,7 @@ void requestModelEffect(ModelLighting *model, int enable);
 void requestAlternateEffect(ModelLighting *model, int enable);
 
 int stepActorDrop(Actor *actor, float speed, float gravity);
+int stepJumpDrop(Actor *actor, float speed, float gravity);
 void startActorDrop(Actor *actor);
 void finishActorDrop(Actor *actor);
 int applyActorDamage(Actor *actor, float damage, CollisionBody *source, unsigned flags);

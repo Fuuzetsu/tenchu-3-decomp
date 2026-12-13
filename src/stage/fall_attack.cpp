@@ -104,3 +104,62 @@ Actor *findWallTarget(Actor *actor, float heading)
     }
     return found;
 }
+
+// The first nearby target decides the result, even if it is behind the player.
+int proneTargetAhead(Actor *actor)
+{
+    struct {
+        float range;
+        Actor *target;
+        float reach;
+        CollisionBody *body;
+        float z, distance, angle;
+        int i;
+        float x, y;
+    } s;
+    s.reach = actor->radius + 35;
+    for (s.i = 0; s.i < actorBodyCount; ++s.i) {
+        s.body = actorBodies[s.i];
+        if (!s.body)
+            continue;
+        if (s.body->category < 1000 || s.body->category >= 10000)
+            continue;
+        s.target = (Actor *)s.body;
+        if (!(s.target->stateFlags & 0x400))
+            continue;
+        if (1.0f > s.body->health)
+            continue;
+        if (s.target->combatFlags & 0x4000)
+            continue;
+        s.y = s.body->position.y - actor->position.y;
+        if (-90.0f > s.y || s.y > 50)
+            continue;
+        s.x = s.body->position.x - actor->position.x;
+        s.z = s.body->position.z - actor->position.z;
+        s.distance = s.x * s.x + s.z * s.z;
+        s.range = s.reach + s.body->radius;
+        s.range *= s.range;
+        if (s.distance > s.range)
+            continue;
+        s.angle = relativeHitAngle(s.x, s.z, actor->lighting.rotation.y);
+        return s.angle >= -1.0471976f && 1.0471976f >= s.angle;
+    }
+    return 0;
+}
+
+int tryProneAttack(Actor *actor)
+{
+    if (!proneTargetAhead(actor))
+        return 0;
+    setActorAction(actor, 61);
+    return 1;
+}
+
+int tryJumpAttack(Actor *actor)
+{
+    if (!isPlayerActor(actor))
+        return 0;
+    if (tryAirStealthAttack(actor))
+        return 1;
+    return tryProneAttack(actor);
+}

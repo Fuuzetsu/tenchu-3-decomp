@@ -47,3 +47,37 @@ void finishActorDrop(Actor *actor)
         actor->stateFlags &= ~0x200;
     }
 }
+
+int stepJumpDrop(Actor *actor, float speed, float gravity)
+{
+    float offset;
+    switch (actor->releasePhase) {
+    case 0:
+        actor->dropSpeed = speed;
+        actor->dropAcceleration = gravity;
+        actor->releasePhase = 1;
+    }
+    if (actor->stateFlags & 0x200) {
+        if (actor->flags & ActorLanded) {
+            offset = actor->landingPosition.y - actor->stagePosition.y;
+            actor->lighting.position.y += offset;
+            actor->stagePosition.y = actor->landingPosition.y;
+            actor->flags &= ~ActorLanded;
+            actor->stateFlags &= ~0x200;
+            actor->dropSpeed = speed;
+            if (actor->flags & AnimationEnded)
+                return 1;
+        } else {
+            if (-(gameFlags & Timing50Hz ? 35.0f : 45.0f) > actor->dropSpeed)
+                actor->dropSpeed = -(gameFlags & Timing50Hz ? 35.0f : 45.0f);
+            actor->movement.y += actor->dropSpeed;
+            actor->dropSpeed += gameFlags & Timing50Hz ? gravity * 6.0f / 5.0f : gravity;
+            if (actor->flags & AnimationEnded)
+                return 2;
+            goto waiting;
+        }
+    } else if (actor->flags & AnimationEnded)
+        return 1;
+waiting:
+    return 0;
+}

@@ -21,7 +21,7 @@ static CollisionWork work;
 SpritePacket *spriteBuffer = (SpritePacket *)&work;
 static Actor actor;
 static ActorType type;
-static ActorAction actions[64];
+static ActorAction actions[96];
 static Vec4 hand, root, foot;
 static Actor target, competitor;
 static struct {
@@ -410,6 +410,7 @@ static void checkActions()
 #include "walls.cpp"
 #include "actor_movement.cpp"
 #include "wall_cling.cpp"
+#include "wall_actions.cpp"
 
 int main()
 {
@@ -423,4 +424,5 @@ int main()
     checkWalls();
     checkMovement();
     checkWallCling();
+    checkWallActions();
 }

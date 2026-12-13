@@ -19,3 +19,7 @@ void delayFall(Actor *actor);
 void stepFallAction(Actor *actor);
 void playerFallAction(Actor *actor);
 void enemyFallAction(Actor *actor);
+
+int proneTargetAhead(Actor *actor);
+int tryProneAttack(Actor *actor);
+int tryJumpAttack(Actor *actor);

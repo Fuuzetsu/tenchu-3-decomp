@@ -1324,3 +1324,10 @@ attachment and movement through the side and corner probes.
 checks 1,193,230 code/table bytes, 245,338 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Follow action 63
 through sideways movement, camera changes and release.
+
+## Wall actions, camouflage and directional jumps
+
+2,728 reviewed functions and 51 generated entries match. The build
+checks 1,203,676 code/table bytes, 246,154 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Follow item use
+from the wall and the other player actions to the loadout dispatcher.

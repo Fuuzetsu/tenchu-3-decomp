@@ -214,6 +214,7 @@
 000a6030 000a6090 reviewed Actor suspension and stage tasks
 000a60a0 000a6120 reviewed Actor status and positioning
 000a6260 000a6260 reviewed Kumihimo, actor drops and damage credit
+000a6480 000a6480 reviewed Wall actions, camouflage and directional jumps
 000a68e0 000a6940 reviewed Kumihimo, actor drops and damage credit
 000a6ae0 000a6b70 reviewed Actor status and positioning
 000a6ec0 000a6ec0 reviewed Enemy updates and frame playback
@@ -454,9 +455,11 @@
 0020ce20 0020ce20 reviewed Starting an enemy task
 0020cf10 0020cf70 reviewed Actor aim, hook casts and grapple movement
 0020e2f0 0020e2f0 reviewed Falling, landing and Wall Kick
+0020e970 0020eb30 reviewed Wall actions, camouflage and directional jumps
 0020eb60 0020f0a0 reviewed Joint kill selection and sight lines
 0020f100 0020f100 reviewed Stealth attack classification and rewards
 0020f4e0 0020f4e0 reviewed Falling, landing and Wall Kick
+0020f590 0020f590 reviewed Wall actions, camouflage and directional jumps
 0020f5d0 0020f730 reviewed Actor aim, hook casts and grapple movement
 0020f8a0 0020f8a0 reviewed Continue prompt, player recovery and contact lists
 0020f920 0020f920 reviewed Joint stealth kill choreography
@@ -864,10 +867,12 @@
 00296340 00296340 reviewed Mission skills and ability menu
 002963c0 002965c0 reviewed Actor status and positioning
 002967b0 002967b0 reviewed Falling, landing and Wall Kick
+002968d0 00296920 reviewed Wall actions, camouflage and directional jumps
 00296a10 00296ad0 reviewed Actor aim, hook casts and grapple movement
 00296c50 00296cc0 reviewed Starting an enemy task
 00296f60 00296f60 reviewed Falling, landing and Wall Kick
 002976b0 00297a10 reviewed Stealth attack classification and rewards
+00298f50 0029b290 reviewed Wall actions, camouflage and directional jumps
 0029c7a0 0029c7a0 reviewed Wall probing, alignment and attachment
 0029d340 0029d340 reviewed Enemy updates and frame playback
 0029d4e0 0029d4e0 reviewed Enemy placement and patrol commands

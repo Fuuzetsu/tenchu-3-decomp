@@ -177,6 +177,7 @@ case "${1:-}" in
         src/stage/{actor_action,actor_attack,actor_status,aim_turn,grapple_ground,surfaces}.cpp \
         src/stage/{actor_footing,actor_movement,actor_pair_motion,actor_pairing,enemy_init}.cpp \
         src/stage/{wall_alignment,wall_cling,wall_follow,wall_probes,bounds,box_queries,control}.cpp src/collision/grid.cpp \
+        src/stage/{actor_hit,actor_drop,wall_action,wall_jump,wall_views}.cpp src/model/cloth.cpp \
         src/stage/{actor_steps,actor_walls,terrain_walls}.cpp \
         src/stage/{actor_ground,actor_position,actor_vertical,terrain_contact}.cpp \
         src/stage/{fall_action,fall_motion,fall_attack,wall_kick}.cpp src/model/submit.cpp \

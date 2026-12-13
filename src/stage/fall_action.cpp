@@ -60,7 +60,7 @@ void stepFallAction(Actor *actor)
             ground = 300;
             actor->cameraMode = probeActorGround(actor, &ground) ? 11 : 12;
         }
-        actor->unknown374 = 0;
+        actor->speedDecay = 0;
         if (!(actor->flags & 0x200000)) {
             actor->fallDelay = -1;
             actor->postAction = advanceFall;
