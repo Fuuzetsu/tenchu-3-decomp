@@ -20,7 +20,7 @@ void saveInventory(int player)
         return;
     write = 0;
     for (i = 0; i < 66; ++i) {
-        if ((current->stock[i].flags & 2) && persistentItems[i]) {
+        if ((current->stock[i].flags & StockUnlocked) && persistentItems[i]) {
             progress.inventory[character].items[write].id = (signed char)i;
             progress.inventory[character].items[write].count = (unsigned char)current->stock[i].count;
             ++write;

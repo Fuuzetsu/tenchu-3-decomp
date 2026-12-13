@@ -1902,3 +1902,11 @@ are still separate targets.
 The path, group, entry, texture count and label tables add 71,286
 verified data bytes. The disc test covers 165 distinct packed entries
 across the three RES archives including the alternate master artwork.
+
+## Results grading and progression
+
+Both grading callbacks match, adding 9,458 code and table bytes.
+The inventory, unlock, score and resource selection tests pass with
+address and undefined behavior sanitizers. The survey has 4,002
+reviewed functions, 57 generated matches and 1,957 unclassified
+entries. Score presentation and scene animation remain separate.

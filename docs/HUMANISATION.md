@@ -6693,3 +6693,33 @@ entries against the three shipped archives. It compares the game's
 decoder with an independent decoder once for each distinct packed
 payload. The executable also has German, Spanish and Italian indexes.
 Only the executable comparison covers those three.
+
+## Mission grades, unlocks and item rewards
+
+The two results callbacks cap the displayed time at 359,994 ticks
+and use the same score components and rank thresholds. A higher rank
+replaces the best rank for just the chosen enemy layout. The best
+score and fastest tied time belong to the mission as a whole.
+
+The ordinary campaign opens the next layout and mission, checks
+consecutive pairs of clears for extra missions, then checks campaign
+and rank requirements for individual unlock bits. Each rank has eight
+reward counts. The item flag set by addStock records acquisition even
+when the quantity falls to zero. New items and refills go in separate
+columns. The first master award has its own field and bypasses the
+ordinary bonus list.
+
+Tesshu's carry scan visits five rows of three item IDs. The regular
+pool has three rows of five. The last two reads in each column reach
+into the special and master tables. The two views in PrizeTable keep
+both layouts in the same source object. The test checks the overlap
+with items 41 and 20, as well as a regular master item and an item
+that does not match.
+
+Stage 28 records results but skips unlocks and stock rewards. Midrange
+ranks read group zero and then use the original stage number for the
+entry pointer. This crosses the eleven-row inner array. The host path
+resolves the same physical row using the outer dimensions. The Xbox
+texture hooks at these calls are folded stubs. The host fixture checks
+the addresses passed to them, the real reward and save logic, rank
+boundaries, tied scores and the separate wait for the Monzen scene.

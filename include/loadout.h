@@ -10,6 +10,7 @@ enum {
 
 enum ItemFlags {
     Reusable = 1,
+    StockUnlocked = 2,
     ExchangeEquipment = 0x80,
     RequiresStageAction = 0x100
 };

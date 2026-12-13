@@ -28,7 +28,7 @@ void storeEquipment(int player)
 void addStock(int player, int code, int count)
 {
     code -= ItemCodeBase;
-    inventories[player].stock[code].flags |= 2;
+    inventories[player].stock[code].flags |= StockUnlocked;
     inventories[player].stock[code].count += count;
     if (inventories[player].stock[code].count > 99)
         inventories[player].stock[code].count = 99;

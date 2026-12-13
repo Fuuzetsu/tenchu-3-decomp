@@ -1,7 +1,7 @@
 #include "result_task.h"
 #include "stage.h"
 
-ResultTask *openResults(unsigned *choice, int mode)
+ResultTask *openResults(unsigned *choice, int player)
 {
     ResultTask *task;
     if (currentStage == 28)
@@ -10,6 +10,6 @@ ResultTask *openResults(unsigned *choice, int mode)
         task = (ResultTask *)createTask(updateResults, 30000, sizeof(ResultTask), "rslt ");
     task->phase = 0;
     task->choice = choice;
-    task->mode = mode;
+    task->player = player;
     return task;
 }
