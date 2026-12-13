@@ -2659,3 +2659,37 @@ slots. The new cases run nine slots on all three layouts and check
 startup timing, tree and bird updates, event gating, background masks
 and teardown. Model I/O, drawing and some effect factories and cut
 callbacks still use stand-ins.
+
+## Extra missions and bonus transitions
+
+Stages 16 and 28 test the player against the inclusive tower bounds
+while the light search uses the callback's focus. Stage 17 reads two
+area maps. The first tests the entrance and player facing. The second
+selects a draw mask and a view, then collapses six rooms to two light
+sets. Stage 18 submits the first node even without a mesh pointer.
+
+Stage 26 selects separate scenery for the opening and later events.
+The secondary mesh disappears at cut 9 only on layout zero. Layout
+one records the mission timer for the player's slot before fading
+out. It sets bit 1 in progress byte 3 and requests player action 2
+once the fade completes. The timer write identifies the first word of
+each 28-byte results record.
+
+The bonus maps use ordered tests with strict limits. Stage 29 region
+61 falls entirely inside the earlier region 47. The X split for lights
+and flames is independent of those tests. Six entrances choose one of
+two meshes and one of six arrivals. The code preserves the lower four
+event bits. At 60 Hz the outward fade lasts 30 frames and the return
+29. At 50 Hz both take 25. Stage 30 always uses the third light set.
+
+The empty tests after the stage 17 transition check and in the stage
+30 replacement path reproduce MSVC's register order. Neither emits a
+branch, so the exact original conditions are uncertain. Stage 29 has
+space for an unused draw index. Stage 30 still initializes two locals
+that have no later reads.
+
+The host cases use single-cell maps and run the real player eligibility,
+box, time, transition and relocation code. They check both rates, all six
+arrivals, a delayed load, cut changes, room masks, selected light groups
+and camera state. Fade timing, geometry I/O, camera reset and renderer
+submissions are observed at their call boundaries.

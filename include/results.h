@@ -3,7 +3,7 @@
 #include "draw_packets.h"
 
 struct MissionStats {
-    unsigned unknown00, collectedFunds;
+    unsigned time, collectedFunds;
     unsigned short stealthKills;
     unsigned short regularKills;
     unsigned short innocentsKilled;
@@ -19,5 +19,6 @@ extern MissionStats missionStats[2];
 
 void drawScore(SpritePacket *sprite, int x, int y, short width, short height, int score);
 void drawDigit(SpritePacket *sprite, int x, int y, short width, short height, int digit);
+void recordMissionTime(int player);
 int missionScore(int player);
 void drawMenuDigit(SpritePacket *sprite, int x, int y, int digit);

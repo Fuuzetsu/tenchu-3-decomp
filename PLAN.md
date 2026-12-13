@@ -807,3 +807,10 @@ seven stage starts and scripted effects.
 checks 584,043 code/table bytes, 212,113 data bytes, 23,266,682 BSS bytes
 and 632 bytes of exception code and metadata. Follow the area updates
 from stage startup through room changes, view selection and lighting.
+
+## Extra missions and bonus transitions
+
+1,698 reviewed game functions and 51 generated entries match. The build
+checks 589,128 code/table bytes, 212,465 data bytes, 23,266,682 BSS bytes
+and 632 bytes of exception code and metadata. Follow stage 0 through 9
+area updates, including their transition gates and mesh sorting.
