@@ -32,3 +32,5 @@ int SoundEffect::setMixerLevel(int value)
     unlock();
     return result;
 }
+
+extern const float mixerSpatialScale = 2.0f;

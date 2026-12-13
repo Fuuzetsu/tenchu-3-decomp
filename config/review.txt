@@ -1135,6 +1135,9 @@
 002fad10 002fad10 reviewed PCM sample banks and playback queue
 002fad50 002fad50 generated Shared empty destructor
 002fad60 002fad70 reviewed PCM sample banks and playback queue
+002faee0 002faee0 reviewed Mixer startup and shutdown
+002fb0d0 002fb0f0 library VC7.1 STL map and slot queue destructors
+002fb110 002fb110 reviewed Mixer startup and shutdown
 002fb3f0 002fbe60 reviewed Mixer allocation and retirement
 002fbf40 002fee90 library VC7.1 STL map, deque, stack and related iterators and algorithms
 002feeb0 002feeb0 library DirectSound device forwarding inline

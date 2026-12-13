@@ -21,9 +21,9 @@ int AudioMixer::createEffect(SoundBank *bank, AudioSample *sample, AudioScene *s
         // Each slot supplies a pair of 8 KiB packets.
         SoundEffect *effect;
         if (scene)
-            effect = new SoundEffect(bank, sample, this, scene, storage + index * 16384, 8192, 2);
+            effect = new SoundEffect(bank, sample, this, scene, storage + index * SlotBytes, 8192, 2);
         else
-            effect = new SoundEffect(bank, sample, this, storage + index * 16384, 8192, 2);
+            effect = new SoundEffect(bank, sample, this, storage + index * SlotBytes, 8192, 2);
         activeEffects.insert(SoundSlot(effect, index));
         if (out)
             *out = effect;

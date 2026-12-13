@@ -1,11 +1,12 @@
 #include "audio_api.h"
+#include "mock_mixer_lists.h"
 #include "audio_path.h"
 #include <algorithm>
 #include <deque>
 #include <list>
 #include <vector>
 
-static AudioMixer mixer = {};
+static AudioMixer *current;
 static std::list<EffectEntry> active, retiring;
 static std::deque<unsigned char> slots;
 static unsigned depth, commits, services, releases, ticks, tracksDeleted;
@@ -15,8 +16,8 @@ static bool releaseEffects, releaseMusic;
 // Keep the iterators stable across removal of another effect.
 static std::list<EffectEntry> &effects(EffectMap *map)
 {
-    assert(map == &mixer.activeEffects || map == &mixer.retiringEffects);
-    return map == &mixer.activeEffects ? active : retiring;
+    assert(map == &current->activeEffects || map == &current->retiringEffects);
+    return map == &current->activeEffects ? active : retiring;
 }
 SoundSlot::SoundSlot(SoundEffect *const &e, const unsigned char &i) : effect(e), slot(i) {}
 EffectEntry::EffectEntry(const SoundSlot &p) : effect(p.effect), slot(p.slot) {}
@@ -74,8 +75,8 @@ struct TrackList {
 static TrackList liveMusic, oldMusic;
 static TrackList &music(void *queue)
 {
-    assert(queue == &mixer.activeMusic || queue == &mixer.retiringMusic);
-    return queue == &mixer.activeMusic ? liveMusic : oldMusic;
+    assert(queue == &current->activeMusic || queue == &current->retiringMusic);
+    return queue == &current->activeMusic ? liveMusic : oldMusic;
 }
 MusicIterator::MusicIterator(void *q, unsigned index) : queue(q), offset(index) {}
 bool MusicIterator::operator==(const MusicIterator &it) const
@@ -162,10 +163,48 @@ int MusicStream::stop() { playing = false; return 0; }
 int MusicStream::update() { ++ticks; return 0; }
 bool MusicStream::canRelease() { return releaseMusic; }
 
-int main()
+static unsigned devicesReleased, priorities, scales, downloads;
+
+AudioService::AudioService(unsigned rate) { assert(rate == 30); }
+bool AudioService::setPriority(int priority)
 {
-    unsigned char memory[3 * 16384];
-    mixer.storage = memory;
+    assert(priority == 1);
+    ++priorities;
+    return true;
+}
+
+extern "C" int createAudioDevice(void *id, void **out, void *outer)
+{
+    assert(!id && !outer);
+    *out = error == -1 ? nullptr : &output;
+    return *out ? 0 : -1;
+}
+extern "C" void enableSpatialAudio() {}
+extern "C" int setSpatialScale(void *device, float scale, unsigned apply)
+{
+    assert(device == &output && scale == 2 && !apply);
+    ++scales;
+    return 0;
+}
+extern "C" int downloadEffectsImage(const char *path, const unsigned *indices, unsigned flags, void **out)
+{
+    assert(path && indices[0] == 3 && indices[1] == 4 && !flags);
+    ++downloads;
+    if (error)
+        return error;
+    *out = &downloads;
+    return 0;
+}
+extern "C" unsigned releaseAudioDevice(void *device)
+{
+    assert(device == &output);
+    ++devicesReleased;
+    return 0;
+}
+
+static void checkPlayback(AudioMixer &mixer)
+{
+    auto memory = mixer.storage;
     SoundBank *first, *second;
     AudioScene *scene;
     assert(!mixer.createBank(&first) && !mixer.createBank(&second));
@@ -215,9 +254,40 @@ int main()
     mixer.update();
     assert(oldMusic.entries.empty() && tracksDeleted == 2 && !depth);
 
+    // Leave an object in each collection for shutdown.
+    assert(!mixer.createEffect(first, 0, scene, &a));
+    assert(!mixer.createEffect(second, 0, 0, &b));
+    assert(!mixer.retireEffect(b));
+    assert(!mixer.openStream("one", &track));
+    assert(!mixer.retireStream(track));
+    assert(!mixer.openStream("two", &track));
+
     delete scene;
     delete first;
     delete second;
 }
 
 AudioService::~AudioService() {}
+
+int main()
+{
+    for (int failure : {-1, -2, 0}) {
+        error = failure;
+        AudioMixer mixer("ten3fx.bin");
+        current = &mixer;
+        if (failure) {
+            assert(mixer.failed && !mixer.storage && !mixer.effectsImage && !priorities);
+            assert(!devicesReleased && slots.empty());
+            continue;
+        }
+        assert(!mixer.failed && mixer.storage && mixer.effectsImage == &downloads);
+        assert(!mixer.pendingChanges && !mixer.effectsLevel && !mixer.musicLevel && !mixer.masterLevel);
+        assert(scales == 2 && downloads == 2 && devicesReleased == 1 && priorities == 1);
+        assert(slots.size() == 62);
+        for (unsigned i = 0; i < slots.size(); ++i)
+            assert(slots[i] == i);
+        mixer.storage[62 * 16384 - 1] = 1;
+        checkPlayback(mixer);
+    }
+    assert(devicesReleased == 2 && releases == 6 && tracksDeleted == 4 && !depth);
+}

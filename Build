@@ -147,7 +147,7 @@ case "${1:-}" in
         src/audio/{bank_loader,sample}.cpp -o .build/test-bank_loader
     .build/test-bank_loader
     "${host[@]}" tools/tests/mixer.cpp \
-        src/audio/{bank_loader,listener,locks,mix_levels,mixer,mixer_create,sound,spatial}.cpp -o .build/test-mixer
+        src/audio/{bank_loader,listener,locks,mix_levels,mixer,mixer_create,mixer_init,sound,spatial}.cpp -o .build/test-mixer
     .build/test-mixer
     "${host[@]}" tools/tests/audio_thread.cpp \
         src/audio/{locks,thread,timer}.cpp -o .build/test-audio_thread

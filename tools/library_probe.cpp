@@ -57,3 +57,10 @@ float mathInlines(float x, float y)
     return cosf(x) + sinf(x) + fabs(x) + log10(y)
            + acosf(x) + sqrtf(y) + atan2f(x, y) + atanf(y) + modff(x, &whole);
 }
+
+// Automatic objects also emit the implicitly defined map and queue destructors.
+void mixerContainers()
+{
+    std::map<Voice *, unsigned char> voices;
+    std::queue<unsigned char> slots;
+}

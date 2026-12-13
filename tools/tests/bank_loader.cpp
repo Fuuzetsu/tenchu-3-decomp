@@ -1,4 +1,5 @@
 #include "audio_api.h"
+#include "mock_mixer_lists.h"
 #include "mock_sample_queue.h"
 #include "audio_path.h"
 #include "block_pool.h"
@@ -173,4 +174,5 @@ int main(int argc, char **)
 }
 
 AudioService::~AudioService() {}
+AudioMixer::~AudioMixer() {}
 void AudioMixer::service() { update(); }

@@ -1786,3 +1786,10 @@ exclusions leave 2,058 unclassified entries and a provisional total
 of 5,967 game functions. The build checks the worker's vtables, type
 descriptor, throw metadata and both copies of the folded handler's
 exception tables.
+
+## Mixer startup and shutdown
+
+The two lifecycle methods add 1,083 instruction bytes. One deleting
+destructor and 304 exception bytes are checked separately. With 244
+standard-library matches confirmed by the compiler probes, the survey
+has 3,911 reviewed and 2,053 unclassified entries.

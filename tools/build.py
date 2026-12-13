@@ -19,6 +19,7 @@ UNIT_FLAGS = {
     "audio/bank_loader.cpp": ["/EHsc", "/GS"],
     "audio/bank_paths.cpp": ["/EHsc", "/GS"],
     "audio/mixer_create.cpp": ["/EHsc"],
+    "audio/mixer_init.cpp": ["/EHsc"],
     "audio/sound.cpp": ["/EHsc"],
     "audio/stream.cpp": ["/EHsc"],
     "audio/thread.cpp": ["/EHsc"],

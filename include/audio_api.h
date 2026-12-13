@@ -18,16 +18,22 @@ struct MixBins {
 class AudioMixer : public AudioService {
 public:
     void *soundDevice;
-    unsigned char unknown34[2];
+    bool unknown34, failed;
     bool pendingChanges;
     int masterLevel, effectsLevel, musicLevel, unknown44;
 
     EffectMap activeEffects, retiringEffects;
     MusicQueue activeMusic, retiringMusic;
-    void *unknown88;
+    void *effectsImage;
     unsigned char *storage;
     FreeSoundSlots freeSlots;
 
+    enum { EffectCount = 62, SlotBytes = 16384 };
+#ifdef __GNUC__
+    AudioMixer() = default;
+#endif
+    AudioMixer(const char *effectsPath);
+    ~AudioMixer();
     int createBank(SoundBank **out);
     int createScene(AudioScene **out);
     void service();

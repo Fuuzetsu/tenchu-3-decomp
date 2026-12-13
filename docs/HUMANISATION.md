@@ -6336,3 +6336,20 @@ The host fixture advances a simulated clock through rollover, fractional
 ticks and a stall. It exercises priority changes, sleep, shutdown and
 the typed exception. The device forwarder and compiler's modff wrapper
 are excluded from game progress.
+
+## Mixer startup and shutdown
+
+The controller supplies the path to ten3fx.bin. The mixer starts the
+service at 30 Hz, creates the sound device and downloads the image with
+indices 3 and 4. Either failure sets a flag and returns before allocating
+the 62 slots or raising the thread priority. The spatial device calls
+have descriptive names. The specific parameter receiving 2.0 is still
+uncertain.
+
+The storage allocation is 62 pairs of 8 KiB packets. Shutdown deletes
+that storage first, then the active and retiring effects, both sets of
+music streams and finally the device. The test supplies a device and
+worker, forces both early returns, checks all slot numbers and leaves
+one object on each list for shutdown. The two container destructors
+were reproduced by constructing automatic map and queue objects in the
+compiler probe.

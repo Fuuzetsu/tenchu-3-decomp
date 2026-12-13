@@ -34,6 +34,8 @@ struct InsertResult {
 
 struct EffectMap {
     unsigned char storage[12];
+    EffectMap();
+    ~EffectMap();
     unsigned size() const;
     EffectIterator begin();
     EffectIterator end();
@@ -54,6 +56,8 @@ struct MusicIterator {
 
 struct MusicQueue {
     unsigned char storage[20];
+    MusicQueue();
+    ~MusicQueue();
     MusicIterator begin();
     MusicIterator end();
     MusicIterator erase(MusicIterator position);
@@ -64,6 +68,8 @@ MusicIterator findStream(MusicIterator first, MusicIterator last, MusicStream *c
 
 struct FreeSoundSlots {
     unsigned char storage[20];
+    FreeSoundSlots();
+    ~FreeSoundSlots();
     unsigned size() const;
     unsigned char &front();
     void pop();
