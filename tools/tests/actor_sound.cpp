@@ -125,7 +125,9 @@ int main()
     source.position.x++;
     playActorSound(3, &source);
     assert(placed == 3 && played == 2);
-    audio.listener = 2;
+    audio.setListener(2);
+    audio.setDistanceOnly(true);
+    assert(audio.listenerMode() == 2 && audio.distanceOnly);
     playActorSound(4, &source);
     assert(placed == 4 && played == 4);
     source.position = {10, 3000, 100};

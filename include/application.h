@@ -53,4 +53,4 @@ extern short storyMoviePlaying;
 void initializeSaveState();
 void initializeDrawing();
 void updatePauseTask(void *task);
-void createMission(short mode, short option);
+void createMission(short idleSeconds, short limitSeconds);

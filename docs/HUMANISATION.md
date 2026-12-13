@@ -6812,3 +6812,20 @@ It refreshes the newest timestamp and moves entries whose age
 exceeds 300 session ticks to Y = 10000. No other direct writers
 of the count or head have been found. The test seeds three slots
 across the wrap to check the strict cutoff and newest entry.
+
+## Mission timer and session controls
+
+The two short arguments carried from createMission to TIman are
+idle and total limits in seconds. Both are zero in the retail
+startup call. Both comparisons use saved minus current, negate
+only zero and then compare as unsigned. A forward tick can expire
+a nonzero limit immediately. The host test covers that case, a
+second controller cancelling inactivity, mode 12, and the countdown
+cutoffs at 60 and 10 seconds. The active limit sets bit 7 in the
+flags also read by stage logic at 0xa3946.
+
+The mission controller writes the listener index and the distance
+switch separately. Its two session getters likewise refer to
+different words. One requests the exit and the other determines
+whether to re-enter the lobby. The sole call to initEnemies pushes
+the current stage, even though the recovered body ignores it.

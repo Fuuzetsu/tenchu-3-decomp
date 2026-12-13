@@ -8,7 +8,7 @@
 DATA_SECTION int titleReturn = 0;
 void resetProcessEffects();
 
-void createMission(short mode, short option)
+void createMission(short idleSeconds, short limitSeconds)
 {
     Task *task = createTask(beginStartup, -32766, sizeof(Mission), "Procs");
     Mission *state = (Mission *)task;
@@ -19,8 +19,8 @@ void createMission(short mode, short option)
     state->secondPlayer = 0;
     state->unknown44 = 0;
     state->skipIntro = 0;
-    state->mode = mode;
-    state->option = option;
+    state->idleSeconds = idleSeconds;
+    state->limitSeconds = limitSeconds;
     state->retries = 0;
     restoreProgress();
     state->resumePhase = 0;

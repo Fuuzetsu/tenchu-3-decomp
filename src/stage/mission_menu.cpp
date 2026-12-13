@@ -9,6 +9,7 @@
 #include "stage_resources.h"
 #include "view.h"
 
+DATA_SECTION int sessionExit = 0;
 DATA_SECTION int sessionInterrupted = 0;
 DATA_SECTION int returningToLobby = 0;
 
@@ -18,6 +19,16 @@ void openCoopSelection(unsigned *choice);
 void openCharacterSelection(unsigned *choice, int mode);
 void openMissionSelection(unsigned *choice);
 void openMissionPreview(unsigned *choice, int stage);
+
+int sessionExitRequested()
+{
+    return sessionExit;
+}
+
+void setSessionExit(int value)
+{
+    sessionExit = value;
+}
 
 int sessionWasInterrupted()
 {

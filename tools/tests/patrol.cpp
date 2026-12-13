@@ -352,7 +352,7 @@ static void checkStartup()
     type.height = -170;
     currentStage = 21;
     initTasks();
-    initEnemies();
+    initEnemies(currentStage);
     Vec4 point = {5, -40, -3, 1};
     assert(spawnEnemy(0, 3, 0.25f, &point));
     Actor *actor = stageActors.actors[0];
@@ -384,7 +384,7 @@ static void checkStartup()
     type.appearance = 69;
     currentStage = 28;
     initTasks();
-    initEnemies();
+    initEnemies(currentStage);
     assert(stageActors.count == 5);
     runTasks(0);
     runTasks(0);
@@ -401,7 +401,7 @@ static void checkDifficulty(int initial)
     static int totals[3];
     for (int level = 0; level < 3; ++level) {
         initTasks();
-        initEnemies();
+        initEnemies(currentStage);
         gameSave.difficulty = level;
         online = level != 0;
         sessionHost = level == 2;
@@ -452,7 +452,7 @@ void checkEnemyBank()
     for (int i = 0; i < placements; ++i)
         checkRoutes(enemyBank.placements[i].scripts);
     initTasks();
-    initEnemies();
+    initEnemies(currentStage);
     int initial = !stageLayout && currentStage == 2 ? 14 : placements;
     assert(stageActors.activeEnemies == initial && stageActors.count == initial && taskCount == 3 + initial);
     for (int i = 0; i < initial; ++i) {
@@ -583,7 +583,7 @@ static void checkRoster()
     enemyExitActions[0] = [](Actor *) { ++exits; };
     initTasks();
     currentStage = 21;
-    initEnemies();
+    initEnemies(currentStage);
     assert(!stageActors.count && taskCount == 3 && !enemyShutdown && stageActors.groupActive[3]);
     for (int i = 0; i < 10; ++i) {
         assert(spawnPlacedEnemy(i));

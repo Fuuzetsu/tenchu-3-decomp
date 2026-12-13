@@ -6,6 +6,16 @@ struct SoundLocations {
     float heading;
 };
 
+void GameAudio::setListener(int value)
+{
+    listener = value;
+}
+
+void GameAudio::setDistanceOnly(bool value)
+{
+    distanceOnly = value;
+}
+
 int GameAudio::listenerMode()
 {
     return listener;

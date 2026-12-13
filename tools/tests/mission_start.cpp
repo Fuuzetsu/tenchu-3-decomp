@@ -292,6 +292,10 @@ static void checkTitle()
     assert(proc.update == loadMission && ignoreSessionTimeout);
     startSelection(true);
     setSessionInterruption(1);
+    assert(!sessionExitRequested());
+    setSessionExit(1);
+    assert(sessionExitRequested());
+    setSessionExit(0);
     *selection = 2;
     tick();
     tick();
@@ -304,7 +308,7 @@ int main()
     resetSaveData();
     gameSave.progress.unlocks = 17;
     createMission(3, 9);
-    assert(mission == &proc && proc.mode == 3 && proc.option == 9 && proc.group == 1);
+    assert(mission == &proc && proc.idleSeconds == 3 && proc.limitSeconds == 9 && proc.group == 1);
     assert(progress.unlocks == 17 && proc.update == beginStartup);
     tick();
     assert(!scene && ready == &proc.sceneReady && proc.update == loadStartupSave);

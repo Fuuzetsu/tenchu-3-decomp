@@ -325,7 +325,7 @@ struct Mission : Task {
     unsigned resultFlags;
     signed char sceneReady, unknown51[3];
     int loadingScreen;
-    short mode, option;
+    short idleSeconds, limitSeconds;
     signed char skipIntro, retries, nextMode, titleCycle;
 };
 

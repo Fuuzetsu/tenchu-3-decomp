@@ -53,7 +53,7 @@ DATA_SECTION short otherEnemyCounts[19] = {
     0, 0, 0, 6, 5, 5, 11, 15, 0, 0, 9, 0, 9, 8, 11, 12, 4, 0, 5
 };
 
-void initEnemies()
+void initEnemies(int stage)
 {
     Actor *current = 0;
     EnemyMaster *control = 0;

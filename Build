@@ -193,7 +193,7 @@ case "${1:-}" in
         src/results/monzen.cpp src/math/copy.cpp -o .build/test-monzen
     .build/test-monzen
     "${host[@]}" tools/tests/mission_run.cpp \
-        src/stage/{mission_failure,footprints,mission_end}.cpp src/save/progress.cpp src/system/game_state.cpp -o .build/test-mission_run
+        src/stage/{mission_failure,footprints,mission_end,mission_timer}.cpp src/save/progress.cpp src/system/game_state.cpp -o .build/test-mission_run
     .build/test-mission_run
     "${host[@]}" tools/tests/commands.cpp \
         src/math/angles.cpp src/stage/{actor_commands,command_actions,command_patterns,enemy_init,item_use}.cpp -o .build/test-commands

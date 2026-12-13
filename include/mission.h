@@ -18,6 +18,9 @@ void updateTitle(void *data);
 void playOpening(void *data);
 void openLoadingScreen(int *status, int stage);
 void resetSessionFrames();
+int sessionExitRequested();
+void setSessionExit(int value);
+extern int sessionExit;
 extern int sessionInterrupted;
 
 struct TitleTask : Task {
@@ -55,3 +58,11 @@ void stopFootprints();
 void runGameOver(void *data);
 void prepareMissionMenu();
 void releaseCameraControllers();
+
+struct MissionTimer : Task {
+    unsigned idleFrames, limitFrames;
+    int lastInput, start;
+};
+extern unsigned timeLimitFlags;
+void startMissionTimer(unsigned short idleSeconds, unsigned short limitSeconds);
+void stopMissionTimer();

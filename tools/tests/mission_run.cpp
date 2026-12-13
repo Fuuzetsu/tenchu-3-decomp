@@ -1,6 +1,7 @@
 #include "audio.h"
 #include "body_list.h"
 #include "clear_event.h"
+#include "debug_text.h"
 #include "enemy.h"
 #include "environment.h"
 #include "fade.h"
@@ -26,17 +27,27 @@ Task *activeSaveTask;
 int titleReturn;
 static Mission flow;
 static Task manager;
+static MissionTimer clockTask;
+unsigned heldButtons[2];
+short rightStickMoved[2], stickSpeed[2];
+char debugText[256];
+static unsigned clockColor;
 static Actor actors[2];
 static int music, track, fades, removed, stopped, closed, enemies, titles, released;
 static signed char *loaded;
 
 Task *createTask(TaskCallback callback, short priority, unsigned size, const char *name)
 {
+    if (!std::strcmp(name, "TIman")) {
+        assert(size == sizeof(clockTask) && priority == 32000);
+        clockTask.update = callback;
+        return &clockTask;
+    }
     assert(size == sizeof(Task) && priority == 0 && !std::strcmp(name, "FotMAN"));
     manager.update = callback;
     return &manager;
 }
-void destroyTask(Task *task) { assert(task == &manager); ++stopped; }
+void destroyTask(Task *task) { assert(task == &manager || task == &clockTask); ++stopped; }
 void selectMissionItems(void *) {}
 void returnToTitle(void *data) { assert(data == &flow); ++titles; }
 void changeMissionProcess(void *data, TaskCallback fn)
@@ -72,6 +83,56 @@ void startFade(int duration, FadeMode mode) { assert(duration == 90 && mode == T
 void finishFade(FadeMode mode) { assert(mode == FromBlack); }
 void beginSave(signed char prompt) { assert(prompt); activeSaveTask = &flow; }
 void setFog(float start, float end, int, int, int, int, float) { assert(start == 4000 && end == 5000); }
+
+int drawColoredText(int x, int y, const char *text, int size, unsigned color)
+{
+    assert(x == 304 && y == 8 && text == debugText && !size);
+    clockColor = color;
+    return 0;
+}
+
+static void checkTimer()
+{
+    setGameMode(InMission);
+    frameTimers[MissionFrames] = 10;
+    startMissionTimer(0, 0);
+    ++frameTimers[MissionFrames];
+    clockTask.update(&clockTask);
+    assert(!timeLimitFlags && clockTask.update && !clockColor);
+    stopMissionTimer();
+
+    frameTimers[MissionFrames] = 90;
+    startMissionTimer(0, 60);
+    clockTask.update(&clockTask);
+    assert(!clockColor && clockTask.start == 90);
+    --frameTimers[MissionFrames];
+    clockTask.update(&clockTask);
+    assert(clockColor == 0x40808080 && !std::strcmp(debugText, "59"));
+    startMissionTimer(0, 9);
+    clockTask.update(&clockTask);
+    assert(clockColor == 0x40000080 && !std::strcmp(debugText, "09"));
+    ++frameTimers[MissionFrames];
+    clockTask.update(&clockTask);
+    assert(!clockTask.update && timeLimitFlags == 0x80 && gameMode == InMission);
+
+    startMissionTimer(15, 0);
+    assert(!timeLimitFlags && clockTask.idleFrames == 900);
+    heldButtons[1] = 1;
+    ++frameTimers[MissionFrames];
+    clockTask.update(&clockTask);
+    heldButtons[1] = 0;
+    assert(clockTask.lastInput == 91);
+    clockTask.update(&clockTask);
+    assert(clockTask.update && gameMode == InMission);
+    ++frameTimers[MissionFrames];
+    clockTask.update(&clockTask);
+    assert(!clockTask.update && gameMode == 12);
+    startMissionTimer(0, 0);
+    clockTask.update(&clockTask);
+    assert(!clockTask.update);
+    stopMissionTimer();
+    setGameMode(0);
+}
 
 static void checkFootprints()
 {
@@ -154,6 +215,7 @@ static void choose(unsigned result)
 
 int main()
 {
+    checkTimer();
     checkFootprints();
     fail(Rikimaru, 0, false);
     choose(2);

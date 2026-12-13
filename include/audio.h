@@ -71,6 +71,8 @@ struct GameAudio {
     GameAudio();
     void update();
     int listenerMode();
+    void setListener(int value);
+    void setDistanceOnly(bool value);
     const ApiVector3 &getListenerPosition();
     void moveListener(const ApiVector3 &position);
     void turnListener(const ApiVector3 &front, const ApiVector3 &up);

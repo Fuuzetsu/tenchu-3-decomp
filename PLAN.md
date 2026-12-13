@@ -1944,3 +1944,10 @@ The Game Over and footprint callbacks add 2,054 matching code and
 table bytes. Four more reviewed functions bring the survey to
 4,017 game functions, 57 generated matches and 1,942 unclassified
 entries. The mission-run test passes with both sanitizers.
+
+## Mission timer and session controls
+
+Seven matched routines add 591 code bytes. The survey has 4,024
+reviewed game functions, 57 generated matches and 1,935 unclassified
+entries. The timer tests pass with address and undefined-behavior
+sanitizers, and the enemy roster tests still pass on disc inputs.
