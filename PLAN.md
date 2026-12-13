@@ -976,3 +976,10 @@ task and smoke companion immediately after the skill effects.
 checks 754,098 code/table bytes, 222,771 data bytes, 23,383,307 BSS bytes
 and 632 bytes of exception code and metadata. Follow the XRay task,
 its seven layouts and the overlay triggered by animation events.
+
+## XRay animation overlay
+
+2,013 reviewed game functions and 51 generated entries match. The build
+checks 765,490 code/table bytes, 222,996 data bytes, 23,383,315 BSS bytes
+and 632 bytes of exception code and metadata. Follow the regional death
+effect and its stage-surface queries through the recorded effect path.

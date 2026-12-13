@@ -3269,3 +3269,27 @@ that both smoke batches follow that global, the alternating blend
 callbacks, every lightning batch length and quad count, the layer
 cutoffs, host records and the two-cast limit. Both random generators
 use deterministic test values. Graphics API calls use host stand-ins.
+
+## XRay animation overlay
+
+FrameXRay creates one group-three task outside split screen. Type zero
+lasts 60 ticks, types one and two last 20 and the others last 30. The
+task suspends gameplay and sets bit zero in the timer flags. Expiry, a
+stage exit and releasing the mapped B button all clear the same bit
+and resume gameplay. The first draw comes after the first decrement.
+
+The background and mask keep their initial rectangles. The two moving
+layers rotate around offsets in atlas space, with their own timers
+and shared durations. Type zero pulses the first layer every thirty
+ticks. Types one and two change the vertical framing, type one also
+reverses the first two draws. Type four mirrors the second layer in U.
+Types four and five change background tiles with 14 ticks left. Type
+three skips the entire mask and type five uses only its four borders.
+
+The scheduler test runs all seven lifetimes and both early exits. It
+checks atlas coordinates and submission order, pulsing, movement and
+the viewport edges through the draw queue. The retail solid border
+does not write the packet flags. The host harness zeroes automatic
+storage and makes no claim about the console's blend or shade settings
+for those four quads. The last short in each layer is written but no
+reader occurs in these functions.

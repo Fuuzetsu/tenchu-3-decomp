@@ -1,6 +1,7 @@
 // Run the real allocator, scheduler, scoring, skill lookup and draw queue.
 // Simulate input, audio, the camera, stand-in actor and platform transforms.
 #include "skill_demo.h"
+#include "xray.h"
 #include "effect_render.h"
 #include "clear_event.h"
 #include "player_camera.h"
@@ -343,6 +344,68 @@ static void checkLoss()
     assert(stats.displayedGauge == 3 && taskCount == 2);
 }
 
+static void checkXRay()
+{
+    gameFlags = SplitScreen;
+    timerFlags = 8;
+    assert(!createXRay(0) && !gameplaySuspended() && timerFlags == 8);
+    gameFlags = 0;
+    const int durations[] = {60, 20, 20, 30, 30, 30, 30};
+    const int counts[] = {9, 8, 8, 3, 9, 6, 8};
+    for (int type = 0; type < 7; ++type) {
+        XRay *effect = (XRay *)createXRay(type);
+        assert(effect && effect->group == 3 && effect->priority == 23000);
+        assert(effect->life == durations[type]);
+        for (int life = durations[type] - 1; life >= 0; --life) {
+            tick();
+            assert(gameplaySuspended() && timerFlags == 9 && effect->life == life);
+            assert(drawQueue.count == counts[type]);
+            const DrawCommand *batch = drawQueue.commands;
+            assert(batch[0].type == SolidQuad && batch[0].solid[3].x == 640 && batch[0].solid[3].y == 480);
+            const int background = type == 1 ? 2 : 1;
+            const TextureVertex *v = batch[background].textured;
+            assert(batch[background].texture == 16);
+            assert(v[0].u * 256 == (xrayU[type] >> 4) + (type == 4 && life < 15 ? 64 : 0));
+            assert(v[0].v * 256 == (xrayV[type] >> 4) + (type == 5 && life < 15 ? 64 : 0));
+            if (type == 1)
+                assert(batch[1].textured[0].v * 256 == 156);
+            if (type == 4)
+                assert(batch[3].textured[1].u < batch[3].textured[0].u);
+            if (type != 3) {
+                const DrawCommand *border = &batch[counts[type] - 4];
+                for (int i = 0; i < 4; ++i)
+                    assert(border[i].type == SolidQuad && border[i].solid[0].color == 0x80000000);
+                assert(border[0].solid[0].x == 0 && border[1].solid[1].x == 640);
+                assert(border[2].solid[0].y == 16 && border[3].solid[3].y == 464);
+            }
+            if (!type && life == 49)
+                assert(effect->moving.scale == 1.06f);
+        }
+        if (type == 4) {
+            assert(absoluteValue(effect->moving.x - 133) < 0.001f && absoluteValue(effect->moving.y + 56) < 0.001f);
+            assert(absoluteValue(effect->second.x + 119) < 0.001f && absoluteValue(effect->second.y - 56) < 0.001f);
+        }
+        tick();
+        assert(!gameplaySuspended() && timerFlags == 8 && !drawQueue.count);
+        tick();
+        assert(taskCount == 2);
+    }
+    for (int skip = 0; skip != 2; ++skip) {
+        createXRay(4);
+        tick();
+        if (skip)
+            releasedButtons[0] = ButtonB;
+        else
+            stageSignals = EndStage;
+        tick();
+        assert(!gameplaySuspended() && timerFlags == 8 && !drawQueue.count);
+        stageSignals = releasedButtons[0] = 0;
+        tick();
+        assert(taskCount == 2);
+    }
+    timerFlags = 0;
+}
+
 int main()
 {
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
@@ -360,6 +423,7 @@ int main()
     currentStage = 3;
     clearEvent = &stageClear;
     enableClearEvent();
+    checkXRay();
     checkAward(false, 0, 2, 2, 0);
     checkAward(false, 3, 1, 4, 1);
     checkAward(true, 3, 6, 9, 2);
