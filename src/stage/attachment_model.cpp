@@ -44,16 +44,16 @@ void redrawModelAttachment(void *data)
                 if (current->intensity != 0.0f) {
                     switch (current->id) {
                     case 4: case 5: case 6: case 7:
-                        drawShortTrail(current);
+                        drawCaptureTrail(current);
                         break;
                     case 15: case 34: case 35:
                         if (current->children[0])
-                            updateShortTrail(current);
+                            updateCaptureTrail(current);
                         else
-                            updateAttachmentTrail(current);
+                            updateSolidTrail(current);
                         break;
                     default:
-                        drawAttachmentTrail(current);
+                        drawSolidTrail(current);
                     }
                 }
             }

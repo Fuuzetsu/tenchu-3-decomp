@@ -17,6 +17,7 @@ struct Matrix4 {
     };
 };
 
+void cubicSpline(Vec4 *out, float t, const Vec4 *a, const Vec4 *b, const Vec4 *c, const Vec4 *d);
 void copyVector(Vec4 *dest, const Vec4 *source);
 void copyMatrix(Matrix4 *dest, const Matrix4 *source);
 

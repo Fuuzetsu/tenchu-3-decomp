@@ -4866,3 +4866,25 @@ Item tests drive the selector, animations and delayed restoration with
 the model replacement and status requests observed at their call sites.
 The stage effect test exercises the real pool, timer refresh, full pool,
 expiry, recording and split-screen particle submissions.
+
+## Equipment ribbons and droplets
+
+The first trail sample fills all eight positions. Each update retains
+one more position until seven preceding samples are available. Each
+pair of edges yields seven spans of eight cubic B-spline steps. The
+renderer repeats the end control points and emits alternating tip and
+inner vertices. The solid strip fades to zero on the inner edge. The
+capture strip narrows toward the oldest sample and uses the preceding
+texture coordinate on each edge. Split-screen selects a half-width
+region per view. Online mode overrides the half and divisor.
+
+The 20 droplets are part of the larger attachment allocation. Timer zero
+of the first drop ends the whole batch. Redraw submits the current
+diamonds without moving them. The separate eTuba task places 50 lines
+one tenth of the way along the last sample. Ten accelerate downwards,
+the rest slow down and extend the tail by twice the velocity. The first
+tail's brightness drives a dynamic light.
+
+Host tests check the 112 vertices per strip, clamped boundary values,
+colors and capture coordinates, the two-view and online variants,
+droplet expiry and the line groups, light and stop flag.

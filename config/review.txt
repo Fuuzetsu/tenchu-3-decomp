@@ -260,6 +260,7 @@
 000c50f0 000c50f0 reviewed Breakable objects, debris and bamboo
 000c5320 000c5320 reviewed Effect drawing and screen capture
 000c5560 000c5560 reviewed Breath, water regions and foot splashes
+000c61f0 000c61f0 reviewed Equipment ribbons and droplets
 000c64d0 000c6540 reviewed Recording and replaying item and effect frames
 000c65b0 000c6600 reviewed Ground dust, sparks and recorded effects
 000c6630 000c67f0 reviewed Recording and replaying item and effect frames
@@ -270,6 +271,7 @@
 000d2820 000d2820 reviewed Matrices and projection
 000d7ff0 000d8220 reviewed Disguises, Karyu and camouflage scrolls
 000d82b0 000d8e60 reviewed Burning manager and joint flames
+000d9430 000d9bf0 reviewed Equipment ribbons and droplets
 000dd590 000dd590 reviewed SINM bursts, power auras and change clouds
 000de6e0 000deb50 reviewed Ground dust, sparks and recorded effects
 000e3740 000e3740 library D3DX four-vector scalar division inline
@@ -966,6 +968,7 @@
 002f2960 002f2960 reviewed Model frame and viewport passes
 002f3840 002f3990 reviewed Frame scripts, footsteps and model channels
 002f3a20 002f5180 reviewed Equipment attachment tasks
+002f5210 002f6b80 reviewed Equipment ribbons and droplets
 002f7090 002f7090 reviewed Model frame and viewport passes
 002f70b0 002f72f0 reviewed Legacy joints, stage effects and cloth wind
 002f8950 002f8950 reviewed Equipment changes and timed particles

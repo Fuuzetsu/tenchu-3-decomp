@@ -27,7 +27,7 @@ static bool online, host, inArea;
 static int drawResult, blood;
 static struct {
     int opened, bindings, advanced, draws, releases;
-    int shortSteps, longSteps, shortDraws, longDraws;
+    int captureSteps, solidSteps, captureDraws, solidDraws;
     int bloodSteps, bloodDraws, normal, twin, tuba, effects;
     Vec4 point;
     Vec4 *color;
@@ -76,10 +76,10 @@ void updateTwinSegment(EquipmentAttachment *) { ++calls.twin; }
 void createTuba(EquipmentAttachment *) { ++calls.tuba; }
 void updateAttachmentBlood(EquipmentAttachment *) { ++calls.bloodSteps; }
 void drawAttachmentBlood(EquipmentAttachment *) { ++calls.bloodDraws; }
-void updateShortTrail(EquipmentAttachment *) { ++calls.shortSteps; }
-void drawShortTrail(EquipmentAttachment *) { ++calls.shortDraws; }
-void updateAttachmentTrail(EquipmentAttachment *) { ++calls.longSteps; }
-void drawAttachmentTrail(EquipmentAttachment *) { ++calls.longDraws; }
+void updateCaptureTrail(EquipmentAttachment *) { ++calls.captureSteps; }
+void drawCaptureTrail(EquipmentAttachment *) { ++calls.captureDraws; }
+void updateSolidTrail(EquipmentAttachment *) { ++calls.solidSteps; }
+void drawSolidTrail(EquipmentAttachment *) { ++calls.solidDraws; }
 
 Task *createGEffect(int count, Vec4 *point, Vec4 *light, Vec4 *color)
 {
@@ -182,10 +182,10 @@ static void reuse()
     assert(other != item && other->children[1]->id == 35);
     actor.lighting.renderFlags = 0x600000;
     runTasks(0);
-    assert(calls.twin == 2 && !calls.normal && calls.longSteps == 2);
+    assert(calls.twin == 2 && !calls.normal && calls.solidSteps == 2);
     other->children[0] = item;
     runTasks(1);
-    assert(calls.shortSteps == 1 && calls.longSteps == 3);
+    assert(calls.captureSteps == 1 && calls.solidSteps == 3);
     assert(replaceAttachment(0, 5, other) != other);
     assert(other->children[1]->update == retireAttachment);
 }
@@ -231,22 +231,22 @@ static void trails()
     runTasks(0);
     assert(item->phase == 1 && calls.opened == 1 && calls.bindings == 1);
     assert(calls.tuba == 1 && calls.normal == 1 && actor.lighting.renderFlags == 0x600000);
-    assert(calls.longSteps == 1 && calls.bloodSteps == 1 && calls.draws == 1);
+    assert(calls.solidSteps == 1 && calls.bloodSteps == 1 && calls.draws == 1);
     assert(item->intensity == 220 && item->trailFrame == 1 && item->trailIndex == 1);
     assert(item->trail[0][0].y == 30 && item->trail[1][0].y == 10);
     assert(calls.point.y == 7 && calls.point.x == 3 && calls.color == &trailContactColor);
     assert(item->lighting.ambientIndex == 55 && item->lighting.nearest[1] == 4);
     inArea = false;
     runTasks(1);
-    assert(item->area == 7 && calls.draws == 1 && !calls.longDraws);
+    assert(item->area == 7 && calls.draws == 1 && !calls.solidDraws);
     inArea = true;
     blood = 1;
     runTasks(1);
-    assert(calls.draws == 2 && calls.longDraws == 1 && calls.bloodDraws == 1);
+    assert(calls.draws == 2 && calls.solidDraws == 1 && calls.bloodDraws == 1);
     assert(item->trailIndex == 1 && item->trail[1][0].y == 30);
     drawResult = -1;
     runTasks(1);
-    assert(calls.longDraws == 1 && calls.bloodDraws == 2);
+    assert(calls.solidDraws == 1 && calls.bloodDraws == 2);
     actor.lighting.renderFlags = 0;
     regionalEffectMode = 3;
     runTasks(0);
@@ -272,7 +272,7 @@ static void trails()
     actor.lighting.renderFlags = 0x200000;
     runTasks(0);
     runTasks(1);
-    assert(calls.shortSteps == 1 && calls.shortDraws == 1 && !calls.longSteps);
+    assert(calls.captureSteps == 1 && calls.captureDraws == 1 && !calls.solidSteps);
 }
 
 static void network()
@@ -292,7 +292,7 @@ static void network()
     runTasks(1);
     assert(item->alternate == emptyTask && child->alternate == emptyTask);
     assert(!calls.draws && !calls.opened && !calls.normal && !calls.advanced);
-    assert(calls.bindings == 4 && calls.longSteps == 2 && calls.bloodSteps == 2);
+    assert(calls.bindings == 4 && calls.solidSteps == 2 && calls.bloodSteps == 2);
     enemyShutdown = 1;
     runTasks(0);
     runTasks(0);

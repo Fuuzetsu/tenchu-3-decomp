@@ -108,16 +108,16 @@
         if (s.item->intensity != 0.0f) {
             switch (s.item->id) {
             case 4: case 5: case 6: case 7:
-                updateShortTrail(s.item);
+                updateCaptureTrail(s.item);
                 break;
             case 15: case 34: case 35:
                 if (s.item->children[0])
-                    updateShortTrail(s.item);
+                    updateCaptureTrail(s.item);
                 else
-                    updateAttachmentTrail(s.item);
+                    updateSolidTrail(s.item);
                 break;
             default:
-                updateAttachmentTrail(s.item);
+                updateSolidTrail(s.item);
             }
         } else
             s.item->trailFrame = 0;

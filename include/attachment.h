@@ -2,11 +2,24 @@
 
 #include "stage.h"
 
+struct AttachmentRibbon {
+    Vec4 tip[8], inner[8];
+    short subdivisions, history;
+};
+
+struct AttachmentBlood {
+    Vec4 position[20], velocity[20];
+    short tile[20];
+    float size[20];
+    unsigned short alpha[20];
+    short timer[20], phase[20];
+};
+
 struct EquipmentAttachment : ActorAttachment {
     float intensity;
     Vec4 trail[8][2];
-    unsigned char unknown398[0x104];
-    unsigned char work[0x370];
+    AttachmentRibbon ribbon;
+    AttachmentBlood blood;
     int area;
 };
 
@@ -24,10 +37,25 @@ void updateAttackSegment(ActorAttachment *item);
 void updateTwinSegment(EquipmentAttachment *item);
 extern Vec4 contactLight, trailContactColor, bodyContactColor;
 
-void updateAttachmentTrail(EquipmentAttachment *item);
-void drawAttachmentTrail(EquipmentAttachment *item);
-void updateShortTrail(EquipmentAttachment *item);
-void drawShortTrail(EquipmentAttachment *item);
+void updateSolidTrail(EquipmentAttachment *item);
+void drawSolidTrail(EquipmentAttachment *item);
+void updateCaptureTrail(EquipmentAttachment *item);
+void drawCaptureTrail(EquipmentAttachment *item);
 void updateAttachmentBlood(EquipmentAttachment *item);
 void drawAttachmentBlood(EquipmentAttachment *item);
 void createTuba(EquipmentAttachment *item);
+
+void drawSolidRibbon(AttachmentRibbon *ribbon, EquipmentAttachment *item);
+void drawCaptureRibbon(AttachmentRibbon *ribbon, EquipmentAttachment *item);
+void drawAttachmentDrops(AttachmentBlood *drops, int screen);
+
+struct TubaSparks : Task {
+    EquipmentAttachment *item;
+    Vec4 tail[50], head[50], velocity[50];
+    unsigned char tailAlpha[50], headAlpha[50];
+    short timer[50], life, phase[50];
+};
+
+void updateTuba(void *data);
+void drawTuba(void *data);
+void drawTubaLines(TubaSparks *sparks);

@@ -126,6 +126,7 @@ case "${1:-}" in
         src/stage/{effect_surface,ofuda_draw,ofuda_fall,ofuda_smoke}.cpp src/math/rotation.cpp \
         tools/tests/joint_flames.cpp src/stage/{burning,joint_flames,joint_flame_draw,recorded_ids}.cpp \
         tools/tests/puppet.cpp src/stage/{puppet,puppet_draw,puppet_manager}.cpp \
+        tools/tests/ribbons.cpp src/math/spline.cpp src/stage/{attachment_ribbon,ribbon_draw,attachment_blood,attachment_sparks}.cpp \
         tools/tests/skill_effects.cpp src/stage/{prop_draw,skill_cast,skill_draw,skill_dust,skill_glyphs,skill_motion}.cpp \
         tools/tests/wrath.cpp src/stage/{wrath,wrath_arcs,wrath_draw,wrath_lightning,wrath_motion,wrath_smoke,wrath_sprites}.cpp \
         tools/tests/blood.cpp src/stage/{bleed,bleed_draw,bleed_motion,death,death_draw}.cpp \

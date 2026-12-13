@@ -1398,3 +1398,9 @@ The totals are 2,817 reviewed and 51 generated functions.
 All ten equipment codes now reach recovered action 84 handlers. The
 two bow paths, delayed restoration, health costs and Puppet tasks add
 16 functions. There are 2,833 reviewed and 51 generated functions.
+
+## Equipment ribbons and droplets
+
+Fourteen functions match for the spline evaluator, solid and capture
+strips, droplets and eTuba sparks. The total is 2,847 reviewed and
+51 generated functions.

@@ -29,7 +29,7 @@ ActorAttachment *createAttachment(int id, int mode, ModelLighting *model, Actor 
     zeroVector(&current->lighting.rotation);
     enemyShutdown = 0;
     if (!SHORT_ATTACHMENT) {
-        memset(((EquipmentAttachment *)current)->work, 0, sizeof(((EquipmentAttachment *)current)->work));
+        memset(&((EquipmentAttachment *)current)->blood, 0, sizeof(AttachmentBlood));
         ((EquipmentAttachment *)current)->area = 0;
     }
     switch (id) {
