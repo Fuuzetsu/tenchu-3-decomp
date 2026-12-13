@@ -7264,3 +7264,18 @@ the position, rotates it in the camera plane and projects the
 corners into screen coordinates at a fixed depth. The native
 fixture checks both blends, color, projection, particle recycling,
 wind, stage exit and the draw-only scheduler pass.
+
+## Multiplayer menu smoke
+
+A separate task animates 100 wisps and draws the active
+slots in the first half of the array. The position is measured in a
+640 by 448 image. Wisps can drift up to 50 pixels outside the
+picture. The upper limits of 690 and 498 are exclusive. The
+initial fade-in duration sets the peak alpha, followed by a
+one-unit decay. Drawing divides alpha by three.
+
+The native tests check all 100 initializations, both tints, tile
+coordinates, depth, the draw-only pass and the asymmetric edge
+checks. A stop request is consumed on the next normal update.
+The multiplayer tests now run the real smoke task during setup,
+cancellation and the stage transition.

@@ -73,7 +73,6 @@ int TextureCache::loadGroup(const char *name, int mode)
 }
 int playMusic(unsigned short track) { assert(track == 10); return musicReady; }
 void finishFade(FadeMode mode) { assert(mode == ToBlack || mode == FromBlack); }
-MenuSmoke *startMenuSmoke(int depth) { assert(depth == 0xff200); return 0; }
 void prepareSprite(SpritePacket *, int corners) { assert(corners == 2); }
 void uploadResultPage(void *, int mode) { assert(mode == 0); }
 PacketCursor *resetPacketBlend(PacketCursor *p) { return p; }
@@ -88,7 +87,59 @@ PacketCursor *submitSprite(PacketCursor *p, const SpritePacket *sprite)
     return p;
 }
 
-static int previews, confirmations, releases, smokeStops, effects;
+static int wisps;
+static unsigned lastSmoke;
+static bool drawingSmoke;
+PacketCursor *packetStatePair(PacketCursor *p, unsigned first, unsigned second)
+{
+    assert(first == 1 && second == drawingSmoke);
+    drawingSmoke = !second;
+    return p;
+}
+PacketCursor *submitTexturedQuad(PacketCursor *p, const TexturedPacket *packet)
+{
+    assert(drawingSmoke && texture == 6 && lastPacketBlend == 72);
+    assert(packet->flags == (EnableBlend | FixedUV));
+    for (int i = 0; i < 4; ++i) {
+        assert(packet->position[i].z == 0xff200);
+        assert(packet->uv[i].u == (i & 1 ? 95 : 64) * 16 + 8);
+        assert(packet->uv[i].v == (i < 2 ? 32 : 63) * 16 + 8);
+    }
+    ++wisps;
+    lastSmoke = packet->color[0].rgba;
+    return p;
+}
+
+static void checkSmoke()
+{
+    MenuSmoke *smoke = startMenuSmoke(0xff200);
+    randomCalls = wisps = 0;
+    runTasks(0);
+    assert(randomCalls == 700 && wisps == 50 && lastSmoke == 0x3e6478 && !drawingSmoke);
+    assert(smoke->active[99] && smoke->x[0] == 320 && smoke->y[0] == 274 && smoke->size[0] == 200);
+    smoke->dark = 1;
+    smoke->x[0] = -50;
+    smoke->x[1] = 690;
+    smoke->y[2] = 499;
+    smoke->y[3] = -50;
+    for (int i = 0; i < 3; ++i)
+        runTasks(0);
+    assert(wisps == 50 + 47 + 50 + 50 && lastSmoke == 0x010c0c0d);
+    assert(smoke->alpha[0] == 3 && smoke->alpha[1] == 1 && smoke->alpha[2] == 1 && smoke->alpha[3] == 1);
+    runTasks(1);
+    assert(!drawingSmoke && smoke->alpha[0] == 3);
+    for (int i = 3; i < 60; ++i)
+        runTasks(0);
+    assert(smoke->active[0] && !smoke->alpha[0]);
+    runTasks(0);
+    assert(!smoke->active[0]);
+    stopMenuSmoke(smoke);
+    runTasks(0);
+    runTasks(0);
+    assert(taskCount == 2);
+}
+
+static int previews, confirmations, releases, effects;
 static bool allowFade, fadeDone;
 static int fadeFrames;
 static FadeMode fade;
@@ -132,7 +183,6 @@ void TextureCache::releaseGroup(const char *name)
     assert(releases < 3 && !strcmp(name, names[releases]));
     ++releases;
 }
-void stopMenuSmoke(MenuSmoke *) { ++smokeStops; }
 int musicState() { return MusicPlaying; }
 int fadeMusic(unsigned short rate) { assert(rate == 550); return allowFade; }
 int playChannelEffect(unsigned short id, unsigned char channel, unsigned short left, unsigned short right)
@@ -160,7 +210,7 @@ static void checkSetup(unsigned mode)
     assert(camera.eye.w == 1 && camera.target.w == 1 && camera.eye.z < camera.target.z);
     musicReady = true;
     runTasks(0);
-    assert(loads == 3 && draws == 1 && texture == 80 && !gameFlags);
+    assert(loads == 3 && draws == 1 && texture == 6 && menu->smoke->depth == 0xff200 && !gameFlags);
     assert(!menu->phase && menu->update == (mode ? selectVersusRoster : selectCoopRoster));
 
     FallingPanel *panel = (FallingPanel *)createTask(dropRosterPanel, 24000, sizeof(FallingPanel), "Panel");
@@ -186,6 +236,7 @@ static void checkSetup(unsigned mode)
     result = 2;
     destroyTask(stageWind);
     stageWind = 0;
+    stopMenuSmoke(menu->smoke);
     destroyTask(menu);
     runTasks(0);
     runTasks(0);
@@ -197,7 +248,7 @@ static MultiplayerMenu *openStages(int versus, int online, int host)
 {
     sessionConnected = onlineEnabled = online;
     sessionHost = host;
-    result = previews = confirmations = releases = smokeStops = effects = 0;
+    result = previews = confirmations = releases = effects = 0;
     sessionExit = inputCodes = queuedSignals = 0;
     remoteSignals = online ? 56 : 0;
     sessionFrame = 5;
@@ -211,6 +262,7 @@ static MultiplayerMenu *openStages(int versus, int online, int host)
         sessionStageRanks[i] = i == 2 || i == 4 ? -1 : 0;
     }
     MultiplayerMenu *menu = openMultiplayerMenu(&result);
+    menu->smoke = startMenuSmoke(0xff200);
     menu->versus = versus;
     menu->update = selectMultiplayerStage;
     checkBothPads = 1;
@@ -238,11 +290,12 @@ static void finishStages(MultiplayerMenu *menu, int stage, int time)
         runTasks(0);
     assert(menu->phase == 103 && fade == ToBlack && fadeFrames == 20);
     runTasks(0);
-    assert(!result && currentStage == -1 && !releases && !smokeStops);
+    assert(!result && currentStage == -1 && !releases && !menu->smoke->stop);
     fadeDone = true;
     runTasks(0);
-    assert(result == 1 && releases == 3 && smokeStops == 1 && !checkBothPads);
+    assert(result == 1 && releases == 3 && menu->smoke->stop == 1 && !checkBothPads);
     assert(currentStage == stage && versusTimeChoice == time && (gameFlags & 0x4000000));
+    runTasks(0);
     runTasks(0);
     assert(taskCount == 2);
 }
@@ -286,6 +339,7 @@ static void checkStages()
         for (int i = 0; i < 8; ++i)
             runTasks(0);
         assert(!result && !menu->phase && menu->update == (versus ? selectVersusRoster : selectCoopRoster));
+        stopMenuSmoke(menu->smoke);
         destroyTask(menu);
         runTasks(0);
     }
@@ -328,6 +382,7 @@ static void checkSessionStages()
     sessionExit = 1;
     runTasks(0);
     assert(menu->update == selectCoopRoster && !menu->phase);
+    stopMenuSmoke(menu->smoke);
     destroyTask(menu);
     runTasks(0);
 }
@@ -339,7 +394,7 @@ static MultiplayerMenu *openRoster(bool versus, unsigned mask, int online, int h
     playerPort[1] = 1;
     playerFramesReady = sessionExit = remoteSignals = queuedSignals = pendingActions = 0;
     menuButtons[0] = menuButtons[1] = pressedButtons[0] = pressedButtons[1] = 0;
-    releases = smokeStops = loads = effects = finalChoices = 0;
+    releases = loads = effects = finalChoices = 0;
     sessionFrame = 1;
     progress.unlocks = online ? 0 : mask;
     progress.flags[1] = 1;
@@ -383,7 +438,7 @@ static void cancelRoster(MultiplayerMenu *menu)
     assert(menu->phase == 201 && fade == ToBlack && fadeFrames == 20);
     fadeDone = true;
     runTasks(0);
-    assert(!stageWind && result == 2 && releases == 3 && smokeStops == 1);
+    assert(!stageWind && result == 2 && releases == 3 && menu->smoke->stop == 1);
     runTasks(0);
     runTasks(0);
     assert(taskCount == 2);
@@ -397,7 +452,7 @@ static void finishRoster(MultiplayerMenu *menu, int first, int second)
     menuButtons[0] = menuButtons[1] = pressedButtons[0] = pressedButtons[1] = 0;
     runTasks(0);
     assert(menu->phase == 101 && menu->timer == 19);
-    assert(taskCount == 7 + (menu->versus ? 20 : 3));
+    assert(taskCount == 8 + (menu->versus ? 20 : 3));
     int ticks = 0;
     while (menu->update != selectMultiplayerStage) {
         assert(++ticks < 150);
@@ -405,8 +460,9 @@ static void finishRoster(MultiplayerMenu *menu, int first, int second)
     }
     assert(!menu->flames[0] && !menu->flames[1] && !menu->phase);
     assert(missionStats[0].character == first && missionStats[1].character == second);
-    assert(!result && !releases && !smokeStops);
+    assert(!result && !releases && !menu->smoke->stop);
     result = 1;
+    stopMenuSmoke(menu->smoke);
     destroyTask(menu);
     destroyTask(stageWind);
     stageWind = 0;
@@ -535,6 +591,7 @@ int main()
                       resourceEntries, ResourceSlots);
     initTasks();
     initView();
+    checkSmoke();
     checkFlame();
     for (int mask = 0; mask < 8; ++mask) {
         setMenuRepeatBlock(mask & 1);

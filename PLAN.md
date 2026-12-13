@@ -2105,3 +2105,9 @@ Four functions match across 3,273 code bytes. Both menu paths
 run with the recovered portrait and wind updates in the native
 fixture. Sanitizer checks pass. The survey has 4,141 reviewed
 functions, 57 generated matches and 1,818 unclassified entries.
+
+## Multiplayer menu smoke
+
+Five functions match across 1,947 bytes. Native tests pass under
+both sanitizers. The survey has 4,146 reviewed functions, 57
+generated matches and 1,813 unclassified entries.

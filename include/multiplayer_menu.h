@@ -1,9 +1,9 @@
 #pragma once
 
 #include "dialog.h"
+#include "menu_smoke.h"
 #include "title.h"
 
-struct MenuSmoke;
 struct PortraitFlame;
 struct MultiplayerArt {
     void *pages[33];
@@ -58,8 +58,6 @@ extern SpriteLayout stageDescriptions[6];
 extern signed char slideDirection[20];
 extern short multiplayerStages[2][6];
 
-MenuSmoke *startMenuSmoke(int depth);
-void stopMenuSmoke(MenuSmoke *smoke);
 MultiplayerMenu *openMultiplayerMenu(unsigned *result);
 void loadMultiplayerMenu(void *data);
 void selectVersusRoster(void *data);
