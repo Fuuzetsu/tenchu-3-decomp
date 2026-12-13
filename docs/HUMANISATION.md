@@ -5659,3 +5659,23 @@ expression multiplies the span number by the local vertex index.
 Host tests cover the stage exceptions, drops and wind, the 41
 initial draws per view, split and online capture coordinates,
 84-vertex strips, slot limits and task removal.
+
+## KimTo and Tornado
+
+Replay 87 stores the actor in the option byte and the allocated
+timer index in the first word. Replay 88 releases that index.
+A remote expiry sets the shared stop flag and finishes the current
+update. Four Tornado children read the flag and exit before their
+parent is unlinked. The extra decrement at the end of their
+update is normally unreachable with the flag set. The failed
+parent allocation still writes 255 through the null result.
+
+Each child draws twelve strips of 44 vertices from two edges of
+a rising spiral. These use the current projected UV. The two
+joint strips use six samples per edge and reuse the preceding
+UV, giving 60 vertices each. The ground ring waits 30 updates,
+captures the model position once, then grows and fades in place.
+The second dust view passes packet selector 2. Tests exercise
+both screens, the 70 initial draws per view, radius and alpha,
+host ID allocation and exhaustion, explicit stop, client timeout
+and shutdown.

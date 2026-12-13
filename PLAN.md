@@ -1610,3 +1610,9 @@ The totals are 3,321 reviewed and 51 generated functions.
 
 Twenty-three functions and the two-slot aura registry match.
 The totals are 3,344 reviewed and 51 generated functions.
+
+## KimTo and Tornado
+
+Seventeen functions match, including the start and stop events
+and all four visual layers. The totals are 3,361 reviewed and
+51 generated functions.

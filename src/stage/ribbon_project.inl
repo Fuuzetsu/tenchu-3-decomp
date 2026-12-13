@@ -21,6 +21,10 @@
                 }
                 point.x = captureWidth / 4.0f * point.x + captureWidth / 4.0f + RIBBON_HALF * (captureWidth / 2.0f);
                 point.y = -(captureHeight / 2.0f) * point.y + captureHeight / 2.0f;
+#ifdef CURRENT_SAMPLE
+                s.vertex.u = point.x * 2.0f / s.divisor;
+                s.vertex.v = FLOAT_COMPONENT(point.y);
+#else
                 // Each edge samples the preceding vertex's screen position.
                 if (segment == 0 && s.index < 2) {
                     s.vertex.u = point.x * 2.0f / s.divisor;
@@ -33,3 +37,4 @@
                     lastU[s.index % 2] = point.x * 2.0f / s.divisor;
                     lastV[s.index % 2] = FLOAT_COMPONENT(point.y);
                 }
+#endif

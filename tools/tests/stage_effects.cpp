@@ -60,9 +60,10 @@ void setBillboard(const Vec4 *position, const TexturedPoint *v)
 PacketCursor *packetCursor;
 PacketCursor *resetPacketBlend(PacketCursor *p) { return p; }
 unsigned splitPacketCalls;
+bool kimDustPass;
 PacketCursor *passPacket(PacketCursor *p, unsigned n)
 {
-    assert(n <= 1);
+    assert(kimDustPass ? n == 2 : n <= 1);
     splitPacketCalls += n;
     return p;
 }
