@@ -22,3 +22,8 @@ void drawDigit(SpritePacket *sprite, int x, int y, short width, short height, in
 void recordMissionTime(int player);
 int missionScore(int player);
 void drawMenuDigit(SpritePacket *sprite, int x, int y, int digit);
+
+struct ResultTask;
+ResultTask *openResults(unsigned *choice, int mode);
+void updateResults(void *data);
+void updateStage28Results(void *data);

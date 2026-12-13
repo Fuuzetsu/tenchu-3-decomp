@@ -1889,3 +1889,10 @@ Nine more functions add 4,130 matching code and jump table bytes.
 The credits test runs the complete scroll and the skip path under
 both sanitizers. The survey has 3,998 reviewed functions and 1,961
 unclassified entries.
+
+## Single-player result choices and progression
+
+The result task constructor and process add 2,267 code and table bytes.
+The survey now has 4,000 reviewed functions, 57 compiler-generated
+matches and 1,959 unclassified entries. The two screen callbacks
+are still separate targets.

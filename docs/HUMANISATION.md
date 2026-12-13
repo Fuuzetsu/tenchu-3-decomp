@@ -6658,3 +6658,20 @@ The host test checks every stage and player layout combination, all
 17 texture slots, both fade durations, a local replay, an interrupted
 online session and the save prompt. Audio, rendering and menu services
 are simulated.
+
+## Single-player result choices and progression
+
+Stage 26 returns straight to the mission list. Other stages open
+the results task after the music transition. Stage 28 uses its own
+callback and forces the title path regardless of the menu selection.
+For other stages the process remembers whether to advance, retry at
+the item screen or return to the title. It waits for the optional
+save prompt before continuing.
+
+Campaign progression uses a twelve-mission limit, reduced to eight
+for Tesshu. Stage 17 always ends the sequence. Moving forward picks
+the highest unlocked enemy layout at or below the current one. When
+all three ranks are negative it opens the first layout by writing
+rank zero. The fixture uses the recovered stage order and supplies
+menu choices. It checks the tutorial route, next mission, locked
+layouts, save wait, retry and final mission.

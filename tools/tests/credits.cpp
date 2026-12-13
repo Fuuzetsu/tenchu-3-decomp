@@ -1,3 +1,5 @@
+#include "../../src/results/result_task.h"
+#include "enemy_data.h"
 #include "audio.h"
 #include "character.h"
 #include "credits.h"
@@ -30,9 +32,19 @@ TextureCache textureCache;
 PacketCursor *packetCursor;
 Task *activeSaveTask;
 SaveData gameSave;
+GameProgress progress;
+short enemyLayout, missionNumber;
+int titleReturn;
+static int titles;
+static ResultTask results;
 
 Task *createTask(TaskCallback callback, short priority, unsigned bytes, const char *name)
 {
+    if (!std::strcmp(name, "rslt ")) {
+        assert(priority == 30000 && bytes == sizeof(results));
+        results.update = callback;
+        return &results;
+    }
     assert(!std::strcmp(name, "Staff") && callback == updateCredits);
     assert(priority == 32690 && bytes == sizeof(Credits));
     staff = {};
@@ -46,9 +58,10 @@ void releaseMissionScene(int stage) { assert(stage == currentStage); }
 void releaseScene(int index) { assert(index == 1); ++released; }
 void changeMissionProcess(void *p, TaskCallback next) { ((Mission *)p)->update = next; }
 void updateSessionMenu(void *) {}
-void showResults(void *) {}
+void updateResults(void *) {}
+void updateStage28Results(void *) {}
 void loadMission(void *) {}
-void returnToTitle(void *) {}
+void returnToTitle(void *) { ++titles; }
 void selectCoopCharacters(void *) {}
 void beginSave(signed char confirm) { assert(confirm); activeSaveTask = &flow; }
 void resetEffects() {}
@@ -112,6 +125,78 @@ void startFade(int frames, FadeMode mode)
 int fadeComplete() { return 1; }
 void setFog(float, float, int, int, int, int, float) {}
 
+void showMissionPreview(void *) {}
+void selectMission(void *) {}
+void selectMissionItems(void *) {}
+void loadPlayerSounds(int, int) {}
+int playerSoundsReady() { return 1; }
+int loadMusic(unsigned short track) { assert(track == 4); return 1; }
+void finishFade(FadeMode mode) { assert(mode == FromBlack); }
+
+static void chooseResult(int stage, unsigned choice)
+{
+    currentStage = stage;
+    flow = {};
+    music = MusicIdle;
+    showResults(&flow);
+    showResults(&flow);
+    showResults(&flow);
+    assert(flow.phase == 500 && results.choice == &flow.menuChoice);
+    assert(results.update == (stage == 28 ? updateStage28Results : updateResults));
+    *results.choice = choice;
+    showResults(&flow);
+    showResults(&flow);
+}
+
+static void checkResults()
+{
+    titles = 0;
+    flow = {};
+    currentStage = 26;
+    stageLayout = Rikimaru;
+    missionNumber = 0;
+    showResults(&flow);
+    assert(currentStage == 3 && flow.update == selectMission && gameMode == MissionScreen);
+    gameSave.settings[1] = 0;
+    enemyLayout = 2;
+    progress = {};
+    progress.missions[0][1].rank[2] = -1;
+    chooseResult(3, 1);
+    showResults(&flow);
+    showResults(&flow);
+    assert(flow.update == showMissionPreview && missionNumber == 1);
+    assert(currentStage == 2 && enemyLayout == 1);
+
+    enemyLayout = 2;
+    for (signed char &rank : progress.missions[0][2].rank)
+        rank = -1;
+    chooseResult(2, 1);
+    showResults(&flow);
+    showResults(&flow);
+    assert(currentStage == 4 && !enemyLayout && !progress.missions[0][2].rank[0]);
+    gameSave.settings[1] = 1;
+    chooseResult(4, 2);
+    assert(activeSaveTask && flow.phase == 503);
+    activeSaveTask = nullptr;
+    showResults(&flow);
+    showResults(&flow);
+    showResults(&flow);
+    assert(flow.update == selectMissionItems && gameMode == ItemScreen);
+
+    chooseResult(28, 1);
+    assert(flow.phase == 600 && !activeSaveTask);
+    showResults(&flow);
+    showResults(&flow);
+    assert(titleReturn && titles == 1);
+    stageLayout = Tesshu;
+    missionNumber = 7;
+    gameSave.settings[1] = 0;
+    chooseResult(0, 1);
+    showResults(&flow);
+    showResults(&flow);
+    showResults(&flow);
+    assert(titles == 2);
+}
 static void tickStaff()
 {
     advanceTimers(0, 0, 0);
@@ -206,4 +291,5 @@ int main()
     assert(saveAfterMission(&flow) && gameMode == 14 && !missionSaveFinished(&flow));
     activeSaveTask = nullptr;
     assert(missionSaveFinished(&flow) && gameMode == 2);
+    checkResults();
 }
