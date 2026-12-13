@@ -5407,3 +5407,16 @@ overshoot one and settle just above zero.
 The scheduler tests follow both sphere variants, a full pulse cycle,
 the wind task's cut transition, all 300 discharge frames, and the
 first, peak and residual eye flare opacities.
+
+## Electrical damage and cutscene arcs
+
+SPdmg drives three arcs with ten points each. Its second parameter
+scales radius, line width and light size. The first joint sample
+comes from joint 20. Each arc chooses a new joint after sampling
+the current one, so the displacement starts on the following tick.
+The renderer takes the centroid of the nine segment starts and
+queues a separate light at all ten points.
+
+The host test follows the 57 commands per view, joint change, life
+and repeat timers. It checks recorded effect 11, breath-hit color,
+and the two cutscene wrappers ending their children on a cut change.

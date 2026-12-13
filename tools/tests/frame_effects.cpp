@@ -319,6 +319,7 @@ static void footprints()
 }
 
 void checkJointFlames();
+void checkSpecialDamage();
 void checkWireEffects();
 void checkArrowFire();
 void checkKaguraWolf();
@@ -345,6 +346,7 @@ void checkFrameEffects()
     footprints();
     online = host = 1;
     checkJointFlames();
+    checkSpecialDamage();
     checkWireEffects();
     checkArrowFire();
     checkKaguraWolf();

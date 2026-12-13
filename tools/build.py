@@ -34,6 +34,7 @@ UNIT_FLAGS = {
     "stage/karyu.cpp": ["/GS"],
     "stage/recorded_effects.cpp": ["/GS"],
     "stage/stage26_flare.cpp": ["/GS"],
+    "stage/special_damage.cpp": ["/GS"],
     "stage/puppet.cpp": ["/GS"],
     "stage/send_input.cpp": ["/GS"],
     "stage/send_menu.cpp": ["/GS"],

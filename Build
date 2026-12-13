@@ -157,6 +157,7 @@ case "${1:-}" in
         tools/tests/frame_effects.cpp src/stage/{actor_voice,actors,model_sounds,frame_effects,frame_steps,material_effect,snow,snow_draw,snow_motion,surfaces}.cpp src/model/break_apart.cpp \
         src/stage/{effect_surface,ofuda_draw,ofuda_fall,ofuda_smoke}.cpp src/math/rotation.cpp \
         tools/tests/joint_flames.cpp src/stage/{burning,joint_flames,joint_flame_draw,recorded_ids}.cpp \
+        tools/tests/special_damage.cpp src/stage/{damage_variants,special_damage,special_damage_draw}.cpp \
         tools/tests/wire.cpp src/stage/{wire_effect,wire_draw}.cpp \
         tools/tests/arrow_fire.cpp src/stage/{arrow_fire,arrow_fire_particles}.cpp \
         tools/tests/kagura_wolf.cpp src/stage/{kagura_draw,kagura_mist,kagura_wolf}.cpp \

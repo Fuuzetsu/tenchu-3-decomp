@@ -85,9 +85,9 @@ Task *createGuardCancel(ActorAttachment *a, ModelLighting *m, short joint, int o
     assert(!a && m == model && joint == -256 && !option);
     return observe(10);
 }
-Task *createSpecialDamage(ModelLighting *m, short joint, short duration)
+Task *createSpecialDamage(ModelLighting *m, short scale, short duration)
 {
-    assert(m == model && joint == -256 && duration == -514);
+    assert(m == model && scale == -256 && duration == -514);
     return observe(12);
 }
 

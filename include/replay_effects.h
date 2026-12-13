@@ -10,7 +10,7 @@ void createItemLight(Vec4 *position);
 Task *createCharge(int player);
 Task *createGEffect(int count, Vec4 *position, Vec4 *color, Vec4 *second);
 Task *createGuardCancel(ActorAttachment *attachment, ModelLighting *model, short joint, int option);
-Task *createSpecialDamage(ModelLighting *model, short joint, short duration);
+Task *createSpecialDamage(ModelLighting *model, short scale, short duration);
 
 void createExplosion(Vec4 *position);
 Task *createFuse(ModelLighting *owner, Vec4 *position);
