@@ -6,7 +6,13 @@ float healthBeforeChange[2], healthAfterChange[2];
 static PowerAura redAura, goldAura;
 static int blueBursts, violetBursts;
 
-int setActorAppearance(ModelLighting *, int) { assert(false); return 0; }
+static int appearanceId;
+int setActorAppearance(ModelLighting *model, int id)
+{
+    assert(model == &actor.lighting);
+    appearanceId = id;
+    return 1;
+}
 
 Task *createSinm(Vec4 *position)
 {

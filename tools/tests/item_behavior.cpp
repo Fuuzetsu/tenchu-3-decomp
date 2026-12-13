@@ -1,5 +1,6 @@
 // Shared with the item scheduler fixture. The geometric solver is
 // exercised independently by item_motion.cpp.
+static int scrollShakes;
 static int motionResult, motions, fuses, smoke, blasts, shakes, gusts, noises;
 static float motionRadius;
 static Vec4 motionStart, motionStep, explosionPoint;
@@ -32,6 +33,10 @@ void createGust(const Vec4 *, float strength, float radius, float step)
 }
 void shakeCamera(int player, int index, int type, const Vec4 *)
 {
+    if (player == -1 && index == 1 && !type) {
+        ++scrollShakes;
+        return;
+    }
     assert(player == -1 && index == 2 && !type);
     ++shakes;
 }

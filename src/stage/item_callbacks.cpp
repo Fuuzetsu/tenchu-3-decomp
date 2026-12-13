@@ -20,9 +20,9 @@ void dispatchItemAction(Actor *actor)
     actions[12] = usePoisonedRice;
     actions[13] = useColoredRice;
     actions[14] = useStrengthPotion;
-    actions[15] = useScroll15;
+    actions[15] = useKaryuScroll;
     actions[16] = 0;
-    actions[17] = useScroll17;
+    actions[17] = useCamouflageScroll;
     actions[18] = useFireArrow;
     actions[19] = 0;
     actions[20] = useDisguise;

@@ -230,6 +230,7 @@
 000b11c0 000b2fa0 reviewed Aimed throws, spread shots, darts and fire arrows
 000b32a0 000b3db0 reviewed Inventory dispatch and throws from cover
 000b4060 000b50b0 reviewed Consumables, placed items and health notices
+000b5220 000b5700 reviewed Disguises, Karyu and camouflage scrolls
 000b5960 000b5d50 reviewed Inventory dispatch and throws from cover
 000b5e00 000b5e00 reviewed Item placement, collection and contact rules
 000b5f60 000b5f60 reviewed Actor aim, hook casts and grapple movement
@@ -262,6 +263,7 @@
 000cd4f0 000cd4f0 reviewed Camera playback
 000cd540 000cd540 reviewed Stage rain and weather regions
 000d2820 000d2820 reviewed Matrices and projection
+000d7ff0 000d8220 reviewed Disguises, Karyu and camouflage scrolls
 000d82b0 000d8e60 reviewed Burning manager and joint flames
 000dd590 000dd590 reviewed SINM bursts, power auras and change clouds
 000de6e0 000deb50 reviewed Ground dust, sparks and recorded effects
@@ -550,6 +552,7 @@
 0021dc70 0021dc70 reviewed Mission alignment boxes and garden areas
 0021dd30 0021ddf0 reviewed Mission events, scene files and captions
 0021de40 0021de40 reviewed Area geometry loading and transitions
+0021de90 0021de90 reviewed Disguises, Karyu and camouflage scrolls
 0021deb0 0021deb0 reviewed Early mission rooms and pursuing enemies
 0021e640 0021e640 reviewed Lighting geometry
 0021eb00 0021eb00 reviewed Sliding doors and keys

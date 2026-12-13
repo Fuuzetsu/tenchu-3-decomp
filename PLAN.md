@@ -1359,3 +1359,10 @@ aimed items and the remaining action 90 callbacks.
 checks 1,227,701 code/table bytes, 246,902 data bytes, 23,385,999 BSS
 bytes and 632 bytes of exception code and metadata. Four distinct
 callbacks remain to link the full item dispatch table in host tests.
+
+## Disguises, Karyu and camouflage scrolls
+
+2,787 reviewed functions and 51 generated entries match. The build
+checks 1,230,223 code/table bytes, 247,689 data bytes, 23,385,999 BSS
+bytes and 632 bytes of exception code and metadata. Follow the revival
+item through its placement search and return to the player scheduler.

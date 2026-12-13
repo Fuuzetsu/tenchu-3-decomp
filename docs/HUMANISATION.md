@@ -4707,3 +4707,25 @@ phase 13. Tests exercise both refresh rates, release and cancellation,
 the three model timings, a separate dart, the two arrow rays, both
 spread groups and the gun sequence. The fixture supplies the effect
 allocator and joint positions and observes frame event requests.
+
+## Disguises, Karyu and camouflage scrolls
+
+Items 20 and 29 share the disguise handler. The animation's model ID
+chooses a sound sequence, while the actor's original appearance chooses
+one of three tables. Each table has four candidates per stage for 31
+stages. Stage 2 splits the default table in half according to whether
+the event index is 2. The disguise lasts 20 seconds. At zero the actor
+timer starts a change effect, then restores the original appearance on
+the next update. Item 17 sets the camouflage drawing flag for 15 seconds.
+Item 15 triggers Karyu and shakes the camera at frame 102 or 110.
+
+The T-FADE task immediately submits a full flash and returns a null
+handle. Its first update converts each duration above one frame from
+60 to 50 Hz when needed. The hold and fade phases fall through on their
+last frame. Integer alpha steps leave a small remainder until the task
+ends. Redraw preserves alpha and remaining time.
+
+The item fixture uses the real scheduler allocation, task callbacks,
+actor timers and contact creation, intercepting screen draws, camera
+shake and appearance changes. It checks all three animation profiles,
+the stage 2 branches, expiry, both timing modes and a zero-length flash.
