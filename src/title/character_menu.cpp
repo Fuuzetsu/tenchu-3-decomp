@@ -76,13 +76,13 @@ void updateCharacterMenu(void *data)
         break;
     case 2:
         if (--current->timer < 0) {
-            current->signals |= 1;
+            current->signals |= BeginEntrance;
             current->visible |= 0xc00;
             ++current->phase;
         }
         break;
     case 3:
-        if (!(current->signals & 2))
+        if (!(current->signals & EntranceComplete))
             break;
         ++current->phase;
         break;
@@ -96,7 +96,7 @@ void updateCharacterMenu(void *data)
             ++current->phase;
         break;
     case 6:
-        current->signals |= 4;
+        current->signals |= EnableSelection;
         current->visible = 0xffff;
         current->phase = 100;
         break;
@@ -137,7 +137,7 @@ void updateCharacterMenu(void *data)
         if (edge & confirmButton) {
             playChannelEffect(39, 2, 0x3fff, 0x3fff);
             startFade(4, FromWhite);
-            current->visible &= ~0x8000;
+            current->visible &= ~ShowShadow;
             current->result = 2;
             current->phase = 700;
         }
@@ -181,9 +181,9 @@ void updateCharacterMenu(void *data)
                 }
                 current->haze = startPortraitHaze(&origin, flameSize, nHaze);
                 startFade(2, FromWhite);
-                current->pose[0] = 2;
-                current->pose[1] = 3;
-                current->pose[2] = 3;
+                current->pose[0] = GainFocus;
+                current->pose[1] = LoseFocus;
+                current->pose[2] = LoseFocus;
                 break;
             case 1:
                 if (releaseLanguage == Japanese) {
@@ -214,9 +214,9 @@ void updateCharacterMenu(void *data)
                 }
                 current->haze = startPortraitHaze(&origin, flameSize, nHaze);
                 startFade(2, FromWhite);
-                current->pose[0] = 3;
-                current->pose[1] = 3;
-                current->pose[2] = 2;
+                current->pose[0] = LoseFocus;
+                current->pose[1] = LoseFocus;
+                current->pose[2] = GainFocus;
                 break;
             case 2:
                 if (releaseLanguage == Japanese) {
@@ -247,9 +247,9 @@ void updateCharacterMenu(void *data)
                 }
                 current->haze = startPortraitHaze(&origin, flameSize, nHaze);
                 startFade(2, FromWhite);
-                current->pose[0] = 3;
-                current->pose[1] = 2;
-                current->pose[2] = 3;
+                current->pose[0] = LoseFocus;
+                current->pose[1] = GainFocus;
+                current->pose[2] = LoseFocus;
                 break;
             }
         }
@@ -260,11 +260,11 @@ void updateCharacterMenu(void *data)
             break;
         character = selectionOrder[current->cursor];
         stageLayout = character;
-        current->pose[character] = 4;
+        current->pose[character] = ConfirmPose;
         ++current->phase;
         // Fall through.
     case 701:
-        if (!(current->signals & 8))
+        if (!(current->signals & ConfirmationComplete))
             break;
         current->timer = 10;
         ++current->phase;

@@ -121,7 +121,7 @@ void updateSelectionScenery(void *data)
         ++background->phase;
         // Fall through.
     case 3:
-        if (menu->signals & 4)
+        if (menu->signals & EnableSelection)
             ++background->phase;
         break;
     case 4:

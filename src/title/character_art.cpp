@@ -107,4 +107,6 @@ DATA_SECTION SpritePlacement leftBounds = {105, 325, 110, 81, 255};
 DATA_SECTION SpriteRegion rightName = {0, 162, 138, 72, 20};
 DATA_SECTION SpritePlacement rightBounds = {435, 328, 144, 75, 255};
 
+// Two adjacent reference points have no remaining direct callers.
+DATA_SECTION Vec4 selectionReference[2] = {{0, -212.2f, 4.7f, 1}, {0, -95.2f, 2.25f, 1}};
 DATA_SECTION Vec4 headingAnchor = {0, -205.2f, -4, 1};

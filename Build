@@ -228,12 +228,7 @@ case "${1:-}" in
         src/stage/{send_menu,session_packet,session_signals}.cpp src/system/{input_state,controller}.cpp src/save/progress.cpp \
         src/system/{block_pool,task,game_state,menu_input}.cpp -o .build/test-multiplayer_menu
     .build/test-multiplayer_menu
-    "${host[@]}" tools/tests/character_menu.cpp \
-        src/title/{character_menu,character_art,character_load,character_lights,character_labels}.cpp \
-        src/title/{character_scenery,character_wave,character_shadow}.cpp src/draw/effect_queue.cpp \
-        src/lighting/{stage,lights,presets}.cpp src/draw/sprite.cpp src/model/mark_motion.cpp \
-        src/math/{angles,copy,orientation,vector,projection,truncate}.cpp src/stage/wind.cpp src/save/progress.cpp \
-        src/system/{block_pool,task,game_state,input_state}.cpp -o .build/test-character_menu
+    bash tools/tests/character_menu.sh
     .build/test-character_menu
     "${host[@]}" tools/tests/mission_run.cpp \
         src/stage/{mission_failure,footprints,mission_end,mission_timer}.cpp src/save/progress.cpp src/system/game_state.cpp -o .build/test-mission_run

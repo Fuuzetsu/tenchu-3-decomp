@@ -7338,3 +7338,26 @@ choice and the confirmation sequence omit the shadow.
 The scheduler fixture checks model IDs, legacy offsets, placement,
 visibility, alternate redraw, the two outer quads and the missing
 center shadow. It also checks cleanup with populated wave buffers.
+
+## Character selection poses and confirmation
+
+Rikimaru and Ayame enter from opposite sides over twenty updates.
+Tesshu stays at the center. The requested pose changes when the
+cursor moves. A separate playing pose lets the focus transitions
+blend back into looping clips without retriggering the request.
+Confirmation starts two model channels and, for the two outer
+figures, delayed sound tasks. Rikimaru's attached model appears
+on frame 35 and Ayame's pair on frame 10. Tesshu sets the same
+flag on frame 20 but has no attached model.
+
+The Japanese release substitutes track 17 for track 12 on Tesshu's
+confirmation. Track numbers count the two header words. The first
+15 tracks are identical across all three archives. The additional
+track has 151 frames like track 12 but differs in its key data.
+
+The native fixture runs the menu and figure tasks with the game's
+external motion clock. Mesh loads, bone evaluation and graphics
+submission are simulated. The disc test also feeds each original
+bank to the fixture for all three final choices. It checks the
+selected offsets, reveal frames, sound counts, completion on the
+last frame and the delayed release of every scheduled task.

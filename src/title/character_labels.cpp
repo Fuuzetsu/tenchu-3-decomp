@@ -48,7 +48,7 @@ void drawSelectionLabels(void *data)
         break;
     }
     current->sprites[i].rgba = selectedColors[i];
-    if (owner->visible & 0x4000) {
+    if (owner->visible & ShowNames) {
         setProjection(&primaryView.viewProjection);
         projectPoint(&projected, &headingAnchor);
         current->sprites[0].corners[0].z = projected.z;

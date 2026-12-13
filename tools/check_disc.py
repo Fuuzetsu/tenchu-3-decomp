@@ -318,6 +318,8 @@ def character_selection(disc, harness):
     """Verify the three shipped SELCHR directories and their legacy motion banks."""
     tags = [b"K2Tx"] * 5 + [b"KMDv", b"TEXx", b"MTLt"]
     motions = entries = 0
+    shared = None
+    subprocess.run(["bash", "tools/tests/character_menu.sh"], check=True)
     for lang in range(3):
         path, length = unpack_from("<II", disc.image.read(0x4F32A8 + 8 * lang, 8))
         name = disc.image.read(path, 24).split(b"\0")[0].decode("ascii")
@@ -343,11 +345,21 @@ def character_selection(disc, harness):
             require(count == (16 if lang == 0 else 15), name)
             offsets = unpack_from(f"<{count}I", actual, 8)
             require(offsets[0] == 80, name)
+            tracks = []
             for start, end in zip(offsets, offsets[1:] + (len(actual),)):
                 marker, last, frames = unpack_from("<4sHH", actual, start)
                 require(marker == b"KMTv" and frames == last + 2, name)
                 require(end - start == 16 + 240 * ((frames + 1) // 2), name)
+                tracks.append(actual[start:end])
                 motions += 1
+            if lang == 0:
+                shared = tracks[:15]
+                require(tracks[15] != tracks[10], name)
+            else:
+                require(tracks == shared, name)
+            subprocess.run(
+                [".build/test-character_menu", str(lang)], input=actual, check=True
+            )
             # The fourth list substitutes a Japanese-only Tesshu confirmation.
             for actor in (0, 1, 3 if lang == 0 else 2):
                 table = unpack_from("<I", disc.image.read(0x4F3954 + 4 * actor, 4))[0]

@@ -11,6 +11,15 @@ struct SelectionScenery;
 struct SelectionWave;
 struct PortraitFlame;
 
+enum SelectionSignal {
+    BeginEntrance = 1,
+    EntranceComplete = 2,
+    EnableSelection = 4,
+    ConfirmationComplete = 8
+};
+
+enum SelectionVisibility { ShowNames = 0x4000, ShowShadow = 0x8000 };
+
 struct CharacterMenu : Task {
     short phase, timer;
     int result;
@@ -22,7 +31,9 @@ struct CharacterMenu : Task {
     unsigned signals, visible, color;
     unsigned char *motion;
     unsigned long background;
-    unsigned char *textures, *equipment, *unknown54;
+    unsigned char *textures;
+    unsigned long equipment;
+    unsigned char *unknown54;
     CharacterFigure *figures[3];
     Wind *wind;
     PortraitFlame *flame, *haze;
@@ -131,3 +142,49 @@ struct SelectionShadow : Task {
 
 void drawSelectionShadow(void *data);
 void initSelectionShadow(SelectionShadow *task, int side);
+
+enum SelectionPose { RestPose, FocusPose, GainFocus, LoseFocus, ConfirmPose };
+
+struct SelectionMotion {
+    int track;
+    signed char loop, next, blend, unused;
+};
+
+struct CharacterFigure : Task {
+    int phase, character;
+    CharacterMenu *menu;
+    unsigned char unknown2c[16];
+    int modelId;
+    unsigned char unknown40[0xa0];
+    ModelLighting model;
+    int unknown278;
+    unsigned char *motion;
+    int unknown280, blendFrames;
+    unsigned flags;
+    int unknown28c;
+    float unknown290, unknown294;
+    int unknown298, unknown29c, unknown2a0, unknown2a4;
+    SelectionMotion *poses;
+    int requested, playing, showEquipment;
+    float step;
+};
+
+struct SelectionEquipment : Task {
+    int phase, preset;
+    CharacterMenu *menu;
+    CharacterFigure *figure;
+    int joint;
+    ModelLighting *parent;
+    ModelLighting model;
+};
+
+extern short selectionModels[3], selectionEquipment[3];
+extern SelectionMotion *selectionMotions[4];
+
+void loadCharacterFigure(void *data);
+void updateCharacterFigure(void *data);
+void redrawCharacterFigure(void *data);
+void releaseCharacterFigure(void *data);
+SelectionEquipment *startSelectionEquipment(CharacterMenu *menu, CharacterFigure *figure, int side);
+void updateSelectionEquipment(void *data);
+void releaseSelectionEquipment(void *data);

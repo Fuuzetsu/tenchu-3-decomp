@@ -79,7 +79,7 @@ void drawSelectionShadow(void *data)
         sprite->rgba = 0xd0766b67;
     }
 
-    if (menu->visible & 0x8000) {
+    if (menu->visible & ShowShadow) {
         SpritePacket *selected;
         switch (menu->cursor) {
         default:

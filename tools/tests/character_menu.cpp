@@ -1,6 +1,9 @@
 #include "effect_render.h"
 #include "model_motion.h"
 #include <initializer_list>
+#include <cstdio>
+#include <cstdlib>
+#include "test_view.h"
 #include "audio.h"
 #include "block_pool.h"
 #include "character.h"
@@ -37,6 +40,64 @@ static int scenery, figures;
 static bool musicReady, allowFade;
 static unsigned char *ready;
 static SpritePacket labels[7];
+
+static Model actors[10];
+ModelResource modelResources[ModelResourceCount];
+unsigned displayFlags;
+static int joints, submissions, releasedFigures, blends, gestures, actions, gear;
+static unsigned char *discBank;
+ApiQuaternion::ApiQuaternion() {}
+Model::Model() { std::memset(this, 0, sizeof(*this)); }
+Model::~Model() {}
+
+// Exercise the external motion clock without meshes or a graphics device.
+void Model::evaluateExternalBone(int) { assert(false); }
+int updateModelPose(ModelLighting *model)
+{
+    auto *actor = model->instance;
+    assert(actor && actor->externalBank && !actor->boneCount);
+    model->lastFrame = actor->motionLength() - 1;
+    actor->advanceExternalMotion();
+    return !actor->blending;
+}
+int loadActorModel(ModelLighting *model, int id, int option)
+{
+    assert(!option && (id == 2 || id == 6 || id == 9));
+    ++figures;
+    model->modelId = id;
+    model->instance = &actors[id];
+    *model->instance = Model();
+    model->instance->baseSpeed = 0.5f;
+    return 1;
+}
+void releaseActorModel(ModelLighting *) { ++releasedFigures; }
+int drawActorModel(ModelLighting *model, int mode)
+{
+    assert(mode == 2 && model->viewDetail[0] == 128 && model->viewDetail[1] == 128);
+    ++submissions;
+    return 1;
+}
+void playModelChannel(ModelLighting *, int channel, int sequence, int option)
+{
+    assert(!channel && !sequence && option == 1);
+    ++gestures;
+}
+int blendModelChannel(ModelLighting *, int channel, int key, float duration)
+{
+    assert(key == (channel ? 6 : 4) && duration == 10);
+    ++blends;
+    return 1;
+}
+void attachModel(ModelLighting *model, ModelLighting *parent, int joint, int mode)
+{
+    assert(!mode && (joint == 5 || joint == 7));
+    if (model->modelId == 71)
+        assert(parent->modelId == 2 && joint == 5);
+    else
+        assert(parent->modelId == 6);
+    joints |= 1 << (joint + (parent->modelId == 2));
+}
+
 float randomUnit() { return .5f; }
 int randomBelow(int limit) { return limit / 2; }
 int musicState() { return MusicPlaying; }
@@ -47,6 +108,8 @@ int fadeComplete() { return allowFade; }
 int playChannelEffect(unsigned short id, unsigned char slot, unsigned short left, unsigned short right)
 {
     assert(left == 0x3fff && right == left);
+    if (id == 41 || id == 57 || id == 62)
+        ++actions;
     sound = id;
     channel = slot;
     return 1;
@@ -88,7 +151,23 @@ unsigned char *unpackEntry(const unsigned char *archive, const ArchiveEntry *ent
     assert(archive == menu->archive && entry == &selectionPages[gameLanguage][7]);
     void *bank;
     resourcePool.allocate(&bank, entry->size);
-    *(unsigned *)bank = 0x744c544d;
+    if (discBank) {
+        std::memcpy(bank, discBank, entry->size);
+    } else {
+        // Frame counts from the KMTv headers. Include both Tesshu tracks
+        // to exercise language and release-region choices independently.
+        static const short lengths[] = {
+            145, 119, 119, 29, 49, 69, 99, 99, 29, 49, 151, 119, 119, 31, 49, 151
+        };
+        auto *words = (unsigned *)bank;
+        words[0] = 0x744c544d;
+        words[1] = 16;
+        for (int i = 0; i < 16; ++i) {
+            words[i + 2] = 80 + i * sizeof(MotionHeader);
+            auto *header = (MotionHeader *)((unsigned char *)bank + words[i + 2]);
+            header->frames = lengths[i];
+        }
+    }
     return (unsigned char *)bank;
 }
 void prepareSprite(SpritePacket *, int corners) { assert(corners == 2); ++prepared; }
@@ -103,7 +182,6 @@ PacketCursor *submitSprite(PacketCursor *p, const SpritePacket *sprite)
     return p;
 }
 
-ApiMatrix::ApiMatrix() {}
 ApiMatrix *apiIdentity(ApiMatrix *out)
 {
     for (int i = 0; i < 4; ++i)
@@ -115,6 +193,12 @@ void subtractTextureQuad(int, unsigned) { assert(false); }
 static int removed, pieces, redraws, flares;
 void initLegacyItem(ModelLighting *model, const int *offset, unsigned variant, int file, signed char mode)
 {
+    model->motionFlags = NoMotion;
+    if (file == 71 || file == 73) {
+        assert(!mode && !variant && (unsigned long)offset == (file == 71 ? 23920 : 131024));
+        model->modelId = file;
+        return;
+    }
     const unsigned offsets[] = {0, 0x2690, 0x4d20, 0x60cc0, 0xae230, 0xae030};
     assert(file >= 493 && file <= 498 && mode == 1 && !variant);
     assert((unsigned long)offset == offsets[file - 493]);
@@ -123,16 +207,22 @@ void initLegacyItem(ModelLighting *model, const int *offset, unsigned variant, i
 }
 void initBaseMotion(ModelLighting *model, unsigned offset)
 {
+    if (model->modelId < 493)
+        return;
     assert(!offset && model->ambientIndex == 1);
     int index = model->modelId - 493;
     int x = !menu->layout || index > 3 ? 0 : (index & 1) ? 60 : -60;
     assert(model->position.x == x && model->rotation.w == 1);
 }
-int advanceModelAnimation(ModelLighting *) { return 1; }
 void updateModelBounds(ModelLighting *) {}
 void releaseLegacyModel(ModelLighting *) { ++removed; }
 int drawModel(ModelLighting *model, int mode)
 {
+    if (model->modelId < 493) {
+        assert(mode == 0x1002);
+        ++gear;
+        return 1;
+    }
     assert(model->modelId >= 493 && model->modelId <= 498);
     if (mode) {
         assert(mode == 2 && model->origin.x == model->position.x);
@@ -163,11 +253,6 @@ static void checkWave()
         assert(taskCount == 2);
     }
 }
-CharacterFigure *startCharacterFigure(CharacterMenu *parent, int index)
-{
-    assert(parent == menu && index == figures++);
-    return nullptr;
-}
 PortraitFlame *startPortraitFlame(const Vec4 *origin, float width, int count)
 {
     auto *task = (PortraitFlame *)createTask(nullptr, 200, sizeof(PortraitFlame), "test");
@@ -196,6 +281,7 @@ static void checkMenu(bool unlocked, int target)
     loaded = released = pages = prepared = drawn = 0;
     scenery = figures = removed = pieces = redraws = flares = 0;
     selectionWaveColor = 0;
+    joints = submissions = releasedFigures = blends = gestures = actions = gear = 0;
     ready = nullptr;
     musicReady = allowFade = false;
     stageLayout = 99;
@@ -212,7 +298,6 @@ static void checkMenu(bool unlocked, int target)
     assert(!(gameFlags & 0x1800000) && menu->phase == 2);
     frame();
     assert(menu->update == updateCharacterMenu && selectionWaveColor == 0x808080);
-    assert(figures == (layout ? 3 : 2));
     assert(ambientColors[1].y == 0.319f && prepared == (releaseLanguage ? 11 : 14));
     frame();
     assert(camera.focalLength == 800 && camera.eye.y == -134.22202f);
@@ -225,7 +310,11 @@ static void checkMenu(bool unlocked, int target)
         frame();
     assert(menu->phase == 3 && menu->signals == 1 && !drawn);
     assert(!std::memcmp(saved, lights, sizeof(saved)));
-    menu->signals |= 2;
+    assert(figures == (layout ? 3 : 2) && gestures == figures && joints == 0xe0);
+    assert(menu->figures[0]->model.position.x == 180 && menu->figures[1]->model.position.x == -180);
+    for (int i = 0; i < 19; ++i)
+        frame();
+    assert(menu->signals == 3 && submissions == 40);
     frame();
     frame();
     assert(menu->phase == 5 && sound == 39);
@@ -245,6 +334,10 @@ static void checkMenu(bool unlocked, int target)
     assert(menu->haze->count == (releaseLanguage ? 20 : 15));
     assert(labels[drawn - 2].rgba == selectedColors[1]);
     assert(labels[drawn - 2].corners[0].x == (1728 + (releaseLanguage ? 48 : 80)) * 16);
+    for (int i = 0; i < 80; ++i)
+        frame();
+    assert(menu->figures[0]->playing == FocusPose && menu->figures[0]->blendFrames == 8);
+    assert(menu->figures[1]->playing == RestPose);
     frame(0, Right);
     assert(menu->cursor == (unlocked ? 1 : 2) && sound == 38);
     assert(effectCount[0] == (unlocked ? 0 : 1));
@@ -264,25 +357,53 @@ static void checkMenu(bool unlocked, int target)
     frame();
     if (target >= 0) {
         assert(stageLayout == target && menu->pose[target] == 4 && menu->phase == 701);
-        menu->signals |= 8;
+        auto *actor = menu->figures[target];
+        auto *mesh = actor->model.instance;
+        int index = target == Rikimaru ? 2 : target == Ayame ? 7 : releaseLanguage ? 12 : 17;
+        assert(mesh->motionIndex == index - 2 && blends == 2);
+        assert(mesh->animation == menu->motion + ((unsigned *)menu->motion)[index]);
+        int show = target == Rikimaru ? 35 : target == Ayame ? 10 : 20;
+        assert(!gear);
+        for (int n = 0; n < 40 && actor->model.motionFrame < show; ++n) {
+            assert(!actor->showEquipment && !(menu->signals & ConfirmationComplete));
+            frame();
+        }
+        assert(actor->showEquipment && gear == (target == Rikimaru ? 1 : target == Ayame ? 2 : 0));
+        for (int n = 0; n < 155 && !(menu->signals & 8); ++n)
+            frame();
+        assert(menu->signals & 8);
+        assert(actor->model.motionFrame == mesh->frameCount - 1);
+        assert(actions == (target == Rikimaru ? 2 : target == Ayame ? 4 : 0));
     }
     for (int i = 0; !result && i < 24; ++i)
         frame();
-    assert(removed == (layout ? 5 : 6) && !!flares == !!layout);
+    assert(releasedFigures == figures && removed == (layout ? 8 : 9) && !!flares == !!layout);
     assert(result == (target < 0 ? 1u : 2u) && released == 2 && !stageWind);
     frame();
     assert(taskCount == 2);
 }
 
-int main()
+int main(int argc, char **argv)
 {
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
                       resourceEntries, ResourceSlots);
     initTasks();
+    initView();
     checkWave();
     confirmButton = ButtonA;
     cancelButton = ButtonB;
     primaryView.viewProjection.rows[3].w = 1;
+    if (argc == 2) {
+        gameLanguage = releaseLanguage = std::atoi(argv[1]);
+        assert(gameLanguage <= French);
+        int size = selectionPages[gameLanguage][7].size;
+        discBank = new unsigned char[size];
+        assert(std::fread(discBank, 1, size, stdin) == (unsigned)size);
+        for (int i = 0; i < 3; ++i)
+            checkMenu(true, i);
+        delete[] discBank;
+        return 0;
+    }
     for (gameLanguage = 0; gameLanguage < 6; ++gameLanguage) {
         for (releaseLanguage = 0; releaseLanguage <= 1; ++releaseLanguage) {
             checkMenu(false, -1);

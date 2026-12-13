@@ -97,6 +97,7 @@ UNIT_FLAGS = {
     "system/texture_index.cpp": ["/GS"],
     "system/update_input.cpp": ["/GS"],
     "title/character_scenery.cpp": ["/GS"],
+    "title/character_pose.cpp": ["/GS"],
     "title/character_shadow.cpp": ["/GS"],
 }
 

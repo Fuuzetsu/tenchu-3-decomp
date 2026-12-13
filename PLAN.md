@@ -2134,3 +2134,12 @@ Nine more functions match across 5,116 bytes. Both sanitizers pass
 with the actual scenery, wave and shadow tasks. The survey has
 4,167 reviewed functions, 57 generated matches and 1,792
 unclassified entries.
+
+## Character selection poses and confirmation
+
+Eight functions match across 4,041 code and table bytes. The full
+disc test and the selector's native and sanitizer tests pass.
+This covers the full 0x2c56f0 through 0x2ca1a4 selection code,
+including the previously recovered portrait haze. The survey has
+4,175 reviewed functions, 57 generated matches and 1,784
+unclassified entries.
