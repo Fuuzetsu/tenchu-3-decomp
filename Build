@@ -196,6 +196,9 @@ case "${1:-}" in
     "${host[@]}" tools/tests/monzen.cpp \
         src/results/monzen.cpp src/math/copy.cpp -o .build/test-monzen
     .build/test-monzen
+    "${host[@]}" tools/tests/tesshu.cpp \
+        src/results/{game_over_data,tesshu_load,tesshu_scene,crows}.cpp src/model/mark_motion.cpp src/math/copy.cpp -o .build/test-tesshu
+    .build/test-tesshu
     "${host[@]}" tools/tests/mission_run.cpp \
         src/stage/{mission_failure,footprints,mission_end,mission_timer}.cpp src/save/progress.cpp src/system/game_state.cpp -o .build/test-mission_run
     .build/test-mission_run

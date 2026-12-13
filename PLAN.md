@@ -1982,3 +1982,10 @@ entry and the complete smoke renderer. The effects and area
 fixtures pass with address and undefined-behavior sanitizers.
 The survey has 4,063 reviewed functions, 57 generated matches
 and 1,896 unclassified entries.
+
+## Tesshu Game Over scene
+
+The five scene functions and motion bank marker add 3,185 matching
+code and table bytes. The three localized archives pass the scene
+fixture. There are 4,069 reviewed functions, 57 generated matches
+and 1,890 unclassified entries.

@@ -6911,3 +6911,21 @@ The effects fixture checks all seven indices and an excluded edge,
 target changes, wrapping, expiry, single-corner visibility, both
 draw counts and shutdown through the scheduler. The area tests
 exercise the same boxes through the collision view.
+
+## Tesshu Game Over scene
+
+The OVER2 archive holds a count followed by three arrays of 540
+vectors. The scene consumes the camera eye and target. The feather
+task reads the third array and attaches a legacy model to joint 5
+of model 80. Five other instances of model 80 draw the crows.
+Their track numbers are indices into a motion bank with two header
+words. The bank marker sets the high bit and leaves offsets relative.
+The directional light continues to brighten for 600 ticks.
+
+The disc harness feeds the shipped Japanese, English and French
+archives to the recovered loader and decoder. It checks the tracks
+and all six motion lengths. The fixture advances model counters by
+one frame per tick and records draw submissions. It also checks
+task cleanup on early retry, cancellation of the exit prompt and
+confirmation back to the title. Device rendering and audio calls
+use stand-ins.

@@ -314,6 +314,31 @@ def check_archives(disc):
 
 
 def game_over(disc, harness):
+    tesshu = Path(".build/disc-tesshu")
+    subprocess.run(
+        [
+            "g++",
+            "-O2",
+            "-std=c++17",
+            "-fno-builtin",
+            "-fno-strict-aliasing",
+            "-Iinclude",
+            "-D__stdcall=",
+            "-D__declspec(x)=",
+            "-DDISC_ARCHIVE",
+            "tools/tests/tesshu.cpp",
+            "src/results/game_over_data.cpp",
+            "src/results/tesshu_load.cpp",
+            "src/results/tesshu_scene.cpp",
+            "src/results/crows.cpp",
+            "src/model/mark_motion.cpp",
+            "src/system/archive.cpp",
+            "src/math/copy.cpp",
+            "-o",
+            tesshu,
+        ],
+        check=True,
+    )
     count = total = 0
     for files, table, n in [
         (0x4A6F90, 0x4A6FC0, 3),
@@ -326,6 +351,12 @@ def game_over(disc, harness):
             require(name.endswith(";1"), name)
             archive = disc.read(name[1:-2].replace("\\", "/"))
             require(len(archive) <= length < len(archive) + SECTOR, name)
+            if table == 0x4A8C60:
+                subprocess.run(
+                    [tesshu, str(lang)],
+                    input=archive.ljust(length, bytes(1)),
+                    check=True,
+                )
             spans = []
             for i in range(n):
                 off, packed, size, _ = unpack_from(
@@ -348,6 +379,7 @@ def game_over(disc, harness):
                 and all(a[1] == b[0] for a, b in zip(spans, spans[1:])),
                 name,
             )
+    print("Tesshu scene verified on three 540-frame tracks for each shipped language")
     print(f"{count} Game Over entries match the independent decoder ({total:,} bytes)")
 
 

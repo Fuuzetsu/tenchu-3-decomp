@@ -108,3 +108,5 @@ int actorMotionPosition(Vec4 *out, int bank, ModelLighting *model, int clip, int
 void resetJointWorld(ModelLighting *model);
 void initMotionAtOffset(ModelLighting *model, unsigned char *bank, unsigned offset);
 void initBaseMotion(ModelLighting *model, unsigned offset);
+
+void markMotionBank(unsigned char *bank);

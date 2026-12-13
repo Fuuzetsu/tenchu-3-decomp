@@ -536,6 +536,7 @@
 001f3e80 001f4850 reviewed Ayame Game Over scene and cherry blossoms
 001f4ae0 001f4ae0 reviewed Terrain sampling and camera clearance
 001f4b00 001f7040 reviewed Ayame Game Over scene and cherry blossoms
+001f71f0 001f7c50 reviewed Tesshu Game Over scene
 001f7e60 001f7e60 reviewed Area light selection and fixed scenes
 001f7ea0 001f8cc0 reviewed Continue prompt, player recovery and contact lists
 001f8d10 001f8dd0 reviewed Frame contact detection and scheduler
@@ -895,6 +896,7 @@
 0023a1a0 0023a1a0 reviewed Model instances and cloth
 0023a300 0023a300 reviewed Model mesh and texture uploads
 0023a330 0023a560 reviewed Water grid, ripples and falling drops
+0023ace0 0023ace0 reviewed Tesshu Game Over scene
 0023ad20 0023ad20 reviewed Legacy joints, stage effects and cloth wind
 0023af60 0023af60 reviewed Legacy model ownership and animation pose fitting
 0023b5e0 0023b8f0 reviewed Motion banks, pose updates and visibility
