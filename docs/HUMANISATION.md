@@ -6290,3 +6290,28 @@ packet, loop stitching, completion, pending packets, pause and resume,
 and release of both interfaces. The forwarding call at 0x2ff880 enters
 DSOUND and is excluded. The platform decoder implementation stays
 outside the project.
+
+## Mixer allocation and retirement
+
+Reviewed 16 functions. Each effect claims a free index and uses the
+corresponding 16 KiB slice as two 8192-byte packets. Both constructors
+clear the read slots and install grace counters of ten and five ticks.
+The scene constructor requests stream flag 16. The other constructor
+uses flag zero and enables stereo gain and pan. Neither constructor
+enables spatial routing initially.
+
+The active and retiring effect maps both retain the bank. The mixer
+stops a bank's active effects before the loader can close it. Retiring
+an effect transfers its map entry and leaves its storage reserved.
+An automatic effect may also finish directly on the active list. Both
+loops advance before erasing the prior entry. The retiring music loop
+uses the original iterator increment after erasure. A failed music open
+deletes the new object. Exhaustion of effect storage leaves the output
+argument alone. The mixer flushes pending changes before servicing the
+device and again after processing its lists.
+
+The fixture checks slot reuse, the two constructors, stop during
+iteration, automatic and requested retirement, category volumes and
+error paths. It supplies container behavior and device operations and
+controls release eligibility. The two deleting destructors are counted
+as generated code. Two more device forwarders enter DSOUND directly.

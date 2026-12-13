@@ -2,6 +2,7 @@
 
 #include "audio.h"
 #include "audio_sample.h"
+#include "mixer_lists.h"
 
 // Backend interfaces used by the game's music and effects controller.
 struct AudioLock {
@@ -31,6 +32,14 @@ public:
     bool pendingChanges;
     int masterLevel, effectsLevel, musicLevel, unknown44;
 
+    EffectMap activeEffects, retiringEffects;
+    MusicQueue activeMusic, retiringMusic;
+    void *unknown88;
+    unsigned char *storage;
+    FreeSoundSlots freeSlots;
+
+    int createBank(SoundBank **out);
+    int createScene(AudioScene **out);
     void service();
     int combinedEffectsLevel();
     int combinedMusicLevel();
@@ -42,12 +51,12 @@ public:
     void setEnvironment(const AudioEnvironment *settings);
     void update();
     bool usesBank(SoundBank *bank);
-    void stopBank(SoundBank *bank);
+    int stopBank(SoundBank *bank);
     int createEffect(SoundBank *bank, AudioSample *sample, AudioScene *scene, SoundEffect **out);
     int retireStream(MusicStream *stream);
     int retireEffect(SoundEffect *sound);
     void clearEffects();
-    void openStream(const char *path, MusicStream **stream);
+    int openStream(const char *path, MusicStream **stream);
     int setEffectsLevel(int level);
     int setMusicLevel(int level);
 };
@@ -110,7 +119,7 @@ public:
     AudioScene *scene;
     SoundStream *buffer;
     unsigned offset;
-    bool repeat, playFlag, endOfSample, unknown1f, fading;
+    bool repeat, playFlag, endOfSample, autoRelease, fading;
     int fadeTime;
     unsigned fadeStart;
     int level, mixerLevel, fadeLevel;
@@ -125,6 +134,16 @@ public:
     void lock();
     void unlock();
     int applyLevel();
+#ifdef __GNUC__
+    SoundEffect() = default;  // Host tests can also supply an unbound effect.
+#endif
+    SoundEffect(SoundBank *bank, AudioSample *sample, AudioMixer *owner, AudioScene *scene,
+                unsigned char *memory, unsigned packetSize, unsigned packets);
+    SoundEffect(SoundBank *bank, AudioSample *sample, AudioMixer *owner, unsigned char *memory,
+                unsigned packetSize, unsigned packets);
+    ~SoundEffect();
+    void init(SoundBank *bank, AudioSample *sample, AudioMixer *owner, AudioScene *scene,
+              unsigned char *memory, unsigned packetSize, unsigned packets);
     int setPitch(int pitch);
     int setMixerLevel(int value);
     int setFadeLevel(int value);
@@ -135,7 +154,7 @@ public:
     int setMaxDistance(float distance);
     int setRolloff(float factor);
     void stop();
-    int play(bool loop, bool flag);
+    int play(bool loop, bool automatic);
     int createStream(unsigned flags);
     int findAvailable(unsigned *index);
     int queueRead(unsigned index);

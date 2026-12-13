@@ -1135,7 +1135,9 @@
 002fad10 002fad10 reviewed PCM sample banks and playback queue
 002fad50 002fad50 generated Shared empty destructor
 002fad60 002fad70 reviewed PCM sample banks and playback queue
+002fb3f0 002fbe60 reviewed Mixer allocation and retirement
 002fbf40 002fee90 library VC7.1 STL map, deque, stack and related iterators and algorithms
+002feec0 002feee0 library DirectSound mixer forwarding inlines
 002feef0 002fef40 library VC7.1 STL out_of_range helpers
 002ff030 002ff030 reviewed Listener tracking and sound mixing
 002ff0d0 002ff130 reviewed Listener tracking and sound mixing
@@ -1146,6 +1148,7 @@
 002ff920 00300440 reviewed Music packet ring and mixer levels
 00300480 003004e0 library DirectSound stream forwarding inlines
 00300500 00300520 reviewed Listener tracking and sound mixing
+00300540 003007d0 reviewed Mixer allocation and retirement
 00300860 00300940 reviewed PCM sample banks and playback queue
 003009b0 003009b0 reviewed Listener tracking and sound mixing
 00300a00 00300c90 reviewed PCM sample banks and playback queue

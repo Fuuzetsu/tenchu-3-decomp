@@ -1770,3 +1770,10 @@ survey has 3,853 reviewed and 2,124 unclassified entries.
 adds 60 verified exception bytes. With one additional SDK forwarder
 excluded, the provisional game count is 5,976. There are 3,876 reviewed
 functions and 2,100 unclassified entries.
+
+## Mixer allocation and retirement
+
+16 reviewed functions add 3,601 instruction bytes. Two generated
+deleting destructors, 88 bytes in total, are counted separately.
+With two more SDK forwarders excluded there are 3,892 reviewed and
+2,080 unclassified entries. The current game estimate is 5,972.

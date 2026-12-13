@@ -112,14 +112,14 @@ int SoundEffect::sendPacket(unsigned index, bool last)
     return 0;
 }
 
-int SoundEffect::play(bool loop, bool flag)
+int SoundEffect::play(bool loop, bool automatic)
 {
     if (!buffer)
         return AudioError;
     lock();
     repeat = loop;
     playFlag = true;
-    unknown1f = flag;
+    autoRelease = automatic;
     stopGrace = 5;
     pauseSoundStream(buffer, 0);
     unlock();

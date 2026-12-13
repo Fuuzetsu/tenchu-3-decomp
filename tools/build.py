@@ -18,6 +18,8 @@ FLAGS = ["/nologo", "/c", "/Od", "/Z7", "/arch:SSE", "/Gy", "/GF", "/Iinclude", 
 UNIT_FLAGS = {
     "audio/bank_loader.cpp": ["/EHsc", "/GS"],
     "audio/bank_paths.cpp": ["/EHsc", "/GS"],
+    "audio/mixer_create.cpp": ["/EHsc"],
+    "audio/sound.cpp": ["/EHsc"],
     "audio/stream.cpp": ["/EHsc"],
     "audio/track_cache.cpp": ["/EHsc"],
     "stage/area_meshes.cpp": ["/EHsc"],

@@ -1,4 +1,5 @@
 #include "audio_api.h"
+#include "mock_sample_queue.h"
 #include "audio_path.h"
 #include "block_pool.h"
 #include "file_api.h"
@@ -28,7 +29,7 @@ bool SampleIterator::operator!=(const SampleIterator &other) const { return item
 AudioLock::AudioLock() {}
 AudioLock::~AudioLock() {}
 void AudioMixer::update() { ++updates; busy = false; }
-void AudioMixer::stopBank(SoundBank *) { ++stops; }
+int AudioMixer::stopBank(SoundBank *) { ++stops; return 0; }
 bool AudioMixer::usesBank(SoundBank *) { return busy; }
 int AudioMixer::createEffect(SoundBank *bank, AudioSample *sample, AudioScene *, SoundEffect **out)
 {

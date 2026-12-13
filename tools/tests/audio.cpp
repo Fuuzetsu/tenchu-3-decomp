@@ -1,4 +1,5 @@
 #include "audio_api.h"
+#include "mock_sample_queue.h"
 #include "music_decoder.h"
 #include "audio_path.h"
 #include "block_pool.h"
@@ -338,11 +339,12 @@ int MediaArchive::extractFile(const char *file, const char *destination, unsigne
     assert(string(destination) == string("z:\\BGM\\") + file && !offset);
     return ++requests >= 2;
 }
-void AudioMixer::openStream(const char *path, MusicStream **out)
+int AudioMixer::openStream(const char *path, MusicStream **out)
 {
     assert(string(path) == "z:\\BGM\\STM5.wma");
     if (++opens > 1)
         *out = &music;
+    return 0;
 }
 int AudioMixer::retireStream(MusicStream *) { ++streamReleases; return 0; }
 

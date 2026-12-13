@@ -43,6 +43,8 @@ struct SampleSlot {
 
 // Game-side view of the library deque and the platform stream interface.
 struct SampleQueue {
+    SampleQueue();
+    ~SampleQueue();
     unsigned char storage[20];
     unsigned size() const;
     unsigned &operator[](unsigned index);
