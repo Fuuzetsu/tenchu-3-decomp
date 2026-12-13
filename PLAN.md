@@ -1937,3 +1937,10 @@ The two 3D scene callbacks add 1,530 matching code and table bytes.
 Both full and skipped playback pass for the six shipped camera tracks.
 The survey has 4,013 reviewed game functions, 57 generated matches
 and 1,946 unclassified entries.
+
+## Game Over controller
+
+The Game Over and footprint callbacks add 2,054 matching code and
+table bytes. Four more reviewed functions bring the survey to
+4,017 game functions, 57 generated matches and 1,942 unclassified
+entries. The mission-run test passes with both sanitizers.

@@ -571,6 +571,7 @@
 00203920 00204350 reviewed Health bars, damage trails and collected funds
 00204580 00204700 reviewed World item lifetime, enemy attention and visibility
 00204710 00204890 reviewed Enemy placement and patrol commands
+002048a0 002049e0 reviewed Game Over teardown and retry
 00204a00 00204a00 reviewed Fire breath and moving contacts
 00204a80 00204a80 reviewed Joint stealth kill choreography
 00204ae0 00204ae0 reviewed Ledge selection, terrain edges and clearance
@@ -1080,6 +1081,7 @@
 002a4010 002a4010 reviewed Mission skills and ability menu
 002a4520 002a4520 reviewed Actor status and positioning
 002a4a70 002a4e00 reviewed Startup, opening sequence and mission loading
+002a6150 002a6150 reviewed Game Over teardown and retry
 002a6820 002a6950 reviewed Mission endings and staff roll
 002a6a60 002a6a60 reviewed Title and mission selection flow
 002a7330 002a7330 reviewed Startup, opening sequence and mission loading

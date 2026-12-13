@@ -375,7 +375,7 @@ static void checkStartup()
     assert(addCollectedFunds(actor, 25) == 1000 && missionStats[1].collectedFunds == 1000);
     clearCollectedFunds(actor);
     assert(!actor->collectedFunds && !missionStats[1].collectedFunds);
-    stopEnemies();
+    stopEnemies(0);
     assert(spawnEnemy(0, 4, 0, &point));
     updateEnemy(stageActors.actors[1]);
     assert(stageActors.activeEnemies == 1 && !stageActors.actors[1] && modelLoads == 2);
@@ -626,7 +626,7 @@ static void checkRoster()
     assert(stageActors.activeEnemies == 11);
     runTasks(0);
     assert(stageActors.count == 11 && stageActors.activeEnemies == 10 && removals == 2);
-    stopEnemies();
+    stopEnemies(0);
     assert(enemyShutdown);
     freeRoster();
 }

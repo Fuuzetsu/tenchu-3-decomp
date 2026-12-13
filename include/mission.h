@@ -49,3 +49,9 @@ void showCoopResults(void *data);
 void exitMission(void *data);
 int saveAfterMission(Mission *state);
 int missionSaveFinished(Mission *state);
+
+void startFootprints();
+void stopFootprints();
+void runGameOver(void *data);
+void prepareMissionMenu();
+void releaseCameraControllers();

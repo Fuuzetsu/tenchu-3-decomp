@@ -6791,3 +6791,24 @@ the skip constants against the final samples. A synthetic track
 in the host test also catches swapping the two streams. The scene
 fixture models the delayed mesh open, attachments, draw requests
 and release order without invoking the Xbox graphics APIs.
+
+## Game Over teardown and retry
+
+The Game Over controller holds for 90, then fades for 90. Both
+checks use a post-decrement, so transition occurs on tick 91 of
+each wait. Split-screen teardown removes the second player before
+loading the character-specific scene. By the time the inventory
+check runs, the split-screen flag has already been cleared. The two
+lower difficulty settings copy the retry items. The fixture covers
+both menu choices, a pending save, a delayed release, all three
+music IDs and the special stage 28 title return.
+
+All three retail calls pass zero to stopEnemies. The original
+function does not use the argument. Its corrected declaration
+allows the calls to match without changing the body.
+
+The FotMAN task maintains a 64-entry position and timestamp ring.
+It refreshes the newest timestamp and moves entries whose age
+exceeds 300 session ticks to Y = 10000. No other direct writers
+of the count or head have been found. The test seeds three slots
+across the wrap to check the strict cutoff and newest entry.

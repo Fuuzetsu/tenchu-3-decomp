@@ -14,7 +14,7 @@ extern Actor *pendingDefeatSource;
 extern char debugText[256];
 
 void initEnemies();
-void stopEnemies();
+void stopEnemies(int unused);
 void updateEnemyMaster(void *task);
 void updateEnemy(void *task);
 void runEnemy(void *task);

@@ -106,7 +106,7 @@ void initEnemies()
     enemyMode = 0;
 }
 
-void stopEnemies()
+void stopEnemies(int unused)
 {
     enemyShutdown = 1;
 }
