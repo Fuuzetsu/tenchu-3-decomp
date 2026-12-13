@@ -164,7 +164,7 @@ int removeEnemy(Actor *actor)
                 }
             }
             if (actor->flags9c)
-                stageActors.unknown2ce = 0;
+                stageActors.puppetActive = 0;
             actor->update = releaseEnemy;
             actor->alternate = 0;
             side = 0;

@@ -24,8 +24,8 @@ case "${1:-}" in
     "${host[@]}" tools/tests/follow.cpp src/math/{angles,copy,distance,truncate,vector}.cpp \
         src/camera/{controller,follow,look,modes,motion,presets,tracking}.cpp -o .build/test-follow
     .build/test-follow
-    "${host[@]}" tools/tests/joint.cpp src/collision/{body,sight}.cpp src/math/{angles,copy,distance,matrix,orientation,vector}.cpp \
-        src/stage/{active,actors,actor_action,actor_animation,actor_attack,actor_status,joint_actions,joint_scene,joint_selection,player_input,scene_actor,actor_pairing,stealth,stealth_check}.cpp \
+    "${host[@]}" -fno-pie -no-pie tools/tests/joint.cpp src/collision/{body,sight}.cpp src/math/{angles,copy,distance,matrix,orientation,vector}.cpp \
+        src/stage/{active,actors,actor_action,actor_animation,actor_attack,actor_status,damage_reaction,paired_events,paired_scene,joint_actions,joint_scene,joint_selection,player_input,scene_actor,actor_pairing,stealth,stealth_check}.cpp \
         src/model/channels.cpp src/system/game_state.cpp src/results/score.cpp -o .build/test-joint
     .build/test-joint
     "${host[@]}" -fno-pie -no-pie tools/tests/events.cpp src/math/{angles,copy,vector}.cpp \

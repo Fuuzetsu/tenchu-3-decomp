@@ -1,7 +1,6 @@
 #include "damage_contact.h"
 #include "replay_effects.h"
 
-short pairedAttackDelay, puppetActive;
 static int clothOff, cancels, puppets, handles, breathHits, scenes;
 
 void Model::setCloth(int enabled)
@@ -47,7 +46,7 @@ static void resetDispatch()
     static Model model;
     resetHit();
     stoppedChannels = 0;
-    missionFlags = puppetActive = pairedAttackDelay = 0;
+    missionFlags = stageActors.puppetActive = stageActors.pairedAttackDelay = 0;
     offense = defense = {};
     player.lighting.instance = &model;
     player.attachment = &defense;
@@ -118,7 +117,7 @@ static void damageDispatch()
     assert(!checkActorDamage(&player) && first.action == 87 && cancels == 2);
     resetDispatch();
     first.damageFlags = 0x4000;
-    assert(checkActorDamage(&player) == 2 && puppetActive && player.flags9c);
+    assert(checkActorDamage(&player) == 2 && stageActors.puppetActive && player.flags9c);
     ++first.serial;
     assert(checkActorDamage(&player) == 2 && puppets == 1 && handles == 1);
 

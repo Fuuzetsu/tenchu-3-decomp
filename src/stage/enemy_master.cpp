@@ -192,7 +192,7 @@ void updateEnemyMaster(void *task)
                         s.actor->playerDistance[0] >= 1000.0f || (s.actor->stateFlags & 0x80) ||
                         (s.actor->stateFlags & 0x8000)) {
                         s.actor->flags9c = 0;
-                        s.actor->unknown552 = stageActors.unknown2ce = 0;
+                        s.actor->unknown552 = stageActors.puppetActive = 0;
                     }
                 } else {
                     --stageActors.dogTimer;

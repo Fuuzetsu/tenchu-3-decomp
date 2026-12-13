@@ -1,4 +1,4 @@
-// Drive the stealth kill tasks frame by frame without the renderer.
+// Drive the paired attack and stealth kill tasks frame by frame without the renderer.
 #include "scene_actor.h"
 #include "stealth.h"
 #include "actor_animation.h"
@@ -91,7 +91,7 @@ Task *createTask(TaskCallback callback, short priority, unsigned size, const cha
         scene.update = callback;
         return &scene;
     }
-    assert(!strcmp(name, "FAKE") && priority == 9100 && size == sizeof(Actor));
+    assert((!strcmp(name, "FAKE") || !strcmp(name, "EFAKE")) && priority == 9100 && size == sizeof(Actor));
     if (allocated >= limit)
         return nullptr;
     Actor *actor = &copies[allocated++];
@@ -102,7 +102,7 @@ Task *createTask(TaskCallback callback, short priority, unsigned size, const cha
 void destroyTask(Task *) { ++freed; }
 ActorAttachment *createAttachment(int id, int mode, ModelLighting *, Actor *actor)
 {
-    assert(id == actor - copies && mode == 5);
+    assert(id == scene.original[actor - copies]->attachment->id && mode == 5);
     return &attachments[id];
 }
 void freeAttachment(ActorAttachment *) {}
@@ -411,6 +411,8 @@ static void checkSolo()
     assert(!attacker->partner && !victim->partner);
 }
 
+#include "paired_scene.cpp"
+
 int main()
 {
     type.actions = actions;
@@ -446,4 +448,5 @@ int main()
     checkSelection();
     checkSharedMotion();
     checkSolo();
+    checkPairedScenes();
 }

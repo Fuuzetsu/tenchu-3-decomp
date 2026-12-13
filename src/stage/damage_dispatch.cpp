@@ -134,9 +134,9 @@ int checkActorDamage(Actor *actor)
     kind = selectDamageReaction(actor, body);
     if (kind != NoReaction && kind != EffectsOnly) {
         recordActorHit(actor, body, 0);
-        if ((body->damageFlags & 0x4000) && !(missionFlags & 2) && actor->health >= 1 && !puppetActive) {
+        if ((body->damageFlags & 0x4000) && !(missionFlags & 2) && actor->health >= 1 && !stageActors.puppetActive) {
             scene.puppeteer = (Actor *)body;
-            puppetActive = 1;
+            stageActors.puppetActive = 1;
             actor->flags9c = 1;
             createPuppet(&actor->lighting, &actor->health, gameFlags & Timing50Hz ? 400 : 480);
             jointPosition(&scene.handle, &scene.puppeteer->lighting, 19);
@@ -226,7 +226,7 @@ int checkActorDamage(Actor *actor)
         actor->lighting.rotation.x = 0;
         actor->actorSerial = body->serial;
         scene.holder = actor->shotTarget;
-        if (pairedAttackDelay <= 0) {
+        if (stageActors.pairedAttackDelay <= 0) {
             actor->flags |= 0xa0;
             actor->flags &= ~0x2000040;
             actor->sharedAnimations = scene.holder->type->animations;

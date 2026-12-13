@@ -1505,3 +1505,9 @@ and 51 generated functions.
 
 The 4,504-byte checkActorDamage matches with its switch table.
 The totals are 3,043 reviewed and 51 generated functions.
+
+## Enemy paired scenes
+
+Four functions and two event lists match for paired scene selection,
+temporary actors and player damage. The totals are 3,047 reviewed and
+51 generated functions.

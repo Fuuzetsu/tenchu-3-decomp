@@ -35,3 +35,10 @@ extern JointScene *jointScene;
 int tryJointKill(Actor *attacker, Actor *victim);
 Actor *jointPlayer(int player);
 Actor *jointTarget();
+
+void updatePairedScene(void *task);
+void startPairedEffect(JointScene *scene, int option);
+JointScene *createPairedScene(Actor *first, Actor *second, Actor *victim, const Vec4 *position,
+                              int action, int shot, ActorFrameEvent *events);
+void damageScenePlayer(Actor *source, unsigned *value);
+extern ActorFrameEvent em15PairedEvents[], bs05PairedEvents[];

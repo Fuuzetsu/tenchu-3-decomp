@@ -45,6 +45,5 @@ int em06Damage(Actor *actor, CollisionBody *source);
 int playerDamage(Actor *actor, CollisionBody *source);
 int selectDamageReaction(Actor *actor, CollisionBody *source);
 
-extern short pairedAttackDelay, puppetActive;
 int startPairedScene(Actor *attacker, Actor *target);
 Task *startBreathHitEffect(ModelLighting *model, short duration);

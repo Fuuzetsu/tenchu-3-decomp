@@ -182,6 +182,7 @@
 00067910 00067910 reviewed Cut spray, streams and surface marks
 00067a20 0006a190 reviewed Breakable objects, debris and bamboo
 0006a1e0 0006a1e0 reviewed Vectors, angles and random numbers
+0007ddb0 0007ddb0 reviewed Enemy paired scenes
 000977e0 00097d00 reviewed Matrix inversion
 00097dc0 00097dc0 reviewed Projected lines and cylinders
 00098240 00098240 reviewed Screen effects and stage setup
@@ -424,6 +425,7 @@
 001eb940 001eb940 reviewed Actor voices, frame effects and snow
 001ebe50 001ebe50 reviewed Fire breath and moving contacts
 001ebed0 001ec070 reviewed Shared alert and defeat controller
+001ecd10 001ed640 reviewed Enemy paired scenes
 001ed830 001ed830 reviewed Bait, dog whistle and caltrop groups
 001ed880 001ed8d0 reviewed Enemy sight and target selection
 001ed920 001ed920 reviewed Stealth attack classification and rewards

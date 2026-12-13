@@ -5297,3 +5297,25 @@ new and repeated serials, the fourth flinch, all three equipment
 modifiers, defeat truncation, guard breaks, parries, stage 9, paired
 actions, puppet suppression, breath and trap hits. Fixed damage and
 effect recorders isolate dispatch from scoring and rendering.
+
+## Enemy paired scenes
+
+An enemy can start another JNT_S sequence from the damage dispatcher.
+The manager uses EFAKE tasks, borrows the lead's actions 12 through
+14 and waits for all three requests. EM15 uses the pending defeat
+source as its helper and shot 41. BS05 plays both attacker roles and
+uses shot 43. On release, the original target enters the spinning hit
+action. The paired attack delay and puppet state are fields of the
+same stage actor block as the joint scene flag.
+
+The scene sets the active flag even before checking for a valid
+helper. Only stages 0, 4, 18 and 30 initialize the staging position.
+The source preserves both details. The fixture exercises those four
+stages, absent and defeated partners, failure at each stand-in
+allocation, completion requests, lock release and camera reset.
+
+The two frame lists contain 44 sounds and 12 damage callbacks. The
+fixture calls each embedded function pointer and checks the 60 and
+20 total damage to player zero with an unprotected target and a
+fixed subtraction stub. The actor actions themselves are separate
+from this test of the controller and event tables.

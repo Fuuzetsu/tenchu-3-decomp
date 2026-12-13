@@ -399,7 +399,7 @@ struct StageActors {
     short defeatedEnemies;
     unsigned char unknown2c6[4];
     short playerEventFlags;
-    short unknown2cc, unknown2ce;
+    short pairedAttackDelay, puppetActive;
     short dogTimer, unknown2d2;
     signed char groupActive[4];
     signed char noiseIndex;
