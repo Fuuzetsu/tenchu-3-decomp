@@ -6,8 +6,6 @@
 
 DATA_SECTION int jointPlayback = 0;
 
-void startJointEffect(JointScene *scene, int option);
-
 void updateJointScene(void *task)
 {
     JointScene *sequence = (JointScene *)task;

@@ -28,6 +28,7 @@ struct JointScene : Task {
 
 extern int jointPlayback, jointLeader;
 void updateJointScene(void *task);
+void startJointEffect(JointScene *scene, int option);
 JointScene *startJointScene(Actor *first, Actor *second, Actor *victim, const Vec4 *position,
                             int action, int firstShot, int secondShot, ActorFrameEvent *events);
 

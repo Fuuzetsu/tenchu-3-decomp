@@ -26,3 +26,18 @@ void createKaguraWolfEffect(JointScene *scene, int option);
 void updateKaguraWolfEffect(void *data);
 void drawKaguraWolfEffect(void *data);
 void renderKaguraMist(KaguraWolfEffect *effect);
+
+struct PlayerJointEffect : Task {
+    JointScene *scene;
+    int frame, scroll;
+    float x[100], y[100], vx[100], vy[100], angle[100], spin[100];
+    short tile[100];
+    float size[100];
+    unsigned char alpha[100];
+    short life[100], phase[100];
+};
+
+void createPlayerJointEffect(JointScene *scene, int option);
+void updatePlayerJointEffect(void *data);
+void drawPlayerJointEffect(void *data);
+void renderJointOverlay(PlayerJointEffect *mist);

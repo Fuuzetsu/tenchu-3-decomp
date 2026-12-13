@@ -5344,3 +5344,16 @@ mark stops on frame 460 at 50 Hz and frame 552 at 60 Hz.
 The scheduler test checks the sprite batch, pulse limits, rotating
 layers, mark cutoff and removal when the scene ends. It intercepts
 the directional effect and checks the 120-frame rise in strength.
+
+## Player joint scene overlay
+
+EffectJointStealthPlayer updates 100 particles. Each view draws only
+the first 50 between a black background and scrolling texture 244.
+Split-screen rejects a particle only when all four corners lie on
+the other side of the seam. Online mode draws at full width in both
+queues, with the same half-texture UV ranges as split-screen.
+
+The scheduler fixture follows particle 99 through fade-out, moves
+particles 0 and 49 across the seam, and checks both queues including
+alpha, texture coordinates and scroll saturation. Running alternate
+draws leaves the frame counter unchanged.

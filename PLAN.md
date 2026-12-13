@@ -1521,3 +1521,9 @@ Three actions match for the lead, helper and victim. The totals are
 
 Five functions match for shot 41 including the mist, glow and
 ground mark. The totals are 3,055 reviewed and 51 generated functions.
+
+## Player joint scene overlay
+
+Five functions match for particle motion, split-screen clipping and
+the scrolling overlay. The totals are 3,060 reviewed and 51 generated
+functions.

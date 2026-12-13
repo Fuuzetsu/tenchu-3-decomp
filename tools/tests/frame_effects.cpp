@@ -322,6 +322,7 @@ void checkJointFlames();
 void checkWireEffects();
 void checkArrowFire();
 void checkKaguraWolf();
+void checkJointEffect();
 void checkPuppets();
 void checkSkillEffects();
 void checkWrath();
@@ -347,6 +348,7 @@ void checkFrameEffects()
     checkWireEffects();
     checkArrowFire();
     checkKaguraWolf();
+    checkJointEffect();
     checkPuppets();
     checkSkillEffects();
     checkWrath();
