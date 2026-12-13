@@ -1511,3 +1511,8 @@ The totals are 3,043 reviewed and 51 generated functions.
 Four functions and two event lists match for paired scene selection,
 temporary actors and player damage. The totals are 3,047 reviewed and
 51 generated functions.
+
+## Paired scene roles
+
+Three actions match for the lead, helper and victim. The totals are
+3,050 reviewed and 51 generated functions.

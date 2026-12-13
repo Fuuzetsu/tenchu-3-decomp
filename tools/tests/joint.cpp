@@ -114,7 +114,11 @@ void updatePlayerCamera(int, Vec4 *, float, int) {}
 void startCameraShot(int player, int shot, int, const Vec4 *first, const Vec4 *second,
                      const float *, const float *, const Vec4 *alternate)
 {
-    assert(shot == 15 + player && first == &copies[player].lighting.position);
+    if (scene.update == updatePairedScene)
+        assert(!player && shot == scene.firstShot);
+    else
+        assert(shot == 15 + player);
+    assert(first == &copies[player].lighting.position);
     assert(second == &copies[2].lighting.position && alternate == second);
     ++shots;
 }

@@ -21,7 +21,11 @@ int damageActor(Actor *target, float damage, CollisionBody *source)
 
 static void runPairedScene(int model, int stage, int capacity)
 {
-    allocated = freed = overlays = effects = sceneHits = 0;
+    allocated = freed = overlays = effects = sceneHits = shots = events = 0;
+    actions[12] = pairedLeadAction;
+    actions[13] = pairedHelperAction;
+    actions[14] = pairedVictimAction;
+    online = modelEnded = false;
     limit = capacity;
     currentStage = stage;
     for (int i = 0; i < 3; ++i) {
@@ -56,8 +60,13 @@ static void runPairedScene(int model, int stage, int capacity)
         assert(copies[0].partner == &copies[1] && copies[1].partner == &copies[0]);
         assert(copies[1].action == 13 && copies[2].action == 14 && copies[2].sharedAnimations == motions);
         assert(copies[2].events == scene.events && (copies[2].lighting.renderFlags & 0x1000));
-        scene.update(&scene);
-        assert(copies[0].action == 12 && scene.phase == 5);
+        tick();
+        assert(copies[0].action == 12 && scene.phase == 5 && shots == 1 && events == 1);
+        for (int role = 0; role < 3; ++role) {
+            assert(copies[role].animation == 164 + role);
+            assert((copies[role].flags & AnchorsSet) && !copies[role].requests);
+            assert(bool(copies[role].flags & SharedAnimation) == bool(role));
+        }
         int count = 0;
         for (auto *event = scene.events; event->type != FrameEnd; ++event) {
             assert(++count <= 51);
@@ -71,11 +80,14 @@ static void runPairedScene(int model, int stage, int capacity)
         }
         assert(count == (model == 50 ? 51 : 5));
         assert(sceneHits == (model == 50 ? 11 : 1) && victim->health == (model == 50 ? 40 : 80));
-        copies[0].requests = copies[1].requests = 1;
-        scene.update(&scene);
-        assert(scene.phase == 5);
-        copies[2].requests = 1;
-        scene.update(&scene);
+        copies[0].flags |= AnimationEnded;
+        copies[1].flags |= AnimationEnded;
+        tick();
+        assert(copies[0].requests && copies[1].requests && !copies[2].requests);
+        copies[2].flags |= AnimationEnded;
+        tick();
+        assert(scene.phase == 5 && copies[2].requests && events == 3);
+        tick();
     }
     assert(scene.phase == 100);
     tick();

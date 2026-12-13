@@ -42,3 +42,6 @@ JointScene *createPairedScene(Actor *first, Actor *second, Actor *victim, const 
                               int action, int shot, ActorFrameEvent *events);
 void damageScenePlayer(Actor *source, unsigned *value);
 extern ActorFrameEvent em15PairedEvents[], bs05PairedEvents[];
+void pairedLeadAction(Actor *actor);
+void pairedHelperAction(Actor *actor);
+void pairedVictimAction(Actor *actor);

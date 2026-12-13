@@ -5319,3 +5319,15 @@ fixture calls each embedded function pointer and checks the 60 and
 20 total damage to player zero with an unprotected target and a
 fixed subtraction stub. The actor actions themselves are separate
 from this test of the controller and event tables.
+
+## Paired scene roles
+
+Types 41 and 70 share actions 12, 13 and 14. The lead starts the
+camera and plays animation 164. The helper and victim share the
+lead's animation table for 165 and 166. The victim also processes
+the event track. Each actor signals its own animation end.
+
+The scene test runs the role callbacks and delays the victim's
+completion to check that the manager waits for every request.
+Only the lead opens a shot. Shot 41 selects the effect named
+EffectEnemyJointStealthKaguraWolf1 in the executable.
