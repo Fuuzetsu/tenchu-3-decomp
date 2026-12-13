@@ -9,21 +9,26 @@ struct ItemShadow {
     short ready;
 };
 
+struct WorldItem;
+typedef void (*DrawGrapple)(WorldItem *item, WorldItem *hook);
+
 struct WorldItem : CollisionBody {
     union { unsigned flags; short lowFlags; };
     short phase;
-    signed char spawnMode, unknownA7;
+    signed char spawnMode;
+    unsigned char ripplePhase;
     Actor *owner;
     TaskCallback action, postAction;
     short ownerAction, joint, floorTimer, unknownBA;
     int areaLayer;
     ModelLighting lighting;
-    Vec4 displacement, surfaceNormal;
+    Vec4 displacement;
+    union { Vec4 surfaceNormal, grappleTarget; };
     float speed;
     unsigned char unknown27C[12];
     ItemShadow shadow;
     union {
-        Vec4 velocity, previousPosition;
+        Vec4 velocity, previousPosition, launchPosition;
         struct { WorldItem *parentItem; float targetSpin, spin; short spinTime; };
     };
     union {
@@ -55,14 +60,21 @@ struct WorldItem : CollisionBody {
             };
             int settledCount;
             short part, scatterMode;
-            unsigned char unknown2D8[0xc];
-            short hookState, unknown2E6;
+            unsigned char unknown2D8[0x10];
         };
         struct {
             Vec4 anchor;
             float frames, interval, phase, phaseY;
             float lateral, lift, frequency, terminalPhase;
         } reel;
+        struct {
+            float sideStep, sideDecay, side;
+            float verticalStep, verticalDecay, sag;
+            float sideRipple, verticalRipple;
+            float duration, speed;
+            DrawGrapple draw;
+            short points, waveFrame;
+        } grapple;
     };
 };
 

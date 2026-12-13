@@ -14,3 +14,4 @@ extern AnimationChange playerAnimationChanges[2];
 extern AnimationChange actorAnimationChanges[];
 extern SpritePacket *spriteBuffer;
 float fitAnimationPose(struct JointPose *buffer, ModelLighting *model, int id);
+void drawAimMarker(int visible, int valid, int player);

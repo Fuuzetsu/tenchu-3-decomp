@@ -4199,3 +4199,37 @@ It checks the event lists selected at the playback boundary. The
 independent event tests cover playback itself. The fixture also
 checks the two players' counters, health display, cloth reset, gauge
 amounts, blocked hits and healing.
+
+## Grapple targeting, cable geometry and aiming marker
+
+The grapple uses item 0. It tests the camera ray and the launch
+segment separately. Both use the distance from joint 9 for the
+range test. A terrain crossing backs up one cell only if both
+horizontal step components are nonzero. A stage face can override
+the terrain result. Flag 8 disallows attachment, and the secondary
+contact must be strictly within 30 units.
+
+The item position follows a straight line. The visible hook adds
+a lateral offset and sag, both driven by decreasing step sizes.
+The launch sets mode 2. Reaching the target height stops travel,
+plays the impact effect and starts reducing the curvature. After
+attachment the line starts at the moving hand. A change of owner
+action cancels the item and resets the model pitch.
+
+The three strips have different endpoints. The curved strip snaps
+its last vertex to the model. The taut strip writes the last point
+before replacing it with the model coordinates, so it can overshoot.
+The loose strip increments the count only once outside the loop.
+It also passes a local cursor without initializing it. The callee
+ignores that argument. The host item tests use zero-initialized
+stack storage for this path.
+
+The HUD marker uses texture 2 and two brightness levels. On the
+host, visibility and target validity share the animation change
+record's actor index byte. The local display uses the full screen,
+one half of a split screen or the connected player's view.
+
+The fixtures cover terrain and face precedence, secondary contacts,
+exact range boundaries, all three strips, endpoint recording, hold
+and release, a failed launch and all four marker display modes.
+Normal and sanitized item tests pass.

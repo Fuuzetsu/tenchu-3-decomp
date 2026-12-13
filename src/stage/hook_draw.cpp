@@ -1,15 +1,4 @@
 #include "hook_strip.h"
-#include "send_effect.h"
-
-#define RECORD_HOOK(start, end)                         \
-    if (onlineSessionActive() && isSessionHost()) {      \
-        LongEffect event;                               \
-        memset(&event, 0, sizeof(event));                \
-        event.type = 34;                                \
-        packEffectPosition(event.value, start);          \
-        packEffectPosition(&event.value[3], end);        \
-        recordEffect(&event, 1);                        \
-    }
 
 void returningHookOffset(WorldItem *hook, Vec4 *offset, float *phaseX, float *phaseZ)
 {

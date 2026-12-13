@@ -7,6 +7,8 @@ Actor *playerActors[2];
 MissionStats missionStats[2];
 float heightMapSpacing = 10.0f;
 static Vec4 cell[4], clearance;
+static CollisionResult grappleContact;
+static Vec4 grappleTrace;
 static bool hasCell, blocked;
 
 int terrainQuadMaterial(const Vec4 *, Vec4 *out, unsigned char *material)
@@ -21,6 +23,12 @@ int terrainQuadMaterial(const Vec4 *, Vec4 *out, unsigned char *material)
 
 int traceStageLine(CollisionBody *, const Vec4 *step, CollisionResult *hit, unsigned mask, unsigned flags)
 {
+    if (mask == 0x60000) {
+        assert(!flags);
+        grappleTrace = *step;
+        *hit = grappleContact;
+        return hit->count || hit->normalCount;
+    }
     assert(mask == 0x40000 && !flags);
     clearance = *step;
     hit->count = blocked;

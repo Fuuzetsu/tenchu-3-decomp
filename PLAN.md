@@ -1237,3 +1237,11 @@ checks 1,087,632 code/table bytes, 227,253 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. The Xbox disc
 checks passed again after the item callbacks. Continue with grapple
 targeting, travel, attachment and the remaining stage markers.
+
+## Grapple targeting, cable geometry and aiming marker
+
+2,595 reviewed functions and 51 generated entries match. The build
+checks 1,095,326 code/table bytes, 227,257 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Fifteen entries
+remain between the item manager and the end of the revival routines,
+including stage pickups, equipment and independent attack effects.

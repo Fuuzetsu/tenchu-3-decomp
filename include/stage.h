@@ -75,6 +75,14 @@ struct ActorImpact {
     int fallAnimation, downAnimation, getUpAnimation;
 };
 
+struct GrappleTarget {
+    Vec4 position;
+    unsigned char unknown10[0x14];
+    float progress, range, heading;
+    unsigned surface;
+    int timer;
+};
+
 struct Actor : CollisionBody {
     ModelLighting lighting;
     unsigned char unknown238[0x20];
@@ -195,6 +203,7 @@ struct Actor : CollisionBody {
     ActorInputHistory inputHistory;
     union {
         ActorImpact impact;
+        GrappleTarget grapple;
         struct {
             unsigned char unknown6d0[0x10];
             union { float viewX; Actor *stealthPartner; };

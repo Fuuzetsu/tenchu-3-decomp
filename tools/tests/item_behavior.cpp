@@ -332,6 +332,7 @@ static void checkPinwheelTriggering()
 #include "item_devices.cpp"
 #include "item_projectile.cpp"
 #include "item_hook.cpp"
+#include "item_grapple.cpp"
 
 static void checkBehavior()
 {
@@ -361,6 +362,9 @@ static void checkBehavior()
     checkRevival();
     checkSpreadShots();
     checkItemHooks();
+    checkGrappleTarget();
+    checkGrappleMotion();
+    checkAimMarker();
     assert(!actorBodyCount);
     finish();
 }

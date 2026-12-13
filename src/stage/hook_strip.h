@@ -4,6 +4,7 @@
 #include "effect_render.h"
 #include "item_hook.h"
 #include "screen.h"
+#include "send_effect.h"
 
 #define BEGIN_HOOK_STRIP(screen)                         \
     effectView(screen, &view);                           \
@@ -24,3 +25,14 @@
 
 PacketCursor *appendCordVertex(PacketCursor *cursor, const Vec4 *point, int u, int v,
                                int *written, unsigned alpha, void *unused);
+
+
+#define RECORD_HOOK(start, end)                         \
+    if (onlineSessionActive() && isSessionHost()) {      \
+        LongEffect event;                               \
+        memset(&event, 0, sizeof(event));                \
+        event.type = 34;                                \
+        packEffectPosition(event.value, start);          \
+        packEffectPosition(&event.value[3], end);        \
+        recordEffect(&event, 1);                        \
+    }

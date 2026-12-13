@@ -737,12 +737,16 @@
 00276140 00276140 reviewed Item definitions, spawn modes and pinwheel attachments
 002761a0 002761a0 reviewed World item lifetime, enemy attention and visibility
 00276240 00276670 reviewed Item aiming, surface contacts and terrain sweeps
+002779f0 002779f0 reviewed Grapple targeting, cable geometry and aiming marker
 00277ca0 00277ca0 reviewed World item pool, timers and shadows
 00277d10 00277d10 reviewed Matrices and projection
 00277d40 00277d70 reviewed Item aiming, surface contacts and terrain sweeps
+00277da0 00277dd0 reviewed Grapple targeting, cable geometry and aiming marker
 00277e30 00277e30 reviewed Effect drawing and screen capture
 00277ed0 00277ed0 reviewed Kumihimo, actor drops and damage credit
+00277f70 00279aa0 reviewed Grapple targeting, cable geometry and aiming marker
 00279ac0 00279ac0 reviewed Item definitions, spawn modes and pinwheel attachments
+00279ae0 00279ae0 reviewed Grapple targeting, cable geometry and aiming marker
 00279b30 0027b0f0 reviewed Retrieving hook and iron spike
 0027b4b0 0027ba20 reviewed Kumihimo, actor drops and damage credit
 0027bac0 0027bac0 reviewed Camera setup

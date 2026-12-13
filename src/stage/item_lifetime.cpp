@@ -7,7 +7,7 @@ void initWorldItem(WorldItem *item, const Vec4 *position, int category, unsigned
 {
     zeroVector(&item->lighting.rotation);
     item->lighting.position.w = 1.0f;
-    item->unknownA7 = 0;
+    item->ripplePhase = 0;
     initBody(item, position, &item->lighting.rotation, 5.0f, -10.0f, category);
     item->bodyType = 2;
     item->shape = 0;

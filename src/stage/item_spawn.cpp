@@ -160,7 +160,7 @@ void releaseHeldItem(void *data)
 
 void resetHookState(WorldItem *item)
 {
-    item->hookState = 0;
+    item->grapple.points = 0;
 }
 
 DATA_SECTION Vec4 riceColors[5] = {

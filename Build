@@ -155,6 +155,7 @@ case "${1:-}" in
         src/math/{copy,distance,vector}.cpp -o .build/test-recovery
     .build/test-recovery
     "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing -ftrivial-auto-var-init=zero tools/tests/items.cpp \
+        src/stage/{aim_marker,grapple,grapple_curve,grapple_draw,grapple_target}.cpp src/math/truncate.cpp \
         src/stage/{hook_pickup,hook_launch,hook_draw,hook_return,effect_slots}.cpp src/draw/trail.cpp \
         src/stage/{item_potion,item_projectile,item_projectile_aim,item_projectile_draw,item_projectile_hit,player_camera}.cpp \
         src/stage/motion_trail.cpp src/math/{projection,transform}.cpp \
