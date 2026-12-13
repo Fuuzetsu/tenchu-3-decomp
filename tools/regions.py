@@ -122,6 +122,6 @@ def audit(image: Image, entries: Iterable["Placement"]):
         and not p.folded
         and image.sections[".text"].contains(p.address, p.size)
         # These frameless cleanup routines belong to their parent function.
-        and not (p.symbol.startswith("__unwind$") and 0x33A4B0 <= p.address < 0x33ABA0)
+        and not (p.symbol.startswith("__unwind$") and 0x33A470 <= p.address < 0x33ABA0)
     )
     return spans, classify(spans, owned)

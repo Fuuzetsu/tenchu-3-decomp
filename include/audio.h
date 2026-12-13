@@ -42,7 +42,7 @@ struct GameAudio {
     int listener;
     EffectSlot effects[EffectChannels];
     int nextSlot;
-    unsigned char unknown1a8[0x1c];
+    AudioPath mediaRoot;
     int effectsLevel;
     bool distanceOnly;
     SoundBank *commonBank, *sceneBank;
@@ -63,6 +63,7 @@ struct GameAudio {
     AudioPath path;
     AudioEnvironment environment;
 
+    GameAudio();
     void update();
     void moveListener(const ApiVector3 &position);
     void turnListener(const ApiVector3 &front, const ApiVector3 &up);
@@ -115,6 +116,8 @@ struct GameAudio {
 
 extern GameAudio *gameAudio;
 
+void initAudio();
+void updateAudio();
 int initMusic();
 int loadMusic(unsigned short track);
 int loadLoopingMusic(unsigned short track);

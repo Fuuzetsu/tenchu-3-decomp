@@ -4,6 +4,7 @@
 
 extern float fabs(float value);
 
+extern DATA_SECTION const float soundDistanceFactor = 0.01f;
 extern DATA_SECTION const float effectMinDistance = 300.0f;
 extern DATA_SECTION const float effectMaxDistance = 1000.0f;
 extern DATA_SECTION const float effectRolloff = 1.0f;

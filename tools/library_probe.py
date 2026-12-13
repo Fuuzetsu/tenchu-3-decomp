@@ -102,7 +102,7 @@ def references(
             if not name.startswith(EXTERNAL[target]):
                 return None
         elif name.startswith("__ehhandler$"):
-            if not 0x33A4B0 <= target < 0x33ABA0:
+            if not 0x33A470 <= target < 0x33ABA0:
                 return None
         elif name.startswith(("??_C@", "?npos@")):
             data = sections[symbol.section].data

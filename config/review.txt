@@ -31,6 +31,7 @@
 000247e0 00024ac0 reviewed Texture directories
 00024b30 00024b30 reviewed Media containers
 00024b90 00024cf0 reviewed Texture cache
+00024d50 00024d50 reviewed Game audio startup
 000251c0 000252a0 reviewed Settings and game audio
 00025300 00025300 reviewed Sound bank languages and music cache
 000258d0 000258d0 reviewed Settings and game audio
@@ -1084,6 +1085,7 @@
 002bdb70 002be050 reviewed Mission and multiplayer resources
 002be230 002bf0c0 reviewed Model requests and scene loader
 002bf2b0 002bf5c0 reviewed Settings and game audio
+002bf5e0 002bf6d0 reviewed Game audio startup
 002bf6e0 002bf8f0 reviewed Settings and game audio
 002bfcf0 002bfcf0 reviewed Sliding doors and keys
 002bfd30 002bff50 reviewed Settings and game audio

@@ -38,6 +38,8 @@ struct TrackIterator {
 };
 
 struct TrackCache {
+    TrackCache();
+    ~TrackCache();
     unsigned char storage[16];
     TrackIterator begin();
     TrackIterator end();

@@ -6353,3 +6353,19 @@ worker, forces both early returns, checks all slot numbers and leaves
 one object on each list for shutdown. The two container destructors
 were reproduced by constructing automatic map and queue objects in the
 compiler probe.
+
+## Game audio startup
+
+The controller owns two archive readers, the device mixer and a scene.
+It assigns the media root twice, opens s.con and e.con and polls the
+first archive until extraction of ten3fx.bin completes. After creating
+the scene it resets all 48 channel slots and allocates the common, stage,
+scene and two player banks. The distance conversion defaults to 0.01.
+The last device call defers the change until the mixer runs.
+
+Only construction is guarded by the global pointer. Each call to the
+startup routine reapplies both saved volumes, loads the common bank and
+starts sound 79 at the origin with looping enabled. The host test stalls
+the extraction twice, checks the initial slots and environment, then
+swaps the volume settings and re-enters startup. The device and archive
+operations are test doubles.

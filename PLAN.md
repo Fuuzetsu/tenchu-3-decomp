@@ -1793,3 +1793,11 @@ The two lifecycle methods add 1,083 instruction bytes. One deleting
 destructor and 304 exception bytes are checked separately. With 244
 standard-library matches confirmed by the compiler probes, the survey
 has 3,911 reviewed and 2,053 unclassified entries.
+
+## Game audio startup
+
+Three more functions contribute 1,371 instruction bytes, 51 constant
+bytes and 250 exception bytes. The earliest confirmed exception cleanup
+now begins at 0x33a470. There are 3,914 reviewed functions and 2,050
+unclassified entries. All 531 banks passed disc verification after the
+mixer lifecycle changes.

@@ -555,3 +555,10 @@ int main()
 AudioService::~AudioService() {}
 AudioMixer::~AudioMixer() {}
 void AudioMixer::update() {}
+
+// The bank, listener and track tests supply their own devices and paths.
+TrackCache::TrackCache() {}
+TrackCache::~TrackCache() {}
+GameAudio::GameAudio()
+    : listener(0), nextSlot(0), distanceOnly(false), stageMap(nullptr),
+      stream(nullptr), musicState(MusicIdle), loadState(0), environment{} {}
