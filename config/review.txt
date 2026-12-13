@@ -860,6 +860,7 @@
 00233e30 00233e30 reviewed Multi-step startup and animated scenery
 00233ec0 00233ee0 reviewed Stage areas and item actions
 00233f00 00233f50 reviewed Saved progress
+00233ff0 00235330 reviewed Save and load tasks
 00235640 00235640 reviewed Model resources and channel binding
 00235870 00235870 reviewed Model draw submission
 00235910 002359a0 reviewed Model resources and channel binding

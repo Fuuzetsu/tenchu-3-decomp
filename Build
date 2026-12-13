@@ -171,6 +171,9 @@ case "${1:-}" in
     "${host[@]}" tools/tests/screen_effects.cpp \
         src/draw/{frame_effects,indicator,overlay,pause_screen}.cpp src/stage/pause_objective.cpp -o .build/test-screen_effects
     .build/test-screen_effects
+    "${host[@]}" tools/tests/save_task.cpp \
+        src/save/{auto_load,manual,messages,progress,warnings}.cpp src/draw/{dialog,sprite}.cpp -o .build/test-save_task
+    .build/test-save_task
     "${host[@]}" tools/tests/commands.cpp \
         src/math/angles.cpp src/stage/{actor_commands,command_actions,command_patterns,enemy_init,item_use}.cpp -o .build/test-commands
     .build/test-commands

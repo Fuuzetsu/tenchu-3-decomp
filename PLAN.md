@@ -1854,3 +1854,10 @@ Screen packet tests also pass under both sanitizers.
 The task, message selector and three route or move checks add 631
 code and table bytes plus 1,017 bytes of text. The survey has 3,954
 reviewed and 2,005 unclassified entries.
+
+## Save and load tasks
+
+Eleven routines add 5,605 bytes of code and jump tables. The 24
+message and digit layouts add 768 bytes. The host tests pass under
+both sanitizers. The survey has 3,965 reviewed and 1,994 unclassified
+entries.

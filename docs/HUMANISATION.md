@@ -6548,3 +6548,27 @@ move tables, with an override in the progress flags.
 
 The screen fixture checks both sides of the threshold, each language
 and the fallback, row counts, both markers and the suppressions.
+
+## Save and load tasks
+
+Startup distinguishes an absent save (20) from a failed read (10).
+Success copies just the progress region into the live state and
+displays a 60-frame notice. An account notice can precede the load
+warning. Acknowledging an unreadable save calls the platform delete
+operation before the separate prompt to create a replacement. The
+warning uses the default save for that operation.
+
+Manual saves take a snapshot of progress when the task is created.
+An existing slot leads to the overwrite question. New files need
+three blocks. When storage is low the game uses the signed block
+result plus two to select a digit. With no primary pad the startup
+warning uses shared input. Manual load and save each show two timed
+messages on success. The update that starts the timer also consumes
+one tick. Several message names and unused state fields are inferred
+from their callers.
+
+The save fixture uses the recovered dialog timing, sprite builder and
+24 layouts. It tests both controller paths, both kinds of startup
+failure, replacement, cancellation, overwrite, write failure, a
+dashboard request and success timers. Storage, account services,
+dashboard and deletion are simulated in memory.
