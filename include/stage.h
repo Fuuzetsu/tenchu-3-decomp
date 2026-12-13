@@ -31,7 +31,8 @@ struct ActionBlend {
 struct ActorType {
     unsigned char character, appearance;
     unsigned short category, attachmentId;
-    unsigned char unknown06[6];
+    unsigned char unknown06[4];
+    short clashFollowFrame;
     unsigned short *voices;
     ActionBlend *actionBlends;
     ActorAction *actions;
@@ -55,6 +56,12 @@ struct ActorInputHistory {
     unsigned matches;
     int index, unknown0c;
     union { float headings[16]; unsigned char bytes[64]; };
+};
+
+struct BladeClash {
+    Actor *opponent;
+    int presses, frames, unknown0c;
+    int outcome, flashPhase, flashDelay, soundDelay, recovery;
 };
 
 struct ActorRevival {
@@ -280,7 +287,7 @@ struct Actor : CollisionBody {
     ActorInputHistory inputHistory;
     union {
         ActorImpact impact;
-        Actor *clashTarget;
+        BladeClash clash;
         ActorRevival revival;
         ActorFall fall;
         WallKickMotion wallKick;

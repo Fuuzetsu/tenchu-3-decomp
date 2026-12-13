@@ -4995,3 +4995,27 @@ while the last candidate visited can receive the camera references even
 if rejected. Tests reproduce this with three bodies. They also check
 both contact priorities, turning and lock distances, clash probability,
 reversed grabs, split-screen selection and the floor slope cutoff.
+
+## Dragging and blade clash actions
+
+Action 100 starts with the lift, then switches between holding still
+and moving. Three interruption branches test a constant zero in the
+Xbox build. Releasing B or the left trigger, or reaching a surface with
+normal Y below 0.99, starts the release animation. At frame 33 the
+player lets go. Action 101 tracks joint six at the holder's height and
+turns joint twenty as the stick moves. Landing restores the previous
+action and registers the body again, with special phases for actions
+23 and 24.
+
+In action 74, slot zero runs the timer and the other participant
+follows its outcome. Both count new X presses. The leader gets 100
+or 120 input ticks depending on the frame rate. A margin of two or
+less gives a 50 percent chance. Each additional group of three presses
+changes it by ten points, capped at 90 and floored at 10. Animation 182
+is the win and 183 the loss. A recent X input from the winning actor
+can branch to action 60 after the character's follow-up frame.
+
+Tests run both actors through the drag and landing with the pairing,
+drop and animation routines. They check the angle limit and change of
+direction, both clash timers, both sides of each probability boundary,
+the TubChk task, interruption and the follow-up on either side.

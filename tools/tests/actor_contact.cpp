@@ -18,8 +18,9 @@ MissionStats missionStats[2];
 
 static Actor player, peer, first, second, third;
 static ActorType types[5];
-static ActorAnimation animations[2];
-static ActorAction actions[102], behaviors[7];
+static ActorAnimation animations[240];
+static ActionBlend blends[80];
+static ActorAction actions[102], behaviors[10];
 static CollisionBody *list[8];
 static float floorSlope;
 static int sight, blocked, roll, online, healthCalls;
@@ -27,7 +28,7 @@ static constexpr float pi = 3.14159265f;
 
 void standByAction(Actor *) {}
 static void active(Actor *) {}
-int randomBelow(int range) { assert(range == 100); return roll; }
+int randomBelow(int range) { assert(range == 100 || range == 8); return roll % range; }
 int onlineSessionActive() { return online; }
 int actorSightBlocked(Actor *, Actor *, int mode) { sight = mode; return blocked; }
 int traceEffectGround(float *height, float, float, float, Vec4 *normal)
@@ -51,6 +52,7 @@ static void reset()
     floorSlope = 1;
     sight = blocked = roll = online = healthCalls = 0;
     resetFallenActors();
+    actions[74] = bladeClashAction;
     actions[76] = actions[77] = actions[100] = actions[101] = behaviors[6] = active;
     int i = 0;
     for (auto *actor : {&player, &peer, &first, &second, &third}) {
@@ -60,6 +62,8 @@ static void reset()
         actor->type->actions = actions;
         actor->type->behaviors = behaviors;
         actor->type->grabReach = 30;
+        actor->animations = animations;
+        actor->actionBlends = blends;
         actor->category = i < 2 ? i + 1 : 1000;
         actor->health = 100;
         actor->playerIndex = i;
@@ -201,7 +205,7 @@ static void clash()
     blocked = 0;
     assert(checkBladeClash(&player));
     assert(player.action == 74 && first.action == 74 && !(player.flags & AttackActive));
-    assert(player.clashTarget == &first && first.clashTarget == &player);
+    assert(player.clash.opponent == &first && first.clash.opponent == &player);
     assert(first.shotSubject == &first && player.shotSubject == &first);
     assert(first.shotTarget == &player && player.shotTarget == &player);
     assert((first.flags & ActorInEvent) && (first.combatFlags & 64));
@@ -303,6 +307,8 @@ static void drag()
     assert(!second.shotSubject && third.shotTarget == &player && third.action == 45);
 }
 
+#include "paired_actions.cpp"
+
 int main()
 {
     initView();
@@ -311,4 +317,6 @@ int main()
     clash();
     grab();
     drag();
+    dragActions();
+    clashActions();
 }

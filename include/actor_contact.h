@@ -24,3 +24,17 @@ void oppositeMotionOffset(Actor *actor, int animation, float *x, float *z);
 void setDamageGrace(Actor *actor, short frames);
 void setActorTimer(Actor *actor, short frames);
 void resetGrabGrace(Actor *actor, short frames);
+
+void dragBodyAction(Actor *actor);
+int dragInterrupted(Actor *body, Actor *holder);
+void draggedBodyAction(Actor *body);
+
+struct ClashWatch : Task {
+    Actor *owner;
+};
+
+void bladeClashAction(Actor *actor);
+void leadBladeClash(Actor *actor);
+void followBladeClash(Actor *actor);
+void watchClash(void *data);
+void stepClashFlash(Actor *actor);

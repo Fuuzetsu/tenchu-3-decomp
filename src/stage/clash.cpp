@@ -4,7 +4,7 @@
 void startBladeClash(Actor *target, Actor *instigator)
 {
     setActorAction(target, 74);
-    target->clashTarget = instigator;
+    target->clash.opponent = instigator;
     target->shotTarget = instigator;
     target->shotSubject = target;
     target->combatFlags |= 64;
@@ -63,7 +63,7 @@ int checkBladeClash(Actor *actor)
         if (actorSightBlocked(actor, s.target, 6))
             continue;
         setActorAction(actor, 74);
-        actor->clashTarget = (Actor *)s.body;
+        actor->clash.opponent = (Actor *)s.body;
         endAttack(actor);
         if (actor->lighting.modelId != 15)
             setAttachmentVisibility(&actor->lighting, 1, 0);

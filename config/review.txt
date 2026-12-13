@@ -224,10 +224,12 @@
 000a6990 000a6990 reviewed Equipment changes and timed particles
 000a6ae0 000a6b70 reviewed Actor status and positioning
 000a6ec0 000a6ec0 reviewed Enemy updates and frame playback
+000a7050 000a70b0 reviewed Dragging and blade clash actions
 000a7140 000a7460 reviewed Falling, landing and Wall Kick
 000a7970 000a7af0 reviewed Hanging, lateral movement and climbing
 000acde0 000acde0 reviewed Model lighting queries
 000ace40 000ace40 reviewed Enemy updates and frame playback
+000ace70 000ad2a0 reviewed Dragging and blade clash actions
 000ada20 000add50 reviewed Actor aim, hook casts and grapple movement
 000ae670 000ae670 library C math inline for atanf
 000ae690 000af250 reviewed Actor aim, hook casts and grapple movement
@@ -382,6 +384,7 @@
 001dc0b0 001dc630 reviewed Enemy updates and frame playback
 001dc950 001dc950 reviewed Enemy updates and frame playback
 001e4b60 001e4b90 reviewed Enemy updates and frame playback
+001e59f0 001e6380 reviewed Dragging and blade clash actions
 001e63d0 001e63d0 reviewed Shared alert and defeat controller
 001e6e10 001e6e10 reviewed Task scheduling
 001e6e20 001e81c0 reviewed Enemy placement and patrol commands

@@ -1428,3 +1428,9 @@ functions bring the totals to 2,900 reviewed and 51 generated functions.
 Twenty more functions match for contact priority and movement, lock-on,
 clashes, standing grabs and selection of fallen actors. The totals are
 2,920 reviewed and 51 generated functions.
+
+## Dragging and blade clash actions
+
+Eight functions and three frame event lists match for actions 74, 100
+and 101, including the TubChk effect lifetime and the return from a
+drop. The totals are 2,928 reviewed and 51 generated functions.
