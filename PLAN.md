@@ -1643,3 +1643,8 @@ with fire breath and the TeIce fragment renderer. The totals are
 
 Twenty-eight functions match through the TspkS smoke pass.
 The totals are 3,475 reviewed and 51 generated functions.
+
+## Cutscene wave and rising rock
+
+Fifteen functions and the wave chip vertices match. The totals
+are 3,490 reviewed and 51 generated functions.

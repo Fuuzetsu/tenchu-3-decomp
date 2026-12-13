@@ -95,13 +95,14 @@ void initModelAnimation(ModelLighting *model, int bank, int offset)
 int advanceModelAnimation(ModelLighting *) { ++advanced; return 1; }
 int drawActorModel(ModelLighting *, int mode) { assert(mode == 2); ++draws; return 1; }
 
-ModelLighting *iceModel;
-int iceDraws, iceReleases;
+ModelLighting *testLegacyModel;
+int testLegacyFile = 67;
+int legacyDraws, legacyReleases;
 
 void initLegacyItem(ModelLighting *model, const int *offset, unsigned variant, int file, signed char mode)
 {
-    if (model == iceModel)
-        assert(!offset && !variant && !mode && file == 67);
+    if (model == testLegacyModel)
+        assert(!offset && !variant && !mode && file == testLegacyFile);
     else
         assert(offset && !variant && mode == 1);
     *model = {};
@@ -115,15 +116,15 @@ void initLegacyFile(ModelLighting *model, const int *offset, unsigned variant, c
 }
 void releaseLegacyModel(ModelLighting *model)
 {
-    if (iceModel && model == iceModel)
-        ++iceReleases;
+    if (testLegacyModel && model == testLegacyModel)
+        ++legacyReleases;
 }
 void updateModelBounds(ModelLighting *) {}
 int drawModel(ModelLighting *model, int mode)
 {
     assert(mode == 2);
-    if (iceModel && model == iceModel)
-        ++iceDraws;
+    if (testLegacyModel && model == testLegacyModel)
+        ++legacyDraws;
     ++draws;
     return 1;
 }

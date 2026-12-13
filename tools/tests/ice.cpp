@@ -9,8 +9,8 @@
 
 extern int online, effectRoll;
 extern float roll;
-extern ModelLighting *iceModel;
-extern int iceDraws, iceReleases;
+extern ModelLighting *testLegacyModel;
+extern int legacyDraws, legacyReleases;
 void setTestSessionHost(bool value);
 template <> void drawSolidFace<TriangleList, BlendOne>(int, unsigned) { assert(false); }
 
@@ -67,15 +67,15 @@ static void hostIce()
     Vec4 center = {3, 0, 200, 1}, direction = {0, 0, 10, 0};
     recordedEffectMask = 1;
     auto *ice = createIceEffect(&center, &direction);
-    iceModel = &ice->model;
+    testLegacyModel = &ice->model;
     assert(ice->id == 1 && recordedEffectMask == 3 && longEffectCount == 1);
     assert(longEffects[0].type == 92 && longEffects[0].option == 1 && longEffects[0].value[5] == 10);
     tick();
-    assert(iceDraws == 1 && iceModel->modelId == 67 && !iceModel->rotation.y);
+    assert(legacyDraws == 1 && testLegacyModel->modelId == 67 && !testLegacyModel->rotation.y);
     assert(ice->mist.timer[29] == 20 && ice->chips.size[15] == 7.5f);
     center.x = 7;
     tick();
-    assert(iceDraws == 2 && ice->direction.x == 1 && iceModel->rotation.y > 1.57f);
+    assert(legacyDraws == 2 && ice->direction.x == 1 && testLegacyModel->rotation.y > 1.57f);
     assert(shortEffectCount == 2 && shortEffects[1].type == 93 && shortEffects[1].value[0] == 7);
     assert(effectCount[0] == 46 && effectCount[1] == 46);
     assert(packet(1, 0)[3].bits == 6 && packet(1, 0)[25].bits == 0x14808080);
@@ -93,12 +93,12 @@ static void hostIce()
     assert(packet(0, 0)[24].bits == 0x1e808080 && packet(0, 0)[28].bits == 0x3c808080);
     for (int i = 2; i < 40; ++i)
         tick();
-    assert(!ice->life && iceDraws == 6 && !iceReleases && !effectCount[1]);
+    assert(!ice->life && legacyDraws == 6 && !legacyReleases && !effectCount[1]);
     tick();
-    assert(ice->phase == 101 && !iceReleases);
+    assert(ice->phase == 101 && !legacyReleases);
     tick();
-    assert(iceReleases == 1);
-    iceModel = nullptr;
+    assert(legacyReleases == 1);
+    testLegacyModel = nullptr;
     for (int i = 0; i < 20; ++i)
         tick();
     assert(taskCount == 2);
@@ -112,7 +112,7 @@ static void clientIce()
     recordedEffectId = 4;
     recordedTimers[4] = 1;
     auto *ice = createIceEffect(&center, &direction);
-    iceModel = &ice->model;
+    testLegacyModel = &ice->model;
     tick();
     recordedTimers[4] = 0;
     center.x = 9;
@@ -125,8 +125,8 @@ static void clientIce()
     tick();
     tick();
     stageSignals = 0;
-    assert(taskCount == 2 && iceReleases == 2 && !shortEffectCount && !longEffectCount);
-    iceModel = nullptr;
+    assert(taskCount == 2 && legacyReleases == 2 && !shortEffectCount && !longEffectCount);
+    testLegacyModel = nullptr;
 }
 
 void checkIce()

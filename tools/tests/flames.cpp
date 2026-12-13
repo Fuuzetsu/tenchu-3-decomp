@@ -19,7 +19,8 @@ float captureWidth = 640, captureHeight = 480;
 int online, effectRoll = -1;
 int onlineSessionActive() { return online; }
 float roll = 0.5f;
-float randomUnit() { return roll; }
+unsigned unitDraws;
+float randomUnit() { ++unitDraws; return roll; }
 int randomBelow(int n) { return effectRoll < 0 ? n / 2 : effectRoll % n; }
 ApiVector4::ApiVector4(float a, float b, float c, float d)
 {
@@ -451,6 +452,7 @@ void checkGatotu();
 void checkOfuda();
 void checkIce();
 void checkMagicSpark();
+void checkCutWave();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -491,6 +493,7 @@ int main()
     checkOfuda();
     checkIce();
     checkMagicSpark();
+    checkCutWave();
     checkCutParticles();
     checkRibbons();
 }

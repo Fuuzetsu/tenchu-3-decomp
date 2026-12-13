@@ -356,6 +356,7 @@
 0015a7f0 0015b0b0 reviewed Burning manager and joint flames
 0015b660 0015e0a0 reviewed Poison cloud and TeIce
 0015e420 00162e20 reviewed Magic spark and circle
+00163360 00164e80 reviewed Cutscene wave and rising rock
 00168b60 00168bc0 reviewed Starting an enemy task
 00168bf0 0016b3f0 reviewed Colored enemy aura and arc lighting
 0016b650 0016d430 reviewed Second aura, capture shimmer and colored breath

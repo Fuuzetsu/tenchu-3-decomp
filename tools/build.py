@@ -41,6 +41,7 @@ UNIT_FLAGS = {
     "stage/magic_spark.cpp": ["/GS"],
     "stage/ofuda_flight.cpp": ["/GS"],
     "stage/poison_effect.cpp": ["/GS"],
+    "stage/rising_rock.cpp": ["/GS"],
     "stage/mc_gun.cpp": ["/GS"],
     "stage/recorded_effects.cpp": ["/GS"],
     "stage/stage26_flare.cpp": ["/GS"],

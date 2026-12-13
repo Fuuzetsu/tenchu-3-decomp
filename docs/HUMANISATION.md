@@ -5798,3 +5798,22 @@ in view. Thirty smoke sprites can outlive the parent by ten ticks.
 Tests check the first 71 packets per view, the light cutoff and
 delayed rays, alternate drawing, both constructors, host events,
 stage shutdown and normal retirement.
+
+## Cutscene wave and rising rock
+
+Wave casts 64 columns around its origin. Each upper endpoint
+rises while the base stays put, and each quad doubles the vertical
+distance from its midpoint. Thirty-two chips use a common triangle
+with a separate random offset on every component of every corner.
+Even an alternate draw consumes nine random values per active
+chip per view. The two layers stop replacing expired particles at
+50 and 40 ticks remaining, respectively.
+
+Rock uses the same motion with forty columns, a smaller radius,
+slower lift and a visibility check absent from Wave. Replay 96
+carries the center. Model 68 starts 200 units below it, waits,
+rises in ten steps and pauses before sinking five units per tick.
+The rise moves the model even on the frame its timer reads zero.
+Tests count the model draws and cleanup, compare an off-screen
+second view with the primary one, and check redraw sampling,
+color and particle replacement.
