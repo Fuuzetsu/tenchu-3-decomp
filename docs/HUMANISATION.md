@@ -6829,3 +6829,24 @@ switch separately. Its two session getters likewise refer to
 different words. One requests the exit and the other determines
 whether to re-enter the lobby. The sole call to initEnemies pushes
 the current stage, even though the recovered body ignores it.
+
+## Active mission controller
+
+runMission connects the loading and results tasks. Player activation
+can defer setup. The online host listens to player zero, a connected
+guest listens to player one, and local or disconnected split play
+selects distance-only audio. Both players leave through the same
+release sequence, but session exit falls through to closeMusic in
+the same tick. The split-start byte and the zeroed word next to
+modelBufferIndex have no other direct uses identified.
+
+Difficulty zero offers Continue only for a plain defeat. Accepting
+increments the score penalty after the fade. Declining marks the next
+tick to bypass the prompt. The restart action restores one Loadout,
+as saved by the title controller. Changing items can restore the
+full progress snapshot instead. Stage 28 has a separate title route.
+
+The mission_play fixture runs all 31 stage indices, checks deferred
+activation, fades, music and stage release, and follows both session
+exit destinations. It uses the recovered process resets, modes, audio
+setters and progress storage with stand-ins for the subordinate tasks.
