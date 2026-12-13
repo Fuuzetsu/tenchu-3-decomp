@@ -75,3 +75,32 @@ void reattachActor(Actor *actor)
             registerActor(actor);
     }
 }
+
+void finishActorAction(Actor *actor, unsigned short action)
+{
+    ActionBlend *blend = &actor->actionBlends[action];
+    if (actor->combatFlags & 0x8000) {
+        playActorAnimation(actor, 0, blend->alternate);
+        setActorAction(actor, 0);
+    } else {
+        playActorAnimation(actor, 12, blend->normal);
+        setActorAction(actor, 3);
+    }
+}
+
+void releaseActorAnchors(Actor *actor)
+{
+    Vec4 delta;
+    if (actor->category == 5100) {
+        jointPosition(&delta, &actor->lighting, 1);
+        subtractVector(&delta, &delta, &actor->anchorA);
+        actor->lighting.position.x = actor->anchorB.x + delta.x;
+        actor->lighting.position.z = actor->anchorB.z + delta.z;
+    } else {
+        actor->lighting.position.x = actor->stagePosition.x;
+        actor->lighting.position.z = actor->stagePosition.z;
+        actor->lighting.position.y = actor->stagePosition.y;
+    }
+    actor->lighting.motionFlags |= 16;
+    actor->flags &= ~AnchorsSet;
+}

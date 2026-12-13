@@ -112,6 +112,7 @@ case "${1:-}" in
         tools/tests/skill_effects.cpp src/stage/{prop_draw,skill_cast,skill_draw,skill_dust,skill_glyphs,skill_motion}.cpp \
         tools/tests/wrath.cpp src/stage/{wrath,wrath_arcs,wrath_draw,wrath_lightning,wrath_motion,wrath_smoke,wrath_sprites}.cpp \
         tools/tests/blood.cpp src/stage/{bleed,bleed_draw,bleed_motion,death,death_draw}.cpp \
+        tools/tests/fire_breath.cpp src/math/transform.cpp src/stage/{fire_action,fire_breath,fire_breath_draw,actor_action,actor_animation,enemy_attention}.cpp \
         tools/tests/auras.cpp src/stage/{aura_breath,aura_smoke,second_aura,second_aura_draw,skull,skull_draw,head_aura,head_draw,sphere_draw,sphere_glow}.cpp \
         tools/tests/cut_particles.cpp src/stage/{appear,appear_draw,cut_circle,hya_draw,hya_effects,life_draw,life_effects,life_motion,mirror}.cpp src/draw/textured_point.cpp \
         src/stage/{aura,aura_draw,aura_lines,aura_motion,aura_presets}.cpp \

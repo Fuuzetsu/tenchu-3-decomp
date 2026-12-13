@@ -1116,3 +1116,10 @@ and their Sphe2 child through the enemy effect dispatch.
 checks 951,992 code/table bytes, 224,547 data bytes, 23,383,339 BSS bytes
 and 632 bytes of exception code and metadata. Trace the five-slot MFman
 manager and the actor action that emits its joint effect.
+
+## Fire breath and moving contacts
+
+2,305 reviewed game functions and 51 generated entries match. The build
+checks 957,674 code/table bytes, 224,559 data bytes, 23,383,343 BSS bytes
+and 632 bytes of exception code and metadata. Follow the neighboring
+GeroA effect, its moving contact and the two splash layers.

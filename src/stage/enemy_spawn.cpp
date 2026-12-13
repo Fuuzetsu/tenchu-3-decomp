@@ -90,7 +90,7 @@ int spawnPlacedEnemy(int index)
     }
     actor->type = actorTypes[placement->type];
     actor->animations = actor->type->animations;
-    actor->unknown498 = actor->type->unknown10;
+    actor->actionBlends = actor->type->actionBlends;
     actor->enemyId = placement->id;
     actor->enemyVariant = placement->variant;
     actor->enemyMode = placement->mode;
@@ -123,7 +123,7 @@ int spawnEnemy(int type, unsigned short id, float heading, const Vec4 *position)
     CREATE_ENEMY();
     actor->type = actorTypes[type];
     actor->animations = actor->type->animations;
-    actor->unknown498 = actor->type->unknown10;
+    actor->actionBlends = actor->type->actionBlends;
     actor->enemyId = id;
     actor->enemyMode = 0;
     actor->enemyVariant = 0;

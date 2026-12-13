@@ -96,7 +96,7 @@ void initEnemies()
         current->alertState = 0;
         current->type = 0;
         current->animations = 0;
-        current->unknown498 = 0;
+        current->actionBlends = 0;
         stageActors.actors[stageActors.count] = current;
         ++stageActors.count;
         ++stageActors.activeEnemies;

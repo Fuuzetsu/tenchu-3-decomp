@@ -323,6 +323,8 @@ void checkSkillEffects();
 void checkWrath();
 void checkBloodEffects();
 
+void checkFireBreath(Actor &actor, int &sound);
+
 void checkFrameEffects()
 {
     JointPose joints[34] = {};
@@ -341,5 +343,6 @@ void checkFrameEffects()
     checkWrath();
     checkBloodEffects();
     online = host = 0;
+    checkFireBreath(actor, positional);
     actor.lighting.joints = nullptr;
 }

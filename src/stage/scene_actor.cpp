@@ -137,7 +137,7 @@ Actor *createScenePlayer(short index, const Vec4 *position)
         performer->phase = 0;
         performer->type = player->type;
         performer->animations = performer->type->animations;
-        performer->unknown498 = performer->type->unknown10;
+        performer->actionBlends = performer->type->actionBlends;
         performer->playerIndex = player->playerIndex;
         copyVector(&performer->position, position);
         initBody(performer, &performer->position, &performer->lighting.rotation,

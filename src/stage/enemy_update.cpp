@@ -47,7 +47,7 @@ void updateEnemy(void *task)
                 break;
             }
             actor->animations = actor->type->animations;
-            actor->unknown498 = actor->type->unknown10;
+            actor->actionBlends = actor->type->actionBlends;
             actor->enemyId = PLACEMENT.id;
             actor->enemyVariant = PLACEMENT.variant;
             actor->enemyMode = PLACEMENT.mode;

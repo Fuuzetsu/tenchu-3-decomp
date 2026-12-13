@@ -26,7 +26,7 @@ void updateJointScene(void *task)
             sequence->actors[sequence->index]->requests = 0;
             sequence->actors[sequence->index]->type = sequence->original[sequence->index]->type;
             sequence->actors[sequence->index]->animations = sequence->original[sequence->index]->type->animations;
-            sequence->actors[sequence->index]->unknown498 = sequence->original[sequence->index]->type->unknown10;
+            sequence->actors[sequence->index]->actionBlends = sequence->original[sequence->index]->type->actionBlends;
             sequence->actors[sequence->index]->playerIndex = sequence->original[sequence->index]->playerIndex;
             sequence->actors[sequence->index]->health = sequence->original[sequence->index]->health;
             sequence->actors[sequence->index]->previousHealth = sequence->original[sequence->index]->previousHealth;

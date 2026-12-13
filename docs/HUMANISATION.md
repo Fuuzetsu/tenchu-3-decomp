@@ -3709,3 +3709,31 @@ The two-view fixture checks both sets of packets, their colors, sizes,
 depths and order, the lagged joint position, visibility and distance
 boundaries, the parent fade and the child stop flag. The fixture passes
 under address and undefined-behavior sanitizers.
+
+## Fire breath and moving contacts
+
+MFman holds five independent streams of sixty particles. Joint 10
+supplies the origin. The first thirty particles are additive and the
+remaining two groups of fifteen use separate smoke rows. Split-screen
+repeats the first view. Stopping a stream sets its life to forty,
+which prevents respawns. The manager releases the slot on the update
+after life reaches zero.
+
+Action 71 starts the stream on frame 41 at 60 Hz or 34 at 50 Hz.
+While the actor turns, it emits FIRE7 collision bodies at intervals
+of 16 or 13 ticks. Each one advances 10 or 12 units and gains four
+units of radius per tick. It checks distance before moving, so a body
+that has already covered 200 units moves once more. Unregistration
+precedes task removal. The shared initializer sets the owner, shape,
+damage, dimensions and flags for these and other attack bodies.
+
+The return animation reads the normal or alternate blend duration
+from a pair of shorts indexed by action. Releasing the anchors restores
+the stage position except for category 5100, which applies the joint
+displacement to the stored horizontal coordinates.
+
+The host test drives the scheduler, models animation completion at
+both rates, checks every live collision body and exercises cancellation,
+stage shutdown, both blend paths, all five slots and the first free
+slot after a fade. It passes under address and undefined-behavior
+sanitizers.

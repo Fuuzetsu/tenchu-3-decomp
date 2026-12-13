@@ -28,12 +28,16 @@ struct ActorAttachment : CollisionBody {
     unsigned char unknown254[0x40];
 };
 
+struct ActionBlend {
+    unsigned short normal, alternate;
+};
+
 struct ActorType {
     unsigned char character, appearance;
     unsigned short category, attachmentId;
     unsigned char unknown06[6];
     unsigned short *voices;
-    void *unknown10;
+    ActionBlend *actionBlends;
     ActorAction *actions;
     ActorAction *behaviors;
     ActorAnimation *animations;
@@ -101,7 +105,7 @@ struct Actor : CollisionBody {
     Actor *unknown484;
     Actor *shotSubject, *shotTarget, *lastAttacker;
     ActorAnimation *animations;
-    void *unknown498;
+    ActionBlend *actionBlends;
     Actor *partner;
     int pairedAction;
     float viewHeading;
@@ -310,6 +314,8 @@ int activateActor(Actor *actor);
 void detachActor(Actor *actor);
 void reattachActor(Actor *actor);
 void setActorAction(Actor *actor, int action);
+void finishActorAction(Actor *actor, unsigned short action);
+void releaseActorAnchors(Actor *actor);
 void resetActorAction(Actor *actor, int rate, int alternateRate);
 void setActorAnchors(Actor *actor, int unused);
 void playActorAnimation(Actor *actor, int animation, int blendFrames);

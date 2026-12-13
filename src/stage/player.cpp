@@ -77,7 +77,7 @@ Actor *createPlayer(unsigned char player, short type)
     actor->playerIndex = player;
     actor->type = actorTypes[type];
     actor->animations = actor->type->animations;
-    actor->unknown498 = actor->type->unknown10;
+    actor->actionBlends = actor->type->actionBlends;
     actor->requests = 0;
     return actor;
 }

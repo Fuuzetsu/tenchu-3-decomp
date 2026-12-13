@@ -294,6 +294,7 @@
 00172260 00172320 reviewed Mission effect startup, fixed flames and moon rendering
 00172370 00172370 reviewed Mission cutscene effects
 001725d0 001725d0 reviewed Ground probes and death marks
+00172610 00172e40 reviewed Fire breath and moving contacts
 00173450 00174410 reviewed Head aura and spherical glow
 00176d40 001774f0 reviewed Skull aura and capture detail
 00177d40 00177d40 reviewed Starting an enemy task
@@ -321,6 +322,8 @@
 001a7f90 001a8010 reviewed Stage rain and weather regions
 001a80c0 001a80c0 reviewed Stage 0 mesh and height swaps
 001a80d0 001aa7e0 reviewed Stage rain and weather regions
+001bc670 001bc670 reviewed Fire breath and moving contacts
+001bd530 001bda10 reviewed Fire breath and moving contacts
 001d4ea0 001d51f0 reviewed Enemy archive and route search
 001d52c0 001d6030 reviewed Enemy placement and patrol commands
 001d6240 001d65c0 reviewed Starting an enemy task
@@ -352,6 +355,7 @@
 001eae10 001eae10 reviewed Enemy updates and frame playback
 001eb430 001eb5e0 reviewed Enemy sight and target selection
 001eb940 001eb940 reviewed Actor voices, frame effects and snow
+001ebe50 001ebe50 reviewed Fire breath and moving contacts
 001ebed0 001ec070 reviewed Shared alert and defeat controller
 001ed880 001ed8d0 reviewed Enemy sight and target selection
 001ed920 001ed920 reviewed Stealth attack classification and rewards
@@ -396,6 +400,7 @@
 001ffff0 00200050 reviewed BOH collision archive and triangle geometry
 00200080 00200080 reviewed Stealth gauge awards and fragments
 00204710 00204890 reviewed Enemy placement and patrol commands
+00204a00 00204a00 reviewed Fire breath and moving contacts
 00204a80 00204a80 reviewed Joint stealth kill choreography
 00204b50 00204b50 reviewed Enemy updates and frame playback
 002051e0 002051e0 reviewed Enemy updates and frame playback
@@ -409,6 +414,7 @@
 0020c6b0 0020c6b0 reviewed Stealth attack classification and rewards
 0020c730 0020cb20 reviewed Frame scripts, footsteps and model channels
 0020cbc0 0020cbc0 reviewed Joint stealth kill choreography
+0020ccb0 0020ccb0 reviewed Fire breath and moving contacts
 0020ce20 0020ce20 reviewed Starting an enemy task
 0020eb60 0020f0a0 reviewed Joint kill selection and sight lines
 0020f100 0020f100 reviewed Stealth attack classification and rewards
