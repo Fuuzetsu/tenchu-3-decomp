@@ -333,6 +333,7 @@
 001d7720 001d7720 reviewed Enemy placement and patrol commands
 001d77b0 001d77b0 reviewed Enemy updates and frame playback
 001d8140 001d8140 reviewed Enemy placement and patrol commands
+001d81b0 001d81b0 reviewed World item lifetime, enemy attention and visibility
 001d9260 001d9260 reviewed Enemy sight and target selection
 001d98b0 001d98b0 reviewed Enemy sight and target selection
 001d9c40 001d9c40 reviewed Stealth attack classification and rewards
@@ -356,6 +357,7 @@
 001ea890 001eaa90 reviewed Enemy updates and frame playback
 001ead10 001ead10 reviewed Enemy placement and patrol commands
 001eae10 001eae10 reviewed Enemy updates and frame playback
+001eae90 001eae90 reviewed World item lifetime, enemy attention and visibility
 001eb430 001eb5e0 reviewed Enemy sight and target selection
 001eb940 001eb940 reviewed Actor voices, frame effects and snow
 001ebe50 001ebe50 reviewed Fire breath and moving contacts
@@ -402,6 +404,7 @@
 001fff40 001fff40 reviewed Motion banks, pose updates and visibility
 001ffff0 00200050 reviewed BOH collision archive and triangle geometry
 00200080 00200080 reviewed Stealth gauge awards and fragments
+00204580 00204700 reviewed World item lifetime, enemy attention and visibility
 00204710 00204890 reviewed Enemy placement and patrol commands
 00204a00 00204a00 reviewed Fire breath and moving contacts
 00204a80 00204a80 reviewed Joint stealth kill choreography
@@ -707,13 +710,18 @@
 0026d110 0026d110 reviewed Joint kill selection and sight lines
 00272410 00272410 reviewed Enemy updates and frame playback
 00273250 00273980 reviewed World item pool, timers and shadows
+00273a00 00273d00 reviewed World item lifetime, enemy attention and visibility
 00273d50 00273d50 reviewed Gero spray, trails and ground marks
 00273dc0 00274ca0 reviewed World item pool, timers and shadows
+002753d0 00275c40 reviewed World item lifetime, enemy attention and visibility
+002760c0 002760c0 reviewed World item lifetime, enemy attention and visibility
+002761a0 002761a0 reviewed World item lifetime, enemy attention and visibility
 00277ca0 00277ca0 reviewed World item pool, timers and shadows
 00277d10 00277d10 reviewed Matrices and projection
 00277e30 00277e30 reviewed Effect drawing and screen capture
 0027bac0 0027bac0 reviewed Camera setup
 0027bb30 0027bb30 reviewed Screen effects and stage setup
+00286ce0 00286ce0 reviewed World item lifetime, enemy attention and visibility
 00288c00 00288c00 reviewed Starting an enemy task
 00288c70 00288c70 reviewed Enemy placement and patrol commands
 0028d080 0028d080 reviewed Camera playback

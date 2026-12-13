@@ -3794,3 +3794,33 @@ sound cooldowns and contact phases. They also check triangle selection,
 slope and distance cutoffs, both projection sources, and the vertices
 of all 24 shadows in each view. Address and undefined-behavior checks
 pass.
+
+## World item lifetime, enemy attention and visibility
+
+Active items run an action and a post-action before the layer and fall
+tests. An end signal, retirement, a previous fall or model Y of at least
+200 starts shutdown immediately. The first step stops drawing and
+clears category-specific references. The next releases the model if
+needed and returns the slot. Actor and item registrations share the
+collision body prefix. Model cleanup filters 23 categories, while the
+code filter can retire any item. Dropping the bait samples its joint
+before detaching it from the parent.
+
+Enemies can query a list of up to 30 objects. Registration returns -1
+even on success. Removal scans the full array and can leave a duplicate
+tail after shifting. The notice flag survives deregistration while all
+other item bits are cleared, including the model release exemption.
+The nearest visible object must be within 800 units and strictly less
+than 150 units away vertically. The 80-degree facing test compares
+the two headings without wrapping their difference.
+
+Split screen uses the first camera for height and the nearer one in
+XZ. Failing the height gate alone leaves the cull flag unchanged. Keys
+retry even after culling and brighten for one draw every 150 or 180
+calls depending on the selected rate.
+
+The host tests exercise the full list, line-of-sight rejection, the
+height and range limits, removal across all 60 codes, joint placement,
+collision registration, ring and compound cleanup and staged task
+shutdown. They also test both cameras and two flash cycles per rate.
+The item suite passes address and undefined-behavior checks.

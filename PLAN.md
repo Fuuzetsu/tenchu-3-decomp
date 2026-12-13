@@ -1137,3 +1137,10 @@ counter to the item scheduler, slot pool and shadow queue.
 checks 976,339 code/table bytes, 224,814 data bytes, 23,383,351 BSS bytes
 and 632 bytes of exception code and metadata. Follow active item
 callbacks through attachment, model setup, registration and release.
+
+## World item lifetime, enemy attention and visibility
+
+2,378 reviewed functions and 51 generated entries match. The build
+checks 980,620 code/table bytes, 224,826 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Continue with
+the 60 item definitions, spawn callbacks, model and aim selection.

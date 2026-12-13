@@ -4,12 +4,16 @@
 #include "controller.h"
 #include "effect_render.h"
 #include "item_manager.h"
+#include "enemy.h"
+#include "model_draw.h"
+#include "model_motion.h"
 #include "screen.h"
 #include "settings.h"
 #include "terrain.h"
 #include "test_view.h"
 #include "view.h"
 #include <cassert>
+#include <initializer_list>
 
 unsigned gameFlags, stageSignals, repeatButtons[2];
 static int online, host, layout, lastSound, roll, sounds;
@@ -257,6 +261,249 @@ static void checkSounds()
     finish();
 }
 
+static CollisionBody *obstructed;
+static int seenChecks, releases, layerChecks, actions, afterActions, draws, bounds, advances;
+static bool falling, active = true;
+static Camera views[2];
+Camera *primaryCamera = views, *secondaryCamera = views + 1;
+unsigned missionFlags;
+
+int canSeeObject(Actor *observer, CollisionBody *item)
+{
+    assert(observer == &actor);
+    ++seenChecks;
+    return item != obstructed;
+}
+void releaseLegacyModel(ModelLighting *model)
+{
+    assert(model->renderFlags & 0x400);
+    ++releases;
+}
+int enemyAreaLayer(const Vec4 *, int layer) { ++layerChecks; return layer + 1; }
+int inFallZone(const Vec4 *, int layer) { assert(layer); return falling; }
+signed char areaIsActive(const Vec4 *, int *) { return active; }
+int advanceModelAnimation(ModelLighting *) { return ++advances; }
+void updateModelBounds(ModelLighting *) { assert(advances == bounds + 1); ++bounds; }
+int drawModel(ModelLighting *, int mode)
+{
+    assert(mode == 0x1002 && bounds == draws + 1);
+    return ++draws;
+}
+float randomUnit() { return 0.0f; }
+void attachModel(ModelLighting *item, ModelLighting *parent, int joint, int mode)
+{
+    assert(!parent && !joint && !mode);
+    item->parent = parent;
+}
+void jointPosition(Vec4 *position, ModelLighting *model, int joint)
+{
+    assert(model == &actor.lighting && joint == 7);
+    *position = {11, 12, 13, 1};
+}
+void updateDroppedItem(void *) { assert(false); }
+void updatePlacedItem(void *) { assert(false); }
+
+static void checkNotice()
+{
+    WorldItem items[31] = {};
+    CollisionBody **list = nullptr;
+    Vec4 point = {};
+    assert(!collectNoticeableItems(&list, &actor, 640000) && !list);
+    for (int i = 0; i < 31; ++i) {
+        items[i].position = {0, 0, -801, 1};
+        assert(registerNoticeableItem(&items[i]) == -1);
+    }
+    assert(noticeableItemCount == 30 && actorBodyCount == 30);
+    items[0].position.z = -800;
+    assert(collectNoticeableItems(&list, &actor, 640000) == 1);
+    assert(list[0] == &items[0] && list[0]->queryDistanceSquared == 640000);
+    assert(!facingObject(&actor, nullptr, 1));
+    assert(!facingObject(&actor, list[0], 0));
+    assert(findNearbyObject(&point, &actor) && point.z == -800 && seenChecks == 1);
+    items[1].position = {0, 150, -1, 1};
+    items[2].position.z = 2;
+    items[3].position.z = -100;
+    items[4].position.z = -50;
+    items[5].position.z = -75;
+    obstructed = &items[4];
+    assert(findNearbyObject(&point, &actor) && point.z == -75 && seenChecks == 5);
+    items[1].position.y = 149;
+    items[4].position.z = -200;
+    items[5].position.z = -300;
+    items[3].position.z = -301;
+    assert(findNearbyObject(&point, &actor) && point.y == 149 && seenChecks == 7);
+    actor.unknown542 = 1;
+    assert(!findNearbyObject(&point, &actor) && seenChecks == 7);
+    actor.unknown542 = 0;
+    obstructed = nullptr;
+    unregisterNoticeableItem(&items[0]);
+    assert(noticeableItems[0] == &items[1] && noticeableItems[28] == &items[29]);
+    assert(noticeableItems[29] == &items[29] && noticeableItemCount == 29);
+    for (int i = 1; i < 30; ++i)
+        unregisterActor(&items[i]);
+    resetNoticeableItems();
+    assert(!noticeableItemCount && !actorBodyCount);
+    for (auto &entry : noticeableItems)
+        entry = nullptr;
+}
+
+static void act(void *) { ++actions; }
+static void after(void *) { assert(actions == afterActions + 1); ++afterActions; }
+static WorldItem *makeItem(int id, unsigned flags = 0)
+{
+    auto *item = static_cast<WorldItem *>(allocateWorldItem(updateWorldItem, drawWorldItem, 0));
+    assert(item);
+    item->lighting.position = {10, 20, 30, 0};
+    initWorldItem(item, &item->lighting.position, ItemCodeBase + id, flags);
+    assert(item->position.w == 1 && item->position.z == 30 && item->joint == 7);
+    assert(item->radius == 5 && item->height == -10 && item->impactTime == 160);
+    assert(item->bodyType == 2 && !item->shape && item->postAction == emptyTask);
+    setItemAction(item, act);
+    item->postAction = after;
+    return item;
+}
+
+static void checkLifetime()
+{
+    auto *manager = startItemManager();
+    CompoundBody parent = {};
+    auto *component = makeItem(8);
+    component->compound = &parent;
+    component->part = 2;
+    parent.parts[2] = component;
+    auto *first = makeItem(5);
+    first->alternateRingIndex = trackWorldItem(first);
+    auto *second = makeItem(23);
+    second->ringIndex = trackWorldItem(second);
+    auto *bait = makeItem(12, SkipItemModelRelease);
+    registerWorldItem(bait);
+    registerWorldItem(bait);
+    assert(bait->serial && actorBodyCount == 1);
+    makeItemNoticeable(bait);
+    makeItemNoticeable(bait);
+    assert(actorBodyCount == 2 && noticeableItemCount == 1);
+    auto *attached = makeItem(1, SkipItemModelRelease | ItemAttached);
+    auto *hook = makeItem(2);
+    auto *low = makeItem(9);
+    low->lighting.position.y = 200;
+    setItemOwnerAction(low, 48);
+    assert(low->ownerAction == 48);
+    falling = true;
+    tick();
+    assert(actions == 6 && afterActions == 6 && layerChecks == 4);
+    assert(!(hook->flags & FallenItem) && !attached->areaLayer && first->areaLayer == 1);
+    assert(low->update == shutdownWorldItem && !low->alternate && low->phase == 1);
+    falling = false;
+    retireWorldItem(attached);
+    assert(!attached->bodyType && !attached->shape);
+    tick();
+    assert(manager->count == 6 && releases == 1 && actions == 7);
+    assert(!parent.parts[2] && !manager->ring[1] && !manager->ring[2]);
+    assert(bait->flags == ItemNoticeable && !noticeableItemCount && !actorBodyCount);
+    tick();
+    assert(manager->count == 1 && manager->first == hook && releases == 5);
+    stageSignals = EndStage;
+    tick();
+    assert(itemManager == manager && manager->phase == 1 && hook->phase == 1);
+    finish();
+    assert(releases == 6);
+}
+
+static void checkAttachments()
+{
+    assert(!nextActiveMarker(nullptr));
+    auto *manager = startItemManager();
+    WorldItem *items[60];
+    ModelLighting other = {};
+    actor.lighting.modelId = 45;
+    other.modelId = 46;
+    for (int i = 0; i < 60; ++i) {
+        auto *item = items[i] = makeItem(i, ActiveItem | ItemAttached);
+        item->owner = &actor;
+        item->lighting.parent = i % 2 ? &other : &actor.lighting;
+    }
+    WorldItem *previous = nullptr;
+    for (int id : {13, 49, 50, 51, 52}) {
+        previous = nextActiveMarker(previous);
+        assert(previous == items[id]);
+    }
+    assert(!nextActiveMarker(previous));
+    items[53]->flags |= 0x100000;
+    assert(nextActiveMarker(previous) == items[53]);
+    items[53]->flags &= ~ActiveItem;
+    assert(!nextActiveMarker(previous));
+    dropAttachedBait(nullptr);
+    dropAttachedBait(&other);
+    auto *bait = items[12];
+    assert(bait->lighting.parent == &actor.lighting);
+    dropAttachedBait(&actor.lighting);
+    assert(!bait->lighting.parent && !(bait->flags & ItemAttached));
+    assert(bait->action == updateDroppedItem && !bait->timer && bait->heading == 1.8849558f);
+    assert(bait->position.x == 11 && bait->lighting.position.z == 13);
+    placeWorldItem(bait, &actor.position);
+    assert(bait->action == updatePlacedItem && !bait->position.x && !bait->lighting.position.z);
+    assert(bait->bodyType == 2 && (bait->flags & ActiveItem) && actorBodyCount == 1);
+    unregisterWorldItem(bait);
+    removeAttachedItems(&actor.lighting);
+    assert(items[0]->flags & RetireItem);
+    assert(!(items[1]->flags & RetireItem));
+    removeItemsByModel(46);
+    removeItemsByCode(ItemCodeBase + 51);
+    for (int i = 0; i < 60; ++i) {
+        bool removed = i <= 7 || (i >= 9 && i <= 14 && i != 12) ||
+                       i == 25 || i == 26 || i == 30 || i == 41 || i == 42 ||
+                       i == 46 || i == 48 || i == 51 || i == 58 || i == 59;
+        assert(bool(items[i]->flags & RetireItem) == removed);
+        assert(items[i]->bodyType == (removed ? 0 : 2));
+        releaseWorldItem(items[i]);
+    }
+    assert(!manager->count && !actorBodyCount);
+    finish();
+}
+
+static void checkItemViews()
+{
+    WorldItem item = {};
+    for (int mode = 0; mode < 3; ++mode) {
+        missionFlags = mode == 1;
+        gameFlags = mode == 2 ? SplitScreen : 0;
+        float limit = mode == 0 ? 2500 : mode == 1 ? 1000 : 3000;
+        float height = mode == 0 ? 1500 : mode == 1 ? 700 : 2800;
+        item.lighting.position = {limit, height, 0, 1};
+        assert(!worldItemVisible(&item) && (item.flags & ItemCulled));
+        item.lighting.position.x -= 1;
+        assert(worldItemVisible(&item) && !(item.flags & ItemCulled));
+        item.lighting.position.y += 1;
+        assert(!worldItemVisible(&item) && !(item.flags & ItemCulled));
+    }
+    views[1].eye = {5000, -10000, 0, 1};
+    item.lighting.position = {5000, 0, 0, 1};
+    assert(worldItemVisible(&item));
+    active = false;
+    assert(!worldItemVisible(&item) && (item.flags & ItemCulled));
+    active = true;
+    drawWorldItem(&item);
+    assert(!draws);
+    item.category = ItemCodeBase + 49;
+    for (int hz : {60, 50}) {
+        gameFlags = hz == 50 ? Timing50Hz : 0;
+        item.owner = &actor;
+        item.flags |= ItemAttached;
+        int before = draws;
+        for (int i = 1; i <= 6*hz; ++i) {
+            drawWorldKey(&item);
+            assert(draws == before + i);
+            assert(item.flashTime == i % (hz*3));
+            float light = item.flashTime ? 128 : 255;
+            auto &scale = item.lighting.lightScale;
+            assert(scale.x == light && scale.y == light && scale.z == light);
+        }
+    }
+    gameFlags = 0;
+    drawWorldItem(&item);
+    assert(draws == 661);
+}
+
 int main()
 {
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
@@ -269,4 +516,10 @@ int main()
     checkSlots();
     checkShadows();
     checkSounds();
+    initBodyLists();
+    checkNotice();
+    checkLifetime();
+    checkAttachments();
+    checkItemViews();
+    releaseBodyLists();
 }

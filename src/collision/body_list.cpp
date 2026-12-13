@@ -121,14 +121,14 @@ void unregisterPlayer(int player)
         }                                                              \
     }
 
-int registerActor(Actor *actor)
+int registerActor(CollisionBody *actor)
 {
     int newCount, n;
     INSERT_BODY(actorBodies, actorBodyCount, actorBodyCapacity, actor);
     return 1;
 }
 
-void unregisterActor(Actor *actor)
+void unregisterActor(CollisionBody *actor)
 {
     int i, next;
     CollisionBody *moved;

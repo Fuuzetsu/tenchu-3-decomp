@@ -271,13 +271,13 @@ static void checkEffects()
 int randomBelow(int limit) { return roll % limit; }
 int randomInt() { return roll; }
 void releaseActorModel(ModelLighting *) {}
-void unregisterActor(Actor *) { ++removals; }
+void unregisterActor(CollisionBody *) { ++removals; }
 void freeAttachment(ActorAttachment *) {}
 void removeAttachedItems(ModelLighting *) {}
 void removeItemsByCode(int) {}
 void playActorSound(unsigned short, CollisionBody *) {}
 void playModelChannel(ModelLighting *, int, int, int) {}
-int registerActor(Actor *) { ++registrations; return 0; }
+int registerActor(CollisionBody *) { ++registrations; return 0; }
 int drawActorModel(ModelLighting *, int mode) { assert(mode == 3); return ++draws; }
 int blendModelChannel(ModelLighting *, int, int, float) { return 0; }
 float floorHeightAhead(Actor *actor, float distance)

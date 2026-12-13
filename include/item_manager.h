@@ -11,16 +11,16 @@ struct ItemShadow {
 struct WorldItem : CollisionBody {
     unsigned flags;
     short phase;
-    unsigned char unknownA6, unknownA7;
+    signed char spawnMode, unknownA7;
     Actor *owner;
     TaskCallback action, postAction;
-    short unknownB4, joint, unknownB8, unknownBA;
+    short ownerAction, joint, unknownB8, unknownBA;
     int areaLayer;
     ModelLighting lighting;
     unsigned char unknown258[0x30];
     ItemShadow shadow;
     unsigned char unknown2A8[0x18];
-    short timer, unknown2C2;
+    short timer, flashTime;
     float heading;
     short unknown2C8, ringIndex;
     union { struct CompoundBody *compound; short alternateRingIndex; };
@@ -47,7 +47,9 @@ extern ItemManager *itemManager;
 int staggerItemContact(CollisionBody *body, signed char type, signed char shape);
 
 enum WorldItemFlags {
-    KeepItem = 1, RetireItem = 8, ItemInRing = 0x2000
+    KeepItem = 1, SkipItemModelRelease = 2, ActiveItem = 4, RetireItem = 8,
+    FallenItem = 0x10, ItemRegistered = 0x40, ItemNoticeable = 0x80,
+    ItemAttached = 0x1000, ItemInRing = 0x2000, ItemCulled = 0x8000
 };
 
 struct ItemShadowQueue : Task {
@@ -79,3 +81,41 @@ int itemShadowSpace();
 void enqueueItemShadow(ItemShadow *shadow);
 int projectItemShadow(WorldItem *item);
 int reuseItemShadow(WorldItem *item);
+
+enum { NoticeableItemCapacity = 30 };
+extern int noticeableItemCount;
+extern CollisionBody *noticeableItems[NoticeableItemCapacity];
+int registerNoticeableItem(CollisionBody *item);
+void unregisterNoticeableItem(CollisionBody *item);
+int collectNoticeableItems(CollisionBody ***out, Actor *actor, float rangeSquared);
+void resetNoticeableItems();
+int facingObject(Actor *actor, CollisionBody *object, float limit);
+
+void initWorldItem(WorldItem *item, const Vec4 *position, short category, unsigned flags);
+void activateWorldItem(WorldItem *item);
+void setItemAction(WorldItem *item, TaskCallback action);
+void setItemOwnerAction(WorldItem *item, short action);
+void registerWorldItem(WorldItem *item);
+void unregisterWorldItem(WorldItem *item);
+void makeItemNoticeable(WorldItem *item);
+void stopItemNotice(WorldItem *item);
+void retireWorldItem(WorldItem *item);
+void shutdownWorldItem(void *data);
+void updateWorldItem(void *data);
+
+WorldItem *nextActiveMarker(WorldItem *previous);
+void dropAttachedBait(ModelLighting *model);
+void removeAttachedItems(ModelLighting *model);
+void removeItemsByModel(unsigned char id);
+void removeItemsByCode(int code);
+void detachWorldItem(WorldItem *item, int joint);
+void dropWorldItem(WorldItem *item);
+void placeWorldItem(WorldItem *item, const Vec4 *position);
+void updateDroppedItem(void *data);
+void updatePlacedItem(void *data);
+
+void flashItemKey(WorldItem *item);
+int worldItemVisible(WorldItem *item);
+void drawItemModel(WorldItem *item);
+void drawWorldItem(void *data);
+void drawWorldKey(void *data);

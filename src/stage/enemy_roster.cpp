@@ -1,5 +1,6 @@
 #include "body_list.h"
 #include "enemy.h"
+#include "item_manager.h"
 #include "linkage.h"
 #include "stage_resources.h"
 
@@ -139,9 +140,6 @@ void releaseEnemy(void *task)
         break;
     }
 }
-
-void removeAttachedItems(ModelLighting *model);
-void removeItemsByCode(int code);
 
 int removeEnemy(Actor *actor)
 {

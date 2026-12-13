@@ -14,8 +14,8 @@ extern float playerContactRange, actorContactRange;
 
 void registerPlayer(Actor *actor, int player);
 void unregisterPlayer(int player);
-int registerActor(Actor *actor);
-void unregisterActor(Actor *actor);
+int registerActor(CollisionBody *actor);
+void unregisterActor(CollisionBody *actor);
 int registerSecondaryBody(CollisionBody *body);
 void unregisterSecondaryBody(CollisionBody *body);
 void sortActorBodies();
