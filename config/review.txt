@@ -232,6 +232,7 @@
 000cd4f0 000cd4f0 reviewed Camera playback
 000cd540 000cd540 reviewed Stage rain and weather regions
 000d2820 000d2820 reviewed Matrices and projection
+000d82b0 000d8e60 reviewed Burning manager and joint flames
 000de6e0 000deb50 reviewed Ground dust, sparks and recorded effects
 000e3740 000e3740 library D3DX four-vector scalar division inline
 000f2840 000f4870 reviewed Flies, moths, fireflies, bats and mosquitoes
@@ -245,6 +246,7 @@
 001185b0 00118a70 reviewed Ground dust, sparks and recorded effects
 00143ae0 00143ae0 reviewed Actor animation blending and shared motion
 00159390 00159390 reviewed Vectors, angles and random numbers
+0015a7f0 0015b0b0 reviewed Burning manager and joint flames
 00168b60 00168bc0 reviewed Starting an enemy task
 0016e820 0016e820 reviewed Mission effect startup, fixed flames and moon rendering
 0016f020 0016f020 reviewed Mission effect startup, fixed flames and moon rendering

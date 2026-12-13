@@ -88,6 +88,7 @@ case "${1:-}" in
         tools/tests/model_effects.cpp src/stage/{breath,breath_draw,bubbles,foot_splash,foot_splash_draw,water_region}.cpp \
         tools/tests/stage_ripple.cpp src/stage/{ripple_source,ripple_motion,ripple_draw,spray,spray_motion,spray_draw}.cpp \
         tools/tests/frame_effects.cpp src/stage/{actor_voice,actors,model_sounds,frame_effects,frame_steps,material_effect,snow,snow_draw,snow_motion,surfaces}.cpp src/model/break_apart.cpp \
+        tools/tests/joint_flames.cpp src/stage/{burning,joint_flames,joint_flame_draw,recorded_ids}.cpp \
         src/stage/{colored_dust,dust_draw,effect_slots,ground_dust,hit_spark,spark_draw}.cpp \
         src/stage/{lightning,rain,rain_draw,rain_particles,rain_splash,thunder,weather_region}.cpp src/math/truncate.cpp \
         tools/tests/{area_lights,scenery,stage_effects}.cpp src/stage/{area_lights,area_moon,control,cut_tasks,event_lights,flame_*}.cpp \

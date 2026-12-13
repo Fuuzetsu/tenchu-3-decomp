@@ -16,6 +16,7 @@ BUILD = Path(".build")
 FLAGS = ["/nologo", "/c", "/Od", "/Z7", "/arch:SSE", "/Gy", "/GF", "/Iinclude", "/W3"]
 UNIT_FLAGS = {
     "stage/area_meshes.cpp": ["/EHsc"],
+    "stage/burning.cpp": ["/GS"],
     "stage/hit_spark.cpp": ["/GS"],
     "stage/recorded_effects.cpp": ["/GS"],
     "results/flower.cpp": ["/GS"],

@@ -307,6 +307,8 @@ static void footprints()
     clear();
 }
 
+void checkJointFlames();
+
 void checkFrameEffects()
 {
     JointPose joints[34] = {};
@@ -319,5 +321,8 @@ void checkFrameEffects()
     directedEffects();
     recordedEffects();
     footprints();
+    online = host = 1;
+    checkJointFlames();
+    online = host = 0;
     actor.lighting.joints = nullptr;
 }

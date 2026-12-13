@@ -948,3 +948,10 @@ dispatcher fed by the two recorded streams.
 checks 709,982 code/table bytes, 222,537 data bytes, 23,383,301 BSS bytes
 and 632 bytes of exception code and metadata. Follow the corresponding
 task constructors and the effect records they write on the host.
+
+## Burning manager and joint flames
+
+1,939 reviewed game functions and 51 generated entries match. The build
+checks 718,022 code/table bytes, 222,609 data bytes, 23,383,305 BSS bytes
+and 632 bytes of exception code and metadata. Follow the paper charm
+task launched with KWarp and its terrain alignment helpers.

@@ -3168,3 +3168,27 @@ The host test runs all 256 selectors, checks each resulting callback
 and argument, and checks the entire timer and position banks. It uses
 real actor and joint lookup and observes task requests at the callee
 boundary. It verifies both calls and the order for type 97.
+
+## Burning manager and joint flames
+
+The Bmana task holds ten burning slots. A duplicate request resets
+the life to 120 without changing phase or restoring the dark tint.
+Online hosts record each request before looking for a slot. The
+manager frees slots at life one. It assumes allocation succeeds and
+does not check whether a task exited early due to render flag 0x400.
+
+Burning and KWarp use separate copies of the same eleven joints.
+Models 41, 55, 56 and 57 use joint 11 alone. Every five ticks the
+game samples the joints again. Six particles share each previous
+position. Only the first eligible particle incorporates the joint's
+displacement. The others see the updated position. Burning restores
+the model color over its last twelve ticks. KWarp lasts twenty ticks,
+requests a paper charm at joint 9 and checks the model submission
+frame before drawing. It retains alpha below eight and still issues
+quads for transparent particles.
+
+The scheduler test uses both views and the real light and effect
+queues. It checks all 66 packets per view by count, samples the
+vertex colors and texture coordinates, exhausts the manager and
+reuses an expired slot. The companion charm call is observed at its
+boundary.
