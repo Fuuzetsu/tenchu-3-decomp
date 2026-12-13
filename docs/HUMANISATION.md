@@ -5700,3 +5700,26 @@ separately. All four layers submit texture 2 to view zero.
 Tests exercise the full 130 ticks, alternate draws, color and
 texture coordinates, movement history, both contact paths, wind,
 model removal and deferred task cleanup.
+
+## Gatotu charge and release
+
+Gatotu stores two active effects. Slot 2 aliases slot 0 on
+success, release and cancellation. Creation still writes through
+the unadjusted slot on allocation failure. The charge child reads
+the parent's phase by pointer and takes both endpoints from the
+most recent attachment trail sample, wrapping index zero to seven.
+
+After 120 charge ticks the next update starts a full release. An
+early release skips the beam. Cancellation sets phase 2 without
+spawning a release. The charge glow, inward spirals and release
+flash all advance on their initial tick. The smoke has a faster
+first 35 ticks, then uses a fifth of its initial launch speed.
+The flash follows the attachment for ten updates before expanding
+at its last position. At 15, 10 and 5 remaining the release
+starts both layers of the wire cloud.
+
+The three-point fan samples the screen with a five-pixel offset.
+Local split views select opposite halves, while an online session
+uses the full capture for each. Host tests check these coordinates,
+the initial packets, wind, complete charge and fade, early release,
+duplicate release, cancellation, and task lifetimes.

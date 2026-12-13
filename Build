@@ -181,6 +181,7 @@ case "${1:-}" in
         tools/tests/oni.cpp src/stage/{oni_aura,oni_effect,oni_draw,oni_fire}.cpp \
         tools/tests/kim_to.cpp src/stage/{kim_to,kim_layers,kim_draw,tornado}.cpp \
         tools/tests/bo_blood.cpp src/stage/{bo_blood,bo_draw,bo_ground}.cpp \
+        tools/tests/gatotu.cpp src/stage/{gatotu,gatotu_layers,gatotu_draw}.cpp \
         src/stage/{mc_gun,mc_particles,mc_draw}.cpp \
         src/stage/{cut_orb,cut_orb_draw}.cpp \
         src/stage/{enchant_burst,enchant_draw,enchant_motion,enchantment}.cpp \

@@ -1621,3 +1621,8 @@ and all four visual layers. The totals are 3,361 reviewed and
 
 Eighteen functions match for the BObld, BOgbl and BOstm tasks.
 The totals are 3,379 reviewed and 51 generated functions.
+
+## Gatotu charge and release
+
+Twenty-eight functions and the two-slot effect registry match.
+The totals are 3,407 reviewed and 51 generated functions.

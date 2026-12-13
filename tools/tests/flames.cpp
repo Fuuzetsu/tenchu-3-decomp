@@ -447,6 +447,7 @@ void checkGunEffect();
 void checkOni();
 void checkKimTo();
 void checkBoBlood();
+void checkGatotu();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -483,6 +484,7 @@ int main()
     checkOni();
     checkKimTo();
     checkBoBlood();
+    checkGatotu();
     checkCutParticles();
     checkRibbons();
 }
