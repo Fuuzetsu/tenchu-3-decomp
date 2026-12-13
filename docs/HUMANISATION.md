@@ -4761,3 +4761,26 @@ opposing triangles, blocked paths, fallback and the final handoff.
 The stage query results, draw boundary and normal player callbacks
 are supplied by the fixture. The equipment handler has its own entry
 point and is observed at the action 84 handoff.
+
+## Actor animation and blend profiles
+
+The actor directory contains 113 populated type slots followed by a
+null pointer. These select 59 distinct base animation lists and 60
+base blend lists. Equipment adds nine animation lists and five blend
+lists. The three leads select their alternates directly. Four pointer
+tables handle types 86 through 105, with empty rows for 88, 89 and 97.
+Sharing an animation list does not imply sharing a blend list.
+
+An animation list holds 240 triples. Each triple selects an index in a
+motion bank and a model for fitting the pose. The symbols use the .v2
+filenames. The 10 pointers following each lead's base animation list
+belong to the behavior table. The comments beside each source table
+give the type slots that refer to it. A blend list pairs 80 normal and
+alternate durations. Of 5,200 pairs, 61 are unequal, all 16 and 32.
+
+The disc check resolves 16,014 of 16,320 animation records to .v2 clips.
+The remaining 306 records are preserved. Bank 86 accounts for 274
+references at indices 25, 48 and 66. Bank 32 has 31 at 27 and 43.
+The last is animation 207 of type 84, selecting index 20 in bank 7.
+The checker compares all six combinations and their frequencies. This
+is a directory check and does not establish reachability during play.

@@ -8,6 +8,7 @@ import re
 from struct import pack, unpack_from
 import subprocess
 
+from build import read_map
 from check_areas import check_areas
 from check_events import check_events
 from check_geometry import check_geometry
@@ -373,6 +374,94 @@ def check_legacy(disc, sector, entries):
     )
 
 
+def check_actor_profiles(image, models, motions):
+    """Follow actor records and equipment choices to the original motion lists."""
+
+    def pointers(address, count):
+        return unpack_from(f"<{count}I", image.read(address, 4 * count))
+
+    def pointer(address):
+        return pointers(address, 1)[0]
+
+    actors = pointers(0x49BDC8, 114)
+    require(all(actors[:113]) and not actors[113], "Actor directory")
+    animations = {pointer(p + 28) for p in actors if p}
+    blends = {pointer(p + 16) for p in actors if p}
+    require((len(animations), len(blends)) == (59, 60), "Base profile sharing")
+
+    # The three leads use direct references. The two equipment pairs
+    # below are indexed by character minus 86.
+    animations.update((0x4CCC38, 0x4D0D88, 0x4D2E40))
+    blends.update((0x4CD1D8, 0x4D1328, 0x4D33E0))
+    for index, row in enumerate(
+        zip(*(pointers(0x474990 + n * 80, 20) for n in range(4))), 86
+    ):
+        if index in (88, 89, 97):
+            require(not any(row), f"Empty equipment slot {index}")
+            continue
+        actor = actors[index]
+        require(
+            row[:2] == (pointer(actor + 28), pointer(actor + 16)),
+            f"Standard equipment {index}",
+        )
+        animations.add(row[2])
+        blends.add(row[3])
+
+    profiles = read_map(Path("config/symbols.txt")).values()
+    for found, size, kind in (
+        (animations, 240 * 6, "ActorAnimation"),
+        (blends, 80 * 4, "ActionBlend"),
+    ):
+        mapped = {
+            p.address
+            for p in profiles
+            if p.unit.endswith("_profiles.cpp")
+            and p.size == size
+            and f"PAU{kind}@@" in p.symbol
+        }
+        require(found == mapped, f"{kind} coverage")
+
+    outside = Counter()
+    for address in animations:
+        for i in range(240):
+            offset, bank, pose = unpack_from("<3H", image.read(address + i * 6, 6))
+            require(
+                bank < len(models) and pose < len(models),
+                f"Profile {address:x} row {i}",
+            )
+            name = models[bank][1]
+            require(name in motions, f"Animation bank {bank}")
+            if not 2 <= offset < len(motions[name]) + 2:
+                outside[bank, offset, pose] += 1
+
+    # These selections already exceed their .v2 directory on the disc.
+    # Keep their actual values and multiplicities in the regression check.
+    require(
+        outside
+        == {
+            (86, 25, 2): 270,
+            (32, 43, 2): 29,
+            (86, 48, 2): 3,
+            (32, 27, 32): 2,
+            (86, 66, 2): 1,
+            (7, 20, 7): 1,
+        },
+        f"Motion index exceptions {outside}",
+    )
+    unequal = Counter()
+    for address in blends:
+        for i in range(80):
+            normal, alternate = unpack_from("<HH", image.read(address + i * 4, 4))
+            require(max(normal, alternate) <= 40, f"Blend duration {address:x} row {i}")
+            if normal != alternate:
+                unequal[normal, alternate] += 1
+    require(unequal == {(16, 32): 61}, "Alternate blend durations")
+    print(
+        f"{len(animations) * 240:,} animation records checked against the motion banks "
+        f"({sum(outside.values())} known out-of-range indices), {len(blends) * 80:,} blend pairs verified"
+    )
+
+
 def check_models(disc, sector, entries):
     def path(ptr):
         if not ptr:
@@ -472,6 +561,7 @@ def check_models(disc, sector, entries):
         f"{geometry['pins']} pins and {geometry['cloth_links']:,} rest lengths verified"
     )
 
+    check_actor_profiles(disc.image, table, motions)
     # Indices 0 and 1 are the bank tag and count. Each action triplet
     # selects lead, partner and victim from the lead's motion table.
     selected = []

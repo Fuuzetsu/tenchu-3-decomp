@@ -105,6 +105,10 @@ the host tests compare bone tracks and keys in all 69 motion banks and
 the geometry, joint hierarchy, clothing and texture uploads for all 82
 meshes with independent readers. They replay detail selection at eight
 depths and compare 9,288 material draws across three texture sets.
+The actor checks follow 113 populated type slots and their equipment
+choices to 68 animation tables and 65 blend tables. The disc contains
+306 animation references beyond the corresponding bank directories.
+The check records their original bank, index, pose and multiplicity.
 The i.con checks cover all 543 file slots, 28 stage cloth grids and their
 shared texture uploads, including the two-file load on stage 6. They
 compare buffer uploads, texture selection, reuse and 1,456 material

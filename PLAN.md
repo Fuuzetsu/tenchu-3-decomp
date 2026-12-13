@@ -1373,3 +1373,9 @@ item through its placement search and return to the player scheduler.
 checks 1,234,746 code/table bytes, 247,697 data bytes, 23,385,999 BSS
 bytes and 632 bytes of exception code and metadata. The Xbox disc
 checks pass. Continue with action 84 and its animation and blend tables.
+
+## Actor animation and blend profiles
+
+All 68 animation and 65 blend lists and the four equipment pointer
+tables match, adding 119,040 bytes. The build checks 366,737 data
+bytes. The count remains 2,798 reviewed and 51 generated functions.
