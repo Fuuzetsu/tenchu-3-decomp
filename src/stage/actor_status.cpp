@@ -43,7 +43,7 @@ unsigned char actorEffect(Actor *actor)
 void clearActorEffect(Actor *actor)
 {
     actor->effectFlags &= ~3;
-    actor->effectState = 0;
+    actor->effectSource = 0;
     actor->effectTimer = 0;
     if (isPlayerActor(actor))
         playerStatus[actor->playerIndex] &= ~1;

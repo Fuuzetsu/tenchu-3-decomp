@@ -1446,3 +1446,9 @@ The totals are 2,941 reviewed and 51 generated functions.
 Eight functions and four frame event lists match for knockdown,
 get-up targeting, retaliation and the transition to action 24. The
 totals are 2,949 reviewed and 51 generated functions.
+
+## Hit reactions and Ukemi
+
+Nineteen functions match for impact presentation, standing and prone
+hits and both Ukemi actions. The totals are 2,968 reviewed and 51
+generated functions.

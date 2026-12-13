@@ -20,7 +20,7 @@ static Actor player, peer, first, second, third;
 static ActorType types[5];
 static ActorAnimation animations[240];
 static ActionBlend blends[80];
-static ActorAction actions[102], behaviors[10];
+static ActorAction actions[105], behaviors[10];
 static CollisionBody *list[8];
 static float floorSlope;
 static int sight, blocked, roll, online, healthCalls;
@@ -28,7 +28,7 @@ static constexpr float pi = 3.14159265f;
 
 void standByAction(Actor *) {}
 static void active(Actor *) {}
-int randomBelow(int range) { assert(range == 100 || range == 42 || range == 8); return roll % range; }
+int randomBelow(int range) { assert(range == 100 || range == 42 || range == 8 || range == 3); return roll % range; }
 int onlineSessionActive() { return online; }
 int actorSightBlocked(Actor *, Actor *, int mode) { sight = mode; return blocked; }
 int traceEffectGround(float *height, float, float, float, Vec4 *normal)
@@ -310,6 +310,7 @@ static void drag()
 #include "paired_actions.cpp"
 #include "grab_actions.cpp"
 #include "knockdown.cpp"
+#include "hit_actions.cpp"
 
 int main()
 {
@@ -323,4 +324,5 @@ int main()
     clashActions();
     grabActions();
     knockdown();
+    hitActions();
 }

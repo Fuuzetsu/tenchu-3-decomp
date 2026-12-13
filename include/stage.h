@@ -78,10 +78,11 @@ struct ActorRevival {
 struct ActorImpact {
     Vec4 offset;
     CollisionBody *source;
-    short category, unknown6e6;
+    short category, reactionDelay;
     float angle;
     unsigned char unknown6ec[8], reaction, unknown6f5;
-    unsigned char unknown6f6[6];
+    short impactFrame;
+    unsigned char unknown6f8[4];
     int knockedDown;
     union { float drift, grabHeading; };
     int delay;
@@ -205,7 +206,7 @@ struct Actor : CollisionBody {
     unsigned char statusFlags;
     unsigned char playerIndex;
     int animationEndFrame;
-    union { int effectState; Actor *baitOwner; };
+    union { Actor *effectSource, *baitOwner; };
     float grappleHeight;
     union { float jumpHeading, lastStickHeading; };
     unsigned char lockPhase, stageResponse, unknown3a6[2];
@@ -240,7 +241,7 @@ struct Actor : CollisionBody {
     union { unsigned short commandId, whiteButtonLatched; };
     union { unsigned short scriptIndex, usingCamouflage; };
     unsigned scriptFlags;
-    float routeHeading;
+    union { float routeHeading, ukemiHeading; };
     float homeRadiusSquared;
     float alertRange;
     float targetDistance;

@@ -4,7 +4,12 @@
 unsigned inputCodes;
 static int shakes, defeatVoices;
 static float grabDamage;
-void vibrate(int, short, short, int) { assert(false); }
+static int hitVoice, vibrationMask;
+void vibrate(int slot, short low, short high, int frames)
+{
+    assert((slot == 0 || slot == 1) && low == 0 && high == 100 && frames == 18);
+    vibrationMask |= 1 << slot;
+}
 void shakeCamera(int player, int index, int type, const Vec4 *point)
 {
     assert(player == -1 && index == 1 && type == 0);
@@ -15,6 +20,8 @@ void playActorVoice(Actor *actor, int voice)
 {
     if (voice == 12)
         ++defeatVoices;
+    else if (voice == 8 || voice == 9)
+        hitVoice = voice;
     else
         assert(actor == &first && voice == 10);
 }

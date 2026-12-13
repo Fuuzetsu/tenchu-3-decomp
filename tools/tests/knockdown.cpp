@@ -2,10 +2,15 @@
 
 int enemyMode;
 unsigned missionFlags;
-static int channels;
+static int channels, hitChannels;
 
 void playModelChannel(ModelLighting *, int channel, int sequence, int option)
 {
+    if (sequence == 3 || sequence == 5) {
+        assert(channel == hitChannels % 2 && channel * 2 + 3 == sequence && option == 1);
+        ++hitChannels;
+        return;
+    }
     assert(channel == channels % 2 && channel + 1 == sequence && option == 1);
     ++channels;
 }

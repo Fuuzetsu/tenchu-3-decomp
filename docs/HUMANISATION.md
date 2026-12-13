@@ -5063,3 +5063,29 @@ The contact tests now run the grab landings through the first recovery
 update. They also cover clip selection, the countdown, both attack
 thresholds, target order, turning and grace at both rates, enemy alert
 and hover restoration, and defeat voices and camera exceptions.
+
+## Hit reactions and Ukemi
+
+Action 71 selects a flinch by impact height, direction and damage
+flags. Categories 3000 through 5099 use a smaller set unless flag
+0x800 is present. The two strengths select different animations but
+both use the same initial slide speed. The prone hit in action 72
+advances directly into the corresponding knockdown recovery.
+
+Both reactions use the same sound, effect, slow motion, health display,
+vibration and shot routines. The last argument of applyTimedEffect is
+now typed as an actor pointer. A hit with flag 0x100 passes the last
+attacker here. The item path supplies null. Players clear the source
+and enemies keep it. Stage flame bodies have category 12000. Contact
+increments flameHits and a null source clears it.
+
+Action 103 requires a recent left trigger press and can interrupt a
+flinch through frame 16. Action 104 tests the held trigger and chooses
+a roll from the knockdown orientation. Both require the Ukemi skill,
+an available action and positive health. All three characters have
+separate event lists for the sidestep and each roll.
+
+Tests combine hit recording, animation changes and recovery. They
+cover all 16 sound categories, source and target effects, high and
+low hits from the front, hits from behind, camera selection, prone
+recovery on either side, frame 16 versus 17, and the nine Ukemi lists.

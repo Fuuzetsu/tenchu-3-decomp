@@ -377,16 +377,20 @@
 001d9c40 001d9c40 reviewed Stealth attack classification and rewards
 001d9da0 001d9da0 reviewed Enemy updates and frame playback
 001da0c0 001da990 reviewed Actor voices, frame effects and snow
+001daa80 001daa80 reviewed Hit reactions and Ukemi
 001dad90 001dba50 reviewed Frame scripts, footsteps and model channels
 001dba90 001dba90 reviewed Falling, landing and Wall Kick
 001dbf70 001dbf70 reviewed Enemy updates and frame playback
 001dbff0 001dbff0 reviewed Frame scripts, footsteps and model channels
 001dc0b0 001dc630 reviewed Enemy updates and frame playback
 001dc6f0 001dc6f0 reviewed Knockdown and recovery
+001dc750 001dc870 reviewed Hit reactions and Ukemi
 001dc950 001dc950 reviewed Enemy updates and frame playback
+001dc9d0 001dc9d0 reviewed Hit reactions and Ukemi
 001dcb80 001dcb80 reviewed Knockdown and recovery
 001dcc00 001dcc00 reviewed Character grab actions
 001dcc30 001dcc30 reviewed Knockdown and recovery
+001dd230 001ddce0 reviewed Hit reactions and Ukemi
 001e4b60 001e4b90 reviewed Enemy updates and frame playback
 001e59c0 001e59c0 reviewed Character grab actions
 001e59f0 001e6380 reviewed Dragging and blade clash actions
@@ -467,6 +471,7 @@
 00205200 002059c0 reviewed Character contact, targeting and grab selection
 00205c00 00205c00 reviewed Actor aim, hook casts and grapple movement
 00205cd0 00205cd0 reviewed Item arcs, flash visibility and actor hit attribution
+00206000 00206000 reviewed Hit reactions and Ukemi
 002060e0 002060e0 reviewed Enemy updates and frame playback
 002061f0 002061f0 reviewed Character contact, targeting and grab selection
 002066d0 002066d0 reviewed Stealth attack classification and rewards
@@ -789,6 +794,7 @@
 002581c0 002581c0 reviewed Knockdown and recovery
 0025b830 0025b830 reviewed Falling, landing and Wall Kick
 0025c110 0025c740 reviewed Character grab actions
+0025e8a0 0025eb90 reviewed Hit reactions and Ukemi
 0025f5e0 0025f940 reviewed Character grab actions
 00262450 00262640 reviewed Character grab actions
 00262980 00262b50 reviewed Kumihimo, actor drops and damage credit
@@ -918,6 +924,7 @@
 002967b0 002967b0 reviewed Falling, landing and Wall Kick
 00296880 00296880 reviewed Actor command histories
 002968d0 00296920 reviewed Wall actions, camouflage and directional jumps
+00296970 002969c0 reviewed Hit reactions and Ukemi
 00296a10 00296ad0 reviewed Actor aim, hook casts and grapple movement
 00296c50 00296cc0 reviewed Starting an enemy task
 00296f60 00296f60 reviewed Falling, landing and Wall Kick

@@ -5,7 +5,7 @@
 
 DATA_SECTION PuppetManager *puppetManager = 0;
 
-void applyTimedEffect(Actor *actor, short duration, short delay, unsigned char flags, int state)
+void applyTimedEffect(Actor *actor, short duration, short delay, unsigned char flags, Actor *source)
 {
     switch (actor->type->appearance) {
     case 13: case 14: case 40: case 42: case 43: case 53: case 54:
@@ -15,7 +15,7 @@ void applyTimedEffect(Actor *actor, short duration, short delay, unsigned char f
     actor->effectDelay = gameFlags & Timing50Hz ? delay * 50 / 60 : delay;
     attachPuppet(&actor->lighting, &actor->health, &actor->effectTimer);
     actor->effectFlags |= flags;
-    actor->effectState = isPlayerActor(actor) ? 0 : state;
+    actor->effectSource = isPlayerActor(actor) ? 0 : source;
 }
 
 PuppetEffect *attachPuppet(ModelLighting *model, float *health, short *duration)

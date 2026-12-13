@@ -32,18 +32,18 @@ void checkPuppets()
     PuppetManager *manager = initPuppets();
     for (int immune : {13, 14, 40, 42, 43, 53, 54}) {
         type.appearance = immune;
-        applyTimedEffect(&owner, 17, 120, 2, 99);
+        applyTimedEffect(&owner, 17, 120, 2, &actors[1]);
         assert(taskCount == 3 && !owner.effectFlags && !owner.effectTimer);
     }
     type.appearance = 1;
-    applyTimedEffect(&owner, 17, 120, 2, 99);
+    applyTimedEffect(&owner, 17, 120, 2, &actors[1]);
     auto *effect = manager->effects[0];
     assert(taskCount == 4 && manager->occupied[0] && effect->duration == &owner.effectTimer);
-    assert(owner.effectTimer == 1140 && owner.effectDelay == 120 && owner.effectFlags == 2 && !owner.effectState);
+    assert(owner.effectTimer == 1140 && owner.effectDelay == 120 && owner.effectFlags == 2 && !owner.effectSource);
     assert(longEffectCount == 1 && longEffects[0].type == 32 && !longEffects[0].option);
     assert(longEffects[0].value[3] == 1140);
     gameFlags |= Timing50Hz;
-    applyTimedEffect(&owner, 17, 120, 1, 8);
+    applyTimedEffect(&owner, 17, 120, 1, &actors[1]);
     assert(effect == manager->effects[0] && longEffectCount == 1 && effect->life == 950);
     assert(owner.effectDelay == 100 && owner.effectFlags == 3);
     resetEffectQueue();
@@ -64,8 +64,8 @@ void checkPuppets()
     online = 0;
     for (int i = 1; i <= 10; ++i) {
         actors[i].playerIndex = 2;
-        applyTimedEffect(&actors[i], 2, 12, 1, i);
-        assert(actors[i].effectState == i);
+        applyTimedEffect(&actors[i], 2, 12, 1, &actors[i - 1]);
+        assert(actors[i].effectSource == &actors[i - 1]);
     }
     assert(taskCount == 13 && manager->effects[9]->model == &actors[9].lighting);
     effect->life = 1;

@@ -13,9 +13,9 @@ ActorAttachment *replaceAttachment(int id, int mode, ActorAttachment *old)
     return old;
 }
 
-void applyTimedEffect(Actor *owner, short duration, short delay, unsigned char flags, int state)
+void applyTimedEffect(Actor *owner, short duration, short delay, unsigned char flags, Actor *source)
 {
-    assert(owner == &actor && delay == 120 && flags == 2 && !state);
+    assert(owner == &actor && delay == 120 && flags == 2 && !source);
     durationSeen = duration;
 }
 
