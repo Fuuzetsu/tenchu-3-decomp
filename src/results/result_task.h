@@ -12,10 +12,11 @@ struct ResultTask : Task {
     unsigned char *archive;
     int player;
     int stealthPoints, innocentPoints, killPoints, stealthKillPoints;
-    int score, time, textureCount, unknownFc;
+    int score, time, textureCount, selection;
     short phase, masterItem, rank, step;
     short delay, firstLabel, lastLabel, firstNumber, lastNumber;
-    unsigned char ready, skip;
+    unsigned char ready;
+    signed char skip;
     int slots[19];
     SpritePacket labels[12];
 };
@@ -44,3 +45,22 @@ void showResultScores(void *data);
 void beginResultTextures();
 int loadResultTexture(unsigned char *archive, ArchiveEntry *entry, int mode);
 void uploadResultPage(void *page, int mode);
+
+void showResultRewards(void *data);
+void showStage28Verdict(void *data);
+void selectResultTexture(int slot, int mode);
+
+struct RewardDisplay : Task {
+    ResultTask *screen;
+    int unknown24, phase;
+    int unknown2c[6];
+    short step, spriteCount, delay, unknown4a, unknown4c, unknown4e;
+    SpritePacket sprites[32];
+};
+
+enum RewardLine { RewardHeader, RefillItems, NewItems, BonusItems, MasterItem };
+struct RewardCue { short line, duration, x, y; };
+extern RewardCue rewardCues[9];
+
+void showRewardLine(void *data);
+void showResultMoney(void *data);

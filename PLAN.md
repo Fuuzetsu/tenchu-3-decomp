@@ -1910,3 +1910,10 @@ The inventory, unlock, score and resource selection tests pass with
 address and undefined behavior sanitizers. The survey has 4,002
 reviewed functions, 57 generated matches and 1,957 unclassified
 entries. Score presentation and scene animation remain separate.
+
+## Score presentation and return
+
+The three presentation callbacks add 5,315 matching code and table
+bytes. The host test runs the complete reveal and timed exit as well
+as skip and choice paths under both sanitizers. The survey has 4,005
+reviewed functions and 1,954 unclassified entries.

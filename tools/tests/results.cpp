@@ -3,6 +3,10 @@
 #include "enemy_data.h"
 #include "fade.h"
 #include "loadout.h"
+#include "input.h"
+#include "game_state.h"
+#include "environment.h"
+#include "audio.h"
 #include "packet_api.h"
 #include "resource.h"
 #include "save.h"
@@ -41,7 +45,7 @@ int TextureCache::loadGroup(const char *name, int mode)
     groups.push_back(name);
     return 1;
 }
-void finishFade(FadeMode mode) { assert(mode == ToBlack); }
+void finishFade(FadeMode mode) { assert(mode == ToBlack || mode == FromBlack); }
 void saveSkills(int player, int hero)
 {
     assert(player == screen.player && hero == missionStats[player].character);
@@ -95,7 +99,45 @@ void BlockPool::release(PoolAddress *handle)
     *handle = 0;
 }
 void showMonzen(void *) {}
-void showResultScores(void *) {}
+unsigned pressedButtons[2], confirmButton = ButtonA, cancelButton = ButtonB;
+unsigned gameFlags;
+static SpritePacket numbers;
+SpritePacket *spriteBuffer = &numbers;
+static int fadeReady, stops, musicReady, fading, moneyTasks, submits, sounds[64];
+static RewardDisplay lines[16];
+static std::vector<RewardDisplay *> children;
+static std::vector<std::string> freed;
+static std::vector<int> clockUV;
+
+void TextureCache::releaseGroup(const char *name) { freed.push_back(name); }
+void setFog(float a, float b, int, int, int, int, float scale)
+{
+    assert(a == 4000 && b == 5000 && scale == 1);
+}
+void showRewardLine(void *) {}
+void showResultMoney(void *) {}
+void selectResultTexture(int, int) {}
+void finishPackets(PacketCursor *) {}
+void destroyTask(Task *task) { assert(task == &screen); ++stops; }
+int playMusic(unsigned short track) { assert(track == 4); return musicReady; }
+void startFade(int time, FadeMode mode) { assert(mode == ToBlack && time == 40); ++fading; }
+int fadeComplete() { return fadeReady; }
+int playChannelEffect(unsigned short sound, unsigned char channel, unsigned short l, unsigned short r)
+{
+    assert(l == 0x3fff && r == l && sound < 64 && (channel == 1 || channel == 2));
+    ++sounds[sound];
+    return 0;
+}
+PacketCursor *clearPacketTexture(PacketCursor *cursor) { return cursor; }
+PacketCursor *setPacketTexture(PacketCursor *cursor, int) { return cursor; }
+PacketCursor *passPacket(PacketCursor *cursor, unsigned) { return cursor; }
+PacketCursor *submitSprite(PacketCursor *cursor, const SpritePacket *sprite)
+{
+    ++submits;
+    if (sprite == &numbers && sprite->uv[0].v == (60 << 4) + 8)
+        clockUV.push_back(sprite->uv[0].u >> 4);
+    return cursor;
+}
 PacketCursor *resetPacketBlend(PacketCursor *cursor) { return cursor; }
 PacketCursor *packetStatePair(PacketCursor *cursor, unsigned a, unsigned b)
 {
@@ -103,7 +145,7 @@ PacketCursor *packetStatePair(PacketCursor *cursor, unsigned a, unsigned b)
     return cursor;
 }
 PacketCursor *setPacketBlend(PacketCursor *cursor, unsigned alpha) { assert(alpha == 68); return cursor; }
-PacketCursor *packetState(PacketCursor *cursor, unsigned value) { assert(!value); return cursor; }
+PacketCursor *packetState(PacketCursor *cursor, unsigned value) { assert(value <= 1); return cursor; }
 Task *createTask(TaskCallback fn, short priority, unsigned size, const char *name)
 {
     if (priority == 30000) {
@@ -111,6 +153,20 @@ Task *createTask(TaskCallback fn, short priority, unsigned size, const char *nam
         screen = {};
         screen.update = fn;
         return &screen;
+    }
+    if (priority == 30010) {
+        assert(children.size() < 16 && size == sizeof(RewardDisplay));
+        if (fn == showResultMoney) {
+            ++moneyTasks;
+            assert(!std::strcmp(name, "Money"));
+        } else {
+            assert(fn == showRewardLine && !std::strcmp(name, "Ritem"));
+        }
+        RewardDisplay *line = lines + children.size();
+        *line = {};
+        line->update = fn;
+        children.push_back(line);
+        return line;
     }
     assert(priority == 29990);
     if (fn == showMonzen) {
@@ -132,6 +188,11 @@ static void reset(int hero = Rikimaru, int stage = 0, int player = 0)
     currentStage = stage;
     releaseLanguage = gameLanguage = English;
     groups.clear();
+    freed.clear();
+    children.clear();
+    clockUV.clear();
+    std::memset(sounds, 0, sizeof(sounds));
+    pressedButtons[0] = fadeReady = stops = musicReady = fading = moneyTasks = submits = 0;
     expected = 0;
     reads = pages = releases = decoded = saved = draws = labels = selection = 0;
     missionStats[player] = {};
@@ -314,9 +375,108 @@ static void checkProgress()
     assert(!(gameSave.flags & 1) && !(progress.unlocks & (1 << 2)));
 }
 
+static void tick(unsigned buttons = 0)
+{
+    clockUV.clear();
+    pressedButtons[0] = buttons;
+    screen.update(&screen);
+}
+
+static void finish(unsigned buttons, unsigned expectedChoice)
+{
+    assert(screen.phase == 100);
+    tick(buttons);
+    assert(screen.phase == 101 && !choice);
+    tick();
+    assert(screen.phase == 102 && fading == 1);
+    tick();
+    assert(!choice && !stops && freed.empty());
+    fadeReady = 1;
+    tick();
+    assert(stops == 1 && choice == expectedChoice && freed == groups);
+}
+
+static void skipToRewards()
+{
+    musicReady = 1;
+    tick(ButtonA);
+    assert(screen.step == 7 && screen.skip);
+    tick();
+    assert(screen.phase == 3 && screen.lastLabel == 11);
+    tick(ButtonA);
+    tick(ButtonB);
+    assert(screen.phase == 10 && screen.lastLabel == -1 && screen.lastNumber == -1);
+    tick();
+    assert(screen.phase == 0 && !screen.skip);
+}
+
+static void checkPresentation()
+{
+    reset();
+    tick();
+    advance(masterResults[English][Rikimaru], 11, 1);
+    gameFlags = 0x1800001;
+    tick();
+    assert(!screen.phase && gameFlags == 0x1800001);
+    musicReady = 1;
+    for (int i = 0; i < 360; ++i)
+        tick();
+    assert(gameFlags == 1 && screen.phase == 1 && screen.step == 7);
+    tick();
+    assert(sounds[52] == 6 && sounds[39] == 1);
+    assert(screen.phase == 3 && screen.lastLabel == 11 && screen.lastNumber == 5);
+    // The clock is capped at 99 minutes, 59 seconds and nine tenths.
+    assert(clockUV == std::vector<int>({210, 210, 226, 146, 210, 242, 210}));
+    tick(ButtonB);
+    assert(screen.phase == 3);
+    tick(ButtonA);
+    assert(screen.step == 8 && sounds[39] == 2);
+    for (int i = 0; i < 110; ++i)
+        tick();
+    assert(screen.step == 15);
+    tick();
+    tick();
+    assert(screen.update == showResultRewards);
+    tick();
+    tick();
+    assert(children.size() == 1 && children[0]->step == 0 && !screen.ready);
+    screen.ready = 1;
+    tick();
+    tick();
+    assert(children.size() == 2 && children[1]->step == 2);
+    tick(ButtonA);
+    tick();
+    assert(children.size() == 8 && children.back()->step == 7);
+    for (auto line : children)
+        assert(line->screen == &screen && line->update == showRewardLine);
+    finish(ButtonA | Start | ButtonB, 3);
+
+    reset(Tesshu);
+    tick();
+    advance(masterResults[English][Tesshu], 11, 1);
+    skipToRewards();
+    tick();
+    tick(ButtonA);
+    assert(screen.phase == 11 && screen.skip && !screen.ready && moneyTasks == 1);
+    screen.ready = 1;
+    tick();
+    finish(Start | ButtonA, 2);
+
+    reset(Rikimaru, 28);
+    tick();
+    advance(masterResults[English][Rikimaru], 11, 1);
+    skipToRewards();
+    assert(screen.update == showStage28Verdict);
+    tick();
+    tick();
+    assert(children.empty() && screen.labels[0].texture == 131);
+    finish(ButtonA, 1);
+}
+
 int main()
 {
     checkRanks();
     checkRewards();
     checkProgress();
+    checkPresentation();
 }

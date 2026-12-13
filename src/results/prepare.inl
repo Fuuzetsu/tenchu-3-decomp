@@ -279,7 +279,7 @@ void updateResults(void *data)
             packetCursor = packetStatePair(packetCursor, 1, 1);
             packetCursor = setPacketBlend(packetCursor, 68);
             packetCursor = packetState(packetCursor, 0);
-            display->unknownFc = 0;
+            display->selection = 0;
             display->step = 0;
             display->phase = 0;
             display->update = showResultScores;

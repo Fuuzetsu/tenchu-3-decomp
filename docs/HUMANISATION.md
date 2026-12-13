@@ -6723,3 +6723,21 @@ resolves the same physical row using the outer dimensions. The Xbox
 texture hooks at these calls are folded stubs. The host fixture checks
 the addresses passed to them, the real reward and save logic, rank
 boundaries, tied scores and the separate wait for the Monzen scene.
+
+## Score reveal, reward sequencing and verdict
+
+The score script holds two inclusive ranges, one for labels and
+one for numeric fields. It spends 360 ticks revealing the score,
+waits for the configured confirm button and takes another 110 ticks
+to clear the screen. Either face button A or B can skip the timed
+parts. The test captures the seven UV positions for 99 minutes,
+59 seconds and nine tenths from the real digit routines.
+
+After the score, Rikimaru and Ayame present the populated item
+columns and Tesshu presents money. Stage 28 uses a full-screen
+verdict. The final input tests are independent, so cancel overrides
+Start and Start overrides confirm. The parent receives the selection
+after the fade completes. Host checks cover normal playback, skips,
+reward child creation and completion signals, all three outcomes and
+texture group release. The fixture supplies the child completion
+signals in isolation from the item and money animation callbacks.
