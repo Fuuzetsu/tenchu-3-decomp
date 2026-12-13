@@ -1,3 +1,6 @@
+#include "bleed.h"
+#include "mission_event.h"
+#include "model_draw.h"
 #include "blood_effects.h"
 #include "effect_surface.h"
 #include "effect_render.h"
@@ -106,12 +109,14 @@ static void stains()
 }
 
 static void checkSpray();
+static void checkBleed();
 
 void checkBloodEffects()
 {
     ground();
     stains();
     checkSpray();
+    checkBleed();
 }
 
 static bool hitWall;
@@ -211,4 +216,76 @@ static void checkSpray()
     assert(!bloodMarks && taskCount == 2);
     setTestPositionActive(false);
     gameFlags = stageSignals = 0;
+}
+
+static void checkBleed()
+{
+    static Actor actor;
+    static JointPose pose[12];
+    auto *model = &actor.lighting;
+    model->joints = pose;
+    model->jointCount = 12;
+    model->submittedFrame = renderFrame;
+    pose[0].world = identity;
+    pose[0].world.rows[3] = {0, 5, 200, 1};
+    Vec4 point = {1, 2, 3, 0}, direction = {1, 0, 0, 0};
+    Camera front = {}, back = {};
+    front.target.z = 1;
+    back.target.y = 1;
+    Camera *savedPrimary = primaryCamera, *savedSecondary = secondaryCamera;
+    primaryCamera = &front;
+    secondaryCamera = &back;
+    gameFlags = SplitScreen;
+    eventCut = 12;
+    regionalEffectMode = 4;
+    assert(!createBleed(model, 0, &point, &direction, 0));
+    regionalEffectMode = 3;
+    auto *emitter = static_cast<Bleed *>(createBleed(model, 0, &point, &direction, 0));
+    assert(emitter && emitter->life == 50 && emitter->group == 17);
+    tick(10);
+    assert(emitter->position.z == 203 && emitter->position.w == 1 && emitter->strips[0].timer == 15);
+    assert(emitter->drops.size[0] == 7.5f && emitter->drops.timer[0] == 20);
+    tick(13);
+    for (int view = 0; view < 2; ++view) {
+        auto *strip = EFFECT_WORDS(view);
+        assert(strip[1].bits == EFFECT_ADDRESS(drawTextureQuad<InverseSourceAlpha>));
+        auto *drop = strip + EFFECT_OFFSETS(view)[3];
+        assert(drop[1].bits == EFFECT_ADDRESS(drawTextureQuad<BlendOne>));
+        assert(strip[25].bits == 0xa0600000 && drop[25].bits == 0xa0600000);
+        assert(drop[26].scalar == 32.5f / 256);
+    }
+    assert(EFFECT_WORDS(0)[23].scalar != EFFECT_WORDS(1)[23].scalar);
+    model->submittedFrame = renderFrame - 1;
+    tick(0);
+    assert(emitter->life == 47);
+    model->submittedFrame = renderFrame;
+    for (int frame = 4; frame <= 50; ++frame)
+        tick(frame <= 15 ? 13 : frame <= 20 ? 10 : 0);
+    tick(0);
+    tick(0);
+    assert(taskCount == 2);
+
+    regionalEffectMode = 0;
+    gameFlags = 0;
+    emitter = static_cast<Bleed *>(createBleed(model, 0, &point, &direction, 12));
+    assert(emitter->cut == 12 && emitter->group == 3);
+    emitter->source = &pose[0].world.rows[3];
+    for (int frame = 1; frame <= 8; ++frame) {
+        tick(frame < 4 ? 0 : frame < 8 ? 10 : 13);
+        assert(emitter->life == 50 - frame / 4 && emitter->position.z == 200);
+    }
+    ++eventCut;
+    tick(0);
+    tick(0);
+    assert(taskCount == 2);
+    createJoint11Bleed(model, 1);
+    emitter = static_cast<Bleed *>(taskHead->next);
+    assert(emitter->joint == 11 && emitter->offset.z == -8.5f && emitter->flags == 1);
+    model->renderFlags = 0x400;
+    tick(0);
+    tick(0);
+    assert(taskCount == 2);
+    eventCut = 0;
+    primaryCamera = savedPrimary;
+    secondaryCamera = savedSecondary;
 }

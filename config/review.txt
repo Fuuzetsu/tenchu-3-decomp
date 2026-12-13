@@ -171,6 +171,7 @@
 00061ae0 00062490 reviewed Ground probes and death marks
 00062c90 00062c90 reviewed Effect drawing and screen capture
 00062cb0 00065970 reviewed Cut spray, streams and surface marks
+00066200 00067130 reviewed Joint bleeding and cut timing
 00067910 00067910 reviewed Cut spray, streams and surface marks
 00067a20 0006a190 reviewed Breakable objects, debris and bamboo
 0006a1e0 0006a1e0 reviewed Vectors, angles and random numbers
@@ -250,6 +251,7 @@
 0010e640 0010e730 reviewed Legacy joints, stage effects and cloth wind
 0010f6c0 0010fb80 reviewed Ground dust, sparks and recorded effects
 001185b0 00118a70 reviewed Ground dust, sparks and recorded effects
+0012ec40 0012ec40 reviewed Joint bleeding and cut timing
 00143ae0 00143ae0 reviewed Actor animation blending and shared motion
 00159290 00159290 reviewed Falling paper charm and surface alignment
 00159390 00159390 reviewed Vectors, angles and random numbers

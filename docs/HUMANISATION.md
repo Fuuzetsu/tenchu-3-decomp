@@ -3338,3 +3338,20 @@ suppression of three model IDs. Controlled contact results separate
 the two normal fields. The split-screen test checks the packed
 direction, both particle batches, wall-axis indexing, mark reuse,
 all 192 submissions per view, fade and stage teardown.
+
+## Joint bleeding and cut timing
+
+Bleed carries three strips with one end fixed to the emitter and ten
+independent drops. The origin can follow a joint or an external
+position. A preset uses joint 11 with a fixed direction and offset.
+The three low flag bits select one simulation step every four ticks.
+Bit two also checks for a new cut. Bits zero and two reduce velocity
+and strip width. The task lasts fifty simulation steps and submits
+geometry only when the model's submitted frame matches the renderer.
+
+The split-screen test verifies the two cameras give different strip
+edges, ordinary strip blending and additive drops, the two atlas
+rows and the lifetime of each layer. It also covers a missed draw,
+the external origin, the slowed cadence, cut cancellation and model
+removal. Local wrappers for the platform vector operations run on
+the host.
