@@ -1,10 +1,22 @@
-// Connect the selected item in the loadout to actor action 90 and the
-// scheduler through the action 90 dispatcher. Equipment has its own path.
-static int dispatchCode;
-void changeEquipmentAction(Actor *owner)
+#include "actor_commands.h"
+#include "actor_profiles.h"
+#include "attachment.h"
+#include "equipment.h"
+
+static DirectionHistory directionHistory;
+static int durationSeen;
+ActorAttachment *replaceAttachment(int id, int mode, ActorAttachment *old)
 {
-    assert(owner == &actor && actor.action == 84);
-    dispatchCode = actor.actionItemCode;
+    assert(old == &equipmentForUse && (mode == 5 || (id == 18 && mode == 4)));
+    old->id = id;
+    old->mode = mode;
+    return old;
+}
+
+void applyTimedEffect(Actor *owner, short duration, short delay, unsigned char flags, int state)
+{
+    assert(owner == &actor && delay == 120 && flags == 2 && !state);
+    durationSeen = duration;
 }
 
 static int ordinaryUse(int item)
@@ -16,6 +28,12 @@ static int ordinaryUse(int item)
 static void selectForUse(short id)
 {
     prepareUse();
+    equipmentForUse = {};
+    actor.directions = &directionHistory;
+    if (id >= 34 && id <= 36)
+        typeForUse.character = Rikimaru;
+    if (id == 40)
+        typeForUse.character = Tesshu;
     actor.action = 3;
     actor.bag.size = 1;
     actor.bag.slots[0] = {id, 2, 0};
@@ -38,7 +56,7 @@ static void checkItemDispatch()
     assert(!startItemAction(&actor, 10044) && itemManager->soundDelay[4]);
     selectForUse(34);
     actor.bag.equipped = 10035;
-    assert(useActorItem(&actor) && dispatchCode == 10034);
+    assert(useActorItem(&actor) && actor.attachment->id == 1 && actor.updateAction == swapEquipmentModel);
     assert(actor.bag.equipped == 10034 && actor.bag.slots[0].item == 35);
 
     struct Throw {
@@ -143,7 +161,6 @@ static void checkItemTable()
     int normal = 0, equipment = 0;
     for (short id = 0; id < 60; ++id) {
         selectForUse(id);
-        dispatchCode = -1;
         int code = ItemCodeBase + id;
         int result = startItemAction(&actor, code);
         assert(actor.actionItemCode == code);
@@ -158,10 +175,19 @@ static void checkItemTable()
             assert(result && actor.action == 90 && actor.updateAction == expected[id]);
             ++normal;
         } else if ((id >= 32 && id <= 40) || id == 47) {
-            assert(result && actor.action == 84 && dispatchCode == code);
+            assert(result && actor.action == 84);
+            if (id == 33) {
+                assert(actor.updateAction == useBow && actor.attachment->id == 18);
+                actor.action = 3;
+                tick();
+                tick();
+            } else if (id == 32 || id == 40 || id == 47)
+                assert(actor.updateAction == switchEquipmentSet);
+            else
+                assert(actor.updateAction == swapEquipmentModel);
             ++equipment;
         } else {
-            assert(!result && actor.action == 3 && dispatchCode == -1);
+            assert(!result && actor.action == 3);
         }
         while (itemManager->first)
             releaseWorldItem(itemManager->first);

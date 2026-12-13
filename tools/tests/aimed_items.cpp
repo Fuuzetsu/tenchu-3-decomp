@@ -6,10 +6,12 @@ static WeaponEffect arrow;
 static int arrows;
 WeaponEffect *allocateWeaponEffect(int preset, unsigned short joint, ModelLighting *model, Actor *owner)
 {
-    assert(preset == 25 && model == &actor.lighting && owner == &actor);
+    assert(preset == (actor.actionItemCode == 10033 ? 23 : 25) && model == &actor.lighting && owner == &actor);
     ++arrows;
     arrow = {};
     arrow.joint = joint;
+    arrow.preset = preset;
+    arrow.active = 1;
     return &arrow;
 }
 

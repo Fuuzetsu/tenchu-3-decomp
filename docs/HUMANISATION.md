@@ -4833,3 +4833,36 @@ the inactive slot, control locks and the direction change for a queued
 attack. Action 58 is selected in the helper and then a second time in
 the caller. Three adjacent digital sequences and one heading sequence
 have no pointer in the recovered groups.
+
+## Equipment changes and timed particles
+
+Action 84 handles ten item codes. Codes 32 and 47 switch to alternate
+profiles with models 17 and 21. The return motion depends on the
+outgoing model. Types 86, 99 and 101 also reset their stick history on
+the 32 and 34 paths. The 34 path expects Rikimaru or a type with a valid
+equipment table index. The code has no bounds check. Codes 35 and 38
+subtract 20 health down to a minimum of one. While equipped, models 4
+and 6 drain one point per second starting at two or more health.
+Action 90 using item 3 suppresses the drain.
+
+The standing bow creates a WepChg task and temporarily binds model 18.
+Leaving action 84 restores the model selected by the bag at that time.
+Frame 30 of animation 133 sets the arrow target. Before that frame the
+same case falls through to the animation end check. The low bow shares
+the fire arrow motion but uses preset 23, refunds code 10033 and skips
+held item retirement. The inventory flags reject code 33 in low stance.
+Tests enter that branch through the action selector directly.
+
+Code 39 asks for a timed effect. Seven appearances ignore it. The timer
+includes two extra seconds, while the delay is supplied in 60 Hz frames.
+Pmana tracks ten Puppet tasks by model pointer. A repeat refreshes the
+life count without rebinding the original timer. Each task emits eight
+particles around joint 11, stops replenishing them during its final 30
+ticks and caps life at 30 on defeat. The replay packet carries the
+initial duration and model ID. Direct replay creation omits the linked
+timer and draws a different color.
+
+Item tests drive the selector, animations and delayed restoration with
+the model replacement and status requests observed at their call sites.
+The stage effect test exercises the real pool, timer refresh, full pool,
+expiry, recording and split-screen particle submissions.

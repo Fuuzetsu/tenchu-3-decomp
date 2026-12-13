@@ -31,6 +31,7 @@ UNIT_FLAGS = {
     "stage/item_sound.cpp": ["/GS"],
     "stage/karyu.cpp": ["/GS"],
     "stage/recorded_effects.cpp": ["/GS"],
+    "stage/puppet.cpp": ["/GS"],
     "stage/sinm.cpp": ["/GS"],
     "stage/skill_cast.cpp": ["/GS"],
     "stage/smoke_ball.cpp": ["/GS"],

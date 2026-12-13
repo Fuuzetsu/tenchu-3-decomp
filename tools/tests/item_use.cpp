@@ -356,6 +356,7 @@ static void checkAimHelpers()
 #include "item_dispatch.cpp"
 #include "item_recovery.cpp"
 #include "aimed_items.cpp"
+#include "equipment.cpp"
 #include "scrolls.cpp"
 #include "revival.cpp"
 
@@ -368,6 +369,8 @@ static void checkItemUse()
     checkItemDispatch();
     checkItemRecovery();
     checkAimedItems();
+    checkEquipmentChanges();
+    checkBow();
     checkScrolls();
     checkRevivalAction();
     checkItemTable();

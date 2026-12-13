@@ -1392,3 +1392,9 @@ called by the task still need recovery.
 Seven functions match for digital and analogue commands, camera-relative
 directions, and selection of actions including Ninja Mind Control.
 The totals are 2,817 reviewed and 51 generated functions.
+
+## Equipment changes and timed particles
+
+All ten equipment codes now reach recovered action 84 handlers. The
+two bow paths, delayed restoration, health costs and Puppet tasks add
+16 functions. There are 2,833 reviewed and 51 generated functions.

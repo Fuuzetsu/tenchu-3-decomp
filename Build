@@ -125,6 +125,7 @@ case "${1:-}" in
         tools/tests/frame_effects.cpp src/stage/{actor_voice,actors,model_sounds,frame_effects,frame_steps,material_effect,snow,snow_draw,snow_motion,surfaces}.cpp src/model/break_apart.cpp \
         src/stage/{effect_surface,ofuda_draw,ofuda_fall,ofuda_smoke}.cpp src/math/rotation.cpp \
         tools/tests/joint_flames.cpp src/stage/{burning,joint_flames,joint_flame_draw,recorded_ids}.cpp \
+        tools/tests/puppet.cpp src/stage/{puppet,puppet_draw,puppet_manager}.cpp \
         tools/tests/skill_effects.cpp src/stage/{prop_draw,skill_cast,skill_draw,skill_dust,skill_glyphs,skill_motion}.cpp \
         tools/tests/wrath.cpp src/stage/{wrath,wrath_arcs,wrath_draw,wrath_lightning,wrath_motion,wrath_smoke,wrath_sprites}.cpp \
         tools/tests/blood.cpp src/stage/{bleed,bleed_draw,bleed_motion,death,death_draw}.cpp \
@@ -170,6 +171,8 @@ case "${1:-}" in
         src/stage/{stage_items,stage_loadout,item_locations,stage_pickup,equipment_pickup,enemy_funds}.cpp src/items/{loadout,inventory,defaults}.cpp \
         src/stage/{aim_turn,actor_offset,actor_animation,item_use,grapple_action,grapple_pull,grapple_ground,hook_action}.cpp \
         src/stage/{item_dispatch,item_callbacks,item_release,item_throw_action}.cpp \
+        src/stage/{actor_commands,command_patterns,equipment_action,bow}.cpp \
+        src/stage/{boss,civilian,enemy,equipment,player}_profiles.cpp \
         src/stage/{aimed_throw,aimed_shot,projectile_actions,ranged_actions}.cpp \
         src/stage/{revival_action,revival_player,revival_point,revival_search}.cpp src/collision/triangle.cpp \
         src/stage/{health_queue,item_recovery,item_set_action,disguise,timed_flash}.cpp \

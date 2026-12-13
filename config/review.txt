@@ -218,6 +218,7 @@
 000a6260 000a6260 reviewed Kumihimo, actor drops and damage credit
 000a6480 000a6480 reviewed Wall actions, camouflage and directional jumps
 000a68e0 000a6940 reviewed Kumihimo, actor drops and damage credit
+000a6990 000a6990 reviewed Equipment changes and timed particles
 000a6ae0 000a6b70 reviewed Actor status and positioning
 000a6ec0 000a6ec0 reviewed Enemy updates and frame playback
 000a7140 000a7460 reviewed Falling, landing and Wall Kick
@@ -227,7 +228,9 @@
 000ada20 000add50 reviewed Actor aim, hook casts and grapple movement
 000ae670 000ae670 library C math inline for atanf
 000ae690 000af250 reviewed Actor aim, hook casts and grapple movement
+000af7e0 000b03f0 reviewed Equipment changes and timed particles
 000b04b0 000b04b0 reviewed Aimed throws, spread shots, darts and fire arrows
+000b0880 000b0880 reviewed Equipment changes and timed particles
 000b11c0 000b2fa0 reviewed Aimed throws, spread shots, darts and fire arrows
 000b32a0 000b3db0 reviewed Inventory dispatch and throws from cover
 000b4060 000b50b0 reviewed Consumables, placed items and health notices
@@ -271,6 +274,7 @@
 000de6e0 000deb50 reviewed Ground dust, sparks and recorded effects
 000e3740 000e3740 library D3DX four-vector scalar division inline
 000eef00 000ef280 reviewed Head aura and spherical glow
+000efc20 000f0730 reviewed Equipment changes and timed particles
 000f27a0 000f27a0 reviewed LifeC and Mystic particles
 000f2840 000f4870 reviewed Flies, moths, fireflies, bats and mosquitoes
 000f4c50 000f59d0 reviewed Stage 30 firefly groups
@@ -899,6 +903,7 @@
 0029d4e0 0029d4e0 reviewed Enemy placement and patrol commands
 0029d510 0029d510 reviewed Revival, placement searches and the complete item dispatcher
 0029d540 0029d540 reviewed Joint stealth kill choreography
+0029d6e0 0029d6e0 reviewed Equipment changes and timed particles
 0029e6c0 0029e6c0 reviewed Aimed throws, spread shots, darts and fire arrows
 0029fb30 0029fc80 reviewed Revival, placement searches and the complete item dispatcher
 002a0db0 002a1130 reviewed Player and scene actor lifetimes
@@ -963,6 +968,7 @@
 002f3a20 002f5180 reviewed Equipment attachment tasks
 002f7090 002f7090 reviewed Model frame and viewport passes
 002f70b0 002f72f0 reviewed Legacy joints, stage effects and cloth wind
+002f8950 002f8950 reviewed Equipment changes and timed particles
 002f8ca0 002f8d40 reviewed Legacy joints, stage effects and cloth wind
 002f8d80 002f9680 reviewed Equipment attachment tasks
 002f99c0 002f99c0 reviewed Lighting geometry

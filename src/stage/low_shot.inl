@@ -27,8 +27,12 @@
         } else if (actor->recentButtons & (ButtonX | LeftTrigger)) {
 #ifdef FIRE_ARROW
             actor->lighting.motionFlags &= ~1;
+#ifdef EQUIPPED_BOW
+            refundHeldItem(actor, ItemCodeBase + 33);
+#else
             refundHeldItem(actor, ItemCodeBase + 18);
             retireHeldItem(actor);
+#endif
 #elif defined(BLOWPIPE)
             actor->lighting.motionFlags &= ~1;
             refundHeldItem(actor, ItemCodeBase + 7);
@@ -43,7 +47,11 @@
         if (actor->itemMotion.aimTime++ > (gameFlags & Timing50Hz ? 50 : 60) / 6) {
 #ifdef FIRE_ARROW
             range = 2000.0f;
+#ifdef EQUIPPED_BOW
+            action->arrow = allocateWeaponEffect(23, 1, &actor->lighting, actor);
+#else
             action->arrow = allocateWeaponEffect(25, 1, &actor->lighting, actor);
+#endif
             bolt = action->arrow;
             jointPosition(&head, &actor->lighting, 1);
             bolt->flags |= 2;

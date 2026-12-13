@@ -41,5 +41,6 @@ void updateWeaponEffects(void *data);
 void drawWeaponEffects(void *data);
 void releaseWeaponEffects(void *data);
 WeaponEffect *allocateWeaponEffect(int preset, unsigned short joint, ModelLighting *parent, Actor *owner);
+void cancelWeaponEffect(void *data);
 void initFlyingEffect(void *data);
 void updateLooseEffect(void *data);
