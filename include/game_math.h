@@ -63,6 +63,7 @@ void perpendicularToEdge(const Vec4 *a, const Vec4 *b, const Vec4 *c, Vec4 *out)
 
 void floatVector(Vec4 *out, const IntVec4 *in);
 void identityMatrix(Matrix4 *out);
+void inverseMatrix(Matrix4 *out, const Matrix4 *in);
 void viewMatrix(Matrix4 *out, const Vec4 *position, const Vec4 *forward, const Vec4 *vertical);
 void rotateZ(Matrix4 *out, const Matrix4 *in, float angle);
 void rotateY(Matrix4 *out, const Matrix4 *in, float angle);

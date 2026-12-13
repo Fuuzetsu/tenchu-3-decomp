@@ -1207,3 +1207,10 @@ the item callbacks that sample the motion trails.
 checks 1,067,430 code/table bytes, 226,976 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Continue with
 pinwheels, spread shots and revival items, then the hook actions.
+
+## Pinwheel attachment and revival timing
+
+2,538 reviewed functions and 51 generated entries match. The build
+checks 1,072,466 code/table bytes, 226,984 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. The remaining
+item table callbacks are spread shots, the hook and the iron spike.

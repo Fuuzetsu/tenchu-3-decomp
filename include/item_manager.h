@@ -35,7 +35,7 @@ struct WorldItem : CollisionBody {
         };
         float verticalDrift;
     };
-    union { float heading, travelScale; };
+    union { float heading, travelScale, gravity; };
     union {
         struct {
             short unknown2C8;

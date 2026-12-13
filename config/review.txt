@@ -148,6 +148,7 @@
 00057150 00057150 reviewed Camera playback
 000571d0 000571d0 reviewed Item aiming, surface contacts and terrain sweeps
 00057260 00057260 reviewed Camera playback
+000572f0 000572f0 reviewed Pinwheel attachment and revival timing
 00057350 00057350 reviewed Vectors, angles and random numbers
 00057390 00057500 reviewed Controller adapter and warnings
 000577b0 00057c40 reviewed Matrices and projection
@@ -754,6 +755,7 @@
 0027da70 0027da70 reviewed Ground devices and firework effects
 0027dcc0 00281090 reviewed Potion bounces and projectile callbacks
 002813c0 002816a0 reviewed Held items, airborne actions and timed effects
+00281780 00281f20 reviewed Pinwheel attachment and revival timing
 002822e0 002822e0 reviewed Held items, airborne actions and timed effects
 00282480 00283520 reviewed Item arcs, flash visibility and actor hit attribution
 00283ad0 00283ad0 reviewed Held items, airborne actions and timed effects
@@ -772,6 +774,7 @@
 0028a0e0 0028a0e0 reviewed Item placement, collection and contact rules
 0028ad80 0028b3c0 reviewed Item definitions, spawn modes and pinwheel attachments
 0028bf70 0028c010 reviewed Bait, dog whistle and caltrop groups
+0028c850 0028cfc0 reviewed Pinwheel attachment and revival timing
 0028d080 0028d080 reviewed Camera playback
 0028d0e0 0028d270 reviewed Camera shake and collision
 0028d340 0028d340 reviewed Camera playback

@@ -4084,3 +4084,28 @@ The item tests cover all five releases, both frame rates, camera
 lock, enemy targets, power scaling, contact changes, model and trail
 selection, the vertical step limit and retirement. Both normal and
 sanitized runs pass.
+
+## Pinwheel attachment and revival timing
+
+A pinwheel ignores its owner and checks eligible actors from joint 8
+onward. The first joint at the smallest squared distance below one
+million wins. The local offset retains 70 percent through 20 units
+and 35 percent beyond. The attachment removes the joint translation
+before inverting its orientation and stores the resulting pose in
+the first item joint. Following the parent updates the item's body
+position even when the model is culled. The matrix helper copies to
+and from an API matrix and delegates inversion to the platform.
+
+The special-wall bounce computes angles from an unwritten local
+direction. The matching build preserves this read. The host item
+fixture uses zero-initialized automatic storage and checks the
+displacement, gravity and callback transitions independently.
+
+The revival action starts at the owner's position and waits a
+quarter of the frame rate, rounded down, after starting the change
+effect. A post-action counts down the 75 or 90 contact frames.
+Expiry removes the body while a triggered fade below or equal to
+ten also retires the item. The bounce retains vertical motion on
+ceiling contact. Normal and sanitized tests cover both frame rates,
+the joint search and tie, moving and retiring parents, ordinary
+and special walls, ceiling and floor contact and both timers.

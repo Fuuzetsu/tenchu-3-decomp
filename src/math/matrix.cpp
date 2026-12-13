@@ -170,3 +170,11 @@ void setTranslation(Matrix4 *matrix, const Vec4 *position)
     matrix->rows[3].z = position->z;
     matrix->rows[3].w = position->w;
 }
+
+void inverseMatrix(Matrix4 *out, const Matrix4 *in)
+{
+    ApiMatrix result;
+    assignMatrix(&result, in);
+    apiInverse(&result, 0, &result);
+    assignMatrix(out, &result);
+}

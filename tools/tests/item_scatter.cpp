@@ -55,8 +55,14 @@ int spawnEnemy(int type, unsigned short id, float heading, const Vec4 *position)
     ++dogAttempts;
     return dogSpace;
 }
+static int revivalChanges;
 Task *spawnChangeEffect(const Vec4 *position, int frames)
 {
+    if (frames == ((gameFlags & Timing50Hz) ? 75 : 90)) {
+        assert(position->x == actor.position.x && position->z == actor.position.z);
+        ++revivalChanges;
+        return nullptr;
+    }
     assert(position->x == dogPosition.x && position->z == dogPosition.z);
     assert(frames == ((gameFlags & Timing50Hz) ? 25 : 30));
     ++dogChanges;

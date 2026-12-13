@@ -245,3 +245,84 @@ static void checkFlightLimits()
     }
     gameFlags = 0;
 }
+
+static void checkPinwheelFlight()
+{
+    actor = {};
+    active = true;
+    pinTarget.category = 100;
+    for (int hz : {60, 50}) {
+        gameFlags = hz == 50 ? Timing50Hz : 0;
+        WorldItem wheel = {};
+        JointPose root = {};
+        wheel.lighting.joints = &root;
+        wheel.lighting.transform = identity;
+        wheel.owner = &actor;
+        wheel.category = ItemCodeBase + 30;
+        wheel.position = {1, -10, 200, 1};
+        motionResult = 0;
+        setItemAction(&wheel, launchPinwheel);
+        wheel.action(&wheel);
+        assert(wheel.phase == 1 && wheel.postAction == checkPinwheelTrigger);
+        assert(nearValue(wheel.speed, (hz == 50 ? 28.8f : 24) - 0.06f));
+        assert(!wheel.gravity && actorBodyCount == 1);
+        wheel.source = &actor;
+        wheel.action(&wheel);
+        assert(!wheel.hitBody && wheel.gravity == 0.008f);
+        wheel.source = &pinTarget;
+        pinTarget.lighting.renderFlags = 0;
+        pinTarget.lighting.jointCount = 8;
+        assert(!attachPinwheel(&wheel));
+        pinTarget.lighting.jointCount = 12;
+        pinJoints[8] = pinJoints[9] = {200, 0, 0, 1};
+        pinJoints[10] = pinJoints[11] = wheel.position;
+        float gap = hz == 50 ? 21 : 20;
+        pinJoints[10].x -= gap;
+        pinJoints[11].x -= gap;
+        wheel.contactType = 1;
+        assert(!attachPinwheel(&wheel));
+        wheel.contactType = 0;
+        wheel.action(&wheel);
+        assert(wheel.action == landPinwheel && wheel.hitBody == &pinTarget && !actorBodyCount);
+        assert((wheel.flags & ItemAttached) && (wheel.flags & NoItemShadow));
+        assert(wheel.lighting.parentJoint == 10 && wheel.lighting.parent == &pinTarget.lighting);
+        float offset = gap * (gap > 20 ? 0.35f : 0.7f);
+        assert(nearValue(wheel.lighting.position.x, offset));
+        assert(nearValue(root.current.rows[3].x, offset) && nearValue(root.current.rows[1].y, 0.5f));
+        pinJoints[10].x += 20;
+        int oldBindings = bindings;
+        wheel.action(&wheel);
+        assert(wheel.position.x == pinJoints[10].x && bindings == oldBindings + 1);
+        assert(nearValue(wheel.lighting.transform.rows[3].x, pinJoints[10].x + offset));
+        pinTarget.lighting.renderFlags = 0x400;
+        wheel.action(&wheel);
+        assert(wheel.flags & RetireItem);
+    }
+    gameFlags = 0;
+    for (int result : {ItemHitFloor, ItemHitWall}) {
+        WorldItem wheel = {};
+        wheel.category = ItemCodeBase + 30;
+        wheel.flags = ItemOnSpecialWall;
+        wheel.owner = &actor;
+        wheel.position = {0, -50, 0, 1};
+        motionResult = result;
+        movePinwheel(&wheel);
+        if (result == ItemHitWall) {
+            assert(wheel.action == bouncePinwheel);
+            motionResult = 0;
+            wheel.action(&wheel);
+            assert(wheel.phase == 1 && !wheel.gravity && !wheel.speed);
+            wheel.action(&wheel);
+            assert(wheel.gravity == 0.008f && wheel.displacement.y == 0.008f);
+            wheel.flags &= ~ItemOnSpecialWall;
+            motionResult = ItemHitWall;
+            movePinwheel(&wheel);
+        }
+        assert(wheel.action == landPinwheel && actorBodyCount == 1);
+        assert(wheel.height == -10 && wheel.position.y == wheel.lighting.position.y);
+        wheel.lighting.rotation.x = 0;
+        wheel.action(&wheel);
+        assert(nearValue(wheel.lighting.rotation.x, 1.0471976f));
+        unregisterWorldItem(&wheel);
+    }
+}

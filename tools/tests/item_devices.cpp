@@ -190,3 +190,57 @@ static void checkTransformations()
     }
     gameFlags = 0;
 }
+
+static void checkRevival()
+{
+    actor = {};
+    actor.position = {21, -50, 70, 1};
+    for (int hz : {60, 50}) {
+        gameFlags = hz == 50 ? Timing50Hz : 0;
+        WorldItem item = {};
+        item.owner = &actor;
+        item.category = ItemCodeBase + 22;
+        item.flags = IgnoreItemOwner;
+        item.spawnMode = 8;
+        item.lighting.lightScale.w = 12;
+        setItemAction(&item, useRevivalItem);
+        int effects = revivalChanges;
+        item.action(&item);
+        assert(item.phase == 1 && item.actionTime == hz && !item.spawnMode);
+        assert(item.position.y == -50 && !(item.flags & IgnoreItemOwner));
+        item.action(&item);
+        assert(item.phase == 2 && item.postAction == updateRevivalContact);
+        assert(revivalChanges == effects+1 && item.actionTime == hz * 3/2);
+        assert(lastSound == 9 && actorBodyCount == 1 && item.radius == 200);
+        int steps = motions;
+        for (int i = 0; i < hz/4; ++i) {
+            item.action(&item);
+            assert(item.phase == 2 && motions == steps);
+            item.postAction(&item);
+        }
+        motionResult = ItemHitCeiling;
+        item.displacement.y = -1;
+        item.action(&item);
+        assert(item.action == bounceRevivalItem && (item.flags & ItemConsumed));
+        assert(item.displacement.y == -1 && motions == steps+1);
+        motionResult = 0;
+        item.action(&item);
+        assert(item.phase == 1 && !item.speed && item.displacement.y == -0.5f);
+        motionResult = ItemHitFloor;
+        item.action(&item);
+        assert(item.action == landRevivalItem && !item.phase);
+        item.action(&item);
+        item.action(&item);
+        assert(item.phase == 3 && motions == steps+3);
+        while (item.actionTime > 0)
+            item.postAction(&item);
+        assert(actorBodyCount == 1);
+        item.postAction(&item);
+        assert(!actorBodyCount && !(item.flags & RetireItem));
+        item.flags |= ItemTriggered;
+        for (int i = 0; i < 3; ++i)
+            item.postAction(&item);
+        assert(item.postAction == emptyTask && (item.flags & RetireItem));
+    }
+    gameFlags = 0;
+}

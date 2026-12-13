@@ -25,7 +25,8 @@
 
 unsigned gameFlags, stageSignals, repeatButtons[2];
 static int online, host, layout, lastSound, roll, sounds;
-static Actor actor;
+static Actor actor, pinTarget;
+static Vec4 pinJoints[12];
 static Vec4 triangle[3];
 static bool traceHit;
 static CollisionResult placementFloor;
@@ -316,6 +317,11 @@ void attachModel(ModelLighting *item, ModelLighting *parent, int joint, int mode
 }
 void jointPosition(Vec4 *position, ModelLighting *model, int joint)
 {
+    if (model == &pinTarget.lighting) {
+        assert(joint >= 8 && joint < 12);
+        *position = pinJoints[joint];
+        return;
+    }
     if (joint == 20) {
         assert(model == &actor.lighting);
         *position = {3, 4, 0, 1};
@@ -551,6 +557,12 @@ void resetJointWorld(ModelLighting *) { ++rootResets; }
 void setJointMatrices(ModelLighting *) { ++bindings; }
 void attachmentMatrix(Matrix4 *matrix, ModelLighting *parent, int joint, int mode)
 {
+    if (parent == &pinTarget.lighting) {
+        assert(joint == 10 && !mode);
+        *matrix = identity;
+        matrix->rows[3] = pinJoints[joint];
+        return;
+    }
     assert(parent == &actor.lighting && joint == 11 && !mode);
     *matrix = identity;
 }

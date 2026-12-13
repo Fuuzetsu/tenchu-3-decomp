@@ -4,8 +4,10 @@
     if (s.hit & ItemHitFloor) {
         setItemAction(ITEM, GROUND);
     } else if (s.hit) {
+#ifndef KEEP_CEILING_SPEED
         if (s.hit & ItemHitCeiling)
             ITEM->displacement.y = 0.0f;
+#endif
         setItemAction(ITEM, OBSTACLE);
     } else {
 #ifdef RATE_ADJUSTED_DRAG

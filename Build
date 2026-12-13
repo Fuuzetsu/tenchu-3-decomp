@@ -162,7 +162,7 @@ case "${1:-}" in
         src/stage/{enemy_init,item_collect,item_pickup,item_place,item_placement,terrain_contact}.cpp \
         src/items/{carried,selection}.cpp src/lighting/patch.cpp \
         src/stage/{actor_action,actor_hit,item_aim,item_bombs,item_definitions,item_drop,item_explosion,item_flight,item_fuse}.cpp \
-        src/stage/{item_hold,item_settle,item_spawn,pinwheel}.cpp \
+        src/stage/{item_hold,item_settle,item_spawn,item_revival,pinwheel,pinwheel_flight}.cpp \
         src/stage/{actor_attack,actor_status,actors,item_attachment,item_contact,item_draw,item_lifetime}.cpp \
         src/stage/{item_manager,item_notice,item_pool,item_shadow,item_shadow_draw,item_sound}.cpp \
         src/draw/{effect_queue,effect_view}.cpp src/collision/{body,body_list}.cpp \
