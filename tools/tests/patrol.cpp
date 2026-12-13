@@ -97,8 +97,8 @@ void createEyeEffect(ModelLighting *, float *) { ++eyes; }
 void createArmEffect(ModelLighting *, float *) { ++arms; }
 void createAttachmentDust(ActorAttachment *, unsigned *, float) {}
 void createAura(ModelLighting *, float *, unsigned tint) { color = tint; ++auras; }
-void createAuraBreath(ModelLighting *, float *, unsigned tint) { assert(tint == color); ++auraBreaths; }
-void createSecondAura(ModelLighting *, float *) {}
+Task *createAuraBreath(ModelLighting *, float *, unsigned tint) { assert(tint == color); ++auraBreaths; return nullptr; }
+Task *createSecondAura(ModelLighting *, float *) { return nullptr; }
 void createHeadEffect(ModelLighting *, float *) {}
 void createSkullAura(ModelLighting *, float *) {}
 FlyEffect *createFly(ModelLighting *) { ++flies; return nullptr; }

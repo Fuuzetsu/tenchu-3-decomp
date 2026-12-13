@@ -3355,3 +3355,26 @@ rows and the lifetime of each layer. It also covers a missed draw,
 the external origin, the slowed cadence, cut cancellation and model
 removal. Local wrappers for the platform vector operations run on
 the host.
+
+## Second aura, capture shimmer and colored breath
+
+Aura2 keeps fourteen current and previous joint positions. Every joint
+has eight particles. Only the first eight joints refract the captured
+frame. The draw gate admits a current model with at least one point of
+health, or a model whose first detail byte is zero. Its capture math
+shares the torch's projection and clamping with a fixed first view.
+Random timers launch a Bleed task and a BigSt smoke task. BigSt keeps
+a pointer into the parent position array. The original code does not
+track that pointer when the parent dies.
+
+FBrth uses the same billboard queue with a separate atlas row,
+per-particle rotation and the caller's color. A zeroed cycle counter
+resets the first batch immediately. After that the sixty-tick counter
+runs down before each restart. Joint 11 supplies the position and
+the transform of the local offset. Model 18 has a special draw gate
+through cut six when mission bit zero is set.
+
+Tests follow both child tasks, move a joint in wind, check 64 capture
+quads, verify the packed colors and track breath through initialization,
+delayed launch, visibility, tile changes and fade. The task constructors
+return their allocated records. The earlier enemy call sites ignore them.

@@ -1,3 +1,4 @@
+#include "enemy_aura.h"
 #include "enemy.h"
 #include "flying_effects.h"
 #include "model_effects.h"
@@ -11,8 +12,6 @@ void createEyeEffect(ModelLighting *model, float *health);
 void createArmEffect(ModelLighting *model, float *health);
 void createAttachmentDust(ActorAttachment *attachment, unsigned *flags, float scale);
 void createAura(ModelLighting *model, float *health, unsigned color);
-void createAuraBreath(ModelLighting *model, float *health, unsigned color);
-void createSecondAura(ModelLighting *model, float *health);
 void createHeadEffect(ModelLighting *model, float *health);
 void createSkullAura(ModelLighting *model, float *health);
 

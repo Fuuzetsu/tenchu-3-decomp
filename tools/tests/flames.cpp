@@ -434,6 +434,7 @@ void checkFlying();
 void checkModelEffects();
 void checkStageRipples();
 void checkFrameEffects();
+void checkAuras();
 void checkStageEffects();
 
 int main()
@@ -457,4 +458,5 @@ int main()
     checkModelEffects();
     checkStageRipples();
     checkFrameEffects();
+    checkAuras();
 }

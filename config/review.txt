@@ -258,6 +258,7 @@
 001593e0 0015a160 reviewed Falling paper charm and surface alignment
 0015a7f0 0015b0b0 reviewed Burning manager and joint flames
 00168b60 00168bc0 reviewed Starting an enemy task
+0016b650 0016d430 reviewed Second aura, capture shimmer and colored breath
 0016e820 0016e820 reviewed Mission effect startup, fixed flames and moon rendering
 0016f020 0016f020 reviewed Mission effect startup, fixed flames and moon rendering
 0016f540 0016f590 reviewed Mission effect startup, fixed flames and moon rendering

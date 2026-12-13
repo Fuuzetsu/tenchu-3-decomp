@@ -1004,3 +1004,10 @@ through the two event callers and its cut-dependent lifetime.
 checks 790,678 code/table bytes, 223,232 data bytes, 23,383,319 BSS bytes
 and 632 bytes of exception code and metadata. The Aura2 task creates
 Bleed on a random joint. Follow this and the related enemy aura tasks.
+
+## Second aura, capture shimmer and colored breath
+
+2,066 reviewed game functions and 51 generated entries match. The build
+checks 799,651 code/table bytes, 223,294 data bytes, 23,383,319 BSS bytes
+and 632 bytes of exception code and metadata. Follow the primary aura's
+two joint particle arrays, secondary layers and three color presets.
