@@ -934,3 +934,10 @@ colored dust and spark tasks called by frame effects.
 checks 702,914 code/table bytes, 222,525 data bytes, 23,329,848 BSS bytes
 and 632 bytes of exception code and metadata. Follow item visibility,
 frame packing and remote playback for the four recording lists.
+
+## Recording and replaying item and effect frames
+
+1,923 reviewed game functions and 51 generated entries match. The build
+checks 706,392 code/table bytes, 222,533 data bytes, 23,382,789 BSS bytes
+and 632 bytes of exception code and metadata. Recover the game effect
+dispatcher fed by the two recorded streams.

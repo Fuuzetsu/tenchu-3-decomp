@@ -17,6 +17,7 @@ FLAGS = ["/nologo", "/c", "/Od", "/Z7", "/arch:SSE", "/Gy", "/GF", "/Iinclude", 
 UNIT_FLAGS = {
     "stage/area_meshes.cpp": ["/EHsc"],
     "stage/hit_spark.cpp": ["/GS"],
+    "stage/recorded_effects.cpp": ["/GS"],
     "results/flower.cpp": ["/GS"],
     "model/shaders.cpp": ["/I.build/shaders"],
     "model/evaluate.cpp": ["/EHsc"],

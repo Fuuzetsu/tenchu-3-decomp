@@ -3114,3 +3114,34 @@ Tests now exercise all the dust and spark paths through actor
 frame effects. They check the first and last packets, a zero-line
 draw, split-screen routing and the recording lists including full
 capacity, reset, short and long field copies and signed positions.
+
+## Recording and replaying item and effect frames
+
+A host tests the origin of a legacy model against view 1. Six file
+indices are position only. An explicit set is skipped. The default
+adds a scaled signed quaternion after flipping the rotation's Y
+axis. X and the negated Y have 0.5 added before truncation. Z has
+0.5 subtracted. The path lookup compares pointers and can return
+-1, which becomes 65535 in the recorder.
+
+Each of 200 frames has an eight-byte header followed by 256 bytes
+shared by four streams. Rotated items and long effects use 16-byte
+offset units. Plain items and short effects use eight. No combined
+capacity check appears in the packer. The tests fill exactly the
+available space. Playback reconstructs transforms and expands short
+effects into the first eight bytes of a long record. Consumers of
+a short effect must use only those fields. Playback still constructs
+the matrix and quaternion locals on its effects-only pass.
+
+Player IDs occupy slots 0 and 1. The model lookup searches the first
+12 enemy slots. Actor lookup clamps an out-of-range index to count
+minus one. It assumes a nonempty roster and valid player pointers.
+The direction packer normalizes in place through the external math
+API, inferred to take a four-component vector. The ID mask has 32
+bits. Timers and ID allocation are independent.
+
+The host test checks all frame slots with a known quarter turn, a
+plain item, seven long and fifteen short effects. It observes draw
+and effect calls, verifies packed signed components, tests all 14
+actor IDs and exhausts the effect ID mask. Graphics calls and effect
+dispatch are test doubles in this check.

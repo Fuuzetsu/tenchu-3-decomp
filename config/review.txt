@@ -11,10 +11,14 @@
 00017010 00017010 reviewed Controller adapter and warnings
 00017040 00017050 reviewed Model frame and viewport passes
 00018c90 00019110 reviewed Enemy updates and frame playback
+00019aa0 00019aa0 reviewed Recording and replaying item and effect frames
 00019fc0 00019fc0 reviewed Ground dust, sparks and recorded effects
+0001a090 0001a090 reviewed Recording and replaying item and effect frames
 0001a140 0001a230 reviewed Ground dust, sparks and recorded effects
+0001a280 0001a470 reviewed Recording and replaying item and effect frames
 0001a9b0 0001a9f0 reviewed Shared alert and defeat controller
 0001ac10 0001ac10 reviewed Ground dust, sparks and recorded effects
+0001ad20 0001ad20 reviewed Recording and replaying item and effect frames
 00022560 000227e0 reviewed Resource memory
 00022850 00023330 reviewed Controller adapter and warnings
 00023720 00023d60 reviewed Texture cache
@@ -220,7 +224,9 @@
 000c50f0 000c50f0 reviewed Breakable objects, debris and bamboo
 000c5320 000c5320 reviewed Effect drawing and screen capture
 000c5560 000c5560 reviewed Breath, water regions and foot splashes
+000c64d0 000c6540 reviewed Recording and replaying item and effect frames
 000c65b0 000c6600 reviewed Ground dust, sparks and recorded effects
+000c6630 000c67f0 reviewed Recording and replaying item and effect frames
 000c7620 000ccf60 reviewed Flame tasks, event lights and heat shimmer
 000cd4f0 000cd4f0 reviewed Camera playback
 000cd540 000cd540 reviewed Stage rain and weather regions
