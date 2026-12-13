@@ -6612,3 +6612,25 @@ completion before lighting and the stage scene start. A connected
 session also waits for signal 2 or the session override. The fixture
 uses simulated completion flags to test each wait and both handoffs.
 The exact purpose of some title fields and the override is tentative.
+
+## Title and mission selection flow
+
+The title process clears the pad assignments and waits for music to
+stop before movie 2. The title task selects its callback by release
+language. Both sides of the five-cycle check still request a 30-second
+timeout. The callbacks that actually draw and navigate the menu are
+separate from this process.
+
+Selecting a character loads scene 18. Without the second bit of
+progress flag byte one, the first layout enters stage 26 directly.
+The ordinary path runs the mission list, preview and item screen.
+The preview loads scene 19 for stages 0 through 8, 17, 29 and 30.
+It releases that scene even on the skip path. The item screen skips
+stages 16, 17, 26 and 28. The title shortcut saves the first loadout
+before changing modes. Only the first entry of the backup region is
+copied here.
+
+The host fixture supplies menu choices and tests both language
+callbacks, opening replay, the stage 26 shortcut, scene release,
+item confirmation, both players' sound banks and an interrupted
+session returning to the lobby.

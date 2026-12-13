@@ -1875,3 +1875,10 @@ record now extends Task and the preload table covers all 31 stages.
 Startup, skips, delayed loading and the peer handoff pass host and
 sanitizer tests. The survey has 3,980 reviewed functions and 1,979
 unclassified entries.
+
+## Title and mission selection flow
+
+Nine functions match 5,035 code and table bytes. The mission startup
+test now follows the title, selection, preview and item callbacks
+through the next load. The survey has 3,989 reviewed functions and
+1,970 unclassified entries.

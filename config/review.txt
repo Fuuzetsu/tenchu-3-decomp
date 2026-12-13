@@ -66,6 +66,7 @@
 0002a4c0 0002a540 reviewed Listener tracking and sound mixing
 0002a560 0002a590 reviewed Sound bank languages and music cache
 0002a5b0 0002a640 reviewed Settings and game audio
+0002b090 0002b0a0 reviewed Title and mission selection flow
 0003e1f0 0003e1f0 reviewed Stage player and session frames
 00041a20 00041a20 reviewed PCM sample banks and playback queue
 00041c00 00041c00 reviewed Stage geometry and batched uploads
@@ -1078,7 +1079,9 @@
 002a4010 002a4010 reviewed Mission skills and ability menu
 002a4520 002a4520 reviewed Actor status and positioning
 002a4a70 002a4e00 reviewed Startup, opening sequence and mission loading
+002a6a60 002a6a60 reviewed Title and mission selection flow
 002a7330 002a7330 reviewed Startup, opening sequence and mission loading
+002a82b0 002a8ba0 reviewed Title and mission selection flow
 002a8d10 002a8d30 reviewed Mission skills and ability menu
 002aa430 002aa5d0 reviewed 2D drawing
 002aa5e0 002aa6f0 reviewed Projected lines and cylinders
@@ -1127,6 +1130,7 @@
 002d1d80 002d1d80 reviewed Game Over messages
 002d21b0 002d2220 reviewed Scene playback and sound banks
 002d3fd0 002d4590 reviewed Task scheduling
+002d47c0 002d47c0 reviewed Title and mission selection flow
 002e3210 002e5930 reviewed Water grid, ripples and falling drops
 002e5950 002ecaf0 reviewed River grids, mist and splash sites
 002ed3f0 002edf00 reviewed Water pillar, joint spray and river flash

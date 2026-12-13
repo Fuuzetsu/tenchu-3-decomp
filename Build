@@ -178,7 +178,7 @@ case "${1:-}" in
         src/save/storage.cpp -o .build/test-save_storage
     .build/test-save_storage
     "${host[@]}" tools/tests/mission_start.cpp \
-        src/stage/{mission,mission_load,opening}.cpp src/save/progress.cpp src/system/game_state.cpp -o .build/test-mission_start
+        src/stage/{mission,mission_load,mission_menu,opening,title}.cpp src/save/progress.cpp src/system/game_state.cpp -o .build/test-mission_start
     .build/test-mission_start
     "${host[@]}" tools/tests/commands.cpp \
         src/math/angles.cpp src/stage/{actor_commands,command_actions,command_patterns,enemy_init,item_use}.cpp -o .build/test-commands

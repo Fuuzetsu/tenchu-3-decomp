@@ -19,3 +19,25 @@ void playOpening(void *data);
 void openLoadingScreen(int *status, int stage);
 void resetSessionFrames();
 extern int sessionInterrupted;
+
+struct TitleTask : Task {
+    unsigned *choice;
+    unsigned unknown24[3];
+    int timeout, unknown34;
+    unsigned phase;
+    unsigned char unknown3c[0x500 - 0x3c];
+};
+
+extern Loadout backupLoadouts[2];
+TitleTask *startTitleMenu(int seconds, unsigned *choice);
+void updateJapaneseTitle(void *data);
+void updateLocalizedTitle(void *data);
+void selectCharacters(void *data);
+void selectCoopCharacters(void *data);
+void selectMission(void *data);
+void showMissionPreview(void *data);
+void selectMissionItems(void *data);
+void updateSessionMenu(void *data);
+int sessionWasInterrupted();
+void setSessionInterruption(int value);
+extern int returningToLobby;

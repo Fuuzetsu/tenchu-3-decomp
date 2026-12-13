@@ -1,4 +1,6 @@
 #include "area_loading.h"
+#include "character.h"
+#include "enemy_data.h"
 #include "audio.h"
 #include "body_list.h"
 #include "draw_queue.h"
@@ -30,7 +32,7 @@ short currentStage, missionNumber, storyMoviePlaying;
 signed char movieStopRequested, storyMovie;
 unsigned stageSignals, displayFlags, screenEffects, frameBlend, controlLocks;
 unsigned short commonResourcesReady, stageLayout, secondLayout;
-int stageLoadStep, stageValue674, onlineEnabled, cableConnected, sessionInterrupted, peerReady;
+int stageLoadStep, stageValue674, onlineEnabled, cableConnected, peerReady;
 Task *activeSaveTask;
 Actor *playerActors[2];
 static Actor actors[2];
@@ -44,8 +46,52 @@ static unsigned signals;
 static signed char *ready;
 static int *loading;
 
+static TitleTask title;
+static unsigned *selection;
+static int track, playing, items, menuStage, loadCount, splitCount, active;
+unsigned short releaseLanguage;
+short enemyLayout;
+int playerPort[2], ignoreSessionTimeout;
+Camera cameras[4];
+Loadout loadouts[2];
+
+void updateJapaneseTitle(void *) {}
+void updateLocalizedTitle(void *) {}
+void updateSessionMenu(void *) {}
+void clearActiveSkills() {}
+void resetInventory(int) {}
+int loadMusic(unsigned short id) { track = id; return 1; }
+int playMusic(unsigned short id) { assert(track == id); playing = id; return 1; }
+int fadeMusic(unsigned short rate) { assert(rate == 550); return 1; }
+int loadLoopingMusic(unsigned short id) { track = id; return 1; }
+void setLocalPlayers(int count) { splitCount = count; }
+void loadPlayerSounds(int layout, int player)
+{
+    assert(player == 1 ? layout == stageLayout : layout == secondLayout);
+    ++loadCount;
+}
+int playerSoundsReady() { return soundReady; }
+int missionSlot(int, int stage) { return stage + 1; }
+void setupLoadout(int player, int reset) { assert(reset); loadouts[player].size = 3; }
+void giveStartingItems(int) { ++items; }
+void setEnvironment(int stage) { assert(stage == 200); }
+void setFog(float a, float b, int, int, int, int, float) { assert(a == 4000 && b == 5000); }
+void setStageActive(int on) { active = on; }
+int onlineSessionActive() { return onlineEnabled; }
+void prepareMissionMenu() {}
+void openItemSelection(unsigned *choice) { selection = choice; }
+void openCoopSelection(unsigned *choice) { selection = choice; *selection = 0; }
+void openCharacterSelection(unsigned *choice, int mode) { assert(!mode); selection = choice; }
+void openMissionSelection(unsigned *choice) { selection = choice; *selection = 0; }
+void openMissionPreview(unsigned *choice, int stage) { selection = choice; menuStage = stage; }
+
 Task *createTask(TaskCallback callback, short priority, unsigned size, const char *name)
 {
+    if (!std::strcmp(name, "Title")) {
+        assert(size == sizeof(TitleTask) && priority == 30000);
+        title.update = callback;
+        return &title;
+    }
     assert(!std::strcmp(name, "Procs") && size == sizeof(proc) && priority == -32766);
     proc = {};
     proc.update = callback;
@@ -64,7 +110,7 @@ StageLoad *startSceneLoad(unsigned short index, signed char *done)
     return nullptr;
 }
 int stageResourceIndex() { return currentStage + 4; }
-void releaseScene(int index) { assert(index == currentStage + 4); ++releases; }
+void releaseScene(int index) { assert(index == currentStage + 4 || index == 18 || index == 19); ++releases; }
 TextureIndex::TextureIndex() {}
 TextureIndex::~TextureIndex() {}
 TextureCache::TextureCache() {}
@@ -83,14 +129,13 @@ void DrawQueue::screenSprite(const TexturedPoint *v)
 }
 PacketCursor *setPacketTexture(PacketCursor *c, int texture) { assert(texture == 73); return c; }
 PacketCursor *setPacketBlend(PacketCursor *c, unsigned blend) { assert(blend == 0x44); return c; }
-void updateTitle(void *) { assert(false); }
 void runMission(void *) { assert(false); }
 
 void loadStageSounds(int stage) { soundStage = stage; }
 int stageSoundsReady() { return soundReady; }
 void startFade(int frames, FadeMode mode)
 {
-    assert((frames == 5 && mode == ToBlack) || (frames == 60 && mode == FromBlack));
+    assert((frames == 5 && mode == ToBlack) || ((frames == 60 || frames == 20) && mode == FromBlack));
 }
 void resetLights() { ++lightResets; }
 void startBodyContacts() {}
@@ -115,7 +160,7 @@ Actor *createPlayer(unsigned char player, short layout)
 void initWeaponEffects() { ++effects; }
 void loadStageLighting(int stage) { assert(stage == currentStage); }
 int startStageScene(int stage) { assert(stage == currentStage); return stageStarted; }
-void queueSessionSignal(unsigned flags) { assert(flags == 2); }
+void queueSessionSignal(unsigned flags) { assert(flags == 1 || flags == 2); }
 unsigned sessionSignals() { return signals; }
 void clearSessionSignal(unsigned flags) { signals &= ~flags; }
 void resetSessionFrames() { ++sessionResets; }
@@ -149,6 +194,109 @@ static void checkOpening(int skip)
     tick();
     tick();
     assert(proc.update == updateTitle && !proc.frames && !proc.phase);
+}
+
+static void startSelection(bool split)
+{
+    returnToTitle(&proc);
+    proc.skipIntro = 1;
+    tick();
+    tick();
+    tick();
+    assert(proc.phase == 13 && title.choice == &proc.menuChoice);
+    if (split)
+        gameFlags |= SplitScreen;
+    *title.choice = 1;
+    tick();
+    tick();
+    assert(proc.update == (split ? selectCoopCharacters : selectCharacters));
+    tick();
+    if (!split) {
+        assert(scene == 18 && proc.phase == 2 && cameras[2].nearMargin == 1);
+        *ready = 1;
+        tick();
+        tick();
+    }
+    assert(track == 10 && selection == &proc.menuChoice);
+}
+
+static void checkTitle()
+{
+    releaseLanguage = English;
+    gameFlags = SplitScreen;
+    tick();
+    assert(playerPort[0] == UnassignedPort && playerPort[1] == UnassignedPort);
+    for (int i = 0; i < 17; ++i)
+        tick();
+    assert(proc.phase == 2);
+    music = MusicIdle;
+    tick();
+    assert(storyMovie == 2 && proc.titleCycle == 1);
+    storyMovie = 0;
+    for (int i = 0; i < 8; ++i)
+        tick();
+    assert(proc.phase == 13 && track == 2 && playing == 2 && !(gameFlags & SplitScreen));
+    assert(title.timeout == 1800 && title.update == updateLocalizedTitle);
+    *title.choice = -1;
+    tick();
+    assert(proc.update == playOpening);
+
+    releaseLanguage = Japanese;
+    stageLayout = 0;
+    startSelection(false);
+    assert(title.update == updateJapaneseTitle);
+    *selection = 2;
+    tick();
+    tick();
+    tick();
+    tick();
+    assert(proc.update == selectMission && currentStage == 26);
+    for (int i = 0; i < 5; ++i)
+        tick();
+    assert(proc.update == loadMission && !active);
+
+    progress.flags[1] |= 2;
+    currentStage = 3;
+    startSelection(false);
+    *selection = 2;
+    for (int i = 0; i < 5; ++i)
+        tick();
+    assert(proc.update == selectMission && proc.phase == 1);
+    *selection = 1;
+    for (int i = 0; i < 6; ++i)
+        tick();
+    assert(scene == 19 && missionNumber == 4);
+    *ready = 1;
+    tick();
+    assert(menuStage == 3);
+    *selection = 1;
+    tick();
+    tick();
+    assert(proc.update == selectMissionItems && track == 6 && active);
+    *selection = 1;
+    tick();
+    assert(!active && (stageSignals & 1));
+    tick();
+    assert(proc.update == loadMission && gameMode == 2);
+
+    startSelection(true);
+    assert(splitCount == 2);
+    *selection = 1;
+    tick();
+    tick();
+    soundReady = 0;
+    tick();
+    assert(proc.phase == 51 && items == 2);
+    onlineEnabled = soundReady = 1;
+    tick();
+    assert(proc.update == loadMission && ignoreSessionTimeout);
+    startSelection(true);
+    setSessionInterruption(1);
+    *selection = 2;
+    tick();
+    tick();
+    assert(proc.update == updateSessionMenu && proc.phase == 11);
+    assert(returningToLobby && !sessionWasInterrupted());
 }
 
 int main()
@@ -243,4 +391,5 @@ int main()
     music = MusicIdle;
     tick();
     assert(proc.update == updateTitle);
+    checkTitle();
 }

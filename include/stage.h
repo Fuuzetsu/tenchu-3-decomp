@@ -317,7 +317,7 @@ struct Mission : Task {
     unsigned frames;
     unsigned substep, phase;
     unsigned resumePhase;
-    int menuChoice, unknown34;
+    unsigned menuChoice, unknown34;
     Task *scene;
     Actor *player, *secondPlayer;
     Task *unknown44;
