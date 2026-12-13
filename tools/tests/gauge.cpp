@@ -2,6 +2,7 @@
 // Simulate input, audio, the camera, stand-in actor and platform transforms.
 #include "skill_demo.h"
 #include "xray.h"
+#include "poem.h"
 #include "effect_render.h"
 #include "clear_event.h"
 #include "player_camera.h"
@@ -406,6 +407,59 @@ static void checkXRay()
     timerFlags = 0;
 }
 
+static void checkPoem()
+{
+    Poem *poem = (Poem *)createPoem();
+    assert(poem && poem->priority == 23000 && poem->group == 17 && poem->alternate == drawPoem);
+    for (int frame = 1; frame <= 320; ++frame) {
+        tick();
+        assert(poem->frame == frame && poem->stop == (frame == 320));
+        int strips = (frame > 20 && frame < 140) ? 5 : 0;
+        assert(drawQueue.count == strips + (frame >= 44));
+        for (int i = 0; i < drawQueue.count; ++i) {
+            const DrawCommand &cmd = drawQueue.commands[i];
+            assert(cmd.texture == 252 && cmd.type == Strip && cmd.vertexCount == 4);
+            const TextureVertex *v = cmd.textured;
+            assert(v[0].y == 45 && v[2].y == poem->bottom);
+            assert(v[0].v == 0 && v[2].v == 1);
+            if (i < strips) {
+                assert(v[0].x == poem->edge[i] && v[1].x == poem->edge[i + 1]);
+                assert(v[0].x <= v[1].x && v[0].u == (v[0].x - 319) / 256);
+                assert((v[0].color >> 24) == unsigned(i * 128 / 5));
+                assert((v[3].color >> 24) == unsigned((i + 1) * 128 / 5));
+            } else {
+                int columns = frame < 140 ? (frame - 20) / 24 : 5;
+                assert(absoluteValue(v[0].u - (1 - columns * 0.2f)) < 0.00001f);
+                assert(v[1].x == 575 && v[1].u == 1);
+                if (frame < 250) {
+                    assert(absoluteValue(v[0].x - (575 - columns * 51.2f)) < 0.0001f);
+                    assert(v[2].y == 301);
+                } else {
+                    assert(v[0].x < 319 && v[2].y > 301);
+                }
+                float alpha = frame <= 200 ? 255 : (320 - frame) * 2.125f;
+                assert(poem->alpha == alpha && (v[0].color >> 24) == unsigned(alpha / 2));
+            }
+        }
+        if (frame == 63) {
+            drawQueue.first = nullptr;
+            drawQueue.count = 0;
+            poem->alternate(poem);
+            assert(drawQueue.count == 6 && poem->frame == frame);
+        }
+    }
+    tick();
+    assert(!drawQueue.count);
+    tick();
+    assert(taskCount == 2);
+    createPoem();
+    stageSignals = EndStage;
+    tick();
+    stageSignals = 0;
+    tick();
+    assert(taskCount == 2 && !drawQueue.count);
+}
+
 int main()
 {
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
@@ -424,6 +478,7 @@ int main()
     clearEvent = &stageClear;
     enableClearEvent();
     checkXRay();
+    checkPoem();
     checkAward(false, 0, 2, 2, 0);
     checkAward(false, 3, 1, 4, 1);
     checkAward(true, 3, 6, 9, 2);

@@ -260,6 +260,7 @@
 00168b60 00168bc0 reviewed Starting an enemy task
 00168bf0 0016b3f0 reviewed Colored enemy aura and arc lighting
 0016b650 0016d430 reviewed Second aura, capture shimmer and colored breath
+0016d9b0 0016e4f0 reviewed Poem reveal and fade
 0016e820 0016e820 reviewed Mission effect startup, fixed flames and moon rendering
 0016f020 0016f020 reviewed Mission effect startup, fixed flames and moon rendering
 0016f540 0016f590 reviewed Mission effect startup, fixed flames and moon rendering

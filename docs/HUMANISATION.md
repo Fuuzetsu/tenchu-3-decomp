@@ -3400,3 +3400,18 @@ The tests track light state, line counts, arc expiry, joint following,
 alpha limits and the model 18 event exception. A full first view and
 a reduced second view receive 249 and 81 initial submissions. All three
 preset pairs are checked against the task queue.
+
+## Poem reveal and fade
+
+The frame event creates a task named "poem" with a separate redraw
+callback. It waits twenty frames including its first update. Each new
+column takes 24 frames and reveals a fifth of texture 252. Five narrow
+strips use consecutive positions of the moving edge with increasing
+alpha. The opaque part extends to the right edge of the original image.
+After frame 200 the body fades. As soon as alpha falls below 150 the
+image also grows leftwards and downwards, keeping its upper right corner
+fixed. The task draws the last transparent frame before removing itself.
+
+The host test follows all 320 updates, checking strip order, coverage,
+texture coordinates and alpha. It also redraws partway through a reveal
+without advancing time and interrupts a second task at stage end.

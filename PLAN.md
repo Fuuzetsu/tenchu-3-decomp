@@ -1018,3 +1018,10 @@ two joint particle arrays, secondary layers and three color presets.
 checks 810,394 code/table bytes, 223,299 data bytes, 23,383,319 BSS bytes
 and 632 bytes of exception code and metadata. Follow the poem overlay
 and its frame event into the remaining cut-specific effects.
+
+## Poem reveal and fade
+
+2,086 reviewed game functions and 51 generated entries match. The build
+checks 814,078 code/table bytes, 223,336 data bytes, 23,383,319 BSS bytes
+and 632 bytes of exception code and metadata. Next trace the actions
+triggered by the per-stage cutscene callbacks.

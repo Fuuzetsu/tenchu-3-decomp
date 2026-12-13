@@ -72,7 +72,7 @@ case "${1:-}" in
     .build/test-motion
     # XRay leaves its solid border flags unwritten. Keep host stack values deterministic.
     "${host[@]}" -fno-pie -no-pie -ftrivial-auto-var-init=zero tools/tests/gauge.cpp src/math/{angles,copy,distance,orientation,products,projection,vector,truncate}.cpp \
-        src/stage/{xray,xray_motion,xray_draw}.cpp \
+        src/stage/{xray,xray_motion,xray_draw,poem,poem_draw}.cpp \
         src/stage/{actor_status,actor_tasks,clear_event,player_input,skill_demo,skills,stealth_gauge}.cpp \
         src/draw/{color,effect_queue,effect_render,effect_view,gauge_award,gauge_fragments,gauge_uv,instance,packet_api,queue,screen_quad,skill_fragments,skill_light,skill_overlay,skill_panels,skill_rings,skill_smoke,skill_symbols,submit}.cpp \
         src/system/{block_pool,game_state,task}.cpp src/results/score.cpp -o .build/test-gauge
