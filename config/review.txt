@@ -309,7 +309,10 @@
 000f7e80 000fafa0 reviewed Stage ripples and spray
 000fb2f0 000fc490 reviewed Thunder and lightning
 00101f00 00101f00 library D3DX four-vector scale inline
+00103190 00103190 reviewed Portal rings, spotlight, trails and cutscene cues
 00103680 00103680 reviewed Stage cut commands and particle tasks
+001036a0 00105930 reviewed Portal rings, spotlight, trails and cutscene cues
+0010df50 0010e340 reviewed Portal rings, spotlight, trails and cutscene cues
 0010e3d0 0010e3d0 reviewed Wind presets, cherry petals and maple leaves
 0010e640 0010e730 reviewed Legacy joints, stage effects and cloth wind
 0010e9b0 0010f1b0 reviewed Wind presets, cherry petals and maple leaves

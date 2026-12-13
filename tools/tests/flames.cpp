@@ -461,6 +461,7 @@ void checkSnowfall();
 void checkLava();
 void checkCrystalEffects();
 void checkFoliage();
+void checkPortal();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -510,6 +511,7 @@ int main()
     checkLava();
     checkCrystalEffects();
     checkFoliage();
+    checkPortal();
     checkCutParticles();
     checkRibbons();
 }

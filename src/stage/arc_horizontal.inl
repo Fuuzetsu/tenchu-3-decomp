@@ -1,0 +1,12 @@
+            corners[0].x = bolt->point[arc][j].x - bolt->width[arc][j];
+            corners[1].x = bolt->point[arc][j].x + bolt->width[arc][j];
+            corners[2].x = bolt->point[arc][j + 1].x - bolt->width[arc][j + 1];
+            corners[3].x = bolt->point[arc][j + 1].x + bolt->width[arc][j + 1];
+            corners[0].y = -bolt->point[arc][j].y;
+            corners[1].y = -bolt->point[arc][j].y;
+            corners[2].y = -bolt->point[arc][j + 1].y;
+            corners[3].y = -bolt->point[arc][j + 1].y;
+            corners[0].z = FLOAT_COMPONENT(bolt->point[arc][j].z);
+            corners[1].z = FLOAT_COMPONENT(bolt->point[arc][j].z);
+            corners[2].z = FLOAT_COMPONENT(bolt->point[arc][j + 1].z);
+            corners[3].z = FLOAT_COMPONENT(bolt->point[arc][j + 1].z);

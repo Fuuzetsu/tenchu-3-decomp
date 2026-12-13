@@ -6001,3 +6001,32 @@ in each group for area activity, then draws the active slots.
 Tests exercise both layouts, the wind settings and portal calls,
 the pond edges, single ripple, maple boxes, immediate motion, color
 pairs, fade and recycling, offscreen wind and the redraw path.
+
+## Portal rings, spotlight, trails and cutscene cues
+
+The shared portal keeps three centers in orbit. Each carries
+nine hexagons. Their initial scales are thirds from zero to
+eight thirds. A tick subtracts at most one after incrementing
+a scale, so the outer group can remain oversized for a frame.
+The renderer submits six triangles per ring in reverse ring
+order. The fastest three use jittered and clamped capture
+coordinates. The other two groups exchange the red and blue
+channels and sample separate regions of texture 2.
+
+Four independent trails each have 18 points. Only the interior
+widths change after a trail is seeded. The line fade wraps in
+eight bits. The glow pass replaces the reference point with
+each projected quad center before positioning the next quad.
+Hidden portals keep moving, disable the spotlight by clearing its
+color and still check the stage 17 sound trigger every 11 ticks.
+
+The beam extends by one percent of its full vector per tick.
+Three color cues run for 40, 40 and 60 ticks. Only the first
+continues writing its final color. Release pulls the centers
+together by half a unit each tick and zeros the radius on exit.
+Stage 26 also retires the main portal when the scene ends.
+
+Tests cover duplicate creation, the two stage layouts, the 162
+triangles, capture limits, all eight trail batches, sound timing,
+visibility, the three colors, beam, release, changing cuts and
+spotlight shutdown.

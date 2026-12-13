@@ -22,7 +22,6 @@ static Actor actor;
 static EquipmentAttachment item;
 static JointPose joints[34];
 static Vec4 value;
-Portal *stagePortal;
 
 void setTestSessionHost(bool value);
 void setTestPositionActive(bool value);

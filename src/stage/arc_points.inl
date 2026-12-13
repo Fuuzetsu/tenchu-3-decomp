@@ -44,6 +44,9 @@
             face[1].z = -test.z + bolt->point[slot][sample].z;
             face[2].z = -test.z + bolt->point[slot][sample].z;
             face[3].z = -test.z + bolt->point[slot][sample].z;
+#ifdef CLIP_ARC_POINTS
+            CLIP_ARC_POINTS(face);
+#endif
             APPEND_WORLD_VERTEX(face[0]);
             APPEND_WORLD_VERTEX(face[1]);
             APPEND_WORLD_VERTEX(face[3]);
@@ -53,3 +56,4 @@
         appendEffectWord(drawn);
         endEffect();
 #undef ARC_RADIUS
+#undef CLIP_ARC_POINTS

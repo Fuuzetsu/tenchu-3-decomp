@@ -1691,3 +1691,9 @@ generated functions.
 Fourteen functions, both leaf shapes, the cherry texture columns,
 six maple regions and ten wind sources match. The totals are
 3,652 reviewed and 51 generated functions.
+
+## Portal rings, spotlight, trails and cutscene cues
+
+Sixteen functions match, including all portal calls from the
+wind presets and the stage 4 and 26 cutscene controllers. The
+totals are 3,668 reviewed and 51 generated functions.

@@ -33,15 +33,6 @@ static const EffectWord *packet(unsigned i)
     return EFFECT_WORDS(0) + EFFECT_OFFSETS(0)[i];
 }
 
-static Portal portal;
-
-Portal *createPortal(const Vec4 *position, float heading)
-{
-    portal.position = *position;
-    portal.heading = heading;
-    return stagePortal = &portal;
-}
-
 static void checkStageWind()
 {
     const float horizontal[] = {1, 0.5f, 0.5f, 1, 0.5f, 0.3f, 0.4f, 0.3f, 1};
@@ -59,14 +50,14 @@ static void checkStageWind()
             assert(wind == stageWind && wind->period == period[i]);
             assert(wind->horizontal == horizontal[i] && wind->vertical == vertical[i]);
             if (!layout && stage == 4)
-                assert(stagePortal && portal.position.x == 11363.3f && !portal.heading);
+                assert(stagePortal && stagePortal->position.x == 11363.3f && !stagePortal->heading);
             else if (!layout && stage == 17)
-                assert(stagePortal && portal.position.z == -8890 && portal.heading == 1.5707964f);
+                assert(stagePortal && stagePortal->position.z == -8890 && stagePortal->heading == 1.5707964f);
             else
                 assert(!stagePortal);
-            assert(taskCount == (stage == 4 ? 7 : stage == 6 ? 5 : stage == 7 || stage == 3 ? 4 : 3));
+            assert(taskCount == (stagePortal ? 2 : 0) + (stage == 4 ? 7 : stage == 6 ? 5 : stage == 7 || stage == 3 ? 4 : 3));
             stop();
-            assert(!stageWind);
+            assert(!stageWind && !stagePortal);
         }
     }
 }

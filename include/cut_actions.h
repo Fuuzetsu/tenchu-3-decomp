@@ -2,17 +2,9 @@
 
 #include "cut_effects.h"
 #include "cut_explosion.h"
+#include "portal.h"
 #include "stage.h"
 
-struct Portal : Task {
-    Vec4 position;
-    float heading;
-    unsigned char unknown34[0xa0];
-    unsigned color;
-    short visible;
-};
-
-extern Portal *stagePortal;
 extern Task *stage26Waterfall;
 extern Task *lastLifeEffect;
 Task *createLifeEffect(const Vec4 *position);
@@ -28,10 +20,6 @@ void startCutSphere();
 Task *createPulse();
 int stage16CutAction();
 
-Portal *createPortal(const Vec4 *position, float heading);
-Task *createPortalTrail(const Vec4 *from, const Vec4 *to, short cut);
-Task *changePortalColor(int mode);
-Task *releasePortalEffect();
 Task *createIzuThunder(const Vec4 *position);
 Task *createCutWind(const Vec4 *direction, short cut);
 Task *createRingDust(const Vec4 *position, float height, int mode);
