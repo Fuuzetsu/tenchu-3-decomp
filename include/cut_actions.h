@@ -4,8 +4,8 @@
 #include "cut_explosion.h"
 #include "portal.h"
 #include "stage.h"
+#include "waterfall.h"
 
-extern Task *stage26Waterfall;
 extern Task *lastLifeEffect;
 Task *createLifeEffect(const Vec4 *position);
 void setLifeMode(Task *effect, short mode);
@@ -38,7 +38,6 @@ Task *createWindCocoon();
 Task *createDischarge();
 void createRubbleGroup();
 
-Task *createStage26Waterfall();
 Task *createWaterfallSpray();
 Task *attachWaterfallSpray(ModelLighting *model);
 Task *createStage26RiverFlash();

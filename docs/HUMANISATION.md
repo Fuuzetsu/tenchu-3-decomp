@@ -6030,3 +6030,34 @@ Tests cover duplicate creation, the two stage layouts, the 162
 triangles, capture limits, all eight trail batches, sound timing,
 visibility, the three colors, beam, release, changing cuts and
 spotlight shutdown.
+
+## Waterfall stream, pool rings, mist and foam
+
+Stage 26 builds a 136-row path. The first ten samples form the
+approach. Subsequent samples integrate three steps each, adding
+0.2 to vertical speed and 6.6 to Z each step. The half-width
+grows by two per row. Four quads span each pair of rows. Two
+scrolling layers alternate vertex order to join the wave heights.
+The spray follows one hundredth of a row per tick.
+
+At the pool, 200 mist, 600 haze and 100 foam slots update. Each
+draw pass visits only the first half. Cut 2 drops the mist and
+odd haze slots. From cut 9, height and depth limits apply and
+both fog layers skip odd slots. The right edge of each foam
+tile uses the top V as the base for U. The large reserved spans
+in the particle structures have no accesses in these routines.
+
+The four pairs of ring and ripple tasks share the pool area.
+Rings wait for cut 5. The diamond ripples move earlier but
+remain hidden. Their three slots advance one shared frame
+counter. Ordinary pool rings expand at half the rate. On
+stage 4 they check bit 1 up to and including X 6000, then
+bit 12. Other stages use the regular area query.
+
+The scheduler fixture checks row count, widening, winding,
+both texture offsets, 1080 surface packets, spray lifetimes,
+distance and area thresholds, cut filters and the two-step
+shutdown. The pool task suppresses foam on the first end
+signal and clears the shared pointer on the second. The
+stream releases both arrays. Tests count allocations before
+and after the run.

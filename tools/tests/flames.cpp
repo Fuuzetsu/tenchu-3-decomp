@@ -462,6 +462,7 @@ void checkLava();
 void checkCrystalEffects();
 void checkFoliage();
 void checkPortal();
+void checkWaterfall();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -512,6 +513,7 @@ int main()
     checkCrystalEffects();
     checkFoliage();
     checkPortal();
+    checkWaterfall();
     checkCutParticles();
     checkRibbons();
 }

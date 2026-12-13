@@ -195,6 +195,8 @@ case "${1:-}" in
         tools/tests/crystal.cpp src/stage/{crystal,crystal_draw,crystal_wind,glisten,stage_drips,water_drops}.cpp \
         tools/tests/foliage.cpp src/stage/{cherry,maple,foliage_draw,stage_wind,stage6_wind}.cpp \
         tools/tests/portal.cpp src/stage/{portal,portal_cues,portal_draw,portal_rings,portal_trails}.cpp \
+        tools/tests/waterfall.cpp src/stage/{effect_mask,fall_rings,fall_ring_draw,fall_stream,fall_stream_draw}.cpp \
+        src/stage/{waterfall,waterfall_draw,waterfall_particles}.cpp \
         src/stage/{siki_trail,siki_draw}.cpp \
         src/stage/{mc_gun,mc_particles,mc_draw}.cpp \
         src/stage/{cut_orb,cut_orb_draw}.cpp \

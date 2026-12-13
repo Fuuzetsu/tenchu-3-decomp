@@ -1697,3 +1697,8 @@ six maple regions and ten wind sources match. The totals are
 Sixteen functions match, including all portal calls from the
 wind presets and the stage 4 and 26 cutscene controllers. The
 totals are 3,668 reviewed and 51 generated functions.
+
+## Waterfall stream, pool rings, mist and foam
+
+Thirty-two functions and the stream source position match.
+The totals are 3,700 reviewed and 51 generated functions.

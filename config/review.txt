@@ -308,10 +308,12 @@
 000f7290 000f7d90 reviewed Breath, water regions and foot splashes
 000f7e80 000fafa0 reviewed Stage ripples and spray
 000fb2f0 000fc490 reviewed Thunder and lightning
+000ff650 000ffce0 reviewed Waterfall stream, pool rings, mist and foam
 00101f00 00101f00 library D3DX four-vector scale inline
 00103190 00103190 reviewed Portal rings, spotlight, trails and cutscene cues
 00103680 00103680 reviewed Stage cut commands and particle tasks
 001036a0 00105930 reviewed Portal rings, spotlight, trails and cutscene cues
+00105b90 00109c70 reviewed Waterfall stream, pool rings, mist and foam
 0010df50 0010e340 reviewed Portal rings, spotlight, trails and cutscene cues
 0010e3d0 0010e3d0 reviewed Wind presets, cherry petals and maple leaves
 0010e640 0010e730 reviewed Legacy joints, stage effects and cloth wind
@@ -701,6 +703,7 @@
 002214e0 002215e0 reviewed Mission events, scene files and captions
 00221610 00221670 reviewed Multi-step startup and animated scenery
 002218b0 00221ab0 reviewed Mission loaders, fall zones and event gates
+002223c0 002223f0 reviewed Waterfall stream, pool rings, mist and foam
 00222410 00222410 reviewed Multi-step startup and animated scenery
 00222520 00222520 reviewed Area geometry loading and transitions
 00222580 00222580 reviewed Stage areas and item actions
