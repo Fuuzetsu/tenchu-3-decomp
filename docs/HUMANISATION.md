@@ -3651,3 +3651,20 @@ thresholds, the fixed radius, wind drift, recording, area gating and
 redraws. It also moves only dormant slots behind the camera to check
 group rejection. The fixture passes with address and undefined-behavior
 sanitizers.
+
+## Persistent stealth gauge
+
+SSgau uses the selected player's displayed score. This allows the
+award animation to catch up to the earned score. Each four points
+fills one of nine overlapping symbols. Every missing quarter in a
+partial symbol trims six screen pixels and eight texture rows from
+the top. Even empty symbols submit a transparent foreground quad.
+Only full symbols pulse. Their highlight travels from the bottom
+right corner to the opposite corner in six ticks. The countdown
+wraps from zero to 119 and stays fixed during alternate draws.
+
+The host test covers the stage, layout and split-screen gates for
+all 31 stage numbers and checks the draw queue through a full cycle
+at each of 37 scores. It also covers fade, mission and suspension
+gates, alternate draws and shutdown. The tests pass with address
+and undefined-behavior sanitizers.

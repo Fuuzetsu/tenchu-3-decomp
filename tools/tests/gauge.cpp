@@ -460,6 +460,90 @@ static void checkPoem()
     assert(taskCount == 2 && !drawQueue.count);
 }
 
+unsigned short stageLayout;
+
+static void checkDisplay()
+{
+    for (currentStage = 0; currentStage <= 30; ++currentStage) {
+        bool visible = currentStage != 17 && (currentStage < 10 || currentStage > 15) &&
+                       (currentStage < 20 || currentStage > 27);
+        stageLayout = 2;
+        assert(!createStealthGauge(0));
+        stageLayout = 0;
+        gameFlags = SplitScreen;
+        assert(!createStealthGauge(0));
+        gameFlags = 0;
+        auto *gauge = createStealthGauge(0);
+        assert(bool(gauge) == visible);
+        if (gauge) {
+            stageSignals = EndStage;
+            tick();
+            tick();
+            stageSignals = 0;
+        }
+        assert(taskCount == 2);
+    }
+    currentStage = 3;
+    auto *gauge = createStealthGauge(1);
+    assert(gauge && gauge->group == 3 && gauge->player == 1);
+    for (int score = 0; score <= MaxStealthGauge; ++score) {
+        missionStats[1].displayedGauge = score;
+        for (int phase = 119; phase >= 0; --phase) {
+            tick();
+            assert(gauge->pulse == phase && drawQueue.count == 18);
+            for (int i = 0; i < 9; ++i) {
+                auto &back = drawQueue.commands[i];
+                auto &fill = drawQueue.commands[i + 9];
+                bool full = i < score / 4;
+                bool partial = i == score / 4 && score % 4;
+                int crop = partial ? 4 - score % 4 : 0;
+                unsigned pulse = (phase < 60 ? phase : 120 - phase) * 2;
+                unsigned alpha = full ? 40 + pulse : 32;
+                assert(back.texture == 8 && fill.texture == 8);
+                assert(back.blend == Translucent && fill.blend == Translucent);
+                assert(back.shade == Flat && fill.shade == Gouraud);
+                assert(back.textured[0].color == ((alpha << 24) | 0x4040c0));
+                for (int corner = 0; corner < 4; ++corner) {
+                    auto &v = fill.textured[corner];
+                    int row = i == 8 ? 96 : 32;
+                    assert(v.x == 24 + 20 * i + 24 * (corner % 2));
+                    assert(v.y == (corner < 2 ? 352 + crop * 6 : 376));
+                    assert(v.u * 256 == i % 8 * 32 + (corner % 2) * 31);
+                    assert(v.v * 256 == row + (corner < 2 ? crop * 8 : 31));
+                    int gleam = corner == 0 ? 57 : corner == 3 ? 61 : 59;
+                    unsigned rgba = full ? 0x60808080 : partial ? 0x30606060 : 0;
+                    if (full && (phase == gleam || phase == gleam + 1))
+                        rgba = 0xffffff80;
+                    assert(v.color == rgba);
+                }
+            }
+        }
+    }
+    screenFadeAlpha = 128;
+    tick();
+    assert(!drawQueue.count);
+    screenFadeAlpha = 0;
+    missionFlags = 1;
+    tick();
+    assert(!drawQueue.count);
+    missionFlags = 0;
+    setGameplaySuspension(1);
+    tick();
+    assert(!drawQueue.count);
+    setGameplaySuspension(0);
+    drawQueue.count = 0;
+    drawQueue.first = nullptr;
+    auto pulse = gauge->pulse;
+    runTasks(1);
+    assert(gauge->pulse == pulse && drawQueue.count == 18);
+    stageSignals = EndStage;
+    tick();
+    tick();
+    stageSignals = 0;
+    missionStats[1].displayedGauge = 0;
+    assert(taskCount == 2);
+}
+
 int main()
 {
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
@@ -477,6 +561,7 @@ int main()
     currentStage = 3;
     clearEvent = &stageClear;
     enableClearEvent();
+    checkDisplay();
     checkXRay();
     checkPoem();
     checkAward(false, 0, 2, 2, 0);

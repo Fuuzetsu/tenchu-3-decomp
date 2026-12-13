@@ -71,3 +71,14 @@ struct GaugeFragments : Task {
 void updateGaugeFragments(void *task);
 void drawGaugeFragments(void *task);
 void submitGaugeFragments(GaugeFragments *fragments);
+
+struct StealthGauge : Task {
+    short player, pulse;
+};
+
+int showStageOverlay();
+StealthGauge *createStealthGauge(short player);
+void updateStealthGauge(void *task);
+void drawStealthGauge(void *task);
+void drawGaugeFill(StealthGauge *display);
+void drawGaugeBackground(StealthGauge *display);

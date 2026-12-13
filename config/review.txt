@@ -304,6 +304,7 @@
 0018f9e0 001922b0 reviewed FireA children and cutscene flash
 00192390 00195310 reviewed Karyu fire and smoke
 001957c0 00197610 reviewed Stealth gauge awards and fragments
+001978f0 00197e00 reviewed Persistent stealth gauge
 00197fd0 00198120 reviewed Skill demonstration and reveal
 001983d0 00198c70 reviewed Skill demonstration geometry
 00199100 00199df0 reviewed Orbiting symbols and reveal fragments
