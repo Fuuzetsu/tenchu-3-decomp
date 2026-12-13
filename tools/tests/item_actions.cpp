@@ -1,11 +1,7 @@
-// The spawn tests check which actions the game selects without running them.
+// Stand-ins for callbacks whose selection is tested independently of execution.
 #include "item_actions.h"
 #include <cassert>
 
-void holdWorldItem(void *) { assert(false); }
-void throwWorldItem(void *) { assert(false); }
-void bounceWorldItem(void *) { assert(false); }
-void settleWorldItem(void *) { assert(false); }
 void throwIronSpike(void *) { assert(false); }
 void launchHook(void *) { assert(false); }
 void stopHook(void *) { assert(false); }
@@ -22,7 +18,6 @@ void scatterCaltrop(void *) { assert(false); }
 void bounceCaltrop(void *) { assert(false); }
 void landCaltrop(void *) { assert(false); }
 void throwGrenade(void *) { assert(false); }
-void bounceGrenade(void *) { assert(false); }
 void landGrenade(void *) { assert(false); }
 void placeExplosive(void *) { assert(false); }
 void armMine(void *) { assert(false); }
@@ -34,7 +29,6 @@ void bounceBait(void *) { assert(false); }
 void landBait(void *) { assert(false); }
 void placeColoredRice(void *) { assert(false); }
 void landColoredRice(void *) { assert(false); }
-void landKey(void *) { assert(false); }
 void useRevivalItem(void *) { assert(false); }
 void bounceRevivalItem(void *) { assert(false); }
 void landRevivalItem(void *) { assert(false); }

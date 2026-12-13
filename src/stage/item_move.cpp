@@ -68,7 +68,7 @@ int moveWorldItem(WorldItem *item, const Vec4 *delta, Vec4 *out, Vec4 *normal,
             faceNormal(&s.faceNormal, &s.hit.face);
             if (s.hit.face.flags & 0x20000) {
                 if (s.hit.face.flags & 0x400000)
-                    item->flags |= 0x20000;
+                    item->flags |= ItemOnSpecialFloor;
                 if (s.faceNormal.y > -0.7f) {
                     addPosition(&s.sum, &s.faceNormal);
                     s.hasNormal = 1;
@@ -79,7 +79,7 @@ int moveWorldItem(WorldItem *item, const Vec4 *delta, Vec4 *out, Vec4 *normal,
                 s.result |= ItemHitFloor;
             } else {
                 if (s.hit.face.flags & 0x400000)
-                    item->flags |= 0x40000;
+                    item->flags |= ItemOnSpecialWall;
                 if (s.faceNormal.y > 0.1f) {
                     s.step.y = 0.0f;
                     s.sum.y += 1.0f;
@@ -98,7 +98,7 @@ int moveWorldItem(WorldItem *item, const Vec4 *delta, Vec4 *out, Vec4 *normal,
                     faceNormal(&s.faceNormal, &s.hit.normalFace);
                     if (s.hit.normalFace.flags & 0x20000) {
                         if (s.hit.normalFace.flags & 0x400000)
-                            item->flags |= 0x20000;
+                            item->flags |= ItemOnSpecialFloor;
                         if (s.faceNormal.y > -0.7f) {
                             addPosition(&s.sum, &s.faceNormal);
                             s.hasNormal = 1;
@@ -108,7 +108,7 @@ int moveWorldItem(WorldItem *item, const Vec4 *delta, Vec4 *out, Vec4 *normal,
                         s.result |= ItemHitFloor;
                     } else if (s.hit.normalFace.flags & 0x40000) {
                         if (s.hit.normalFace.flags & 0x400000)
-                            item->flags |= 0x40000;
+                            item->flags |= ItemOnSpecialWall;
                         s.resolve = 1;
                         if (s.faceNormal.y > 0.1f && 0.0f > s.step.y) {
                             s.step.y = 1.0f;
@@ -170,7 +170,7 @@ int moveWorldItem(WorldItem *item, const Vec4 *delta, Vec4 *out, Vec4 *normal,
         s.result |= ItemHitFloor;
     }
     if (s.result & ItemHitFloor)
-        item->flags &= ~0x40000;
+        item->flags &= ~ItemOnSpecialWall;
     if (s.hasNormal)
         normalizeIntoXYZ(normal, &s.sum);
     return s.result;

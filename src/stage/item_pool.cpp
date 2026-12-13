@@ -14,7 +14,7 @@ Task *allocateWorldItem(TaskCallback update, TaskCallback draw, unsigned short f
         current = manager->last;
         while (current) {
             record = (WorldItem *)current;
-            if (!(record->flags & KeepItem) && !(record->flags & 0x28)) {
+            if (!(record->flags & KeepItem) && !(record->flags & (RetireItem | ItemReserved))) {
                 if (record->category == ItemCodeBase + 8) {
                     component = (WorldItem *)record;
                     attachment = component->compound;

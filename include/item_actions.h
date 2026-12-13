@@ -100,3 +100,26 @@ float itemPulse(int frame);
 enum ItemImpact { ItemHitWall = 1, ItemHitFloor = 2, ItemHitCeiling = 4 };
 int moveWorldItem(WorldItem *item, const Vec4 *delta, Vec4 *out, Vec4 *normal,
                   float offset, short *flags);
+
+void giveWorldItem(WorldItem *item, Actor *owner, ModelLighting *model);
+int itemOwnerMovedOn(WorldItem *item);
+int checkItemSupport(WorldItem *item);
+void waitToReplaceItem(void *data);
+void waitToTossBait(void *data);
+void tossBaitAside(void *data);
+void reserveWorldItem(WorldItem *item, Actor *owner, ModelLighting *model, int toss);
+void discardBait(WorldItem *item, Actor *owner, ModelLighting *model);
+void spinDroppedItem(void *data);
+void resolveItemMovement(WorldItem *item);
+void bounceDroppedItem(void *data);
+
+CollisionBody *itemContactSource(WorldItem *item);
+void startItemExplosion(CollisionBody *source, Vec4 *position);
+void explodePinwheel(void *data);
+void checkPinwheelTrigger(void *data);
+void updateSmokeBomb(void *data);
+void explodeGrenade(void *data);
+void updateGrenadeTimer(void *data);
+void startGrenadeTimer(WorldItem *item);
+float grenadeRebound(float speed);
+int deflectGrenade(WorldItem *item);

@@ -16,7 +16,10 @@ static void initView()
     projection = identity;
 }
 
+#ifndef HOST_VECTOR3_CTOR
+#define HOST_VECTOR3_CTOR
 ApiVector3::ApiVector3() {}
+#endif
 ApiVector3::ApiVector3(float a, float b, float c) : x(a), y(b), z(c) {}
 ApiVector4::ApiVector4() {}
 ApiMatrix::ApiMatrix() {}

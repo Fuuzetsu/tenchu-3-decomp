@@ -17,7 +17,7 @@ void initWorldItem(WorldItem *item, const Vec4 *position, int category, unsigned
     item->impactTime = 160;
     item->areaLayer = 0;
     item->flags = flags;
-    item->unknownB8 = 0;
+    item->floorTimer = 0;
     item->joint = 7;
     item->postAction = emptyTask;
     initItemShadow(&item->shadow, position, 1.0f);

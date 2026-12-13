@@ -13,6 +13,11 @@
 #include "settings.h"
 #include "terrain.h"
 #include "test_view.h"
+#include "test_vectors.h"
+#include "replay_effects.h"
+#include "wind.h"
+#include "camera_control.h"
+#include "explosion.h"
 #include "view.h"
 #include <cassert>
 #include <initializer_list>
@@ -30,7 +35,7 @@ int useDefaultRegionLayout() { return layout; }
 int randomBelow(int limit) { return roll % limit; }
 void playActorSound(unsigned short sound, CollisionBody *source)
 {
-    assert(source == &actor);
+    assert(source == &actor || source->category >= ItemCodeBase);
     lastSound = sound;
     ++sounds;
 }
@@ -303,8 +308,6 @@ void jointPosition(Vec4 *position, ModelLighting *model, int joint)
     assert(model == &actor.lighting && (joint == 7 || joint == 9));
     *position = {11, 12, 13, joint == 7 ? 1.0f : 0.0f};
 }
-void updateDroppedItem(void *) { assert(false); }
-void updatePlacedItem(void *) { assert(false); }
 
 static void checkNotice()
 {
@@ -654,6 +657,8 @@ static void checkPinwheel()
     finish();
 }
 
+#include "item_behavior.cpp"
+
 int main()
 {
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
@@ -673,5 +678,6 @@ int main()
     checkItemViews();
     checkSpawn();
     checkPinwheel();
+    checkBehavior();
     releaseBodyLists();
 }

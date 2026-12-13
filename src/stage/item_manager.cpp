@@ -59,7 +59,7 @@ void updateItemManager(void *data)
         itemManager->flags &= ~0x8000;
     ++items->frame;
     items->contactIndex = items->frame;
-    items->unknown37 = 0;
+    items->floorChecked = 0;
     item = items->last;
     while (item) {
         item->update(item);

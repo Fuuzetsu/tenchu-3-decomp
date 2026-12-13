@@ -1158,3 +1158,10 @@ Follow the action arrays through release, aiming, contact and landing.
 totals are 992,732 code/table bytes, 226,050 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Continue from the
 shared held, thrown, dropped and settled actions in the item tables.
+
+## Held items, airborne actions and timed effects
+
+2,437 reviewed functions and 51 generated entries match. The build
+checks 1,004,752 code/table bytes, 226,082 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Recover the
+remaining category-specific actions and their effect callbacks.

@@ -14,20 +14,27 @@ struct WorldItem : CollisionBody {
     signed char spawnMode, unknownA7;
     Actor *owner;
     TaskCallback action, postAction;
-    short ownerAction, joint, unknownB8, unknownBA;
+    short ownerAction, joint, floorTimer, unknownBA;
     int areaLayer;
     ModelLighting lighting;
-    Vec4 displacement, surfaceNormal, unknown278;
+    Vec4 displacement, surfaceNormal;
+    float speed;
+    unsigned char unknown27C[12];
     ItemShadow shadow;
     union {
         Vec4 velocity;
         struct { WorldItem *parentItem; float targetSpin, spin; short spinTime; };
     };
-    unsigned char unknown2B8[8];
+    float bounceSpeed;
+    unsigned char unknown2BC[4];
     short timer;
     union { short flashTime, actionTime; };
     float heading;
-    short unknown2C8, ringIndex;
+    union {
+        struct { short unknown2C8, ringIndex; };
+        int actionState;
+        CollisionBody *hitBody;
+    };
     union { struct CompoundBody *compound; short alternateRingIndex, variant; };
     unsigned char unknown2D0[4];
     short part;
@@ -40,7 +47,7 @@ struct ItemManager : Task {
     short count, ringIndex;
     unsigned short phase;
     short riceColor;
-    unsigned char unknown34, frame, contactIndex, unknown37;
+    unsigned char unknown34, frame, contactIndex, floorChecked;
     void *timedSource;
     short time;
     unsigned short flags;
@@ -55,8 +62,10 @@ int staggerItemContact(CollisionBody *body, signed char type, signed char shape)
 
 enum WorldItemFlags {
     KeepItem = 1, SkipItemModelRelease = 2, ActiveItem = 4, RetireItem = 8,
-    FallenItem = 0x10, ItemRegistered = 0x40, ItemNoticeable = 0x80,
-    NoItemShadow = 0x800, ItemAttached = 0x1000, ItemInRing = 0x2000, ItemCulled = 0x8000
+    FallenItem = 0x10, ItemReserved = 0x20, ItemRegistered = 0x40, ItemNoticeable = 0x80,
+    ItemInFlight = 0x100, IgnoreItemOwner = 0x200, ItemCanBounce = 0x400,
+    NoItemShadow = 0x800, ItemAttached = 0x1000, ItemInRing = 0x2000, ItemCulled = 0x8000,
+    ItemOnSpecialFloor = 0x20000, ItemOnSpecialWall = 0x40000, ItemHasFuse = 0x80000
 };
 
 struct ItemShadowQueue : Task {

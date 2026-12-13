@@ -3878,3 +3878,32 @@ ownership, clipping, restore behavior, the slope threshold, both signs
 on both axes, perpendicular corners, simultaneous contacts, an
 untouched output normal, a full hit list and special face flags. The
 motion suite passes address and undefined-behavior checks.
+
+## Held items, airborne actions and timed effects
+
+Held items remember the owner's action and attach to a joint chosen
+by model and category. The next actor action can drop or retire the
+item. A reservation temporarily blocks recycling while an actor uses
+an item. On release the first XZ sweep includes the distance from the
+owner's model to the item. Later sweeps use just horizontal velocity.
+The two contact callbacks in each full action table handle obstacles
+and floors, with category overrides on the drop path.
+
+A settled pickup checks certain floors every 21 eligible updates.
+Only one check is allowed each manager tick. Losing support switches
+to mode 9 and clears the active flag. The airborne callback still
+uses the original owner during initialization.
+
+The smoke effect starts on tick 14 or 17, but both rate paths add 16
+ticks to the five-second contact window. The grenade timer starts at
+360 for 50 Hz and 300 for 60 Hz. Expiry checks the old counter before
+decrementing. The pinwheel trigger compares the entire flags word to
+the reservation value, ignores blocked owners and inactive areas, and
+consumes just the right stick press when successful.
+
+The scheduler fixture drives the callbacks with controlled movement
+results. It checks the first and subsequent sweeps, attachment and
+release across models, competing floor probes, contact priority,
+repeat deflection, both timer rates and synchronization of sound,
+gusts, camera shake and recorded noise. The fixture passes address
+and undefined-behavior checks.

@@ -4,7 +4,10 @@
 #include <cassert>
 
 // Use host arithmetic at the platform boundary.
+#ifndef HOST_VECTOR3_CTOR
+#define HOST_VECTOR3_CTOR
 ApiVector3::ApiVector3() {}
+#endif
 float apiDot3(const ApiVector3 *a, const ApiVector3 *b)
 {
     return a->x * b->x + a->y * b->y + a->z * b->z;
