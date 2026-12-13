@@ -43,7 +43,8 @@ struct ActorType {
     ActorAnimation *animations;
     int unknown20;
     float radius, height;
-    unsigned char unknown2c[8];
+    unsigned char unknown2c[4];
+    float ledgeInset;
     float health;
     unsigned char unknown38[0x18];
     float sightRange, verticalFov, horizontalFov;
@@ -78,13 +79,15 @@ struct ActorImpact {
 struct LedgeGrab {
     Vec4 position;
     float heading;
-    unsigned char unknown14[12];
-    short axisAligned;
-    unsigned char unknown22[6];
+    float turnStep, turned, turnTotal;
+    short axisAligned, aligned;
+    short dropPhase, dropTime;
     short wall, corner;
     float targetHeading;
-    unsigned char unknown30[10];
-    signed char atEnd, unknown3b;
+    float slideHeading;
+    int canRelease;
+    short releaseDelay;
+    signed char atEnd, blockedSides;
     int unknown3c;
     short smallFace, terrain;
 };
@@ -110,7 +113,7 @@ struct Actor : CollisionBody {
     Vec4 routeTarget;
     Vec4 homePosition;
     Vec4 localAnchor;
-    Vec4 unknown2e8;
+    Vec4 contactNormal;
     unsigned short requests;
     short phase, phaseFrame, releasePhase;
     int cameraMode, shotId;
@@ -162,7 +165,7 @@ struct Actor : CollisionBody {
     unsigned queuedInput;
     short guardTime, guardFrame;
     unsigned char unknown4b4[8];
-    union { short enemyDelay, pullFrames; };
+    union { short enemyDelay, pullFrames, alignTime; };
     short eventIndex;
     ActorFrameEvent *events;
     unsigned short actorIndex;
@@ -221,6 +224,7 @@ struct Actor : CollisionBody {
     ActorInputHistory inputHistory;
     union {
         ActorImpact impact;
+        struct { int unknown6d0Word, fallState; };
         struct {
             unsigned char actionWork[0x42];
             short itemBlendFrames;

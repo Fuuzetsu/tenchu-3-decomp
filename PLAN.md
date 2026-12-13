@@ -1282,3 +1282,10 @@ grapple landing path into the actor's ledge tests.
 checks 1,138,116 code/table bytes, 245,082 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Continue through
 lateral ledge movement, corner traversal and the climb decision.
+
+## Hanging, lateral movement and climbing
+
+2,660 reviewed functions and 51 generated entries match. The build
+checks 1,146,732 code/table bytes, 245,170 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Follow action 28
+through aerial movement, landing and its attack transitions.

@@ -111,7 +111,7 @@ terrain:
         actor->ledge.wall = 0;
         actor->ledge.corner = 0;
         actor->ledge.atEnd = 0;
-        actor->ledge.unknown3b = 0;
+        actor->ledge.blockedSides = 0;
         actor->ledge.targetHeading = actor->ledge.heading;
         actor->ledge.position.y += ledgeHeightOffset(actor);
         return 1;

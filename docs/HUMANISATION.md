@@ -4374,3 +4374,30 @@ a rejected face, an overshoot with a usable normal, a blocked approach,
 a wall under the lip and the 25 unit narrow face boundary. It also
 checks the three degree turn cap, stage exception and height correction
 for type 95. The actor's hand comes from a joint position substitute.
+
+## Hanging, lateral movement and climbing
+
+Actions 26 and 27 share addresses across the player action tables.
+The grab turns over six increments and snaps to the target when the
+accumulated angle reaches it. Players wait until a counter initialized
+to 22 becomes negative to climb or drop. They can move sideways during
+that delay. Releasing the direction enables up and down immediately.
+The input test for climbing takes priority even when clearance fails.
+
+Sliding checks nearby faces, applies the extreme corrections on each
+axis, then casts for the new edge. Stage 5 adds five units to both
+the rise and the downward reach. The forward offset is halved on
+small faces. Two contacts across a wall set the target heading.
+The original can reuse an earlier angle for a projected contact
+whose normal Y is at least 0.6. With no earlier contact the local
+can be uninitialized. Host tests zero automatic storage and avoid
+depending on a value for that path.
+
+A missing edge requests a height map check. Failure to maintain
+the grip selects action 27, which also runs action 28 through the
+character table. The fixture substitutes that fall callback, motion
+bank, frame event playback, sounds and two joint positions. It runs
+the game's real animation selection and action transitions for both
+slide directions, narrow and normal probes, the stage 5 exception,
+a forbidden edge, the delay before dropping, the half-motion terrain
+step and the late trigger exit after 91 percent of the climb.

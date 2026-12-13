@@ -217,6 +217,7 @@
 000a68e0 000a6940 reviewed Kumihimo, actor drops and damage credit
 000a6ae0 000a6b70 reviewed Actor status and positioning
 000a6ec0 000a6ec0 reviewed Enemy updates and frame playback
+000a7970 000a7af0 reviewed Hanging, lateral movement and climbing
 000acde0 000acde0 reviewed Model lighting queries
 000ace40 000ace40 reviewed Enemy updates and frame playback
 000ada20 000add50 reviewed Actor aim, hook casts and grapple movement
@@ -455,6 +456,7 @@
 0020f5d0 0020f730 reviewed Actor aim, hook casts and grapple movement
 0020f8a0 0020f8a0 reviewed Continue prompt, player recovery and contact lists
 0020f920 0020f920 reviewed Joint stealth kill choreography
+0020fc40 0020fd30 reviewed Hanging, lateral movement and climbing
 0020fe10 0020fe10 reviewed Lighting geometry
 0020fe70 0020fe70 reviewed Vectors, angles and random numbers
 0020fed0 0020fed0 reviewed Lighting geometry
@@ -743,9 +745,12 @@
 002696e0 002696e0 reviewed Actor aim, hook casts and grapple movement
 0026d110 0026d110 reviewed Joint kill selection and sight lines
 0026d520 0026e250 reviewed Ledge selection, terrain edges and clearance
+0026e350 0026e350 reviewed Hanging, lateral movement and climbing
 0026e5a0 0026eca0 reviewed Ledge selection, terrain edges and clearance
+0026f770 0026f770 reviewed Hanging, lateral movement and climbing
 00270380 00270380 reviewed Ledge selection, terrain edges and clearance
 002706c0 002706c0 reviewed Actor aim, hook casts and grapple movement
+00270830 00270a10 reviewed Hanging, lateral movement and climbing
 00272410 00272410 reviewed Enemy updates and frame playback
 00273250 00273980 reviewed World item pool, timers and shadows
 00273a00 00273d00 reviewed World item lifetime, enemy attention and visibility

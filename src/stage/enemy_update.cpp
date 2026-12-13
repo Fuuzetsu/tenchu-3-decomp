@@ -85,7 +85,7 @@ void updateEnemy(void *task)
         zeroVector(&actor->movement);
         zeroVector(&actor->landingPosition);
         zeroVector(&actor->routeTarget);
-        zeroVector(&actor->unknown2e8);
+        zeroVector(&actor->contactNormal);
         actor->enemyTarget = 0;
         actor->attachment = 0;
         actor->unknown484 = 0;
