@@ -5040,3 +5040,26 @@ The contact fixture runs both callbacks from grab selection through
 the throw, timeout or hit. It checks the paired animations, steering,
 landing, camera cues, both sets of recovery times and both variants of
 Tesshu's hit. The damage and knockdown calls are observed separately.
+
+## Knockdown and recovery
+
+The landing callbacks enter playerKnockdown or enemyKnockdown with
+phaseFrame zero. A nonnegative knockdownTime overrides the current
+delay once, then the countdown starts on that same update. A living
+actor needs both an expired timer and an ended animation to get up.
+The sound list depends on the offset in the motion bank. Actors with
+no health left switch to action 24 and one of two shots.
+
+On the last 30 percent of the get-up motion, holding the right trigger
+lets the player turn toward a target. In versus stages the other
+player takes priority. The general search stores every result of the
+closer-target test, including null when a later eligible actor is
+farther away. X can start action 60 past frame 80 for animation 42 or
+116 for other animations. Normal completion restores damage and grab
+grace. Enemy recovery clears the stage flame hit count before testing
+it against three, so that branch never grants damage grace.
+
+The contact tests now run the grab landings through the first recovery
+update. They also cover clip selection, the countdown, both attack
+thresholds, target order, turning and grace at both rates, enemy alert
+and hover restoration, and defeat voices and camera exceptions.

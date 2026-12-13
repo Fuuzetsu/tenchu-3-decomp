@@ -1440,3 +1440,9 @@ drop. The totals are 2,928 reviewed and 51 generated functions.
 Thirteen functions and six event lists match for all three playable
 characters, including throws, interrupted holds and landing recovery.
 The totals are 2,941 reviewed and 51 generated functions.
+
+## Knockdown and recovery
+
+Eight functions and four frame event lists match for knockdown,
+get-up targeting, retaliation and the transition to action 24. The
+totals are 2,949 reviewed and 51 generated functions.

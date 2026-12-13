@@ -279,7 +279,7 @@ struct Actor : CollisionBody {
     int funds;
     unsigned short changeFlags;
     short grabGrace, damageGrace;
-    short unknown586;
+    short flameHits;
     CollisionBody *damageSource;
     short damageCategory;
     short areaGrace;

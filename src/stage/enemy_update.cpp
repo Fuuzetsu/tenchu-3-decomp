@@ -101,7 +101,7 @@ void updateEnemy(void *task)
         actor->grabGrace = 0;
         actor->effectPhase = 0;
         actor->damageGrace = 0;
-        actor->unknown586 = 0;
+        actor->flameHits = 0;
         actor->effectState = 0;
         actor->requests = 0;
         actor->inputHistory.matches = 0;

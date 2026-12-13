@@ -42,7 +42,7 @@ void restorePlayer(Actor *player)
     player->lighting.flags &= ~0x80;
     player->changeFlags &= ~4;
     player->lighting.renderFlags &= ~0x400;
-    player->unknown586 = 0;
+    player->flameHits = 0;
     clearActorEffect(player);
     player->appearanceTimer = 0;
     setPlayerControlLock(0);

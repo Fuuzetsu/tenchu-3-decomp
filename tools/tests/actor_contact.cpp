@@ -309,6 +309,7 @@ static void drag()
 
 #include "paired_actions.cpp"
 #include "grab_actions.cpp"
+#include "knockdown.cpp"
 
 int main()
 {
@@ -321,4 +322,5 @@ int main()
     dragActions();
     clashActions();
     grabActions();
+    knockdown();
 }
