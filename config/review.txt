@@ -1170,6 +1170,7 @@
 002ccc70 002ccc70 reviewed Item room loading and camera paths
 002ccfe0 002ccfe0 reviewed Reward rows and Tesshu payout
 002cd1a0 002cd2a0 reviewed Saved progress
+002cd3a0 002cd690 reviewed Mission selection and map previews
 002cf0b0 002cf130 reviewed Model resources and channel binding
 002cf150 002cf5b0 reviewed Frame scripts, footsteps and model channels
 002cf620 002cf6e0 reviewed Model resources and channel binding

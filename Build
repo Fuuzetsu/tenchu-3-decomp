@@ -232,6 +232,10 @@ case "${1:-}" in
     .build/test-character_menu
     bash tools/tests/item_selection.sh
     .build/test-item_selection
+    "${host[@]}" tools/tests/mission_selection.cpp \
+        src/title/{mission_load,mission_art,mission_select}.cpp src/stage/skills.cpp \
+        src/draw/{sprite,movie_paths}.cpp src/save/progress.cpp -o .build/test-mission_selection
+    .build/test-mission_selection
     "${host[@]}" tools/tests/mission_run.cpp \
         src/stage/{mission_failure,footprints,mission_end,mission_timer}.cpp src/save/progress.cpp src/system/game_state.cpp -o .build/test-mission_run
     .build/test-mission_run

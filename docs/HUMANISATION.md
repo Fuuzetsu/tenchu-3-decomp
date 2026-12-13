@@ -7425,3 +7425,29 @@ The tests distinguish running out of allowance, slots, stack space
 and money. Each warning uses 240 frames, including the first draw.
 They also check restocking, the alternate carry limit, both icon
 offsets and the Start shortcut into cleanup.
+
+## Mission selection and map previews
+
+The selector reads live mission records. Negative ranks are locked,
+zero is available without a grade and 1 through 5 select the rank art.
+The loader finds the first mission with layout zero available. Rikimaru
+and Ayame can reach index 11, Tesshu stops at 7. The two later map
+positions use stage IDs 29 and 30 in the same array as the story stages.
+
+The banner opens in eight steps of 74 pixels. Changing either cursor
+coordinate restarts the stage movie. Horizontal input skips a locked
+layout. Vertical movement tries the same layout then lower ones and
+restores both coordinates if none is available. Crossing the top or
+bottom edge skips the button checks for that frame. Confirmation takes
+precedence over cancellation. The selected stage and enemy layout are
+written immediately, but the caller gets the result only after fading
+out and releasing the textures.
+
+The rank row stops at the first locked layout. A test puts a grade
+after a gap to distinguish that behaviour from cursor movement. The
+arrow switch still has cases 16 and 17 even though the loop ends at
+15. The map draws two layers of fog at each side with different
+vertical texture ranges and a separate scroll for the last two rows.
+The preview window is 144 by 96 with a 16-pixel vertical offset.
+Native tests exercise all three characters, both playback rates, the
+unlock codes, grade placement and cleanup.

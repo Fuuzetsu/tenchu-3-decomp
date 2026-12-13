@@ -2165,3 +2165,10 @@ The item controller matches across 7,823 bytes of code and tables
 and 144 bytes of data. Native and sanitizer tests pass. The survey
 has 4,185 reviewed functions, 57 generated matches and 1,774
 unclassified entries.
+
+## Mission selection and map previews
+
+All three functions match across 7,424 code and table bytes.
+Recovered 4,060 bytes of map, grade and mission layouts. Native tests
+and both sanitizers pass. The survey has 4,188 reviewed functions,
+57 generated matches and 1,771 unclassified entries.

@@ -1,3 +1,4 @@
+#include "mission_selection.h"
 #include "item_selection.h"
 #include "character_menu.h"
 #include "multiplayer_menu.h"
@@ -86,7 +87,7 @@ void prepareMissionMenu() {}
 ItemSelection *openItemSelection(unsigned *choice) { selection = choice; return 0; }
 MultiplayerMenu *openMultiplayerMenu(unsigned *choice) { selection = choice; *selection = 0; return 0; }
 CharacterMenu *openCharacterSelection(unsigned *choice, int mode) { assert(!mode); selection = choice; return 0; }
-void openMissionSelection(unsigned *choice) { selection = choice; *selection = 0; }
+MissionSelection *openMissionSelection(unsigned *choice) { selection = choice; *selection = 0; return 0; }
 MissionPreview *openMissionPreview(unsigned *choice, int stage) { selection = choice; menuStage = stage; return nullptr; }
 
 Task *createTask(TaskCallback callback, short priority, unsigned size, const char *name)
