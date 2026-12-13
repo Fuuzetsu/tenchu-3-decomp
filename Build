@@ -192,6 +192,7 @@ case "${1:-}" in
         tools/tests/hadou.cpp src/stage/{hadou,hadou_arcs,hadou_draw}.cpp \
         tools/tests/snowfall.cpp src/stage/{snowfall,snowfall_draw,haze}.cpp \
         tools/tests/lava.cpp src/stage/{lava,lava_draw,lava_vents,steam,lava_doors}.cpp \
+        tools/tests/crystal.cpp src/stage/{crystal,crystal_draw,crystal_wind,glisten,stage_drips,water_drops}.cpp \
         src/stage/{siki_trail,siki_draw}.cpp \
         src/stage/{mc_gun,mc_particles,mc_draw}.cpp \
         src/stage/{cut_orb,cut_orb_draw}.cpp \

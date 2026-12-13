@@ -1679,3 +1679,9 @@ are 3,592 reviewed and 51 generated functions.
 
 Twenty-four functions and 53 fixed positions match. The totals
 are 3,616 reviewed and 51 generated functions.
+
+## Stage 4 drips, glints, water columns and wind
+
+Twenty-two functions, 78 sites, column heights and wind
+parameters match. The totals are 3,638 reviewed and 51
+generated functions.

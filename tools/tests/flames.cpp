@@ -459,6 +459,7 @@ void checkVanish();
 void checkHadou();
 void checkSnowfall();
 void checkLava();
+void checkCrystalEffects();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -506,6 +507,7 @@ int main()
     checkHadou();
     checkSnowfall();
     checkLava();
+    checkCrystalEffects();
     checkCutParticles();
     checkRibbons();
 }

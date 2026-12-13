@@ -5951,3 +5951,30 @@ fourth corner regardless of its visibility.
 Tests exercise the vent radius, drift, replacement cutoff,
 tile changes, split views, both camera thresholds, area
 activity, the two passes, partial clipping and stage end.
+
+## Stage 4 drips, glints, water columns and wind
+
+The ten sizuk drops borrow the player's consecutive current
+and previous positions. They start 800 units up. Drawing only
+checks delay and Z, so the drops become visible before they
+accelerate. A ground hit can leave a wide ripple. Both a ripple
+and the drop itself require Z greater than -16000. The airborne
+cutoff compares Y to the previous X plus 200.
+
+Glisten samples the floor 400 units ahead of the eye, with a
+random horizontal offset. Only material 2 shows the result.
+The 30 fixed crystals share the same three-phase flash. The
+rotated rays reuse the transformed core point, which can give
+them a different sorting depth. Area activity and a 3000-unit
+eye radius gate both motion and drawing. The boundary counts.
+
+Each of 45 water columns stores 14 falling drops and six
+splashes. Its distance test uses the camera target and excludes
+the boundary at 3000. Redrawing uses the previous activity
+flags. The three wind sources scatter across their velocity
+and move 16 particles each, changing texture after slot 11.
+
+Tests cover delayed visibility, the odd vertical cutoff,
+ripple creation, material and area checks, both radii, pulse
+timing, depth reuse, falling and splash lifetimes, the wind
+coordinates, texture switch and cleanup.
