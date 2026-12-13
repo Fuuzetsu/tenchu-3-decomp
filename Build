@@ -177,6 +177,7 @@ case "${1:-}" in
         tools/tests/ending_effects.cpp src/stage/{ending_effects,spotlight,spotlight_draw}.cpp \
         tools/tests/scenery_particles.cpp src/stage/{stage3_dust,stage17_effects}.cpp \
         tools/tests/stage9_boss.cpp src/stage/{mayu_spark,mayu_draw,stage9_boss,stage9_boss_draw,stage9_foot}.cpp \
+        tools/tests/gun_effect.cpp src/math/effect_distance.cpp src/stage/{gun_effect,gun_effect_draw,gun_particles}.cpp \
         src/stage/{cut_orb,cut_orb_draw}.cpp \
         src/stage/{enchant_burst,enchant_draw,enchant_motion,enchantment}.cpp \
         src/stage/{ayame_sparks,ayame_sparks_draw,iza_light,iza_light_draw,wand_light}.cpp \

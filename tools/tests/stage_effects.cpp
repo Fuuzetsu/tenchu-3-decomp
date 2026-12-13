@@ -69,7 +69,15 @@ PacketCursor *passPacket(PacketCursor *p, unsigned n)
 PacketCursor *clearPacketTexture(PacketCursor *p) { return p; }
 PacketCursor *setPacketTexture(PacketCursor *p, int texture) { assert(texture == 25); return p; }
 PacketCursor *setPacketBlend(PacketCursor *p, unsigned alpha) { assert(alpha == 68); return p; }
-PacketCursor *packetStatePair(PacketCursor *p, unsigned a, unsigned b) { assert(a && !b); return p; }
+bool smokePass;
+unsigned smokeStatePairs;
+PacketCursor *packetStatePair(PacketCursor *p, unsigned a, unsigned b)
+{
+    assert(a == 1 && b == unsigned(smokePass));
+    if (smokePass)
+        ++smokeStatePairs;
+    return p;
+}
 PacketCursor *packetState(PacketCursor *p, unsigned n) { assert(!n); return p; }
 PacketCursor *submitSprite(PacketCursor *p, const SpritePacket *v)
 {

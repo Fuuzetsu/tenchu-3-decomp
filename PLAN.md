@@ -1595,3 +1595,8 @@ functions.
 
 Two functions and the 3,544-byte overlay record match. The totals
 are 3,277 reviewed and 51 generated functions.
+
+## Recorded flash, trails and sparks
+
+Twenty visual effect functions and two distance helpers match.
+The totals are 3,299 reviewed and 51 generated functions.

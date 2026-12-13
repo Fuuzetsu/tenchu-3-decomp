@@ -272,6 +272,7 @@
 000c4a70 000c4d30 reviewed Ground probes and death marks
 000c4df0 000c4f40 reviewed Falling paper charm and surface alignment
 000c50f0 000c50f0 reviewed Breakable objects, debris and bamboo
+000c5290 000c52e0 reviewed Recorded flash, trails and sparks
 000c5320 000c5320 reviewed Effect drawing and screen capture
 000c5560 000c5560 reviewed Breath, water regions and foot splashes
 000c61f0 000c61f0 reviewed Equipment ribbons and droplets
@@ -340,6 +341,7 @@
 00141cd0 001421c0 reviewed Player joint scene overlay
 00142d20 00142d40 reviewed Joint playback mist
 00143ae0 00143ae0 reviewed Actor animation blending and shared motion
+00143b20 00147300 reviewed Recorded flash, trails and sparks
 00147b30 00147f10 reviewed Gero spray, trails and ground marks
 00159290 00159290 reviewed Falling paper charm and surface alignment
 00159390 00159390 reviewed Vectors, angles and random numbers

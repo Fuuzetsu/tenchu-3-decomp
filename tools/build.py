@@ -28,6 +28,7 @@ UNIT_FLAGS = {
     "stage/enchantment.cpp": ["/GS"],
     "stage/enchant_burst.cpp": ["/GS"],
     "stage/fuse.cpp": ["/GS"],
+    "stage/gun_effect.cpp": ["/GS"],
     "stage/hit_spark.cpp": ["/GS"],
     "stage/hook_draw.cpp": ["/GS"],
     "stage/item_loss.cpp": ["/GS"],

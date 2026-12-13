@@ -5599,3 +5599,25 @@ whole display even when offline. The separate player task advances
 versions share the motion, fades, textured layers and 640-step
 scroll. Host checks cover the unused upper slots, reset size,
 view selection and the scroll clamp.
+
+## Recorded flash, trails and sparks
+
+Replay 80 identifies a model and a direction. Joint 5 supplies
+the visual origin, with a separate offset for model 22. A vector
+shorter than 0.00001 selects the direction from the joint to the
+origin. The five tasks start together. GunSp draws ten anchored
+lines, GunFire switches blend after five sprites and GunTF shrinks
+five diamonds. GunTS starts six ticks later and advances its
+shared origin once per live particle. GunSmk starts ten ticks
+later and sorts the batch by the mean of all ten positions,
+including inactive ones.
+
+The trail stop flag caps the two trail timers at 10 and 25.
+Ordinary smoke holds alpha for timer 60. The overlapping tests
+in the trail always allow positive alpha to decay. Replay 81
+schedules five flashes at frames 62, 73, 84, 95 and 114 in 50 Hz
+mode or 75, 88, 101, 114 and 137 in 60 Hz mode. Tests run both
+sequences through teardown, check split-screen packets, model
+selection, trail cutoffs and joint-to-effect coordinates. The
+nearby math pair computes XYZ length and absolute Y distance
+with the original square root operations.

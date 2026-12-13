@@ -39,6 +39,8 @@ int randomInt();
 int randomBelow(int limit);
 float squareRoot(float value);
 float lengthSquaredXYZ(const Vec4 *v);
+float lengthXYZ(const Vec4 *v);
+float distanceY(const Vec4 *a, const Vec4 *b);
 float lengthSquared(const Vec4 *v);
 float length(const Vec4 *v);
 float distanceXYZ(const Vec4 *a, const Vec4 *b);

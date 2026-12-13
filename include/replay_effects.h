@@ -31,7 +31,7 @@ Task *createAfsPrayer(ModelLighting *model, int *action);
 Task *createHadou(Vec4 *position);
 void createMcGunEffect(Vec4 *position, Vec4 *direction, int option);
 
-void createGunFire(ModelLighting *model, Vec4 *position);
+void createGunFire(ModelLighting *model, Vec4 *direction);
 Task *createNakSpark(ModelLighting *model);
 void createGunHit(Vec4 *position);
 Task *createOfuda(Vec4 *position, Vec4 *direction, short mode);
