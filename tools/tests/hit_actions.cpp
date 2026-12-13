@@ -1,3 +1,4 @@
+#include "arrow_fire.h"
 #include "character.h"
 #include "equipment.h"
 #include "hit_action.h"
@@ -32,6 +33,14 @@ Task *createBlowEffect(Vec4 *, ModelLighting *model)
     return nullptr;
 }
 void createGunHit(Vec4 *) { ++sparks; }
+
+static int arrowFires;
+ArrowFire *startArrowFire(ModelLighting *model, float seconds, short side)
+{
+    assert(model == &first.lighting && seconds == 3 && !side);
+    ++arrowFires;
+    return nullptr;
+}
 
 static void resetHit()
 {
@@ -109,6 +118,30 @@ static void hitActions()
             first.updateAction(&first);
             assert(first.action == 0);
         }
+    }
+    for (int location : {0, 1, 2}) {
+        resetHit();
+        actions[83] = fireArrowHitAction;
+        gameFlags = location ? Timing50Hz : 0;
+        first.impact.source = first.lastAttacker = &player;
+        first.combatFlags = 0x8000 | (location ? 0x40000000 : 0);
+        player.segmentEnd.y = location == 2 ? -31 : -30;
+        setActorAction(&first, 83);
+        first.updateAction(&first);
+        assert(first.phase == 1 && first.animation == 34 - location);
+        assert(cutJoint == (location == 1 ? 20 : 9) && hitVoice == 9 && arrowFires == location + 1);
+        int delay = location ? 8 : 10;
+        for (int i = delay; i; --i) {
+            assert(first.impact.reactionDelay == i && first.phase == 1);
+            first.updateAction(&first);
+        }
+        assert(first.phase == 2 && (first.combatFlags & TargetVisible));
+        first.flags |= AnimationEnded;
+        first.updateAction(&first);
+        assert(first.phase == 3 && first.animation == 215);
+        first.flags |= AnimationEnded;
+        first.updateAction(&first);
+        assert(first.action == 0 && !(first.stateFlags & 0x1000));
     }
     for (int kind : {5, 13}) {
         resetHit();

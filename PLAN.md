@@ -1474,3 +1474,8 @@ Seven functions and two frame event lists match for actions 79 and
 
 Six functions match for both EFwire and EFwrb and the shared renderer.
 The totals are 3,002 reviewed and 51 generated functions.
+
+## Fire arrow hit and attached effects
+
+Nine functions match for action 83, its controller and both particle
+layers. The totals are 3,011 reviewed and 51 generated functions.

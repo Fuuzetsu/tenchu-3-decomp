@@ -131,7 +131,7 @@ case "${1:-}" in
         src/stage/{actor_animation,actor_drop,actor_pairing,clash_action,drag_body}.cpp \
         src/stage/{ayame_grab,grab_action,rikimaru_grab,tesshu_grab,thrown_actor}.cpp \
         src/stage/{enemy_attention,enemy_knockdown,get_up_events,get_up_target,player_knockdown}.cpp \
-        src/stage/{flinch,frame_effects,hit_animation,hit_effects,hit_setup,model_sounds,prone_hit,ukemi}.cpp \
+        src/stage/{arrow_fire_hit,flinch,frame_effects,hit_animation,hit_effects,hit_setup,model_sounds,prone_hit,ukemi}.cpp \
         src/items/carried.cpp src/stage/{hit_landing,hit_launch,item_loss,stealth}.cpp \
         src/stage/{knockback,knockback_landing,knockback_motion,hook_hit,wall_impact}.cpp \
         src/stage/{fall_attack,fallen,grab,grab_select,item_spread,item_use,lock_target,motion_offset,revival_action}.cpp -o .build/test-actor_contact
@@ -155,6 +155,7 @@ case "${1:-}" in
         src/stage/{effect_surface,ofuda_draw,ofuda_fall,ofuda_smoke}.cpp src/math/rotation.cpp \
         tools/tests/joint_flames.cpp src/stage/{burning,joint_flames,joint_flame_draw,recorded_ids}.cpp \
         tools/tests/wire.cpp src/stage/{wire_effect,wire_draw}.cpp \
+        tools/tests/arrow_fire.cpp src/stage/{arrow_fire,arrow_fire_particles}.cpp \
         tools/tests/puppet.cpp src/stage/{puppet,puppet_draw,puppet_manager}.cpp \
         tools/tests/ribbons.cpp src/math/spline.cpp src/stage/{attachment_ribbon,ribbon_draw,attachment_blood,attachment_sparks}.cpp \
         tools/tests/skill_effects.cpp src/stage/{prop_draw,skill_cast,skill_draw,skill_dust,skill_glyphs,skill_motion}.cpp \

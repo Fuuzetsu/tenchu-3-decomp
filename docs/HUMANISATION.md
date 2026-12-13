@@ -5179,3 +5179,21 @@ The host test runs both tasks through expiration in split screen.
 It checks the replay record, alternate draw without advancement,
 the first and twelfth updates, texture coordinates, vertex alpha,
 empty packets, and early shutdown when the model goes away.
+
+## Fire arrow hit and attached effects
+
+Action 83 picks the hit animation and joint from the attack direction
+and height. The initial flinch holds for eight ticks at 50 Hz or ten
+at 60 Hz, followed by animation 215. The effect runs independently
+for three seconds. On its second update backB creates two groups of
+ten particles at joint 9. Later updates take an offset from joint 9
+or 8 according to the requested side. The flames shrink while the
+smoke spreads. FAfire and FAsmk share their task names with the
+earlier fire effect but have their own callbacks and particle layout.
+
+The original stop path assumes both children already exist, including
+when the model vanishes. The host test exercises this path after setup,
+normal expiry, both offsets, timing modes and split-screen redraw. It
+checks particle life, size, atlas coordinates and the distinct colors
+and blend modes. The action fixture checks all three initial animations,
+voice, delay, visibility and recovery.
