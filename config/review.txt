@@ -32,13 +32,19 @@
 00024b30 00024b30 reviewed Media containers
 00024b90 00024cf0 reviewed Texture cache
 000251c0 000252a0 reviewed Settings and game audio
+00025300 00025300 reviewed Sound bank languages and music cache
 000258d0 000258d0 reviewed Settings and game audio
+00025950 00025950 reviewed Sound bank languages and music cache
 00025fb0 00025fb0 reviewed Settings and game audio
+00025fe0 00025fe0 reviewed Sound bank languages and music cache
 000265f0 000266f0 reviewed Settings and game audio
 00026b00 00026ce0 reviewed Settings and game audio
 00027250 00027510 reviewed Settings and game audio
+00027540 00027540 reviewed Sound bank languages and music cache
 00027900 00027d10 reviewed Settings and game audio
+00027e10 00027e50 reviewed Sound bank languages and music cache
 00027f00 00028130 library VC7.1 STL string and vector operations
+00028190 00028190 reviewed Sound bank languages and music cache
 000281d0 00029570 library VC7.1 STL iterators, algorithms, containers, strings and exceptions
 000295b0 00029610 library C and C++ math inlines for cosf, sinf, fabs(float) and fabsf
 00029630 00029630 library D3DX three-vector constructor inline
@@ -49,6 +55,7 @@
 00029a10 00029a30 reviewed Media containers
 00029be0 00029d50 reviewed Resource memory
 00029dd0 0002a270 reviewed Media containers
+0002a560 0002a590 reviewed Sound bank languages and music cache
 0002a5b0 0002a640 reviewed Settings and game audio
 0003e1f0 0003e1f0 reviewed Stage player and session frames
 00041c00 00041c00 reviewed Stage geometry and batched uploads

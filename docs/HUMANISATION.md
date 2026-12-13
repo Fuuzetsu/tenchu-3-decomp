@@ -6153,3 +6153,27 @@ groups, spawn timing, alpha, view selection, corner reuse,
 camera boundaries, automatic and explicit preset selection,
 and release of every pool. The stage startup tests now use
 the recovered splash tasks.
+
+## Sound bank languages and music cache
+
+Reviewed nine functions. Voice settings 0 and 2 and the default case
+select Japan. Settings 1, 3, 4 and 5 use English. Setting 6 selects
+English2 only for scenes. The Japanese bank and stage map requests
+share the music archive. The other requests use the voice archive.
+The individual switches retain separate branches for identical paths.
+Scene selection checks each index independently. Player selection
+stops both banks before checking which one to open. IDs 98 and 99
+share PlayKyonin, and 95 and 103 share PlayDog. An unrecognized ID
+above 2 falls back to Rikimaru. Negative character IDs are unchecked.
+
+Track entries compare only the numeric ID. A hit moves the entry to
+the back and skips extraction, except that the sixth request deletes
+the file and starts the count over at one. A miss with ten entries
+discards the oldest file first. The file operations ignore deletion
+errors. IDs 1 and 63 can occupy different entries for the same path.
+
+Host checks cover the settings and fallback paths, stage map lifetime,
+last-slot cleanup, player remapping, cache keys, eviction, the sixth
+request, delayed extraction, stream retries and directory enumeration.
+All file operations in these tests use in-memory substitutes. String
+and vector mechanics are external library calls in the Xbox build.

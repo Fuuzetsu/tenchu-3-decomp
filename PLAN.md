@@ -1734,3 +1734,10 @@ reviewed functions cover 1,816,231 of 2,965,670 instruction bytes.
 There are 2,210 unclassified entries. No library matches are credited
 as recovered game code. The complete comparison checks all tagged
 ranges on each run.
+
+## Sound bank languages and music cache
+
+Nine reviewed functions add 5,767 instruction bytes and 164 bytes
+of jump tables. The three bank loaders and track opener also match
+371 bytes of exception handling code and tables. The survey now has
+3,794 reviewed functions and 2,201 unclassified entries.

@@ -46,7 +46,7 @@ struct GameAudio {
     SoundBank *playerBanks[2];
     int playerBankIndex, player;
     int track;
-    unsigned char unknown200[0x10];
+    TrackCache tracks;
     MusicStream *stream;
     int musicState, loadState;
     bool loop, fading;
@@ -57,6 +57,8 @@ struct GameAudio {
     unsigned char unknown254[0x30];
 
     bool setEffectsVolume(unsigned short volume);
+    void clearBankCache();
+    void clearBankDirectory(const char *directory);
     void closeStageBank();
     void closeSceneBank();
     void closePlayerBanks();

@@ -16,6 +16,8 @@ from xbe import Image, ORIGINAL, ROOT, verify
 BUILD = Path(".build")
 FLAGS = ["/nologo", "/c", "/Od", "/Z7", "/arch:SSE", "/Gy", "/GF", "/Iinclude", "/W3"]
 UNIT_FLAGS = {
+    "audio/bank_paths.cpp": ["/EHsc", "/GS"],
+    "audio/track_cache.cpp": ["/EHsc"],
     "stage/area_meshes.cpp": ["/EHsc"],
     "stage/arm_spark.cpp": ["/GS"],
     "stage/bo_blood.cpp": ["/GS"],

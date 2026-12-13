@@ -10,7 +10,17 @@ enum {
 const unsigned ReadAccess = 0x80000000;
 const unsigned ReadWriteAccess = 0xc0000000;
 
+struct FindData {
+    unsigned char attributesAndTimes[44];
+    char name[260];
+    char alternateName[14];
+    unsigned char padding[2];
+};
+
 extern "C" {
+int __stdcall FindFirstFileA(const char *pattern, FindData *result);
+int __stdcall FindNextFileA(int search, FindData *result);
+int __stdcall DeleteFileA(const char *name);
 int __stdcall CreateEventA(void *attributes, int manualReset, int initialState, const char *name);
 int __stdcall SetEvent(int event);
 int __stdcall ResetEvent(int event);
