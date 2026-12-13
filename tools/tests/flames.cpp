@@ -456,6 +456,7 @@ void checkCutWave();
 void checkArmEffects();
 void checkEctoplasm();
 void checkVanish();
+void checkHadou();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -500,6 +501,7 @@ int main()
     checkArmEffects();
     checkEctoplasm();
     checkVanish();
+    checkHadou();
     checkCutParticles();
     checkRibbons();
 }

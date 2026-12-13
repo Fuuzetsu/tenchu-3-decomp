@@ -5889,3 +5889,21 @@ alternates two colors. Replay 31 writes the six color bytes
 in pairs across three shorts. Tests check those shorts, both
 colors, halved alpha, the 85-unit dark variant and the joint
 flash that starts two steps beyond a sampled joint.
+
+## Hadou core, halo and arcs
+
+The source position drives Hadou until release. The host assigns
+an effect ID, sends replay 60 on creation, sends 61 while tracking
+the source and frees the ID on event 62. Playback watches the
+corresponding timer. Release freezes the last copied position and
+starts a 30-tick fade. The failed allocation path attempts to write
+255 through a null pointer in the original. That store remains in
+the matching code and is excluded from the normal-path host tests.
+
+The halo and core each use four quads, moving the front three
+toward the active camera. The two sizes pulse ten ticks apart.
+Four randomized arcs follow the center even between bursts.
+On the last visible tick the lines outlive their point sprites.
+Tests cover the three recording events, a playback timeout,
+both camera directions, the transition to pulsing, delayed arcs,
+paused frames and expiration.

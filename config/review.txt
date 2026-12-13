@@ -395,6 +395,7 @@
 00177d40 00177d40 reviewed Starting an enemy task
 00177d60 0017aca0 reviewed Ectoplasm and the Siki trail
 0017b480 0017c240 reviewed Death aura, vanish and spout particles
+0017c730 0017de80 reviewed Hadou core, halo and arcs
 0017eaf0 001800d0 reviewed Death aura, vanish and spout particles
 00180150 00184680 reviewed Live and recorded explosions
 00184ac0 00186580 reviewed Smoke ball and fuse tracking

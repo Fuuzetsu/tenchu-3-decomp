@@ -1663,3 +1663,9 @@ and 51 generated functions.
 
 Twenty-six functions and three 16-entry tables match. The totals
 are 3,561 reviewed and 51 generated functions.
+
+## Hadou core, halo and arcs
+
+Eleven functions close the gap between DAura and Vanish. The
+896 functions from 0x11f740 through the last rain spray renderer
+now match. The totals are 3,572 reviewed and 51 generated functions.
