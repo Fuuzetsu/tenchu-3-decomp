@@ -230,6 +230,10 @@ case "${1:-}" in
     .build/test-multiplayer_menu
     bash tools/tests/character_menu.sh
     .build/test-character_menu
+    "${host[@]}" tools/tests/item_selection.cpp \
+        src/title/item_window.cpp src/draw/effect_queue.cpp src/math/{distance,copy}.cpp \
+        src/system/{block_pool,task,input_state,game_state}.cpp -o .build/test-item_selection
+    .build/test-item_selection
     "${host[@]}" tools/tests/mission_run.cpp \
         src/stage/{mission_failure,footprints,mission_end,mission_timer}.cpp src/save/progress.cpp src/system/game_state.cpp -o .build/test-mission_run
     .build/test-mission_run

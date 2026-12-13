@@ -7361,3 +7361,18 @@ submission are simulated. The disc test also feeds each original
 bank to the fixture for all three final choices. It checks the
 selected offsets, reveal frames, sound counts, completion on the
 last frame and the delayed release of every scheduled task.
+
+## Light through the item room window
+
+The window task emits four sides for each of ten slats. Each face
+uses the mean world Z as its sort depth. All four corners must
+fail the view test to suppress the command. The two window corners
+get a distance ramp measured at the opposite ends of the rays.
+The packed color already has its bottom three alpha bits set,
+so the actual alpha is either 7 or 15. At a distance of 260 the
+single-precision calculation still truncates to 7.
+
+The update also wraps two scroll values. The only call to the
+beam renderer uses fixed UVs. The alternate callback draws without
+scrolling. Tests inspect all 40 commands, full and partial culling,
+the alpha transition, redraw, suppression and both stop paths.

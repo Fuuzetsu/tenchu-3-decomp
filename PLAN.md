@@ -2143,3 +2143,10 @@ This covers the full 0x2c56f0 through 0x2ca1a4 selection code,
 including the previously recovered portrait haze. The survey has
 4,175 reviewed functions, 57 generated matches and 1,784
 unclassified entries.
+
+## Light through the item room window
+
+Five functions match across 2,114 bytes, with 960 bytes of beam
+coordinates. Native tests and both sanitizers pass. The survey has
+4,180 reviewed functions, 57 generated matches and 1,779
+unclassified entries.
