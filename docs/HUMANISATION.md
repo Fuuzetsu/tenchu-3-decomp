@@ -3629,3 +3629,25 @@ from the stage 5, 8 and 9 callbacks. Its world sprite expands for
 fifteen steps and disappears for the last ten ticks. A white screen
 quad covers all phases. The host test checks every sprite size and
 screen alpha through the recovered additive blend and draw queues.
+
+## Karyu fire and smoke
+
+Effect 30 starts a single 110-tick task with eight equally spaced
+origins. Speed and angular step decay independently. Radius can pass
+400 on the last step, at which point both radius and angle stop
+advancing. Each origin has 24 fire and 16 smoke slots. Smoke seeds
+half of each group around the moving origin and half at the center.
+Its first eight slots become active below 90 remaining ticks and the
+rest below 75. Both particle types add the current wind velocity.
+
+Each fire group has two separately centered batches with different
+blend functions. Smoke rotates its corners and uses a different
+texture row and alpha rule for each half. Its center test includes
+dormant slots. The central rotating ring and expanding flash use
+different textures, heights and cutoffs.
+
+The two-view fixture follows every tick, including the two smoke
+thresholds, the fixed radius, wind drift, recording, area gating and
+redraws. It also moves only dormant slots behind the camera to check
+group rejection. The fixture passes with address and undefined-behavior
+sanitizers.

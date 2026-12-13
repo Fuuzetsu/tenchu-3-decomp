@@ -24,6 +24,7 @@ UNIT_FLAGS = {
     "stage/fire_burst.cpp": ["/GS"],
     "stage/fuse.cpp": ["/GS"],
     "stage/hit_spark.cpp": ["/GS"],
+    "stage/karyu.cpp": ["/GS"],
     "stage/recorded_effects.cpp": ["/GS"],
     "stage/sinm.cpp": ["/GS"],
     "stage/skill_cast.cpp": ["/GS"],

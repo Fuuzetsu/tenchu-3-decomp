@@ -2,16 +2,29 @@
 #include "draw_queue.h"
 #include "effect_render.h"
 #include "fire_effect.h"
+#include "karyu.h"
+#include "wind.h"
+#include "effect_playback.h"
+#include <cmath>
 #include "screen.h"
 #include <cassert>
 #include <initializer_list>
 
 static bool active;
+Wind *stageWind;
+static Karyu *ringTask;
 static int activityChecks;
 static Vec4 origin = {20, -40, 500, 1};
 
 unsigned char positionIsActive(const Vec4 *p)
 {
+    if (ringTask) {
+        bool found = p == &ringTask->center;
+        for (auto &point : ringTask->points)
+            found |= p == &point;
+        assert(found);
+        return active;
+    }
     assert(p == &origin);
     ++activityChecks;
     return active;
@@ -127,9 +140,94 @@ static void checkCutFlash()
     }
 }
 
+static void checkKaryu()
+{
+    clearRecordedEffects();
+    Wind wind = {};
+    wind.velocity.x = 0.125f;
+    stageWind = &wind;
+    gameFlags = SplitScreen;
+    active = true;
+    ringTask = static_cast<Karyu *>(createKaryu(&origin));
+    assert(ringTask && ringTask->life == 110 && taskCount == 3);
+    assert(shortEffectCount == 1 && shortEffects[0].type == 30 && shortEffects[0].value[2] == 500);
+    float lastRadius = 0;
+    for (int frame = 1; frame <= 110; ++frame) {
+        tick();
+        auto &ring = *ringTask;
+        assert(ring.life == 110 - frame);
+        if (frame == 1) {
+            assert(ring.phase == 1 && !effectCount[0] && !effectCount[1]);
+            continue;
+        }
+        assert(ring.radius >= lastRadius && (lastRadius < 400 || ring.radius == lastRadius));
+        lastRadius = ring.radius;
+        for (int i = 0; i < 8; ++i) {
+            auto &point = ring.points[i];
+            auto &opposite = ring.points[(i + 4) % 8];
+            assert(std::fabs((point.x + opposite.x) * 0.5f - origin.x) < 0.01f);
+            assert(std::fabs((point.z + opposite.z) * 0.5f - origin.z) < 0.01f);
+            assert(ring.smoke[i].phase[0] == (frame >= 22));
+            assert(ring.smoke[i].phase[8] == (frame >= 37));
+        }
+        for (int view : {0, 1}) {
+            assert(effectCount[view] == unsigned(24 + (frame <= 60) + (frame <= 15)));
+            auto *p = EFFECT_WORDS(view);
+            assert(p[1].bits == EFFECT_ADDRESS(drawTextureQuads<InverseSourceAlpha>));
+            auto *fire = p + EFFECT_OFFSETS(view)[1];
+            assert(fire[1].bits == EFFECT_ADDRESS(drawTextureQuads<BlendOne>));
+            auto *smoke = p + EFFECT_OFFSETS(view)[2];
+            unsigned n = frame < 22 ? 0 : frame < 37 ? 8 : 16;
+            assert(smoke[0].bits == 23 + n * 24 && smoke[22 + n * 24].bits == n);
+            if (frame == 2) {
+                assert(p->bits == 311 && fire->bits == 311 && p[25].bits == 0x505558c3);
+                auto *disk = p + EFFECT_OFFSETS(view)[24];
+                auto *flash = p + EFFECT_OFFSETS(view)[25];
+                assert(disk[3].bits == 8 && disk[23].scalar == 47 && disk[25].bits == 0x3c808080);
+                assert(flash[3].bits == 6 && flash[23].scalar == 46 && flash[25].bits == 0x78808080);
+            }
+            if (frame == 37) {
+                assert(smoke[25].bits == 0x05808080 && smoke[25 + 8 * 24].bits == 0x28101010);
+                assert(smoke[27].scalar == 64.5f / 256 && smoke[27 + 8 * 24].scalar == 32.5f / 256);
+            }
+        }
+        if (frame == 2) {
+            assert(std::fabs(ring.radius - 6.93f) < 0.001f);
+            assert(ring.fire[0].velocity[0].y == -3);
+            assert(ring.fire[0].position[0].x == ring.points[0].x);
+        }
+        if (frame == 22) {
+            // The dormant eight slots still affect the clipping center.
+            KaryuSmoke copy = ring.smoke[0];
+            for (int i = 8; i < 16; ++i)
+                copy.position[i].z = -2000;
+            resetEffectQueue();
+            renderKaryuSmoke(&copy, 0);
+            assert(!effectCount[0]);
+        }
+        if (frame == 3) {
+            assert(std::fabs(ring.fire[0].position[0].x - (origin.x + std::sin(0.0294f) * 6.93f + 0.125f)) < 0.001f);
+            active = false;
+            tick(1);
+            assert(!effectCount[0] && !effectCount[1]);
+            active = true;
+            tick(1);
+            assert(effectCount[0] == 26 && ring.life == 107);
+        }
+    }
+    assert(lastRadius >= 400 && lastRadius < 407);
+    tick();
+    tick();
+    assert(taskCount == 2);
+    ringTask = nullptr;
+    stageWind = nullptr;
+    gameFlags = 0;
+}
+
 void checkFireEffects()
 {
     checkParent();
     checkTrail();
     checkCutFlash();
+    checkKaryu();
 }

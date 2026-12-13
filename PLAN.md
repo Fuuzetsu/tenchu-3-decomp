@@ -1088,3 +1088,10 @@ children back into the model effect controller.
 checks 924,335 code/table bytes, 224,486 data bytes, 23,383,339 BSS bytes
 and 632 bytes of exception code and metadata. Follow Karyu and its four
 layers between the cutscene flash and gauge routines.
+
+## Karyu fire and smoke
+
+2,265 reviewed game functions and 51 generated entries match. The build
+checks 937,586 code/table bytes, 224,500 data bytes, 23,383,339 BSS bytes
+and 632 bytes of exception code and metadata. Close the SSgau display
+gap between the matched gauge fragments and skill demonstration.
