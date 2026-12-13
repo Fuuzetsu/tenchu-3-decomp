@@ -174,6 +174,9 @@ case "${1:-}" in
     "${host[@]}" tools/tests/save_task.cpp \
         src/save/{auto_load,manual,messages,progress,warnings}.cpp src/draw/{dialog,sprite}.cpp -o .build/test-save_task
     .build/test-save_task
+    "${host[@]}" -fshort-wchar tools/tests/save_storage.cpp \
+        src/save/storage.cpp -o .build/test-save_storage
+    .build/test-save_storage
     "${host[@]}" tools/tests/commands.cpp \
         src/math/angles.cpp src/stage/{actor_commands,command_actions,command_patterns,enemy_init,item_use}.cpp -o .build/test-commands
     .build/test-commands

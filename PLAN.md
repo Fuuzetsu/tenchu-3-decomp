@@ -1861,3 +1861,9 @@ Eleven routines add 5,605 bytes of code and jump tables. The 24
 message and digit layouts add 768 bytes. The host tests pass under
 both sanitizers. The survey has 3,965 reviewed and 1,994 unclassified
 entries.
+
+## Save file storage
+
+The four storage helpers add 1,887 matching instruction bytes and
+the save paths. The survey has 3,969 reviewed functions and 1,990
+unclassified entries. Host failure tests pass under both sanitizers.

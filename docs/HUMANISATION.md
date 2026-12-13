@@ -6572,3 +6572,20 @@ The save fixture uses the recovered dialog timing, sprite builder and
 failure, replacement, cancellation, overwrite, write failure, a
 dashboard request and success timers. Storage, account services,
 dashboard and deletion are simulated in memory.
+
+## Save file storage
+
+The game opens the Player&Option folder and appends the saved game
+filename. It queries available space in 16 KiB units, returning the
+negated count if fewer than the requested number of blocks are
+available. The writer reserves a header, writes the 1,076-byte save,
+truncates at the end of the payload and seeks back to fill the
+header. Both directions delegate signature operations to the platform.
+
+The storage fixture uses an in-memory file and opaque test token.
+It checks successful transfers, short transfers, API failures,
+mismatched headers and the block-count boundary. The game preserves
+the previous voice setting after a successful read. An unexpected
+file size returns before closing the handle. Both transfer functions
+report success if the initial directory operation fails. The separate
+existence check returns false in that case.

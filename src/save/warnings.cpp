@@ -1,8 +1,7 @@
 #include "input.h"
 #include "message_draw.h"
+#include "save_storage.h"
 
-extern const unsigned short *saveName;
-extern "C" unsigned __stdcall XDeleteSaveGame(const char *root, const unsigned short *name);
 int accountNoticePending();
 int accountNoticeFlag();
 void findAccountName();

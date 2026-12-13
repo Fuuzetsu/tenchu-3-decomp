@@ -25,6 +25,7 @@ UNIT_FLAGS = {
     "audio/stream.cpp": ["/EHsc"],
     "audio/thread.cpp": ["/EHsc"],
     "audio/track_cache.cpp": ["/EHsc"],
+    "save/storage.cpp": ["/GS"],
     "stage/area_meshes.cpp": ["/EHsc"],
     "stage/arm_spark.cpp": ["/GS"],
     "stage/bo_blood.cpp": ["/GS"],
