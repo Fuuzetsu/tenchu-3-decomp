@@ -8,6 +8,7 @@
 #include "mission_event.h"
 #include "player_camera.h"
 #include "screen.h"
+#include "sky.h"
 #include "stage_callbacks.h"
 #include "stage_control.h"
 #include "stage_resources.h"
@@ -32,7 +33,6 @@ DATA_SECTION int stage9RemoveTypes[2][7] = {
     {23, 55, 56, 64, 71, -1, 0}, {23, 55, 56, 64, 72, -1, 0}
 };
 
-void selectSky(int index);
 void createStage9BossEffect();
 
 #define DRAW_SLOTS(count) \

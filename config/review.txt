@@ -210,7 +210,9 @@
 000bec40 000bec40 reviewed Scene playback and sound banks
 000bf2b0 000bf2b0 reviewed Stage lifecycle and event state
 000bf510 000c0b80 reviewed Font pages and text layout
+000c0bb0 000c2e70 reviewed Sky domes and landscape selection
 000c2ec0 000c2ec0 reviewed 2D drawing
+000c2f20 000c3530 reviewed Sky domes and landscape selection
 000c50f0 000c50f0 reviewed Breakable objects, debris and bamboo
 000c5320 000c5320 reviewed Effect drawing and screen capture
 000c7620 000ccf60 reviewed Flame tasks, event lights and heat shimmer

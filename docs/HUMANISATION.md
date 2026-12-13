@@ -2880,3 +2880,32 @@ shelter behaviors, region edges, the response to wind, recycling after
 a camera shift, cutscene suppression and both stop paths. The matrix
 stand-ins only exercise zero leaf rotation. The five drawing paths
 submit to the real effect queue without invoking device callbacks.
+
+## Sky domes and landscape selection
+
+SkyDome reads a signed preset index from three layouts of 31 stages
+with four variants each. SkyDome2 takes an explicit preset. Both share
+one task. A selection also sets the landscape index. A negative sky
+entry suppresses updates but leaves the previous ready flag intact.
+The landscape task can end on either scheduler pass. Sky visibility
+returns a constant mask when queried, subject to suspension and four
+stage 4 camera circles. The bounds argument of the mask function is
+unused and its storage extent remains open.
+
+The ordinary dome starts with eight cells on each axis. The outer
+border has one quad per cell, the next border has four and the center
+has 16. Positions are deduplicated by exact XYZ comparison and expanded
+in perimeter order for 364 quads. The packed color channels are
+interpolated independently with integer division. The other dome has
+nine rings of 20 vertices and a pole. It closes the last band with a
+separate triangle list. The cap uses the original inner color after
+the bands have accumulated truncated channel deltas.
+
+The host test checks the generated coordinates and UVs against
+independent double-precision interpolation for all grid presets,
+including the conversion to draw order. It checks all band edges,
+the wrap seam and the pole for the ring presets. It exercises all
+39 presets, 69 populated sky slots and 41 populated landscape slots
+among the 372 combinations, plus scroll wrap, layout fallback, the
+visibility boundary and scheduler cleanup. The unused alternate
+builder is a folded empty function.

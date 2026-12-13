@@ -871,3 +871,10 @@ through its particle updates and draw calls.
 checks 627,060 code/table bytes, 216,163 data bytes, 23,266,696 BSS bytes
 and 632 bytes of exception code and metadata. Trace the sky dome and
 its stage-specific presets.
+
+## Sky domes and landscape selection
+
+1,796 reviewed game functions and 51 generated entries match. The build
+checks 637,430 code/table bytes, 219,578 data bytes, 23,327,892 BSS bytes
+and 632 bytes of exception code and metadata. Follow the dome buffers
+and landscape presets through the render passes and split views.

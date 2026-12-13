@@ -80,6 +80,7 @@ case "${1:-}" in
         -o .build/test-effects
     .build/test-effects
     "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing tools/tests/flames.cpp \
+        tools/tests/sky.cpp src/stage/{sky,sky_color,sky_grid,sky_points,sky_tables}.cpp src/draw/color.cpp \
         src/stage/{lightning,rain,rain_draw,rain_particles,rain_splash,thunder,weather_region}.cpp src/math/truncate.cpp \
         tools/tests/{area_lights,scenery,stage_effects}.cpp src/stage/{area_lights,area_moon,control,cut_tasks,event_lights,flame_*}.cpp \
         src/stage/{fixed_flames,fixed_scenes,fixed_start,light_tables,moon,start_missions,start_scene,visible_flames}.cpp \

@@ -11,6 +11,7 @@
 #include "results.h"
 #include "save.h"
 #include "screen.h"
+#include "sky.h"
 #include "stage.h"
 #include "stage_callbacks.h"
 #include "stage_control.h"
@@ -140,7 +141,6 @@ void updateStage18Area(Vec4 *focus)
 
 DATA_SECTION StageBox stage26Exit = {8400, 8550, 0, -300, -10600, -10750};
 extern unsigned char hideOverlay;
-void selectSky(int index);
 
 void recordMissionTime(int player)
 {

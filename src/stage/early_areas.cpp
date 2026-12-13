@@ -7,6 +7,7 @@
 #include "linkage.h"
 #include "player_camera.h"
 #include "screen.h"
+#include "sky.h"
 #include "stage_callbacks.h"
 #include "stage_control.h"
 #include "stage_resources.h"
@@ -166,7 +167,6 @@ DATA_SECTION Vec4 stage2EnemyArrivals[] = {
 
 extern unsigned stageEventMask;
 extern LightPreset stage2Group1[1];
-void selectSky(int index);
 
 signed char checkStage2Transition()
 {
