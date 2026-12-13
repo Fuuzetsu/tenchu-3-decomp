@@ -142,7 +142,7 @@ void updateTitle(void *data)
         resetMissionProcess(process);
         if (gameFlags & SplitScreen) {
             setLocalPlayers(2);
-            process->update = selectCoopCharacters;
+            process->update = selectMultiplayerCharacters;
         } else {
             process->update = selectCharacters;
         }

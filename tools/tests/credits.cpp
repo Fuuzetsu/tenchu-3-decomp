@@ -62,7 +62,7 @@ void updateResults(void *) {}
 void updateStage28Results(void *) {}
 void loadMission(void *) {}
 void returnToTitle(void *) { ++titles; }
-void selectCoopCharacters(void *) {}
+void selectMultiplayerCharacters(void *) {}
 void beginSave(signed char confirm) { assert(confirm); activeSaveTask = &flow; }
 void resetEffects() {}
 int checkEffectVolumes(unsigned short, unsigned short, unsigned short) { return 1; }

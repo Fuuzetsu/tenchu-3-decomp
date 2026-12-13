@@ -98,3 +98,8 @@ enum InputCode {
 };
 unsigned remapButtons(unsigned buttons, int player);
 extern signed char autoRevive[2];
+
+extern int menuRepeatBlocked;
+int menuInputBlocked();
+int suppressMenuRepeat();
+void setMenuRepeatBlock(int value);

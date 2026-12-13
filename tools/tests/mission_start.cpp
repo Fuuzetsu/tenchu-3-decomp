@@ -1,3 +1,4 @@
+#include "multiplayer_menu.h"
 #include "mission_preview.h"
 #include "area_loading.h"
 #include "character.h"
@@ -81,7 +82,7 @@ void setStageActive(int on) { active = on; }
 int onlineSessionActive() { return onlineEnabled; }
 void prepareMissionMenu() {}
 void openItemSelection(unsigned *choice) { selection = choice; }
-void openCoopSelection(unsigned *choice) { selection = choice; *selection = 0; }
+MultiplayerMenu *openMultiplayerMenu(unsigned *choice) { selection = choice; *selection = 0; return 0; }
 void openCharacterSelection(unsigned *choice, int mode) { assert(!mode); selection = choice; }
 void openMissionSelection(unsigned *choice) { selection = choice; *selection = 0; }
 MissionPreview *openMissionPreview(unsigned *choice, int stage) { selection = choice; menuStage = stage; return nullptr; }
@@ -211,7 +212,7 @@ static void startSelection(bool split)
     *title.choice = 1;
     tick();
     tick();
-    assert(proc.update == (split ? selectCoopCharacters : selectCharacters));
+    assert(proc.update == (split ? selectMultiplayerCharacters : selectCharacters));
     tick();
     if (!split) {
         assert(scene == 18 && proc.phase == 2 && cameras[2].nearMargin == 1);

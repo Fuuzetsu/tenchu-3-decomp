@@ -7178,3 +7178,26 @@ others draw a black rectangle. These paths immediately mark the
 label as complete. The scheduler fixture checks all 31 stage IDs
 in three layouts, early and delayed readiness, split-screen
 exceptions, the zoom, fade to white and task removal.
+
+## Multiplayer menu setup and panel animation
+
+The mission controller passes a mode byte through the result word.
+A zero selects the three-character cooperative menu and a one
+selects the twenty-character versus grid. Both paths share the
+camera, smoke, backdrop and three texture groups. The loader starts
+them once and retries only the music. The backdrop follows the same
+result word to detect when to remove itself.
+
+The English name sheet identifies the portraits, including the two
+dog entries. The mission sheets distinguish cooperative objectives
+from versus descriptions and show the four time choices. The old
+archive directory lists 34 pages per language. The task has 33 page
+slots before the packet array. As on the tutorial screen, the folded
+upload hook can read a slot inside the packet storage by Xbox texture
+ID. The texture cache handles the visible image.
+
+The input check combines a repeat block, session closure and a held
+fade. The native fixture checks all eight combinations, both loader
+branches, music retries, panel delay and shrinking height. A falling
+panel submits its final image even on the frame it marks itself for
+removal.

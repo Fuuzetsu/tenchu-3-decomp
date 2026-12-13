@@ -2077,3 +2077,10 @@ One function adds 7,919 verified code and table bytes. Native
 scheduler and sanitizer checks pass, as does the Xbox disc suite.
 The survey has 4,127 reviewed functions, 57 generated matches
 and 1,832 unclassified entries.
+
+## Multiplayer menu setup and panel animation
+
+Seven functions add 1,312 code and table bytes. The build also
+verifies 6,428 more data bytes and 24 BSS bytes. Native tests pass
+under both sanitizers. The survey has 4,134 reviewed functions,
+57 generated matches and 1,825 unclassified entries.

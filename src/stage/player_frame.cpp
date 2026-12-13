@@ -12,7 +12,6 @@
 #include "screen.h"
 #include "stage_control.h"
 
-int suppressMenuRepeat();
 
 #define READ_PLAYER_PAD()                                                                         \
     actor->buttons = remapButtons(stickButtons[actor->playerIndex], actor->playerIndex);             \

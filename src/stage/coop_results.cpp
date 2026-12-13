@@ -99,7 +99,7 @@ void showCoopResults(void *data)
         setLocalPlayers(2);
         setupLoadout(1, 1);
         giveStartingItems(1);
-        state->update = selectCoopCharacters;
+        state->update = selectMultiplayerCharacters;
         break;
     }
 }

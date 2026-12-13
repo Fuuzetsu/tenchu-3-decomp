@@ -1,3 +1,4 @@
+#include "multiplayer_menu.h"
 #include "mission_preview.h"
 #include "audio.h"
 #include "character.h"
@@ -16,7 +17,6 @@ DATA_SECTION int returningToLobby = 0;
 
 void prepareMissionMenu();
 void openItemSelection(unsigned *choice);
-void openCoopSelection(unsigned *choice);
 void openCharacterSelection(unsigned *choice, int mode);
 void openMissionSelection(unsigned *choice);
 
@@ -90,7 +90,7 @@ void selectMissionItems(void *data)
     }
 }
 
-void selectCoopCharacters(void *data)
+void selectMultiplayerCharacters(void *data)
 {
     Mission *process = (Mission *)data;
     unsigned short layout;
@@ -101,7 +101,7 @@ void selectCoopCharacters(void *data)
         if (!loadLoopingMusic(10))
             break;
         process->menuChoice = process->nextMode != 3;
-        openCoopSelection(&process->menuChoice);
+        openMultiplayerMenu(&process->menuChoice);
         ++process->phase;
         break;
     case 1:

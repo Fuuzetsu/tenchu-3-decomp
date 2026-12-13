@@ -16,7 +16,6 @@ extern "C" int sprintf(char *out, const char *format, ...);
 DATA_SECTION int displayScore = 0;
 DATA_SECTION signed char autoRevive[2] = {};
 extern unsigned localMenuButtons, localPressedButtons;
-int suppressMenuRepeat();
 void addStealthGauge(short amount, short player);
 
 int updateInput()
