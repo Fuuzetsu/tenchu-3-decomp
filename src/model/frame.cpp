@@ -5,6 +5,7 @@
 #include "model.h"
 #include "model_frame.h"
 #include "model_render.h"
+#include "recorded_frame.h"
 #include "screen.h"
 #include "screen_capture.h"
 #include "sky_render.h"
@@ -13,7 +14,6 @@ extern "C" int sprintf(char *dest, const char *format, ...);
 extern void *graphicsDevice;
 void flushModelPass();
 void drawRemoteEffects();
-void updateHostFrame();
 
 DATA_SECTION char debugText[256] = {};
 DATA_SECTION unsigned short modelDrawFlags = 0;
@@ -376,7 +376,7 @@ void drawModelFrame()
     }
     remoteEffectCount = 0;
     resetEffectQueue();
-    updateHostFrame();
+    packRecordedFrame();
 }
 
 void setModelViewport(int view)

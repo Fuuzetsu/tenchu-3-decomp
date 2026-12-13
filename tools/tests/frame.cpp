@@ -36,7 +36,7 @@ void Model::drawJointAxes() { assert(false); }
 void applyBufferScale() {}
 void flushModelPass() {}
 void drawStageCloth() { calls += 'C'; }
-void updateHostFrame() { calls += 'H'; }
+void packRecordedFrame() { calls += 'H'; }
 void drawRemoteEffects() { assert(!sessionHost && remoteEffectCount == 32); calls += 'R'; }
 
 static void verifyView(int index)
@@ -106,7 +106,7 @@ void Model::drawMesh() { recordModel('A'); }
 void Model::drawShadowVolume() { ++shadows; }
 void Model::drawCamouflaged() { recordModel('I'); }
 void LegacyModel::draw() { recordModel('L'); }
-void recordLegacyModel(ModelLighting *) {}
+void recordLegacyItem(ModelLighting *) {}
 void Model::updateAttachments() { assert(false); }
 void sampleClothWind(const Vec4 *, Vec4 *) { assert(false); }
 int applyModelChannel(ModelChannel *, ModelLighting *) { assert(false); return 0; }

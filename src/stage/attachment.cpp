@@ -14,7 +14,7 @@ ActorAttachment *createAttachment(int id, int mode, ModelLighting *model, Actor 
     if (SHORT_ATTACHMENT)
         bytes = sizeof(ActorAttachment);
     else
-        bytes = sizeof(ModelAttachment);
+        bytes = sizeof(EquipmentAttachment);
     current = (ActorAttachment *)createTask(updateModelAttachment, 0x2454, bytes, "Weapon");
     current->frame = 0;
     current->phase = 0;
@@ -29,8 +29,8 @@ ActorAttachment *createAttachment(int id, int mode, ModelLighting *model, Actor 
     zeroVector(&current->lighting.rotation);
     enemyShutdown = 0;
     if (!SHORT_ATTACHMENT) {
-        memset(((ModelAttachment *)current)->work, 0, sizeof(((ModelAttachment *)current)->work));
-        ((ModelAttachment *)current)->area = 0;
+        memset(((EquipmentAttachment *)current)->work, 0, sizeof(((EquipmentAttachment *)current)->work));
+        ((EquipmentAttachment *)current)->area = 0;
     }
     switch (id) {
     case 24:
@@ -156,7 +156,7 @@ ActorAttachment *replaceAttachment(int id, int mode, ActorAttachment *current)
     return current;
 }
 
-void retireAttachmentPair(ActorAttachment *current)
+void freeAttachment(ActorAttachment *current)
 {
     if (current->children[1]) {
         RETIRE_CHILD();

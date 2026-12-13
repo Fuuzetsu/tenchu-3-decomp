@@ -72,14 +72,14 @@ int drawModel(ModelLighting *, int mode)
 }
 
 void updateAttackSegment(ActorAttachment *) { ++calls.normal; }
-void updateTwinSegment(ModelAttachment *) { ++calls.twin; }
-void createTuba(ModelAttachment *) { ++calls.tuba; }
-void updateAttachmentBlood(ModelAttachment *) { ++calls.bloodSteps; }
-void drawAttachmentBlood(ModelAttachment *) { ++calls.bloodDraws; }
-void updateShortTrail(ModelAttachment *) { ++calls.shortSteps; }
-void drawShortTrail(ModelAttachment *) { ++calls.shortDraws; }
-void updateAttachmentTrail(ModelAttachment *) { ++calls.longSteps; }
-void drawAttachmentTrail(ModelAttachment *) { ++calls.longDraws; }
+void updateTwinSegment(EquipmentAttachment *) { ++calls.twin; }
+void createTuba(EquipmentAttachment *) { ++calls.tuba; }
+void updateAttachmentBlood(EquipmentAttachment *) { ++calls.bloodSteps; }
+void drawAttachmentBlood(EquipmentAttachment *) { ++calls.bloodDraws; }
+void updateShortTrail(EquipmentAttachment *) { ++calls.shortSteps; }
+void drawShortTrail(EquipmentAttachment *) { ++calls.shortDraws; }
+void updateAttachmentTrail(EquipmentAttachment *) { ++calls.longSteps; }
+void drawAttachmentTrail(EquipmentAttachment *) { ++calls.longDraws; }
 
 Task *createGEffect(int count, Vec4 *point, Vec4 *light, Vec4 *color)
 {
@@ -132,7 +132,7 @@ static void pairs()
         runTasks(0);
         assert(child->lighting.rotation.y == 3.1415927f);
         assert(item->phase == 1 && child->phase == 1 && calls.opened == 2);
-        retireAttachmentPair(item);
+        freeAttachment(item);
         runTasks(0);
         assert(!calls.releases && !child->alternate && item->phase == 1);
         runTasks(0);
@@ -221,8 +221,8 @@ static void emptyHands()
 
 static void trails()
 {
-    ModelAttachment *item = (ModelAttachment *)start(8);
-    assert(item->size == sizeof(ModelAttachment) && !item->area);
+    EquipmentAttachment *item = (EquipmentAttachment *)start(8);
+    assert(item->size == sizeof(EquipmentAttachment) && !item->area);
     actor.lighting.renderFlags = 0x8e00000;
     demoFlags = 1;
     runTasks(0);
@@ -268,7 +268,7 @@ static void trails()
     runTasks(0);
     runTasks(0);
     assert(calls.releases == 1 && taskCount == 2);
-    item = (ModelAttachment *)start(4);
+    item = (EquipmentAttachment *)start(4);
     actor.lighting.renderFlags = 0x200000;
     runTasks(0);
     runTasks(1);

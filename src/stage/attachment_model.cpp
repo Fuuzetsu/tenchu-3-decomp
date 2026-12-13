@@ -24,7 +24,7 @@ void updateRemoteAttachment(void *data)
 
 void redrawModelAttachment(void *data)
 {
-    ModelAttachment *current = (ModelAttachment *)data;
+    EquipmentAttachment *current = (EquipmentAttachment *)data;
     int active = 0;
     WeaponPreset *profile;
     if (!areaIsActive(&current->owner->position, &current->area))

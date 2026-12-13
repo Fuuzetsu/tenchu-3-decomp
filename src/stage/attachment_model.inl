@@ -5,9 +5,9 @@
         int visible;
         Vec4 rotation;
         int i, active;
-        ModelAttachment *item;
+        EquipmentAttachment *item;
     } s;
-    s.item = (ModelAttachment *)data;
+    s.item = (EquipmentAttachment *)data;
     s.active = 0;
     s.visible = 0;
     if (demoFlags & 1)

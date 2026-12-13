@@ -2,7 +2,7 @@
 
 #include "stage.h"
 
-struct ModelAttachment : ActorAttachment {
+struct EquipmentAttachment : ActorAttachment {
     float intensity;
     Vec4 trail[8][2];
     unsigned char unknown398[0x104];
@@ -19,16 +19,15 @@ void updateEmptyAttachment(void *data);
 void updateRemoteAttachment(void *data);
 void updateRemotePair(void *data);
 void updateRemoteEmpty(void *data);
-void retireAttachmentPair(ActorAttachment *current);
 void redrawPairedAttachment(void *data);
 void updateAttackSegment(ActorAttachment *item);
-void updateTwinSegment(ModelAttachment *item);
+void updateTwinSegment(EquipmentAttachment *item);
 extern Vec4 contactLight, trailContactColor, bodyContactColor;
 
-void updateAttachmentTrail(ModelAttachment *item);
-void drawAttachmentTrail(ModelAttachment *item);
-void updateShortTrail(ModelAttachment *item);
-void drawShortTrail(ModelAttachment *item);
-void updateAttachmentBlood(ModelAttachment *item);
-void drawAttachmentBlood(ModelAttachment *item);
-void createTuba(ModelAttachment *item);
+void updateAttachmentTrail(EquipmentAttachment *item);
+void drawAttachmentTrail(EquipmentAttachment *item);
+void updateShortTrail(EquipmentAttachment *item);
+void drawShortTrail(EquipmentAttachment *item);
+void updateAttachmentBlood(EquipmentAttachment *item);
+void drawAttachmentBlood(EquipmentAttachment *item);
+void createTuba(EquipmentAttachment *item);

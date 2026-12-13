@@ -3,6 +3,7 @@
 #include "model_frame.h"
 #include "model_motion.h"
 #include "model_render.h"
+#include "recorded_frame.h"
 #include "render.h"
 #include "screen.h"
 #include "skill_demo.h"
@@ -124,7 +125,6 @@ void drawActorMesh(ModelLighting *model, int mode, int option)
 }
 
 void drawLegacyMesh(ModelLighting *model, int mode, void *base);
-void recordLegacyModel(ModelLighting *model);
 
 void renderLegacyModel(ModelLighting *model, int mode)
 {
@@ -211,7 +211,7 @@ void drawLegacyMesh(ModelLighting *model, int mode, void *base)
             shading.ambient.w = model->ambient.w / 127.0f;
             setLegacyLights(&shading);
             resource->draw();
-            recordLegacyModel(model);
+            recordLegacyItem(model);
         }
     }
 }
