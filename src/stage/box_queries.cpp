@@ -1,18 +1,12 @@
 #include "linkage.h"
 #include "stage.h"
+#include "stage0_regions.h"
 #include "stage_callbacks.h"
 #include "stage_resources.h"
 
 // Areas 15 and above can specify a centre line. Values 2 and 3
 // centre Z, while 4 and 5 centre X. A return of 1 also covers
 // positions outside the box after computing the centre line.
-
-DATA_SECTION StageBox stage0Boxes[] = {
-    {3090, 3320, -1450, -1600, -6870, -6910},
-    {2450, 2635, -1350, -1500, -4600, -4660},
-    {9710, 9750, -860, -1000, -2600, -2879},
-    {8300, 8900, -450, -1100, -4050, -4100}
-};
 
 int queryStage0Box(Vec4 *position)
 {
@@ -29,8 +23,8 @@ int queryStage0Box(Vec4 *position)
         return 0;
     if (missionFlags & 2)
         return 0;
-    centerOnBox(&stage0Boxes[currentArea - 15], position, alignment);
-    return testPlayerBox(&stage0Boxes[currentArea - 15], alignment);
+    centerOnBox(&stage0Regions.map.boxes[currentArea - 15], position, alignment);
+    return testPlayerBox(&stage0Regions.map.boxes[currentArea - 15], alignment);
 }
 
 DATA_SECTION StageBox stage1Boxes[] = {

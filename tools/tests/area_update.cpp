@@ -12,6 +12,7 @@
 #include "resource.h"
 #include "results.h"
 #include "stage_maps.h"
+#include "stage0_regions.h"
 #include "stage_rain.h"
 #include "save.h"
 #include "screen.h"
@@ -360,7 +361,7 @@ static int transition, requested;
 void checkAreaTransition(signed char area) { transition = area; }
 void requestArea(signed char area) { requested = area; }
 
-extern StageBox stage0Boxes[], stage1Boxes[], stage2Boxes[], stage3Boxes[];
+extern StageBox stage1Boxes[], stage2Boxes[], stage3Boxes[];
 extern StageBox stage4Boxes[], stage6Boxes[], stage17Boxes[], stage29Boxes[];
 
 struct BoxTable {
@@ -374,7 +375,7 @@ struct BoxTable {
 static void boxQueries()
 {
     const BoxTable tables[] = {
-        {0, queryStage0Box, stage0Boxes, "4535", {14, 36, 37, 40, 41}},
+        {0, queryStage0Box, stage0Regions.map.boxes, "4535", {14, 36, 37, 40, 41}},
         {1, queryStage1Box, stage1Boxes, "54232542", {14, 26, 33, 34, 100, 101, 102, 104}},
         {2, queryStage2Box, stage2Boxes, "55", {3, 5, 14}},
         {3, queryStage3Box, stage3Boxes, "4554233242545433", {12, 14, 38, 39, 42, 43, 46, 47, 105, 111}},

@@ -1974,3 +1974,11 @@ callbacks between the sprite builder and the task scheduler match.
 The expanded ambient tests pass with both sanitizers. The survey
 counts 4,049 reviewed functions, 57 generated matches and 1,910
 unclassified entries.
+
+## Scene smoke and storm wind
+
+The 14 new matches cover 5,118 code bytes, including the storm
+entry and the complete smoke renderer. The effects and area
+fixtures pass with address and undefined-behavior sanitizers.
+The survey has 4,063 reviewed functions, 57 generated matches
+and 1,896 unclassified entries.

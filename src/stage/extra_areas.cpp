@@ -16,9 +16,8 @@
 #include "stage_callbacks.h"
 #include "stage_control.h"
 #include "stage_resources.h"
+#include "stage0_regions.h"
 #include "stage_transition.h"
-
-DATA_SECTION RaisedArea towerView = {12004, 12600, -426, -6430, -7212};
 
 int inTowerView()
 {
@@ -27,7 +26,7 @@ int inTowerView()
     case 54:
     case 69:
         cameraZone = 4;
-        box = &towerView;
+        box = &stage0Regions.map.views[4];
         break;
     default:
         return 0;

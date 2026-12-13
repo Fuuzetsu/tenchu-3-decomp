@@ -6889,3 +6889,25 @@ The stage 17 trigger chooses between two sounds within 250 units
 when alert is at most one. The ambient fixture drives all three
 sequences, including listener handoff, the fade, task retirement
 and the alert rejection path.
+
+## Scene smoke and storm wind
+
+The uppercase WIND task used by the player storm and Rikimaru's
+Game Over scene is separate from the lower-case wind used by stage
+effects. It gradually steers a velocity toward a new random target.
+Only storm mode selects a region. Its seven indices read five-float
+records from 0x4b5fc0. The fifth is also the tower camera region.
+The last two overlap padding and the first two stage boxes. A union
+keeps the views together and checks every byte, including the gap.
+
+SMOKE wraps 32 particles around the anchor and tests all four
+billboard corners. It uses the depth of the fourth corner for the
+queued quad. The alternate pass submits just 24 particles without
+stepping them. The scene uses a folded callback that always allows
+drawing. The region callback uses a fixed vertical interval from
+-700 to -200 despite the separate height pair copied into the task.
+
+The effects fixture checks all seven indices and an excluded edge,
+target changes, wrapping, expiry, single-corner visibility, both
+draw counts and shutdown through the scheduler. The area tests
+exercise the same boxes through the collision view.
