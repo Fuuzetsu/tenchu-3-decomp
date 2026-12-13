@@ -1253,3 +1253,11 @@ checks 1,100,329 code/table bytes, 244,915 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Six routines
 remain in the item range, covering the contact bodies for Karyu,
 Kekkai and a ranged effect.
+
+## Karyu, Kekkai and ranged effect contacts
+
+2,610 reviewed functions and 51 generated entries match. The build
+checks 1,103,424 code/table bytes, 244,915 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. All 241 surveyed
+entries from 00273250 to 0028d080 are reviewed. Continue with the
+Kekkai task and its three render passes.

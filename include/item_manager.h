@@ -24,6 +24,15 @@ struct WorldItem : CollisionBody {
     union {
         ModelLighting lighting;
         struct {
+            struct Karyu *ring;
+            union { short arm, remaining; };
+            short elapsed;
+        } areaEffect;
+        struct {
+            Vec4 step, direction;
+            float distance;
+        } shot;
+        struct {
             int index, ready;
             struct StagePickupList *fixed;
             struct StageBundleList *bundles;

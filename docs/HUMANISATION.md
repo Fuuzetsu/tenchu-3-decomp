@@ -4266,3 +4266,25 @@ through 27 use split-screen choice lookup in this test. It verifies
 the selected lists, positions, quantity, suppressed spawns, all 60
 setup codes, child blades, funds, loadout order and equipment lifetime.
 The normal and sanitized runs pass.
+
+## Karyu, Kekkai and ranged effect contacts
+
+These contacts occupy item slots and use the space normally reserved
+for model state. Karyu rotates one collision body through the eight
+points of the expanding ring. At radius 200 the original damage is
+still in force. Beyond 200 it halves, and beyond 350 the contact
+receives a new serial immediately and then every 20 updates.
+
+The Kekkai contact lasts 20 seconds at either rate. It requests a
+shape every fourth update, unregisters after the timer turns negative
+and keeps the slot through the delayed release. The visual task is
+requested even when the item allocation fails.
+
+The separate ranged effect uses code 54 and a local collision flag
+word. The original passes that word without initialization. The host
+motion substitute checks the movement and supplies the contact result
+without reading it. A collision schedules retirement on the next
+update. The fixture checks both timing rates, camera override, the
+transition after 1,000 units of travel, the recorded noise call and
+the effect, sound and body registration boundaries. Karyu and Kekkai
+are simulated at the effect boundary to test exact threshold values.

@@ -8,7 +8,7 @@ static CollisionBody *contacts[3];
 int moveWorldItem(WorldItem *item, const Vec4 *step, Vec4 *out, Vec4 *normal,
                   float offset, short *flags)
 {
-    assert(flags == &item->lowFlags && (offset == 10 || offset == 0 || offset == 100));
+    assert((item->category == ItemCodeBase + 54 || flags == &item->lowFlags) && (offset == 10 || offset == 0 || offset == 100));
     ++motions;
     motionStart = item->position;
     motionRadius = item->radius;
@@ -334,6 +334,7 @@ static void checkPinwheelTriggering()
 #include "item_hook.cpp"
 #include "item_grapple.cpp"
 #include "stage_pickups.cpp"
+#include "item_effect_contacts.cpp"
 
 static void checkBehavior()
 {
@@ -367,6 +368,7 @@ static void checkBehavior()
     checkGrappleMotion();
     checkAimMarker();
     checkStagePickups();
+    checkItemEffectContacts();
     assert(!actorBodyCount);
     finish();
 }

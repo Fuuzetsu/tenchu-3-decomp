@@ -43,3 +43,4 @@ Task *createRock(Vec4 *position);
 Task *createArmSpark(ModelLighting *source, ModelLighting *target);
 Task *createEnchant(Vec4 *position);
 Task *endEnchant(Vec4 *position);
+void createKekkai(Vec4 *position, short duration);

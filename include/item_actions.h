@@ -184,3 +184,10 @@ SpreadGroup *createSpreadGroup(Actor *owner, int code);
 void updateSpreadGroup(void *data);
 void drawSpreadShot(void *data);
 void redrawSpreadShot(void *data);
+
+WorldItem *createKaryuContact(Actor *actor);
+void updateKaryuContact(void *data);
+WorldItem *createKekkaiContact(Actor *actor);
+void updateKekkaiContact(void *data);
+WorldItem *createRangedShot(Actor *actor, const Vec4 *position);
+void updateRangedShot(void *data);

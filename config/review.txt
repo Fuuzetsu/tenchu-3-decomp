@@ -785,6 +785,7 @@
 00288c70 00288c70 reviewed Enemy placement and patrol commands
 00288d10 00289f70 reviewed Stage pickups, bundle layouts and equipment
 0028a0e0 0028a0e0 reviewed Item placement, collection and contact rules
+0028a130 0028a870 reviewed Karyu, Kekkai and ranged effect contacts
 0028ad80 0028b3c0 reviewed Item definitions, spawn modes and pinwheel attachments
 0028b4e0 0028bf50 reviewed Eight-part spread shot
 0028bf70 0028c010 reviewed Bait, dog whistle and caltrop groups
