@@ -5197,3 +5197,26 @@ normal expiry, both offsets, timing modes and split-screen redraw. It
 checks particle life, size, atlas coordinates and the distinct colors
 and blend modes. The action fixture checks all three initial animations,
 voice, delay, visibility and recovery.
+
+## Traps, barriers and timed damage
+
+Action 89 attaches the hit to joint 24, matching the closed trap model.
+The six-second counter loses one tick for a player at rest, five on a
+button press, or two for an enemy. The voice interval counts frames
+independently. Action 68 can repeat on late contact with damage bit 5
+or category 10059. Action 92 waits for the signed counter at offset
+0xc4 of the contact to become negative. This agrees with the Kekkai
+timer layout. The active Kekkai dispatch uses 68, and a direct caller
+of 92 has yet to be identified.
+
+The effect selector picks action 91 for effect bit 1 and 69 otherwise.
+Both apply five points. Only 91 supplies the stored effect source.
+On the airborne path of 69, the retail function reads its animation
+blend from the local at frame offset -8. The only assignment is on the
+ground path. The source preserves this uninitialized read and the host
+fixture avoids that path.
+
+Tests cover all three trap escape rates, both timing modes, the 80%
+repeat threshold, barrier expiry and launch, the drag exception to
+the effect mask, both delay intervals, health indicators, recovery
+and fatal transitions.

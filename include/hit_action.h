@@ -32,3 +32,10 @@ void landFromSpin(Actor *actor);
 void launchHitAction(Actor *actor);
 void spinningHitAction(Actor *actor);
 void droppedHitAction(Actor *actor);
+
+void timedBarrierHitAction(Actor *actor);
+void barrierHitAction(Actor *actor);
+void trappedAction(Actor *actor);
+
+void timedDamageAction(Actor *actor);
+void sourcedDamageAction(Actor *actor);

@@ -33,6 +33,11 @@ int damageActor(Actor *target, float amount, CollisionBody *source)
 }
 int damageActor(Actor *target, float amount, CollisionBody *source, unsigned flags)
 {
+    if (flags == 48) {
+        assert(amount == 5 && source == (target->action == 91 ? target->effectSource : nullptr));
+        target->health -= amount;
+        return target->health < 1;
+    }
     assert(!flags);
     return damageActor(target, amount, source);
 }

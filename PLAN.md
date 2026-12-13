@@ -1479,3 +1479,8 @@ The totals are 3,002 reviewed and 51 generated functions.
 
 Nine functions match for action 83, its controller and both particle
 layers. The totals are 3,011 reviewed and 51 generated functions.
+
+## Traps, barriers and timed damage
+
+Six functions match for the effect selector and actions 68, 69, 89,
+91 and 92. The totals are 3,017 reviewed and 51 generated functions.

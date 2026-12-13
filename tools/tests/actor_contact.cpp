@@ -338,6 +338,7 @@ static void drag()
 #include "hit_launch.cpp"
 #include "knockback.cpp"
 #include "wall_impact.cpp"
+#include "status_hits.cpp"
 
 int main()
 {
@@ -355,4 +356,5 @@ int main()
     hitLaunch();
     knockback();
     hookAndWallImpact();
+    statusHits();
 }

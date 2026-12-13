@@ -229,7 +229,7 @@ struct Actor : CollisionBody {
     short guardTime, guardFrame;
     float stickCameraHeading;
     unsigned char unknown4b8[4];
-    union { short enemyDelay, grabTimer, pullFrames, alignTime, fallDelay, slideTime, scrollDelay; };
+    union { short enemyDelay, grabTimer, pullFrames, alignTime, fallDelay, slideTime, scrollDelay, trapTime, repeatHit; };
     short eventIndex;
     union { ActorFrameEvent *events; struct ProjectileAction *projectile; };
     unsigned short actorIndex;
