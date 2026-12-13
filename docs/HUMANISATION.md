@@ -3192,3 +3192,25 @@ queues. It checks all 66 packets per view by count, samples the
 vertex colors and texture coordinates, exhausts the manager and
 reuses an expired slot. The companion charm call is observed at its
 boundary.
+
+## Falling paper charm and surface alignment
+
+HudaE samples a random velocity, facing and turn rate for a paper
+charm six units wide and eighteen units long. Its thirty-tick timer
+starts counting down only after landing. The landing tick places the
+center three units above the floor and then still adds the velocity.
+The smoke bank has sixteen dark and sixteen additive particles.
+Particle lifetimes vary independently. A spent slot can restart
+only while more than twenty ticks remain.
+
+The floor helper first traces to Y zero and returns the intersection
+height and optional stored face normal. On a miss it reads the
+height map and always requests a triangle, even when no normal is
+requested. The corner transform clears the center W in place before
+rotating the offset and adding the center back.
+
+The joint flame test now creates the real charm with KWarp. It uses
+synthetic collision hits and a flat fallback triangle, checks the
+two normal paths, the final movement on contact, the resulting
+split-screen packets and all four smoke palettes. The real task
+scheduler drives the fade and cleanup.

@@ -955,3 +955,10 @@ task constructors and the effect records they write on the host.
 checks 718,022 code/table bytes, 222,609 data bytes, 23,383,305 BSS bytes
 and 632 bytes of exception code and metadata. Follow the paper charm
 task launched with KWarp and its terrain alignment helpers.
+
+## Falling paper charm and surface alignment
+
+1,947 reviewed game functions and 51 generated entries match. The build
+checks 724,127 code/table bytes, 222,635 data bytes, 23,383,305 BSS bytes
+and 632 bytes of exception code and metadata. Follow the charge, dash
+and paired skill effects in the recorded effect dispatch.

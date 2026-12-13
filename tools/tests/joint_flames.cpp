@@ -1,4 +1,7 @@
 #include "effect_render.h"
+#include "effect_surface.h"
+#include "ofuda.h"
+#include "terrain.h"
 #include "joint_flames.h"
 #include "model_draw.h"
 #include "model_motion.h"
@@ -6,12 +9,31 @@
 #include "screen.h"
 #include <cassert>
 
-static int paper;
-Task *createOfudaEnd(Vec4 *p, short mode)
+ApiVector3 ApiVector3::operator-(const ApiVector3 &v) const { return {x-v.x, y-v.y, z-v.z}; }
+ApiVector3 *apiCross3(ApiVector3 *out, const ApiVector3 *a, const ApiVector3 *b)
 {
-    assert(p->x == 9 && p->z == 200 && !mode);
-    ++paper;
-    return nullptr;
+    *out = {a->y*b->z - a->z*b->y, a->z*b->x - a->x*b->z, a->x*b->y - a->y*b->x};
+    return out;
+}
+
+int traceStageLine(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask, unsigned flags)
+{
+    assert(body->radius == 1 && mask == 0x20000 && !flags);
+    assert(!delta->x && !delta->z && delta->y == -body->position.y && delta->w == 1);
+    if (body->position.y == 1)
+        return 0;
+    hit->point.y = 13;
+    hit->face.storedNormal = {0, -1, 0, 1};
+    return 1;
+}
+
+int terrainTriangle(const Vec4 *position, Vec4 *a, Vec4 *b, Vec4 *c)
+{
+    assert(position->y == 1);
+    *a = {0, 100, 0, 1};
+    *b = {0, 100, 5, 1};
+    *c = {5, 100, 0, 1};
+    return 1;
 }
 
 static void step(int alternate = 0)
@@ -86,22 +108,56 @@ void checkJointFlames()
     model->modelId = 56;
     model->submittedFrame = renderFrame - 1;
     auto warp = static_cast<JointFlames *>(createKWarp(model));
-    assert(paper == 1 && warp->jointCount == 1 && warp->life == 20);
+    auto paper = static_cast<FallingOfuda *>(taskHead->next);
+    assert(paper->update == updateOfudaEnd && paper->position.x == 9 && paper->position.z == 200);
+    assert(!paper->mode && warp->jointCount == 1 && warp->life == 20);
     assert(shortEffectCount == 1 && shortEffects[0].type == 89 && shortEffects[0].option == 1);
+    Vec4 normal;
+    assert(effectFloor(&paper->position, &normal) == 13 && normal.y == -1 && !normal.w);
+    Vec4 test = {0, 1, 0, 1};
+    assert(effectFloor(&test, &normal) == 100 && normal.y == 1 && !normal.w);
     step();
+    assert(paper->phase == 1 && paper->alpha == 120 && effectCount[0] == 1);
+    assert(paper->corners[0].x == 6 && paper->corners[3].z == 209);
     step();
-    assert(!effectCount[0] && dynamicLightCount == 1 && lights[48].color.z == 1.5f);
+    assert(paper->phase == 2 && paper->life == 30);
+    assert(paper->position.y > 12 && paper->position.y < 12.02f);
+    assert(effectCount[0] == 1 && dynamicLightCount == 1 && lights[48].color.z == 1.5f);
     model->submittedFrame = renderFrame;
     warp->alpha[0][0] = 3;
     warp->life = 12;
     step();
-    assert(effectCount[0] == 6 && effectCount[1] == 6);
-    auto p = EFFECT_WORDS(1);
+    assert(effectCount[0] == 39 && effectCount[1] == 39);
+    assert(paper->alpha == 116 && paper->smoke.life[0] == 15);
+    auto p = EFFECT_WORDS(1) + EFFECT_OFFSETS(1)[33];
     assert(!p[25].bits && p[27].scalar == 160.5f/256 && p[37].bits == 0x03101060);
     assert(warp->alpha[0][0] == 3);
     model->renderFlags = 0x400;
     step();
     assert(!(warp->taskFlags & TaskActive));
+    assert(paper->life == 28 && paper->smoke.alpha[0] == 8);
+    const unsigned colors[] = {0x101040, 0x401010, 0x104010, 0x965aeb};
+    for (int mode = 0; mode < 4; ++mode) {
+        paper->mode = mode;
+        step(1);
+        for (int view = 0; view < 2; ++view) {
+            assert(effectCount[view] == 33);
+            auto q = EFFECT_WORDS(view);
+            assert(q[3].bits == 2 && q[25].bits == 0x70808080);
+            for (int i = 0; i < 32; ++i) {
+                auto smoke = q + EFFECT_OFFSETS(view)[i+1];
+                assert(smoke[25].bits == (0x08000000 | (i < 16 ? 0 : colors[mode])));
+                assert(smoke[1].bits == (i < 16 ? EFFECT_ADDRESS(drawTextureQuad<InverseSourceAlpha>)
+                                                 : EFFECT_ADDRESS(drawTextureQuad<BlendOne>)));
+            }
+        }
+    }
+    for (int i = 0; i < 28; ++i)
+        step();
+    assert(!paper->life && !paper->alpha && effectCount[0] == 1);
+    step();
+    step();
+    assert(taskCount == 2);
     stop();
     playerActors[1] = previous;
     gameFlags = 0;

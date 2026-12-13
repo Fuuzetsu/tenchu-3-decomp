@@ -221,6 +221,7 @@
 000c2ec0 000c2ec0 reviewed 2D drawing
 000c2f20 000c3530 reviewed Sky domes and landscape selection
 000c3550 000c4700 reviewed Sky and landscape drawing
+000c4df0 000c4f40 reviewed Falling paper charm and surface alignment
 000c50f0 000c50f0 reviewed Breakable objects, debris and bamboo
 000c5320 000c5320 reviewed Effect drawing and screen capture
 000c5560 000c5560 reviewed Breath, water regions and foot splashes
@@ -245,7 +246,9 @@
 0010f6c0 0010fb80 reviewed Ground dust, sparks and recorded effects
 001185b0 00118a70 reviewed Ground dust, sparks and recorded effects
 00143ae0 00143ae0 reviewed Actor animation blending and shared motion
+00159290 00159290 reviewed Falling paper charm and surface alignment
 00159390 00159390 reviewed Vectors, angles and random numbers
+001593e0 0015a160 reviewed Falling paper charm and surface alignment
 0015a7f0 0015b0b0 reviewed Burning manager and joint flames
 00168b60 00168bc0 reviewed Starting an enemy task
 0016e820 0016e820 reviewed Mission effect startup, fixed flames and moon rendering

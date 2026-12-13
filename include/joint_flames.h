@@ -27,4 +27,3 @@ void drawBurning(void *task);
 void drawKWarp(void *task);
 void renderBurning(JointFlames *fire, int screen);
 void renderKWarp(JointFlames *fire, int screen);
-Task *createOfudaEnd(Vec4 *position, short mode);

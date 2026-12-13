@@ -1,5 +1,6 @@
 #include "joint_flames.h"
 #include "linkage.h"
+#include "ofuda.h"
 #include "send_effect.h"
 
 DATA_SECTION BurningManager *burningManager = 0;
