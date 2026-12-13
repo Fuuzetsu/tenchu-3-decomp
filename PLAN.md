@@ -849,3 +849,11 @@ area callbacks and the thunder effect used by the storm scene.
 checks 605,357 code/table bytes, 215,309 data bytes, 23,266,692 BSS bytes
 and 632 bytes of exception code and metadata. Trace stage 3 area
 changes and the scene tasks behind the weather effects.
+
+## Stage 3 areas, view regions and binding changes
+
+1,746 reviewed game functions and 51 generated entries match. The build
+checks 608,763 code/table bytes, 215,857 data bytes, 23,266,692 BSS bytes
+and 632 bytes of exception code and metadata. All mission area update
+callbacks now match. Trace the storm mesh switch through the thunder
+task and its render packets.

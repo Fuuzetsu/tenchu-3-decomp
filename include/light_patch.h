@@ -2,6 +2,12 @@
 
 #include "stage.h"
 
+struct RaisedArea {
+    float minX, maxX, minY, maxZ, minZ;
+};
+
+extern RaisedArea stage3RaisedAreas[3];
+
 // Corners are stored in triangle strip order.
 struct LightPatch {
     int minY, maxY;

@@ -418,18 +418,22 @@
 0021e640 0021e640 reviewed Lighting geometry
 0021eb00 0021eb00 reviewed Sliding doors and keys
 0021eb70 0021eb70 reviewed Stage areas and item actions
+0021ebc0 0021ebc0 reviewed Stage 3 areas, view regions and binding changes
 0021f0e0 0021f0e0 reviewed Mission loaders, fall zones and event gates
 0021f180 0021f180 reviewed Multi-step startup and animated scenery
 0021f300 0021f300 reviewed Sliding doors and keys
+0021f390 0021f390 reviewed Stage 3 areas, view regions and binding changes
 0021f5e0 0021f5e0 reviewed Stage map loading and selection
 0021f620 0021f620 reviewed Stage areas and item actions
 0021f6c0 0021f6c0 reviewed Breakable objects, debris and bamboo
+0021f710 0021f710 reviewed Stage 3 areas, view regions and binding changes
 0021fab0 0021fc60 reviewed Mission events, scene files and captions
 0021fce0 0021fce0 reviewed Mission alignment boxes and garden areas
 0021ff00 0021ff70 reviewed Multi-step startup and animated scenery
 00220130 00220130 reviewed Mission effect startup, fixed flames and moon rendering
 002203f0 002203f0 reviewed Area geometry loading and transitions
 002206d0 002206d0 reviewed Multi-step startup and animated scenery
+00220720 00220720 reviewed Stage 3 areas, view regions and binding changes
 00220910 00220910 reviewed Lighting geometry
 00220bc0 00220c70 reviewed Mission effect startup, fixed flames and moon rendering
 00220f40 00220f40 reviewed Mission alignment boxes and garden areas
@@ -548,6 +552,7 @@
 00232860 00232e90 reviewed Sliding doors and keys
 00232ef0 00232ef0 reviewed Multi-step startup and animated scenery
 002330a0 002330b0 reviewed Model lighting queries
+002330c0 002330c0 reviewed Stage 3 areas, view regions and binding changes
 00233130 00233130 reviewed Continue prompt, player recovery and contact lists
 00233180 00233220 reviewed Stage areas and item actions
 00233290 00233290 reviewed Mission events, scene files and captions

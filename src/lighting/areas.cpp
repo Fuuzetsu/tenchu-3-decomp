@@ -1,9 +1,5 @@
 #include "light_patch.h"
 
-struct RaisedArea {
-    float minX, maxX, minY, maxZ, minZ;
-};
-
 RaisedArea stage3RaisedAreas[] = {
     {5300, 5799, -1400, -3600, -4299},
     {6000, 6499, -1400, -3600, -4299},

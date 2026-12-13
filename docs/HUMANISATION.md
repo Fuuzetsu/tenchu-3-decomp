@@ -2814,3 +2814,25 @@ check the alternate pointer and arrival vectors, and exercise both
 fixed lists and the tower group. They also test the extra draw slot
 on opening cuts and the separate layout 2 replacement. The loader
 and asynchronous read completions are supplied by the harness.
+
+## Stage 3 areas, view regions and binding changes
+
+The stage uses separate map pairs on either side of X = 10500.
+Two character-specific events remap area 82 to 51. The camera shares
+three raised regions with actor lighting. In room 24 the first region
+sets the height threshold for all three. Missing the horizontal bounds
+above that threshold leaves the previous camera zone intact.
+
+Ten exits switch between three replacement lists. On the first
+replacement tick the stage invalidates all eight area numbers and
+copies 256 bytes of bindings from each preceding slot in ascending
+order. That propagates slot zero through the entire run. The second
+phase uses the height-change flag to begin mesh replacement. Only
+arrivals 0, 1, 4 and 5 reset the camera. Arrival 1 also returns the
+player to action and animation zero.
+
+The host tests check all ten exits and the full contents of the
+affected and unaffected binding buffers. They also cover 28 rooms,
+the nine event masks, suspension, the height limits and the persistent
+zone after a horizontal miss. Action and animation requests are
+observed at their interfaces.

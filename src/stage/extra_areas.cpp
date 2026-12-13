@@ -4,6 +4,7 @@
 #include "continue.h"
 #include "environment.h"
 #include "fixed_flames.h"
+#include "light_patch.h"
 #include "linkage.h"
 #include "mission_event.h"
 #include "player_camera.h"
@@ -16,15 +17,11 @@
 #include "stage_resources.h"
 #include "stage_transition.h"
 
-struct ViewRegion {
-    float minX, maxX, minY, maxZ, minZ;
-};
-
-DATA_SECTION ViewRegion towerView = {12004, 12600, -426, -6430, -7212};
+DATA_SECTION RaisedArea towerView = {12004, 12600, -426, -6430, -7212};
 
 int inTowerView()
 {
-    ViewRegion *box;
+    RaisedArea *box;
     switch (currentArea) {
     case 54:
     case 69:

@@ -70,7 +70,8 @@ void selectSky(int index) { sky = index; }
 void startFade(int count, FadeMode value) { ++fades; frames = count; fade = value; }
 int fadeComplete() { return finished; }
 short actorPauses() { return 0; }
-short gameplaySuspended() { return 0; }
+static short suspended;
+short gameplaySuspended() { return suspended; }
 int carriedCount(int, Loadout *) { assert(false); return 0; }
 int waitForAreaLoads() { return 1; }
 int loadAreaGeometry()
@@ -1129,6 +1130,149 @@ static void firstStageExits()
     assert(draws == 1 && !mode[0] && loads == 2);
 }
 
+AreaSlot areaSlots[8];
+AreaBinding areaBindingBuffers[8][32];
+static int actions, animations;
+
+void setActorAction(Actor *actor, int action)
+{
+    assert(actor == &player && !action);
+    ++actions;
+}
+
+void playActorAnimation(Actor *actor, int animation, int blend)
+{
+    assert(actor == &player && !animation && !blend);
+    ++animations;
+}
+
+static void stage3Views()
+{
+    setup(3, 0);
+    const int meshes[] = {63, 2, 2, 2, 6, 6, 12, 4, 4, 14, 10, 10, 14, 6,
+                          6, 6, 14, 12, 8, 8, 55, 55, 59, 55, 63, 62, 62, 62};
+    const int passes[] = {0, 0x7000, 0x7000, 0x7001, 0, 0x7000};
+    for (int room = 0; room < 28; ++room) {
+        cells[2].area = room;
+        focus.y = room == 24 ? -1471 : 0;
+        tick(updateStage3Area);
+        assert(lightUpdates == 1 && lightGroups == stage3LightSets[room].count);
+        for (int k = 0; k < 6; ++k)
+            assert(mode[k] == (meshes[room] & (1 << k) ? passes[k] : -1));
+    }
+    cells[2].area = 16;
+    focus.y = -1100;
+    tick(updateStage3Area);
+    assert(mode[1] == -1);
+    cells[2].area = 24;
+    focus.y = -1470;
+    for (int i = 0; i < 3; ++i) {
+        player.position = {i ? 6000.0f : 5300.0f, -1400, i == 2 ? -5199.0f : -3600.0f, 1};
+        tick(updateStage3Area);
+        assert(cameraZone == i && stageView && mode[0] == -1);
+        player.position.x = 5800;
+        tick(updateStage3Area);
+        assert(cameraZone == i && stageView);
+        player.position.y -= 1;
+        tick(updateStage3Area);
+        assert(!cameraZone && !stageView);
+    }
+    for (int room : {21, 25}) {
+        cells[2].area = room;
+        player.position.y = room == 21 ? -1000 : -880;
+        tick(updateStage3Area);
+        assert(!stageView);
+        ++player.position.y;
+        tick(updateStage3Area);
+        assert(stageView);
+    }
+    focus.x = 10500;
+    cells[1].area = 82;
+    cells[3].area = 23;
+    for (int layout = 0; layout < 3; ++layout) {
+        stageLayout = layout;
+        for (int event = 0; event < 3; ++event) {
+            stageEventIndex = event;
+            tick(updateStage3Area);
+            assert(currentArea == ((layout < 2 && event == layout + 1) ? 51 : 82));
+            assert(transition == currentArea && requested == currentArea - 1);
+        }
+    }
+    suspended = 1;
+    tick(updateStage3Area);
+    assert(draws == 4 && !mode[0] && mode[1] == 0x7000 && mode[3] == 0x7001 && !mode[4]);
+    assert(activeAreaMask == 0x6300000);
+    suspended = 0;
+    const int eventMasks[3][4] = {{35, 14, 10, 10}, {9, 10, 14}, {2, 10}};
+    const int hidden[] = {1, 2, 0};
+    missionFlags = 1;
+    for (int layout = 0; layout < 3; ++layout) {
+        stageLayout = layout;
+        for (int event = 0; event < 4 - layout; ++event) {
+            stageEventIndex = event;
+            tick(updateStage3Area);
+            assert(!lightUpdates && activeAreaMask == (event == hidden[layout] ? 0 : 0x400));
+            for (int k = 0; k < 6; ++k)
+                assert(mode[k] == ((eventMasks[layout][event] & (1 << k)) ? (k == 3 ? 1 : passes[k]) : -1));
+        }
+    }
+}
+
+static void stage3Exits()
+{
+    const int area[] = {40, 41, 42, 43, 44, 45, 46, 47, 38, 39};
+    const int arrivalX[] = {16145, 17232, 17130, 15578, 8800, 10075, 9934, 8462, 5223, 4447};
+    const float facing[] = {3, 1.5f, 0, 0, 0, -1.5f, 0, 0, 0, 0};
+    for (int k = 0; k < 10; ++k) {
+        setup(3, k % 3);
+        actions = animations = 0;
+        for (int i = 0; i < 8; ++i) {
+            areaSlots[i].bindings = areaBindingBuffers[i];
+            for (int j = 0; j < 32; ++j)
+                areaSlots[i].bindings[j].value = i * 32 + j;
+        }
+        stageEventFlags = 3;
+        gameFlags = k % 2 ? Timing50Hz : 0;
+        player.rotation.y = facing[k];
+        cells[0].area = area[k];
+        if (k == 2 || k == 3 || k >= 8) {
+            tick(updateStage3Area);
+            assert(!fades);
+            player.stateFlags = 0x20000000;
+        } else if (k < 6) {
+            player.position.y = k == 0 ? -1101 : k == 1 ? -1051 : -501;
+            tick(updateStage3Area);
+            assert(!fades);
+            ++player.position.y;
+        }
+        tick(updateStage3Area);
+        assert(fades == 1 && frames == 30 && controlLocks && stageEventFlags == (3 | (16 << k)));
+        assert(areaChangeIndex == (k < 4 ? 0 : k < 9 ? 1 : 2));
+        cells[0].area = 0;
+        for (int i = 0; i < 30; ++i)
+            tick(updateStage3Area);
+        tick(updateStage3Area);
+        int n = k < 4 ? 4 : 3;
+        assert(!loads && !draws && (missionFlags & ReplaceStageHeights));
+        for (int i = 0; i < 8; ++i) {
+            assert(loadedAreas[i] == EmptyArea);
+            for (int j = 0; j < 32; ++j)
+                assert(areaSlots[i].bindings[j].value == (i < n ? j : i * 32 + j));
+        }
+        ready = true;
+        for (int i = 0; i < n; ++i)
+            tick(updateStage3Area);
+        assert(loads == n && !draws && stageEventFlags == 3 && missionFlags == 0x9000);
+        assert(fades == 2 && frames == (k % 2 ? 25 : 30) && fade == FromBlack);
+        assert((int)player.position.x == arrivalX[k] && player.position.w == 1);
+        assert(resets == (k < 2 || k == 4 || k == 5));
+        assert(actions == (k == 1) && animations == actions);
+        finished = true;
+        tick(updateStage3Area);
+        assert(!controlLocks && !missionFlags);
+    }
+}
+
 int main()
 {
     mission = &session;
@@ -1150,4 +1294,6 @@ int main()
     earlyTransitions();
     firstStageLights();
     firstStageExits();
+    stage3Views();
+    stage3Exits();
 }
