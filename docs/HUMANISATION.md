@@ -5840,3 +5840,26 @@ continue moving when low health suppresses drawing. Tests cover
 the first 640 random samples for ArmSp, the one-frame gap, the
 transition from twenty to forty draw packets per view, paused
 redraws, McArm's health check and termination with its model.
+
+## Ectoplasm and the Siki trail
+
+Ectop tracks a position by reference. Its orbit follows that
+position, while the mist drifts with the wind. A held fade signal
+sets life to 40 each tick before decrement. It holds at 39 until
+released. The glow expands as it fades and reaches zero alpha with
+20 ticks left. In split-screen both glow submissions go to the
+first view, with three fresh random components each. The other
+two layers draw 24 particles each in both views.
+
+SikiA anchors an eight-segment trail to a joint and copies its
+goal at creation. Each push accelerates the current segment
+once per point it moves. The extension stops at 50 steps and
+the points hold until retraction. The base continues to track the
+joint. Each segment supports six distortion sprites. Rendering
+samples the captured frame even after their timers reach zero,
+using fixed alpha in place of the individually updated values.
+
+Tests check the two view queues, wind, fade timing, the trail's
+first eight accelerations, its full extension and retraction,
+and capture coordinates in local and online layouts. Both copies
+of the solid strip use the first view, like the Ectop glow.

@@ -1653,3 +1653,8 @@ are 3,490 reviewed and 51 generated functions.
 
 Twenty-three functions match. The totals are 3,513 reviewed
 and 51 generated functions.
+
+## Ectoplasm and the Siki trail
+
+Twenty-two functions match. The totals are 3,535 reviewed
+and 51 generated functions.

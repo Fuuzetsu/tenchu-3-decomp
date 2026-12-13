@@ -392,6 +392,7 @@
 00174990 00176840 reviewed Gero spray, trails and ground marks
 00176d40 001774f0 reviewed Skull aura and capture detail
 00177d40 00177d40 reviewed Starting an enemy task
+00177d60 0017aca0 reviewed Ectoplasm and the Siki trail
 00180150 00184680 reviewed Live and recorded explosions
 00184ac0 00186580 reviewed Smoke ball and fuse tracking
 001868c0 0018b6c0 reviewed SINM bursts, power auras and change clouds
