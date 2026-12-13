@@ -413,6 +413,7 @@
 00204710 00204890 reviewed Enemy placement and patrol commands
 00204a00 00204a00 reviewed Fire breath and moving contacts
 00204a80 00204a80 reviewed Joint stealth kill choreography
+00204b20 00204b20 reviewed Eight-part spread shot
 00204b50 00204b50 reviewed Enemy updates and frame playback
 002051e0 002051e0 reviewed Enemy updates and frame playback
 00205cd0 00205cd0 reviewed Item arcs, flash visibility and actor hit attribution
@@ -773,6 +774,7 @@
 00288c70 00288c70 reviewed Enemy placement and patrol commands
 0028a0e0 0028a0e0 reviewed Item placement, collection and contact rules
 0028ad80 0028b3c0 reviewed Item definitions, spawn modes and pinwheel attachments
+0028b4e0 0028bf50 reviewed Eight-part spread shot
 0028bf70 0028c010 reviewed Bait, dog whistle and caltrop groups
 0028c850 0028cfc0 reviewed Pinwheel attachment and revival timing
 0028d080 0028d080 reviewed Camera playback

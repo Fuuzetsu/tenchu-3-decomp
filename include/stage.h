@@ -163,7 +163,8 @@ struct Actor : CollisionBody {
     signed char unknown542, removeRequested;
     int areaLayer;
     float hoverOffset;
-    short unknown54c, timer54e, unknown550;
+    short unknown54c, timer54e;
+    unsigned short actionItemCode;
     short unknown552;
     unsigned char unknown554[2];
     unsigned char effectFlags, behaviorId, previousBehavior;

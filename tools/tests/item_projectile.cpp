@@ -5,10 +5,14 @@ static int impactLights;
 void createItemLight(Vec4 *) { ++impactLights; }
 
 static bool dartHit;
+static int projectileTraces;
 int collectStageHits(CollisionBody *body, const Vec4 *, CollisionResult *hit, unsigned mask,
                      unsigned flags, StageHit *, int capacity, int *count)
 {
-    assert(body->category == ItemCodeBase + 7 && mask == 0x60000 && !flags && capacity == 16);
+    assert(mask == 0x60000 && !flags && capacity == 16);
+    assert(body->category == ItemCodeBase + 7 || body->category == ItemCodeBase + 23 ||
+           body->category == ItemCodeBase + 27);
+    ++projectileTraces;
     *count = 0;
     if (dartHit) {
         hit->count = 1;
@@ -325,4 +329,96 @@ static void checkPinwheelFlight()
         assert(nearValue(wheel.lighting.rotation.x, 1.0471976f));
         unregisterWorldItem(&wheel);
     }
+}
+
+static void checkSpreadShots()
+{
+    actor = {};
+    actor.action = 90;
+    int original = itemManager->count;
+    assert(!original);
+    for (int id : {23, 27}) {
+        gameFlags = id == 27 ? Timing50Hz : 0;
+        actor.actionItemCode = ItemCodeBase + id;
+        auto *group = createSpreadGroup(&actor, actionItem(&actor));
+        assert(group && group->category == 13011 && group->needles == (id == 27));
+        WorldItem *shots[8];
+        for (int i = 0; i < 8; ++i) {
+            group->update(group);
+            assert(group->count == i+1 && itemManager->count == i+2);
+            auto *part = shots[i] = group->shots[i];
+            assert(part->category == actor.actionItemCode && part->variant == i);
+            part->update(part);
+            part->action(part);
+            assert(part->flags & ItemAttached);
+        }
+        group->update(group);
+        assert(group->phase == 1 && itemManager->count == 9);
+        group->flags |= ItemTriggered;
+        group->update(group);
+        assert(itemManager->count == 8);
+        for (int i = 0; i < 8; ++i) {
+            auto *part = shots[i];
+            assert(part->action == throwSpreadShot && !(part->flags & ItemAttached));
+            assert(part->traceNext == (i%2 == 0));
+            float angle = (3.5f-i) * 0.2617994f;
+            assert(nearValue(part->rotation.y, angle));
+            assert(nearValue(part->turnStep, -angle / (id == 23 ? 26 : 21.666666f)));
+            releaseWorldItem(part);
+        }
+    }
+    auto *pending = createSpreadGroup(&actor, actor.actionItemCode);
+    actor.action = 0;
+    assert(actionItem(&actor) == 0xffff);
+    pending->update(pending);
+    assert(!itemManager->count);
+
+    // The original status lookup crosses a WorldItem boundary. Overlay a
+    // whole actor for this test so both status values are within storage.
+    for (int id : {23, 27}) {
+        union {
+            WorldItem item;
+            Actor status;
+        } storage = {};
+        WorldItem &piece = storage.item;
+        auto *flag = &storage.status.statusFlags;
+        assert((unsigned char *)flag >= (unsigned char *)&piece + sizeof(piece));
+        *flag = id == 23 ? 0x40 : 0;
+        gameFlags = id == 27 ? Timing50Hz : 0;
+        piece.owner = &actor;
+        piece.category = ItemCodeBase + id;
+        piece.turnStep = 0.3f;
+        piece.traceNext = 0;
+        actor.buttons = id == 27 ? WhiteButton : 0;
+        actor.cameraSlot = &primaryCamera;
+        primaryCamera->eye = {};
+        primaryCamera->target = {0, 3, 4, 1};
+        floorHeight = 1000;
+        int before = projectileTraces;
+        resetEffectQueue();
+        dartHit = false;
+        throwSpreadShot(&piece);
+        assert(piece.phase == 1 && piece.traceNext && actorBodyCount == 1);
+        assert(nearValue(piece.speed, id == 23 ? 48 : 38.4f));
+        assert(nearValue(piece.position.y, id == 23 ? 2 : 12.8f));
+        assert(projectileTraces == before && piece.alternate == redrawSpreadShot);
+        throwSpreadShot(&piece);
+        assert(piece.phase == 2 && !piece.traceNext && projectileTraces == before+1);
+        assert(effectCount[0] == 1 && nearValue(piece.rotation.y, 0.6f));
+        assert(nearValue(piece.arcAngle, 0.6f));
+        dartHit = true;
+        throwSpreadShot(&piece);
+        assert(piece.traceNext && projectileTraces == before+1);
+        throwSpreadShot(&piece);
+        assert(piece.action == hitSpreadShot && projectileTraces == before+2);
+        int oldLights = impactLights;
+        piece.action(&piece);
+        assert((piece.flags & RetireItem) && impactLights == oldLights+1);
+        piece.action(&piece);
+        assert(impactLights == oldLights+1);
+        unregisterWorldItem(&piece);
+        untrackWorldItem(&piece, piece.ringIndex);
+    }
+    gameFlags = 0;
+    dartHit = false;
 }

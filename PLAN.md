@@ -1214,3 +1214,10 @@ pinwheels, spread shots and revival items, then the hook actions.
 checks 1,072,466 code/table bytes, 226,984 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. The remaining
 item table callbacks are spread shots, the hook and the iron spike.
+
+## Eight-part spread shot
+
+2,545 reviewed functions and 51 generated entries match. The build
+checks 1,075,155 code/table bytes, 227,000 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Continue with
+the hook, iron spike and their cable rendering and contact helpers.

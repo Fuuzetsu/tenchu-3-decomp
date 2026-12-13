@@ -167,3 +167,20 @@ void moveShuriken(WorldItem *item, const Vec4 *step);
 void moveNeedle(WorldItem *item, const Vec4 *step);
 void moveMagazine(WorldItem *item, const Vec4 *step);
 int checkMagazineContact(WorldItem *item);
+
+struct SpreadGroup : CollisionBody {
+    unsigned flags;
+    short phase, unknownA6;
+    Actor *owner;
+    unsigned char unknownAC[0x14];
+    WorldItem *shots[8];
+    float angle;
+    short count, needles;
+};
+
+void flashProjectile(WorldItem *item);
+unsigned short actionItem(Actor *actor);
+SpreadGroup *createSpreadGroup(Actor *owner, int code);
+void updateSpreadGroup(void *data);
+void drawSpreadShot(void *data);
+void redrawSpreadShot(void *data);

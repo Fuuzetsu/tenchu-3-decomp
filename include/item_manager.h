@@ -23,10 +23,10 @@ struct WorldItem : CollisionBody {
     unsigned char unknown27C[12];
     ItemShadow shadow;
     union {
-        Vec4 velocity;
+        Vec4 velocity, previousPosition;
         struct { WorldItem *parentItem; float targetSpin, spin; short spinTime; };
     };
-    union { float bounceSpeed, fuseHeight, arcFrames, travelDistance; };
+    union { float bounceSpeed, fuseHeight, arcFrames, travelDistance, turnStep; };
     union { float riseDistance, verticalSpeed, arcAngle; };
     union {
         struct {
@@ -35,10 +35,10 @@ struct WorldItem : CollisionBody {
         };
         float verticalDrift;
     };
-    union { float heading, travelScale, gravity; };
+    union { float heading, travelScale, gravity, fallSpeed; };
     union {
         struct {
-            short unknown2C8;
+            short traceNext;
             union { short ringIndex; unsigned short contents; };
         };
         int actionState;

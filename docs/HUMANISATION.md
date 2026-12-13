@@ -4109,3 +4109,27 @@ ten also retires the item. The bounce retains vertical motion on
 ceiling contact. Normal and sanitized tests cover both frame rates,
 the joint search and tie, moving and retiring parents, ordinary
 and special walls, ceiling and floor contact and both timers.
+
+## Eight-part spread shot
+
+Action 90 supplies an item category at actor offset 0x550. For codes
+23 and 27 a temporary controller allocates one held item per update
+until it has eight. Changing action or ending the stage stops the
+controller. When triggered, it releases all eight at 15-degree
+intervals with a small random adjustment on either side. The
+controller assumes each child allocation succeeds.
+
+The children alternate between moving freely and tracing the segment
+from their last saved position. Even and odd slots start on opposite
+steps. After 30 degrees of accumulated turn the game stops updating
+the accumulator but continues turning. The shot stores its trail
+index one short earlier than the single projectiles.
+
+The initial speed calculation calls itemPower with the item pointer.
+That helper tests a byte at actor offset 0x392, beyond the 0x2e8-byte
+item. In a contiguous Xbox pool this is the byte at offset 0xaa in
+the next slot, inside its owner pointer. The test overlays a full
+actor with the item so both status values can be tried in bounds.
+It also checks the creation and release order, cancellation, angle
+spacing, camera pitch, alternating traces, one-shot impact light and
+retirement. Normal and sanitized runs pass.

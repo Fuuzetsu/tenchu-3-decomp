@@ -359,6 +359,7 @@ static void checkBehavior()
     checkFlightLimits();
     checkPinwheelFlight();
     checkRevival();
+    checkSpreadShots();
     assert(!actorBodyCount);
     finish();
 }

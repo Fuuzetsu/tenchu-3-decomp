@@ -5,5 +5,3 @@
 void throwIronSpike(void *) { assert(false); }
 void launchHook(void *) { assert(false); }
 void stopHook(void *) { assert(false); }
-void throwSpreadShot(void *) { assert(false); }
-void hitSpreadShot(void *) { assert(false); }

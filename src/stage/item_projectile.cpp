@@ -1,4 +1,5 @@
 #include "item_actions.h"
+#include "item_trail.h"
 #include "screen.h"
 #include "replay_effects.h"
 #include "settings.h"
