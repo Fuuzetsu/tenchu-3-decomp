@@ -6872,3 +6872,20 @@ source vectors are shared with the actor sound routines.
 The ambient test fills and reuses the registry, checks channel
 ownership, and follows distance, cutscene and repeat transitions.
 Mocks record audio requests without invoking platform audio.
+
+## Stage sound cues and camera listener
+
+The stage 3 task starts camera event 1, suspends gameplay and uses
+listener mode 3. The scene drives the listener from the controller
+eye and normalized view direction with X reflected. Its first cue
+uses the camera position, while a repeat after 440 ticks uses the
+player. The fade hands the same task to a proximity callback. Its
+level fields are unsigned shorts, with underflow explicitly clamped
+to zero. The hit flag can force that fade.
+
+Three stage 4 waterfall tasks share a callback. It replays every
+100 session ticks and tests the outer radius every 16 updates.
+The stage 17 trigger chooses between two sounds within 250 units
+when alert is at most one. The ambient fixture drives all three
+sequences, including listener handoff, the fade, task retirement
+and the alert rejection path.

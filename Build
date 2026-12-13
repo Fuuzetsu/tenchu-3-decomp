@@ -159,7 +159,7 @@ case "${1:-}" in
         src/audio/{actor_sound,reverb}.cpp src/math/{copy,distance}.cpp -o .build/test-actor_sound
     .build/test-actor_sound
     "${host[@]}" tools/tests/ambient.cpp \
-        src/audio/{ambient,ambient_levels,river,hive}.cpp src/system/game_state.cpp \
+        src/audio/{ambient,ambient_levels,ambient_cues,stage3_cue,river,hive}.cpp src/system/game_state.cpp \
         src/math/{vector,copy,distance,products}.cpp -o .build/test-ambient
     .build/test-ambient
     "${host[@]}" tools/tests/movie.cpp \

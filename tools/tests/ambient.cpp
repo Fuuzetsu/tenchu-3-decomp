@@ -1,5 +1,8 @@
 #include "ambient_sound.h"
+#include "audio_path.h"
+#include "camera_control.h"
 #include "character.h"
+#include "fade.h"
 #include "mission_event.h"
 #include "test_vectors.h"
 #include <cassert>
@@ -9,9 +12,19 @@ short currentStage;
 Actor *playerActors[2];
 int ambienceDepth;
 static Actor player;
+StageActors stageActors;
+CameraController *cameraControllers[2];
+unsigned heldButtons[2];
+GameAudio *gameAudio;
+static AmbientCue cues[3];
+static int cueCount, fade, suspended, complete, cameraEvents;
+static Camera camera;
+static CameraController controller;
+static unsigned char *cameraDone;
+static ApiVector3 listenerPosition, listenerDirection;
 static RiverSound rivers[12];
 static HiveSound hives[2];
-static int riverCount, hiveCount, stopped, started, fixedEffects, placedEffects;
+static int riverCount, hiveCount, stopped, fixedEffects, placedEffects;
 static int resets, updates, destroyed;
 static bool activeArea;
 static unsigned short soundId, lastLevel;
@@ -19,8 +32,17 @@ static Vec4 location;
 
 Task *createTask(TaskCallback callback, short priority, unsigned size, const char *name)
 {
-    assert(priority == 1);
     Task *task;
+    if (priority == 32000) {
+        assert(cueCount < 3 && size == sizeof(AmbientCue));
+        assert((currentStage == 3 && !std::strcmp(name, "03:02")) ||
+               (currentStage == 4 && !std::strcmp(name, "04:WF")) ||
+               (currentStage == 17 && !std::strcmp(name, "17:00")));
+        cues[cueCount] = {};
+        cues[cueCount].update = callback;
+        return &cues[cueCount++];
+    }
+    assert(priority == 1);
     if (!std::strcmp(name, "SEriv")) {
         assert(callback == updateRiverSound && size == sizeof(RiverSound) && riverCount < 12);
         task = &rivers[riverCount++];
@@ -34,9 +56,33 @@ Task *createTask(TaskCallback callback, short priority, unsigned size, const cha
 }
 void destroyTask(Task *task) { ++destroyed; task->update = 0; }
 void stopStageAmbience() { ++stopped; }
-void startStage3Sound() { started = 3; }
-void startStage17Sound() { started = 17; }
-void startWaterfallSounds() { started = 4; }
+ApiVector3::ApiVector3(float x, float y, float z) : x(x), y(y), z(z) {}
+ApiVector3 ApiVector3::operator-(const ApiVector3 &other) const
+{
+    return ApiVector3(x - other.x, y - other.y, z - other.z);
+}
+TrackCache::TrackCache() {}
+TrackCache::~TrackCache() {}
+EffectSlot::EffectSlot() {}
+GameAudio::GameAudio() : listener(0) {}
+void GameAudio::setListener(int value) { listener = value; }
+void GameAudio::moveListener(const ApiVector3 &value) { ::listenerPosition = value; }
+void GameAudio::turnListener(const ApiVector3 &front, const ApiVector3 &up)
+{
+    assert(up.y == -1);
+    listenerDirection = front;
+}
+void startCameraEvent(int id, int shot, unsigned char *done, Vec4 *eye, unsigned char skip)
+{
+    assert(!id && shot == 1 && !*done && eye == &ambientCameraEye && skip);
+    cameraDone = done;
+    ++cameraEvents;
+}
+void endCameraEvent(int id) { assert(!id); --cameraEvents; }
+void startFade(int frames, FadeMode mode) { assert(frames == 60); fade = mode; }
+int fadeComplete() { return complete; }
+void setGameplaySuspension(short value) { suspended = value; }
+int randomBelow(int n) { assert(n == 2); return 1; }
 signed char areaIsActive(const Vec4 *, int *) { return activeArea; }
 int resetAmbientChannel(unsigned short channel)
 {
@@ -72,7 +118,7 @@ static void begin(int stage, int category)
 {
     currentStage = stage;
     player.category = category;
-    riverCount = hiveCount = started = stopped = destroyed = fixedEffects = placedEffects = 0;
+    riverCount = hiveCount = cueCount = stopped = destroyed = fixedEffects = placedEffects = 0;
     resets = updates = 0;
     setGameMode(InMission);
     frameTimers[SessionFrames] = 120;
@@ -89,7 +135,10 @@ static void end()
         rivers[i].update(rivers + i);
     for (int i = 0; i < hiveCount; ++i)
         hives[i].update(hives + i);
-    assert(!ambientCount && destroyed == riverCount + hiveCount);
+    for (int i = 0; i < cueCount; ++i)
+        if (cues[i].update)
+            cues[i].update(cues + i);
+    assert(!ambientCount && destroyed == riverCount + hiveCount + cueCount);
 }
 
 static void checkSources()
@@ -105,17 +154,17 @@ static void checkSources()
     end();
     assert(resets == 8);
     begin(3, Tesshu);
-    assert(started == 3 && ambientCount == 5 && hives[1].delay == 10800);
+    assert(cueCount == 1 && ambientCount == 6 && hives[1].delay == 10800);
     assert(!hives[0].ownsChannel && hives[1].ownsChannel);
     end();
     begin(3, 4);
-    assert(!started && hives[0].delay == 10);
+    assert(!cueCount && hives[0].delay == 10);
     end();
     begin(4, Rikimaru);
-    assert(started == 4 && riverCount == 3);
+    assert(cueCount == 3 && riverCount == 3);
     end();
     begin(17, Ayame);
-    assert(started == 17);
+    assert(cueCount == 1 && cues[0].update == updateStage17Sound);
     end();
     AmbientSound slots[17] = {};
     for (int i = 0; i < 16; ++i)
@@ -205,11 +254,93 @@ static void checkHive()
     end();
 }
 
+static void checkStageCues()
+{
+    begin(4, Ayame);
+    AmbientCue &sound = cues[0];
+    assert(sound.channel == 22 && cues[2].channel == 20 && sound.alternate == sound.update);
+    player.position = sound.position;
+    int &frame = frameTimers[SessionFrames];
+    sound.update(&sound);
+    assert(sound.phase == 1 && soundId == 3132 && placedEffects == 1);
+    frame += 100;
+    player.position.x += 2001;
+    for (int i = 0; i < 15; ++i)
+        sound.update(&sound);
+    assert(sound.phase == 1 && placedEffects == 2);
+    sound.update(&sound);
+    assert(!sound.phase);
+    end();
+
+    begin(17, Rikimaru);
+    player.position = sound.position;
+    stageActors.alertLevel = 1;
+    sound.update(&sound);
+    assert(soundId == 3554 && location.x == 2200 && sound.phase == 1);
+    for (int i = 0; i <= 600; ++i)
+        sound.update(&sound);
+    assert(sound.active);
+    sound.update(&sound);
+    assert(!sound.active);
+    end();
+    begin(17, Rikimaru);
+    stageActors.alertLevel = 2;
+    sound.update(&sound);
+    assert(!sound.active && !placedEffects);
+    end();
+}
+
+static void checkCameraSound()
+{
+    begin(3, Rikimaru);
+    AmbientCue &sound = cues[0];
+    controller.camera = &camera;
+    cameraControllers[0] = &controller;
+    camera.eye = {10, 20, 30, 1};
+    camera.target = {110, 20, 30, 1};
+    player.position = sound.position;
+    player.position.x += 1901;
+    sound.update(&sound);
+    assert(!sound.phase && !suspended);
+    --player.position.x;
+    sound.update(&sound);
+    assert(sound.phase == 1 && suspended && cameraEvents && gameAudio->listener == 3);
+    ambientCameraEye = sound.source;
+    sound.update(&sound);
+    assert(listenerPosition.x == -10 && listenerDirection.x == -1);
+    assert(sound.playing && soundId == 3118 && sound.left == MaxVolume);
+    *cameraDone = 1;
+    stageActors.groupActive[1] = 1;
+    sound.update(&sound);
+    assert(!gameAudio->listener && !stageActors.groupActive[1] && fade == ToBlack);
+    frameTimers[SessionFrames] += 11;
+    sound.update(&sound);
+    assert(suspended && sound.left == MaxVolume - 0x500);
+    complete = 1;
+    sound.update(&sound);
+    assert(!suspended && !cameraEvents && fade == FromBlack && sound.update == updateStage3Sound);
+    player.position = sound.position;
+    sound.update(&sound);
+    assert(sound.phase == 1 && sound.left && sound.right);
+    frameTimers[SessionFrames] += 440;
+    sound.update(&sound);
+    assert(placedEffects == 3);
+    stageActors.hitFlags = 1;
+    for (int i = 0; i < 16 && sound.active; ++i)
+        sound.update(&sound);
+    assert(!sound.active && !sound.left && !sound.right);
+    end();
+}
+
 int main()
 {
+    GameAudio audio;
+    gameAudio = &audio;
     playerActors[0] = &player;
     checkLevels();
     checkSources();
     checkRiver();
     checkHive();
+    checkStageCues();
+    checkCameraSound();
 }

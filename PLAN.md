@@ -1966,3 +1966,11 @@ Sixteen more functions match across 4,165 code and table bytes.
 That brings the survey to 4,041 reviewed game functions, 57
 generated matches and 1,918 unclassified entries. Ambient sound
 tests pass with both sanitizers.
+
+## Stage sound cues and camera listener
+
+Eight functions match across 3,968 code and table bytes. All
+callbacks between the sprite builder and the task scheduler match.
+The expanded ambient tests pass with both sanitizers. The survey
+counts 4,049 reviewed functions, 57 generated matches and 1,910
+unclassified entries.

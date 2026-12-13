@@ -4,7 +4,8 @@
 
 struct AmbientSound : Task {
     Vec4 position;
-    int delay, lastFrame, phase;
+    union { int delay, ticks; };
+    int lastFrame, phase;
     unsigned char active;
 };
 
@@ -60,3 +61,17 @@ int setAmbientLevels(unsigned short channel, unsigned short left, unsigned short
 void updateRiverSound(void *data);
 void updateHiveSound(void *data);
 void orderRiverEnds(RiverSound *sound);
+
+struct AmbientCue : AmbientSound {
+    Vec4 source;
+    int played, unknown54, levelFrame, playing;
+    unsigned short channel, left, right;
+    unsigned char cameraDone;
+};
+
+extern Vec4 ambientCameraEye;
+void updateWaterfallSound(void *data);
+void updateStage17Sound(void *data);
+void updateStage3Sound(void *data);
+void updateStage3CameraSound(void *data);
+void resumeStage3Sound(AmbientCue *sound);
