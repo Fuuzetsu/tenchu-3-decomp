@@ -3243,3 +3243,29 @@ and all UV selections in split screen. It runs the entire charge and
 dash, checks the wind and blend changes and explicitly releases the
 empty RFS parent. The separate selector test observes the replay
 requests at the entry to these constructors.
+
+## Wrath of Heaven visual effects
+
+WoHvn snapshots the model position. Both recorded modes use the
+same color and duration. Split screen permits two concurrent casts
+and rejects another request before it reaches the host recorder.
+The main task adds a light for fifty ticks and the smoke task runs
+for sixty. The initial twenty ticks include a ground glow and two
+lightning systems. The controller decrements life before choosing
+which layers to run.
+
+The ten short arcs each have ten samples and the four rising bolts
+each have twelve. Each path has a strip pass followed by a billboard
+pass relative to its average position. Only the rising bolts check
+the phase and lifetime before submission. The glow updates three
+points toward the eye and scales three sizes but the drawn quad
+uses the original center and radius. Six sparks move and five draw.
+Four tilted planes expand and the renderer takes the first two.
+
+WOHsm uses the loop screen for the view and height scale, then
+uses the last global effect view for queue selection. The test runs
+the real scheduler for a complete cast in split screen. It verifies
+that both smoke batches follow that global, the alternating blend
+callbacks, every lightning batch length and quad count, the layer
+cutoffs, host records and the two-cast limit. Both random generators
+use deterministic test values. Graphics API calls use host stand-ins.

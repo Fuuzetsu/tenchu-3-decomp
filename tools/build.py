@@ -21,6 +21,7 @@ UNIT_FLAGS = {
     "stage/hit_spark.cpp": ["/GS"],
     "stage/recorded_effects.cpp": ["/GS"],
     "stage/skill_cast.cpp": ["/GS"],
+    "stage/wrath.cpp": ["/GS"],
     "results/flower.cpp": ["/GS"],
     "model/shaders.cpp": ["/I.build/shaders"],
     "model/evaluate.cpp": ["/EHsc"],

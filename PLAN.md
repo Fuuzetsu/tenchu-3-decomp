@@ -969,3 +969,10 @@ and paired skill effects in the recorded effect dispatch.
 checks 734,501 code/table bytes, 222,719 data bytes, 23,383,305 BSS bytes
 and 632 bytes of exception code and metadata. Follow the Wrath of Heaven
 task and smoke companion immediately after the skill effects.
+
+## Wrath of Heaven visual effects
+
+1,996 reviewed game functions and 51 generated entries match. The build
+checks 754,098 code/table bytes, 222,771 data bytes, 23,383,307 BSS bytes
+and 632 bytes of exception code and metadata. Follow the XRay task,
+its seven layouts and the overlay triggered by animation events.

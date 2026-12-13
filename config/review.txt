@@ -277,6 +277,7 @@
 0019c800 0019cec0 reviewed Orbiting symbols and reveal fragments
 0019d700 0019d780 reviewed Skill demonstration and reveal
 0019dc00 001a0350 reviewed Skill charge, prayer glyphs and dash
+001a0550 001a4db0 reviewed Wrath of Heaven visual effects
 001a7f90 001a8010 reviewed Stage rain and weather regions
 001a80c0 001a80c0 reviewed Stage 0 mesh and height swaps
 001a80d0 001aa7e0 reviewed Stage rain and weather regions
