@@ -6,6 +6,7 @@
 | --- | --- |
 | Xbox game partition | `0b667b806ef14142842f04a550af81eb3d5657f4c13e945bc029e953766fbaba` |
 | Xbox default.xbe | `e7a2909056a56f38f857d9abb23724a10ae377b7dc39de3522ecac9e8915faef` |
+| Xbox default_xbe_dump.txt | `1a1e933d3ef51de472e153602e3fdc91f1428bb4560a8d9f9e8d4fd9b1101f6f` |
 | Prototype default.xbe | `17dcbb79aea4767b8f25c5d0cb21750f18945d9846dd96f27777b9c7acaf6d93` |
 | PS2 SLUS_203.97 | `c2f8a5170598037573fd33d2d7a9974568d838ffa7cbe976ed21f3d8a8c1503d` |
 
@@ -15,6 +16,17 @@ ELF string and symbol tables. Both are optional research evidence only.
 The Xbox executable provides the addresses, instructions, layout and
 constants used for reconstruction. Names are inferred unless identified as
 original.
+
+The optional XBE Dumper report agrees with the executable on all 18
+section layouts and stored digests. Its retail list of 143 kernel imports
+matches the ordinal table at 0x400f60. The first three slots identify
+critical section calls from 0x2ff030, 0x2ff0f0 and 0x2ff130. The ownership
+of the callers still needs separate evidence.
+The report flags a failed RSA check. Computing SHA-1 over each little-endian
+raw length followed by the section bytes reproduces 17 stored digests,
+including .text. Only XONLINE differs, as the report also indicates.
+The cause is unknown. The original file hash above remains the target
+and reconstruction preserves XONLINE unchanged.
 
 ## Precedents
 
@@ -59,6 +71,11 @@ in the original executable.
   [library signatures](https://github.com/kirklandsig/halo2-decompiled/blob/d3839e98fc2b68024c2566639fcff997e13ad63d/tools/libsig.py)
   require library objects. Here the XBE itself supplies section, call
   and .XTLID evidence. No Halo source, SDK or symbol files enter the build.
+* [Jet Set Radio Future](https://github.com/andrewnakas/jsrf-decomp)
+  separates game and engine functions from library counts and checks
+  relocated references as well as instructions. Its Visual C++ 7.0 and
+  library build 4134 differ from the toolchain and build 5849 evidence
+  here. The comparison required no code or toolchain changes.
 
 ## Mission results
 
