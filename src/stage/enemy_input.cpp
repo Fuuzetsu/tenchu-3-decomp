@@ -59,21 +59,21 @@ int inEffectAction(Actor *actor)
 
 void setActorTimer(Actor *actor, short frames)
 {
-    actor->timer582 = frames;
+    actor->grabGrace = frames;
 }
 
 void updateEffectAction(Actor *actor)
 {
-    switch (actor->unknown55f) {
+    switch (actor->effectPhase) {
     default:
         if (actor->stateFlags & 0x100) {
             setActorTimer(actor, gameFlags & Timing50Hz ? 16 : 20);
-            ++actor->unknown55f;
+            ++actor->effectPhase;
         }
         break;
     case 1:
         if (!(actor->stateFlags & 0x100))
-            actor->unknown55f = 0;
+            actor->effectPhase = 0;
     }
 }
 
@@ -107,4 +107,15 @@ int applyEnemyInput(Actor *actor)
         bit <<= 1;
     }
     return 0;
+}
+
+void setDamageGrace(Actor *actor, short frames)
+{
+    actor->damageGrace = frames;
+}
+
+void resetGrabGrace(Actor *actor, short frames)
+{
+    actor->grabGrace = frames;
+    actor->effectPhase = 0;
 }

@@ -97,10 +97,10 @@ int updateActorTimers(Actor *actor)
     }
     if (actor->timer55a > 0)
         --actor->timer55a;
-    if (actor->timer582 > 0)
-        --actor->timer582;
-    if (actor->timer584 > 0)
-        --actor->timer584;
+    if (actor->grabGrace > 0)
+        --actor->grabGrace;
+    if (actor->damageGrace > 0)
+        --actor->damageGrace;
     return 0;
 }
 

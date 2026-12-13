@@ -241,11 +241,11 @@ static void stageEvent()
         actor.action = 80;
         actor.eventPhase = 1;
         actor.cameraMode = mode;
-        actor.unknown484 = actor.partner = &actor;
+        actor.lockTarget = actor.partner = &actor;
         missionFlags = illuminated = 1;
         updateStagePlayer(&actor);
         assert(actor.update == updateEventPlayer && !actor.eventPhase && !actor.action);
-        assert(!actor.partner && !actor.unknown484 && !(actor.flags & AttackActive));
+        assert(!actor.partner && !actor.lockTarget && !(actor.flags & AttackActive));
         assert(actor.cameraMode == ((mode == 35 || mode == 43) ? mode : 0));
         assert(!terrainMoves && actor.stagePosition.x == 20 && actor.stagePosition.z == 40);
         assert(actor.position.y == 32 && actor.position.z == 34 && (actor.stateFlags & 1));

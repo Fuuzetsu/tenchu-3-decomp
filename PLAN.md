@@ -1422,3 +1422,9 @@ functions.
 The player update and redraw tasks now match along with input recording,
 playback, session packet sizing, menu signals and update timing. The 36
 functions bring the totals to 2,900 reviewed and 51 generated functions.
+
+## Character contact, targeting and grab selection
+
+Twenty more functions match for contact priority and movement, lock-on,
+clashes, standing grabs and selection of fallen actors. The totals are
+2,920 reviewed and 51 generated functions.

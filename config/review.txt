@@ -453,10 +453,13 @@
 00204ae0 00204ae0 reviewed Ledge selection, terrain edges and clearance
 00204b20 00204b20 reviewed Eight-part spread shot
 00204b50 00204b50 reviewed Enemy updates and frame playback
+002051c0 002051c0 reviewed Character contact, targeting and grab selection
 002051e0 002051e0 reviewed Enemy updates and frame playback
+00205200 002059c0 reviewed Character contact, targeting and grab selection
 00205c00 00205c00 reviewed Actor aim, hook casts and grapple movement
 00205cd0 00205cd0 reviewed Item arcs, flash visibility and actor hit attribution
 002060e0 002060e0 reviewed Enemy updates and frame playback
+002061f0 002061f0 reviewed Character contact, targeting and grab selection
 002066d0 002066d0 reviewed Stealth attack classification and rewards
 00206850 00206f60 reviewed Kumihimo, actor drops and damage credit
 00206f80 00206f80 reviewed Enemy updates and frame playback
@@ -476,7 +479,9 @@
 0020cda0 0020cda0 reviewed Gero spray, trails and ground marks
 0020ce20 0020ce20 reviewed Starting an enemy task
 0020cf10 0020cf70 reviewed Actor aim, hook casts and grapple movement
+0020d200 0020e290 reviewed Character contact, targeting and grab selection
 0020e2f0 0020e2f0 reviewed Falling, landing and Wall Kick
+0020e400 0020e6f0 reviewed Character contact, targeting and grab selection
 0020e970 0020eb30 reviewed Wall actions, camouflage and directional jumps
 0020eb60 0020f0a0 reviewed Joint kill selection and sight lines
 0020f100 0020f100 reviewed Stealth attack classification and rewards

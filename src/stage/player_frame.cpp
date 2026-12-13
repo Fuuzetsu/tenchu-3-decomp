@@ -228,7 +228,7 @@ void updateStagePlayer(void *data)
         if ((actor->cameraMode >= 36 && actor->cameraMode <= 42) || actor->cameraMode == 49)
             actor->cameraMode = 0;
         actor->partner = 0;
-        actor->unknown484 = 0;
+        actor->lockTarget = 0;
     }
     if (inLightVolume(&actor->position))
         actor->combatFlags |= 0x200;

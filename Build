@@ -124,6 +124,12 @@ case "${1:-}" in
         src/system/{game_state,input_state}.cpp \
         src/stage/{player_input_frames,send_input,send_menu,session_packet,session_signals,session_update}.cpp -o .build/test-session
     .build/test-session
+    "${host[@]}" tools/tests/actor_contact.cpp \
+        src/math/{angles,copy,distance,matrix,orientation,projection,rotation,transform,vector}.cpp \
+        src/collision/{body_list,contact_query,overlap}.cpp \
+        src/stage/{actor_action,actor_attack,actor_contact,actor_hit,actor_status,aim_turn,clash,enemy_input}.cpp \
+        src/stage/{fall_attack,fallen,grab,grab_select,item_spread,item_use,lock_target,motion_offset,revival_action}.cpp -o .build/test-actor_contact
+    .build/test-actor_contact
     "${host[@]}" tools/tests/commands.cpp \
         src/math/angles.cpp src/stage/{actor_commands,command_actions,command_patterns,enemy_init,item_use}.cpp -o .build/test-commands
     .build/test-commands

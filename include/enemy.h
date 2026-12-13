@@ -1,5 +1,6 @@
 #pragma once
 
+#include "actor_contact.h"
 #include "enemy_data.h"
 #include "stage.h"
 
@@ -94,7 +95,6 @@ int readActorInput(Actor *actor, int player);
 int checkEnemyNoise(Actor *actor);
 int applyEnemyInput(Actor *actor);
 void playEnemyAmbient(Actor *actor);
-void resolveActorContacts(Actor *actor);
 int updateFallingActor(Actor *actor);
 void moveOnTerrain(Actor *actor);
 void selectEnemyTarget(Actor *actor);

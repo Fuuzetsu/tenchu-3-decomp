@@ -1,5 +1,6 @@
 #pragma once
 
+#include "actor_contact.h"
 #include "enemy_playback.h"
 #include "stage.h"
 
@@ -20,9 +21,6 @@ extern int playerReadIndex, playerFramesReady, playerFrameSteps;
 void updateStagePlayer(void *data);
 void redrawStagePlayer(void *data);
 void updateEventPlayer(void *data);
-void resolvePlayerContacts(Actor *actor);
-void updatePlayerLockOn(Actor *actor);
-int checkBladeClash(Actor *actor);
 
 enum { InputBatchSize = 4 };
 

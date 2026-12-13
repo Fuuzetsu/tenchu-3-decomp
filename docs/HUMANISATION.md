@@ -4966,3 +4966,32 @@ payloads to the receiving handlers, and checks queue thresholds on both
 sides of the ring boundary. It also checks the menu signals, heartbeat
 and timeout with synthetic clocks. The transport and platform services
 are outside these tests.
+
+## Character contact, targeting and grab selection
+
+Contact priority gives two points for contact class two and one for a
+player slot. A tie yields. Both paths damp horizontal movement, but the
+yielding branch uses the original previous position even after computing
+an offset. Its two branches around strength two have identical arithmetic.
+Player contact queries check the other player first in split screen.
+
+Holding the right trigger can select an actor in alert state eight. The
+nearest front target wins over either side, then the rear. The sector
+boundaries are 60 and 120 degrees. Initial sector distances are 600
+units squared with a strict comparison. The other player can override
+this on stages 10 through 15, inclusive of 600. A held target can stay
+through 900. Turning uses the body yaw for the difference and adds the
+clamped result to the model yaw.
+
+The first player can enter the paired clash on action 74. Standing grabs
+pair actions 76 and 77, with the callback and animation table of the actor
+performing the grab. Some models disallow reversals. The timer at 0x582
+blocks grabs and the one at 0x584 blocks damage. Running grabs can require
+full stick speed and alignment within 20 degrees.
+
+Body dragging uses actions 100 and 101. The original distance threshold
+never shrinks during the scan. The last eligible actor gets dragged,
+while the last candidate visited can receive the camera references even
+if rejected. Tests reproduce this with three bodies. They also check
+both contact priorities, turning and lock distances, clash probability,
+reversed grabs, split-screen selection and the floor slope cutoff.

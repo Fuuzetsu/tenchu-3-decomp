@@ -88,7 +88,7 @@ void updateEnemy(void *task)
         zeroVector(&actor->contactNormal);
         actor->enemyTarget = 0;
         actor->attachment = 0;
-        actor->unknown484 = 0;
+        actor->lockTarget = 0;
         actor->shotSubject = 0;
         actor->shotTarget = 0;
         actor->lastAttacker = 0;
@@ -98,9 +98,9 @@ void updateEnemy(void *task)
         actor->strengthAura = 0;
         actor->damageSource = 0;
         actor->damageCategory = -1;
-        actor->timer582 = 0;
-        actor->unknown55f = 0;
-        actor->timer584 = 0;
+        actor->grabGrace = 0;
+        actor->effectPhase = 0;
+        actor->damageGrace = 0;
         actor->unknown586 = 0;
         actor->effectState = 0;
         actor->requests = 0;
@@ -243,7 +243,7 @@ void updateEnemy(void *task)
         actor->releasePhase = 0;
         actor->phaseFrame = 0;
         actor->phase = 0;
-        actor->unknown3a4 = 0;
+        actor->lockPhase = 0;
         actor->unknown55e = 0;
         actor->unknown55c = 0;
         actor->attachment = createAttachment(actor->type->attachmentId, 5, &actor->lighting, actor);

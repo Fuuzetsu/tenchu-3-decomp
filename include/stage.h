@@ -44,9 +44,9 @@ struct ActorType {
     float health;
     unsigned char unknown38[0x18];
     float sightRange, verticalFov, horizontalFov;
-    short unknown5c;
+    short contactClass;
     short impactDuration;
-    unsigned char unknown60[4];
+    float grabReach;
     short guardDuration, textureSet;
 };
 
@@ -201,12 +201,12 @@ struct Actor : CollisionBody {
     union { int effectState; Actor *baitOwner; };
     float grappleHeight;
     union { float jumpHeading, lastStickHeading; };
-    unsigned char unknown3a4, stageResponse, unknown3a6[2];
+    unsigned char lockPhase, stageResponse, unknown3a6[2];
     struct Camera **cameraSlot;
     float carryX, carryZ;
     int actorSerial;
     unsigned char unknown3b8[0x484 - 0x3b8];
-    Actor *unknown484;
+    Actor *lockTarget;
     Actor *shotSubject;
     union { Actor *shotTarget; CollisionBody *impactSource; };
     Actor *lastAttacker;
@@ -264,14 +264,14 @@ struct Actor : CollisionBody {
     signed char foot;
     short timer55a;
     short unknown55c;
-    unsigned char unknown55e, unknown55f;
+    unsigned char unknown55e, effectPhase;
     Task *enemyEffects[4];
     struct Kumihimo *cord;
     float ceilingHeight;
     int collectedFunds;
     int funds;
     unsigned short changeFlags;
-    short timer582, timer584;
+    short grabGrace, damageGrace;
     short unknown586;
     CollisionBody *damageSource;
     short damageCategory;
@@ -280,6 +280,7 @@ struct Actor : CollisionBody {
     ActorInputHistory inputHistory;
     union {
         ActorImpact impact;
+        Actor *clashTarget;
         ActorRevival revival;
         ActorFall fall;
         WallKickMotion wallKick;
@@ -290,7 +291,7 @@ struct Actor : CollisionBody {
         LedgeGrab ledge;
         struct {
             unsigned char unknown6d0[0x10];
-            union { float viewX; Actor *stealthPartner; };
+            union { float viewX; Actor *stealthPartner, *grabPartner; };
             float viewZ, viewDistance;
         };
     };
