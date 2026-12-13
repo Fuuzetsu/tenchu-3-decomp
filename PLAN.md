@@ -1626,3 +1626,9 @@ The totals are 3,379 reviewed and 51 generated functions.
 
 Twenty-eight functions and the two-slot effect registry match.
 The totals are 3,407 reviewed and 51 generated functions.
+
+## Flying talismans and the Ofuda sphere
+
+Twenty-one functions match for three flight modes, replay events
+83 through 86, the five orbiting sheets and the sphere. The
+totals are 3,428 reviewed and 51 generated functions.

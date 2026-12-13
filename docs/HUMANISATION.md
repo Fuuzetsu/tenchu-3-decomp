@@ -5723,3 +5723,29 @@ Local split views select opposite halves, while an online session
 uses the full capture for each. Host tests check these coordinates,
 the initial packets, wind, complete charge and fade, early release,
 duplicate release, cancellation, and task lifetimes.
+
+## Flying talismans and the Ofuda sphere
+
+Ohuda uses a live position pointer. Once the delay expires a
+displacement longer than one unit overrides the launch direction.
+The life field starts at 190 and only changes when phase 3 sets
+it to zero. Mode 1 holds the center sheet upright for 40 ticks.
+Five sheets move outward and then spiral back to the center.
+Each of the six sheets has its own 32 smoke sprites. Only the
+center smoke adds the flight direction to its velocity.
+
+Mode 0 takes two signals. The first freezes the position, plays
+sound 0xd5b and requests HudaB. The next closes the sphere and
+starts the falling sheet. The other modes go directly to HudaE.
+The sphere draws its three slices before recomputing their centers
+toward each camera, so view one sees view zero's new centers.
+All four arcs draw nine segments and ten glows even during their
+random delays. The age decreases twice as fast as it increased.
+
+Replay 83 carries the start position, direction and mode. The host
+sends updates as 85, signals as 84 and releases the ID with 86.
+A client advances once on timeout and resets the timer to 300.
+The failed allocation path writes ID 255 through the null task.
+Tests cover all modes, the 199 commands per view for the ring,
+the order of both camera passes, replay, arc widths and opacity,
+sphere collapse and the separate fade on landing.

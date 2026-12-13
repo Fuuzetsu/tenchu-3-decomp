@@ -37,6 +37,7 @@ UNIT_FLAGS = {
     "stage/wire_effect.cpp": ["/GS"],
     "stage/karyu.cpp": ["/GS"],
     "stage/kim_to.cpp": ["/GS"],
+    "stage/ofuda_flight.cpp": ["/GS"],
     "stage/mc_gun.cpp": ["/GS"],
     "stage/recorded_effects.cpp": ["/GS"],
     "stage/stage26_flare.cpp": ["/GS"],

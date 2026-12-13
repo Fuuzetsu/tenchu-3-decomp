@@ -68,7 +68,15 @@ PacketCursor *passPacket(PacketCursor *p, unsigned n)
     return p;
 }
 PacketCursor *clearPacketTexture(PacketCursor *p) { return p; }
-PacketCursor *setPacketTexture(PacketCursor *p, int texture) { assert(texture == 25); return p; }
+bool ofudaPass;
+unsigned ofudaTextures;
+PacketCursor *setPacketTexture(PacketCursor *p, int texture)
+{
+    assert(texture == (ofudaPass ? 6 : 25));
+    if (ofudaPass)
+        ++ofudaTextures;
+    return p;
+}
 PacketCursor *setPacketBlend(PacketCursor *p, unsigned alpha) { assert(alpha == 68); return p; }
 bool smokePass;
 unsigned smokeStatePairs;

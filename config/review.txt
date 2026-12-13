@@ -349,6 +349,7 @@
 0014b290 0014dcc0 reviewed KimTo and Tornado
 0014e220 001509e0 reviewed BO spray and surface effects
 00150ed0 00153b80 reviewed Gatotu charge and release
+00154050 00158780 reviewed Flying talismans and the Ofuda sphere
 00159290 00159290 reviewed Falling paper charm and surface alignment
 00159390 00159390 reviewed Vectors, angles and random numbers
 001593e0 0015a160 reviewed Falling paper charm and surface alignment
