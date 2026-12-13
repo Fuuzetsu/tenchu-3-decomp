@@ -1638,3 +1638,8 @@ totals are 3,428 reviewed and 51 generated functions.
 Nineteen functions match, including the shared particle motion
 with fire breath and the TeIce fragment renderer. The totals are
 3,447 reviewed and 51 generated functions.
+
+## Magic spark and circle
+
+Twenty-eight functions match through the TspkS smoke pass.
+The totals are 3,475 reviewed and 51 generated functions.

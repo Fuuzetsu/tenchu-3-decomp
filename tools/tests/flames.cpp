@@ -450,6 +450,7 @@ void checkBoBlood();
 void checkGatotu();
 void checkOfuda();
 void checkIce();
+void checkMagicSpark();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -489,6 +490,7 @@ int main()
     checkGatotu();
     checkOfuda();
     checkIce();
+    checkMagicSpark();
     checkCutParticles();
     checkRibbons();
 }

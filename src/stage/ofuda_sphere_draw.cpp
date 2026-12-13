@@ -1,4 +1,4 @@
-#include "cut_quad.h"
+#include "sphere_billboard.h"
 #include "ofuda_flight.h"
 
 #define GLOW_UV() \
@@ -6,39 +6,6 @@
     corners[1].u = corners[3].u = 255.5f / 256; \
     corners[0].v = corners[1].v = 64.5f / 256; \
     corners[2].v = corners[3].v = 95.5f / 256
-
-#define GLOW_SIZE(r) \
-    corners[0].x = -r; \
-    corners[0].y = -r; \
-    corners[1].x = FLOAT_COMPONENT(r); \
-    corners[1].y = -r; \
-    corners[2].x = -r; \
-    corners[2].y = FLOAT_COMPONENT(r); \
-    corners[3].x = FLOAT_COMPONENT(r); \
-    corners[3].y = FLOAT_COMPONENT(r)
-
-#define GLOW_CENTER(p) \
-    world.rows[3].x = FLOAT_COMPONENT(p.x); \
-    world.rows[3].y = -p.y; \
-    world.rows[3].z = FLOAT_COMPONENT(p.z)
-
-#define GLOW_COLOR(value) \
-    corners[0].color = corners[1].color = corners[2].color = corners[3].color = value
-
-#define DRAW_GLOW() \
-    apiTransform4(&point, &point, &world); \
-    apiTransform4(&point, &point, &view); \
-    if (!rejectEffect(screen, point)) { \
-        beginEffect(screen); \
-        appendEffectWord(EFFECT_ADDRESS(drawTextureQuad<BlendOne>)); \
-        appendEffectFloat(point.z); \
-        appendEffectWord(6); \
-        appendEffectWord(WorldTextureFormat); \
-        appendEffectWord(sizeof(TexturedPoint)); \
-        appendEffectMatrix(&world); \
-        APPEND_QUAD(corners, APPEND_WORLD_VERTEX); \
-        endEffect(); \
-    }
 
 void renderOfudaSphere(OfudaSphere *effect, int screen)
 {
@@ -61,7 +28,7 @@ void renderOfudaSphere(OfudaSphere *effect, int screen)
     point = ApiVector4(0, 0, 0, 1);
     GLOW_CENTER(effect->center);
     GLOW_SIZE(effect->radius);
-    DRAW_GLOW();
+    DRAW_GLOW(view);
     point = ApiVector4(0, 0, 0, 1);
     corners[0].x = -effect->radius * 0.3f;
     corners[0].y = -effect->radius * 0.3f;
@@ -72,7 +39,7 @@ void renderOfudaSphere(OfudaSphere *effect, int screen)
     corners[3].x = effect->radius * 0.3f;
     corners[3].y = effect->radius * 0.3f;
     GLOW_COLOR((unsigned(effect->age * 2) << 24) | 0x788a80);
-    DRAW_GLOW();
+    DRAW_GLOW(view);
     point = ApiVector4(0, 0, 0, 1);
     GLOW_SIZE(effect->glowRadius);
     corners[0].u = corners[2].u = 128.5f / 256;
@@ -80,7 +47,7 @@ void renderOfudaSphere(OfudaSphere *effect, int screen)
     corners[0].v = corners[1].v = 32.5f / 256;
     corners[2].v = corners[3].v = 63.5f / 256;
     GLOW_COLOR((unsigned(effect->age * 4) << 24) | 0x082680);
-    DRAW_GLOW();
+    DRAW_GLOW(view);
 }
 
 void renderOfudaArcs(OfudaSphere *effect, OfudaArcs *bolt, int screen)

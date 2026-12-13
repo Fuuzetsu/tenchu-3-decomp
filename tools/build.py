@@ -38,6 +38,7 @@ UNIT_FLAGS = {
     "stage/karyu.cpp": ["/GS"],
     "stage/ice_effect.cpp": ["/GS"],
     "stage/kim_to.cpp": ["/GS"],
+    "stage/magic_spark.cpp": ["/GS"],
     "stage/ofuda_flight.cpp": ["/GS"],
     "stage/poison_effect.cpp": ["/GS"],
     "stage/mc_gun.cpp": ["/GS"],

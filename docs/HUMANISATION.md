@@ -5775,3 +5775,26 @@ that does exist sees an expired timer before copying its current
 source, so the fragments use the preceding position. Tests check
 that order, host recording, opacity, both views, deferred model
 release and the independent task lifetimes.
+
+## Magic spark and circle
+
+The actor entry sends host event 95. The cutscene entry takes
+a position and explicitly clears visibility. Both start Spark,
+Magic and TspkS at the same point. A nearby wrapper delegates
+to KWarp, whose own recording path emits event 89.
+
+The dynamic light tests the 20-tick timer before the decrement.
+The core, sphere, ten rays and four upward bolts test it after
+the decrement. The six embers use independent timers. Each
+ray has ten samples and each bolt has twelve. The line strips
+expand along X, and the glow quads are centered on the mean
+sample position. Each group draws half its arcs additively and
+the remainder subtractively. Rays continue drawing during the
+random delay between launches. Spent bolts stop immediately.
+
+Two ground circles turn at different speeds. Their last corner
+sets the packet depth even when another corner is the only one
+in view. Thirty smoke sprites can outlive the parent by ten ticks.
+Tests check the first 71 packets per view, the light cutoff and
+delayed rays, alternate drawing, both constructors, host events,
+stage shutdown and normal retirement.
