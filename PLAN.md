@@ -1648,3 +1648,8 @@ The totals are 3,475 reviewed and 51 generated functions.
 
 Fifteen functions and the wave chip vertices match. The totals
 are 3,490 reviewed and 51 generated functions.
+
+## Guard rings, arm sparks and the attached arm glow
+
+Twenty-three functions match. The totals are 3,513 reviewed
+and 51 generated functions.

@@ -1,6 +1,9 @@
 #include "cut_quad.h"
 #include "magic_spark.h"
 
+#define ARC_OWNER MagicSpark
+#define ARC_COLOR 0x9b5a4b
+
 #define ADDITIVE_ARCS 5
 #define ARC_RADIUS 20
 #define DRAW_LINES renderSparkRays

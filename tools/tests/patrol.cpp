@@ -95,7 +95,7 @@ Bubbles *createBubbles(ModelLighting *, float *) { ++bubbles; return nullptr; }
 void createOniEffects(ModelLighting *, float *) {}
 OniAura *createOniAura(ModelLighting *) { return nullptr; }
 void createEyeEffect(ModelLighting *, float *) { ++eyes; }
-void createArmEffect(ModelLighting *, float *) { ++arms; }
+Task *createArmEffect(ModelLighting *, float *) { ++arms; return 0; }
 void createAttachmentDust(ActorAttachment *, unsigned *, float) {}
 Task *createAura(ModelLighting *, float *, unsigned tint) { color = tint; ++auras; return nullptr; }
 Task *createAuraBreath(ModelLighting *, float *, unsigned tint) { assert(tint == color); ++auraBreaths; return nullptr; }

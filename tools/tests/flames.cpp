@@ -453,6 +453,7 @@ void checkOfuda();
 void checkIce();
 void checkMagicSpark();
 void checkCutWave();
+void checkArmEffects();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -494,6 +495,7 @@ int main()
     checkIce();
     checkMagicSpark();
     checkCutWave();
+    checkArmEffects();
     checkCutParticles();
     checkRibbons();
 }

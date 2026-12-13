@@ -16,6 +16,7 @@ BUILD = Path(".build")
 FLAGS = ["/nologo", "/c", "/Od", "/Z7", "/arch:SSE", "/Gy", "/GF", "/Iinclude", "/W3"]
 UNIT_FLAGS = {
     "stage/area_meshes.cpp": ["/EHsc"],
+    "stage/arm_spark.cpp": ["/GS"],
     "stage/bo_blood.cpp": ["/GS"],
     "stage/burning.cpp": ["/GS"],
     "stage/cut_spray.cpp": ["/GS"],
@@ -38,6 +39,7 @@ UNIT_FLAGS = {
     "stage/karyu.cpp": ["/GS"],
     "stage/ice_effect.cpp": ["/GS"],
     "stage/kim_to.cpp": ["/GS"],
+    "stage/magic_guard.cpp": ["/GS"],
     "stage/magic_spark.cpp": ["/GS"],
     "stage/ofuda_flight.cpp": ["/GS"],
     "stage/poison_effect.cpp": ["/GS"],

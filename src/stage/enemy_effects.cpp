@@ -1,3 +1,4 @@
+#include "arm_effect.h"
 #include "oni_effect.h"
 #include "enemy_aura.h"
 #include "enemy.h"
@@ -8,7 +9,6 @@
 #include "stage_resources.h"
 
 void createEyeEffect(ModelLighting *model, float *health);
-void createArmEffect(ModelLighting *model, float *health);
 void createAttachmentDust(ActorAttachment *attachment, unsigned *flags, float scale);
 
 void startSkullAura(ModelLighting *model, float *health)

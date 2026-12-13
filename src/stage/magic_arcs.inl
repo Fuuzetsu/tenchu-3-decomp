@@ -1,4 +1,4 @@
-void DRAW_LINES(MagicSpark *effect, LAYER *bolt, int screen)
+void DRAW_LINES(ARC_OWNER *effect, LAYER *bolt, int screen)
 {
     ApiMatrix camera, world;
     TexturedPoint corners[4];
@@ -10,17 +10,24 @@ void DRAW_LINES(MagicSpark *effect, LAYER *bolt, int screen)
     corners[0].v = corners[1].v = 144.5f / 256;
     corners[2].v = corners[3].v = 159.5f / 256;
     for (int arc = 0; arc < arcCount; ++arc) {
-#ifdef VERTICAL_BOLTS
+#ifdef ARM_SPARK
+        if (arc == 10 && effect->phase < 2)
+            break;
+#elif defined(VERTICAL_BOLTS)
         if (!bolt->phase[arc])
             continue;
         if (!bolt->life[arc])
             continue;
 #endif
         beginEffect(screen);
+#ifdef ADDITIVE_ARCS
         if (arc < ADDITIVE_ARCS)
             appendEffectWord(EFFECT_ADDRESS(drawTextureQuads<BlendOne>));
         else
             appendEffectWord(EFFECT_ADDRESS(subtractTextureQuads));
+#else
+        appendEffectWord(EFFECT_ADDRESS(drawTextureQuads<BlendOne>));
+#endif
         appendEffectFloat(0);
         appendEffectWord(6);
         appendEffectWord(WorldTextureFormat);
@@ -42,19 +49,19 @@ void DRAW_LINES(MagicSpark *effect, LAYER *bolt, int screen)
             corners[3].z = FLOAT_COMPONENT(bolt->point[arc][j + 1].z);
             unsigned char fade[2];
 #ifdef VERTICAL_BOLTS
-            fade[0] = (unsigned char)((12 - j) * 20);
-            fade[1] = (unsigned char)((12 - j - 1) * 20);
+            fade[0] = (unsigned char)((points - j) * 20);
+            fade[1] = (unsigned char)((points - j - 1) * 20);
 #else
             if (!bolt->delay[arc]) {
-                fade[0] = (unsigned char)((10 - j) * 10);
-                fade[1] = (unsigned char)((10 - j - 1) * 10);
+                fade[0] = (unsigned char)((points - j) * 10);
+                fade[1] = (unsigned char)((points - j - 1) * 10);
             } else {
                 fade[0] = (unsigned char)(bolt->delay[arc] * 5);
                 fade[1] = (unsigned char)((bolt->delay[arc] - 1) * 5);
             }
 #endif
-            corners[0].color = corners[1].color = (unsigned(fade[0]) << 24) | 0x9b5a4b;
-            corners[2].color = corners[3].color = (unsigned(fade[1]) << 24) | 0x9b5a4b;
+            corners[0].color = corners[1].color = (unsigned(fade[0]) << 24) | ARC_COLOR;
+            corners[2].color = corners[3].color = (unsigned(fade[1]) << 24) | ARC_COLOR;
             APPEND_WORLD_VERTEX(corners[0]);
             APPEND_WORLD_VERTEX(corners[1]);
             APPEND_WORLD_VERTEX(corners[3]);
@@ -66,7 +73,7 @@ void DRAW_LINES(MagicSpark *effect, LAYER *bolt, int screen)
     }
 }
 
-void DRAW_POINTS(MagicSpark *effect, LAYER *bolt, int screen)
+void DRAW_POINTS(ARC_OWNER *effect, LAYER *bolt, int screen)
 {
     ApiMatrix camera, world;
     ApiVector4 test;
@@ -80,9 +87,12 @@ void DRAW_POINTS(MagicSpark *effect, LAYER *bolt, int screen)
     face[1].u = face[3].u = 255.5f / 256;
     face[0].v = face[1].v = 64.5f / 256;
     face[2].v = face[3].v = 95.5f / 256;
-    face[0].color = face[1].color = face[2].color = face[3].color = 0x069b5a4b;
+    face[0].color = face[1].color = face[2].color = face[3].color = (0x06000000 | ARC_COLOR);
     for (slot = 0; slot < arcCount; ++slot) {
-#ifdef VERTICAL_BOLTS
+#ifdef ARM_SPARK
+        if (slot == 10 && effect->phase < 2)
+            break;
+#elif defined(VERTICAL_BOLTS)
         if (!bolt->phase[slot])
             continue;
         if (!bolt->life[slot])

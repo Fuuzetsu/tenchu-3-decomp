@@ -5817,3 +5817,26 @@ The rise moves the model even on the frame its timer reads zero.
 Tests count the model draws and cleanup, compare an off-screen
 second view with the primary one, and check redraw sampling,
 color and particle replacement.
+
+## Guard rings, arm sparks and the attached arm glow
+
+MGard spins two squares at different speeds about a fixed center.
+Each update uses the model's current heading. The task retains a
+floating radius while replay 90 records a signed short. The test
+checks 40.75 locally and 40 in the event, updates the heading and
+checks the transparent last frame in both views.
+
+ArmSp moves from joint 17 to 18 and on to 6. Resetting the step
+counter skips one draw between the two spans. All twenty arcs
+consume random samples from the start. The second ten head toward
+joint 20 of the target and only appear once the second span ends.
+The task records both actors for event 97. Playback still falls
+through into the existing enchantment path.
+
+McArm takes its center from a random point between joints 18
+and 19. The three loops share their motion and rendering with
+Iza's trail at twice the radius. The eight separate streaks
+continue moving when low health suppresses drawing. Tests cover
+the first 640 random samples for ArmSp, the one-frame gap, the
+transition from twenty to forty draw packets per view, paused
+redraws, McArm's health check and termination with its model.

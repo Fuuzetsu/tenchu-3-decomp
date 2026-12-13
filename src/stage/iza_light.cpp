@@ -2,6 +2,7 @@
 #include "effect_surface.h"
 #include "iza_light.h"
 #include "mission_event.h"
+#include "spark_jitter.h"
 
 #define LAST_SAMPLE current->item->trail[(current->item->trailIndex - 1) & 7]
 
@@ -89,49 +90,6 @@ void stepIzaTrail(IzaLight *effect, IzaTrail *trail)
 
 void stepIzaArcs(IzaLight *effect, IzaArcs *bolt)
 {
-    float advance, heading;
-    int index, j;
-    Vec4 offset, normal;
-    for (index = 0; index < 3; ++index) {
-        switch (bolt->phase[index]) {
-        case 0:
-            if (bolt->delay[index]) {
-                --bolt->delay[index];
-            } else {
-                normal.x = (randomUnit() + -0.5f) * 6.2831855f;
-                normal.y = (randomUnit() + -0.5f) * 6.2831855f;
-                normal.z = (randomUnit() + -0.5f) * 6.2831855f;
-                normal.w = 0;
-                heading = (randomUnit() + -0.5f) * 6.2831855f;
-                advance = randomUnit() * 0.2f + 0.2f;
-                for (j = 0; j < 8; ++j) {
-                    copyVector(&bolt->point[index][j], &effect->center);
-                    bolt->point[index][j].x += sine(heading) * 10;
-                    bolt->point[index][j].z += cosine(heading) * 10;
-                    alignEffectCorner(&bolt->point[index][j], &effect->center,
-                                      &bolt->point[index][j], &normal);
-                    heading = wrapAngle(heading + advance);
-                }
-                bolt->life[index] = (short)(randomBelow(5) + 2);
-                ++bolt->phase[index];
-            }
-            break;
-        case 1:
-            for (j = 0; j < 8; ++j) {
-                offset.x = (randomUnit() + -0.5f) * 5;
-                offset.y = (randomUnit() + -0.5f) * 5;
-                offset.z = (randomUnit() + -0.5f) * 5;
-                offset.w = 0;
-                addVector(&bolt->point[index][j], &bolt->point[index][j], &offset);
-                subtractVector(&offset, &effect->center, &effect->previous);
-                addVector(&bolt->point[index][j], &bolt->point[index][j], &offset);
-            }
-            if (bolt->life[index])
-                --bolt->life[index];
-            else {
-                bolt->phase[index] = 0;
-                bolt->delay[index] = (short)randomBelow(60);
-            }
-        }
-    }
+    enum { radius = 10 };
+#include "orbit_arcs.inl"
 }

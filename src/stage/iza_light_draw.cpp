@@ -65,61 +65,12 @@ void drawIzaArcs(IzaLight *effect, IzaArcs *bolt)
 
 void renderIzaLines(IzaLight *effect, IzaArcs *bolt)
 {
-    ApiMatrix base;
-    int arc, k, lineCount;
-    apiIdentity(&base);
-    for (arc = 0; arc < 3; ++arc) {
-        if (!bolt->phase[arc])
-            continue;
-        if (!bolt->life[arc])
-            continue;
-        beginEffect(effectViewIndex);
-        appendEffectWord(EFFECT_ADDRESS((drawSolidList<LineList, BlendOne>)));
-        appendEffectFloat(0);
-        appendEffectWord(WorldColorFormat);
-        appendEffectWord(sizeof(ScreenPoint));
-        appendEffectMatrix(&base);
-        for (k = 0, lineCount = 0; k < 7; ++k) {
-            ScreenPoint line[2];
-            line[0].x = FLOAT_COMPONENT(bolt->point[arc][k].x);
-            line[1].x = FLOAT_COMPONENT(bolt->point[arc][k + 1].x);
-            line[0].y = -bolt->point[arc][k].y;
-            line[1].y = -bolt->point[arc][k + 1].y;
-            line[0].z = FLOAT_COMPONENT(bolt->point[arc][k].z);
-            line[1].z = FLOAT_COMPONENT(bolt->point[arc][k + 1].z);
-            unsigned char fade[2];
-            fade[0] = (unsigned char)((8 - k) * 14);
-            fade[1] = (unsigned char)((8 - k - 1) * 14);
-            line[0].color = (unsigned(fade[0]) << 24) | 0x802020;
-            line[1].color = (unsigned(fade[1]) << 24) | 0x802020;
-            APPEND_SOLID_VERTEX(line[0]);
-            APPEND_SOLID_VERTEX(line[1]);
-            ++lineCount;
-        }
-        appendEffectWord(lineCount);
-        endEffect();
-    }
+#define LINE_COLOR(alpha) ((unsigned(alpha) << 24) | 0x802020)
+#include "orbit_lines.inl"
 }
 
 void renderIzaPoints(IzaLight *effect, IzaArcs *bolt, int screen)
 {
-    ApiMatrix viewMatrix, world;
-    ApiVector4 test;
-    TexturedPoint face[4];
-    int slot;
-    effectView(screen, &viewMatrix);
-    apiInverse(&world, 0, &viewMatrix);
-    world.rows[3].w = 1;
-    face[0].u = face[2].u = 224.5f / 256;
-    face[1].u = face[3].u = 255.5f / 256;
-    face[0].v = face[1].v = 64.5f / 256;
-    face[2].v = face[3].v = 95.5f / 256;
-    face[0].color = face[1].color = face[2].color = face[3].color = 0x04802020;
-    for (slot = 0; slot < 3; ++slot) {
-        if (!bolt->phase[slot])
-            continue;
-        if (!bolt->life[slot])
-            continue;
-#include "arc_points.inl"
-    }
+    enum { glintColor = 0x04802020 };
+#include "orbit_points.inl"
 }

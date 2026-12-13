@@ -1,11 +1,6 @@
 #include "magic_spark.h"
 #include "screen.h"
-
-#define JITTER(scale) \
-    offset.x = (randomUnit() + -0.5f) * scale; \
-    offset.y = (randomUnit() + -0.5f) * scale; \
-    offset.z = (randomUnit() + -0.5f) * scale; \
-    offset.w = 0
+#include "spark_jitter.h"
 
 void updateSparkRays(MagicSpark *effect, SparkRays *rays)
 {
@@ -27,7 +22,7 @@ void updateSparkRays(MagicSpark *effect, SparkRays *rays)
                 addVector(&rays->point[i][0], &effect->center, &offset);
                 for (j = 1; j < 10; ++j) {
                     addVector(&rays->point[i][j], &rays->point[i][j - 1], &rays->step[i]);
-                    JITTER(6);
+                    SPARK_JITTER(offset, 6);
                     addVector(&rays->point[i][j], &rays->point[i][j], &offset);
                 }
                 for (j = 0; j < 10; ++j)
@@ -38,7 +33,7 @@ void updateSparkRays(MagicSpark *effect, SparkRays *rays)
             break;
         case 1:
             for (j = 0; j < 10; ++j) {
-                JITTER(6);
+                SPARK_JITTER(offset, 6);
                 addVector(&rays->point[i][j], &rays->point[i][j], &offset);
             }
             for (j = 1; j < 9; ++j)
@@ -93,7 +88,7 @@ void updateSparkBolts(MagicSpark *effect, SparkBolts *bolts)
             break;
         case 1:
             for (j = 0; j < 12; ++j) {
-                JITTER(10);
+                SPARK_JITTER(offset, 10);
                 addVector(&bolts->point[i][j], &bolts->point[i][j], &offset);
             }
             for (j = 0; j < 11; ++j)
