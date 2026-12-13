@@ -11,7 +11,6 @@ void createOniAura(ModelLighting *model);
 void createEyeEffect(ModelLighting *model, float *health);
 void createArmEffect(ModelLighting *model, float *health);
 void createAttachmentDust(ActorAttachment *attachment, unsigned *flags, float scale);
-void createHeadEffect(ModelLighting *model, float *health);
 
 void startSkullAura(ModelLighting *model, float *health)
 {

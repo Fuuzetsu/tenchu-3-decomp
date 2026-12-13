@@ -244,6 +244,7 @@
 000dd590 000dd590 reviewed SINM bursts, power auras and change clouds
 000de6e0 000deb50 reviewed Ground dust, sparks and recorded effects
 000e3740 000e3740 library D3DX four-vector scalar division inline
+000eef00 000ef280 reviewed Head aura and spherical glow
 000f27a0 000f27a0 reviewed LifeC and Mystic particles
 000f2840 000f4870 reviewed Flies, moths, fireflies, bats and mosquitoes
 000f4c50 000f59d0 reviewed Stage 30 firefly groups
@@ -293,6 +294,7 @@
 00172260 00172320 reviewed Mission effect startup, fixed flames and moon rendering
 00172370 00172370 reviewed Mission cutscene effects
 001725d0 001725d0 reviewed Ground probes and death marks
+00173450 00174410 reviewed Head aura and spherical glow
 00176d40 001774f0 reviewed Skull aura and capture detail
 00177d40 00177d40 reviewed Starting an enemy task
 00180150 00184680 reviewed Live and recorded explosions

@@ -127,3 +127,40 @@ void seedSkullParticle(SkullAura *aura, int i, int joint, int respawn);
 void stepSkullParticle(SkullAura *aura, int i, int joint);
 void drawSkullAura(void *task);
 void renderSkullAura(SkullAura *aura, int viewIndex);
+
+struct HeadOrigin : Task {
+    ModelLighting *model;
+    float *health;
+    unsigned unknown28;
+    Vec4 center, previous;
+    short life, fading;
+};
+
+struct HeadLayers {
+    AuraLayer glow, mist;
+    struct SphereGlow *sphere;
+};
+
+// The retail reset loop clears fourteen shorts at each eight-slot phase
+// array. The second write reaches into the pool's 256-byte rounding.
+struct HeadEffect : HeadOrigin {
+    union {
+        HeadLayers layers;
+        struct {
+            unsigned char beforeGlow[sizeof(AuraLayer) - 8 * sizeof(short)];
+            short glow[14];
+            unsigned char between[sizeof(AuraLayer) - 14 * sizeof(short)];
+            short mist[14];
+        } reset;
+    };
+};
+
+Task *createHeadEffect(ModelLighting *model, float *health);
+void updateHeadEffect(void *task);
+void drawHeadEffect(void *task);
+void stepHeadGlow(HeadEffect *emitter, AuraLayer *effect);
+void stepHeadMist(HeadEffect *emitter, AuraLayer *effect);
+void drawHeadGlow(HeadEffect *emitter, AuraLayer *effect);
+void drawHeadMist(HeadEffect *emitter, AuraLayer *effect);
+void renderHeadGlow(HeadEffect *emitter, AuraLayer *effect, int screen);
+void renderHeadMist(HeadEffect *emitter, AuraLayer *effect, int screen);

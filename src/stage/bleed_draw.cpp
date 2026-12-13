@@ -62,7 +62,7 @@ void renderBleedStrip(Bleed *emitter, BleedStrip *strip, int screen)
         corners[i].x = FLOAT_COMPONENT(transformed.x);
         corners[i].y = 0.0f - transformed.y;
         corners[i].z = FLOAT_COMPONENT(transformed.z);
-        CHECK_BLOOD_CORNER(i, identityMatrix, screen);
+        CHECK_EFFECT_CORNER(i, identityMatrix, screen);
     }
     corners[0].color = corners[1].color = corners[2].color = corners[3].color =
         (unsigned(strip->alpha * 2) << 24) | 0x600000;
@@ -118,10 +118,10 @@ void renderBleedDrops(Bleed *emitter, BleedDrops *drops, int screen)
         corners[0].color = corners[1].color = corners[2].color = corners[3].color =
             (unsigned(drops->alpha[particle] * 2) << 24) | 0x600000;
         int clipped[4];
-        CHECK_BLOOD_CORNER(0, inverseView, screen);
-        CHECK_BLOOD_CORNER(1, inverseView, screen);
-        CHECK_BLOOD_CORNER(2, inverseView, screen);
-        CHECK_BLOOD_CORNER(3, inverseView, screen);
+        CHECK_EFFECT_CORNER(0, inverseView, screen);
+        CHECK_EFFECT_CORNER(1, inverseView, screen);
+        CHECK_EFFECT_CORNER(2, inverseView, screen);
+        CHECK_EFFECT_CORNER(3, inverseView, screen);
         if (clipped[0] && clipped[1] && clipped[2] && clipped[3])
             continue;
         beginEffect(screen);

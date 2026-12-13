@@ -1109,3 +1109,10 @@ and the other cutscene tasks between the cues and explosion effects.
 checks 943,325 code/table bytes, 224,535 data bytes, 23,383,339 BSS bytes
 and 632 bytes of exception code and metadata. Follow the HeadA layers
 and their Sphe2 child through the enemy effect dispatch.
+
+## Head aura and spherical glow
+
+2,290 reviewed game functions and 51 generated entries match. The build
+checks 951,992 code/table bytes, 224,547 data bytes, 23,383,339 BSS bytes
+and 632 bytes of exception code and metadata. Trace the five-slot MFman
+manager and the actor action that emits its joint effect.

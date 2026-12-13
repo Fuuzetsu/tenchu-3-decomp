@@ -1,0 +1,19 @@
+#pragma once
+
+#include "stage.h"
+
+struct SphereGlow : Task {
+    Vec4 *source, center;
+    float radius;
+    unsigned color;
+    short variant;
+    Vec4 slice[3];
+    float extent[3];
+    unsigned char alpha;
+    short unknown7e, stop;
+};
+
+SphereGlow *createSphereGlow(Vec4 *source, float radius, int rgba, short variant);
+void updateSphereGlow(void *task);
+void drawSphereGlow(void *task);
+void renderSphereGlow(SphereGlow *effect, int screen);

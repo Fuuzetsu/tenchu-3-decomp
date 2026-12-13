@@ -3686,3 +3686,26 @@ joint. The projection, texture jitter and clipping code is shared
 with mirrors, torches and Aura2. Tests run the mirror with its real
 child, check three respawn cycles, verify the two view counts and
 inspect the captured quad. Address and undefined-behavior checks pass.
+
+## Head aura and spherical glow
+
+Models 41, 55, 56 and 57 bind HeadA to joint 11. The two eight-sprite
+layers share motion with the body aura, with different vertical bias
+and a 20-tick threshold for following the joint. Their constructor
+zeros fourteen phase words per layer. That reaches into the next
+layer and eight bytes past the 0x304 task size. The pool rounds the
+allocation to 0x400. An overlay describes these stores and the
+constructor then assigns the Sphe2 child pointer. Per-view detail
+controls the two counts, but both passes project and enqueue in the
+first view.
+
+Sphe2 samples its source before the parent's update at equal priority.
+The central square uses four corner checks plus its center. Each of
+three smaller slices moves another quarter radius toward the current
+camera and checks its own center. The 3,000-unit distance check uses
+the camera target and only gates single-screen play.
+
+The two-view fixture checks both sets of packets, their colors, sizes,
+depths and order, the lagged joint position, visibility and distance
+boundaries, the parent fade and the child stop flag. The fixture passes
+under address and undefined-behavior sanitizers.

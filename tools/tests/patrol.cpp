@@ -99,7 +99,7 @@ void createAttachmentDust(ActorAttachment *, unsigned *, float) {}
 Task *createAura(ModelLighting *, float *, unsigned tint) { color = tint; ++auras; return nullptr; }
 Task *createAuraBreath(ModelLighting *, float *, unsigned tint) { assert(tint == color); ++auraBreaths; return nullptr; }
 Task *createSecondAura(ModelLighting *, float *) { return nullptr; }
-void createHeadEffect(ModelLighting *, float *) {}
+Task *createHeadEffect(ModelLighting *, float *) { return nullptr; }
 Task *createSkullAura(ModelLighting *, float *) { return nullptr; }
 FlyEffect *createFly(ModelLighting *) { ++flies; return nullptr; }
 

@@ -1,3 +1,4 @@
+#include "sphere_glow.h"
 #include "bleed.h"
 #include "enemy_aura.h"
 #include "effect_render.h"
@@ -103,6 +104,7 @@ static void auraBreath()
 
 static void primaryAura();
 static void skullAura();
+static void headAura();
 
 void checkAuras()
 {
@@ -120,6 +122,7 @@ void checkAuras()
     auraBreath();
     primaryAura();
     skullAura();
+    headAura();
 }
 
 static void auraTick(unsigned first, unsigned second, int alternate = 0)
@@ -257,4 +260,73 @@ static void skullAura()
     auraTick(0, 0);
     assert(taskCount == 2);
     gameFlags = 0;
+}
+
+void setTestPositionActive(bool value);
+
+static void headAura()
+{
+    Camera front = {}, back = {};
+    auto *savedPrimary = primaryCamera, *savedSecondary = secondaryCamera;
+    primaryCamera = &front;
+    secondaryCamera = &back;
+    front.eye = {11, 0, 0, 1};
+    back.eye = {11, 0, 400, 1};
+    setTestPositionActive(true);
+    auto *model = &actor.lighting;
+    model->viewDetail[0] = 1;
+    model->viewDetail[1] = 3;
+    gameFlags = SplitScreen;
+    auto *head = static_cast<HeadEffect *>(createHeadEffect(model, &actor.health));
+    auto *sphere = head->layers.sphere;
+    assert(sphere && taskHead->next == sphere && sphere->source == &head->center);
+    assert(sphere->radius == 40 && sphere->alpha == 32 && sphere->color == 0x130b06);
+    assert(head->size == sizeof(HeadOrigin) + sizeof(HeadLayers) && head->life == 40);
+    // Two groups of 8 + 2 sprites go to the first view. The sphere
+    // queues four layers in each view, stepping toward that camera.
+    auraTick(24, 4);
+    for (int view = 0; view < 2; ++view) {
+        for (int i = 0; i < 4; ++i) {
+            auto *p = packet(view, i);
+            assert(p[0].bits == 46 && p[1].bits == EFFECT_ADDRESS(drawTextureQuad<BlendOne>));
+            assert(p[2].scalar == 200 + i * (view ? 10 : -10));
+            assert(p[25].bits == 0x20060b13 && p[26].scalar == 224.5f / 256);
+            assert(p[22].scalar == -(i ? sphere->extent[i-1] : 40));
+            assert(p[23].scalar == (i ? sphere->extent[i-1] : -40));
+        }
+    }
+    assert(head->layers.glow.timer[0] == 20 && head->layers.mist.timer[0] == 20);
+    head->layers.mist.timer[0] = 21;
+    joints[11].world.rows[3].x += 6;
+    auraTick(24, 4);
+    assert(head->center.x == 17 && head->previous.x == 11 && sphere->center.x == 11);
+    assert(head->layers.glow.position[0].x == 11 && head->layers.mist.position[0].x == 17);
+    assert(packet(0, 4)[25].bits == 0x061e3232 && packet(0, 14)[25].bits == 0x022e262e);
+    gameFlags = 0;
+    actor.health = 0;
+    auraTick(4, 0);
+    assert(sphere->center.x == 17);
+    front.target = {3017, 0, 200, 1};
+    auraTick(4, 0, 1);
+    ++front.target.x;
+    auraTick(0, 0, 1);
+    gameFlags = SplitScreen;
+    auraTick(4, 4, 1);
+    setTestPositionActive(false);
+    auraTick(0, 0, 1);
+    actor.health = 80;
+    gameFlags = 0;
+    head->fading = 1;
+    for (int life = 39; life >= 0; --life) {
+        resetEffectQueue();
+        runTasks(0);
+        assert(head->life == life && effectCount[0] <= 16 && !effectCount[1]);
+    }
+    auraTick(0, 0);
+    assert(sphere->stop);
+    auraTick(0, 0);
+    auraTick(0, 0);
+    assert(taskCount == 2);
+    primaryCamera = savedPrimary;
+    secondaryCamera = savedSecondary;
 }
