@@ -4931,3 +4931,38 @@ Tests cover the two release flags, both burst timings, stage and terrain
 sounds, the Y cutoff, a moving joint, hiding and retiring the parent,
 both routes to fading, and cleanup in the collision registry. The shared
 alternate draw callback uses the common prefix of both effect types.
+
+## Stage player and session frames
+
+The regular player task consumes pad state, applies the per-port White
+button toggle and arbitrates damage, items and joint actions before the
+three action callbacks. Types 104 and 105 also have an exit callback.
+Across a camera region change, the stick keeps the old camera basis until
+movement stops or the angle changes by more than 45 degrees. The neutral
+heading uses the model yaw. Stage 22 takes a small amount of health each
+tick while preserving a floor of one, with separate 50 and 60 Hz rates.
+The first player updates the stage. Both check for a switch to the event
+task before saving the checkpoint.
+
+The game exchanges four packed 28-byte pad frames at a time. The client
+records actor slot one with the heading and repeat buttons from pad zero.
+Missing batches hold the last buttons and repeat state, clear presses
+and speed, and center the stick axes. The late-packet branch calculates
+an old position and discards it. It overwrites the current write position
+without advancing the cursor. The reader skips extra frames when the
+distance to the writer exceeds eight or sixty. Catching the writer at
+index zero leaves the reader at zero.
+
+The session packet header can be inspected after three bytes. Payloads
+start at offset four. The count at the start of type seven is followed by
+22-byte records. The menu accumulates action bits across five frames and
+sends the final choice immediately. Link and heartbeat checks use half a
+second. The record timer has a separate single-precision 0.1 constant.
+
+Host tests drive the player callbacks with real remapping, camera heading
+and vector routines, all stage indices, timing variants and both player
+slots. The session fixture captures outbound packets locally, passes their
+payloads to the receiving handlers, and checks queue thresholds on both
+sides of the ring boundary. It also checks the menu signals, heartbeat
+and timeout with synthetic clocks. The transport and platform services
+are outside these tests.

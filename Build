@@ -116,6 +116,14 @@ case "${1:-}" in
         src/model/step.cpp src/stage/{actor_status,arrow_flight,arrow_start,attachment_pair,attachment_transform,bow,flying_model,weapon_effects,wind}.cpp \
         src/collision/{body,body_list}.cpp src/system/block_pool.cpp -o .build/test-arrows
     .build/test-arrows
+    "${host[@]}" tools/tests/player_frame.cpp \
+        src/math/{angles,copy,matrix,orientation,vector}.cpp src/system/{controller,game_state,input_state}.cpp \
+        src/stage/{actor_commands,player_frame,player_input,player_input_frames,revival_player}.cpp -o .build/test-player_frame
+    .build/test-player_frame
+    "${host[@]}" tools/tests/session.cpp \
+        src/system/{game_state,input_state}.cpp \
+        src/stage/{player_input_frames,send_input,send_menu,session_packet,session_signals,session_update}.cpp -o .build/test-session
+    .build/test-session
     "${host[@]}" tools/tests/commands.cpp \
         src/math/angles.cpp src/stage/{actor_commands,command_actions,command_patterns,enemy_init,item_use}.cpp -o .build/test-commands
     .build/test-commands

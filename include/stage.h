@@ -199,7 +199,8 @@ struct Actor : CollisionBody {
     unsigned char playerIndex;
     int animationEndFrame;
     union { int effectState; Actor *baitOwner; };
-    float grappleHeight, jumpHeading;
+    float grappleHeight;
+    union { float jumpHeading, lastStickHeading; };
     unsigned char unknown3a4, stageResponse, unknown3a6[2];
     struct Camera **cameraSlot;
     float carryX, carryZ;
@@ -217,7 +218,8 @@ struct Actor : CollisionBody {
     struct DirectionHistory *directions;
     unsigned queuedInput;
     short guardTime, guardFrame;
-    unsigned char unknown4b4[8];
+    float stickCameraHeading;
+    unsigned char unknown4b8[4];
     union { short enemyDelay, pullFrames, alignTime, fallDelay, slideTime, scrollDelay; };
     short eventIndex;
     union { ActorFrameEvent *events; struct ProjectileAction *projectile; };
@@ -228,7 +230,7 @@ struct Actor : CollisionBody {
     union { Task *goldAura; struct EnemyCommand **enemyScripts; };
     unsigned short commandIndex;
     union { short goldTime, commandTime; };
-    unsigned short commandId;
+    union { unsigned short commandId, whiteButtonLatched; };
     union { unsigned short scriptIndex, usingCamouflage; };
     unsigned scriptFlags;
     float routeHeading;
@@ -240,7 +242,7 @@ struct Actor : CollisionBody {
     unsigned short behaviorPhase;
     short behaviorFrame;
     int behaviorTimer, unknown504;
-    int routeStep;
+    union { int routeStep, holdCameraHeading; };
     unsigned behaviorInput;
     int unknown510;
     unsigned short enemyVariant, enemyMode;
@@ -295,7 +297,8 @@ struct Actor : CollisionBody {
     Loadout bag;
     unsigned char unknown768[6];
     short enemyGroup;
-    unsigned char unknown770[0x10];
+    short eventPhase;
+    unsigned char unknown772[0xe];
     TaskCallback enemyUpdate, enemyAlternate;
     unsigned char unknown788[0x50];
 };

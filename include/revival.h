@@ -1,6 +1,6 @@
 #pragma once
 
-#include "stage.h"
+#include "player_frame.h"
 
 int tryRevival(Actor *actor);
 int tryRevivalPoint(Actor *actor, float distance);
@@ -13,5 +13,3 @@ void setAttachmentHighlight(ActorAttachment *item);
 void requestMode12Action(Actor *actor);
 void updateRevivingPlayer(void *data);
 void redrawRevivingPlayer(void *data);
-void updateStagePlayer(void *data);
-void redrawStagePlayer(void *data);

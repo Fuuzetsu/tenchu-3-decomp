@@ -4,6 +4,7 @@
 #include "input.h"
 #include "linkage.h"
 #include "pause.h"
+#include "player_frame.h"
 #include "results.h"
 #include "save.h"
 #include "screen.h"
@@ -16,8 +17,6 @@ DATA_SECTION int displayScore = 0;
 DATA_SECTION signed char autoRevive[2] = {};
 extern unsigned localMenuButtons, localPressedButtons;
 int suppressMenuRepeat();
-void readRemoteInput();
-void updateClientInput();
 void addStealthGauge(short amount, short player);
 
 int updateInput()

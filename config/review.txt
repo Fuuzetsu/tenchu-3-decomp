@@ -11,6 +11,7 @@
 000166d0 000169a0 reviewed Effect drawing and screen capture
 00017010 00017010 reviewed Controller adapter and warnings
 00017040 00017050 reviewed Model frame and viewport passes
+00017060 000170d0 reviewed Stage player and session frames
 00018c90 00019110 reviewed Enemy updates and frame playback
 000198a0 000199b0 reviewed Consumables, placed items and health notices
 00019aa0 00019aa0 reviewed Recording and replaying item and effect frames
@@ -21,6 +22,7 @@
 0001a9b0 0001a9f0 reviewed Shared alert and defeat controller
 0001ac10 0001ac10 reviewed Ground dust, sparks and recorded effects
 0001ad20 0001ad20 reviewed Recording and replaying item and effect frames
+00021490 00022540 reviewed Stage player and session frames
 00022560 000227e0 reviewed Resource memory
 00022850 00023330 reviewed Controller adapter and warnings
 00023720 00023d60 reviewed Texture cache
@@ -45,6 +47,7 @@
 00029be0 00029d50 reviewed Resource memory
 00029dd0 0002a270 reviewed Media containers
 0002a5b0 0002a640 reviewed Settings and game audio
+0003e1f0 0003e1f0 reviewed Stage player and session frames
 00041c00 00041c00 reviewed Stage geometry and batched uploads
 00041c40 00041c40 generated Implicit stage part constructor
 00041c70 00041e00 reviewed Stage geometry and batched uploads
@@ -906,6 +909,7 @@
 0029d510 0029d510 reviewed Revival, placement searches and the complete item dispatcher
 0029d540 0029d540 reviewed Joint stealth kill choreography
 0029d6e0 0029d6e0 reviewed Equipment changes and timed particles
+0029d830 0029e590 reviewed Stage player and session frames
 0029e6c0 0029e6c0 reviewed Aimed throws, spread shots, darts and fire arrows
 0029fb30 0029fc80 reviewed Revival, placement searches and the complete item dispatcher
 002a0db0 002a1130 reviewed Player and scene actor lifetimes

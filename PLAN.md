@@ -1416,3 +1416,9 @@ functions.
 Nine functions match for ordinary and fire arrows, collision traces,
 embedding and removal. There are 2,864 reviewed and 51 generated
 functions.
+
+## Stage player and session frames
+
+The player update and redraw tasks now match along with input recording,
+playback, session packet sizing, menu signals and update timing. The 36
+functions bring the totals to 2,900 reviewed and 51 generated functions.

@@ -1,0 +1,100 @@
+#pragma once
+
+// The header is read through the type byte. The payload starts at byte four.
+struct SessionPacket {
+    unsigned short length;
+    unsigned char type, reserved;
+    union {
+        unsigned char payload[1248];
+        unsigned short recordCount;
+    };
+    int payloadLength;
+
+    explicit SessionPacket(unsigned char kind);
+    void setPayloadLength(int size);
+    unsigned char kind();
+    int capacity();
+    int fixedLength();
+    int size();
+    int extraLength();
+    static int headerLength();
+    void *data();
+};
+
+enum SessionMessage {
+    PlayerInputs = 11, SessionSignals, MenuChoice, MenuPreview, MenuConfirmation, MenuCursor
+};
+
+struct SessionAddress {
+    unsigned short family, port;
+    unsigned address;
+    unsigned char padding[8];
+
+    SessionAddress(const unsigned &ip, unsigned short port);
+    SessionAddress *get();
+};
+
+extern int sessionHost;
+extern unsigned hostAddress, guestAddress;
+int sendSessionPacket(SessionPacket *packet, SessionAddress *to);
+
+#pragma pack(push, 2)
+struct SessionRecord {
+    unsigned user[3];
+    unsigned char data[10];
+};
+
+struct ChoiceMessage {
+    unsigned actions;
+    short value;
+};
+struct PreviewMessage {
+    unsigned flags;
+    short first, second;
+};
+struct ConfirmationMessage {
+    short first, second;
+};
+#pragma pack(pop)
+
+extern const float recordSendInterval;
+extern unsigned sessionFrame, queuedSignals, remoteSignals;
+extern int peerReady;
+extern short remoteSelection;
+extern unsigned remoteActions, pendingActions;
+
+void queueSessionSignal(unsigned flags);
+unsigned sessionSignals();
+void clearSessionSignal(unsigned flags);
+void setSessionSignal(unsigned flags);
+void sendSessionSignals();
+void receiveSessionSignals(unsigned flags);
+void sendMenuChoice(short value, int confirm, int cancel, int finalChoice);
+void receiveMenuChoice(ChoiceMessage choice);
+short remoteMenuChoice();
+void sendMenuPreview(short first, short second, unsigned flags);
+void receiveMenuPreview(PreviewMessage menu);
+void sendMenuConfirmation(short first, short second);
+void receiveMenuConfirmation(ConfirmationMessage choice);
+void sendMenuCursor(short cursor);
+void receiveMenuCursor(short cursor);
+
+struct SessionTimer {
+    float secondsPerTick;
+    unsigned unused;
+    long long start, accumulated;
+    int running;
+    int isRunning();
+    float seconds();
+    void restart();
+};
+
+extern SessionTimer linkTimer, heartbeatTimer, recordTimer;
+extern int onlineEnabled, sessionSuspended, ignoreSessionTimeout, sessionClosing;
+extern unsigned lastMessageTime;
+extern SessionPacket sessionRecords;
+void pollLinkStatus();
+int linkActive();
+int sendHeartbeat();
+void sendSessionRecords();
+int updateMenuSession();
