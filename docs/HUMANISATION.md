@@ -4028,3 +4028,29 @@ both rates, model replacements, task releases, smoke delays, lights
 and individual queue words. Address and undefined-behavior checks
 pass for these fixtures. The extra storage and initialization apply
 only to the tests.
+
+## Recorded sparks and motion trails
+
+The G-effe task uses the same 0x110-byte task and 48-byte spark
+layout as the fireworks. It clamps the count to 20, delays each
+spark independently and records long event 9 on the host. The writer
+packs red above green and blue above alpha. The playback reader
+consumes bytes in address order, reversing each of these pairs. At
+the ends of the blend the renderer copies the opposite color from
+the limiting value of the interior formula. The first endpoint omits
+alpha. The optional animated quad uses nine UV rectangles. The base
+quad reads its coordinates and texture from the first of four
+0xa0-byte textured packets. This also identifies the array passed
+to the two firework renderers, where the parameter goes unused.
+
+Each item tracking slot owns a strip with eight pairs of transformed
+endpoints. Frame zero advances without submitting any vertices.
+Subsequent draws write the current pair and submit the last eight in
+reverse time order. A pause stops the counter but still refreshes
+the current pair. Both views share the history.
+
+Tests check the recorded words and playback byte order, delayed
+activation, the separate overlay flag, color boundaries, task
+cleanup and the two-view vertex streams through twelve frames and
+a pause. The effect and item fixtures pass address and undefined-
+behavior checks.

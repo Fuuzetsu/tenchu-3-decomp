@@ -32,7 +32,7 @@ struct TexturedPacket {
     PacketST st[4];
     PacketUV uv[4];
     unsigned flags;
-    unsigned unknown94[3];
+    unsigned texture, unknown98[2];
 };
 
 struct SolidPacket {

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "stage.h"
+#include "motion_trail.h"
 
 struct ItemShadow {
     Vec4 center;
@@ -61,7 +62,7 @@ struct ItemManager : Task {
     short time;
     unsigned short flags;
     WorldItem slots[64];
-    unsigned char unknownBA40[0x1500];
+    MotionTrail trails[16];
     WorldItem *ring[16];
     short soundDelay[8];
 };

@@ -3,10 +3,10 @@
 #include "lighting.h"
 #include "screen.h"
 
-// Taking a reference keeps the lower-bound comparison as a memory operand on VC7.1.
+// VC7.1 changes the lower-bound load if the angle argument is parenthesized.
 #define WRAP_FIREWORK_ANGLE(angle) \
     (angle) += ((angle) > 3.1415927f ? -6.2831855f : 0.0f) + \
-               (static_cast<const float &>(angle) < -3.1415927f ? 6.2831855f : 0.0f)
+               (angle < -3.1415927f ? 6.2831855f : 0.0f)
 
 #define FIREWORK_TILE(points) \
     (points)[0].u = 128.5f / 256; (points)[0].v = 128.5f / 256; \

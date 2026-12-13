@@ -55,7 +55,7 @@ case "${1:-}" in
     .build/test-explosions
     "${host[@]}" -fno-pie -no-pie -ftrivial-auto-var-init=zero tools/tests/fireworks.cpp src/system/{block_pool,task}.cpp \
         src/math/{angles,copy,distance,orientation,products,truncate,vector}.cpp src/draw/{effect_queue,effect_view}.cpp \
-        src/stage/{fireworks,firework_draw,firework_trail_draw,firework_streak}.cpp -o .build/test-fireworks
+        src/stage/{effect_slots,g_effect,g_effect_draw,fireworks,firework_draw,firework_trail_draw,firework_streak}.cpp -o .build/test-fireworks
     .build/test-fireworks
     "${host[@]}" -fno-pie -no-pie -ftrivial-auto-var-init=zero tools/tests/power_effects.cpp src/system/{block_pool,task}.cpp \
         src/math/{angles,copy,vector}.cpp src/draw/{effect_queue,effect_view}.cpp \
@@ -155,6 +155,7 @@ case "${1:-}" in
         src/math/{copy,distance,vector}.cpp -o .build/test-recovery
     .build/test-recovery
     "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing tools/tests/items.cpp tools/tests/item_actions.cpp \
+        src/stage/motion_trail.cpp src/math/{projection,transform}.cpp \
         src/stage/{item_devices,item_transform,item_fireworks}.cpp \
         src/stage/{caltrop_group,item_bait,item_caltrop,item_whistle}.cpp \
         src/stage/{enemy_init,item_collect,item_pickup,item_place,item_placement,terrain_contact}.cpp \

@@ -1,6 +1,6 @@
 #include "firework_quad.h"
 
-int renderFirework(Firework *firework, int mode, unsigned char *tiles)
+int renderFirework(Firework *firework, int mode, TexturedPacket *tiles)
 {
     int count = 0, nViews = 1;
     float factor = 1.0f;

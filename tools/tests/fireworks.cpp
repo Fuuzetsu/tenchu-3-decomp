@@ -1,6 +1,7 @@
 // Firework tasks with fixed random draws and a translation-only camera.
 #include "audio.h"
 #include "effect_render.h"
+#include "effect_playback.h"
 #include "explosion.h"
 #include "fireworks.h"
 #include "screen.h"
@@ -9,13 +10,19 @@
 #include "test_view.h"
 
 unsigned gameFlags, stageSignals, repeatButtons[2];
-unsigned char effectTileData[128];
 int effectViewIndex;
 static int sound, lightsAdded;
 static Vec4 lightColor;
 static float lightRadius;
 
-int randomBelow(int limit) { assert(limit == 360); return 0; }
+static int online, host;
+int onlineSessionActive() { return online; }
+int isSessionHost() { return host; }
+int randomBelow(int limit)
+{
+    assert(limit == 360 || limit == 5 || limit == 15);
+    return limit == 5 ? 1 : 0;
+}
 float randomUnit() { return 0.0f; }
 void playPositionSound(unsigned short id, const Vec4 *) { sound = id; }
 int addDynamicLight(const Vec4 *, const Vec4 *color, float radius, int enabled, unsigned flags)
@@ -35,6 +42,7 @@ ApiMatrix *apiIdentity(ApiMatrix *out)
     static_cast<Matrix4 &>(*out) = identity;
     return out;
 }
+template <> void drawSolidList<LineList, BlendOne>(int, unsigned) { assert(false); }
 template <> void drawTextureQuad<BlendOne>(int, unsigned) { assert(false); }
 template <> void drawTextureQuad<InverseSourceAlpha>(int, unsigned) { assert(false); }
 
@@ -158,6 +166,64 @@ static void checkTrailViews()
     assert(!puffs[0].life && puffs[1].life == 3 && effectCount[0] == 4);
 }
 
+static void checkGEffect()
+{
+    Vec4 pos = position;
+    Vec4 start = {200, 255, 240, 130}, end = {253, 254, 67, 133};
+    clearRecordedEffects();
+    online = host = 1;
+    auto *effect = static_cast<Firework *>(createGEffect(40, &pos, &start, &end));
+    auto *dots = static_cast<FireworkSpark *>(effect->particles);
+    assert(effect->count == 20 && longEffectCount == 1 && longEffects[0].type == 9);
+    auto *fields = longEffects[0].value;
+    assert(fields[0] == 10 && fields[1] == -50 && fields[2] == 500 && fields[3] == 20);
+    // The playback fixture reads these pairs back in little-endian order.
+    assert((unsigned short)fields[4] == 0xfdfe && fields[5] == 0x4385);
+    assert(!fields[6] && !longEffects[0].option);
+    resetEffectQueue();
+    runTasks(0);
+    assert(lightRadius == 150 && effect->age == 1 && effect->frameTime == 2);
+    assert(!dots->phase && !dots->delay && effectCount[0] == 2);
+    auto *p = EFFECT_WORDS(0);
+    assert(p[3].bits == 2 && p[26].scalar == 0.5f && p[27].scalar == 2056.0f/4096);
+    assert(p[46].bits == 22 && !p[67].bits);
+
+    gameFlags = SplitScreen;
+    resetEffectQueue();
+    runTasks(0);
+    assert(dots[19].phase == 1 && dots->position.z == 505 && dots->progress == 0.05f);
+    assert(effectCount[0] == 2 && effectCount[1] == 2 && effect->frameTime == 1);
+    p += 46;
+    assert(p[0].bits == 182 && p[181].bits == 20 && p[24].bits == 0xfdfe43);
+    assert(p[23].scalar == 500 && p[27].scalar == 505);
+    resetEffectQueue();
+    runTasks(1);
+    assert(dots->progress == 0.05f && effect->frameTime == 1);
+    gameFlags = 0;
+
+    // Mode 4 enables the additional nine-frame overlay.
+    resetEffectQueue();
+    effect->frameColor = 0x80ff0000;
+    assert(renderGEffect(effect, 6, effectTileData + 2) == 20);
+    assert(effectCount[0] == 3 && p[3].bits == 6 && p[25].bits == effect->frameColor);
+    assert(p[26].scalar == 3336.0f/4096 && p[27].scalar == 512.0f/4096);
+    for (int i = 1; i < 20; ++i) {
+        resetEffectQueue();
+        runTasks(0);
+    }
+    assert(!effect->particles);
+    runTasks(0);
+    assert(taskCount == 2);
+
+    host = 0;
+    createGEffect(1, &pos, &start, &end);
+    stageSignals = EndStage;
+    runTasks(0);
+    runTasks(0);
+    assert(taskCount == 2 && longEffectCount == 1);
+    stageSignals = online = 0;
+}
+
 int main()
 {
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
@@ -172,4 +238,5 @@ int main()
     checkBurst();
     checkTrail();
     checkTrailViews();
+    checkGEffect();
 }

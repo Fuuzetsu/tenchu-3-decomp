@@ -2,6 +2,7 @@
 #include "block_pool.h"
 #include "body_list.h"
 #include "controller.h"
+#include "draw_packets.h"
 #include "effect_render.h"
 #include "item_manager.h"
 #include "item_actions.h"
@@ -667,6 +668,54 @@ static void checkPinwheel()
     finish();
 }
 
+SpritePacket *spriteBuffer;
+ApiVector4::ApiVector4(float a, float b, float c, float d)
+{
+    x = a; y = b; z = c; w = d;
+}
+void drawSolidStrip(int, unsigned) { assert(false); }
+
+static void checkMotionTrail()
+{
+    MotionTrail trail = {};
+    Vec4 a = {1, 2, 3, 1}, b = {4, 5, 6, 1};
+    Vec4 start = {10, 20, 30, 240}, end = {18, 28, 38, 0};
+    initMotionTrail(&trail, &a, &b, &start, &end);
+    resetEffectQueue();
+    drawMotionTrail(&trail, &identity);
+    assert(trail.frame == 1 && !effectCount[0]);
+    Matrix4 pose = identity;
+    gameFlags = SplitScreen;
+    for (int frame = 1; frame <= 12; ++frame) {
+        pose.rows[3].x = (float)frame;
+        resetEffectQueue();
+        drawMotionTrail(&trail, &pose);
+        int count = frame < 8 ? frame : 8;
+        assert(trail.frame == frame+1);
+        for (int view = 0; view < 2; ++view) {
+            auto *words = EFFECT_WORDS(view);
+            assert(effectCount[view] == 1 && words[0].bits == 22u + 8*count);
+            assert(words[1].bits == EFFECT_ADDRESS(drawSolidStrip));
+            assert(words[words[0].bits-1].bits == 2u*count);
+            for (int i = 0; i < count; ++i) {
+                auto *edge = words + 21 + 8*i;
+                assert(edge[0].scalar == 1+frame-i && edge[1].scalar == -2);
+                assert(edge[4].scalar == 4+frame-i && edge[5].scalar == -5);
+                assert(edge[3].bits == edge[7].bits);
+                if (count == 8) {
+                    unsigned alpha = 240 - 30*i;
+                    assert(edge[3].bits == ((alpha << 24) | ((30+i) << 16) | ((20+i) << 8) | (10+i)));
+                }
+            }
+        }
+    }
+    gameFlags = GamePaused;
+    resetEffectQueue();
+    drawMotionTrail(&trail, &identity);
+    assert(trail.frame == 13 && effectCount[0] == 1 && !effectCount[1]);
+    gameFlags = 0;
+}
+
 #include "item_behavior.cpp"
 
 int main()
@@ -688,6 +737,7 @@ int main()
     checkItemViews();
     checkSpawn();
     checkPinwheel();
+    checkMotionTrail();
     checkBehavior();
     releaseBodyLists();
 }

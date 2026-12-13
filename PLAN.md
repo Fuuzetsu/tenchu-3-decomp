@@ -1193,3 +1193,10 @@ remaining ground actions and the effects they schedule.
 checks 1,046,977 code/table bytes, 226,199 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Trace the other
 users of the shared effect data and the remaining item callbacks.
+
+## Recorded sparks and motion trails
+
+2,501 reviewed functions and 51 generated entries match. The build
+checks 1,053,507 code/table bytes, 226,948 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Continue with
+the item callbacks that sample the motion trails.

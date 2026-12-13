@@ -1,7 +1,7 @@
 #include "explosion.h"
 #include "firework_quad.h"
 
-int renderFireworkTrail(Firework *trail, int mode, unsigned char *tiles)
+int renderFireworkTrail(Firework *trail, int mode, TexturedPacket *tiles)
 {
     int count = 0, nViews = 1;
     float weight = 1.0f;
