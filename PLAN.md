@@ -1081,3 +1081,10 @@ of effect 29 and reconnect the fire burst path to stage 8.
 checks 913,804 code/table bytes, 224,480 data bytes, 23,383,339 BSS bytes
 and 632 bytes of exception code and metadata. Follow the nearby fireA
 children back into the model effect controller.
+
+## FireA children and cutscene flash
+
+2,250 reviewed game functions and 51 generated entries match. The build
+checks 924,335 code/table bytes, 224,486 data bytes, 23,383,339 BSS bytes
+and 632 bytes of exception code and metadata. Follow Karyu and its four
+layers between the cutscene flash and gauge routines.

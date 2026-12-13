@@ -76,6 +76,7 @@ ApiVector4 *apiNormalize4(ApiVector4 *out, const ApiVector4 *v)
 }
 
 template <> void drawTextureQuad<BlendOne>(int, unsigned) { assert(false); }
+template <> void drawTextureQuad<InverseSourceAlpha>(int, unsigned) { assert(false); }
 template <> void drawTextureQuads<BlendOne>(int, unsigned) { assert(false); }
 template <> void drawTextureQuads<InverseSourceAlpha>(int, unsigned) { assert(false); }
 template <> void drawSolidFace<TriangleStrip, BlendOne>(int, unsigned) { assert(false); }
@@ -352,6 +353,8 @@ static void checkFireBursts()
     stop();
 }
 
+void checkFireEffects();
+
 int main()
 {
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
@@ -368,4 +371,5 @@ int main()
     checkGlows();
     checkChanges();
     checkFireBursts();
+    checkFireEffects();
 }

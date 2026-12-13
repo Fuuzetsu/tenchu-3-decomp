@@ -34,7 +34,7 @@ void updateFireEffect(void *data)
         ++fire->phase;
         break;
     case 1:
-        fire->particles = (FireParticles *)createTask(updateFireParticles, 0x59d8, sizeof(FireParticles), "FAfire");
+        fire->particles = (FireSprites *)createTask(updateFireParticles, 0x59d8, sizeof(FireSprites), "FAfire");
         if (fire->particles) {
             fire->particles->alternate = drawFireParticles;
             fire->particles->position = fire->position;
@@ -65,4 +65,9 @@ void updateFireEffect(void *data)
         ++fire->phase;
         break;
     }
+}
+
+void stopFireEffect(FireEffect *effect)
+{
+    effect->stop = 1;
 }

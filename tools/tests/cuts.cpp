@@ -87,7 +87,7 @@ Task *createIzuThunder(const Vec4 *p) { return record(Thunder, p); }
 Task *createCutWind(const Vec4 *p, short cut) { return record(Wind, p, cut); }
 Task *createRingDust(const Vec4 *p, float radius, int mode) { return record(Ring, p, int(radius), mode); }
 void createAppearGroup(short cut) { record(Appear, nullptr, cut); }
-Task *createCutFlash(const Vec4 *p, short delay) { return record(Flash, p, delay); }
+Task *createCutFlash(const Vec4 *p, int duration) { return record(Flash, p, duration); }
 Task *createColoredDust(Vec4 *p, unsigned color) { return record(Dust, p, color); }
 void startCutSphere() { record(Sphere); }
 Task *createPulse() { return record(Pulse); }

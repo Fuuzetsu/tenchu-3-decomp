@@ -3,33 +3,41 @@
 #include "game_math.h"
 #include "task.h"
 
-struct FireParticles : Task {
+struct FireSprites : Task {
     const Vec4 *position;
-    unsigned char unknown24[0xde];
+    Vec4 points[6], velocity[6];
+    float size[6];
+    unsigned char alpha[6];
     short phase, stop;
 };
 
 struct FireSmoke : Task {
     const Vec4 *position;
-    unsigned char unknown24[0xea];
+    Vec4 points[6], velocity[6];
+    float size[6];
+    unsigned char alpha[6];
+    short tile[6];
     short phase, stop;
 };
 
 struct FireFlash : Task {
     Vec4 position;
-    float unknown30;
+    float size;
     unsigned char alpha;
     short phase;
 };
 
 struct FireTrail : Task {
     Vec4 points[20];
-    unsigned char unknown160[0x1ce];
+    Vec4 velocity[20];
+    float size[20];
+    unsigned char alpha[20];
+    short tile[20], life;
     short phase;
 };
 
 struct FireEffect : Task {
-    FireParticles *particles;
+    FireSprites *particles;
     FireSmoke *smoke;
     FireFlash *flash;
     FireTrail *trail;
@@ -47,3 +55,11 @@ void updateFireFlash(void *data);
 void drawFireFlash(void *data);
 void updateFireTrail(void *data);
 void drawFireTrail(void *data);
+
+void stopFireEffect(FireEffect *effect);
+void resetFireSprite(FireSprites *fire, int i);
+void resetFireSmoke(FireSmoke *smoke, int i);
+void renderFireParticles(FireSprites *fire, int screen);
+void renderFireSmoke(FireSmoke *smoke, int screen);
+void renderFireFlash(FireFlash *flash, int screen);
+void renderFireTrail(FireTrail *trail, int screen);

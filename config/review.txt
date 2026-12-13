@@ -301,6 +301,7 @@
 0018beb0 0018beb0 reviewed Vectors, angles and random numbers
 0018bf00 0018f180 reviewed Stage 8 fire burst and recorded effect 29
 0018f710 0018f770 reviewed Legacy joints, stage effects and cloth wind
+0018f9e0 001922b0 reviewed FireA children and cutscene flash
 001957c0 00197610 reviewed Stealth gauge awards and fragments
 00197fd0 00198120 reviewed Skill demonstration and reveal
 001983d0 00198c70 reviewed Skill demonstration geometry

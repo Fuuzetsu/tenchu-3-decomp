@@ -3606,3 +3606,26 @@ checking per-view command counts, blend callbacks, first and last
 alpha values, delays, position recording, smoke geometry counts and
 the separate stage-end path. Address and undefined-behavior checks
 also pass.
+
+## FireA children and cutscene flash
+
+The model fire controller binds two persistent six-sprite groups to a
+borrowed point and copies that point for a flash and a smoke trail.
+The two persistent groups check area activity before both motion and
+drawing. Stop requests propagate to those groups alone. The flame
+callback retains four local light components without submitting them.
+The task record is called FireSprites to distinguish it from the
+unrelated candle particle type.
+
+FAsm2 tests life before the phase-zero initializer can set it to sixty.
+BlockPool clears the allocation and fireA only sets phase and positions.
+The scheduler test confirms immediate retirement on that path. A
+separate seeded task exercises the twenty-quad trail through expiry.
+The other checks cover the six-step flash, inactive frames, redraws,
+both views, source motion, particle renewal and parent stop propagation.
+
+The cutscene flash takes a duration supplement of 220, 70 or 0 ticks
+from the stage 5, 8 and 9 callbacks. Its world sprite expands for
+fifteen steps and disappears for the last ten ticks. A white screen
+quad covers all phases. The host test checks every sprite size and
+screen alpha through the recovered additive blend and draw queues.

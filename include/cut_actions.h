@@ -23,7 +23,7 @@ void setLifeMode(Task *effect, short mode);
 Task *createMysticEffect(const Vec4 *position, int mode);
 Task *createHyaBlood(const Vec4 *position);
 Task *createHyaDrops(const Vec4 *position);
-Task *createCutFlash(const Vec4 *position, short delay);
+Task *createCutFlash(const Vec4 *position, int duration);
 void createAppearGroup(short cut);
 CutExplosion *createCutExplosion(const Vec4 *position, short delay);
 Task *createShimmer(const Vec4 *direction);
