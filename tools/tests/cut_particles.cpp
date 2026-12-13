@@ -1,4 +1,5 @@
 #include "cut_circle.h"
+#include "cut_commands.h"
 #include "explosion.h"
 #include "enemy_aura.h"
 #include "model_draw.h"
@@ -286,7 +287,7 @@ static void checkMirror()
 {
     static Actor actor;
     Vec4 center = {50, -40, 200, 1};
-    triggerCutEffect(&actor, &center, 0, 0);
+    stageCutCommands[5](&actor, &center, 0, 0);
     assert(explosion != &center && explosion == &cutExplosionPosition && explosion->x == 50);
     static JointPose poses[34];
     Actor *savedPlayer = playerActors[0];
@@ -297,7 +298,7 @@ static void checkMirror()
     actor.lighting.submittedFrame = renderFrame;
     missionFlags = 1;
     firstProjection.rows[2].z = 0.001f;
-    triggerCutEffect(&actor, &center, 0, 1);
+    stageCutCommands[5](&actor, &center, 0, 1);
     auto *aura = static_cast<SkullAura *>(taskHead->next);
     auto *mirror = static_cast<MirrorEffect *>(aura->next);
     assert(mirror->update == updateMirrorEffect && actor.lighting.lightScale.w == 32);

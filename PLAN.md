@@ -1556,3 +1556,9 @@ functions.
 Forty functions match for the stage 9 callback, joint lights,
 healing, model fade, fuse, wand, AyaSpk and IzaEf. The totals are
 3,141 reviewed and 51 generated functions.
+
+## Stage cut commands and particle tasks
+
+The 28-entry callback table and 31 functions match, including
+MothF, CDust, DAura, HdMoe and Curse. The totals are 3,172 reviewed
+and 51 generated functions.

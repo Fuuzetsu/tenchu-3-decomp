@@ -254,8 +254,11 @@
 000b7970 000b79e0 reviewed Stage lifecycle and event state
 000b7a50 000b8530 reviewed Mission events, scene files and captions
 000b8610 000b99d0 reviewed Scene playback and sound banks
+000bc300 000bc420 reviewed Stage cut commands and particle tasks
 000bc560 000bc560 reviewed Ground circle and mirror capture
+000bc5e0 000bc670 reviewed Stage cut commands and particle tasks
 000bc6c0 000bc6c0 reviewed Cutscene light commands and attachments
+000bc8c0 000bc8c0 reviewed Stage cut commands and particle tasks
 000bd170 000bd4f0 reviewed Stage lifecycle and event state
 000bd580 000bd580 reviewed Flame tasks, event lights and heat shimmer
 000bec40 000bec40 reviewed Scene playback and sound banks
@@ -301,17 +304,22 @@
 000f7e80 000fafa0 reviewed Stage ripples and spray
 000fb2f0 000fc490 reviewed Thunder and lightning
 00101f00 00101f00 library D3DX four-vector scale inline
+00103680 00103680 reviewed Stage cut commands and particle tasks
 0010e640 0010e730 reviewed Legacy joints, stage effects and cloth wind
 0010f6c0 0010fb80 reviewed Ground dust, sparks and recorded effects
 001185b0 00118a70 reviewed Ground dust, sparks and recorded effects
 0011f740 00121500 reviewed LifeC and Mystic particles
 00121a70 00123850 reviewed Hya sprays and stage 5 appearances
 00123de0 001250e0 reviewed Ground circle and mirror capture
+00125db0 00126200 reviewed Stage cut commands and particle tasks
 00126730 001276a0 reviewed Cutscene light commands and attachments
 00127b60 00128200 reviewed Fixed spheres and cutscene discharge
+001287e0 00128bb0 reviewed Stage cut commands and particle tasks
 0012e020 0012e0f0 reviewed Cutscene light commands and attachments
+0012e1a0 0012e710 reviewed Stage cut commands and particle tasks
 0012ec40 0012ec40 reviewed Joint bleeding and cut timing
 00131450 00132140 reviewed Cutscene light commands and attachments
+001335a0 001344b0 reviewed Stage cut commands and particle tasks
 001349e0 00134ab0 reviewed Electrical damage and cutscene arcs
 00134b00 00134dc0 reviewed Fixed spheres and cutscene discharge
 00134ee0 00134ee0 reviewed Directional lens flares

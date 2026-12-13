@@ -5449,3 +5449,25 @@ two SPdmg variants, and the out-of-range case. It checks real
 child tasks, fades, endpoint geometry, queue lengths, split-screen
 commands, cut changes and shutdown. The two spark renderers share
 the eight-point batch code, with separate matching compiled bodies.
+
+## Stage cut commands and particle tasks
+
+The 28 entries at 0x4789d0 select callbacks by stage. Slots 2 and
+7 share the joint cut handler. Stages 5 and 9 reuse the previously
+matched particle and light callbacks. The new command tests reach
+all ten populated slots through the table. They check joint cuts,
+wind, three water sprays, the extra ripple, bleed flags, portal
+visibility and the effect arguments passed by stages 4, 6 and 17.
+
+MothF follows the selected joint until the cut changes. CDust places
+60 particles around a point 200 units ahead of the camera. Each
+new particle samples the surface before its random height offset.
+The distance fade can be overridden by a quarter of the remaining
+life, including while opacity is still rising. DAura follows joint
+9 and steps 32 slots, drawing only the first 16. Its initial setup
+does not write alpha. HdMoe draws all 30 slots even at zero life.
+Curse samples the preceding equipment trail pair without wrapping.
+A zero index would read before the array, so the fixture uses index
+one. It checks the midpoint, tile animation and 60-frame fade limit.
+The tests also exercise alternate draws, wind drift, range culling,
+cut changes, stage shutdown and scene cancellation.

@@ -16,7 +16,6 @@
 
 unsigned gameFlags, stageSignals, repeatButtons[2];
 float captureWidth = 640, captureHeight = 480;
-Wind *stageWind;
 int online, effectRoll = -1;
 int onlineSessionActive() { return online; }
 float roll = 0.5f;
@@ -436,6 +435,7 @@ void checkStageRipples();
 void checkFrameEffects();
 void checkAuras();
 void checkCutLights();
+void checkCutCommands();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -463,6 +463,7 @@ int main()
     checkFrameEffects();
     checkAuras();
     checkCutLights();
+    checkCutCommands();
     checkCutParticles();
     checkRibbons();
 }

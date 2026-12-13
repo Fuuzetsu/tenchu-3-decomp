@@ -1,5 +1,6 @@
 #include "attachment.h"
 #include "cut_lights.h"
+#include "cut_commands.h"
 #include "effect_render.h"
 #include "mission_event.h"
 #include "model_motion.h"
@@ -22,7 +23,7 @@ static Vec4 value;
 static void command(int type)
 {
     assert(taskCount == 2);
-    triggerCutLight(&owner, &value, 12, type);
+    stageCutCommands[9](&owner, &value, 12, type);
 }
 
 static void tick(int alternate = 0)
