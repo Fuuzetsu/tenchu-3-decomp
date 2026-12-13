@@ -64,7 +64,7 @@ float cosine(float angle) { return std::cos(angle); }
 float randomUnit() { return 0.5f; }
 int randomBelow(int bound) { assert(bound == 100); return roll; }
 void createGroundDust2(Vec4 *) { ++dust; }
-void createCutEffect(Actor *actor, ModelLighting *model, unsigned short joint, const Vec4 *dir, short flags)
+void createCutEffect(Actor *actor, ModelLighting *model, unsigned short joint, Vec4 *dir, short flags)
 {
     assert(!actor && model == cutRequest.model && joint == 10 && flags == 1);
     assert(dir->z == 1 && dir->w == 0);

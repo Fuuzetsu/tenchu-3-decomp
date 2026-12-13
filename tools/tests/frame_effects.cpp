@@ -1,3 +1,4 @@
+#include "blood_effects.h"
 #include "audio.h"
 #include "controller.h"
 #include "effect_playback.h"
@@ -17,9 +18,8 @@ extern int online, effectRoll;
 extern unsigned splitPacketCalls;
 unsigned short regionalEffectMode;
 static int host, positional, global, modelEffect;
-static int cuts, jointIndex, cutFlags, displayCount, displayPlayer;
+static int displayCount, displayPlayer;
 static unsigned displayFlagsSeen;
-static Vec4 cutDirection;
 static Actor actor, target;
 
 int randomInt() { return effectRoll; }
@@ -34,14 +34,6 @@ int playEffect(unsigned short id, unsigned char source)
     assert(source == 0);
     global = id;
     return 1;
-}
-void createCutEffect(Actor *source, ModelLighting *model, unsigned short joint, const Vec4 *direction, short flags)
-{
-    assert(source == &actor && model == &actor.lighting);
-    ++cuts;
-    jointIndex = joint;
-    cutFlags = flags;
-    cutDirection = *direction;
 }
 void queueHealthDisplay(int mode, Actor *source, int extended, unsigned flags)
 {
@@ -113,6 +105,19 @@ static void voices()
     actor.type = nullptr;
 }
 
+static CutSpray *latestCut(int joint, int flags)
+{
+    auto *streams = static_cast<CutStreams *>(taskHead->next);
+    auto *spray = static_cast<CutSpray *>(streams->next);
+    assert(streams->update == updateCutStreams && spray->update == updateCutSpray);
+    assert(streams->flags == flags && spray->flags == flags);
+    assert(spray->actor == &actor && spray->model == &actor.lighting && streams->model == spray->model);
+    assert(streams->joint == joint && spray->joint == joint);
+    return spray;
+}
+
+static void clear();
+
 static void directedEffects()
 {
     actor.shotTarget = &target;
@@ -120,13 +125,15 @@ static void directedEffects()
     target.playerIndex = 1;
     for (int i = 0; i < 6; ++i) {
         applyFrameEffect(&actor, 5, i);
-        assert(cuts == i + 1 && cutFlags == 1);
-        assert(jointIndex == (i == 1 ? 26 : i == 5 ? 8 : 31));
+        assert(taskCount == 2 + 2*(i+1));
+        latestCut(i == 1 ? 26 : i == 5 ? 8 : 31, 1);
         assert(positional == 1 && displayCount == (i == 5 ? 5 : i + 1));
         assert(displayPlayer == 1 && displayFlagsSeen == 1);
     }
     applyFrameEffect(&actor, 8, 0);
-    assert(cuts == 7 && cutFlags == 8 && global == 1 && displayCount == 5);
+    assert(taskCount == 16 && global == 1 && displayCount == 5);
+    latestCut(31, 8);
+    clear();
     for (int model : {43, 44, 54}) {
         actor.lighting.modelId = model;
         positional = global = 0;
@@ -137,14 +144,18 @@ static void directedEffects()
     target.position = {3, 4, 0, 1};
     actor.lighting.joints[10].world.rows[3] = {3, 4, 10, 1};
     applyFrameEffect(&actor, 6, 10);
-    assert(cutDirection.z == 1 && jointIndex == 10 && !cutFlags && positional == 3566);
+    assert(taskCount == 2 && positional == 3566);
     applyFrameEffect(&actor, 9, 10);
-    assert(cutDirection.z == 1 && cutFlags == 8 && global == 3566);
-    actor.shotTarget = nullptr;
+    assert(taskCount == 2 && global == 3566);
     actor.lighting.modelId = 0;
-    int before = cuts;
     applyFrameEffect(&actor, 6, 10);
-    assert(cuts == before && positional == 4);
+    assert(latestCut(10, 0)->direction.z == 1);
+    applyFrameEffect(&actor, 9, 10);
+    assert(latestCut(10, 8)->direction.z == 1.6f);
+    clear();
+    actor.shotTarget = nullptr;
+    applyFrameEffect(&actor, 6, 10);
+    assert(taskCount == 2 && positional == 4);
     applyFrameEffect(&actor, 7, 17);
     assert(modelEffect == 17);
     applyFrameEffect(&actor, 10, 23);

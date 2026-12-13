@@ -3314,3 +3314,27 @@ An online host records effect one before the split-screen gate.
 The host test drives a complete lifetime, inactive position, stage
 two and nine exclusions, two-view redraw and early teardown. It uses
 a fixed height and face to check the collision and fallback paths.
+
+## Cut spray, streams and surface marks
+
+Actors and animation events can start kiriti and kiri2 together. Both
+use the joint transform, a normalized direction and randomized particle
+timers. The forty free drops and five attached strips have different
+launch speeds, spread, growth and fading. A host packs the direction
+in place before either task takes a copy. The event declaration now
+reflects that write. Only drop zero tests for marks. On a wall hit
+it takes the computed face normal, while the short ground probe uses
+the stored one. The ground branch copies X, Z and W back to themselves.
+
+The kabeti task increments a five-bit slot index before adding each
+mark. Each slot has six quads and a 2,500-tick lifetime. The wall
+axis calculation reads overlapping triples of floats beginning with
+the old first corner. On the ground, stages zero, five and 28 subtract
+two from the center height once per quad. The common draw code keeps
+the last corner's transformed Z for sorting.
+
+The frame-event tests now examine both real tasks, including the
+suppression of three model IDs. Controlled contact results separate
+the two normal fields. The split-screen test checks the packed
+direction, both particle batches, wall-axis indexing, mark reuse,
+all 192 submissions per view, fade and stage teardown.

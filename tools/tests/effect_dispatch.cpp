@@ -52,7 +52,7 @@ ON_MODEL(createKWarp, 89)
 AT_POINT(createRock, 96)
 AT_POINT(endEnchant, 100)
 
-void createCutEffect(Actor *a, ModelLighting *m, unsigned short joint, const Vec4 *v, short flags)
+void createCutEffect(Actor *a, ModelLighting *m, unsigned short joint, Vec4 *v, short flags)
 {
     assert(a == &players[1] && m == model && joint == 0xff00 && flags == -514);
     float scale = 1.0f / 32767;

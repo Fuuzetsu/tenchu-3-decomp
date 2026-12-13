@@ -95,6 +95,7 @@ case "${1:-}" in
         tools/tests/skill_effects.cpp src/stage/{prop_draw,skill_cast,skill_draw,skill_dust,skill_glyphs,skill_motion}.cpp \
         tools/tests/wrath.cpp src/stage/{wrath,wrath_arcs,wrath_draw,wrath_lightning,wrath_motion,wrath_smoke,wrath_sprites}.cpp \
         tools/tests/blood.cpp src/stage/{death,death_draw}.cpp \
+        src/stage/{blood_draw,blood_marks,blood_surface,cut_draw,cut_motion,cut_spray}.cpp \
         src/draw/gauge_uv.cpp src/system/empty_task.cpp \
         src/stage/{colored_dust,dust_draw,effect_slots,ground_dust,hit_spark,spark_draw}.cpp \
         src/stage/{lightning,rain,rain_draw,rain_particles,rain_splash,thunder,weather_region}.cpp src/math/truncate.cpp \

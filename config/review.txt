@@ -170,6 +170,8 @@
 00061a60 00061a60 reviewed Detached joints and floor collision
 00061ae0 00062490 reviewed Ground probes and death marks
 00062c90 00062c90 reviewed Effect drawing and screen capture
+00062cb0 00065970 reviewed Cut spray, streams and surface marks
+00067910 00067910 reviewed Cut spray, streams and surface marks
 00067a20 0006a190 reviewed Breakable objects, debris and bamboo
 0006a1e0 0006a1e0 reviewed Vectors, angles and random numbers
 000977e0 00097d00 reviewed Matrix inversion

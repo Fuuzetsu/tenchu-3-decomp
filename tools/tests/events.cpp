@@ -41,7 +41,7 @@ void vibrate(int player, short small, short large, int frames)
     assert(small == 1 && large == 50 && frames == 9);
     ++vibrations[player];
 }
-void createCutEffect(Actor *target, ModelLighting *model, unsigned short joint, const Vec4 *dir, short flags)
+void createCutEffect(Actor *target, ModelLighting *model, unsigned short joint, Vec4 *dir, short flags)
 {
     assert(target == &subject && model == &subject.lighting && joint == 7 && flags == 41);
     cutAxis = *dir;

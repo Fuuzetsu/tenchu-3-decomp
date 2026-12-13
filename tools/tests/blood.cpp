@@ -3,6 +3,8 @@
 #include "effect_render.h"
 #include "recorded_frame.h"
 #include "screen.h"
+#include "model_motion.h"
+#include "view.h"
 #include "settings.h"
 #include "stage_props.h"
 #include <cassert>
@@ -103,8 +105,110 @@ static void stains()
     missionFlags = stageSignals = stageLayout = stageEventIndex = 0;
 }
 
+static void checkSpray();
+
 void checkBloodEffects()
 {
     ground();
     stains();
+    checkSpray();
+}
+
+static bool hitWall;
+
+int traceBodyFiltered(CollisionBody *body, const Vec4 *, CollisionResult *hit, unsigned mask, unsigned flags, int strict)
+{
+    assert(body->radius == 40 && mask == 0x40000 && flags == 0x200050 && !strict);
+    if (hitWall) {
+        hit->point = {1, 2, 200, 1};
+        hit->face.normal = {1, 0, 0, 0};
+        hit->face.storedNormal = {0, 0, 1, 0};
+    }
+    return hitWall;
+}
+
+ApiVector4 *apiNormalize4(ApiVector4 *out, const ApiVector4 *in)
+{
+    float length = squareRoot(in->x*in->x + in->y*in->y + in->z*in->z + in->w*in->w);
+    assert(length);
+    *out = ApiVector4(in->x/length, in->y/length, in->z/length, in->w/length);
+    return out;
+}
+
+static void checkSpray()
+{
+    static Actor actor;
+    static JointPose pose;
+    actor.playerIndex = 1;
+    actor.lighting.joints = &pose;
+    pose.world = identity;
+    pose.world.rows[3] = {0, 6, 200, 1};
+    setTestPositionActive(true);
+    currentStage = 5;
+    gameFlags = SplitScreen;
+    createBloodMarks();
+    assert(bloodMarks && bloodMarks->priority == 9299 && !bloodMarks->latest);
+    clearRecordedEffects();
+    Vec4 direction = {0, 0, 4, 0};
+    createCutEffect(&actor, &actor.lighting, 0, &direction, 10);
+    assert(direction.z == 1 && longEffectCount == 1 && !shortEffectCount);
+    assert(!longEffects[0].type && longEffects[0].option == 1 && longEffects[0].value[2] == 32767);
+    assert(longEffects[0].value[4] == 10 && taskCount == 5);
+    auto *streams = static_cast<CutStreams *>(bloodMarks->next);
+    auto *spray = static_cast<CutSpray *>(streams->next);
+    assert(streams->group == 3 && spray->group == 3);
+    assert(streams->life == 240 && spray->life == 240 && spray->direction.z == 1.6f);
+    tick(45);
+    assert(spray->timer[0] == 20 && spray->alpha[0] == 100);
+    assert(streams->size[0] == 22.5f && spray->size[0] == 20);
+    auto *p = EFFECT_WORDS(0) + EFFECT_OFFSETS(0)[5];
+    assert(p[25].bits == 0xc8600000 && p[27].scalar == 32.5f/256);
+    assert(p[1].bits == EFFECT_ADDRESS(drawTextureQuad<InverseSourceAlpha>));
+    tick(45);
+    assert(spray->landed && bloodMarks->latest == 1);
+    BloodMark &floor = bloodMarks->mark[1];
+    assert(floor.surface == BloodGround && floor.position.y == 10 && floor.normal.y == -1);
+    tick(51);
+    assert(floor.position.y == -2 && floor.life == 2499 && floor.alpha == 90);
+    assert(bloodMarks->latest == 1 && spray->alpha[0] == 98 && streams->alpha[0] == 92);
+    actor.lighting.renderFlags = 0x400;
+    tick(6);
+    tick(6);
+    assert(taskCount == 3);
+
+    actor.lighting.renderFlags = 0;
+    createForwardCut(&actor, &actor.lighting, 0, 1);
+    hitWall = true;
+    tick(51);
+    tick(51);
+    assert(bloodMarks->latest == 2);
+    BloodMark &wall = bloodMarks->mark[2];
+    assert(wall.surface == BloodWall && wall.ground == 10);
+    assert(wall.normal.x == 1 && !wall.normal.z && wall.normal.w == 1);
+    wall.corners[0][0] = {1, 2, 3, 1};
+    tick(57);
+    assert(bloodMarks->latest == 3 && wall.phase == 1 && absoluteValue(wall.drift[0].y - 0.09f) < 0.0001f);
+    // Overlapping triples of (1, 2, 3, 1, 2) give a normalized (-1, -1, -1) axis.
+    assert(absoluteValue(wall.corners[0][1].x - 6.196152f) < 0.001f);
+    hitWall = false;
+    actor.lighting.renderFlags = 0x400;
+    tick(18);
+    tick(18);
+    assert(taskCount == 3);
+    for (int i = 0; i < 31; ++i)
+        addBloodMark(&pose.world.rows[3], &wall.normal, 10, BloodGround);
+    assert(bloodMarks->latest == 2 && wall.surface == BloodGround && !wall.phase);
+    tick(192);
+    assert(wall.phase == 1 && wall.life == 2499);
+    wall.life = 2;
+    tick(192);
+    assert(wall.life == 1 && wall.alpha == 2);
+    tick(186);
+    assert(!wall.life && !bloodMarks->active[2]);
+    stageSignals = EndStage;
+    tick(0);
+    tick(0);
+    assert(!bloodMarks && taskCount == 2);
+    setTestPositionActive(false);
+    gameFlags = stageSignals = 0;
 }

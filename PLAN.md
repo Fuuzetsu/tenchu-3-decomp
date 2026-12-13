@@ -990,3 +990,10 @@ effect and its stage-surface queries through the recorded effect path.
 checks 770,891 code/table bytes, 223,006 data bytes, 23,383,315 BSS bytes
 and 632 bytes of exception code and metadata. Continue into the two
 joint-driven cut effects and their shared contact marks.
+
+## Cut spray, streams and surface marks
+
+2,042 reviewed game functions and 51 generated entries match. The build
+checks 784,693 code/table bytes, 223,218 data bytes, 23,383,319 BSS bytes
+and 632 bytes of exception code and metadata. Follow the Bleed effect
+through the two event callers and its cut-dependent lifetime.

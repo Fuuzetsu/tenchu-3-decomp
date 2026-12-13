@@ -18,7 +18,7 @@ ApiVector3 *apiCross3(ApiVector3 *out, const ApiVector3 *a, const ApiVector3 *b)
 
 int traceStageLine(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask, unsigned flags)
 {
-    assert(body->radius == 1 && mask == 0x20000 && !flags);
+    assert((body->radius == 1 || body->radius == 40) && mask == 0x20000 && !flags);
     assert(!delta->x && !delta->z && (delta->y == -body->position.y || delta->y == 5) && delta->w == 1);
     if (body->position.y == 1)
         return 0;

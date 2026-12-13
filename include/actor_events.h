@@ -36,7 +36,7 @@ void playActorVoice(Actor *actor, int voice);
 void applyFrameEffect(Actor *actor, unsigned short effect, unsigned short value);
 void startJointDischarge(Actor *actor, float scale);
 void breakModelApart(ModelLighting *model);
-void createCutEffect(Actor *actor, ModelLighting *model, unsigned short joint, const Vec4 *direction, short flags);
+void createCutEffect(Actor *actor, ModelLighting *model, unsigned short joint, Vec4 *direction, short flags);
 void setModelEffect(ModelLighting *model, short first, short second);
 Task *createHeart(Actor *actor, int joint, float duration);
 Task *createXRay(short type);
