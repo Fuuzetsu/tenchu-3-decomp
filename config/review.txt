@@ -395,6 +395,7 @@
 001dd230 001ddce0 reviewed Hit reactions and Ukemi
 001ddea0 001dedb0 reviewed Airborne hit reactions and lost items
 001df0c0 001e0620 reviewed Knockback and repeat hits
+001e09c0 001e2060 reviewed Hook pulls and wall impacts
 001e4b60 001e4b90 reviewed Enemy updates and frame playback
 001e59c0 001e59c0 reviewed Character grab actions
 001e59f0 001e6380 reviewed Dragging and blade clash actions

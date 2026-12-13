@@ -59,6 +59,11 @@ int traceEffectGround(float *height, float, float, float, Vec4 *normal)
 void displayActorHealth(Actor *, Actor *, int extended, unsigned) { assert(extended); ++healthCalls; }
 int actorMotionPosition(Vec4 *out, int bank, ModelLighting *model, int clip, int frame)
 {
+    if (clip == 9 || clip == 10) {
+        assert(model == &player.lighting && bank == 4 && frame == 7);
+        *out = {0, 0, clip == 9 ? -1.0f : 1.0f, 1};
+        return 1;
+    }
     assert((model == &player.lighting || model == &first.lighting) && bank == 3 && clip == 7 && !frame);
     *out = {1, 0, 2, 1};
     return 1;
@@ -332,6 +337,7 @@ static void drag()
 #include "hit_actions.cpp"
 #include "hit_launch.cpp"
 #include "knockback.cpp"
+#include "wall_impact.cpp"
 
 int main()
 {
@@ -348,4 +354,5 @@ int main()
     hitActions();
     hitLaunch();
     knockback();
+    hookAndWallImpact();
 }

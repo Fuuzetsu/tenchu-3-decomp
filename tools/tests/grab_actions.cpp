@@ -13,7 +13,7 @@ void vibrate(int slot, short low, short high, int frames)
 void shakeCamera(int player, int index, int type, const Vec4 *point)
 {
     assert(player == -1 && index == 1 && type == 0);
-    assert(point == &first.lighting.position || point == &first.stagePosition);
+    assert(point == &first.lighting.position || point == &first.stagePosition || point == &::player.lighting.position);
     ++shakes;
 }
 void playActorVoice(Actor *actor, int voice)

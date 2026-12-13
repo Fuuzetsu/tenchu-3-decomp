@@ -5139,3 +5139,25 @@ Tests exercise both directions and ranges, both heavy trajectories,
 all three landing sequences for rising hits and repeat counts one
 through four. They check the post-increment timing at 50 Hz and
 continue to the first recovery update.
+
+## Hook pulls and wall impacts
+
+Action 79 uses the owner of item 10002 to calculate the pull direction
+and distance. The initial vertical speed divides the height difference
+by 0.82 times the console rate. The horizontal component always uses
+0.82 times 60. A grounded actor plays motion 70 before the flight. On
+contact, phase one goes directly into the landing motion, bypassing the
+item loss call. The victim gets zero knockdown ticks as a player and
+20 before conversion as an enemy.
+
+Action 81 starts a tumble. A wall normal within 45 degrees of the
+appropriate facing direction changes the animation, triggers the wire
+effect and anchors the actor when the root crosses zero on the local
+Z axis. The sign depends on whether the hit came from the front or
+behind. A ground landing instead goes through motion 214. It waits
+for another ground contact if still airborne at the end of the motion.
+
+The contact tests check the hook velocities at both rates with identical
+positions, both starting phases, the excluded 45 degree boundary, both
+signs of the wall anchor check, the camera and particle calls and the
+full recovery sequence with and without wall contact.

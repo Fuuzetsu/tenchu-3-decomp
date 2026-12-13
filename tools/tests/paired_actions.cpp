@@ -26,7 +26,7 @@ int isSessionHost() { return 0; }
 int blendModelAnimation(ModelLighting *, int, unsigned, int frames) { assert(frames >= 1); return 1; }
 void jointPosition(Vec4 *out, ModelLighting *model, int index)
 {
-    assert(index == 6 || index == 1 || index == 2 || index == 9 || index == 20);
+    assert(index == 6 || index == 0 || index == 1 || index == 2 || index == 9 || index == 20);
     *out = model->position;
     out->x += 3;
     out->y += 7;
@@ -42,7 +42,7 @@ int inFallZone(const Vec4 *, int layer) { return layer == 5; }
 void playActorSound(unsigned short id, CollisionBody *) { ++sounds; lastSound = id; }
 TimedFlash *startTimedFlash(short hold, short fade)
 {
-    assert(hold == 4 && fade == 10);
+    assert((hold == 4 && fade == 10) || (hold == 1 && fade == 1));
     ++flashCount;
     return nullptr;
 }

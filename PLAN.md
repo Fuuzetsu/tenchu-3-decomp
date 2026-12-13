@@ -1463,3 +1463,9 @@ reviewed and 51 generated functions.
 
 Twelve functions match for action 75, including four distinct landing
 callbacks. The totals are 2,989 reviewed and 51 generated functions.
+
+## Hook pulls and wall impacts
+
+Seven functions and two frame event lists match for actions 79 and
+81, including movement, wall alignment and landing. The totals are
+2,996 reviewed and 51 generated functions.
