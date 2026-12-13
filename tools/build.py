@@ -33,6 +33,7 @@ UNIT_FLAGS = {
     "stage/wire_effect.cpp": ["/GS"],
     "stage/karyu.cpp": ["/GS"],
     "stage/recorded_effects.cpp": ["/GS"],
+    "stage/stage26_flare.cpp": ["/GS"],
     "stage/puppet.cpp": ["/GS"],
     "stage/send_input.cpp": ["/GS"],
     "stage/send_menu.cpp": ["/GS"],

@@ -122,8 +122,11 @@ void checkBloodEffects()
 static bool hitWall;
 void setTestWall(bool enabled) { hitWall = enabled; }
 
-int traceBodyFiltered(CollisionBody *body, const Vec4 *, CollisionResult *hit, unsigned mask, unsigned flags, int strict)
+int traceSunRay(CollisionBody *body, const Vec4 *delta, CollisionResult *hit);
+int traceBodyFiltered(CollisionBody *body, const Vec4 *delta, CollisionResult *hit, unsigned mask, unsigned flags, int strict)
 {
+    if (mask == 0xffffff && flags == 16 && !strict)
+        return traceSunRay(body, delta, hit);
     assert(body->radius == 40 && mask == 0x40000 && flags == 0x200050 && !strict);
     if (hitWall) {
         hit->point = {1, 2, 200, 1};

@@ -138,6 +138,64 @@ static void checkEndingFlares()
     missionFlags = savedFlags;
 }
 
+static int sunRays, obstruction;
+int traceSunRay(CollisionBody *body, const Vec4 *delta, CollisionResult *hit)
+{
+    assert(!hit->count);
+    assert(body->position.x == (sunRays % 2 ? 30 : 0));
+    assert(std::fabs(std::sqrt(delta->x * delta->x + delta->y * delta->y + delta->z * delta->z) - 700) < 0.001f);
+    ++sunRays;
+    hit->count = obstruction == 2;
+    return obstruction != 0;
+}
+
+static void checkStage26Flare()
+{
+    unsigned savedFlags = missionFlags;
+    gameFlags = SplitScreen;
+    Vec4 firstTarget = primaryCamera->target, secondTarget = secondaryCamera->target;
+    Vec4 forward = {0, 0, -500, 1};
+    Vec4 angles = {0.3268928f, 2.565634f, 0, 1};
+    rotateFlareVector(&primaryCamera->target, &forward, &angles);
+    angles.y += 0.2f;
+    rotateFlareVector(&secondaryCamera->target, &forward, &angles);
+    secondaryCamera->target.x += 30;
+    missionFlags = SceneRunning;
+    createStage26Flare();
+    assert(taskCount == 3);
+    resetEffectQueue();
+    runTasks(0);
+    assert(!sunRays && !effectCount[0] && !effectCount[1]);
+    missionFlags = 0;
+    for (obstruction = 0; obstruction < 3; ++obstruction) {
+        resetEffectQueue();
+        runTasks(obstruction == 1);
+        assert(sunRays == 2 * (obstruction + 1));
+        assert(!effectCount[1]);
+        if (obstruction == 2) {
+            assert(!effectCount[0]);
+        } else {
+            assert(effectCount[0] == 22);
+            const EffectWord *p = EFFECT_WORDS(0);
+            const EffectWord *second = p + 46 * 11;
+            assert(p[25].bits == 0x7f808040 && second[25].bits == 0x3f808040);
+            assert(std::fabs(second[18].scalar - p[18].scalar - 30) < 0.001f);
+        }
+    }
+    obstruction = 0;
+    primaryCamera->target = firstTarget;
+    secondaryCamera->target = secondTarget;
+    resetEffectQueue();
+    runTasks(0);
+    assert(sunRays == 8 && !effectCount[0] && !effectCount[1]);
+    stageSignals = EndStage;
+    runTasks(0);
+    runTasks(0);
+    assert(taskCount == 2 && sunRays == 8);
+    stageSignals = gameFlags = 0;
+    missionFlags = savedFlags;
+}
+
 void checkKaguraWolf()
 {
     Camera *savedFirst = primaryCamera, *savedSecond = secondaryCamera;
@@ -150,6 +208,7 @@ void checkKaguraWolf()
     second.target = {30, 0, -1, 1};
     checkFlares();
     checkEndingFlares();
+    checkStage26Flare();
     JointScene scene = {};
     Actor victim = {};
     JointPose joints[34] = {};

@@ -25,3 +25,4 @@ extern FlarePattern flarePatterns[11];
 void rotateFlareVector(Vec4 *out, const Vec4 *point, const Vec4 *angles);
 void drawDirectionalEffect(int id, float strength, Vec4 *position, int fromCamera);
 void renderLensFlare(int view, int id, float strength, const Vec4 *angles);
+void createStage26Flare();

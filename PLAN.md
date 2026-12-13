@@ -1533,3 +1533,8 @@ functions.
 Thirteen functions and eleven presets match for shared flare drawing
 and the four ending tasks. The totals are 3,073 reviewed and 51
 generated functions.
+
+## Stage 26 sun flare
+
+Four functions and the 11 sun layers match. The totals are 3,077
+reviewed and 51 generated functions.

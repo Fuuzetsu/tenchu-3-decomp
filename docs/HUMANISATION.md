@@ -5375,3 +5375,16 @@ Ending01a calculates a ten-frame fade beginning at frame 340 and
 still passes 1.0. Ending01b passes the fade beginning at frame 330.
 The scheduler test verifies these distinct outputs and checks task
 removal on cut, event and scene-loading transitions.
+
+## Stage 26 sun flare
+
+St26LensFlare checks a 700-unit ray toward the light. A trace
+result suppresses the flare only if the contact count is nonzero.
+The narrow pitch and yaw window gates the 11 layers. Their alpha
+drops with horizontal distance from the center. Split-screen takes
+the second camera into account but uses view zero's matrix and
+queue for both passes.
+
+Tests check the ray length and origin at both cameras, the contact
+count gate, the change in intensity at a 0.2 radian offset, the
+shared queue and the scene and stage exit conditions.
