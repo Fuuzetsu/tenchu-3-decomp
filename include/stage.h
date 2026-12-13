@@ -87,8 +87,9 @@ struct ActorImpact {
     union { float drift, grabHeading; };
     union { int delay, landingPhase; };
     ActorAction landing;
-    int count;
-    int unknown710, launchAnimation;
+    unsigned count;
+    float launchOffset;
+    int launchAnimation;
     int fallAnimation, downAnimation, getUpAnimation;
 };
 

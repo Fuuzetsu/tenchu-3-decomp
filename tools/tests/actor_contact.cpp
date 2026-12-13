@@ -331,6 +331,7 @@ static void drag()
 #include "knockdown.cpp"
 #include "hit_actions.cpp"
 #include "hit_launch.cpp"
+#include "knockback.cpp"
 
 int main()
 {
@@ -346,4 +347,5 @@ int main()
     knockdown();
     hitActions();
     hitLaunch();
+    knockback();
 }

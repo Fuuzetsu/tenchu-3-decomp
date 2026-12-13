@@ -394,6 +394,7 @@
 001dcc30 001dcc30 reviewed Knockdown and recovery
 001dd230 001ddce0 reviewed Hit reactions and Ukemi
 001ddea0 001dedb0 reviewed Airborne hit reactions and lost items
+001df0c0 001e0620 reviewed Knockback and repeat hits
 001e4b60 001e4b90 reviewed Enemy updates and frame playback
 001e59c0 001e59c0 reviewed Character grab actions
 001e59f0 001e6380 reviewed Dragging and blade clash actions
@@ -511,6 +512,7 @@
 0020f8a0 0020f8a0 reviewed Continue prompt, player recovery and contact lists
 0020f920 0020f920 reviewed Joint stealth kill choreography
 0020f9a0 0020f9d0 reviewed Character grab actions
+0020f9f0 0020fb10 reviewed Knockback and repeat hits
 0020fb50 0020fb50 reviewed Revival, placement searches and the complete item dispatcher
 0020fc40 0020fd30 reviewed Hanging, lateral movement and climbing
 0020fe10 0020fe10 reviewed Lighting geometry

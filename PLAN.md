@@ -1458,3 +1458,8 @@ generated functions.
 Nine functions match for three launches, two landings, motion
 alignment, gravity and the dropItm task. The totals are 2,977
 reviewed and 51 generated functions.
+
+## Knockback and repeat hits
+
+Twelve functions match for action 75, including four distinct landing
+callbacks. The totals are 2,989 reviewed and 51 generated functions.

@@ -5118,3 +5118,24 @@ initial airborne state, plus a spin, downward launch and recovery roll.
 Scripted draws check the probability boundary, exclusions, replacement
 and ties, task allocation failure, inventory changes, delays and stage
 shutdown. The inventory routines run directly in the fixture.
+
+## Knockback and repeat hits
+
+Action 75 installs one of two callbacks and runs it immediately. With
+bits 0 and 2 set, the actor flies forward or backward with horizontal
+speed decaying by a factor of 0.91. Actors already airborne skip the
+first animation. The launch leads to a 30 tick recovery for players
+and 60 for enemies before conversion to the console rate.
+
+The other path selects an initial horizontal speed from the squared
+distance minus the squared sum of both radii. It truncates the facing
+angle to whole radians. Front and rear hits start on animations 187
+and 188. A repeat starts directly on 184, shifts the model up by 34,
+and varies the initial lift with the hit count. Vertical movement uses
+the square of elapsed time. During repeat hits the game delays clearing
+the event flag and treats exactly zero vertical movement as descending.
+
+Tests exercise both directions and ranges, both heavy trajectories,
+all three landing sequences for rising hits and repeat counts one
+through four. They check the post-increment timing at 50 Hz and
+continue to the first recovery update.

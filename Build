@@ -125,7 +125,7 @@ case "${1:-}" in
         src/stage/{player_input_frames,send_input,send_menu,session_packet,session_signals,session_update}.cpp -o .build/test-session
     .build/test-session
     "${host[@]}" tools/tests/actor_contact.cpp \
-        src/math/{angles,copy,distance,matrix,orientation,products,projection,rotation,transform,vector}.cpp \
+        src/math/{angles,copy,distance,matrix,orientation,products,projection,rotation,transform,truncate,vector}.cpp \
         src/collision/{body_list,contact_query,overlap}.cpp \
         src/stage/{actor_action,actor_attack,actor_contact,actor_hit,actor_status,aim_turn,clash,enemy_input}.cpp \
         src/stage/{actor_animation,actor_drop,actor_pairing,clash_action,drag_body}.cpp \
@@ -133,6 +133,7 @@ case "${1:-}" in
         src/stage/{enemy_attention,enemy_knockdown,get_up_events,get_up_target,player_knockdown}.cpp \
         src/stage/{flinch,frame_effects,hit_animation,hit_effects,hit_setup,model_sounds,prone_hit,ukemi}.cpp \
         src/items/carried.cpp src/stage/{hit_landing,hit_launch,item_loss,stealth}.cpp \
+        src/stage/{knockback,knockback_landing,knockback_motion}.cpp \
         src/stage/{fall_attack,fallen,grab,grab_select,item_spread,item_use,lock_target,motion_offset,revival_action}.cpp -o .build/test-actor_contact
     .build/test-actor_contact
     "${host[@]}" tools/tests/commands.cpp \
