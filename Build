@@ -218,8 +218,8 @@ case "${1:-}" in
         src/system/{block_pool,task,game_state}.cpp src/draw/sprite.cpp -o .build/test-preview
     .build/test-preview
     "${host[@]}" tools/tests/loading_screen.cpp \
-        src/title/{loading_start,loading_path,loading_routes,loading_hints}.cpp \
-        src/system/{block_pool,task,game_state}.cpp src/draw/sprite.cpp src/math/truncate.cpp -o .build/test-loading_screen
+        src/title/{loading_start,loading_path,loading_routes,loading_hints,loading_draw}.cpp \
+        src/system/{block_pool,task,game_state}.cpp src/draw/{sprite,color}.cpp src/math/{angles,truncate}.cpp -o .build/test-loading_screen
     .build/test-loading_screen
     "${host[@]}" tools/tests/mission_run.cpp \
         src/stage/{mission_failure,footprints,mission_end,mission_timer}.cpp src/save/progress.cpp src/system/game_state.cpp -o .build/test-mission_run

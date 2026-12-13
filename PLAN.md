@@ -2070,3 +2070,10 @@ Five functions match across 2,578 code and table bytes. The
 route data adds 1,872 verified bytes. The native tests pass under
 both sanitizers. The survey has 4,126 reviewed functions, 57
 generated matches and 1,833 unclassified entries.
+
+## Loading screen animation
+
+One function adds 7,919 verified code and table bytes. Native
+scheduler and sanitizer checks pass, as does the Xbox disc suite.
+The survey has 4,127 reviewed functions, 57 generated matches
+and 1,832 unclassified entries.

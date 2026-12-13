@@ -7160,3 +7160,21 @@ and three 48-pixel bands fade in succession over 960 time units
 each. The character-specific strip index is still computed. The
 native fixture checks route selection for every stage ID, command
 completion, spline endpoints, opacity clamps and hint strip UVs.
+
+## Loading screen animation
+
+The stage loader and this task share a completion word. On the
+map, the task waits for the route and the full 256-pixel label
+even when the stage is ready early. The arrow follows the newest
+spline sample. Two samples behind it, dots become visible and
+shrink to a minimum radius of three pixels. The original inclusive
+index check is preserved. The supplied routes finish well within
+the 256-point array.
+
+The map uses texture 17, then 18 for markers and labels, and 19
+for hints. Stages 29 and 30 keep the map even in split screen.
+Off the map, stages 20 through 25 use a full-screen image. The
+others draw a black rectangle. These paths immediately mark the
+label as complete. The scheduler fixture checks all 31 stage IDs
+in three layouts, early and delayed readiness, split-screen
+exceptions, the zoom, fade to white and task removal.

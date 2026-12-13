@@ -18,7 +18,7 @@ struct LoadingScreen : Task {
     unsigned phase;
     int routePhase, hintTime;
     unsigned stage;
-    int trailTime;
+    unsigned trailTime;
     float startX, startY, endX, endY, centerX, centerY;
     float alpha, position, speed, zoom, labelWidth;
     float angle, unknown64, originX, originY, targetX, targetY;
