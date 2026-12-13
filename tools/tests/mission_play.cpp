@@ -1,3 +1,4 @@
+#include "inventory.h"
 #include "ambient_sound.h"
 #include "audio.h"
 #include "audio_path.h"
@@ -41,7 +42,8 @@ unsigned stageSignals, screenEffects, frameBlend;
 int indicatorGrayscale, returningToLobby, sessionInterrupted, sessionExit;
 MissionStats missionStats[2];
 Camera cameras[4];
-Loadout loadouts[2], backupLoadouts[2];
+Loadout loadouts[2];
+InventoryStorage inventoryStorage;
 GameAudio *gameAudio;
 ApiVector3::ApiVector3() {}
 ApiVector3::ApiVector3(float x, float y, float z) : x(x), y(y), z(z) {}
@@ -282,8 +284,8 @@ static void checkRestart()
     enter(2);
     loadouts[0].size = 1;
     loadouts[1].size = 5;
-    backupLoadouts[0].size = 3;
-    backupLoadouts[1].size = 4;
+    inventoryStorage.backup[0].size = 3;
+    inventoryStorage.backup[1].size = 4;
     music = MusicStopped;
     leave(257);
     assert(flow.phase == 103);

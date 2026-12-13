@@ -311,7 +311,79 @@ def check_archives(disc):
     )
     game_over(disc, harness)
     character_selection(disc, harness)
+    item_selection(disc, harness)
     result_archives(disc, harness)
+
+
+def item_selection(disc, harness):
+    """Check every physical page, including the two alternate English textures."""
+    subprocess.run(["bash", "tools/tests/item_selection.sh", "disc"], check=True)
+    offsets = set(unpack_from("<60i", disc.image.read(0x4F54D0, 240))) - {-1}
+    require(len(offsets) == 34, "Item model offsets")
+    pages = 0
+
+    def directory(language):
+        start = 0x4F3C40 + 23 * 16 * language
+        return [
+            unpack_from("<4I", disc.image.read(start + 16 * i, 16)) for i in range(23)
+        ]
+
+    for lang in range(3):
+        path, length = unpack_from("<II", disc.image.read(0x4F3C10 + 8 * lang, 8))
+        name = disc.image.read(path, 24).split(b"\0")[0].decode("ascii")
+        require(name.endswith(";1"), name)
+        data = disc.read(name[1:-2].replace("\\", "/"))
+        require(len(data) <= length < len(data) + SECTOR, name)
+        records = directory(lang)
+        if lang == 1:
+            alternate = directory(6)
+            changes = [i for i in range(23) if records[i] != alternate[i]]
+            require(changes == [3, 5], name)
+            records.extend(alternate[i] for i in changes)
+        spans = []
+        for i, (start, packed, size, reserved) in enumerate(records):
+            if i in (21, 22):
+                require(not any(records[i]), name)
+                continue
+            require(not reserved and start + packed <= len(data), name)
+            compressed = data[start : start + packed]
+            actual = subprocess.check_output(
+                [harness, str(packed), str(size)], input=compressed
+            )
+            require(actual == reference(compressed, size), name)
+            if i == 11:
+                require(actual.count(b"KMDv") == len(offsets), name)
+                for offset in offsets:
+                    require(actual[4 * offset : 4 * offset + 4] == b"KMDv", name)
+            elif i == 12:
+                require(actual.startswith(b"TEXx"), name)
+            elif 13 <= i <= 17:
+                require(actual.startswith(b"Activision PS2 MDL V.00\0"), name)
+            elif i in (18, 19):
+                require(
+                    unpack_from("<I", actual)[0] == 90 and size == 16 + 180 * 16, name
+                )
+                for point in range(180):
+                    require(unpack_from("<f", actual, 28 + 16 * point)[0] == 1, name)
+            else:
+                require(actual.startswith(b"K2Tx"), name)
+            spans.append((start, start + packed))
+            pages += 1
+        spans.sort()
+        require(
+            spans[0][0] == 0
+            and spans[-1][1] == len(data)
+            and all(a[1] == b[0] for a, b in zip(spans, spans[1:])),
+            name,
+        )
+        subprocess.run(
+            [".build/test-item_selection-disc", str(lang)],
+            input=data.ljust(length, b"\0"),
+            check=True,
+        )
+    print(
+        f"{pages} item selection pages, 34 model offsets and six 90-frame camera paths verified"
+    )
 
 
 def character_selection(disc, harness):

@@ -1,3 +1,4 @@
+#include "item_selection.h"
 #include "character_menu.h"
 #include "multiplayer_menu.h"
 #include "mission_preview.h"
@@ -82,7 +83,7 @@ void setFog(float a, float b, int, int, int, int, float) { assert(a == 4000 && b
 void setStageActive(int on) { active = on; }
 int onlineSessionActive() { return onlineEnabled; }
 void prepareMissionMenu() {}
-void openItemSelection(unsigned *choice) { selection = choice; }
+ItemSelection *openItemSelection(unsigned *choice) { selection = choice; return 0; }
 MultiplayerMenu *openMultiplayerMenu(unsigned *choice) { selection = choice; *selection = 0; return 0; }
 CharacterMenu *openCharacterSelection(unsigned *choice, int mode) { assert(!mode); selection = choice; return 0; }
 void openMissionSelection(unsigned *choice) { selection = choice; *selection = 0; }

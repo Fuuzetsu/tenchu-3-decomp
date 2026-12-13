@@ -1,3 +1,4 @@
+#include "item_selection.h"
 #include "character_menu.h"
 #include "multiplayer_menu.h"
 #include "mission_preview.h"
@@ -17,7 +18,6 @@ DATA_SECTION int sessionInterrupted = 0;
 DATA_SECTION int returningToLobby = 0;
 
 void prepareMissionMenu();
-void openItemSelection(unsigned *choice);
 void openMissionSelection(unsigned *choice);
 
 int sessionExitRequested()

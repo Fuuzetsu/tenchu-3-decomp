@@ -7376,3 +7376,33 @@ The update also wraps two scroll values. The only call to the
 beam renderer uses fixed UVs. The alternate callback draws without
 scrolling. Tests inspect all 40 commands, full and partial culling,
 the alpha transition, redraw, suppression and both stop paths.
+
+## Item room loading and camera paths
+
+The selector temporarily switches to stage 31, uses lighting preset
+33 and lays out up to 32 models for the current character. Model
+placement stores the rotation in W. Item 23 uses the X axis. Item
+5 can substitute packed offset 49 while keeping the same Xbox mesh
+ID. The tree lookup overlaps the end of the archive table. Stage
+17 reads a zero from the last empty entry and selects file ID 6.
+
+The first pass loads saved stock, caps the stored quantities,
+resets the carried slots and restores Tesshu's funds. The entrance
+draw tests the unlock bit even for empty cells. Index -1 reads the
+last four bytes of the second backup loadout. InventoryStorage
+makes that adjacency explicit for both the Xbox and native tests.
+The exit pass skips empty cells and draws every populated cell.
+
+Camera paths contain 90 eyes followed by 90 targets. The last
+exit frame falls through to finishFade and advances the phase from
+1 to 2. The next update repeats the finish before cleanup. Start
+goes straight to phase 2. The exit restores the stage, copies only
+the first loadout and writes funds back only for Tesshu.
+
+The disc test checks 65 packed entries across three files. Release
+value 6 uses two additional pages at the end of the English file.
+All 34 distinct offsets point at KMDv models. The Xbox archives
+also retain five older model entries per language. The fixture
+runs both camera paths with the original data and checks all six
+language directories with synthetic tracks, including an empty
+cell test with a nonzero second backup.

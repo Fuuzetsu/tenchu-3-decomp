@@ -1,3 +1,4 @@
+#include "inventory.h"
 #include "items.h"
 
 void addReward(int player, Reward *rewards, short item, signed char count)
@@ -10,7 +11,7 @@ void addReward(int player, Reward *rewards, short item, signed char count)
     // Preserve the fallthrough at the end of a full list, as well as the
     // signed byte conversion before the comparison.
     signed char space = itemLimits[item].stockLimit
-                      - inventories[player].stock[item].count - rewards->count;
+                      - inventoryStorage.players[player].stock[item].count - rewards->count;
     if (space < count)
         count = space;
     if (count) {

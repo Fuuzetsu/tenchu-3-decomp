@@ -1,3 +1,4 @@
+#include "inventory.h"
 #include "loadout.h"
 #include "stage.h"
 
@@ -7,10 +8,10 @@ Loadout loadouts[2];
 
 void resetInventory(int player)
 {
-    memset(&inventories[player], 0, sizeof(Inventory));
+    memset(&inventoryStorage.players[player], 0, sizeof(Inventory));
     for (int i = 0; i < 66; ++i) {
-        inventories[player].stock[i].flags = itemDefaults[i].flags;
-        inventories[player].stock[i].count = 0;
+        inventoryStorage.players[player].stock[i].flags = itemDefaults[i].flags;
+        inventoryStorage.players[player].stock[i].count = 0;
     }
     loadouts[player].size = 0;
     loadouts[player].selected = 0;

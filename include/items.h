@@ -22,7 +22,6 @@ struct Reward {
     unsigned char unknown03;
 };
 
-extern Inventory inventories[2];
 extern ItemLimit itemLimits[60];
 
 void addReward(int player, Reward *rewards, short item, signed char count);

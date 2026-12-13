@@ -1,3 +1,4 @@
+#include "inventory.h"
 #include "loadout.h"
 #include "save.h"
 #include "results.h"
@@ -13,10 +14,10 @@ DATA_SECTION signed char persistentItems[66] = {
 
 void saveInventory(int player)
 {
-    Inventory *current = &inventories[player];
+    Inventory *current = &inventoryStorage.players[player];
     unsigned short character = missionStats[player].character;
     int i, write;
-    if (!inventories[player].active)
+    if (!inventoryStorage.players[player].active)
         return;
     write = 0;
     for (i = 0; i < 66; ++i) {

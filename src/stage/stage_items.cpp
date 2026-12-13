@@ -1,3 +1,4 @@
+#include "inventory.h"
 #include "controller.h"
 #include "enemy_data.h"
 #include "stage_items.h"
@@ -87,7 +88,7 @@ void loadStageItems(void *data)
                 case ItemCodeBase + 35: case ItemCodeBase + 36:
                 case ItemCodeBase + 38: case ItemCodeBase + 39:
                 case ItemCodeBase + 45:
-                    if (!inventories[0].stock[bundle->code - ItemCodeBase].count &&
+                    if (!inventoryStorage.players[0].stock[bundle->code - ItemCodeBase].count &&
                         !carriedCount(bundle->code, &loadouts[0]))
                         spawnBundle(&pos, bundle->code, bundle->count);
                     break;

@@ -1,3 +1,4 @@
+#include "inventory.h"
 #include "ambient_sound.h"
 #include "audio.h"
 #include "blood_effects.h"
@@ -366,7 +367,7 @@ void runMission(void *data)
             if (currentStage == 17 || currentStage == 28)
                 setupLoadout(0, 1);
             else
-                memcpy(loadouts, backupLoadouts, sizeof(Loadout));
+                memcpy(loadouts, inventoryStorage.backup, sizeof(Loadout));
         }
         changeMissionProcess(data, loadMission);
         changeGameMode(2);

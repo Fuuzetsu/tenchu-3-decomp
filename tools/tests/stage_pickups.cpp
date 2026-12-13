@@ -1,3 +1,4 @@
+#include "inventory.h"
 #include "enemy_data.h"
 #include "stage_items.h"
 #include "stage_resources.h"
@@ -29,11 +30,11 @@ static void checkStagePickups()
     bool tested[127] = {};
     int pickups = 0, bundles = 0, suppressed = 0;
     for (int stocked : {0, 1, 2}) {
-        inventories[0] = {};
+        inventoryStorage.players[0] = {};
         loadouts[0] = {};
         for (int id : {35, 36, 38, 39, 45}) {
             if (stocked == 1)
-                inventories[0].stock[id].count = 1;
+                inventoryStorage.players[0].stock[id].count = 1;
             if (stocked == 2)
                 loadouts[0].slots[loadouts[0].size++] = {(short)id, 1, 0};
         }

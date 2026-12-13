@@ -2150,3 +2150,11 @@ Five functions match across 2,114 bytes, with 960 bytes of beam
 coordinates. Native tests and both sanitizers pass. The survey has
 4,180 reviewed functions, 57 generated matches and 1,779
 unclassified entries.
+
+## Item room loading and camera paths
+
+Four functions match across 3,710 bytes of code and tables.
+The inventory and both backup loadouts share their original
+648 bytes. Rechecked the existing item, stage and results users.
+The survey has 4,184 reviewed functions, 57 generated matches
+and 1,775 unclassified entries.

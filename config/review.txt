@@ -1165,6 +1165,8 @@
 002c8dc0 002c9a20 reviewed Character selection scenery and shadows
 002c9ac0 002ca120 reviewed Single-player character selection
 002ca1b0 002ca1b0 reviewed Matrices and projection
+002ca2c0 002cabb0 reviewed Item room loading and camera paths
+002ccc70 002ccc70 reviewed Item room loading and camera paths
 002ccfe0 002ccfe0 reviewed Reward rows and Tesshu payout
 002cd1a0 002cd2a0 reviewed Saved progress
 002cf0b0 002cf130 reviewed Model resources and channel binding

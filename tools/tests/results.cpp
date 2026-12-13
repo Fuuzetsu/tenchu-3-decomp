@@ -1,3 +1,4 @@
+#include "inventory.h"
 #include "../../src/results/result_task.h"
 #include "character.h"
 #include "enemy_data.h"
@@ -220,8 +221,8 @@ static void reset(int hero = Rikimaru, int stage = 0, int player = 0)
     loadouts[player] = {};
     loadouts[player].size = 1;
     loadouts[player].pendingItem = -1;
-    inventories[player] = {};
-    inventories[player].active = 1;
+    inventoryStorage.players[player] = {};
+    inventoryStorage.players[player].active = 1;
     choice = 0;
     assert(openResults(&choice, player) == &screen);
     assert(screen.player == player && screen.choice == &choice);
@@ -288,7 +289,7 @@ static void checkRanks()
 static void checkRewards()
 {
     reset();
-    inventories[0].stock[5].flags = StockUnlocked;
+    inventoryStorage.players[0].stock[5].flags = StockUnlocked;
     screen.update(&screen);
     assert(screen.rank == 5 && draws == 12);
     // Already acquired but depleted. Both the flat refill and the first
@@ -297,7 +298,7 @@ static void checkRewards()
     assert(screen.extras[0].item == 14 && screen.extras[0].count == 4);
     assert(screen.extras[1].item == 30 && screen.extras[1].count == 4);
     assert(screen.bonuses[0].item == 22 && screen.bonuses[1].item == 41);
-    assert(screen.masterItem == 23 && inventories[0].stock[23].count == 1);
+    assert(screen.masterItem == 23 && inventoryStorage.players[0].stock[23].count == 1);
     assert(progress.inventory[Rikimaru].items[0].id == 5);
     assert(progress.inventory[Rikimaru].items[0].count == 6);
     assert(progress.missions[Rikimaru][1].rank[0] == 0);
@@ -306,9 +307,9 @@ static void checkRewards()
 
     reset(Ayame);
     releaseLanguage = 6;
-    inventories[0].stock[18] = {StockUnlocked, 98};
+    inventoryStorage.players[0].stock[18] = {StockUnlocked, 98};
     screen.update(&screen);
-    assert(!screen.masterItem && inventories[0].stock[18].count == 99);
+    assert(!screen.masterItem && inventoryStorage.players[0].stock[18].count == 99);
     assert(screen.bonuses[2].item == 18 && screen.bonuses[2].count == 1);
     advance(masterResults[6][Ayame], 11, 1);
 
@@ -328,7 +329,7 @@ static void checkRewards()
     assert(screen.carried[0].item == 41 && screen.carried[0].count == 2);
     assert(screen.carried[1].item == 20 && screen.carried[1].count == 3);
     assert(screen.carried[2].item == 27 && screen.carried[2].count == 4);
-    assert(!screen.carried[3].count && inventories[0].stock[31].count == 5);
+    assert(!screen.carried[3].count && inventoryStorage.players[0].stock[31].count == 5);
     advance(monzenResults[Japanese][Tesshu], 9, 0);
 }
 
@@ -384,7 +385,7 @@ static void checkProgress()
     missionStats[0].innocentsKilled = 1;
     missionStats[0].scoreBonuses = 3;
     missionStats[0].penaltyCount = 1;
-    inventories[0].stock[17].flags = StockUnlocked;
+    inventoryStorage.players[0].stock[17].flags = StockUnlocked;
     selection = 6;
     screen.update(&screen);
     assert(screen.rank == 4 && screen.stealthPoints == 340 && screen.innocentPoints == -50);

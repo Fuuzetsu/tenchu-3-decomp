@@ -50,7 +50,6 @@ struct TitleTask : Task {
     SpritePacket sprites[18];
 };
 
-extern Loadout backupLoadouts[2];
 TitleTask *startTitleMenu(int seconds, unsigned *choice);
 void updateJapaneseTitle(void *data);
 void updateLocalizedTitle(void *data);

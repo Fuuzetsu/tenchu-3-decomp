@@ -20,7 +20,7 @@ void updateResults(void *data)
 {
     ResultTask *display = (ResultTask *)data;
     MissionStats *results = &missionStats[display->player];
-    Inventory *stockpile = &inventories[display->player];
+    Inventory *stockpile = &inventoryStorage.players[display->player];
     int index;
 #ifndef STAGE_28_RESULTS
     short rewardCandidates[12];

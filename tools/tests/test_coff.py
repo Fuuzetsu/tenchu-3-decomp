@@ -167,7 +167,7 @@ class LinkTest(unittest.TestCase):
     def test_data_only(self):
         for unit, message in [
             ("items/limits.cpp", "240 data bytes"),
-            ("items/inventory.cpp", "536 BSS bytes"),
+            ("items/inventory.cpp", "648 BSS bytes"),
         ]:
             with self.subTest(unit=unit), redirect_stdout(StringIO()) as output:
                 check(unit)

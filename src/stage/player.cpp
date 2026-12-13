@@ -1,3 +1,4 @@
+#include "inventory.h"
 #include "arm_effect.h"
 #include "oni_effect.h"
 #include "character.h"
@@ -42,7 +43,7 @@ void releasePlayer(void *task)
         case ItemCodeBase + 39:
         case ItemCodeBase + 40:
         case ItemCodeBase + 47:
-            if (!inventories[actor->playerIndex].stock[actor->bag.equipped - ItemCodeBase].count)
+            if (!inventoryStorage.players[actor->playerIndex].stock[actor->bag.equipped - ItemCodeBase].count)
                 addStock(actor->playerIndex, actor->bag.equipped, 1);
             break;
         }

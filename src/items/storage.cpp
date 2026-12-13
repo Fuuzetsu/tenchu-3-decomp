@@ -1,3 +1,4 @@
+#include "inventory.h"
 #include "loadout.h"
 
 // Slot zero is the default reusable item. Only return the other stacks.
@@ -28,10 +29,10 @@ void storeEquipment(int player)
 void addStock(int player, int code, int count)
 {
     code -= ItemCodeBase;
-    inventories[player].stock[code].flags |= StockUnlocked;
-    inventories[player].stock[code].count += count;
-    if (inventories[player].stock[code].count > 99)
-        inventories[player].stock[code].count = 99;
+    inventoryStorage.players[player].stock[code].flags |= StockUnlocked;
+    inventoryStorage.players[player].stock[code].count += count;
+    if (inventoryStorage.players[player].stock[code].count > 99)
+        inventoryStorage.players[player].stock[code].count = 99;
 }
 
 void clearCarriedItems(int player)

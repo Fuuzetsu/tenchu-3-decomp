@@ -1,3 +1,4 @@
+#include "inventory.h"
 #include "audio.h"
 #include "character.h"
 #include "enemy_data.h"
@@ -11,8 +12,6 @@
 
 extern "C" void *memcpy(void *out, const void *src, unsigned bytes);
 void setLocalPlayers(int count);
-
-DATA_SECTION Loadout backupLoadouts[2] = {};
 
 TitleTask *startTitleMenu(int seconds, unsigned *choice)
 {
@@ -198,7 +197,7 @@ void updateTitle(void *data)
         break;
     case 500:
         setupLoadout(0, 1);
-        memcpy(backupLoadouts, loadouts, sizeof(Loadout));
+        memcpy(inventoryStorage.backup, loadouts, sizeof(Loadout));
         layout = stageLayout;
         loadPlayerSounds(layout, 1);
         ++process->phase;

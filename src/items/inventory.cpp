@@ -1,3 +1,3 @@
-#include "items.h"
+#include "inventory.h"
 
-Inventory inventories[2];
+InventoryStorage inventoryStorage;

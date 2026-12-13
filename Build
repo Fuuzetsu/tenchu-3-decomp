@@ -182,7 +182,7 @@ case "${1:-}" in
         src/save/storage.cpp -o .build/test-save_storage
     .build/test-save_storage
     "${host[@]}" tools/tests/mission_start.cpp \
-        src/stage/{mission,mission_load,mission_menu,opening,title}.cpp src/save/progress.cpp src/system/game_state.cpp -o .build/test-mission_start
+        src/stage/{mission,mission_load,mission_menu,opening,title}.cpp src/items/inventory.cpp src/save/progress.cpp src/system/game_state.cpp -o .build/test-mission_start
     .build/test-mission_start
     "${host[@]}" tools/tests/credits.cpp \
         src/stage/{mission_end,mission_results,coop_results,skills}.cpp src/results/{credits,start}.cpp src/system/game_state.cpp -o .build/test-credits
@@ -206,7 +206,7 @@ case "${1:-}" in
     "${host[@]}" tools/tests/title.cpp \
         src/title/{tutorial_load,tutorial_menu,tutorial_clip,tutorial_art}.cpp src/draw/movie_paths.cpp \
         src/system/{block_pool,game_state,task}.cpp \
-        src/title/{art,start,background,flash,glyph,lettering,prompt,menu,menu_draw,localized}.cpp src/stage/title.cpp \
+        src/title/{art,start,background,flash,glyph,lettering,prompt,menu,menu_draw,localized}.cpp src/stage/title.cpp src/items/inventory.cpp \
         src/draw/sprite.cpp src/math/{projection,truncate}.cpp -o .build/test-title
     .build/test-title
     "${host[@]}" tools/tests/options.cpp \
@@ -230,9 +230,7 @@ case "${1:-}" in
     .build/test-multiplayer_menu
     bash tools/tests/character_menu.sh
     .build/test-character_menu
-    "${host[@]}" tools/tests/item_selection.cpp \
-        src/title/item_window.cpp src/draw/effect_queue.cpp src/math/{distance,copy}.cpp \
-        src/system/{block_pool,task,input_state,game_state}.cpp -o .build/test-item_selection
+    bash tools/tests/item_selection.sh
     .build/test-item_selection
     "${host[@]}" tools/tests/mission_run.cpp \
         src/stage/{mission_failure,footprints,mission_end,mission_timer}.cpp src/save/progress.cpp src/system/game_state.cpp -o .build/test-mission_run
