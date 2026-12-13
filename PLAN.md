@@ -835,3 +835,10 @@ transitions and moving scenery on stages 6 and 7.
 checks 600,188 code/table bytes, 214,601 data bytes, 23,266,691 BSS bytes
 and 632 bytes of exception code and metadata. Follow the first four
 missions and the relocation of nearby enemies.
+
+## Early mission rooms and pursuing enemies
+
+1,735 reviewed game functions and 51 generated entries match. The build
+checks 603,528 code/table bytes, 215,289 data bytes, 23,266,691 BSS bytes
+and 632 bytes of exception code and metadata. Trace stage 0 and 3
+area callbacks and the thunder effect used by the storm scene.

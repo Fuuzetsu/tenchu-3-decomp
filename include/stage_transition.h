@@ -53,7 +53,7 @@ extern AreaReplacement stage9AreaChanges[1];
 extern AreaReplacement stage17AreaChanges[1];
 extern AreaReplacement stage29AreaChanges[2];
 extern Vec4 stage0Arrivals[8];
-extern Vec4 stage2Arrivals[3];
+extern Vec4 stage2Arrivals[2];
 extern Vec4 stage9Arrivals[1];
 extern Vec4 stage17Arrivals[1];
 void relocateStage0Player();

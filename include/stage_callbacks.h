@@ -22,6 +22,7 @@ void updateStage1Area(Vec4 *focus);
 int queryStage2Box(Vec4 *position);
 int stage2FallZone(const Vec4 *position, int layer);
 void updateStage2Area(Vec4 *focus);
+void updateStage2Storm(Vec4 *focus);
 
 int queryStage3Box(Vec4 *position);
 void updateStage3Area(Vec4 *focus);

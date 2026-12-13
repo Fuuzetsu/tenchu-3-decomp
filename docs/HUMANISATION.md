@@ -2767,3 +2767,30 @@ Tests cover all 43 room selections, the three layer changes, both
 ends of every height band, the six exact height codes, the event
 draw variants, and the six arrivals. Stages 6, 7 and 8 share the
 same position-copy sequence preserving the fourth component.
+
+## Early mission rooms and pursuing enemies
+
+Stage 1 uses map 2 at the player to select a room. The position
+supplied by the caller controls streaming. In room 5 an inclusive
+box removes slot 4 from the draw mask. The update also advances
+the breakable bamboo before selecting the light set.
+
+Stage 2 selects maps 0 and 1 on layer 1 or maps 2 and 3 otherwise.
+Change zero switches to the storm callback. It picks slot 1 or 2
+from the thunder flash state before drawing the common slot. Its
+lighting path uses the first group unconditionally. Rooms 0 and 10
+have an empty set with a 255 sentinel, so the storm test uses room
+12, the room indicated by the event mask.
+
+Changes 1 and 2 index the two player arrivals after subtracting one.
+Tracing change zero showed that the following vector begins a separate
+nine-vector enemy table. The player table boundary has been corrected.
+Stages 1 and 2 sample the first two positions from each group of three
+for nearby enemies in alert state 8. Skipped actors do not consume a
+group. The heading comes from W, then the position W is set to one.
+
+Host tests cover all 47 normal room masks, both render layers, the
+room 5 override, both random choices, skipped actors, the storm
+transition and both player arrivals. The bamboo tick, flash state,
+random result, sky selection and hardware light load are supplied
+at their interfaces.

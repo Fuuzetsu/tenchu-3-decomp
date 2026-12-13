@@ -861,6 +861,156 @@ static void stage7Events()
     }
 }
 
+static int sample, picks, bambooTicks, stormLight, flash;
+int randomBelow(int limit)
+{
+    assert(limit == 2);
+    ++picks;
+    return sample;
+}
+void updateBamboo() { ++bambooTicks; }
+int loadLight(int index, const LightPreset *source)
+{
+    assert(index == 1 && source->radius == 30000 && source->x == 20397);
+    ++stormLight;
+    return index + 1;
+}
+int thunderFlashActive() { return flash; }
+
+static void earlyRooms()
+{
+    setup(1, 0);
+    const int masks[] = {1, 5, 7, 13, 6, 62, 46, 139, 204, 49, 50, 17, 3, 6, 3, 3, 5, 14, 131, 1, 2, 1, 1};
+    cells[0].area = 27;
+    for (int room = 0; room < 23; ++room) {
+        cells[2].area = room;
+        tick(updateStage1Area);
+        assert(bambooTicks == room + 1 && currentArea == 27 && requested == 2);
+        assert(lightUpdates == 1 && lightGroups == 2);
+        for (int k = 0; k < 8; ++k) {
+            const int passes[] = {0, 0x7000, 0x7000, 0x7001};
+            assert(mode[k] == ((masks[room] & (1 << k)) ? passes[k % 4] : -1));
+        }
+    }
+    cells[2].area = 5;
+    player.position = {6100, -1770, -17600, 1};
+    tick(updateStage1Area);
+    assert(draws == 4 && mode[4] == -1);
+    ++player.position.y;
+    tick(updateStage1Area);
+    assert(draws == 5 && !mode[4]);
+    missionFlags = 2;
+    tick(updateStage1Area);
+    assert(activeAreaMask == ~0u && lightGroups == 1 && groups[0] == &stage1LightGroups[2]);
+    expectSlots(1);
+    missionFlags = 1;
+    tick(updateStage1Area);
+    expectSlots(7);
+    assert(!lightUpdates && bambooTicks == 26);
+
+    setup(2, 0);
+    const int draw[] = {255, 195, 199, 78, 44, 195, 195, 181, 12, 185, 185, 78,
+                        13, 169, 70, 70, 180, 28, 11, 233, 12, 1, 1, 1};
+    cells[0].area = 3;
+    cells[2].area = 4;
+    for (int layer : {0, 1}) {
+        player.areaLayer = layer;
+        for (int room = 0; room < 24; ++room) {
+            cells[layer ? 1 : 3].area = room;
+            tick(updateStage2Area);
+            assert(stageView == layer && currentArea == (layer ? 3 : 4));
+            assert(requested == currentArea - 1 && lightGroups == stage2LightSets[room].count);
+            assert(fixedFlameCounts[0] == ((activeAreaMask & 0x40200) ? 0 : 17));
+            assert(fixedFlameCounts[1] == ((activeAreaMask & 0x40200) ? 6 : 0));
+            assert(!fixedFlameCounts[2]);
+            for (int k = 0; k < 8; ++k) {
+                const int passes[] = {0, 0x7000, 0, 0x7001};
+                assert(mode[k] == ((draw[room] & (1 << k)) ? passes[k % 4] : -1));
+            }
+        }
+    }
+    missionFlags = 1;
+    tick(updateStage2Area);
+    expectSlots(0xc3);
+    stageEventIndex = 1;
+    tick(updateStage2Area);
+    expectSlots(0x4e);
+}
+
+static void earlyTransitions()
+{
+    for (int choice : {0, 1}) {
+        for (int stage : {1, 2}) {
+            setup(stage, stage == 1 ? 0 : 1);
+            gameFlags = Timing50Hz;
+            auto update = stage == 1 ? updateStage1Area : updateStage2Area;
+            player.areaLayer = 1;
+            cells[0].area = 41;
+            cells[1].area = 12;
+            player.rotation.y = -1.5f;
+            player.stagePosition.w = 9;
+            tick(update);
+            assert(frames == (stage == 1 ? 30 : 25) && controlLocks && fade == ToBlack);
+            for (int j = frames; j; --j)
+                tick(update);
+            Actor enemies[3] = {};
+            for (int i = 0; i < 3; ++i) {
+                enemies[i].alertState = i == 1 ? 4 : 8;
+                stageActors.nearbyEnemies[0][i] = &enemies[i];
+            }
+            if (choice)
+                stageActors.nearbyEnemies[0][0] = 0;
+            sample = choice;
+            picks = stormLight = 0;
+            ready = true;
+            for (int j = 0; j < (stage == 1 ? 1 : 3); ++j)
+                tick(update);
+            assert(!controlLocks && controllerFlags == 1 && !draws);
+            assert(picks == (choice ? 1 : 2) && !enemies[1].position.x);
+            assert(enemies[0].position.x == (choice ? 0 : stage == 1 ? 22823 : 5606));
+            auto &last = enemies[2];
+            if (stage == 1) {
+                assert(last.position.x == (choice ? 21705 : 22128));
+                assert(stageEventFlags == 0x20 && player.position.x == 23726 && player.position.w == 9);
+            } else {
+                assert(last.position.x == (choice ? 5453 : 5987));
+                assert(last.lighting.rotation.y == (choice ? 0.605341f : 1.271608f));
+                assert(stormLight == 1 && sky == 1 && stageEventFlags == 0x100);
+                assert(updateStageArea == updateStage2Storm);
+                flash = choice;
+                tick(updateStageArea);
+                assert(draws == 2 && order[0] == choice + 1 && !order[1]);
+                assert(lightGroups == 1 && groups[0] == &stage2LightGroups[11]);
+                assert(fixedFlameCounts[2] == 8 && !fixedFlameCounts[0] && !fixedFlameCounts[1]);
+                missionFlags = 1;
+                tick(updateStageArea);
+                assert(!lightUpdates && activeAreaMask == 0x1000);
+            }
+            assert(last.previousPosition.x == last.position.x && last.lighting.position.x == last.position.x);
+            assert(last.position.w == 1 && last.stagePosition.w == 1);
+            for (auto &a : stageActors.nearbyEnemies[0])
+                a = 0;
+        }
+    }
+    for (int index : {1, 2}) {
+        setup(2, 0);
+        cells[2].area = 41;
+        player.rotation.y = -1.5f;
+        tick(updateStage2Area);
+        assert(!fades);
+        stageEventIndex = 2;
+        tick(updateStage2Area);
+        assert(fades == 1 && areaFadeFrames == 30);
+        areaFadeFrames = 0;
+        areaChangeIndex = index;
+        ready = true;
+        for (int i = 0; i < 4; ++i)
+            tick(updateStage2Area);
+        assert(loads == 4 && resets == 1 && frames == 30 && fade == FromBlack);
+        assert(stageEventFlags == 16 && player.position.x == (index == 1 ? 1435 : 3477));
+    }
+}
+
 int main()
 {
     mission = &session;
@@ -878,4 +1028,6 @@ int main()
     stage6Heights();
     stage7Heights();
     stage7Events();
+    earlyRooms();
+    earlyTransitions();
 }

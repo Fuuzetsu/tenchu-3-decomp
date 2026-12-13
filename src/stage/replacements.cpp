@@ -199,10 +199,9 @@ DATA_SECTION Vec4 stage0Arrivals[8] = {
     {9556, -902, -2800, 4.712389f},
 };
 
-DATA_SECTION Vec4 stage2Arrivals[3] = {
+DATA_SECTION Vec4 stage2Arrivals[2] = {
     {1435, -110, -1299, 1.160445f},
     {3477, -110, -2896, 1.527337f},
-    {5606, -110, -352, 1.28215f},
 };
 
 DATA_SECTION Vec4 stage9Arrivals[1] = {

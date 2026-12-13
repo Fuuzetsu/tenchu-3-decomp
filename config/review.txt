@@ -388,15 +388,20 @@
 0021b260 0021b380 reviewed Multi-step startup and animated scenery
 0021b3c0 0021b3c0 reviewed Area geometry loading and transitions
 0021b7c0 0021b7c0 reviewed Lighting geometry
+0021b920 0021b920 reviewed Early mission rooms and pursuing enemies
 0021bc70 0021bc70 reviewed Mission loaders, fall zones and event gates
 0021bcf0 0021bcf0 reviewed Multi-step startup and animated scenery
+0021bdd0 0021bdd0 reviewed Early mission rooms and pursuing enemies
 0021be10 0021be10 reviewed Mission loaders, fall zones and event gates
 0021be80 0021be80 reviewed Mission alignment boxes and garden areas
 0021bfd0 0021c040 reviewed Mission events, scene files and captions
+0021c070 0021c070 reviewed Early mission rooms and pursuing enemies
 0021c1a0 0021c1a0 reviewed Stage map loading and selection
 0021c3a0 0021cdd0 reviewed Breakable objects, debris and bamboo
 0021ce00 0021ce00 reviewed Area geometry loading and transitions
+0021ce30 0021ce30 reviewed Early mission rooms and pursuing enemies
 0021ce70 0021ce70 reviewed Lighting geometry
+0021d2e0 0021d810 reviewed Early mission rooms and pursuing enemies
 0021d950 0021d950 reviewed Mission loaders, fall zones and event gates
 0021d9f0 0021d9f0 reviewed Mission effect startup, fixed flames and moon rendering
 0021dad0 0021dad0 reviewed Mission loaders, fall zones and event gates
@@ -404,6 +409,7 @@
 0021dc70 0021dc70 reviewed Mission alignment boxes and garden areas
 0021dd30 0021ddf0 reviewed Mission events, scene files and captions
 0021de40 0021de40 reviewed Area geometry loading and transitions
+0021deb0 0021deb0 reviewed Early mission rooms and pursuing enemies
 0021e640 0021e640 reviewed Lighting geometry
 0021eb00 0021eb00 reviewed Sliding doors and keys
 0021eb70 0021eb70 reviewed Stage areas and item actions
@@ -542,6 +548,7 @@
 00233290 00233290 reviewed Mission events, scene files and captions
 00233360 00233360 reviewed Breakable objects, debris and bamboo
 00233500 00233880 reviewed Mission effect startup, fixed flames and moon rendering
+002338f0 002338f0 reviewed Early mission rooms and pursuing enemies
 00233a30 00233a30 reviewed Sliding doors and keys
 00233af0 00233c40 reviewed Flame tasks, event lights and heat shimmer
 00233e30 00233e30 reviewed Multi-step startup and animated scenery
