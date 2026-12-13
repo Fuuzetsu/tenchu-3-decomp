@@ -215,6 +215,7 @@
 000c5320 000c5320 reviewed Effect drawing and screen capture
 000c7620 000ccf60 reviewed Flame tasks, event lights and heat shimmer
 000cd4f0 000cd4f0 reviewed Camera playback
+000cd540 000cd540 reviewed Stage rain and weather regions
 000d2820 000d2820 reviewed Matrices and projection
 000e3740 000e3740 library D3DX four-vector scalar division inline
 000fb2f0 000fc490 reviewed Thunder and lightning
@@ -246,7 +247,9 @@
 0019c150 0019c700 reviewed Skill demonstration and reveal
 0019c800 0019cec0 reviewed Orbiting symbols and reveal fragments
 0019d700 0019d780 reviewed Skill demonstration and reveal
+001a7f90 001a8010 reviewed Stage rain and weather regions
 001a80c0 001a80c0 reviewed Stage 0 mesh and height swaps
+001a80d0 001aa7e0 reviewed Stage rain and weather regions
 001d4ea0 001d51f0 reviewed Enemy archive and route search
 001d52c0 001d6030 reviewed Enemy placement and patrol commands
 001d6240 001d65c0 reviewed Starting an enemy task

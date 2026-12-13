@@ -2857,3 +2857,26 @@ modes, clipping, texture coordinates, all segment positions and
 colors, both limits of the intensity walk and both removal paths.
 Terrain height, the sound device, matrix operations and the backdrop
 callback use test doubles.
+
+## Stage rain and weather regions
+
+The Rains task places its center 200 units along the camera's
+eye-to-target direction. It maintains 32 two-point streaks, 16 mist
+sprites and five spinning brown particles, interpreted here as leaves.
+Every update also samples the terrain for 16 rings and 24 sprays.
+The alternate callback redraws these two groups with frame zero.
+
+The region selector covers stages 0 and 5. Only the stage 0 selector
+feeds this task. It reduces the last four groups to a third or half
+in some regions and hides them completely in two regions on layout 1.
+Streaks are exempt. A sheltered spray ends the remaining batch, while
+the equivalent ring check skips one point. The tail position overwrites
+an earlier Y adjustment. The leaf opacity calculation clamps to 64
+for finite, nonnegative distances and adds 55.
+
+The host test uses a flat terrain query and a camera looking along Z.
+It checks 93 packets in the open, 32 on a restricted layout, both
+shelter behaviors, region edges, the response to wind, recycling after
+a camera shift, cutscene suppression and both stop paths. The matrix
+stand-ins only exercise zero leaf rotation. The five drawing paths
+submit to the real effect queue without invoking device callbacks.

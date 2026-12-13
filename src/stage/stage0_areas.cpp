@@ -8,16 +8,11 @@
 #include "stage_callbacks.h"
 #include "stage_control.h"
 #include "stage_maps.h"
+#include "stage_rain.h"
 #include "stage_resources.h"
 
 DATA_SECTION unsigned stage0DrawMasks[] = {3, 3, 11, 3, 3};
-DATA_SECTION signed char stopStageRain = 0;
 extern LightPreset stage0Group1[19], stage0SharedLights[41];
-
-void endStageRain()
-{
-    stopStageRain = 1;
-}
 
 int stage0AlternatePending()
 {

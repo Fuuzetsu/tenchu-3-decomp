@@ -864,3 +864,10 @@ task and its render packets.
 checks 614,241 code/table bytes, 215,929 data bytes, 23,266,696 BSS bytes
 and 632 bytes of exception code and metadata. Follow the Rains task
 through its particle updates and draw calls.
+
+## Stage rain and weather regions
+
+1,773 reviewed game functions and 51 generated entries match. The build
+checks 627,060 code/table bytes, 216,163 data bytes, 23,266,696 BSS bytes
+and 632 bytes of exception code and metadata. Trace the sky dome and
+its stage-specific presets.

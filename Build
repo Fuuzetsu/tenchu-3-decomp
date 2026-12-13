@@ -47,7 +47,7 @@ case "${1:-}" in
     .build/test-stage_callbacks
     "${host[@]}" -fno-strict-aliasing tools/tests/area_update.cpp src/math/{angles,copy,distance,orientation,products,truncate,vector}.cpp \
         src/stage/{active,actor_status,area,area_active,area_layers,bonus_areas,bounds,control,event_transition,extra_areas}.cpp \
-        src/stage/{box_queries,early_areas,enemy_roster,event_state,garden_areas,init_stage,late_areas,stage0_areas,stage3_areas,stage6_areas,stage7_areas}.cpp \
+        src/stage/{box_queries,early_areas,enemy_roster,event_state,garden_areas,init_stage,late_areas,rain,stage0_areas,stage3_areas,stage6_areas,stage7_areas}.cpp \
         src/stage/{fixed_scenes,flame_lists,flame_placements,light_tables,relocate,replacements,restore_player,stage30,visible_flames}.cpp \
         src/stage/{map_select,map_tables}.cpp src/lighting/{areas,patch,patch_data,presets}.cpp src/system/game_state.cpp -o .build/test-area_update
     .build/test-area_update
@@ -80,7 +80,7 @@ case "${1:-}" in
         -o .build/test-effects
     .build/test-effects
     "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing tools/tests/flames.cpp \
-        src/stage/{lightning,thunder}.cpp \
+        src/stage/{lightning,rain,rain_draw,rain_particles,rain_splash,thunder,weather_region}.cpp src/math/truncate.cpp \
         tools/tests/{area_lights,scenery,stage_effects}.cpp src/stage/{area_lights,area_moon,control,cut_tasks,event_lights,flame_*}.cpp \
         src/stage/{fixed_flames,fixed_scenes,fixed_start,light_tables,moon,start_missions,start_scene,visible_flames}.cpp \
         src/stage/{background,event_door,object_buffers,prop_task,scenery_files,scenery_tasks,start_early,start_gardens,start_scenery}.cpp \

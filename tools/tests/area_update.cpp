@@ -12,6 +12,7 @@
 #include "resource.h"
 #include "results.h"
 #include "stage_maps.h"
+#include "stage_rain.h"
 #include "save.h"
 #include "screen.h"
 #include "stage_callbacks.h"
@@ -1020,7 +1021,6 @@ static void earlyTransitions()
     }
 }
 
-extern signed char stopStageRain;
 static signed char *heightDone;
 static HeightMap alternate;
 HeightMap *heightMaps[8];

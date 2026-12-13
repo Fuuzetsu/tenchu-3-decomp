@@ -7,6 +7,7 @@
 #include "screen.h"
 #include "stage.h"
 #include "stage_control.h"
+#include "stage_rain.h"
 #include "stage_resources.h"
 #include "thunder.h"
 #include "view.h"
@@ -188,9 +189,13 @@ ApiVector4 &ApiVector4::operator/=(float divisor)
 
 template <> void drawSolidList<LineList, BlendOne>(int, unsigned) { assert(false); }
 
+static int rainSamples;
 float terrainHeight(const Vec4 *position)
 {
-    assert(position == &stormSource.origin);
+    if (position != &stormSource.origin) {
+        assert(position->y == 1);
+        ++rainSamples;
+    }
     return 100;
 }
 
@@ -294,6 +299,134 @@ static void storm()
     assert(!activeThunder && taskCount == 2);
 }
 
+template <> void drawTextureMesh<TriangleFan, BlendOne>(int, unsigned) { assert(false); }
+ApiMatrix *apiTranslation(ApiMatrix *out, float x, float y, float z)
+{
+    apiIdentity(out);
+    out->rows[3] = {x, y, z, 1};
+    return out;
+}
+
+ApiMatrix *apiYawPitchRoll(ApiMatrix *out, float yaw, float pitch, float roll)
+{
+    assert(!yaw && !pitch && !roll);
+    return apiIdentity(out);
+}
+
+static void weatherRegions()
+{
+    currentStage = 5;
+    struct Region { int code; Vec4 point; };
+    const Region regions[] = {
+        {1, {3899, 0, -5300}}, {6, {3900, 0, -2350}},
+        {2, {4900, -891, -6600}}, {5, {4900, -890, -6600}},
+        {7, {6500, 0, -7750}}, {3, {7500, 0, -10700}},
+        {8, {7400, 0, -12250}}, {4, {5800, 0, -12251}},
+        {4, {5400, 0, -13301}}, {9, {5400, 0, -13300}},
+        {9, {5399, 0, -10601}}, {5, {0, 0, -10600}}
+    };
+    for (auto &r : regions) {
+        assert(weatherRegion(0, &r.point) == -1);
+        assert(weatherRegion(5, &r.point) == r.code);
+    }
+    currentStage = 0;
+    const Region stage0[] = {
+        {1, {4499, 0, -6901}}, {2, {8349, 0, -4700}}, {3, {8350, 0, -4700}},
+        {4, {2450, 0, -6900}}, {5, {8400, 0, -7500}}
+    };
+    for (auto &r : stage0) {
+        assert(weatherRegion(0, &r.point) == r.code);
+        for (stageLayout = 0; stageLayout < 3; ++stageLayout) {
+            int count = 16;
+            limitRainCount(&count, &r.point);
+            int wanted = r.code == 1 ? 5 : r.code == 3 ? 8 : 16;
+            if (stageLayout == 1 && (r.code == 2 || r.code == 3))
+                wanted = 0;
+            assert(count == wanted);
+        }
+    }
+}
+
+static void rain()
+{
+    initTasks();
+    resetEffectQueue();
+    currentStage = stageLayout = stageSignals = missionFlags = 0;
+    primaryCamera->eye = {10, 0, 0, 1};
+    primaryCamera->target = {10, 0, 1, 1};
+    firstProjection.rows[2].z = 1.0f / 4096;
+    endStageRain();
+    auto rain = startStageRain();
+    assert(!stopStageRain && rain->group == 17 && rain->priority == 23000);
+    runTasks(0);
+    assert(rain->center.x == 10 && rain->center.z == 200);
+    assert(effectCount[0] == 93 && !effectCount[1] && rainSamples == 93);
+    assert(rain->streaks.lines[0][RainTail].y == -160 && rain->mist.size[0] == 150);
+    assert(rain->rings.position[0].y == 98 && rain->spray.position[0].y == 100);
+    assert(rain->rings.alpha[0] == 75 && rain->spray.alpha[0] == 112);
+    auto line = packet(0, 0, 46, drawTextureQuad<BlendOne>);
+    assert(line[22].scalar == -15 && line[23].scalar == 160 && line[25].bits == 0x28808080);
+    auto mist = packet(0, 32, 46, drawTextureQuad<BlendOne>);
+    assert(mist[22].scalar == -150 && mist[25].bits == 0x08606060);
+    auto leaf = packet(0, 48, 46, drawTextureQuad<InverseSourceAlpha>);
+    assert(leaf[26].scalar == 64.5f / 256 && leaf[27].scalar == 96.5f / 256);
+    auto ring = packet(0, 53, 59, drawTextureMesh<TriangleFan, BlendOne>);
+    auto spray = packet(0, 69, 59, drawTextureMesh<TriangleFan, BlendOne>);
+    assert(ring[25].bits == 0x25505050 && spray[25].bits == 0x38505050);
+    assert(ring[28].scalar == 68 && spray[28].scalar == -32);
+    assert(ring[32].scalar == 64.5f/256 && spray[32].scalar == 32.5f/256);
+    assert(ring[58].bits == 6 && spray[58].bits == 6);
+    resetEffectQueue();
+    runTasks(1);
+    assert(effectCount[0] == 93 && rainSamples == 146);
+    assert(ring[32].scalar == 0.5f/256 && spray[32].scalar == 0.5f/256);
+
+    Wind wind = {};
+    wind.velocity = {1, 2, 3, 0};
+    stageWind = &wind;
+    resetEffectQueue();
+    runTasks(0);
+    assert(effectCount[0] == 93);
+    auto &head = rain->streaks.lines[0][RainHead];
+    auto &tail = rain->streaks.lines[0][RainTail];
+    assert(head.y == -70 && head.x == 20 && head.z == 230);
+    assert(tail.y == -180 && tail.x == 0 && tail.z == 170);
+    assert(rain->mist.position[0].x == 17 && rain->mist.position[0].y == 15);
+    assert(leaf[25].bits == 0x77a87030 && rain->leaves.position[0].x == 20);
+    stageWind = nullptr;
+    resetEffectQueue();
+    rain->rings.position[4] = rain->spray.position[4] = {9000, 0, -2601, 1};
+    drawRainRings(rain, &rain->rings, 2);
+    assert(effectCount[0] == 15);
+    drawRainSpray(rain, &rain->spray, 0);
+    assert(effectCount[0] == 19);
+    resetEffectQueue();
+    stageLayout = 1;
+    runTasks(1);
+    assert(effectCount[0] == 32);
+    resetEffectQueue();
+    stageLayout = 2;
+    stageEventIndex = 4;
+    missionFlags = 1;
+    primaryCamera->eye.x = primaryCamera->target.x = 810;
+    runTasks(0);
+    runTasks(1);
+    assert(!effectCount[0] && rain->center.x == 810 && head.y == -70);
+    missionFlags = 0;
+    runTasks(0);
+    assert(!rain->streaks.state[0] && !rain->mist.state[0]);
+    assert(rain->leaves.position[0].x == 1521);
+    endStageRain();
+    runTasks(0);
+    runTasks(0);
+    assert(taskCount == 2);
+    startStageRain();
+    stageSignals = EndStage;
+    runTasks(0);
+    runTasks(0);
+    assert(taskCount == 2);
+}
+
 void checkStageLights();
 void checkStageEffects();
 
@@ -309,4 +442,6 @@ int main()
     checkStageLights();
     checkStageEffects();
     storm();
+    weatherRegions();
+    rain();
 }
