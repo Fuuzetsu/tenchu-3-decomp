@@ -424,6 +424,7 @@
 00204710 00204890 reviewed Enemy placement and patrol commands
 00204a00 00204a00 reviewed Fire breath and moving contacts
 00204a80 00204a80 reviewed Joint stealth kill choreography
+00204ae0 00204ae0 reviewed Ledge selection, terrain edges and clearance
 00204b20 00204b20 reviewed Eight-part spread shot
 00204b50 00204b50 reviewed Enemy updates and frame playback
 002051e0 002051e0 reviewed Enemy updates and frame playback
@@ -741,6 +742,9 @@
 00267b70 00267b70 reviewed Item placement, collection and contact rules
 002696e0 002696e0 reviewed Actor aim, hook casts and grapple movement
 0026d110 0026d110 reviewed Joint kill selection and sight lines
+0026d520 0026e250 reviewed Ledge selection, terrain edges and clearance
+0026e5a0 0026eca0 reviewed Ledge selection, terrain edges and clearance
+00270380 00270380 reviewed Ledge selection, terrain edges and clearance
 002706c0 002706c0 reviewed Actor aim, hook casts and grapple movement
 00272410 00272410 reviewed Enemy updates and frame playback
 00273250 00273980 reviewed World item pool, timers and shadows

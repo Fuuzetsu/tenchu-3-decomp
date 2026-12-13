@@ -1,6 +1,7 @@
 // The item fixture supplies the original action, camera, animation and
 // inventory code. Intercept the motion bank, input and stage boundaries.
 #include "item_use.h"
+#include "ledge.h"
 #include "character.h"
 
 AnimationChange actorAnimationChanges[128];

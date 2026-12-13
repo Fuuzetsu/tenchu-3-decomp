@@ -173,6 +173,12 @@ case "${1:-}" in
         src/draw/{effect_queue,effect_view}.cpp src/collision/{body,body_list}.cpp \
         src/math/{angles,copy,distance,matrix,orientation,products,rotation,vector}.cpp src/system/{block_pool,empty_task,task}.cpp -o .build/test-items
     .build/test-items
+    "${host[@]}" -ffp-contract=off -fno-pie -no-pie -fno-strict-aliasing -ftrivial-auto-var-init=zero tools/tests/ledges.cpp \
+        src/stage/{actor_action,actor_attack,actor_status,aim_turn,grapple_ground,surfaces}.cpp \
+        src/stage/{ledge,ledge_axis,ledge_clearance,ledge_faces,ledge_terrain}.cpp src/model/pose.cpp src/lighting/patch.cpp \
+        src/collision/{archive,body,bounds,group,intersection,leaves,terrain,trace,triangle}.cpp \
+        src/math/{angles,copy,distance,matrix,orientation,products,truncate,vector}.cpp -o .build/test-ledges
+    .build/test-ledges
     "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing tools/tests/combat.cpp \
         src/stage/{actor_action,actor_animation,actor_attack,actor_damage,actor_drop,actor_status,actors}.cpp \
         src/stage/{cord_action,damage_credit,item_pickup,kumihimo,stealth,stealth_check}.cpp \

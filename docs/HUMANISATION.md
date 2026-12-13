@@ -4346,3 +4346,31 @@ The float overloads and conversion wrappers for the standard math
 functions remain external. Eight such entries are classified as
 library code. The game's two heading helpers retain their special
 zero Z choices, including a negative quarter turn for a zero vector.
+
+## Ledge selection, terrain edges and clearance
+
+The strict BOH query prefers a line contact and can use up to 16
+contacts projected along face normals. A filtered line hit with no
+usable alternative ends the search. Flag 2 requests a wall trace
+below the lip. Other faces use the approach line and the four sides
+of the triangle's XZ bounds. The order is minimum Z, maximum Z,
+minimum X, maximum X. Once a side is in range, failure to intersect
+that side ends the bounds test. The vertical coordinate comes from
+interpolation or the vertex at the selected extreme.
+
+The fallback skips stage 2 and compares signed movement components
+to choose the first axis. It checks for a rise over 200, checks the
+adjacent cell with a 20 unit threshold, then compares landing height
+and material. The three component position copy folds with the math
+conversion routines at 00277d10. Both paths check clearance from
+joint 10 to a point offset by 60 percent of the actor type's radius
+and trace 230 units upward there. The common handoff to action 26
+clears the wall field even after a successful wall check.
+
+The ledge fixture uses the game height map reader, triangle traces,
+surface lookup and action selection with synthetic stage geometry.
+It covers all four directions on the terrain grid and on a platform,
+a rejected face, an overshoot with a usable normal, a blocked approach,
+a wall under the lip and the 25 unit narrow face boundary. It also
+checks the three degree turn cap, stage exception and height correction
+for type 95. The actor's hand comes from a joint position substitute.

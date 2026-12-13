@@ -1,4 +1,5 @@
 #include "item_use.h"
+#include "ledge.h"
 #include "model_draw.h"
 #include "terrain.h"
 

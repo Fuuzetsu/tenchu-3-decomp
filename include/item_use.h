@@ -31,6 +31,5 @@ void advanceForwardOffset(Actor *actor);
 void reverseForwardOffset(Actor *actor);
 int probeActorGround(Actor *actor, float *height);
 int reachFromGrapple(Actor *actor, float height);
-int tryGrabLedge(Actor *actor, Vec4 *offset);
 int correctActorCeiling(Actor *actor, const Vec4 *at, short movementOnly);
 int clearActorCeiling(Actor *actor);

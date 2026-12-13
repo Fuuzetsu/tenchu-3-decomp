@@ -75,6 +75,20 @@ struct ActorImpact {
     int fallAnimation, downAnimation, getUpAnimation;
 };
 
+struct LedgeGrab {
+    Vec4 position;
+    float heading;
+    unsigned char unknown14[12];
+    short axisAligned;
+    unsigned char unknown22[6];
+    short wall, corner;
+    float targetHeading;
+    unsigned char unknown30[10];
+    signed char atEnd, unknown3b;
+    int unknown3c;
+    short smallFace, terrain;
+};
+
 struct GrappleTarget {
     Vec4 position;
     Vec4 direction;
@@ -212,6 +226,7 @@ struct Actor : CollisionBody {
             short itemBlendFrames;
         };
         GrappleTarget grapple;
+        LedgeGrab ledge;
         struct {
             unsigned char unknown6d0[0x10];
             union { float viewX; Actor *stealthPartner; };

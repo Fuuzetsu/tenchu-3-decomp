@@ -1275,3 +1275,10 @@ the actor actions for aiming, casting and recovering the hook.
 checks 1,129,150 code/table bytes, 245,070 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Follow the
 grapple landing path into the actor's ledge tests.
+
+## Ledge selection, terrain edges and clearance
+
+2,652 reviewed functions and 51 generated entries match. The build
+checks 1,138,116 code/table bytes, 245,082 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Continue through
+lateral ledge movement, corner traversal and the climb decision.
