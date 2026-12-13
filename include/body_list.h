@@ -37,7 +37,9 @@ CollisionBody *contactPlayerOne(CollisionBody *test, short *category);
 CollisionBody *contactPlayerTwo(CollisionBody *test, short *category);
 
 struct CompoundBody : CollisionBody {
-    unsigned char unknownA0[32];
+    unsigned flags;
+    short phase;
+    unsigned char unknownA6[0x1a];
     CollisionBody *parts[4];
 };
 

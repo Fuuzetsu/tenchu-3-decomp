@@ -286,12 +286,12 @@ struct StageActors {
     unsigned char unknown2c6[4];
     short playerEventFlags;
     short unknown2cc, unknown2ce;
-    short enemy71Timer, unknown2d2;
+    short dogTimer, unknown2d2;
     signed char groupActive[4];
     signed char noiseIndex;
     unsigned char playerLockFlags;
     signed char jointSceneActive;
-    unsigned char enemy71Active;
+    signed char dogActive;
 };
 
 extern StageActors stageActors;

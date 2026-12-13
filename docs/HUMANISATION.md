@@ -3913,7 +3913,7 @@ and undefined-behavior checks.
 Smoke and flash share the release arc and three rebound steps. They
 temporarily use radius 10 for movement even after the smoke contact
 has expanded to radius 100. Grenades take four rebound steps. The
-mode 0 call to grenadeRebound falls through into the drop cases and
+mode 0 call to itemRebound falls through into the drop cases and
 overwrites the result with 1.0. A grenade losing its supporting floor
 can restart the throw without creating another fuse.
 
@@ -3935,3 +3935,34 @@ The fixture checks 72 release paths at 50 and 60 Hz, all seven hit
 priorities and thirteen actor slots around the visibility boundaries.
 Address and undefined-behavior checks pass. The math runtime remains
 external, including the single-argument arctangent.
+
+## Bait, dog whistle and caltrop groups
+
+Bait uses the same deflection and rebound helpers as grenades. The
+landing code always takes the branch that reduces the bounce limit
+from six to four and the base speed from four to two. The item stays
+on the AI notice list through the bounces. The separate wall handler
+takes the inverse cosine of the contact dot product.
+
+The whistle requests actor type 10 with enemy ID 63. Its type record
+at 0x4c6ca0 selects appearance 71. This identifies the timer and
+active flag used in the enemy master, removal and transformation
+paths. A dog already present delays the request until the whistle
+settles or the dog leaves. An attempted summon consumes the whistle
+and starts the change effect even if the roster was full. Only a
+successful request starts the 40-second timer. An unused whistle
+becomes a pickup after a single bounce.
+
+The caltrop group uses a protected item slot and allocates one piece
+every other update. Online sessions skip part zero. After release
+each piece moves independently, bounces twice, then reports that it
+has settled. The group registers a single cylinder centered in XZ
+with half the diagonal as radius. Losing a piece schedules a bounds
+refresh. Losing all pieces after registration releases the group.
+An allocation failure still counts toward the expected number, so
+the group can wait in phase 9 until stage teardown.
+
+The scheduler tests run all four part indices in six release modes,
+online and offline groups through removal, a full pool, successful
+and failed summons, early landings and both rate paths for bait.
+The tests pass address and undefined-behavior checks.

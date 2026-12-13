@@ -1172,3 +1172,10 @@ remaining category-specific actions and their effect callbacks.
 checks 1,014,497 code/table bytes, 226,094 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Continue with
 the remaining item callbacks and actor contact rules.
+
+## Bait, dog whistle and caltrop groups
+
+2,461 reviewed functions and 51 generated entries match. The build
+checks 1,024,128 code/table bytes, 226,110 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Continue with the
+ground placement traces and shared item collection paths.

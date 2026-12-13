@@ -4,18 +4,21 @@
     (item)->displacement.x = (body)->velocity.x * (item)->speed;           \
     (item)->displacement.z = (body)->velocity.z * (item)->speed
 
-#define START_ITEM_STEP_FROM(item, body, actor, next, origin)              \
-    if ((item)->flags & ItemInFlight) {                                    \
-        STEP_ITEM_XZ(item, body);                                          \
-    } else {                                                               \
-        (actor) = (origin)->owner;                                         \
+#define SWEEP_FROM_OWNER(item, body, actor, next)                          \
         (next).x = (body)->velocity.x * (item)->speed + (body)->position.x; \
         (next).z = (body)->velocity.z * (item)->speed + (body)->position.z; \
         (item)->displacement.x = (next).x - (actor)->lighting.position.x;  \
         (item)->displacement.z = (next).z - (actor)->lighting.position.z;  \
         (body)->position.x = (actor)->lighting.position.x;                  \
         (body)->position.z = (actor)->lighting.position.z;                  \
-        (item)->flags |= ItemInFlight;                                     \
+        (item)->flags |= ItemInFlight
+
+#define START_ITEM_STEP_FROM(item, body, actor, next, origin)              \
+    if ((item)->flags & ItemInFlight) {                                    \
+        STEP_ITEM_XZ(item, body);                                          \
+    } else {                                                               \
+        (actor) = (origin)->owner;                                         \
+        SWEEP_FROM_OWNER(item, body, actor, next);                         \
     }
 
 #define START_ITEM_STEP(item, body, actor, next) \

@@ -238,11 +238,11 @@ static void checkTimedItems()
     contacts[0] = &first;
     item.speed = 10;
     item.velocity.z = 1;
-    assert(deflectGrenade(&item) && item.hitBody == &first);
-    assert(!deflectGrenade(&item) && item.timer == 2 && item.speed == 7);
+    assert(deflectItem(&item) && item.hitBody == &first);
+    assert(!deflectItem(&item) && item.timer == 2 && item.speed == 7);
     assert(!(item.flags & IgnoreItemOwner) && item.velocity.z == -1);
     contacts[0] = contacts[1] = contacts[2] = nullptr;
-    assert(nearValue(grenadeRebound(-2), -10.92f) && grenadeRebound(0) == 1.6f);
+    assert(nearValue(itemRebound(-2), -10.92f) && itemRebound(0) == 1.6f);
 
     for (int hz : {60, 50}) {
         gameFlags = hz == 50 ? Timing50Hz : 0;
@@ -328,6 +328,7 @@ static void checkPinwheelTriggering()
 }
 
 #include "item_bombs.cpp"
+#include "item_scatter.cpp"
 
 static void checkBehavior()
 {
@@ -341,6 +342,9 @@ static void checkBehavior()
     checkHitSources();
     checkFlashTargets();
     checkBombArcs();
+    checkBait();
+    checkWhistle();
+    checkCaltrops();
     assert(!actorBodyCount);
     finish();
 }

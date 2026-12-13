@@ -65,7 +65,7 @@ void runEnemy(void *task)
         }
     }
     if (actor->lighting.modelId == 71 && change) {
-        stageActors.enemy71Timer = 0;
+        stageActors.dogTimer = 0;
         actor->removeRequested = 1;
         spawnChangeEffect(&actor->position, 30);
         return;

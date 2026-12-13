@@ -1,5 +1,6 @@
 #pragma once
 
+#include "body_list.h"
 #include "item_manager.h"
 
 enum ItemActionSlot { ItemHeld, ItemReleased, ItemObstacle, ItemGround };
@@ -121,5 +122,20 @@ void updateSmokeBomb(void *data);
 void explodeGrenade(void *data);
 void updateGrenadeTimer(void *data);
 void startGrenadeTimer(WorldItem *item);
-float grenadeRebound(float speed);
-int deflectGrenade(WorldItem *item);
+float itemRebound(float speed);
+int deflectItem(WorldItem *item);
+
+void moveBait(WorldItem *item);
+int summonDog(const Vec4 *position);
+void updateDogWhistle(void *data);
+
+struct CaltropGroup : CompoundBody {
+    Actor *owner;
+    ModelLighting *model;
+    int mode, released;
+    float angle;
+    int nextPart, expected, registered;
+};
+
+CaltropGroup *createCaltropGroup(Actor *owner, ModelLighting *model, int mode);
+void updateCaltropGroup(void *data);

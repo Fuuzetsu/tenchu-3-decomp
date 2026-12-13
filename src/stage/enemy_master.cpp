@@ -195,8 +195,8 @@ void updateEnemyMaster(void *task)
                         s.actor->unknown552 = stageActors.unknown2ce = 0;
                     }
                 } else {
-                    --stageActors.enemy71Timer;
-                    if (stageActors.enemy71Timer < 0) {
+                    --stageActors.dogTimer;
+                    if (stageActors.dogTimer < 0) {
                         s.actor->removeRequested = 1;
                         spawnChangeEffect(&s.actor->position, 30);
                     }

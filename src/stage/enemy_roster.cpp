@@ -148,7 +148,7 @@ int removeEnemy(Actor *actor)
         removeAttachedItems(&actor->lighting);
         if (actor->flags & ActorReady) {
             if (actor->lighting.modelId == 71)
-                stageActors.enemy71Active = 0;
+                stageActors.dogActive = 0;
             if (actor->attachment)
                 freeAttachment(actor->attachment);
             actor->lighting.renderFlags |= 0x400;

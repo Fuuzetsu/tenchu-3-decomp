@@ -14,14 +14,8 @@ void throwNeedle(void *) { assert(false); }
 void deflectNeedle(void *) { assert(false); }
 void landNeedle(void *) { assert(false); }
 void fireBlowpipe(void *) { assert(false); }
-void scatterCaltrop(void *) { assert(false); }
-void bounceCaltrop(void *) { assert(false); }
-void landCaltrop(void *) { assert(false); }
 void placeExplosive(void *) { assert(false); }
 void armMine(void *) { assert(false); }
-void throwBait(void *) { assert(false); }
-void bounceBait(void *) { assert(false); }
-void landBait(void *) { assert(false); }
 void placeColoredRice(void *) { assert(false); }
 void landColoredRice(void *) { assert(false); }
 void useRevivalItem(void *) { assert(false); }
@@ -29,8 +23,6 @@ void bounceRevivalItem(void *) { assert(false); }
 void landRevivalItem(void *) { assert(false); }
 void throwSpreadShot(void *) { assert(false); }
 void hitSpreadShot(void *) { assert(false); }
-void tossDogWhistle(void *) { assert(false); }
-void landDogWhistle(void *) { assert(false); }
 void tossMagazine(void *) { assert(false); }
 void bounceMagazine(void *) { assert(false); }
 void landMagazine(void *) { assert(false); }

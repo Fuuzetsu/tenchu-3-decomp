@@ -95,13 +95,13 @@ void startGrenadeTimer(WorldItem *item)
     registerWorldItem(item);
 }
 
-float grenadeRebound(float speed)
+float itemRebound(float speed)
 {
     float amount = -0.42f >= speed ? -0.42f : speed;
     return 0.0f > amount ? amount * 26.0f : 1.6f;
 }
 
-int deflectGrenade(WorldItem *item)
+int deflectItem(WorldItem *item)
 {
     WorldItem *bomb = item;
     CollisionBody *source = itemContactSource(item);

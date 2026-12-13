@@ -84,18 +84,7 @@
         scaleXYZ(&s.body->surfaceNormal, &s.body->velocity, -1.0f);
 #ifdef GRENADE
         s.body->timer = 0;
-        switch (s.body->spawnMode) {
-        case 0:
-            s.body->displacement.y = grenadeRebound(s.body->velocity.y);
-            // Fall through. The initial bounce is overwritten even for an aimed throw.
-        case 8:
-        case 9:
-            s.body->displacement.y = 1.0f;
-            break;
-        default:
-            s.body->displacement.y = -2.0f;
-        }
-        s.body->displacement.w = 0.0f;
+#include "item_release_y.inl"
         if (!(ITEM->flags & ItemHasFuse)) {
             createFuse(&s.body->lighting, &s.body->lighting.position);
             ITEM->flags |= ItemHasFuse;
