@@ -83,11 +83,11 @@ struct ActorImpact {
     unsigned char unknown6ec[8], reaction, unknown6f5;
     unsigned char unknown6f6[6];
     int knockedDown;
-    float drift;
+    union { float drift, grabHeading; };
     int delay;
     int unknown708;
     int count;
-    unsigned char unknown710[8];
+    int unknown710, launchAnimation;
     int fallAnimation, downAnimation, getUpAnimation;
 };
 
@@ -227,7 +227,7 @@ struct Actor : CollisionBody {
     short guardTime, guardFrame;
     float stickCameraHeading;
     unsigned char unknown4b8[4];
-    union { short enemyDelay, pullFrames, alignTime, fallDelay, slideTime, scrollDelay; };
+    union { short enemyDelay, grabTimer, pullFrames, alignTime, fallDelay, slideTime, scrollDelay; };
     short eventIndex;
     union { ActorFrameEvent *events; struct ProjectileAction *projectile; };
     unsigned short actorIndex;
@@ -259,7 +259,7 @@ struct Actor : CollisionBody {
     short unknown52a, unknown52c, unknown52e, unknown530;
     short blockedFrames, recoveryFrames, unknown536;
     unsigned hitFlags;
-    short lostTargetFrames, unknown53e, unknown540;
+    short lostTargetFrames, unknown53e, knockdownTime;
     signed char unknown542, removeRequested;
     int areaLayer;
     float hoverOffset;

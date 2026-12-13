@@ -1434,3 +1434,9 @@ clashes, standing grabs and selection of fallen actors. The totals are
 Eight functions and three frame event lists match for actions 74, 100
 and 101, including the TubChk effect lifetime and the return from a
 drop. The totals are 2,928 reviewed and 51 generated functions.
+
+## Character grab actions
+
+Thirteen functions and six event lists match for all three playable
+characters, including throws, interrupted holds and landing recovery.
+The totals are 2,941 reviewed and 51 generated functions.

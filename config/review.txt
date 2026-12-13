@@ -383,7 +383,9 @@
 001dbff0 001dbff0 reviewed Frame scripts, footsteps and model channels
 001dc0b0 001dc630 reviewed Enemy updates and frame playback
 001dc950 001dc950 reviewed Enemy updates and frame playback
+001dcc00 001dcc00 reviewed Character grab actions
 001e4b60 001e4b90 reviewed Enemy updates and frame playback
+001e59c0 001e59c0 reviewed Character grab actions
 001e59f0 001e6380 reviewed Dragging and blade clash actions
 001e63d0 001e63d0 reviewed Shared alert and defeat controller
 001e6e10 001e6e10 reviewed Task scheduling
@@ -482,6 +484,7 @@
 0020cda0 0020cda0 reviewed Gero spray, trails and ground marks
 0020ce20 0020ce20 reviewed Starting an enemy task
 0020cf10 0020cf70 reviewed Actor aim, hook casts and grapple movement
+0020d130 0020d130 reviewed Character grab actions
 0020d200 0020e290 reviewed Character contact, targeting and grab selection
 0020e2f0 0020e2f0 reviewed Falling, landing and Wall Kick
 0020e400 0020e6f0 reviewed Character contact, targeting and grab selection
@@ -491,8 +494,10 @@
 0020f4e0 0020f4e0 reviewed Falling, landing and Wall Kick
 0020f590 0020f590 reviewed Wall actions, camouflage and directional jumps
 0020f5d0 0020f730 reviewed Actor aim, hook casts and grapple movement
+0020f7f0 0020f7f0 reviewed Character grab actions
 0020f8a0 0020f8a0 reviewed Continue prompt, player recovery and contact lists
 0020f920 0020f920 reviewed Joint stealth kill choreography
+0020f9a0 0020f9d0 reviewed Character grab actions
 0020fb50 0020fb50 reviewed Revival, placement searches and the complete item dispatcher
 0020fc40 0020fd30 reviewed Hanging, lateral movement and climbing
 0020fe10 0020fe10 reviewed Lighting geometry
@@ -777,6 +782,9 @@
 002523d0 002523d0 reviewed Controller polling and repeat
 00257690 00257b10 reviewed Falling, landing and Wall Kick
 0025b830 0025b830 reviewed Falling, landing and Wall Kick
+0025c110 0025c740 reviewed Character grab actions
+0025f5e0 0025f940 reviewed Character grab actions
+00262450 00262640 reviewed Character grab actions
 00262980 00262b50 reviewed Kumihimo, actor drops and damage credit
 00263aa0 00263aa0 reviewed Terrain sampling and camera clearance
 00263be0 00263be0 reviewed Wall probing, alignment and attachment

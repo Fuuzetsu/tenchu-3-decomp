@@ -129,6 +129,7 @@ case "${1:-}" in
         src/collision/{body_list,contact_query,overlap}.cpp \
         src/stage/{actor_action,actor_attack,actor_contact,actor_hit,actor_status,aim_turn,clash,enemy_input}.cpp \
         src/stage/{actor_animation,actor_drop,actor_pairing,clash_action,drag_body}.cpp \
+        src/stage/{ayame_grab,grab_action,rikimaru_grab,tesshu_grab,thrown_actor}.cpp \
         src/stage/{fall_attack,fallen,grab,grab_select,item_spread,item_use,lock_target,motion_offset,revival_action}.cpp -o .build/test-actor_contact
     .build/test-actor_contact
     "${host[@]}" tools/tests/commands.cpp \

@@ -5019,3 +5019,24 @@ Tests run both actors through the drag and landing with the pairing,
 drop and animation routines. They check the angle limit and change of
 direction, both clash timers, both sides of each probability boundary,
 the TubChk task, interruption and the follow-up on either side.
+
+## Character grab actions
+
+The attacking character supplies both actions 76 and 77 and the motion
+bank for the held actor. Rikimaru turns up to five degrees per update
+to face the initial stick heading before carrying the target. Releasing
+B starts the throw. The pair separates on frame 33. The thrown actor
+can deal five damage on contact, then takes ten on landing. Motion 197
+uses the landing point and its first local offset to align the model.
+If the hold times out, the target goes through a separate hit reaction.
+
+Ayame deals ten damage at frame 54 and breaks the pair at frame 56.
+At 50 Hz she passes an already shortened duration to setKnockdownTime,
+which scales it again. The player and enemy delays become 41 and 83
+ticks respectively. Tesshu's damage and flags depend on the held
+actor's timer at 0x55a. His event list issues the release at frame 104.
+
+The contact fixture runs both callbacks from grab selection through
+the throw, timeout or hit. It checks the paired animations, steering,
+landing, camera cues, both sets of recovery times and both variants of
+Tesshu's hit. The damage and knockdown calls are observed separately.

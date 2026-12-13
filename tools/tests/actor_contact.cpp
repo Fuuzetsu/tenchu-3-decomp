@@ -28,7 +28,7 @@ static constexpr float pi = 3.14159265f;
 
 void standByAction(Actor *) {}
 static void active(Actor *) {}
-int randomBelow(int range) { assert(range == 100 || range == 8); return roll % range; }
+int randomBelow(int range) { assert(range == 100 || range == 42 || range == 8); return roll % range; }
 int onlineSessionActive() { return online; }
 int actorSightBlocked(Actor *, Actor *, int mode) { sight = mode; return blocked; }
 int traceEffectGround(float *height, float, float, float, Vec4 *normal)
@@ -40,7 +40,7 @@ int traceEffectGround(float *height, float, float, float, Vec4 *normal)
 void displayActorHealth(Actor *, Actor *, int extended, unsigned) { assert(extended); ++healthCalls; }
 int actorMotionPosition(Vec4 *out, int bank, ModelLighting *model, int clip, int frame)
 {
-    assert(model == &player.lighting && bank == 3 && clip == 7 && !frame);
+    assert((model == &player.lighting || model == &first.lighting) && bank == 3 && clip == 7 && !frame);
     *out = {1, 0, 2, 1};
     return 1;
 }
@@ -308,6 +308,7 @@ static void drag()
 }
 
 #include "paired_actions.cpp"
+#include "grab_actions.cpp"
 
 int main()
 {
@@ -319,4 +320,5 @@ int main()
     drag();
     dragActions();
     clashActions();
+    grabActions();
 }
