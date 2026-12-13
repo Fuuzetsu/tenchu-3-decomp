@@ -5388,3 +5388,22 @@ queue for both passes.
 Tests check the ray length and origin at both cameras, the contact
 count gate, the change in intensity at a 0.2 radian offset, the
 shared queue and the scene and stage exit conditions.
+
+## Fixed spheres and cutscene discharge
+
+Sphere copies its center on creation. Sphe2 follows a vector, so
+the two tasks have different field offsets. They share the view
+and draw code for the base and three progressively smaller slices.
+The cutscene sphere starts at a different point on Stage 6. A
+pulse cycles its opacity, and PwCoc drops it by 20 before adding
+70 over time and removing 50 at the cut boundary.
+
+Disch changes the sphere color and emits four arcs of eight points.
+The distance doubles at each point, then the completed distance is
+used to set widths. Seven quads per arc carry the fade from 160
+down to 20. EyeFl adds a three-layer flare whose strength can
+overshoot one and settle just above zero.
+
+The scheduler tests follow both sphere variants, a full pulse cycle,
+the wind task's cut transition, all 300 discharge frames, and the
+first, peak and residual eye flare opacities.

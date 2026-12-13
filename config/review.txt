@@ -286,6 +286,7 @@
 000de6e0 000deb50 reviewed Ground dust, sparks and recorded effects
 000e0f50 000e21e0 reviewed Fire arrow hit and attached effects
 000e3740 000e3740 library D3DX four-vector scalar division inline
+000ee210 000ee560 reviewed Fixed spheres and cutscene discharge
 000eef00 000ef280 reviewed Head aura and spherical glow
 000efc20 000f0730 reviewed Equipment changes and timed particles
 000f27a0 000f27a0 reviewed LifeC and Mystic particles
@@ -302,7 +303,9 @@
 0011f740 00121500 reviewed LifeC and Mystic particles
 00121a70 00123850 reviewed Hya sprays and stage 5 appearances
 00123de0 001250e0 reviewed Ground circle and mirror capture
+00127b60 00128200 reviewed Fixed spheres and cutscene discharge
 0012ec40 0012ec40 reviewed Joint bleeding and cut timing
+00134b00 00134dc0 reviewed Fixed spheres and cutscene discharge
 00134ee0 00134ee0 reviewed Directional lens flares
 00134f30 00138280 reviewed Kekkai barrier and central spiral
 00138d30 00139970 reviewed Directional lens flares

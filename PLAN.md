@@ -1538,3 +1538,9 @@ generated functions.
 
 Four functions and the 11 sun layers match. The totals are 3,077
 reviewed and 51 generated functions.
+
+## Fixed spheres and cutscene discharge
+
+Fifteen functions match for fixed sphere drawing, cutscene controls,
+the eye flare and discharge. The totals are 3,092 reviewed and 51
+generated functions.

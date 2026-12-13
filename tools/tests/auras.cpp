@@ -1,4 +1,5 @@
 #include "sphere_glow.h"
+#include "cut_actions.h"
 #include "bleed.h"
 #include "enemy_aura.h"
 #include "effect_render.h"
@@ -105,6 +106,7 @@ static void auraBreath()
 static void primaryAura();
 static void skullAura();
 static void headAura();
+static void fixedSphere();
 
 void checkAuras()
 {
@@ -123,6 +125,7 @@ void checkAuras()
     primaryAura();
     skullAura();
     headAura();
+    fixedSphere();
 }
 
 static void auraTick(unsigned first, unsigned second, int alternate = 0)
@@ -329,4 +332,107 @@ static void headAura()
     assert(taskCount == 2);
     primaryCamera = savedPrimary;
     secondaryCamera = savedSecondary;
+}
+
+extern float roll;
+extern int effectRoll;
+
+static void fixedSphere()
+{
+    auto *savedPrimary = primaryCamera;
+    Camera camera = {};
+    primaryCamera = &camera;
+    camera.eye = {0, 0, 0, 1};
+    camera.target = {0, 0, 200, 1};
+    short savedStage = currentStage, savedCut = eventCut;
+    float savedRoll = roll;
+    int savedEffectRoll = effectRoll;
+    roll = 0.5f;
+    effectRoll = -1;
+    setTestPositionActive(true);
+    Vec4 center = {0, 0, 200, 1};
+    FixedSphere *fixed = createFixedSphere(&center, 40, 0x20130b06, 60);
+    center.x = 4000;
+    auraTick(4, 0);
+    assert(!fixed->center.x && fixed->slice[2].z == 170);
+    assert(packet(0, 0)[25].bits == 0x20060b13);
+    fixed->radius = 80;
+    auraTick(4, 0);
+    assert(fixed->extent[2] == 80 * 0.661f && fixed->slice[2].z == 140);
+    fixed->stop = 1;
+    auraTick(0, 0);
+    auraTick(0, 0);
+    setTestPositionActive(false);
+
+    assert(!createWindCocoon());
+    missionFlags = SceneRunning;
+    currentStage = 6;
+    startCutSphere();
+    assert(cutSphere->center.x == 420 && cutSphere->center.z == -74);
+    assert(cutSphere->alpha == 64 && cutSphere->radius == 336 && cutSphere->variant == 60);
+    assert(createPulse());
+    auraTick(0, 0);
+    for (int frame = 1; frame <= 41; ++frame) {
+        auraTick(0, 0);
+        assert(cutSphere->alpha == 48 + (frame <= 20 ? frame : 41 - frame));
+    }
+    for (int delay = 0; delay < 11; ++delay) {
+        auraTick(0, 0);
+        assert(cutSphere->alpha == 48);
+    }
+    auraTick(0, 0);
+    assert(cutSphere->alpha == 49);
+    cleanup();
+    cutSphere = nullptr;
+
+    currentStage = 30;
+    startCutSphere();
+    assert(cutSphere->center.x == 1500 && cutSphere->center.y == -1548);
+    assert(createWindCocoon() && cutSphere->alpha == 44);
+    for (int i = 1; i <= 71; ++i) {
+        auraTick(0, 0);
+        assert(cutSphere->alpha == 44 + (i <= 70 ? i : 70));
+    }
+    ++eventCut;
+    auraTick(0, 0);
+    assert(cutSphere->alpha == 64);
+    auraTick(0, 0);
+    assert(createDischarge() && cutSphere->color == 0x800000);
+    for (int frame = 0; frame < 300; ++frame) {
+        auraTick(4, 0);
+        for (int arc = 0; arc < 4; ++arc) {
+            auto *p = packet(0, arc);
+            assert(p[0].bits == 191 && p[1].bits == EFFECT_ADDRESS(drawTextureQuads<BlendOne>));
+            assert(p[3].bits == 2 && p[190].bits == 7);
+            assert(p[25].bits == 0xa06e80b2 && p[37 + 6 * 24].bits == 0x146e80b2);
+            if (frame < 2)
+                assert(p[27].scalar == (frame ? 128.5f : 160.5f) / 256);
+        }
+    }
+    auraTick(0, 0);
+    auraTick(0, 0);
+    assert(taskCount == 3);
+    cleanup();
+    cutSphere = nullptr;
+
+    assert(createEyeFlare(&center));
+    for (int frame = 1; frame <= 80; ++frame) {
+        auraTick(3, 0);
+        unsigned alpha = packet(0, 0)[25].bits >> 24;
+        if (frame == 1)
+            assert(alpha == 2);
+        if (frame == 51)
+            assert(alpha == 130);
+        if (frame == 80)
+            assert(alpha == 2);
+    }
+    missionFlags = 0;
+    auraTick(0, 0);
+    auraTick(0, 0);
+    assert(taskCount == 2);
+    primaryCamera = savedPrimary;
+    currentStage = savedStage;
+    eventCut = savedCut;
+    roll = savedRoll;
+    effectRoll = savedEffectRoll;
 }
