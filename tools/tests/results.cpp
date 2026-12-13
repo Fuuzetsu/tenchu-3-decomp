@@ -20,7 +20,6 @@
 #include <vector>
 
 short currentStage, enemyLayout, missionNumber;
-unsigned short releaseLanguage, gameLanguage;
 TextureCache textureCache;
 BlockPool resourcePool;
 PacketCursor *packetCursor;
@@ -114,11 +113,10 @@ void setFog(float a, float b, int, int, int, int, float scale)
 {
     assert(a == 4000 && b == 5000 && scale == 1);
 }
-void showRewardLine(void *) {}
-void showResultMoney(void *) {}
 void selectResultTexture(int, int) {}
 void finishPackets(PacketCursor *) {}
-void destroyTask(Task *task) { assert(task == &screen); ++stops; }
+static Task *dismissed;
+void destroyTask(Task *task) { dismissed = task; if (task == &screen) ++stops; }
 int playMusic(unsigned short track) { assert(track == 4); return musicReady; }
 void startFade(int time, FadeMode mode) { assert(mode == ToBlack && time == 40); ++fading; }
 int fadeComplete() { return fadeReady; }
@@ -188,6 +186,7 @@ static void reset(int hero = Rikimaru, int stage = 0, int player = 0)
     currentStage = stage;
     releaseLanguage = gameLanguage = English;
     groups.clear();
+    dismissed = 0;
     freed.clear();
     children.clear();
     clockUV.clear();
@@ -473,10 +472,116 @@ static void checkPresentation()
     finish(ButtonA, 1);
 }
 
+static void checkRewardLine()
+{
+    reset();
+    tick();
+    advance(masterResults[English][Rikimaru], 11, 1);
+    skipToRewards();
+    screen.supplies[0] = {5, 8};
+    screen.supplies[1] = {3, 12};
+    tick();
+    for (int frame = 0; frame < 500 && screen.phase != 100; ++frame) {
+        tick();
+        for (auto line : children)
+            line->update(line);
+    }
+    assert(screen.phase == 100 && children.size() == 8);
+    RewardDisplay *supplies = children[1];
+    assert(supplies->phase == 6 && supplies->spriteCount == 7);
+    assert(supplies->sprites[2].uv[0].u == 4 * 32 * 16);
+    assert(supplies->sprites[3].uv[0].u == 8 * 19 * 16 + 8);
+    assert(supplies->sprites[5].uv[0].u == 19 * 16 + 8);
+    assert(supplies->sprites[6].uv[0].u == 2 * 19 * 16 + 8);
+    assert(children[4]->spriteCount == 5);
+    assert(children[4]->sprites[3].texture == 68);
+    assert(children[4]->sprites[4].texture == 66 || children[4]->sprites[4].texture == 67);
+    finish(ButtonA, 1);
+    for (auto line : children) {
+        line->update(line);
+        assert(dismissed == line);
+    }
+
+    reset();
+    releaseLanguage = German;
+    screen.skip = 1;
+    screen.extras[0] = {3, 4};
+    screen.extras[1] = {5, 7};
+    RewardDisplay line = {};
+    line.screen = &screen;
+    line.step = 2;
+    showRewardLine(&line);
+    showRewardLine(&line);
+    assert(line.phase == 5 && line.itemIndex == 2 && line.spriteCount == 6);
+    assert(!sounds[21]);
+}
+
+static void checkPay(int time, int bonus, int skipAt, int start)
+{
+    reset(Tesshu);
+    screen.time = time;
+    screen.score = 465;
+    screen.masterItem = 27;
+    screen.carried[0] = {6, 12};
+    screen.carried[1] = {7, 2};
+    missionStats[0].collectedFunds = 125;
+    progress.inventory[Tesshu].funds = start;
+
+    RewardDisplay pay = {};
+    pay.screen = &screen;
+    int frame = 0;
+    for (; frame < 300 && !screen.ready; ++frame) {
+        if (frame == skipAt)
+            screen.skip = 1;
+        showResultMoney(&pay);
+        assert(progress.inventory[Tesshu].funds == start);
+    }
+    assert(screen.ready && pay.phase == 10 && pay.step == 5);
+    assert(pay.itemIndex == 2 && pay.carriedCount == 2);
+    assert(pay.itemPay == 50 * 12 + 480 * 2);
+    assert(pay.timePay == bonus && pay.scorePay == 930 && pay.pickedUp == 125);
+    assert(pay.total == 2615 + bonus);
+    if (skipAt >= 0)
+        assert(frame == skipAt + 2);
+    choice = 1;
+    showResultMoney(&pay);
+    assert(dismissed == &pay);
+    assert(progress.inventory[Tesshu].funds == (start == 1000 ? 3615 + bonus : 99999999));
+}
+
+static void checkFunds()
+{
+    const int minutes[] = {21, 23, 26, 29, 30};
+    const int bonuses[] = {220, 160, 120, 80, 30, 0};
+    for (int i = 0; i < 5; ++i) {
+        for (int skip : {-1, 0, 85}) {
+            checkPay(minutes[i] * 3600 - 1, bonuses[i], skip, 1000);
+            checkPay(minutes[i] * 3600, bonuses[i+1], skip, 1000);
+        }
+    }
+    checkPay(600, 220, -1, 99999998);
+    reset(Tesshu);
+    screen.score = -100;
+    screen.time = 110000;
+    RewardDisplay pay = {};
+    pay.screen = &screen;
+    for (int i = 0; i < 250 && !screen.ready; ++i)
+        showResultMoney(&pay);
+    assert(screen.ready && pay.total == 0 && pay.step == 4);
+
+    submits = 0;
+    drawFunds(100, 10, 12, 24, -20);
+    assert(submits == 1 && numbers.uv[0].u == 8);
+    drawFunds(100, 10, 12, 24, 100000000);
+    assert(submits == 9 && numbers.uv[0].u == 9 * 19 * 16 + 8);
+}
+
 int main()
 {
     checkRanks();
     checkRewards();
     checkProgress();
     checkPresentation();
+    checkRewardLine();
+    checkFunds();
 }

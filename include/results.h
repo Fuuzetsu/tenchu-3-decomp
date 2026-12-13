@@ -27,3 +27,5 @@ struct ResultTask;
 ResultTask *openResults(unsigned *choice, int player);
 void updateResults(void *data);
 void updateStage28Results(void *data);
+
+void drawFunds(int x, int y, short width, short height, int amount);

@@ -52,9 +52,10 @@ void selectResultTexture(int slot, int mode);
 
 struct RewardDisplay : Task {
     ResultTask *screen;
-    int unknown24, phase;
-    int unknown2c[6];
-    short step, spriteCount, delay, unknown4a, unknown4c, unknown4e;
+    Reward *items;
+    int phase, nextPhase;
+    int scorePay, itemPay, pickedUp, timePay, total;
+    short step, spriteCount, delay, itemIndex, label, carriedCount;
     SpritePacket sprites[32];
 };
 

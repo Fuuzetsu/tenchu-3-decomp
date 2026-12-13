@@ -17,3 +17,5 @@ extern ArchiveEntry stageResults[6][3][11][19];
 extern ArchiveEntry masterResults[7][3][14];
 extern ArchiveEntry monzenResults[6][3][12];
 extern SpriteLayout resultLabels[17], rankLabels[5], tesshuRankLabels[5];
+
+extern SpriteLayout rewardLabels[13], moneyLabels[15], masterItemLabels[60][2];

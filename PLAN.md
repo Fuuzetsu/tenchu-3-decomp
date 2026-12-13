@@ -1917,3 +1917,10 @@ The three presentation callbacks add 5,315 matching code and table
 bytes. The host test runs the complete reveal and timed exit as well
 as skip and choice paths under both sanitizers. The survey has 4,005
 reviewed functions and 1,954 unclassified entries.
+
+## Reward rows and money
+
+Three callbacks and helpers add 7,213 matching code and table bytes
+and 4,856 bytes of artwork indexes and sprite layouts. The expanded
+results fixture passes with both sanitizers. The survey has 4,008
+reviewed functions and 1,951 unclassified entries.

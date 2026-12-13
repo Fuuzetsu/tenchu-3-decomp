@@ -33,3 +33,6 @@ struct ItemMenuEntry {
 };
 
 extern ItemMenuEntry itemMenu[3][32];
+
+struct ItemIcon { signed char column, row; };
+extern ItemIcon itemIcons[60];

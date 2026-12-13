@@ -6741,3 +6741,20 @@ after the fade completes. Host checks cover normal playback, skips,
 reward child creation and completion signals, all three outcomes and
 texture group release. The fixture supplies the child completion
 signals in isolation from the item and money animation callbacks.
+
+## Reward rows and Tesshu payout
+
+The item rows use the same 60-entry icon atlas as the item menu.
+A row appends an icon, optional tens digit and units digit for each
+stack. The master row has a separate pair of caption strips. The
+result test runs the real row callbacks through completion, checks
+digits for 8 and 12 units and checks dismissal by the parent choice.
+
+Tesshu gets twice the nonnegative score, the listed price for each
+eligible carried item, collected funds and a time bonus. The bonus
+changes at 21, 23, 26, 29 and 30 minutes of 60 Hz ticks. The skip
+path recomputes the full item subtotal from zero. The existing balance
+is added and capped at 99,999,999 only once the parent posts a choice.
+Tests compare the full animation with skips at the start and during
+the refund, on both sides of each threshold. They also check negative
+scores, missing items and the eight-digit display limit.

@@ -185,6 +185,7 @@ case "${1:-}" in
     .build/test-credits
     "${host[@]}" tools/tests/results.cpp \
         src/results/{mission,stage28,start,score,rewards,prizes,result_art,result_index,show_scores,show_rewards,verdict,digits}.cpp \
+        src/results/{reward_line,reward_art,money,funds}.cpp src/items/icons.cpp src/save/settings.cpp \
         src/items/{inventory,limits,loadout,save,storage}.cpp src/save/progress.cpp -o .build/test-results
     .build/test-results
     "${host[@]}" tools/tests/commands.cpp \
