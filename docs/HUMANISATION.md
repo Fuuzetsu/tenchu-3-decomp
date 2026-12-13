@@ -2600,3 +2600,36 @@ this puts the key callback on the door during suspension. Event two
 changes the door heading and retires the key draw after the current
 frame. The task tests cover both draw paths and the deferred model
 release with graphics and model loading replaced by host callbacks.
+
+## Mission effect startup, fixed flames and moon rendering
+
+The 14 cut-effect constructors capture the event, cut and frame at
+priority zero. Stages 2 and 29 share a callback which only updates
+this snapshot and reads the layout while a scene is active. The other
+callbacks have separate entry points. Stages 8 and 9 start these
+tasks even when layout 2 skips the event manager.
+
+The 48 fixed batches include 727 positions on ten stages. A task
+retains a pointer to one of 13 counts, so a hidden batch does not
+lose its particle state. Stage 5 clears all counts and selects from
+339 positions using the active area mask. Stage 6 supplies a special
+contact point, preserved when that batch becomes hidden. Stage 29
+compares the area value for equality with zero and one. Stage 30
+enables all three batches.
+
+Stages 3 and 13 use the half extent of the stored size on the moon
+billboard. Stages 29 and 30 use the full value. Stage 3 hides the moon
+past the X threshold and during suspension. Its opening cut uses
+a fixed large moon in place of the usual camera offset.
+
+The projected moon for stages 2 and 6 checks the area mask before
+initialization. It submits on a nonzero projectOutside result. The
+projection writes an integer to the fourth word, which the caller
+then reads as a float. With the synthetic view the integer is 1 and
+the two submitted corners coincide. This is a packet-level result.
+It does not establish visibility on a console.
+
+The host tests run eight stage starts across three layouts, all fixed
+batch registrations, every single bit of the stage 5 mask, the shared
+cut callback, and moon rendering up to the packet or billboard call.
+The other cut actions and unrelated scene props are simulated here.

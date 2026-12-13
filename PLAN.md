@@ -793,3 +793,10 @@ area callbacks and stage-specific startup.
 checks 571,289 code/table bytes, 199,572 data bytes, 23,266,592 BSS bytes
 and 632 bytes of exception code and metadata. Trace the remaining stage
 startup callbacks, stage props and per-frame area updates.
+
+## Mission effect startup, fixed flames and moon rendering
+
+1,657 reviewed game functions and 51 generated entries match. The build
+checks 578,243 code/table bytes, 211,369 data bytes, 23,266,618 BSS bytes
+and 632 bytes of exception code and metadata. Follow the remaining
+seven stage starts and scripted effects.

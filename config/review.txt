@@ -219,6 +219,18 @@
 00143ae0 00143ae0 reviewed Actor animation blending and shared motion
 00159390 00159390 reviewed Vectors, angles and random numbers
 00168b60 00168bc0 reviewed Starting an enemy task
+0016e820 0016e820 reviewed Mission effect startup, fixed flames and moon rendering
+0016f020 0016f020 reviewed Mission effect startup, fixed flames and moon rendering
+0016f540 0016f590 reviewed Mission effect startup, fixed flames and moon rendering
+0016fc80 0016fc80 reviewed Mission effect startup, fixed flames and moon rendering
+001702c0 001702c0 reviewed Mission effect startup, fixed flames and moon rendering
+00170450 00170450 reviewed Mission effect startup, fixed flames and moon rendering
+00170730 00170730 reviewed Mission effect startup, fixed flames and moon rendering
+00170ce0 00170ce0 reviewed Mission effect startup, fixed flames and moon rendering
+00170fb0 00170fb0 reviewed Mission effect startup, fixed flames and moon rendering
+00171ea0 00171ea0 reviewed Mission effect startup, fixed flames and moon rendering
+00172160 00172160 reviewed Mission effect startup, fixed flames and moon rendering
+00172260 00172320 reviewed Mission effect startup, fixed flames and moon rendering
 00177d40 00177d40 reviewed Starting an enemy task
 0018be40 0018be40 reviewed Lighting geometry
 0018beb0 0018beb0 reviewed Vectors, angles and random numbers
@@ -375,6 +387,7 @@
 0021ce00 0021ce00 reviewed Area geometry loading and transitions
 0021ce70 0021ce70 reviewed Lighting geometry
 0021d950 0021d950 reviewed Mission loaders, fall zones and event gates
+0021d9f0 0021d9f0 reviewed Mission effect startup, fixed flames and moon rendering
 0021dad0 0021dad0 reviewed Mission loaders, fall zones and event gates
 0021db60 0021db60 reviewed Starting an enemy task
 0021dd30 0021ddf0 reviewed Mission events, scene files and captions
@@ -388,8 +401,10 @@
 0021f620 0021f620 reviewed Stage areas and item actions
 0021f6c0 0021f6c0 reviewed Breakable objects, debris and bamboo
 0021fab0 0021fc60 reviewed Mission events, scene files and captions
+00220130 00220130 reviewed Mission effect startup, fixed flames and moon rendering
 002203f0 002203f0 reviewed Area geometry loading and transitions
 00220910 00220910 reviewed Lighting geometry
+00220bc0 00220c70 reviewed Mission effect startup, fixed flames and moon rendering
 00221190 00221220 reviewed Mission loaders, fall zones and event gates
 002214e0 002215e0 reviewed Mission events, scene files and captions
 002218b0 00221ab0 reviewed Mission loaders, fall zones and event gates
@@ -400,6 +415,7 @@
 00223350 00223350 reviewed Area geometry loading and transitions
 002233c0 00223490 reviewed Mission events, scene files and captions
 002235d0 002235d0 reviewed Mission events, scene files and captions
+00224860 00224a20 reviewed Mission effect startup, fixed flames and moon rendering
 00224b70 00224b70 reviewed Lighting geometry
 00225300 00225300 reviewed Mission loaders, fall zones and event gates
 00225480 00225480 reviewed Area geometry loading and transitions
@@ -408,6 +424,7 @@
 00225b60 00225c80 reviewed Mission events, scene files and captions
 00225e60 00225e60 reviewed Stage loaders and hanging props
 00225f60 00225f60 reviewed Lighting geometry
+00225fb0 00226080 reviewed Mission effect startup, fixed flames and moon rendering
 002266f0 002266f0 reviewed Mission loaders, fall zones and event gates
 00226850 00226850 reviewed Mission loaders, fall zones and event gates
 00226870 00226970 reviewed Stage area activation and floor transitions
@@ -415,36 +432,49 @@
 00226bc0 00226c10 reviewed Mission events, scene files and captions
 0022ab00 0022ab00 reviewed Area geometry loading and transitions
 0022ae20 0022ae20 reviewed Lighting geometry
+0022af00 0022af00 reviewed Mission effect startup, fixed flames and moon rendering
 0022b250 0022b250 reviewed Mission loaders, fall zones and event gates
+0022b2c0 0022b2c0 reviewed Mission effect startup, fixed flames and moon rendering
 0022b320 0022b320 reviewed Area geometry loading and transitions
 0022b4c0 0022b4c0 reviewed Mission loaders, fall zones and event gates
 0022b500 0022b500 reviewed Mission events, scene files and captions
+0022b570 0022b620 reviewed Mission effect startup, fixed flames and moon rendering
 0022bc10 0022bc10 reviewed Mission loaders, fall zones and event gates
+0022bcb0 0022bcb0 reviewed Mission effect startup, fixed flames and moon rendering
 0022bcf0 0022bcf0 reviewed Area geometry loading and transitions
 0022bd90 0022bd90 reviewed Stage map loading and selection
 0022bdd0 0022bdd0 reviewed Mission loaders, fall zones and event gates
 0022be80 0022be80 reviewed Starting an enemy task
 0022c000 0022c100 reviewed Mission events, scene files and captions
 0022c1d0 0022c1d0 reviewed Actor status and positioning
+0022c280 0022c330 reviewed Mission effect startup, fixed flames and moon rendering
 0022c9d0 0022c9d0 reviewed Mission loaders, fall zones and event gates
+0022ca70 0022ca70 reviewed Mission effect startup, fixed flames and moon rendering
 0022cb60 0022cb60 reviewed Stage map loading and selection
 0022cc60 0022cc60 reviewed Mission events, scene files and captions
 0022ccc0 0022ccc0 reviewed Lighting geometry
 0022cd70 0022cd70 reviewed Mission loaders, fall zones and event gates
+0022cdf0 0022cdf0 reviewed Mission effect startup, fixed flames and moon rendering
 0022d0c0 0022d0c0 reviewed Mission loaders, fall zones and event gates
+0022d150 0022d150 reviewed Mission effect startup, fixed flames and moon rendering
 0022d1c0 0022d210 reviewed Mission events, scene files and captions
 0022d370 0022d370 reviewed Lighting geometry
 0022db60 0022db60 reviewed Mission loaders, fall zones and event gates
+0022dc00 0022dc00 reviewed Mission effect startup, fixed flames and moon rendering
 0022ddc0 0022ddc0 reviewed Stage map loading and selection
 0022e0f0 0022e0f0 reviewed Breakable objects, debris and bamboo
 0022e400 0022e510 reviewed Mission events, scene files and captions
+0022e6c0 0022e6c0 reviewed Mission effect startup, fixed flames and moon rendering
 0022eb40 0022eb40 reviewed Lighting geometry
+0022eb50 0022eb90 reviewed Mission effect startup, fixed flames and moon rendering
 0022ed30 0022ede0 reviewed Mission loaders, fall zones and event gates
+0022ee00 0022ee00 reviewed Mission effect startup, fixed flames and moon rendering
 0022eed0 0022eed0 reviewed Stage map loading and selection
 0022ef10 0022efb0 reviewed Mission loaders, fall zones and event gates
 0022f120 0022f120 reviewed Breakable objects, debris and bamboo
 0022f130 0022f160 reviewed Mission events, scene files and captions
 0022f1d0 0022f680 reviewed Stage loaders and hanging props
+0022f6d0 0022f6f0 reviewed Mission effect startup, fixed flames and moon rendering
 0022f760 0022f760 reviewed Breakable objects, debris and bamboo
 0022fa40 0022fa40 reviewed Enemy updates and frame playback
 0022fa70 0022fa70 reviewed Starting an enemy task
@@ -462,6 +492,7 @@
 00233180 00233220 reviewed Stage areas and item actions
 00233290 00233290 reviewed Mission events, scene files and captions
 00233360 00233360 reviewed Breakable objects, debris and bamboo
+00233500 00233880 reviewed Mission effect startup, fixed flames and moon rendering
 00233a30 00233a30 reviewed Sliding doors and keys
 00233af0 00233c40 reviewed Flame tasks, event lights and heat shimmer
 00233ec0 00233ee0 reviewed Stage areas and item actions

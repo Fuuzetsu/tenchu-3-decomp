@@ -2,21 +2,29 @@
 
 #include "task.h"
 #include "game_math.h"
+#include "draw_packets.h"
 
 struct Moon : Task {
     unsigned short phase;
-    unsigned char unknown22[6];
+    unsigned short unknown22;
+    int diameter;
     float radius;
     int enabled;
     struct Camera *camera;
     struct ViewState *view;
     Vec4 position;
-    unsigned char unknown48[0xb8];
-    short u0, v0, u1, v1;
-    unsigned color, texture;
-    unsigned char unknown110[0x10];
+    unsigned char unknown48[0x40];
+    Matrix4 transform;
+    Vec4 offset;
+    unsigned mask;
+    int texture;
+    SpritePacket sprite;
 };
 
 extern int moonActive;
-void updateStage30Moon(void *task);
+void updateStage3Moon(void *task);
 void updateStage13Moon(void *task);
+void updateStage29Moon(void *task);
+void updateStage30Moon(void *task);
+void createAreaMoon(const Vec4 *offset, int texture, unsigned mask);
+void updateAreaMoon(void *task);

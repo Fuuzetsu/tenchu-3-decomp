@@ -34,7 +34,8 @@ int (*selectEnemyLayer)(const Vec4 *, int);
 unsigned (*stageActorResponse)(Actor *, Vec4 *, float *);
 HeightMap *(*findHeightMap)(Vec4 *);
 HeightMap *firstHeightMap(Vec4 *) { return nullptr; }
-static int draws, names, moonDraws;
+static int draws, names;
+extern int moonDraws;
 void setAreaMeshNames() { ++names; }
 int loadInitialAreas() { return ++stageLoadStep == 202; }
 int submitModelNode(ModelDrawNode *node, int mode)
@@ -44,16 +45,8 @@ int submitModelNode(ModelDrawNode *node, int mode)
     return 1;
 }
 
-void setBillboard(const Vec4 *position, const TexturedPoint *v)
-{
-    assert(position->x == -3600 && position->y == -4200 && position->z == 3000 && position->w == 1);
-    assert(v[0].x == -200 && v[3].y == 200 && v[3].color == 0xff808080);
-    ++moonDraws;
-}
-
 #define START(i) int startStage##i() { return 100 + i; }
-START(0) START(1) START(2) START(3) START(4) START(5) START(6) START(7)
-START(8) START(9) START(17) START(18) START(26) START(29) START(30)
+START(0) START(1) START(3) START(4) START(5) START(6) START(7)
 #undef START
 
 // Check every group combination from the stage tables. Use a view box
@@ -160,7 +153,7 @@ void checkStageLights()
     gameFlags = stageSignals = 0;
     selectLights();
     for (int i = 0; i <= 30; ++i) {
-        if ((i >= 10 && i <= 15) || (i >= 20 && i <= 25))
+        if (i == 2 || (i >= 8 && i != 16 && i != 19 && i != 27 && i != 28))
             continue;
         int expected = i == 19 || i == 27 ? 0 : i == 16 || i == 28 ? 100 : 100 + i;
         assert(startStageScene(i) == expected);

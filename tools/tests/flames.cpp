@@ -163,6 +163,7 @@ static void tasks()
 }
 
 void checkStageLights();
+void checkStageEffects();
 
 int main()
 {
@@ -174,4 +175,5 @@ int main()
     heat();
     tasks();
     checkStageLights();
+    checkStageEffects();
 }
