@@ -1,4 +1,5 @@
 #include "draw_queue.h"
+#include "effect_render.h"
 #include "results.h"
 #include "audio.h"
 #include "block_pool.h"
@@ -585,6 +586,47 @@ static void checkFlame()
     assert(!stageWind && taskCount == 2);
 }
 
+void drawCaptureQuad(int, unsigned) { assert(false); }
+
+static void checkHaze(int count)
+{
+    Vec4 center = {0, 0, -150, 1};
+    startWind(.1f, 0, 3000);
+    PortraitFlame *haze = startPortraitHaze(&center, 10, count);
+    randomCalls = 0;
+    resetEffectQueue();
+    runTasks(0);
+    assert(randomCalls == 3 + count * 4 + (count / 2) * 8);
+    assert(effectCount[0] == count / 2 && !effectCount[1]);
+    for (int i = 0; i < count / 2; ++i) {
+        EffectWord *words = effectWords + effectOffsets[i];
+        assert(words[0].bits == 45 && words[1].bits == EFFECT_ADDRESS(drawCaptureQuad));
+        assert(!words[2].scalar && words[3].bits == WorldTextureFormat && words[4].bits == 24);
+        for (int j = 0; j < 4; ++j) {
+            EffectWord *vertex = words + 21 + 6 * j;
+            assert(vertex[0].scalar == (j & 1 ? 8 : -8));
+            assert(vertex[1].scalar == (j < 2 ? -8 : 8));
+            assert(!vertex[2].scalar && vertex[3].bits == 0x80ffffff);
+            assert(vertex[4].scalar == (j & 1 ? captureWidth : 0));
+            assert(vertex[5].scalar == (j < 2 ? captureHeight : 0));
+        }
+    }
+    assert(haze->size[0] == 8 && haze->alpha[0] == 120 && !haze->spin[0]);
+    resetEffectQueue();
+    runTasks(0);
+    assert(haze->size[0] == 8 && haze->alpha[0] == 120 && haze->life[0] == 14);
+    assert(haze->position[0].y < -.41f && haze->position[0].y > -.43f);
+    resetEffectQueue();
+    runTasks(1);
+    assert(effectCount[0] == count / 2 && haze->burst == 13);
+    resetEffectQueue();
+    stageSignals = 1;
+    runTasks(0);
+    runTasks(0);
+    stageSignals = 0;
+    assert(!effectCount[0] && !stageWind && taskCount == 2);
+}
+
 int main()
 {
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
@@ -593,6 +635,8 @@ int main()
     initView();
     checkSmoke();
     checkFlame();
+    checkHaze(15);
+    checkHaze(20);
     for (int mask = 0; mask < 8; ++mask) {
         setMenuRepeatBlock(mask & 1);
         sessionClosing = mask & 2;

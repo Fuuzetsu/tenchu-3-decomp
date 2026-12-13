@@ -223,6 +223,7 @@ case "${1:-}" in
     .build/test-loading_screen
     "${host[@]}" tools/tests/multiplayer_menu.cpp \
         src/title/{multiplayer_load,multiplayer_art,multiplayer_stage,coop_roster,versus_roster,portrait_flame,portrait_draw,menu_smoke}.cpp \
+        src/title/{portrait_haze,portrait_haze_draw}.cpp src/draw/effect_queue.cpp \
         src/draw/{sprite,dialog}.cpp src/system/warnings.cpp src/math/{angles,copy,orientation,vector,projection,truncate}.cpp src/stage/wind.cpp src/results/score.cpp \
         src/stage/{send_menu,session_packet,session_signals}.cpp src/system/{input_state,controller}.cpp src/save/progress.cpp \
         src/system/{block_pool,task,game_state,menu_input}.cpp -o .build/test-multiplayer_menu

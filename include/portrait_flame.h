@@ -20,3 +20,8 @@ PortraitFlame *startPortraitFlame(const Vec4 *origin, float width, int count);
 void updatePortraitFlame(void *data);
 void drawPortraitFlame(void *data);
 void drawPortraitParticle(PortraitFlame *flame, int index);
+
+PortraitFlame *startPortraitHaze(const Vec4 *origin, float width, int count);
+void updatePortraitHaze(void *data);
+void drawPortraitHaze(void *data);
+void drawHazeParticle(PortraitFlame *flame, int index);

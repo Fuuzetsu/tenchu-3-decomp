@@ -2111,3 +2111,11 @@ functions, 57 generated matches and 1,818 unclassified entries.
 Five functions match across 1,947 bytes. Native tests pass under
 both sanitizers. The survey has 4,146 reviewed functions, 57
 generated matches and 1,813 unclassified entries.
+
+## Character portrait heat haze
+
+Four functions match across 3,248 code bytes. The original stage
+effects and portrait flames still match with shared sampling and
+motion source. Both sanitizer checks pass. The survey has 4,150
+reviewed functions, 57 generated matches and 1,809 unclassified
+entries.

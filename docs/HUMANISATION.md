@@ -7279,3 +7279,18 @@ coordinates, depth, the draw-only pass and the asymmetric edge
 checks. A stop request is consumed on the next normal update.
 The multiplayer tests now run the real smoke task during setup,
 cancellation and the stage transition.
+
+## Character portrait heat haze
+
+The single-player selector adds a second particle layer that
+distorts the captured image. Its motion shares the flame spawn
+and lifetime logic. Each update adds wind once and velocity twice.
+The particles retain their initial size and alpha and have no spin.
+The draw pass samples a jittered, clamped rectangle of the captured
+frame. It uses the same projection and sampling sequence as several
+stage effects, followed by a fixed-depth capture command.
+
+The native tests inspect all four vertices in every queued quad
+for both request sizes. Fifteen particles produce seven quads and
+twenty produce ten. They also check the random draw count, the
+double velocity step and the draw-only callback.
