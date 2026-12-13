@@ -1,6 +1,7 @@
 #pragma once
 
 #include "audio_files.h"
+#include "math_api.h"
 
 enum { MaxVolume = 0x3fff };
 
@@ -14,6 +15,11 @@ enum MusicState {
 };
 
 class AudioMixer;
+class AudioScene;
+
+struct AudioEnvironment {
+    unsigned parameters[12];
+};
 class MusicStream;
 class SoundEffect;
 class SoundBank;
@@ -31,7 +37,8 @@ struct EffectSlot {
 // Created at 0x2bf5e0. The music section maintains one active WMA stream.
 struct GameAudio {
     AudioMixer *mixer;
-    unsigned char unknown04[0x1c];
+    AudioScene *scene;
+    ApiVector3 listenerPosition, listenerFront;
     int listener;
     EffectSlot effects[EffectChannels];
     int nextSlot;
@@ -54,7 +61,14 @@ struct GameAudio {
     int musicLevel, fadeAmount, fadeStep;
     MediaArchive *musicFiles, *voiceFiles, *mapFiles;
     AudioPath path;
-    unsigned char unknown254[0x30];
+    AudioEnvironment environment;
+
+    void update();
+    void moveListener(const ApiVector3 &position);
+    void turnListener(const ApiVector3 &front, const ApiVector3 &up);
+    void setListenerPosition(const ApiVector3 &position);
+    void setListenerOrientation(const ApiVector3 &front, const ApiVector3 &up);
+    void setEnvironment(const AudioEnvironment &settings);
 
     bool setEffectsVolume(unsigned short volume);
     void clearBankCache();

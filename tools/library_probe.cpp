@@ -47,3 +47,12 @@ void insertVoice(std::map<Voice *, unsigned char> &m, Voice *p, unsigned char n)
 }
 
 std::string joinFile(const std::string &a, const char *b) { return a + b; }
+
+// Force the C single-precision wrappers and the two C++ overloads.
+#include <math.h>
+
+float mathInlines(float x, float y)
+{
+    return cosf(x) + sinf(x) + fabs(x) + log10(y)
+           + acosf(x) + sqrtf(y) + atan2f(x, y) + atanf(y);
+}

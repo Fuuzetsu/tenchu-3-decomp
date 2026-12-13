@@ -27,6 +27,14 @@ EXTERNAL = {
     0x30D8B7: "??0exception@@QAE@XZ",
     0x30D8C8: "??0exception@@QAE@ABV0@@Z",
     0x30D917: "??1exception@@",
+    0x30D9CC: "_cos",
+    0x30DA7C: "_sin",
+    0x30DB16: "_fabs",
+    0x30E0B4: "_log10",
+    0x30E1A4: "_acos",
+    0x30E270: "_sqrt",
+    0x30E318: "_atan2",
+    0x30E32C: "_atan",
     0x315480: "?_Xran@",
     0x3154C0: "?_Xlen@",
     0x4032D8: "??_7length_error@",
@@ -37,11 +45,25 @@ EXTERNAL = {
 }
 
 
+MATH_INLINES = {
+    "_cosf",
+    "_sinf",
+    "_fabsf",
+    "?fabs@@YAMM@Z",
+    "_log10f",
+    "?log10@@YAMM@Z",
+    "_acosf",
+    "_sqrtf",
+    "_atan2f",
+    "_atanf",
+}
+
+
 def exclusions(spans: dict[int, Candidate]) -> set[int]:
     result = set()
     for row in (ROOT / "config/review.txt").read_text().splitlines():
         fields = row.split("#", 1)[0].split()
-        if fields[2:5] == ["library", "VC7.1", "STL"]:
+        if fields[2:5] in (["library", "VC7.1", "STL"], ["library", "VC7.1", "math"]):
             first, last = (int(x, 16) for x in fields[:2])
             result.update(a for a in spans if first <= a <= last)
     if not result:
@@ -143,7 +165,11 @@ def verify_library(image: Image, spans: dict[int, Candidate], flags, build: Path
             if part.name != ".text" or not part.symbols:
                 continue
             name = part.symbols[0].name
-            if "@std@@" not in name and name != "??2@YAPAXIPAX@Z":
+            if (
+                "@std@@" not in name
+                and name != "??2@YAPAXIPAX@Z"
+                and name not in MATH_INLINES
+            ):
                 continue
             for a, code in by_size[part.size]:
                 calls = references(image, a, code, part, sections)

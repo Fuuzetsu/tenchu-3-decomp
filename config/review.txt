@@ -38,7 +38,9 @@
 00025fb0 00025fb0 reviewed Settings and game audio
 00025fe0 00025fe0 reviewed Sound bank languages and music cache
 000265f0 000266f0 reviewed Settings and game audio
+00026800 00026800 reviewed Listener tracking and sound mixing
 00026b00 00026ce0 reviewed Settings and game audio
+00026d50 00027200 reviewed Listener tracking and sound mixing
 00027250 00027510 reviewed Settings and game audio
 00027540 00027540 reviewed Sound bank languages and music cache
 00027900 00027d10 reviewed Settings and game audio
@@ -46,15 +48,20 @@
 00027f00 00028130 library VC7.1 STL string and vector operations
 00028190 00028190 reviewed Sound bank languages and music cache
 000281d0 00029570 library VC7.1 STL iterators, algorithms, containers, strings and exceptions
-000295b0 00029610 library C and C++ math inlines for cosf, sinf, fabs(float) and fabsf
+000295b0 00029610 library VC7.1 math inlines for cosf, sinf, fabs(float) and fabsf
 00029630 00029630 library D3DX three-vector constructor inline
+00029670 00029670 library D3DX three-vector inequality inline
 000296d0 000296d0 library D3DX three-vector length inline
+00029710 00029760 library DirectSound listener forwarding inlines
 00029780 00029960 library VC7.1 STL character traits, placement new and exceptions
 00029990 000299c0 reviewed Media containers
 000299f0 000299f0 generated Media archive base destruction
 00029a10 00029a30 reviewed Media containers
 00029be0 00029d50 reviewed Resource memory
 00029dd0 0002a270 reviewed Media containers
+0002a450 0002a470 reviewed Listener tracking and sound mixing
+0002a4a0 0002a4a0 library DirectSound listener environment forwarding inline
+0002a4c0 0002a540 reviewed Listener tracking and sound mixing
 0002a560 0002a590 reviewed Sound bank languages and music cache
 0002a5b0 0002a640 reviewed Settings and game audio
 0003e1f0 0003e1f0 reviewed Stage player and session frames
@@ -183,6 +190,8 @@
 0005f370 0005f370 reviewed Texture cache
 0005f3c0 0005f3c0 reviewed Media containers
 0005f400 0005f400 reviewed Texture cache
+00060120 00060180 reviewed Listener tracking and sound mixing
+000601b0 000601d0 library VC7.1 math inlines for log10(float) and log10f
 00060630 00060630 reviewed Detached joints and floor collision
 00061a60 00061a60 reviewed Detached joints and floor collision
 00061ae0 00062490 reviewed Ground probes and death marks
@@ -196,17 +205,17 @@
 000977e0 00097d00 reviewed Matrix inversion
 00097dc0 00097dc0 reviewed Projected lines and cylinders
 00098240 00098240 reviewed Screen effects and stage setup
-00098390 00098390 library C math inline for acosf
+00098390 00098390 library VC7.1 math inline for acosf
 000983b0 000984d0 reviewed Vector interpolation and orientation
 00098600 00098650 reviewed Vectors, angles and random numbers
-00098670 00098670 library C math inline for sqrtf
+00098670 00098670 library VC7.1 math inline for sqrtf
 00098690 000986b0 reviewed Matrices and projection
 000986d0 000986d0 reviewed Lighting geometry
 000986f0 000987c0 reviewed Matrices and projection
 00098990 00098bc0 reviewed Vectors, angles and random numbers
 00098be0 00098be0 reviewed Lighting geometry
 00098c40 00098c40 reviewed Vectors, angles and random numbers
-00098c70 00098c70 library C math inline for atan2f
+00098c70 00098c70 library VC7.1 math inline for atan2f
 00098ca0 00098cd0 reviewed Vectors, angles and random numbers
 00098d10 00099040 reviewed Vector interpolation and orientation
 00099170 000991e0 reviewed Matrices and projection
@@ -243,7 +252,7 @@
 000ace40 000ace40 reviewed Enemy updates and frame playback
 000ace70 000ad2a0 reviewed Dragging and blade clash actions
 000ada20 000add50 reviewed Actor aim, hook casts and grapple movement
-000ae670 000ae670 library C math inline for atanf
+000ae670 000ae670 library VC7.1 math inline for atanf
 000ae690 000af250 reviewed Actor aim, hook casts and grapple movement
 000af7e0 000b03f0 reviewed Equipment changes and timed particles
 000b04b0 000b04b0 reviewed Aimed throws, spread shots, darts and fire arrows
@@ -1078,6 +1087,7 @@
 002bfcf0 002bfcf0 reviewed Sliding doors and keys
 002bfd30 002bff50 reviewed Settings and game audio
 002c03b0 002c03b0 reviewed Settings and game audio
+002c03e0 002c03e0 reviewed Listener tracking and sound mixing
 002c0420 002c0e20 reviewed Inventory and carried items
 002c3060 002c3620 reviewed Inventory and carried items
 002ca1b0 002ca1b0 reviewed Matrices and projection
@@ -1118,7 +1128,18 @@
 002f99c0 002f99c0 reviewed Lighting geometry
 002f9a30 002f9a70 reviewed Attachment contact bounds and remote draws
 002fa2c0 002fabd0 library VC7.1 STL vector and string operations
+002fac10 002faca0 reviewed Listener tracking and sound mixing
 002fad50 002fad50 generated Shared empty destructor
 002fbf40 002fee90 library VC7.1 STL map, deque, stack and related iterators and algorithms
 002feef0 002fef40 library VC7.1 STL out_of_range helpers
+002ff030 002ff030 reviewed Listener tracking and sound mixing
+002ff0d0 002ff130 reviewed Listener tracking and sound mixing
+002ff8e0 002ff900 reviewed Listener tracking and sound mixing
+00300480 003004e0 library DirectSound stream forwarding inlines
+00300500 00300520 reviewed Listener tracking and sound mixing
+003009b0 003009b0 reviewed Listener tracking and sound mixing
+00300cf0 00300cf0 reviewed Listener tracking and sound mixing
+00300f90 00301560 reviewed Listener tracking and sound mixing
 003015a0 00301c80 library VC7.1 STL deque, allocators and fill_n
+00301cb0 00301d70 library DirectSound stream and device forwarding inlines
+00301dd0 00301dd0 reviewed Listener tracking and sound mixing

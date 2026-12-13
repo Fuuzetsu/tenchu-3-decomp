@@ -6177,3 +6177,38 @@ last-slot cleanup, player remapping, cache keys, eviction, the sixth
 request, delayed extraction, stream retries and directory enumeration.
 All file operations in these tests use in-memory substitutes. String
 and vector mechanics are external library calls in the Xbox build.
+
+## Listener tracking and sound mixing
+
+Reviewed 41 functions. The listener mirrors the collision body's X
+coordinate and uses the model's yaw plus half a turn for its forward
+direction. A position change updates the scene and the device. Repeated
+directions still reach both. Mode 2 and the distance-only paths put the
+listener at the origin facing positive X with negative Y up.
+
+In distance-only mode the effect uses the absolute difference of the
+two radii measured from the world origin. Two opposite positions at
+equal radius give zero. Mode 2 takes the smaller difference and requires
+both players. Without the required actor the game still starts the
+sound but skips the position call. The 300, 1000 and 1 parameters are
+interpreted as minimum distance, maximum distance and rolloff. The
+precise names of the device calls and the twelve environment words
+remain provisional.
+
+The three volume controls are clamped individually to [-6400, 0].
+After conversion to fractions the product takes a factor of 0.3 for
+stereo or 1 for positional sound. The zero case sends -6400. Nonzero
+gain uses 2000 times the common logarithm with a lower bound of -10000.
+The pan routine attenuates the center twice as quickly as either side.
+Routing adds output 10 only in spatial mode. Stop requests leave a
+running fade alone. The callback can enter the same critical section
+three times when it starts a 200 ms fade.
+
+Host tests record the two listener updates, dirty flags, room changes,
+positions for one and two players, the missing-player branch, mix
+channels, gain, pan limits and nested lock balance. Device calls are
+substituted. The retail kernel ordinals 291, 277 and 294 identify the
+three critical section imports. Fifteen short stack forwarders target
+DSOUND directly, and the vector comparison is an inline three-float
+inequality. These remain external. The VC7.1 probes also verify all ten
+tagged math wrappers including both log10 overloads.

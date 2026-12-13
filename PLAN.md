@@ -1741,3 +1741,12 @@ Nine reviewed functions add 5,767 instruction bytes and 164 bytes
 of jump tables. The three bank loaders and track opener also match
 371 bytes of exception handling code and tables. The survey now has
 3,794 reviewed functions and 2,201 unclassified entries.
+
+## Listener tracking and sound mixing
+
+41 reviewed routines add 4,378 instruction bytes. The game estimate
+excludes 15 more DirectSound forwarders, the three-vector comparison
+and two math wrappers. Compiler probes now check 241 library entries.
+3,835 of 5,977 likely game entries are reviewed, covering 1,826,376 of
+2,965,138 instruction bytes. The 2,142 remaining entries may include
+more library functions.
