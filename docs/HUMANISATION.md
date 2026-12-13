@@ -2575,3 +2575,28 @@ Host checks sort the distances independently for all 161 sets, exercise
 the boundary, tie, mask and capacity rules, and run the fixed scenes
 with a two-step stand-in for area loading and a captured draw callback.
 The other stage-start callbacks are checked at dispatch only.
+
+## Mission loaders, fall zones and event gates
+
+Step 200 assigns stage callbacks and mesh names once before waiting on
+the initial areas. The assignments differ even when the maps coincide.
+For example, stages 1, 6, 8 and 9 leave the previous actor response and
+zone callbacks in place. Stage 5 uses map 0 or 2 by layout and always
+selects the same draw-mask table for layouts 0 through 2. Stage 9
+passes the second area slot's binding pointer to the event system on
+layout zero.
+
+The fall checks use strict Y thresholds. Stage 2 requires layer two,
+stage 6 queries map one and stage 7 finds the floor for each point.
+The host drives the installed callbacks with single-cell maps at all
+42 heights and just below each boundary. It tests 17 loader slots
+across three layouts, delaying the initial area read by one tick.
+
+The stage 4 gate and key and stage 30 paired doors have an unusual
+registration sequence. Both second-task branches write the alternate
+callback and group to the first task again. This can dereference a
+null first task if only the second allocation succeeds. In stage 4
+this puts the key callback on the door during suspension. Event two
+changes the door heading and retires the key draw after the current
+frame. The task tests cover both draw paths and the deferred model
+release with graphics and model loading replaced by host callbacks.

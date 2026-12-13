@@ -41,6 +41,10 @@ case "${1:-}" in
     "${host[@]}" tools/tests/stage.cpp src/math/copy.cpp src/system/game_state.cpp \
         src/stage/{active,control,event_music,event_state,load}.cpp -o .build/test-stage
     .build/test-stage
+    "${host[@]}" -fno-strict-aliasing tools/tests/stage_callbacks.cpp src/math/{copy,truncate}.cpp \
+        src/system/{block_pool,game_state,task}.cpp src/stage/{active,actor_fall,area,area_layers,control,enemy_layer}.cpp \
+        src/stage/{event_gates,fall_zones,init_stage,map_select,prop_task}.cpp -o .build/test-stage_callbacks
+    .build/test-stage_callbacks
     bash tools/tests/mission.sh
     .build/test-mission
     bash tools/tests/areas.sh

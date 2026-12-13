@@ -786,3 +786,10 @@ placements and their connection to area changes and stage startup.
 checks 566,119 code/table bytes, 199,331 data bytes, 23,266,582 BSS bytes
 and 632 bytes of exception code and metadata. Continue with the mission
 area callbacks and stage-specific startup.
+
+## Mission loaders, fall zones and event gates
+
+1,615 reviewed game functions and 51 generated entries match. The build
+checks 571,289 code/table bytes, 199,572 data bytes, 23,266,592 BSS bytes
+and 632 bytes of exception code and metadata. Trace the remaining stage
+startup callbacks, stage props and per-frame area updates.

@@ -361,22 +361,28 @@
 002199d0 00219b00 reviewed Area light selection and fixed scenes
 00219ba0 00219ba0 reviewed Area geometry loading and transitions
 00219bf0 0021a010 reviewed Area light selection and fixed scenes
+0021a590 0021a590 reviewed Mission loaders, fall zones and event gates
 0021a940 0021a940 reviewed Stage introductions and relocation
 0021ab40 0021add0 reviewed Mission events, scene files and captions
 0021b170 0021b170 reviewed Stage map loading and selection
 0021b3c0 0021b3c0 reviewed Area geometry loading and transitions
 0021b7c0 0021b7c0 reviewed Lighting geometry
+0021bc70 0021bc70 reviewed Mission loaders, fall zones and event gates
+0021be10 0021be10 reviewed Mission loaders, fall zones and event gates
 0021bfd0 0021c040 reviewed Mission events, scene files and captions
 0021c1a0 0021c1a0 reviewed Stage map loading and selection
 0021c3a0 0021cdd0 reviewed Breakable objects, debris and bamboo
 0021ce00 0021ce00 reviewed Area geometry loading and transitions
 0021ce70 0021ce70 reviewed Lighting geometry
+0021d950 0021d950 reviewed Mission loaders, fall zones and event gates
+0021dad0 0021dad0 reviewed Mission loaders, fall zones and event gates
 0021db60 0021db60 reviewed Starting an enemy task
 0021dd30 0021ddf0 reviewed Mission events, scene files and captions
 0021de40 0021de40 reviewed Area geometry loading and transitions
 0021e640 0021e640 reviewed Lighting geometry
 0021eb00 0021eb00 reviewed Sliding doors and keys
 0021eb70 0021eb70 reviewed Stage areas and item actions
+0021f0e0 0021f0e0 reviewed Mission loaders, fall zones and event gates
 0021f300 0021f300 reviewed Sliding doors and keys
 0021f5e0 0021f5e0 reviewed Stage map loading and selection
 0021f620 0021f620 reviewed Stage areas and item actions
@@ -384,40 +390,58 @@
 0021fab0 0021fc60 reviewed Mission events, scene files and captions
 002203f0 002203f0 reviewed Area geometry loading and transitions
 00220910 00220910 reviewed Lighting geometry
+00221190 00221220 reviewed Mission loaders, fall zones and event gates
 002214e0 002215e0 reviewed Mission events, scene files and captions
+002218b0 00221ab0 reviewed Mission loaders, fall zones and event gates
 00222520 00222520 reviewed Area geometry loading and transitions
 00222580 00222580 reviewed Stage areas and item actions
 002225f0 002225f0 reviewed Lighting geometry
+00222e40 00222e40 reviewed Mission loaders, fall zones and event gates
 00223350 00223350 reviewed Area geometry loading and transitions
 002233c0 00223490 reviewed Mission events, scene files and captions
 002235d0 002235d0 reviewed Mission events, scene files and captions
 00224b70 00224b70 reviewed Lighting geometry
+00225300 00225300 reviewed Mission loaders, fall zones and event gates
 00225480 00225480 reviewed Area geometry loading and transitions
+002259a0 002259a0 reviewed Mission loaders, fall zones and event gates
 00225ae0 00225ae0 reviewed Stage area activation and floor transitions
 00225b60 00225c80 reviewed Mission events, scene files and captions
 00225e60 00225e60 reviewed Stage loaders and hanging props
 00225f60 00225f60 reviewed Lighting geometry
+002266f0 002266f0 reviewed Mission loaders, fall zones and event gates
+00226850 00226850 reviewed Mission loaders, fall zones and event gates
 00226870 00226970 reviewed Stage area activation and floor transitions
+00226a90 00226a90 reviewed Mission loaders, fall zones and event gates
 00226bc0 00226c10 reviewed Mission events, scene files and captions
 0022ab00 0022ab00 reviewed Area geometry loading and transitions
 0022ae20 0022ae20 reviewed Lighting geometry
+0022b250 0022b250 reviewed Mission loaders, fall zones and event gates
 0022b320 0022b320 reviewed Area geometry loading and transitions
+0022b4c0 0022b4c0 reviewed Mission loaders, fall zones and event gates
 0022b500 0022b500 reviewed Mission events, scene files and captions
+0022bc10 0022bc10 reviewed Mission loaders, fall zones and event gates
 0022bcf0 0022bcf0 reviewed Area geometry loading and transitions
 0022bd90 0022bd90 reviewed Stage map loading and selection
+0022bdd0 0022bdd0 reviewed Mission loaders, fall zones and event gates
 0022be80 0022be80 reviewed Starting an enemy task
 0022c000 0022c100 reviewed Mission events, scene files and captions
 0022c1d0 0022c1d0 reviewed Actor status and positioning
+0022c9d0 0022c9d0 reviewed Mission loaders, fall zones and event gates
 0022cb60 0022cb60 reviewed Stage map loading and selection
 0022cc60 0022cc60 reviewed Mission events, scene files and captions
 0022ccc0 0022ccc0 reviewed Lighting geometry
+0022cd70 0022cd70 reviewed Mission loaders, fall zones and event gates
+0022d0c0 0022d0c0 reviewed Mission loaders, fall zones and event gates
 0022d1c0 0022d210 reviewed Mission events, scene files and captions
 0022d370 0022d370 reviewed Lighting geometry
+0022db60 0022db60 reviewed Mission loaders, fall zones and event gates
 0022ddc0 0022ddc0 reviewed Stage map loading and selection
 0022e0f0 0022e0f0 reviewed Breakable objects, debris and bamboo
 0022e400 0022e510 reviewed Mission events, scene files and captions
 0022eb40 0022eb40 reviewed Lighting geometry
+0022ed30 0022ede0 reviewed Mission loaders, fall zones and event gates
 0022eed0 0022eed0 reviewed Stage map loading and selection
+0022ef10 0022efb0 reviewed Mission loaders, fall zones and event gates
 0022f120 0022f120 reviewed Breakable objects, debris and bamboo
 0022f130 0022f160 reviewed Mission events, scene files and captions
 0022f1d0 0022f680 reviewed Stage loaders and hanging props
