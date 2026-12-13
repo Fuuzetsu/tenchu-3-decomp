@@ -1959,3 +1959,10 @@ range from 0x2a4a70 through the listener setters before 0x2a9010.
 The controller tests pass with address and undefined-behavior
 sanitizers. There are 4,025 reviewed functions, 57 generated matches
 and 1,934 unclassified entries.
+
+## River and hive sound tasks
+
+Sixteen more functions match across 4,165 code and table bytes.
+That brings the survey to 4,041 reviewed game functions, 57
+generated matches and 1,918 unclassified entries. Ambient sound
+tests pass with both sanitizers.

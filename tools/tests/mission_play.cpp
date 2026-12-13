@@ -1,3 +1,4 @@
+#include "ambient_sound.h"
 #include "audio.h"
 #include "audio_path.h"
 #include "blood_effects.h"

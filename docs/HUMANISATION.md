@@ -6850,3 +6850,25 @@ The mission_play fixture runs all 31 stage indices, checks deferred
 activation, fades, music and stage release, and follows both session
 exit destinations. It uses the recovered process resets, modes, audio
 setters and progress storage with stand-ins for the subordinate tasks.
+
+## River and hive sound tasks
+
+Sixteen task slots hold the stage ambience. Stopping the manager
+clears the registry immediately and lets each callback destroy its
+own task on the next tick. In the recovered river data, the high
+channel bit marks additional segments that share a channel. The last
+hive in a group owns its channel. The legacy level and reset calls
+share a return-one stub at 0x22eb40. The channel argument passed to
+playFixedEffect is a word, narrowed to a byte by the wrapper.
+
+The 19 river spans and three hive locations reproduce 644 data
+bytes. The river task first orders each pair of coordinates
+independently and then projects onto that segment. This can change
+the slope of a diagonal. Playback starts on a fixed channel, then
+repeats at the nearest position. Hives check area visibility and
+reuse the point playback helper. The listener and
+source vectors are shared with the actor sound routines.
+
+The ambient test fills and reuses the registry, checks channel
+ownership, and follows distance, cutscene and repeat transitions.
+Mocks record audio requests without invoking platform audio.

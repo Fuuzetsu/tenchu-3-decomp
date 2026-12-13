@@ -214,9 +214,9 @@ int loopChannelEffect(unsigned short id, unsigned char channel, unsigned short l
     return 1;
 }
 
-int playFixedEffect(unsigned short id, unsigned char channel, unsigned short left, unsigned short right)
+int playFixedEffect(unsigned short id, unsigned short channel, unsigned short left, unsigned short right)
 {
-    return playChannelEffect(id, channel, left, right);
+    return playChannelEffect(id, (unsigned char)channel, left, right);
 }
 
 void resetEffects()

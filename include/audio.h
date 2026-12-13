@@ -150,6 +150,7 @@ int stopEffect(unsigned short id);
 int playOnChannel(unsigned short id, unsigned char channel);
 int stopChannel(unsigned char channel);
 int playChannelEffect(unsigned short id, unsigned char channel, unsigned short left, unsigned short right);
+int playFixedEffect(unsigned short id, unsigned short channel, unsigned short left, unsigned short right);
 int loopChannelEffect(unsigned short id, unsigned char channel, unsigned short left, unsigned short right);
 void resetEffects();
 void loadStageSounds(int stage);

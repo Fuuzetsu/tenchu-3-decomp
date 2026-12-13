@@ -1,3 +1,4 @@
+#include "ambient_sound.h"
 #include "audio.h"
 #include "blood_effects.h"
 #include "body_list.h"
@@ -42,8 +43,6 @@ void startStage4Waterfalls();
 void startStage6Waterfalls();
 void startSeals();
 void startStage30Effects();
-void startAmbientSounds();
-void stopAmbientSounds();
 void startStageAnimations(int stage);
 Task *startWindowLights();
 void startMiniMaps();

@@ -1,11 +1,6 @@
 #include "actor_events.h"
 #include "actor_sound.h"
 
-struct SoundLocations {
-    Vec4 listener, source;
-    float heading;
-};
-
 void GameAudio::setListener(int value)
 {
     listener = value;

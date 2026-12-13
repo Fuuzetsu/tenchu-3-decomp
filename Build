@@ -158,6 +158,10 @@ case "${1:-}" in
     "${host[@]}" tools/tests/actor_sound.cpp \
         src/audio/{actor_sound,reverb}.cpp src/math/{copy,distance}.cpp -o .build/test-actor_sound
     .build/test-actor_sound
+    "${host[@]}" tools/tests/ambient.cpp \
+        src/audio/{ambient,ambient_levels,river,hive}.cpp src/system/game_state.cpp \
+        src/math/{vector,copy,distance,products}.cpp -o .build/test-ambient
+    .build/test-ambient
     "${host[@]}" tools/tests/movie.cpp \
         src/draw/{movie,movie_draw,movie_open,movie_paths}.cpp src/audio/{volume,level}.cpp -o .build/test-movie
     .build/test-movie
