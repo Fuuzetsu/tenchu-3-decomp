@@ -322,11 +322,11 @@ struct Mission : Task {
     Actor *player, *secondPlayer;
     Task *unknown44;
     float loadProgress;
-    unsigned unknown4c;
+    unsigned resultFlags;
     signed char sceneReady, unknown51[3];
     int loadingScreen;
     short mode, option;
-    signed char skipIntro, unknown5d, nextMode, titleCycle;
+    signed char skipIntro, retries, nextMode, titleCycle;
 };
 
 struct StageBox {

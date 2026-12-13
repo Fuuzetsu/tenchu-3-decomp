@@ -6634,3 +6634,27 @@ The host fixture supplies menu choices and tests both language
 callbacks, opening replay, the stage 26 shortcut, scene release,
 item confirmation, both players' sound banks and an interrupted
 session returning to the lobby.
+
+## Mission endings and staff roll
+
+The ending selector sends Tesshu on stage 0 and Ayame on stage 9
+to the credits. Stage 17 plays ending movie 3. Slots 19 and 27 have
+no branch here, consistent with their absent map and mesh tables.
+Other combinations go to single or split-screen results. The latter
+uses result flags to choose a replay, character selection, title or
+session menu. The save helper skips stage 28 and locked modes. The
+scene release helper takes the stage number but obtains the resource
+index independently.
+
+The staff task constructs 17 quads of 512 by 480, spaced one screen
+apart below the visible area. It moves each page by the total height
+divided by 13,950 each update. Track 32 plays during the roll. At the
+normal time limit the task closes the music, waits another 480 frames
+and starts a 300-frame fade. Skipping while music is playing starts
+a shorter 180-frame fade. The texture load names staff_E.con and the
+release names staff.con. This difference is present in the executable.
+
+The host test checks every stage and player layout combination, all
+17 texture slots, both fade durations, a local replay, an interrupted
+online session and the save prompt. Audio, rendering and menu services
+are simulated.

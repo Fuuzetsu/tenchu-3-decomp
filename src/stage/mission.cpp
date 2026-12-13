@@ -21,7 +21,7 @@ void createMission(short mode, short option)
     state->skipIntro = 0;
     state->mode = mode;
     state->option = option;
-    state->unknown5d = 0;
+    state->retries = 0;
     restoreProgress();
     state->resumePhase = 0;
     state->nextMode = 0;
@@ -92,7 +92,7 @@ void resetMissionProcess(Mission *state)
     state->phase = 0;
 }
 
-void releaseMissionScene()
+void releaseMissionScene(int stage)
 {
     int index = stageResourceIndex();
     if (index != -1)

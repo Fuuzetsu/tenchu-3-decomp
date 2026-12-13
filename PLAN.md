@@ -1882,3 +1882,10 @@ Nine functions match 5,035 code and table bytes. The mission startup
 test now follows the title, selection, preview and item callbacks
 through the next load. The survey has 3,989 reviewed functions and
 1,970 unclassified entries.
+
+## Mission endings and staff roll
+
+Nine more functions add 4,130 matching code and jump table bytes.
+The credits test runs the complete scroll and the skip path under
+both sanitizers. The survey has 3,998 reviewed functions and 1,961
+unclassified entries.

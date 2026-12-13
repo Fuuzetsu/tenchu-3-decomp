@@ -324,7 +324,7 @@ int main()
     checkOpening(1);
     checkOpening(4);
     assert(releases == 3);
-    releaseMissionScene();
+    releaseMissionScene(currentStage);
     assert(releases == 4);
     setNextMode(3);
     assert(proc.nextMode == 3);

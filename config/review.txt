@@ -908,6 +908,7 @@
 0023d880 0023d9a0 reviewed Detached joints and floor collision
 0023da30 0023daa0 reviewed Motion banks, pose updates and visibility
 002454c0 00245700 reviewed Frame effects, pause label and overlay
+00245aa0 00245dd0 reviewed Mission endings and staff roll
 00250490 002506d0 reviewed Settings and game audio
 00250890 00250c40 reviewed Controller polling and repeat
 002515e0 002515e0 reviewed Button sequences and dispatch
@@ -1079,10 +1080,13 @@
 002a4010 002a4010 reviewed Mission skills and ability menu
 002a4520 002a4520 reviewed Actor status and positioning
 002a4a70 002a4e00 reviewed Startup, opening sequence and mission loading
+002a6820 002a6950 reviewed Mission endings and staff roll
 002a6a60 002a6a60 reviewed Title and mission selection flow
 002a7330 002a7330 reviewed Startup, opening sequence and mission loading
+002a76e0 002a76e0 reviewed Mission endings and staff roll
 002a82b0 002a8ba0 reviewed Title and mission selection flow
 002a8d10 002a8d30 reviewed Mission skills and ability menu
+002a8d80 002a8fb0 reviewed Mission endings and staff roll
 002aa430 002aa5d0 reviewed 2D drawing
 002aa5e0 002aa6f0 reviewed Projected lines and cylinders
 002b1390 002b1700 reviewed Mission results
