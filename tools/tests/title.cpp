@@ -8,6 +8,8 @@
 #include "save_task.h"
 #include "texture_cache.h"
 #include "title.h"
+#include "tutorial.h"
+#include "movie.h"
 #include <cassert>
 #include <cstring>
 
@@ -25,12 +27,43 @@ static FadeMode fade;
 static int fadeTime;
 static unsigned choice;
 
+static int tutorialAttempts, tutorialReleases, movieFrames, diagram;
+static const char *moviePath;
+int overlayActive;
+MovieRect movieRect;
+MovieRect::operator float *() { return &left; }
+
+int openMovie(const char *path, int repeat)
+{
+    assert(!moviePath && path && repeat == 1);
+    moviePath = path;
+    movieFrames = 0;
+    return 1;
+}
+void setMovieRate(unsigned rate) { assert(rate == 30); }
+void closeMovie() { assert(moviePath); moviePath = nullptr; }
+int advanceMovie() { return moviePath ? ++movieFrames : 0; }
+PacketCursor *packetStatePair(PacketCursor *p, unsigned a, unsigned b)
+{
+    assert(a == 1 && b == 1);
+    return p;
+}
+PacketCursor *passPacket(PacketCursor *p, unsigned value)
+{
+    assert(!value || value == 0x1ff3);
+    return p;
+}
+
 TextureIndex::TextureIndex() {}
 TextureIndex::~TextureIndex() {}
 TextureCache::TextureCache() {}
 TextureCache::~TextureCache() {}
 int TextureCache::loadGroup(const char *path, int mode)
 {
+    if (!std::strcmp(path, "tutorial_E.con")) {
+        assert(mode == 0x200000);
+        return ++tutorialAttempts > 1;
+    }
     assert(!std::strcmp(path, "title_E.con") && mode == -1);
     return ++groups;
 }
@@ -53,10 +86,12 @@ void uploadResultPage(void *, int mode) { assert(!mode); ++uploads; }
 void prepareResultQuad(TexturedPacket *packet, int n) { assert(packet == &quad && n == 4); }
 void prepareSprite(SpritePacket *, int n) { assert(n == 2); }
 PacketCursor *resetPacketBlend(PacketCursor *p) { return p; }
-PacketCursor *setPacketBlend(PacketCursor *p, unsigned mode) { assert(mode == 68 || mode == 72); return p; }
+PacketCursor *setPacketBlend(PacketCursor *p, unsigned mode) { assert(mode == 68 || mode == 72 || mode == 66 || mode == 0xaa); return p; }
 PacketCursor *clearPacketTexture(PacketCursor *p) { return p; }
 PacketCursor *setPacketTexture(PacketCursor *p, int index)
 {
+    if (index == 146 || (index >= 180 && index <= 203))
+        diagram = index;
     if (index == 23 || index == 24)
         background = index;
     return p;
@@ -201,7 +236,6 @@ int loadLoopingMusic(unsigned short id) { return loadMusic(id); }
 int closeMusic() { return music = MusicIdle; }
 int fadeMusic(unsigned short rate) { fadeRate = rate; return music = MusicStopped; }
 OptionsTask *openOptions(int *result) { submenuResult = result; submenuId = 28; return nullptr; }
-TutorialMenu *openTutorialMenu(int *result) { submenuResult = result; submenuId = 26; return nullptr; }
 
 static void tick(unsigned pressed = 0, unsigned move = 0)
 {
@@ -316,6 +350,11 @@ static void checkJapaneseMenu()
 static int releases;
 void TextureCache::releaseGroup(const char *path)
 {
+    if (!std::strcmp(path, "tutorial_E.con")) {
+        ++tutorialReleases;
+        music = MusicIdle;
+        return;
+    }
     assert(!std::strcmp(path, "title_E.con"));
     ++releases;
 }
@@ -334,6 +373,79 @@ static TitleTask *startLocalized(bool unlocked)
     assert(menu->update == runLocalizedTitle);
     tick();
     return menu;
+}
+
+static TutorialMenu *loadLessons()
+{
+    auto *lessons = (TutorialMenu *)taskHead->next;
+    assert(lessons->update == loadTutorial);
+    tutorialAttempts = 0;
+    tick();
+    assert(lessons->archive && lessons->phase == 1 && tutorialAttempts == 1);
+    tick();
+    assert(lessons->phase == 2 && tutorialAttempts == 2);
+    tick();
+    assert(!lessons->archive && lessons->update == runTutorial);
+    assert(fadeTime == 15 && fade == FromBlack);
+    auto *back = (TutorialBackground *)taskHead->next;
+    assert(back->menu == lessons && back->priority == 29900);
+    tick();
+    assert(back->scroll == 4095 && back->sprites[1].uv[1].u == 0x1010);
+    return lessons;
+}
+
+static void checkTutorial()
+{
+    auto *menu = startLocalized(false);
+    tick(Start);
+    waitFor(menu, 4);
+    tick(0, Up);
+    waitFor(menu, 4);
+    tick(0, Up);
+    waitFor(menu, 4);
+    assert(menu->cursor == 3);
+    tick(ButtonA);
+    waitFor(menu, 42);
+    auto *lessons = loadLessons();
+    int played = 0;
+    for (int category = 0; category < 3; ++category) {
+        assert(lessons->category == category && !lessons->focus);
+        tick(ButtonA);
+        assert(lessons->focus == 1 && !lessons->lesson);
+        tick(0, Up);
+        assert(lessons->lesson == lessonCounts[category] - 1);
+        for (int i = 0; i < lessonCounts[category]; ++i) {
+            tick(0, Down);
+            assert(lessons->lesson == i && lessons->art.lessons[i].rgba == 0x80808080);
+            tick(ButtonA);
+            assert(lessons->update == showTutorialClip);
+            tick();
+            ++played;
+            assert(lessons->phase == 2 && moviePath == tutorialMovies[category][i]);
+            assert(diagram == tutorialDiagrams[category][i] && movieFrames == 1);
+            assert(movieRect.left == 368 && movieRect.top == 136);
+            assert(movieRect.right == 592 && movieRect.bottom == 296);
+            tick();
+            assert(movieFrames == 2);
+            tick(i & 1 ? Back : ButtonB);
+            assert(!moviePath && lessons->update == runTutorial);
+            assert(lessons->focus == 1 && lessons->phase == 1);
+        }
+        tick(Back);
+        assert(!lessons->focus && !lessons->phase);
+        tick(0, Down);
+    }
+    assert(played == 25 && lessons->category == 3);
+    tick(0, Down);
+    assert(lessons->category == 0);
+    tick(Back);
+    waitFor(menu, 4);
+    assert(track == 2 && !currentStage && tutorialReleases == 2 && menu->cursor == 3);
+    tick(0, Down);
+    waitFor(menu, 4);
+    tick(ButtonA);
+    finish(5);
+    assert(releases == 4);
 }
 
 static void checkLocalizedMenu()
@@ -390,9 +502,12 @@ static void checkLocalizedMenu()
     menu = startLocalized(false);
     assert(!titleReturn && menu->phase == 40 && menu->cursor == 3);
     tick();
-    assert(menu->phase == 42 && submenuId == 26 && track == 26);
-    *submenuResult = 2;
-    music = MusicIdle;
+    assert(menu->phase == 42 && track == 26);
+    auto *lessons = loadLessons();
+    tick(0, Up);
+    assert(lessons->category == 3);
+    tick(ButtonA);
+    assert(lessons->phase == 100 && lessons->focus == 2);
     finish(4);
     assert(currentStage == 28 && releases == 3);
 }
@@ -407,4 +522,5 @@ int main()
     checkLayers();
     checkJapaneseMenu();
     checkLocalizedMenu();
+    checkTutorial();
 }

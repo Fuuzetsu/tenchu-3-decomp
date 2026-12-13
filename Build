@@ -204,6 +204,7 @@ case "${1:-}" in
         src/math/{copy,vector,matrix,products}.cpp -o .build/test-rikimaru
     .build/test-rikimaru
     "${host[@]}" tools/tests/title.cpp \
+        src/title/{tutorial_load,tutorial_menu,tutorial_clip,tutorial_art}.cpp src/draw/movie_paths.cpp \
         src/system/{block_pool,game_state,task}.cpp \
         src/title/{art,start,background,flash,glyph,lettering,prompt,menu,menu_draw,localized}.cpp src/stage/title.cpp \
         src/draw/sprite.cpp src/math/{projection,truncate}.cpp -o .build/test-title

@@ -7023,3 +7023,28 @@ tutorial menu. Tutorial choice two enters stage 28 directly. Only
 the ordinary localized exit releases title_E.con in this controller.
 Submenu completion, device status and music acknowledgements are
 still supplied by the fixture.
+
+## Tutorial selection and movie playback
+
+The Tutor task draws four categories. Three have lists of nine,
+eight and eight movies. The fourth signals the title to enter
+stage 28. The Scren task scrolls one background strip by one
+sixteenth of a texel per tick. The loader keeps the allocation for
+a TUTOR*.BIN archive until tutorial_E.con loads successfully.
+
+The former upload hook is a folded no-op. The menu still looks up
+its unused argument using the Xbox texture slot as an index from
+the original 32-page table, reaching into the adjacent sprite
+storage. The union in TutorialMenu represents both views of the
+allocation. The film viewer also selects the original start sector
+and length before using tutorialMovies to open a looping XMV by
+filename. It converts the menu coordinates into a 224 by 160 movie
+rectangle at (368, 136). Cancel closes the movie and resumes the
+same lesson row.
+
+The title fixture now drives both tutorial paths through the actual
+tasks. It delays the texture load by one tick, visits all 25 movie
+entries and checks their paths, illustration IDs, viewport, rate
+and stop controls. It tests category wrapping and restoration of
+the title cursor. The movie decoder and graphics calls are simulated.
+The separate disc tests check the XMV files through the movie code.

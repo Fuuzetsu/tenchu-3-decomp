@@ -2026,3 +2026,11 @@ Both versions rebuild exactly with shared menu cases and the
 expanded tests pass under both sanitizers. The survey has 4,098
 reviewed functions, 57 generated matches and 1,861 unclassified
 entries.
+
+## Tutorial selection and movie playback
+
+The five callbacks match across 4,770 code and table bytes.
+The tutorial data and labels add 6,499 verified data bytes. The
+scheduler tests pass with both sanitizers. The survey has 4,103
+reviewed functions, 57 generated matches and 1,856 unclassified
+entries.
