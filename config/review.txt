@@ -292,6 +292,7 @@
 00172370 00172370 reviewed Mission cutscene effects
 001725d0 001725d0 reviewed Ground probes and death marks
 00177d40 00177d40 reviewed Starting an enemy task
+00180150 00184680 reviewed Live and recorded explosions
 0018be40 0018be40 reviewed Lighting geometry
 0018beb0 0018beb0 reviewed Vectors, angles and random numbers
 0018f710 0018f770 reviewed Legacy joints, stage effects and cloth wind

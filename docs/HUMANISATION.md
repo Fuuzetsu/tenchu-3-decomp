@@ -3506,3 +3506,26 @@ Tests check rim continuity and the countdown, hold the stage 7 gate,
 move a model between submissions, and verify the mirror capture
 corners, UV orientation, companion binding and hidden-model removal.
 The delayed task and companion are recorded at their call boundaries.
+
+## Live and recorded explosions
+
+The xplCre task samples a borrowed position across four updates. The
+wave, flare and reflection start together, then the sparks, then the
+ground embers and two groups of streaks, finally both smoke layers.
+Recorded effect 20 starts all nine groups together at the unpacked
+point. The two paths share allocation, priority and redraw rules.
+
+Only the head of a particle array is linked to the scheduler. The last
+element controls removal even while earlier elements with zero life
+still pass the drawing threshold. Spark slots 30 through 59 are copies
+of the first thirty. Once active, each copy gets half the source
+velocity and takes an extra step with it. The offset routine keeps
+its unused calculation and parameters. The later line group iterates
+over both screens but retains the previous global view selection.
+
+The host test follows the live batches with a moving position, checks
+the short recording and stage shutdown, then runs a complete 225-tick
+replay with fixed random values. It checks the light pulse, floor
+scaling, spark pairs, paused redraws, texture packets and the two
+different split-screen line paths. The last unlinked task disappears
+on the next scheduler pass.

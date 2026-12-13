@@ -35,4 +35,3 @@ void renderMirrorEffect(MirrorEffect *effect);
 
 void triggerCutEffect(Actor *actor, Vec4 *value, unsigned short joint, int type);
 extern Vec4 cutExplosionPosition;
-void startExplosion(Vec4 *position);

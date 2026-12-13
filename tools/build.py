@@ -20,6 +20,7 @@ UNIT_FLAGS = {
     "stage/cut_spray.cpp": ["/GS"],
     "stage/death.cpp": ["/GS"],
     "stage/effect_surface.cpp": ["/GS"],
+    "stage/explosion.cpp": ["/GS"],
     "stage/hit_spark.cpp": ["/GS"],
     "stage/recorded_effects.cpp": ["/GS"],
     "stage/skill_cast.cpp": ["/GS"],

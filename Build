@@ -48,6 +48,10 @@ case "${1:-}" in
     "${host[@]}" tools/tests/cuts.cpp src/system/{block_pool,task}.cpp \
         src/stage/{cut_tasks,cut_bursts,cut_endings,cut_life,cut_portal}.cpp -o .build/test-cuts
     .build/test-cuts
+    "${host[@]}" -fno-pie -no-pie tools/tests/explosions.cpp src/system/{block_pool,task}.cpp \
+        src/math/{angles,copy,matrix,rotation,vector}.cpp src/draw/{effect_queue,effect_view}.cpp \
+        src/stage/{effect_slots,explosion,explosion_draw,explosion_flash,explosion_lines,explosion_smoke,explosion_sparks}.cpp -o .build/test-explosions
+    .build/test-explosions
     "${host[@]}" -fno-strict-aliasing tools/tests/area_update.cpp src/math/{angles,copy,distance,orientation,products,truncate,vector}.cpp \
         src/stage/{active,actor_status,area,area_active,area_layers,bonus_areas,bounds,control,event_transition,extra_areas}.cpp \
         src/stage/{box_queries,early_areas,enemy_roster,event_state,garden_areas,init_stage,late_areas,rain,stage0_areas,stage3_areas,stage6_areas,stage7_areas}.cpp \

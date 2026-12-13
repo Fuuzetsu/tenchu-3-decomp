@@ -1,4 +1,5 @@
 #include "cut_circle.h"
+#include "explosion.h"
 #include "enemy_aura.h"
 #include "model_draw.h"
 #include "replay_effects.h"

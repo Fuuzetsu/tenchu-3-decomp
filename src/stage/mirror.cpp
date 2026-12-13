@@ -3,6 +3,7 @@
 #include "effect_render.h"
 #include "effect_vertices.h"
 #include "enemy_aura.h"
+#include "explosion.h"
 #include "linkage.h"
 #include "model_draw.h"
 #include "screen_capture.h"

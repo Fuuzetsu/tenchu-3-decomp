@@ -1053,3 +1053,10 @@ and TRmir tasks and stage 8 fire burst scatter.
 checks 851,473 code/table bytes, 224,122 data bytes, 23,383,339 BSS bytes
 and 632 bytes of exception code and metadata. Follow the live and
 recorded constructors for the nine explosion layers.
+
+## Live and recorded explosions
+
+2,178 reviewed game functions and 51 generated entries match. The build
+checks 870,109 code/table bytes, 224,336 data bytes, 23,383,339 BSS bytes
+and 632 bytes of exception code and metadata. Continue through the
+neighboring effects and the fire bursts used by the stage 8 cut.
