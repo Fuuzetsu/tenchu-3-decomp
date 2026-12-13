@@ -446,6 +446,7 @@ void checkStage9Boss();
 void checkGunEffect();
 void checkOni();
 void checkKimTo();
+void checkBoBlood();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -481,6 +482,7 @@ int main()
     checkGunEffect();
     checkOni();
     checkKimTo();
+    checkBoBlood();
     checkCutParticles();
     checkRibbons();
 }

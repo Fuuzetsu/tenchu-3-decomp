@@ -5679,3 +5679,24 @@ The second dust view passes packet selector 2. Tests exercise
 both screens, the 70 initial draws per view, radius and alpha,
 host ID allocation and exhaustion, explicit stop, client timeout
 and shutdown.
+
+## BO spray and surface effects
+
+Actor animation 122 can start BObld every sixteen frames. Each
+task samples joint 10 and takes a tenth of the displacement from
+joint 20 as its launch direction. Thirty drops and five trailing
+strips use independent start times. The seven smaller drops use
+the lower atlas row. The strips join the newest sample to one
+of the preceding ten to nineteen positions.
+
+Only drop zero checks for contact. A wall hit emits both BOgbl
+and BOstm and leaves the check enabled. A floor hit latches the
+contact and moves the drop three units above the floor before
+adding its velocity. The marks become drawable a tick before
+their corners are assigned. The wall drift is recorded but never
+applied. Steam accelerates upward with the stage wind added
+separately. All four layers submit texture 2 to view zero.
+
+Tests exercise the full 130 ticks, alternate draws, color and
+texture coordinates, movement history, both contact paths, wind,
+model removal and deferred task cleanup.

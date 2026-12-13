@@ -1616,3 +1616,8 @@ The totals are 3,344 reviewed and 51 generated functions.
 Seventeen functions match, including the start and stop events
 and all four visual layers. The totals are 3,361 reviewed and
 51 generated functions.
+
+## BO spray and surface effects
+
+Eighteen functions match for the BObld, BOgbl and BOstm tasks.
+The totals are 3,379 reviewed and 51 generated functions.
