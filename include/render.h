@@ -6,11 +6,12 @@ struct Texture;
 enum RenderState {
     DepthFunction = 57, AlphaFunction = 58, AlphaBlendEnable = 59, AlphaTestEnable = 60,
     AlphaReference = 61, SourceBlend = 62,
-    DestinationBlend = 63, DepthWriteEnable = 64, ShadeMode = 66,
+    DestinationBlend = 63, DepthWriteEnable = 64, DitherEnable = 65, ShadeMode = 66,
     ColorWriteEnable = 67, StencilPass = 69, StencilFunction = 70, BlendOperation = 74,
-    FogEnable = 92, FogStart = 94, FogEnd = 95, LightingEnable = 102,
-    ColorVertexEnable = 105, FogColor = 138, FillMode = 139,
-    DepthEnable = 143, StencilEnable = 144, CullMode = 147, YuvEnable = 160
+    FogEnable = 92, FogTableMode = 93, FogStart = 94, FogEnd = 95, LightingEnable = 102,
+    SpecularEnable = 103, ColorVertexEnable = 105, AmbientColor = 115, FogColor = 138, FillMode = 139,
+    DepthEnable = 143, StencilEnable = 144, CullMode = 147, EdgeAntialias = 151,
+    MultisampleAntialias = 152, YuvEnable = 160
 };
 
 enum StageState {

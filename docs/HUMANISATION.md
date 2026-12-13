@@ -6442,3 +6442,28 @@ The input fixture checks two simultaneous presses, disconnection,
 history expiration, repeats and cancellation or overflow of summed
 axes. An X value of 20000 reaches speed two before the quantized
 stick generates Right. At 22000 both tests pass.
+
+## Game entry and initialization
+
+The entry called at 0x306d18 constructs the game application on the
+stack. Its four-slot virtual table contains the game's setup, update
+and render callbacks and an inherited empty result. The base gamepad
+buffer, device and presentation settings are declared at the offsets
+used by this subclass. The framework supplies creation and the run
+loop. A failed creation skips the loop.
+
+Setup builds two 256-entry RGB ramps. The normal ramp has gain 1.3
+and clips at 255. Only the first 95 entries of the inverted ramp
+can be nonzero. The two initial filter names and the roles of the
+unused drawing defaults are provisional. The material and light
+scratch buffers describe the storage used at these calls. The
+application opens the texture and stage archives, initializes the
+subsystems, creates the PAUSE and Procs tasks, resets movie playback
+and starts resource reads.
+
+The host test covers creation failure and success, presentation flags,
+controller and motor defaults, reset order, graphics state and the
+pause task in the real scheduler. It uses the recovered block pool.
+The platform framework, archive operations and most other subsystem
+calls are simulated. The game update and render callbacks are still
+external references in this group.

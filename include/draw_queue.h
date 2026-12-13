@@ -51,6 +51,7 @@ struct DrawQueue {
     int fanCount;
 
     DrawQueue();
+    void initialize();
     void resetBlend();
     void unusedState(unsigned);
     void flush();

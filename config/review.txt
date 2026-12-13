@@ -181,6 +181,7 @@
 00057e50 00058090 reviewed File and resource requests
 0005a610 0005ab00 reviewed Continue prompt, player recovery and contact lists
 0005ad70 0005c6e0 reviewed Pause menu, confirmation windows and checkpoint position
+0005c860 0005c9a0 reviewed Game entry and initialization
 0005ce30 0005ce30 reviewed Effect drawing and screen capture
 0005db60 0005dc70 reviewed Shared menu input and controller selection
 0005ee80 0005ef00 library D3D stdcall forwarding inlines
@@ -634,6 +635,7 @@
 00212520 00212520 reviewed Model lighting queries
 00212830 00212830 reviewed Vectors, angles and random numbers
 00212880 00212a30 reviewed Compressed assets
+00212c50 00212c50 reviewed Game entry and initialization
 00212d10 00212e40 reviewed Frame timers and game modes
 00212ea0 00212ea0 reviewed Controller adapter and warnings
 00212fb0 00212fb0 reviewed File and resource requests
