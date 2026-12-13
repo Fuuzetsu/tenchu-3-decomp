@@ -98,10 +98,10 @@ Task *createCutShot() { return record(Shot); }
 Task *createCutWave(const Vec4 *p) { return record(Wave, p); }
 Task *createEyeFlare(const Vec4 *p) { return record(Eye, p); }
 Task *createCutDust() { return record(CutDust); }
-Task *createEnding00aLensFlare() { return record(Flare00a); }
-Task *createEnding00bLensFlare() { return record(Flare00b); }
-Task *createEnding01aLensFlare() { return record(Flare01a); }
-Task *createEnding01bLensFlare() { return record(Flare01b); }
+void createEnding00aLensFlare() { record(Flare00a); }
+void createEnding00bLensFlare() { record(Flare00b); }
+void createEnding01aLensFlare() { record(Flare01a); }
+void createEnding01bLensFlare() { record(Flare01b); }
 Task *createCutSpark(const Vec4 *p) { return record(Spark, p); }
 Task *createWindCocoon() { return record(Cocoon); }
 Task *createDischarge() { return record(Discharge); }

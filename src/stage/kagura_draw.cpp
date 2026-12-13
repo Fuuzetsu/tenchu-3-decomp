@@ -1,9 +1,8 @@
 #include "effect_render.h"
 #include "effect_vertices.h"
 #include "paired_effect.h"
+#include "lens_flare.h"
 #include "screen.h"
-
-void drawDirectionalEffect(int id, float strength, Vec4 *position, int fromCamera);
 
 #define DRAW_LAYER(depth, texture) \
     beginEffect(0); \

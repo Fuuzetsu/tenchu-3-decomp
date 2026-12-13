@@ -303,7 +303,9 @@
 00121a70 00123850 reviewed Hya sprays and stage 5 appearances
 00123de0 001250e0 reviewed Ground circle and mirror capture
 0012ec40 0012ec40 reviewed Joint bleeding and cut timing
+00134ee0 00134ee0 reviewed Directional lens flares
 00134f30 00138280 reviewed Kekkai barrier and central spiral
+00138d30 00139970 reviewed Directional lens flares
 00140250 00141160 reviewed Kagura and wolf scene effects
 00141cd0 001421c0 reviewed Player joint scene overlay
 00143ae0 00143ae0 reviewed Actor animation blending and shared motion

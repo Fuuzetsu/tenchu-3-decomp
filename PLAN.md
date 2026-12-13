@@ -1527,3 +1527,9 @@ ground mark. The totals are 3,055 reviewed and 51 generated functions.
 Five functions match for particle motion, split-screen clipping and
 the scrolling overlay. The totals are 3,060 reviewed and 51 generated
 functions.
+
+## Directional lens flares
+
+Thirteen functions and eleven presets match for shared flare drawing
+and the four ending tasks. The totals are 3,073 reviewed and 51
+generated functions.

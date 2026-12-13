@@ -5357,3 +5357,21 @@ The scheduler fixture follows particle 99 through fade-out, moves
 particles 0 and 49 across the seam, and checks both queues including
 alpha, texture coordinates and scroll saturation. Running alternate
 draws leaves the frame counter unchanged.
+
+## Directional lens flares
+
+The renderer places a light 500 units from each eye and follows
+the line toward a point 100 units ahead of that camera. Eleven
+patterns select 97 layers, four UV rectangles and two blend modes.
+A world position is converted to angles with the primary eye even
+when drawing for the secondary eye. The scene fixture now runs the
+actual flare renderer, including all 12 layers of the Kagura pattern.
+It also checks all presets from two translated cameras and tests
+saturation and subtractive layers.
+
+Ending00a and Ending00b share a callback, hiding the light from
+frames 4 through 19. The two Ending01 variants span multiple cuts.
+Ending01a calculates a ten-frame fade beginning at frame 340 and
+still passes 1.0. Ending01b passes the fade beginning at frame 330.
+The scheduler test verifies these distinct outputs and checks task
+removal on cut, event and scene-loading transitions.

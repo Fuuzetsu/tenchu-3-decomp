@@ -160,6 +160,7 @@ case "${1:-}" in
         tools/tests/wire.cpp src/stage/{wire_effect,wire_draw}.cpp \
         tools/tests/arrow_fire.cpp src/stage/{arrow_fire,arrow_fire_particles}.cpp \
         tools/tests/kagura_wolf.cpp src/stage/{kagura_draw,kagura_mist,kagura_wolf}.cpp \
+        src/stage/{ending_flares,flare_presets,lens_flare}.cpp \
         tools/tests/joint_effect.cpp src/stage/{joint_effect,joint_effect_draw}.cpp \
         tools/tests/puppet.cpp src/stage/{puppet,puppet_draw,puppet_manager}.cpp \
         tools/tests/ribbons.cpp src/math/spline.cpp src/stage/{attachment_ribbon,ribbon_draw,attachment_blood,attachment_sparks}.cpp \
