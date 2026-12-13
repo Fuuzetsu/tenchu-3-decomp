@@ -17,22 +17,29 @@ struct WorldItem : CollisionBody {
     short ownerAction, joint, unknownB8, unknownBA;
     int areaLayer;
     ModelLighting lighting;
-    unsigned char unknown258[0x30];
+    Vec4 displacement, surfaceNormal, unknown278;
     ItemShadow shadow;
-    unsigned char unknown2A8[0x18];
-    short timer, flashTime;
+    union {
+        Vec4 velocity;
+        struct { WorldItem *parentItem; float targetSpin, spin; short spinTime; };
+    };
+    unsigned char unknown2B8[8];
+    short timer;
+    union { short flashTime, actionTime; };
     float heading;
     short unknown2C8, ringIndex;
-    union { struct CompoundBody *compound; short alternateRingIndex; };
+    union { struct CompoundBody *compound; short alternateRingIndex, variant; };
     unsigned char unknown2D0[4];
     short part;
-    unsigned char unknown2D6[0x12];
+    unsigned char unknown2D6[0xe];
+    short hookState, unknown2E6;
 };
 
 struct ItemManager : Task {
     Task *first, *last, *available;
     short count, ringIndex;
-    unsigned short phase, unknown32;
+    unsigned short phase;
+    short riceColor;
     unsigned char unknown34, frame, contactIndex, unknown37;
     void *timedSource;
     short time;
@@ -49,7 +56,7 @@ int staggerItemContact(CollisionBody *body, signed char type, signed char shape)
 enum WorldItemFlags {
     KeepItem = 1, SkipItemModelRelease = 2, ActiveItem = 4, RetireItem = 8,
     FallenItem = 0x10, ItemRegistered = 0x40, ItemNoticeable = 0x80,
-    ItemAttached = 0x1000, ItemInRing = 0x2000, ItemCulled = 0x8000
+    NoItemShadow = 0x800, ItemAttached = 0x1000, ItemInRing = 0x2000, ItemCulled = 0x8000
 };
 
 struct ItemShadowQueue : Task {
@@ -58,7 +65,6 @@ struct ItemShadowQueue : Task {
 };
 
 extern ItemShadowQueue *itemShadows;
-extern unsigned itemRegionValue;
 
 ItemManager *startItemManager();
 void updateItemManager(void *data);
@@ -91,7 +97,7 @@ int collectNoticeableItems(CollisionBody ***out, Actor *actor, float rangeSquare
 void resetNoticeableItems();
 int facingObject(Actor *actor, CollisionBody *object, float limit);
 
-void initWorldItem(WorldItem *item, const Vec4 *position, short category, unsigned flags);
+void initWorldItem(WorldItem *item, const Vec4 *position, int category, unsigned flags);
 void activateWorldItem(WorldItem *item);
 void setItemAction(WorldItem *item, TaskCallback action);
 void setItemOwnerAction(WorldItem *item, short action);

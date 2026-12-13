@@ -98,7 +98,8 @@ struct Actor : CollisionBody {
     unsigned char statusFlags;
     unsigned char playerIndex;
     int animationEndFrame, effectState;
-    unsigned char unknown39c[8], unknown3a4, stageResponse, unknown3a6[6];
+    unsigned char unknown39c[8], unknown3a4, stageResponse, unknown3a6[2];
+    struct Camera **cameraSlot;
     float unknown3ac, unknown3b0;
     int actorSerial;
     unsigned char unknown3b8[0x484 - 0x3b8];

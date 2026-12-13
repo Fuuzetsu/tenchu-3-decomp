@@ -150,11 +150,12 @@ case "${1:-}" in
         src/stage/{actor_action,actor_status,actors,checkpoint,player,restore_player}.cpp \
         src/math/{copy,distance,vector}.cpp -o .build/test-recovery
     .build/test-recovery
-    "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing tools/tests/items.cpp \
+    "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing tools/tests/items.cpp tools/tests/item_actions.cpp \
+        src/stage/{item_definitions,item_spawn,pinwheel}.cpp \
         src/stage/{actor_attack,actor_status,actors,item_attachment,item_contact,item_draw,item_lifetime}.cpp \
         src/stage/{item_manager,item_notice,item_pool,item_shadow,item_shadow_draw,item_sound}.cpp \
         src/draw/{effect_queue,effect_view}.cpp src/collision/{body,body_list}.cpp \
-        src/math/{angles,copy,distance,orientation,vector}.cpp src/system/{block_pool,empty_task,task}.cpp -o .build/test-items
+        src/math/{angles,copy,distance,matrix,orientation,rotation,vector}.cpp src/system/{block_pool,empty_task,task}.cpp -o .build/test-items
     .build/test-items
     bash tools/tests/collision.sh
     .build/test-collision

@@ -3,7 +3,7 @@
 #include "item_manager.h"
 #include "model_motion.h"
 
-void initWorldItem(WorldItem *item, const Vec4 *position, short category, unsigned flags)
+void initWorldItem(WorldItem *item, const Vec4 *position, int category, unsigned flags)
 {
     zeroVector(&item->lighting.rotation);
     item->lighting.position.w = 1.0f;

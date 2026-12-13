@@ -4,7 +4,9 @@
 #include "controller.h"
 #include "effect_render.h"
 #include "item_manager.h"
+#include "item_actions.h"
 #include "enemy.h"
+#include "model.h"
 #include "model_draw.h"
 #include "model_motion.h"
 #include "screen.h"
@@ -101,7 +103,7 @@ static void checkSlots()
         auto *manager = startItemManager();
         assert(manager && manager->update == (mode == 2 ? updateRemoteItemManager : updateItemManager));
         assert(manager->alternate == drawItemManager && manager->group == 17);
-        assert(itemRegionValue == (layout ? 0xdf20u : 0x4be0u));
+        assert(itemDefinitions[5].legacyOffset == (layout ? 0xdf20u : 0x4be0u));
         assert(manager->available == manager->slots && !manager->count && taskCount == 4);
         WorldItem *list[64];
         CompoundBody parent = {};
@@ -283,7 +285,7 @@ int enemyAreaLayer(const Vec4 *, int layer) { ++layerChecks; return layer + 1; }
 int inFallZone(const Vec4 *, int layer) { assert(layer); return falling; }
 signed char areaIsActive(const Vec4 *, int *) { return active; }
 int advanceModelAnimation(ModelLighting *) { return ++advances; }
-void updateModelBounds(ModelLighting *) { assert(advances == bounds + 1); ++bounds; }
+void updateModelBounds(ModelLighting *) { ++bounds; }
 int drawModel(ModelLighting *, int mode)
 {
     assert(mode == 0x1002 && bounds == draws + 1);
@@ -292,13 +294,14 @@ int drawModel(ModelLighting *, int mode)
 float randomUnit() { return 0.0f; }
 void attachModel(ModelLighting *item, ModelLighting *parent, int joint, int mode)
 {
-    assert(!parent && !joint && !mode);
+    assert(!mode && (parent || !joint));
+    item->parentJoint = joint;
     item->parent = parent;
 }
 void jointPosition(Vec4 *position, ModelLighting *model, int joint)
 {
-    assert(model == &actor.lighting && joint == 7);
-    *position = {11, 12, 13, 1};
+    assert(model == &actor.lighting && (joint == 7 || joint == 9));
+    *position = {11, 12, 13, joint == 7 ? 1.0f : 0.0f};
 }
 void updateDroppedItem(void *) { assert(false); }
 void updatePlacedItem(void *) { assert(false); }
@@ -501,7 +504,154 @@ static void checkItemViews()
     }
     gameFlags = 0;
     drawWorldItem(&item);
-    assert(draws == 661);
+    assert(draws == 661 && advances == draws);
+}
+
+LegacyModel legacyItems[72];
+LegacyModel::LegacyModel() {}
+LegacyModel::~LegacyModel() {}
+static JointPose poses[72];
+static int meshId, modelInitializations, rootResets, bindings;
+
+void initSharedModel(ModelLighting *model, const int *offset, unsigned variant, LegacyModel *mesh, int mode)
+{
+    assert(!offset && !mode && !variant);
+    meshId = mesh - legacyItems;
+    assert(meshId >= 0 && meshId < 72);
+    *model = {};
+    model->joints = poses + meshId;
+    model->joints->current = identity;
+    ++modelInitializations;
+}
+
+void initBaseMotion(ModelLighting *model, unsigned offset)
+{
+    assert(!offset && model->unknown166 == 30);
+}
+void resetJointWorld(ModelLighting *) { ++rootResets; }
+void setJointMatrices(ModelLighting *) { ++bindings; }
+void attachmentMatrix(Matrix4 *matrix, ModelLighting *parent, int joint, int mode)
+{
+    assert(parent == &actor.lighting && joint == 11 && !mode);
+    *matrix = identity;
+}
+ApiMatrix *apiTranslation(ApiMatrix *out, float x, float y, float z)
+{
+    apiIdentity(out);
+    out->rows[3] = {x, y, z, 1};
+    return out;
+}
+
+static void checkSpawn()
+{
+    auto *manager = startItemManager();
+    actor.action = 32;
+    actor.rotation.y = 2;
+    actor.areaLayer = 5;
+    actor.cameraSlot = &secondaryCamera;
+    views[1].eye = {7, 8, 9, 0};
+    for (int id = 0; id < 60; ++id) {
+        bool keep = id == 0 || id == 2 || id == 17 || id == 20 || (id >= 49 && id <= 52);
+        for (int mode = 0; mode <= 11; ++mode) {
+            auto *item = spawnItem(&actor, id, mode);
+            bool revival = id == 22 && mode == 0;
+            bool released = mode == 3 || mode == 10;
+            bool dropped = mode == 5 || mode == 7;
+            assert(item && item->category == ItemCodeBase + id && item->ownerAction == 32);
+            assert(item->spawnMode == mode && item->owner == &actor && !item->phase);
+            assert(item->flags == unsigned(keep || revival));
+            assert(item->update == (revival ? setupRevivalItem : setupWorldItem));
+            assert(item->update == item->alternate);
+            int before = modelInitializations;
+            item->update(item);
+            assert(meshId == (revival ? 66 : id) && modelInitializations == before + 1);
+            assert(item->update == updateWorldItem && !item->phase && item->postAction == emptyTask);
+            assert(item->alternate == (id == 49 ? drawWorldKey : drawWorldItem));
+            assert(item->lighting.viewDetail[0] == 128 && item->lighting.viewDetail[1] == 128);
+            assert(item->areaLayer == (mode == 10 || revival ? 0 : 5));
+            bool noShadow = id == 8 || id == 15 || id == 22 || id == 30;
+            assert(bool(item->flags & NoItemShadow) == noShadow);
+            if (dropped) {
+                assert(item->action == updateDroppedItem && item->position.x == 11 && item->position.w == 1);
+            } else {
+                assert(item->action == itemDefinitions[id].actions[released ? ItemReleased : ItemHeld]);
+            }
+            if (mode == 3)
+                assert(item->position.x == 7 && item->lighting.position.z == 9 && item->lighting.position.w == 1);
+            if (revival)
+                assert(item->rotation.y == 2 && item->lighting.rotation.y == 2);
+            if (id == 30) {
+                auto *blade = static_cast<WorldItem *>(manager->first);
+                assert(manager->count == 2 && blade->parentItem == item && !blade->flags);
+                releaseWorldItem(blade);
+            }
+            releaseWorldItem(item);
+        }
+    }
+    assert(!manager->count && manager->riceColor == 12);
+    const float reds[] = {44, 46, 6, 29, 48};
+    for (int n = 13; n <= 100; ++n) {
+        auto *item = spawnItem(&actor, 13, 0);
+        item->update(item);
+        assert(manager->riceColor == n % 100 && item->lighting.lightScale.x == reds[n%5]);
+        releaseWorldItem(item);
+    }
+    auto *variant = spawnItemVariant(nullptr, 5, 10, 6);
+    assert(variant->variant == 6 && variant->ownerAction == -1);
+    variant->update(variant);
+    assert(variant->action == throwShuriken);
+    variant->owner = &actor;
+    variant->phase = 2;
+    variant->flags |= ItemAttached;
+    releaseHeldItem(variant);
+    assert(variant->action == throwShuriken && !variant->phase && !(variant->flags & ItemAttached));
+    releaseWorldItem(variant);
+    finish();
+}
+
+static void checkPinwheel()
+{
+    auto *manager = startItemManager();
+    auto *base = spawnItem(&actor, 30, 0);
+    base->update(base);
+    auto *blade = static_cast<WorldItem *>(manager->first);
+    base->lighting.parent = &actor.lighting;
+    base->lighting.parentJoint = 7;
+    blade->update(blade);
+    assert(meshId == 60 && blade->parentItem == base && blade->action == drawHeldBlade);
+    assert(blade->spin == blade->targetSpin && blade->spin < 0);
+    blade->spinTime = 0;
+    roll = 19;
+    blade->update(blade);
+    assert(blade->spinTime == 59 && blade->targetSpin == 0 && blade->phase == 1);
+    for (int i = 0; i < 55; ++i)
+        blade->update(blade);
+    assert(!blade->spin && blade->spinTime < 59);
+    blade->targetSpin = -0.1f;
+    int time = blade->spinTime;
+    blade->update(blade);
+    assert(blade->spinTime == time && blade->spin < 0);
+    base->lighting.parent = nullptr;
+    blade->alternate(blade);
+    assert(blade->action == drawFreeBlade && !blade->phase);
+    base->lighting.position = {16, 17, 18, 1};
+    blade->update(blade);
+    assert(rootResets == 1 && blade->position.x == 16 && blade->lighting.transform.rows[3].z == 18);
+    base->lighting.parent = &actor.lighting;
+    base->lighting.parentJoint = 11;
+    base->lighting.joints->current.rows[3].y = 30;
+    blade->update(blade);
+    assert(blade->action == drawAttachedBlade && bindings == 1);
+    assert(blade->lighting.joints->current.rows[3].y == 30);
+    base->flags |= ItemCulled;
+    blade->alternate(blade);
+    assert(bindings == 1);
+    retireWorldItem(base);
+    tick();
+    assert(blade->update == shutdownWorldItem && blade->phase == 1);
+    tick();
+    assert(!manager->count);
+    finish();
 }
 
 int main()
@@ -521,5 +671,7 @@ int main()
     checkLifetime();
     checkAttachments();
     checkItemViews();
+    checkSpawn();
+    checkPinwheel();
     releaseBodyLists();
 }

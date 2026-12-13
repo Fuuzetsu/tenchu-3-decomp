@@ -1,0 +1,86 @@
+#pragma once
+
+#include "item_manager.h"
+
+enum ItemActionSlot { ItemHeld, ItemReleased, ItemObstacle, ItemGround };
+
+struct ItemDefinition {
+    unsigned legacyOffset;
+    TaskCallback *actions;
+};
+
+extern ItemDefinition itemDefinitions[60];
+
+void holdWorldItem(void *data);
+void throwWorldItem(void *data);
+void bounceWorldItem(void *data);
+void settleWorldItem(void *data);
+void throwIronSpike(void *data);
+void launchHook(void *data);
+void stopHook(void *data);
+void tossPotion(void *data);
+void landPotion(void *data);
+void throwShuriken(void *data);
+void deflectShuriken(void *data);
+void landShuriken(void *data);
+void throwNeedle(void *data);
+void deflectNeedle(void *data);
+void landNeedle(void *data);
+void fireBlowpipe(void *data);
+void scatterCaltrop(void *data);
+void bounceCaltrop(void *data);
+void landCaltrop(void *data);
+void throwGrenade(void *data);
+void bounceGrenade(void *data);
+void landGrenade(void *data);
+void placeExplosive(void *data);
+void armMine(void *data);
+void throwSmokeBomb(void *data);
+void bounceSmokeBomb(void *data);
+void landSmokeBomb(void *data);
+void throwBait(void *data);
+void bounceBait(void *data);
+void landBait(void *data);
+void placeColoredRice(void *data);
+void landColoredRice(void *data);
+void landKey(void *data);
+void useRevivalItem(void *data);
+void bounceRevivalItem(void *data);
+void landRevivalItem(void *data);
+void throwSpreadShot(void *data);
+void hitSpreadShot(void *data);
+void tossDogWhistle(void *data);
+void landDogWhistle(void *data);
+void tossMagazine(void *data);
+void bounceMagazine(void *data);
+void landMagazine(void *data);
+void fireBambooGun(void *data);
+void launchPinwheel(void *data);
+void bouncePinwheel(void *data);
+void landPinwheel(void *data);
+void placeTrap(void *data);
+void openTrap(void *data);
+void launchFireworks(void *data);
+void breakEgg(void *data);
+void placePowderBox(void *data);
+void armPowderBox(void *data);
+void throwFlashBomb(void *data);
+void landFlashBomb(void *data);
+void hitDart(void *data);
+
+WorldItem *spawnItemByCode(Actor *owner, int code, int mode);
+WorldItem *spawnItemVariant(Actor *owner, int id, int mode, short variant);
+WorldItem *spawnItem(Actor *owner, int id, int mode);
+void setupWorldItem(void *data);
+void setupRevivalItem(void *data);
+void releaseHeldItem(void *data);
+void resetHookState(WorldItem *item);
+void applyRiceColor(ModelLighting *model);
+void advanceRiceColor();
+WorldItem *createPinwheelBlade(WorldItem *item);
+void setupPinwheelBlade(void *data);
+void updatePinwheelBlade(void *data);
+void drawPinwheelBlade(void *data);
+void drawAttachedBlade(void *data);
+void drawFreeBlade(void *data);
+void drawHeldBlade(void *data);

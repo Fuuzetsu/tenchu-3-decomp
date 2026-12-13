@@ -1,9 +1,6 @@
-#include "item_manager.h"
 #include "controller.h"
-#include "linkage.h"
+#include "item_actions.h"
 #include "settings.h"
-
-DATA_SECTION unsigned itemRegionValue = 0xdf20;
 
 ItemManager *startItemManager()
 {
@@ -32,7 +29,7 @@ ItemManager *startItemManager()
             itemManager->soundDelay[i] = 0;
         for (i = 0; i < 16; ++i)
             itemManager->ring[i] = 0;
-        itemManager->unknown32 = 0;
+        itemManager->riceColor = 0;
         itemManager->alternate = drawItemManager;
         itemManager->group = 17;
         itemManager->timedSource = 0;
@@ -43,7 +40,7 @@ ItemManager *startItemManager()
             current->next = i == 63 ? 0 : &itemManager->slots[i] + 1;
         }
         startItemShadows();
-        itemRegionValue = useDefaultRegionLayout() ? 0xdf20 : 0x4be0;
+        itemDefinitions[5].legacyOffset = useDefaultRegionLayout() ? 0xdf20 : 0x4be0;
     }
     return itemManager;
 }

@@ -3824,3 +3824,32 @@ height and range limits, removal across all 60 codes, joint placement,
 collision registration, ring and compound cleanup and staged task
 shutdown. They also test both cameras and two flash cycles per rate.
 The item suite passes address and undefined-behavior checks.
+
+## Item definitions, spawn modes and pinwheel attachments
+
+The 60 records at 004d4308 index 42 distinct callback arrays. Two
+codes (28 and 31) use the same short pair. Other arrays include
+separate contact actions. Some have identical contents at different
+addresses. These references identify callback destinations, including
+ones whose bodies still await recovery.
+
+As a cross-check, the supplied Wrath of Heaven ELF has a 58-entry
+table at file offset 003176b0. All 58 leading words and all pairwise
+relationships between action array pointers agree with Xbox. The
+Xbox table continues with items 58 and 59. The first field looks like
+a retained offset. Its destination is unconfirmed. Startup changes
+item 5 to the value used by item 23 on the alternate region path.
+Xbox model selection here indexes the legacy model array directly.
+
+Mode 3 starts at the owner's camera, modes 5 and 7 drop from joint 9,
+and mode 10 selects the released action without reading an owner.
+Other modes normally start held. The zero-mode revival uses model 66
+and inherits the owner's rotation. The rice color advances before
+selection and wraps every hundred calls. The pinwheel allocates a
+second slot for its blade. Its timer holds during acceleration and
+the drawing action follows the handle through release and reattachment.
+
+Host tests check action and model selection for 60 codes in 12 modes.
+They use stand-ins for pending item actions. The tests also exercise
+the complete color cycle and the blade's spin, position, attachment,
+cull and shutdown paths. Address and undefined-behavior checks pass.

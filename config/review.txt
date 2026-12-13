@@ -713,17 +713,22 @@
 00273a00 00273d00 reviewed World item lifetime, enemy attention and visibility
 00273d50 00273d50 reviewed Gero spray, trails and ground marks
 00273dc0 00274ca0 reviewed World item pool, timers and shadows
+00274d40 00275290 reviewed Item definitions, spawn modes and pinwheel attachments
 002753d0 00275c40 reviewed World item lifetime, enemy attention and visibility
 002760c0 002760c0 reviewed World item lifetime, enemy attention and visibility
+00276140 00276140 reviewed Item definitions, spawn modes and pinwheel attachments
 002761a0 002761a0 reviewed World item lifetime, enemy attention and visibility
 00277ca0 00277ca0 reviewed World item pool, timers and shadows
 00277d10 00277d10 reviewed Matrices and projection
 00277e30 00277e30 reviewed Effect drawing and screen capture
+00279ac0 00279ac0 reviewed Item definitions, spawn modes and pinwheel attachments
 0027bac0 0027bac0 reviewed Camera setup
 0027bb30 0027bb30 reviewed Screen effects and stage setup
+0027d7c0 0027d800 reviewed Item definitions, spawn modes and pinwheel attachments
 00286ce0 00286ce0 reviewed World item lifetime, enemy attention and visibility
 00288c00 00288c00 reviewed Starting an enemy task
 00288c70 00288c70 reviewed Enemy placement and patrol commands
+0028ad80 0028b3c0 reviewed Item definitions, spawn modes and pinwheel attachments
 0028d080 0028d080 reviewed Camera playback
 0028d0e0 0028d270 reviewed Camera shake and collision
 0028d340 0028d340 reviewed Camera playback

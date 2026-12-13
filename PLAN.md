@@ -1144,3 +1144,10 @@ callbacks through attachment, model setup, registration and release.
 checks 980,620 code/table bytes, 224,826 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Continue with
 the 60 item definitions, spawn callbacks, model and aim selection.
+
+## Item definitions, spawn modes and pinwheel attachments
+
+2,394 reviewed game functions and 51 generated entries match. The
+verified totals are 984,352 code/table bytes, 226,046 data bytes,
+23,383,595 BSS bytes and 632 bytes of exception code and metadata.
+Follow the action arrays through release, aiming, contact and landing.

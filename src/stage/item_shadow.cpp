@@ -59,7 +59,7 @@ int projectItemShadow(WorldItem *item)
     s.down.w = 0;
     if (!itemShadowSpace())
         return 0;
-    if (item->flags & 0x8800)
+    if (item->flags & (ItemCulled | NoItemShadow))
         return 0;
     if (item->lighting.cameraDistanceSquared < 1500)
         return 0;
@@ -140,7 +140,7 @@ int reuseItemShadow(WorldItem *item)
     if (!itemShadowSpace())
         return 0;
     shadow = &item->shadow;
-    if (item->flags & 0x8800)
+    if (item->flags & (ItemCulled | NoItemShadow))
         return 0;
     if (item->lighting.cameraDistanceSquared < 1500)
         return 0;
