@@ -45,7 +45,7 @@
         inverse.rows[3].z = origin[2];
         origin.x = origin.y = origin.z = 0;
         origin.w = 1;
-        SUBMIT_LIFE_QUAD(inverse, view, origin, vertices, DESTINATION);
+        SUBMIT_CUT_QUAD(inverse, view, origin, vertices, DESTINATION, 6);
     }
 }
 #undef ATLAS_TOP

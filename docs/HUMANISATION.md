@@ -3462,3 +3462,25 @@ redraw, steady mode and timed removal. They check wind displacement,
 particle sizes, blend callbacks, atlas coordinates, alternating tints
 and the loss of smoke in steady mode. Clearing the playback bit removes
 both tasks immediately.
+
+## Hya sprays and stage 5 appearances
+
+The two Hya tasks accept either nonzero blood mode. HyaBl gives
+thirty particles a shared launch direction with individual jitter and
+waits for a separate random release per particle. It lasts ninety
+updates while playback is active. HyaB2 lays out ten horizontal marks
+once. It survives loss of the playback bit and stops at a cut change.
+
+Stage 5 starts six copies of "appear" with fixed world coordinates.
+Each copy combines a flickering ground sprite, a ring and twenty
+inward spirals. The ring emits 33 pairs of vertices for 16 height
+samples. It makes two complete turns. The base vertices carry alpha,
+the upper edge is transparent. The ground sprite retains both the
+translation and the local height involving the original Y coordinate.
+The cloud only submits particles with nonzero phase and alpha.
+
+Tests follow delayed launch, gravity, texture changes, lifetime and
+regional suppression for the Hya pair. For all six appearances they
+check the two circuits of the ring, the slot positions, initial alpha,
+the 30-frame ramp and the transition from twelve to 132 draws. Both
+timeout and an earlier cut change retire all tasks.

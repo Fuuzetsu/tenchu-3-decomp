@@ -1,21 +1,5 @@
 #include "life_effects.h"
-#include "effect_render.h"
-#include "effect_vertices.h"
-
-#define SUBMIT_LIFE_QUAD(world, view, point, v, blend) \
-    apiTransform4(&point, &point, &world); \
-    apiTransform4(&point, &point, &view); \
-    if (rejectEffect(0, point)) \
-        continue; \
-    beginEffect(0); \
-    appendEffectWord(EFFECT_ADDRESS(drawTextureQuad<blend>)); \
-    appendEffectFloat(point.z); \
-    appendEffectWord(6); \
-    appendEffectWord(WorldTextureFormat); \
-    appendEffectWord(sizeof(TexturedPoint)); \
-    appendEffectMatrix(&world); \
-    APPEND_QUAD(v, APPEND_WORLD_VERTEX); \
-    endEffect()
+#include "cut_quad.h"
 
 #define ATLAS_TOP 160.5f
 #define PARTICLES 40
@@ -70,6 +54,6 @@ void renderMysticParticles(LifeEffect *effect, LifeParticles *layer)
             points[0].color = (unsigned(layer->alpha[j]) << 24) | 0x305030;
         points[1].color = points[2].color = points[3].color = points[0].color;
         origin = ApiVector4(0, 0, 0, 1);
-        SUBMIT_LIFE_QUAD(inverseView, camera, origin, points, BlendOne);
+        SUBMIT_CUT_QUAD(inverseView, camera, origin, points, BlendOne, 6);
     }
 }

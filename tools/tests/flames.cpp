@@ -435,7 +435,7 @@ void checkModelEffects();
 void checkStageRipples();
 void checkFrameEffects();
 void checkAuras();
-void checkLifeEffects();
+void checkCutParticles();
 void checkStageEffects();
 
 int main()
@@ -460,5 +460,5 @@ int main()
     checkStageRipples();
     checkFrameEffects();
     checkAuras();
-    checkLifeEffects();
+    checkCutParticles();
 }

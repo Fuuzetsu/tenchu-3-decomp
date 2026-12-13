@@ -253,6 +253,7 @@
 0010f6c0 0010fb80 reviewed Ground dust, sparks and recorded effects
 001185b0 00118a70 reviewed Ground dust, sparks and recorded effects
 0011f740 00121500 reviewed LifeC and Mystic particles
+00121a70 00123850 reviewed Hya sprays and stage 5 appearances
 0012ec40 0012ec40 reviewed Joint bleeding and cut timing
 00143ae0 00143ae0 reviewed Actor animation blending and shared motion
 00159290 00159290 reviewed Falling paper charm and surface alignment
