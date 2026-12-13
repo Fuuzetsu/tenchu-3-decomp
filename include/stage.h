@@ -124,12 +124,13 @@ struct ItemMotion {
     unsigned char work[0x28];
     float recovery;
     unsigned char unknown2c[8];
-    int applied;
+    union { int applied, aimTime; };
     unsigned char unknown38[8];
-    short unknown40, blendFrames;
+    short cancelBlend, blendFrames;
     unsigned short item;
     short side;
-    unsigned char unknown48[8];
+    int unknown48;
+    union { struct WorldItem *dart; struct WeaponEffect *arrow; };
     short animation, resumeAnimation, resumeAction, showFrame;
     unsigned short releaseFrame;
     short code, resumeState, unknown5e;
@@ -166,7 +167,7 @@ struct Actor : CollisionBody {
     ActorAction behavior;
     int animation;
     unsigned flags, stateFlags;
-    union { struct WorldItem *interactionItem; struct CaltropGroup *caltrops; };
+    union { struct WorldItem *interactionItem; struct CaltropGroup *caltrops; struct SpreadGroup *spread; };
     int action, previousAction;
     ActorType *type;
     ActorAnimation *sharedAnimations;
@@ -211,7 +212,7 @@ struct Actor : CollisionBody {
     unsigned char unknown4b4[8];
     union { short enemyDelay, pullFrames, alignTime, fallDelay, slideTime; };
     short eventIndex;
-    ActorFrameEvent *events;
+    union { ActorFrameEvent *events; struct ProjectileAction *projectile; };
     unsigned short actorIndex;
     unsigned short enemyId, alertState, unknown4ca;
     unsigned combatFlags;

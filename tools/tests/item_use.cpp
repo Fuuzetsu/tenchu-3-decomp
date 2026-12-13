@@ -355,6 +355,7 @@ static void checkAimHelpers()
 
 #include "item_dispatch.cpp"
 #include "item_recovery.cpp"
+#include "aimed_items.cpp"
 
 static void checkItemUse()
 {
@@ -364,5 +365,6 @@ static void checkItemUse()
     checkAimHelpers();
     checkItemDispatch();
     checkItemRecovery();
+    checkAimedItems();
     playerCameras[0] = nullptr;
 }

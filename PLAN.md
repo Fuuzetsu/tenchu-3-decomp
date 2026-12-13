@@ -1352,3 +1352,10 @@ health notices through the per-screen lists, bars and digits.
 checks 1,218,345 code/table bytes, 246,670 data bytes, 23,385,999 BSS
 bytes and 632 bytes of exception code and metadata. Continue with
 aimed items and the remaining action 90 callbacks.
+
+## Aimed throws, spread shots, darts and fire arrows
+
+2,780 reviewed functions and 51 generated entries match. The build
+checks 1,227,701 code/table bytes, 246,902 data bytes, 23,385,999 BSS
+bytes and 632 bytes of exception code and metadata. Four distinct
+callbacks remain to link the full item dispatch table in host tests.

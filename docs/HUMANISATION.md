@@ -4684,3 +4684,26 @@ five per unpaused update and applies decreases immediately, even when
 hidden. Both counters omit leading zeroes. The host test captures sprite
 packets for three digit styles, split-screen and connected placement,
 the damage sequence, expiry, pause, amount changes and HUD shutdown.
+
+## Aimed throws, spread shots, darts and fire arrows
+
+Four items share a seven-row table of animation pairs, item IDs and
+sounds. The blowpipe, spread shot and bamboo gun retain rows but use
+dedicated handlers. A short tap can release without entering aim. A
+sustained hold opens mode 37, 38 or 39. X or left trigger refunds the
+selected item during preparation. Model 9 releases the spread group
+at frame 16 and the single throw at 15.
+
+The blowpipe spawns a separate dart and consumes the held item on
+release. A standing fire arrow instead takes effect preset 25 from
+joint 9. It aims 1,000 units down the camera ray, at a target's joint
+20 or along a four-degree pitch. The bamboo gun creates the shot at
+frame 2 using the actor's X and Z and joint 4's Y, then flashes at 8.
+
+The low stance uses mode 41 and the same three timed waits for all six
+aimed items. The projectile spawns in mode 3 on release. The fire arrow
+uses joint 1 with a 2,000-unit range. Recovery resumes action 8 at
+phase 13. Tests exercise both refresh rates, release and cancellation,
+the three model timings, a separate dart, the two arrow rays, both
+spread groups and the gun sequence. The fixture supplies the effect
+allocator and joint positions and observes frame event requests.

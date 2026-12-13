@@ -77,3 +77,13 @@ void throwHandItem(Actor *actor);
 extern ActorFrameEvent charmEvents[], ayameCharmEvents[];
 void restoreActorHealth(Actor *actor, float amount);
 void eatFood(Actor *actor);
+
+struct ProjectileAction {
+    int readyAnimation, releaseAnimation, item;
+    unsigned short readySound, releaseSound;
+};
+
+void resetAimView(Actor *actor);
+void throwProjectile(Actor *actor);
+void throwLowProjectile(Actor *actor);
+void resumeLowStance(Actor *actor);

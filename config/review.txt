@@ -226,6 +226,8 @@
 000ada20 000add50 reviewed Actor aim, hook casts and grapple movement
 000ae670 000ae670 library C math inline for atanf
 000ae690 000af250 reviewed Actor aim, hook casts and grapple movement
+000b04b0 000b04b0 reviewed Aimed throws, spread shots, darts and fire arrows
+000b11c0 000b2fa0 reviewed Aimed throws, spread shots, darts and fire arrows
 000b32a0 000b3db0 reviewed Inventory dispatch and throws from cover
 000b4060 000b50b0 reviewed Consumables, placed items and health notices
 000b5960 000b5d50 reviewed Inventory dispatch and throws from cover
@@ -884,6 +886,7 @@
 0029d340 0029d340 reviewed Enemy updates and frame playback
 0029d4e0 0029d4e0 reviewed Enemy placement and patrol commands
 0029d540 0029d540 reviewed Joint stealth kill choreography
+0029e6c0 0029e6c0 reviewed Aimed throws, spread shots, darts and fire arrows
 002a0db0 002a1130 reviewed Player and scene actor lifetimes
 002a1160 002a1930 reviewed Player camera subjects
 002a19a0 002a1e40 reviewed Player and scene actor lifetimes
