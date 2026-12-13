@@ -6986,3 +6986,22 @@ the skipped and animated logo positions, verify sound channels and
 watch the prompt and flash retire. They also test hiding the background
 during both update and alternate draws. The two menu loops are stubbed
 at this stage.
+
+## Japanese title menu
+
+The layer mask is edge triggered. Six bits launch a sweep, three
+logo glyphs, the pair of lettering tasks and the Start prompt.
+The full intro reaches the prompt after 300 frames. Start also
+queues the nine later glyphs, one every four frames.
+
+The five-row list wraps around the previous selection. It uses two
+six-tick slides to skip the two-player row with a single controller.
+A nonnegative first rank in Rikimaru's slot 12 inserts stage 17 at
+index four and moves the last option to five. The two-player
+submenu cancels automatically if the second controller leaves.
+
+The fixture now runs startTitleMenu through the Japanese controller,
+drawing callbacks and scheduler. It checks the intro and skip, a
+disconnect, both versions of index four, the delay while a save task
+is active, returning from options and the idle exit. Simulated devices,
+music, warnings and submenu callbacks supply the external events.

@@ -205,7 +205,7 @@ case "${1:-}" in
     .build/test-rikimaru
     "${host[@]}" tools/tests/title.cpp \
         src/system/{block_pool,game_state,task}.cpp \
-        src/title/{art,start,background,flash,glyph,lettering,prompt}.cpp \
+        src/title/{art,start,background,flash,glyph,lettering,prompt,menu,menu_draw}.cpp src/stage/title.cpp \
         src/draw/sprite.cpp src/math/{projection,truncate}.cpp -o .build/test-title
     .build/test-title
     "${host[@]}" tools/tests/mission_run.cpp \

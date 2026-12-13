@@ -38,11 +38,11 @@ struct TitleTask : Task {
     unsigned timeout, startTime, phase;
     float opacity, unknown40;
     unsigned short music;
-    short cursor, unknown48, frames, delay, unknown4e, unknown50;
+    short cursor, unknown48, frames, glyphIndex, unknown4e, unknown50;
     unsigned char ready, layers;
     short unknown54;
     signed char unknown56, display, blink, lastItem, hidden, unknown5b;
-    short direction, previous;
+    short scrollY, previous;
     unsigned char progress, unknown61[3];
     void *pages[6];
     unsigned unknown7c;

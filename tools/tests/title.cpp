@@ -4,6 +4,8 @@
 #include "fade.h"
 #include "packet_api.h"
 #include "settings.h"
+#include "save.h"
+#include "save_task.h"
 #include "texture_cache.h"
 #include "title.h"
 #include <cassert>
@@ -33,7 +35,6 @@ int TextureCache::loadGroup(const char *path, int mode)
     return ++groups;
 }
 
-void runJapaneseTitle(void *) { assert(false); }
 void runLocalizedTitle(void *) { assert(false); }
 void finishFade(FadeMode mode) { fade = mode; }
 void startFade(int frames, FadeMode mode) { fade = mode; fadeTime = frames; }
@@ -176,6 +177,143 @@ static void checkLayers()
     assert(text.alpha == 1 && !shadow.brightness);
 }
 
+unsigned sharedPressed, sharedButtons, sharedStickButtons, sharedMenuButtons;
+unsigned confirmButton = ButtonA, cancelButton = ButtonB;
+int playerPort[2];
+GameProgress progress;
+short currentStage;
+Task *activeSaveTask;
+static bool twoControllers;
+static int nextMode, primary, warnings, track, music, fadeRate, submenuId;
+static int *submenuResult;
+
+void clearActiveSkills() {}
+void setNextMode(signed char mode) { nextMode = mode; }
+void selectPrimaryController() { ++primary; }
+int hasTwoControllers() { return twoControllers; }
+void beginSpaceWarning() { ++warnings; }
+void beginLoadWarning() { ++warnings; }
+void beginResultTextures() {}
+int fadeComplete() { return 1; }
+int musicState() { return music; }
+int playMusic(unsigned short id) { track = id; return music = MusicPlaying; }
+int loadMusic(unsigned short id) { track = id; return 1; }
+int loadLoopingMusic(unsigned short id) { return loadMusic(id); }
+int closeMusic() { return music = MusicIdle; }
+int fadeMusic(unsigned short rate) { fadeRate = rate; return music = MusicStopped; }
+OptionsTask *openOptions(int *result) { submenuResult = result; submenuId = 28; return nullptr; }
+TutorialMenu *openTutorialMenu(int *result) { submenuResult = result; submenuId = 26; return nullptr; }
+
+static void tick(unsigned pressed = 0, unsigned move = 0)
+{
+    ++frameTimers[UnpausedFrames];
+    sharedButtons = sharedPressed = pressed;
+    sharedStickButtons = sharedMenuButtons = move;
+    runTasks(0);
+}
+
+static void waitFor(TitleTask *menu, unsigned phase, int limit = 100)
+{
+    while (menu->phase != phase && --limit > 0)
+        tick();
+    assert(menu->phase == phase);
+}
+
+static TitleTask *startJapanese(bool unlocked, bool skip)
+{
+    choice = 0;
+    gameMode = TitleScreen;
+    releaseLanguage = gameLanguage = Japanese;
+    progress.missions[0][12].rank[0] = unlocked ? 0 : -1;
+    music = MusicPlaying;
+    nextMode = primary = warnings = 0;
+    auto *menu = startTitleMenu(30, &choice);
+    tick();
+    tick();
+    assert(menu->phase == 1 && menu->update == runJapaneseTitle);
+    if (!skip) {
+        waitFor(menu, 10, 310);
+        assert(menu->frames == 300 && menu->layers == 63);
+    }
+    tick(Start);
+    waitFor(menu, 30);
+    assert(menu->lastItem == (unlocked ? 5 : 4) && warnings == 1);
+    return menu;
+}
+
+static void finish(unsigned expected)
+{
+    for (int i = 0; !choice && i < 10; ++i)
+        tick();
+    assert(choice == expected);
+    for (int i = 0; i < 3; ++i)
+        tick();
+    assert(taskCount == 2);
+}
+
+static void checkJapaneseMenu()
+{
+    auto *menu = startJapanese(false, false);
+    tick(0, Down);
+    assert(menu->cursor == 2 && menu->scrollY == -5);
+    for (int i = 0; i < 6; ++i)
+        tick();
+    assert(menu->previous == 1 && menu->scrollY == -5 && menu->phase == 31);
+    waitFor(menu, 30);
+    tick(0, Up);
+    assert(menu->cursor == 0 && menu->scrollY == 5);
+    waitFor(menu, 30);
+    assert(menu->sprites[2].rgba == 0x40404040);
+    twoControllers = true;
+    tick(0, Down);
+    waitFor(menu, 30);
+    assert(menu->sprites[2].rgba == 0x80808080);
+    tick(ButtonA);
+    tick();
+    assert(menu->phase == 41 && menu->display == 4);
+    twoControllers = false;
+    tick();
+    assert(menu->cursor == 0 && menu->phase == 31);
+    waitFor(menu, 30);
+    tick(0, Up);
+    waitFor(menu, 30);
+    assert(menu->cursor == 4);
+    tick(ButtonA);
+    finish(5);
+    assert((gameFlags & SplitScreen) && nextMode == 2 && primary == 1);
+
+    menu = startJapanese(true, true);
+    tick(0, Up);
+    waitFor(menu, 30);
+    assert(menu->cursor == 5);
+    tick(0, Up);
+    waitFor(menu, 30);
+    tick(ButtonA);
+    finish(2);
+    assert(currentStage == 17 && nextMode == 1 && !(gameFlags & SplitScreen));
+    assert(fadeTime == 90 && fadeRate == 550);
+
+    menu = startJapanese(false, true);
+    tick(0, Down);
+    waitFor(menu, 30);
+    tick(ButtonA);
+    assert(menu->music == 28 && menu->phase == 50);
+    activeSaveTask = menu;
+    tick();
+    assert(menu->phase == 50);
+    activeSaveTask = nullptr;
+    waitFor(menu, 72);
+    assert(submenuId == 28 && track == 28 && fadeRate == 1100 && menu->hidden);
+    *submenuResult = 1;
+    music = MusicIdle;
+    waitFor(menu, 30);
+    assert(!menu->hidden && track == 2 && fade == FromBlack);
+    frameTimers[UnpausedFrames] = menu->startTime + menu->timeout;
+    tick();
+    finish((unsigned)-2);
+    assert(fadeTime == 30);
+}
+
 int main()
 {
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
@@ -184,4 +322,5 @@ int main()
     checkStart();
     checkGlyphs();
     checkLayers();
+    checkJapaneseMenu();
 }
