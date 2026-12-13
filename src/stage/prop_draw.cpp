@@ -1,3 +1,4 @@
+#include "effect_surface.h"
 #include "stage_props.h"
 #include "effect_render.h"
 #include "effect_vertices.h"

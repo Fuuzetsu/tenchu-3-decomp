@@ -3214,3 +3214,32 @@ synthetic collision hits and a flat fallback triangle, checks the
 two normal paths, the final movement on contact, the resulting
 split-screen packets and all four smoke palettes. The real task
 scheduler drives the fade and cleanup.
+
+## Skill charge, prayer glyphs and dash
+
+The RFS and AFS names follow the strings in this section. The
+charge gathers ten sparks toward joint 4. It submits even outside
+the view. Both prayer variants launch a sequence of nine symbols
+on frames 31 through 95 in steps of eight. Each slot first switches
+phase and then samples its joint on the following tick. RFS uses
+joint 6 and twice the AFS brightness. AFS uses joint 4. Both use
+the stealth gauge glyph coordinates and the texture change on the
+ninth symbol. The shared UV tables now live in draw/gauge_uv.cpp.
+
+The two parent tasks have the same allocation size. AFS follows two
+joints and monitors the action, but the RFS callback is empty. Its
+owner must release it. The five-byte empty body also serves other
+callbacks at 0x13c50. Only one definition counts toward progress.
+The other names for this address describe the use at each call.
+
+The dash uses joint 11 as the reference for ten fading strips.
+It launches a dust task on initialization and every active tick,
+including the last. Each task saves the two foot positions before
+its delay, then emits two particles per foot. Stage 1 uses additive
+grey dust. The other stages use a darker alpha-blended texture.
+
+The host test checks the four host packet IDs, both glyph schedules
+and all UV selections in split screen. It runs the entire charge and
+dash, checks the wind and blend changes and explicitly releases the
+empty RFS parent. The separate selector test observes the replay
+requests at the entry to these constructors.

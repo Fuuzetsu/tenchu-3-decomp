@@ -2,6 +2,7 @@
 00011000 000134a0 reviewed 2D drawing
 000134f0 000139a0 library D3D state, texture, primitive and shader forwarding inlines
 000139c0 000139c0 reviewed Effect drawing and screen capture
+00013c50 00013c50 reviewed Skill charge, prayer glyphs and dash
 00013c60 00015e60 reviewed Effect drawing and screen capture
 00016000 00016000 library D3D back-buffer forwarding inline
 00016020 00016120 reviewed Effect drawing and screen capture
@@ -275,6 +276,7 @@
 0019c150 0019c700 reviewed Skill demonstration and reveal
 0019c800 0019cec0 reviewed Orbiting symbols and reveal fragments
 0019d700 0019d780 reviewed Skill demonstration and reveal
+0019dc00 001a0350 reviewed Skill charge, prayer glyphs and dash
 001a7f90 001a8010 reviewed Stage rain and weather regions
 001a80c0 001a80c0 reviewed Stage 0 mesh and height swaps
 001a80d0 001aa7e0 reviewed Stage rain and weather regions

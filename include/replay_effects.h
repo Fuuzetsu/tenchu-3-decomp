@@ -24,7 +24,7 @@ Task *createPuppet(ModelLighting *model, float *health, short mode);
 Task *createHandle(Vec4 *position);
 
 Task *createWrathOfHeaven(ModelLighting *model, short mode, int option);
-Task *createRfsDamage(ModelLighting *model);
+Task *createRfsDash(ModelLighting *model);
 Task *createRfsCharge(ModelLighting *model);
 Task *createRfsPrayer(ModelLighting *model, int *action);
 Task *createAfsPrayer(ModelLighting *model, int *action);

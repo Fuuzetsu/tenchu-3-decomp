@@ -962,3 +962,10 @@ task launched with KWarp and its terrain alignment helpers.
 checks 724,127 code/table bytes, 222,635 data bytes, 23,383,305 BSS bytes
 and 632 bytes of exception code and metadata. Follow the charge, dash
 and paired skill effects in the recorded effect dispatch.
+
+## Skill charge, prayer glyphs and dash
+
+1,969 reviewed game functions and 51 generated entries match. The build
+checks 734,501 code/table bytes, 222,719 data bytes, 23,383,305 BSS bytes
+and 632 bytes of exception code and metadata. Follow the Wrath of Heaven
+task and smoke companion immediately after the skill effects.

@@ -182,7 +182,7 @@ void playRecordedEffect(LongEffect *effect)
     }
     case 41: {
         Actor *actor = effectActor(effect->option);
-        createRfsDamage(&actor->lighting);
+        createRfsDash(&actor->lighting);
         break;
     }
     case 42: {
