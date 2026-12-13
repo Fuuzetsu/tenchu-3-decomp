@@ -1165,3 +1165,10 @@ shared held, thrown, dropped and settled actions in the item tables.
 checks 1,004,752 code/table bytes, 226,082 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Recover the
 remaining category-specific actions and their effect callbacks.
+
+## Item arcs, flash visibility and actor hit attribution
+
+2,448 reviewed functions and 51 generated entries match. The build
+checks 1,014,497 code/table bytes, 226,094 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Continue with
+the remaining item callbacks and actor contact rules.

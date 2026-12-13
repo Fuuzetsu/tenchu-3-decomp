@@ -59,6 +59,16 @@ struct ActorInputHistory {
     union { float headings[16]; unsigned char bytes[64]; };
 };
 
+struct ActorImpact {
+    Vec4 offset;
+    CollisionBody *source;
+    short category, unknown6e6;
+    float angle;
+    unsigned char unknown6ec[8], reaction, unknown6f5;
+    unsigned char unknown6f6[0x16];
+    int count;
+};
+
 struct Actor : CollisionBody {
     ModelLighting lighting;
     unsigned char unknown238[0x20];
@@ -104,7 +114,9 @@ struct Actor : CollisionBody {
     int actorSerial;
     unsigned char unknown3b8[0x484 - 0x3b8];
     Actor *unknown484;
-    Actor *shotSubject, *shotTarget, *lastAttacker;
+    Actor *shotSubject;
+    union { Actor *shotTarget; CollisionBody *impactSource; };
+    Actor *lastAttacker;
     ActorAnimation *animations;
     ActionBlend *actionBlends;
     Actor *partner;
@@ -170,10 +182,15 @@ struct Actor : CollisionBody {
     short areaGrace;
     unsigned char unknown590[0x680 - 0x590];
     ActorInputHistory inputHistory;
-    unsigned char unknown6d0[0x10];
-    union { float viewX; Actor *stealthPartner; };
-    float viewZ, viewDistance;
-    unsigned char unknown6ec[0x730 - 0x6ec];
+    union {
+        ActorImpact impact;
+        struct {
+            unsigned char unknown6d0[0x10];
+            union { float viewX; Actor *stealthPartner; };
+            float viewZ, viewDistance;
+        };
+    };
+    unsigned char unknown710[0x20];
     Loadout bag;
     unsigned char unknown768[6];
     short enemyGroup;
@@ -337,6 +354,10 @@ void setAttachmentVisibility(ModelLighting *model, int visible, int alternate);
 void queueHealthDisplay(int mode, Actor *actor, int extended, unsigned flags);
 int actorSightBlocked(Actor *actor, Actor *target, int mode);
 void setActorBehavior(Actor *actor, int behavior);
+float relativeHitAngle(float x, float z, float heading);
+Actor *attackOwner(CollisionBody *source);
+void recordActorHit(Actor *actor, CollisionBody *source, unsigned flags);
+void applyHitReaction(Actor *actor, CollisionBody *source, unsigned damageFlags);
 
 void assignActorSerial(CollisionBody *actor);
 int inStage9FinalPhase(Actor *actor);

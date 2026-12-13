@@ -1,6 +1,7 @@
 // Shared with the item scheduler fixture. The geometric solver is
 // exercised independently by item_motion.cpp.
 static int motionResult, motions, fuses, smoke, blasts, shakes, gusts, noises;
+static float motionRadius;
 static Vec4 motionStart, motionStep, explosionPoint;
 static CollisionBody *contacts[3];
 
@@ -10,6 +11,7 @@ int moveWorldItem(WorldItem *item, const Vec4 *step, Vec4 *out, Vec4 *normal,
     assert(flags == &item->lowFlags && offset == 10);
     ++motions;
     motionStart = item->position;
+    motionRadius = item->radius;
     motionStep = *step;
     addVector(out, &item->position, step);
     out->w = 1;
@@ -325,6 +327,8 @@ static void checkPinwheelTriggering()
     assert(blasts == 3 && gusts == blasts && shakes == blasts && noises == blasts);
 }
 
+#include "item_bombs.cpp"
+
 static void checkBehavior()
 {
     startItemManager();
@@ -334,6 +338,9 @@ static void checkBehavior()
     checkDropped();
     checkTimedItems();
     checkPinwheelTriggering();
+    checkHitSources();
+    checkFlashTargets();
+    checkBombArcs();
     assert(!actorBodyCount);
     finish();
 }

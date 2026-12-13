@@ -411,9 +411,12 @@
 00204a80 00204a80 reviewed Joint stealth kill choreography
 00204b50 00204b50 reviewed Enemy updates and frame playback
 002051e0 002051e0 reviewed Enemy updates and frame playback
+00205cd0 00205cd0 reviewed Item arcs, flash visibility and actor hit attribution
 002060e0 002060e0 reviewed Enemy updates and frame playback
 002066d0 002066d0 reviewed Stealth attack classification and rewards
 00206f80 00206f80 reviewed Enemy updates and frame playback
+00208d90 00208f30 reviewed Item arcs, flash visibility and actor hit attribution
+0020b730 0020b730 reviewed Item arcs, flash visibility and actor hit attribution
 0020bf50 0020bf50 reviewed Enemy updates and frame playback
 0020bf80 0020bf80 reviewed Actor status and positioning
 0020bfa0 0020c480 reviewed Actor animation blending and shared motion
@@ -734,8 +737,11 @@
 0027d7c0 0027d800 reviewed Item definitions, spawn modes and pinwheel attachments
 002813c0 002816a0 reviewed Held items, airborne actions and timed effects
 002822e0 002822e0 reviewed Held items, airborne actions and timed effects
+00282480 00283520 reviewed Item arcs, flash visibility and actor hit attribution
 00283ad0 00283ad0 reviewed Held items, airborne actions and timed effects
+00283ce0 00283ce0 reviewed Item arcs, flash visibility and actor hit attribution
 002840c0 002842e0 reviewed Held items, airborne actions and timed effects
+00284350 00284350 reviewed Item arcs, flash visibility and actor hit attribution
 002849c0 00284af0 reviewed Held items, airborne actions and timed effects
 00284fa0 00284fa0 reviewed Held items, airborne actions and timed effects
 002868e0 002868e0 reviewed Held items, airborne actions and timed effects

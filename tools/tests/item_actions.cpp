@@ -17,13 +17,8 @@ void fireBlowpipe(void *) { assert(false); }
 void scatterCaltrop(void *) { assert(false); }
 void bounceCaltrop(void *) { assert(false); }
 void landCaltrop(void *) { assert(false); }
-void throwGrenade(void *) { assert(false); }
-void landGrenade(void *) { assert(false); }
 void placeExplosive(void *) { assert(false); }
 void armMine(void *) { assert(false); }
-void throwSmokeBomb(void *) { assert(false); }
-void bounceSmokeBomb(void *) { assert(false); }
-void landSmokeBomb(void *) { assert(false); }
 void throwBait(void *) { assert(false); }
 void bounceBait(void *) { assert(false); }
 void landBait(void *) { assert(false); }
@@ -49,6 +44,4 @@ void launchFireworks(void *) { assert(false); }
 void breakEgg(void *) { assert(false); }
 void placePowderBox(void *) { assert(false); }
 void armPowderBox(void *) { assert(false); }
-void throwFlashBomb(void *) { assert(false); }
-void landFlashBomb(void *) { assert(false); }
 void hitDart(void *) { assert(false); }

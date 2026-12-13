@@ -3907,3 +3907,31 @@ release across models, competing floor probes, contact priority,
 repeat deflection, both timer rates and synchronization of sound,
 gusts, camera shake and recorded noise. The fixture passes address
 and undefined-behavior checks.
+
+## Item arcs, flash visibility and actor hit attribution
+
+Smoke and flash share the release arc and three rebound steps. They
+temporarily use radius 10 for movement even after the smoke contact
+has expanded to radius 100. Grenades take four rebound steps. The
+mode 0 call to grenadeRebound falls through into the drop cases and
+overwrites the result with 1.0. A grenade losing its supporting floor
+can restart the throw without creating another fuse.
+
+The fourth flash landing starts a white fade if the current fade has
+finished. The enemy pass runs either way. It skips waiting, dead,
+inactive and protected actors. Range and vertical separation are
+strict tests. Below 300 units it waives only the facing test. Visible
+targets enter action 68 through the common hit selector. Alert bit 8
+preserves the alert state and behavior timer through that transition.
+
+The camera target slot doubles as the original hit source. Attack
+credit can instead point at an item owner, attachment owner, fire
+pulse or spray emitter, or be empty. The hook takes its direction
+from the owner but saves the hook body itself. An offline player hit
+by another player skips the attacker health display. Online play
+permits the same display for a player attacker.
+
+The fixture checks 72 release paths at 50 and 60 Hz, all seven hit
+priorities and thirteen actor slots around the visibility boundaries.
+Address and undefined-behavior checks pass. The math runtime remains
+external, including the single-argument arctangent.

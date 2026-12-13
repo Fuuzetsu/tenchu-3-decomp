@@ -4,11 +4,11 @@
     (item)->displacement.x = (body)->velocity.x * (item)->speed;           \
     (item)->displacement.z = (body)->velocity.z * (item)->speed
 
-#define START_ITEM_STEP(item, body, actor, next)                           \
+#define START_ITEM_STEP_FROM(item, body, actor, next, origin)              \
     if ((item)->flags & ItemInFlight) {                                    \
         STEP_ITEM_XZ(item, body);                                          \
     } else {                                                               \
-        (actor) = (item)->owner;                                           \
+        (actor) = (origin)->owner;                                         \
         (next).x = (body)->velocity.x * (item)->speed + (body)->position.x; \
         (next).z = (body)->velocity.z * (item)->speed + (body)->position.z; \
         (item)->displacement.x = (next).x - (actor)->lighting.position.x;  \
@@ -17,6 +17,9 @@
         (body)->position.z = (actor)->lighting.position.z;                  \
         (item)->flags |= ItemInFlight;                                     \
     }
+
+#define START_ITEM_STEP(item, body, actor, next) \
+    START_ITEM_STEP_FROM(item, body, actor, next, item)
 
 #define ITEM_GRAVITY(item)                                                 \
     (item)->displacement.y += 0.5f;                                        \
