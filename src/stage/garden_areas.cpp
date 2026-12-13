@@ -1,4 +1,4 @@
-#include "area_lights.h"
+#include "area_update.h"
 #include "camera_control.h"
 #include "continue.h"
 #include "fixed_flames.h"
@@ -20,10 +20,6 @@ DATA_SECTION unsigned stage4AreaMasks[16] = {
 DATA_SECTION int stage5Room = 0;
 DATA_SECTION unsigned stageEventMask = 0;
 extern unsigned stage5AreaMasks[18];
-
-#define DRAW_READY(slot, mode) \
-    if ((loadedAreas[slot] & AreaReady) && areaDrawMeshes[slot]) \
-        submitModelNode(&areaDrawNodes[slot], mode)
 
 void updateStage4Area(Vec4 *focus)
 {
@@ -67,10 +63,6 @@ void updateStage4Area(Vec4 *focus)
         }
     }
 }
-
-#define DRAW_VISIBLE(slot, mode) \
-    if ((loadedAreas[slot] & AreaReady) && (drawMask & (1 << slot)) && areaDrawMeshes[slot]) \
-        submitModelNode(&areaDrawNodes[slot], mode)
 
 void updateStage5Area(Vec4 *focus)
 {
@@ -144,6 +136,3 @@ void updateStage5Area(Vec4 *focus)
     DRAW_VISIBLE(4, 0x7001);
     DRAW_VISIBLE(5, 0x7001);
 }
-
-#undef DRAW_VISIBLE
-#undef DRAW_READY

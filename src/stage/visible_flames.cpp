@@ -63,6 +63,13 @@ void updateStage6Flames()
     SHOW(4, 0x110000, 2);
 }
 
+void updateStage7Flames()
+{
+    SHOW(2, 0x1000, 22);
+    SHOW(3, 0x104100, 7);
+    SHOW(4, 0x50400, 7);
+}
+
 void updateStage8Flames()
 {
     SHOW(0, 0x102, 14);

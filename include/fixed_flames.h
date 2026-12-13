@@ -75,6 +75,7 @@ extern Vec4 stage30Candles2[1];
 void updateStage3Flames();
 void updateStage5Flames();
 void updateStage6Flames();
+void updateStage7Flames();
 void updateStage8Flames();
 void updateStage9Flames();
 void updateStage29Flames();

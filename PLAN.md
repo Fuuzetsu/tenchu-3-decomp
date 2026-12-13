@@ -828,3 +828,10 @@ area and event transitions and follow the remaining draw masks.
 checks 596,258 code/table bytes, 214,145 data bytes, 23,266,691 BSS bytes
 and 632 bytes of exception code and metadata. Trace the height gates,
 transitions and moving scenery on stages 6 and 7.
+
+## Stage 6 and 7 floors, area transitions and triggers
+
+1,727 reviewed game functions and 51 generated entries match. The build
+checks 600,188 code/table bytes, 214,601 data bytes, 23,266,691 BSS bytes
+and 632 bytes of exception code and metadata. Follow the first four
+missions and the relocation of nearby enemies.

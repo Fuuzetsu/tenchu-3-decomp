@@ -2741,3 +2741,29 @@ area 6 request, the five layout 1 event masks, the two removal lists
 including slots 30 and 31, and paused and delayed swaps. These tests
 supply the ready byte. The resource tests drive the loader separately.
 The sky and boss effect calls are intercepted.
+
+## Stage 6 and 7 floors, area transitions and triggers
+
+Stage 6 remaps three area codes within inclusive height bands and
+rejects entrance 40 outside its own band. The four entrance directions
+are 1, 2, 3 and 0. Only a mission flag word exactly equal to 2 blocks
+the direction test. The first two entrances load one mesh, the other
+two load four. The return fade uses 30 frames.
+
+On stage 7 the lighting query can change the player's layer. Its room
+comes from the previous layer while the streaming map is selected
+from the new one in the same frame. Layout zero skips the transition
+test for code 100 and skips the request for code 25. Slots 4 and 5
+draw before 0 through 3. The last lantern batch has 13 placements,
+but the visibility update activates only seven of them.
+
+The height triggers compare the player's Y exactly. One activation
+sets the effect bit and latches it. Moving off the height allows a
+second activation. Codes 75 and 86 share one latch, 76 and 85 another.
+The stage's transition test always returns zero. The tests supply
+the two replacement indices directly to exercise their arrivals.
+
+Tests cover all 43 room selections, the three layer changes, both
+ends of every height band, the six exact height codes, the event
+draw variants, and the six arrivals. Stages 6, 7 and 8 share the
+same position-copy sequence preserving the fourth component.

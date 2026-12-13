@@ -1,4 +1,4 @@
-#include "area_lights.h"
+#include "area_update.h"
 #include "camera_control.h"
 #include "continue.h"
 #include "controller.h"
@@ -50,14 +50,7 @@ signed char checkStage8Transition()
 
 void relocateStage8Player()
 {
-    mission->player->cameraMode = RebaseCamera;
-    mission->player->stagePosition.x = stage8Arrivals[areaChangeIndex].x;
-    mission->player->stagePosition.y = stage8Arrivals[areaChangeIndex].y;
-    mission->player->stagePosition.z = stage8Arrivals[areaChangeIndex].z;
-    mission->player->lighting.rotation.y = wrapAngle(stage8Arrivals[areaChangeIndex].w);
-    copyVector(&mission->player->previousPosition, &mission->player->stagePosition);
-    copyVector(&mission->player->lighting.position, &mission->player->stagePosition);
-    copyVector(&mission->player->position, &mission->player->stagePosition);
+    SET_AREA_ARRIVAL(stage8Arrivals);
     stageEventFlags = 0;
     setPlayerControlLock(0);
 }

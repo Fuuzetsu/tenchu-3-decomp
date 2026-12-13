@@ -44,8 +44,8 @@ struct MapCell {
     AreaMap map;
     signed char area;
 };
-static MapCell cells[6];
-static int mode[8], draws, fades, frames, resets, sky, environment, setups;
+static MapCell cells[8];
+static int order[8], mode[8], draws, fades, frames, resets, sky, environment, setups;
 static int lightGroups, lightUpdates, loads;
 static const AreaLightGroup *groups[16];
 static FadeMode fade;
@@ -59,7 +59,7 @@ int submitModelNode(ModelDrawNode *node, int value)
         ++i;
     assert(i < 8 && mode[i] == -1);
     mode[i] = value;
-    ++draws;
+    order[draws++] = i;
     return 1;
 }
 
@@ -109,13 +109,14 @@ static void setup(short stage, int layout)
     eventRoute[0] = stageSwapCount = eventState = controllerFlags = 0;
     missionFlags = timerFlags = gameFlags = stageEventFlags = 0;
     stageActors.playerLockFlags = controlLocks = 0;
+    stage7AreaFlags = stageEffectFlags = 0;
     areaFadeFrames = areaChangeIndex = 0;
     sky = environment = setups = fades = resets = loads = 0;
     finished = ready = false;
     player = {};
     player.health = 100;
     focus = {10, 0, -10, 1};
-    for (int i = 0; i < 6; ++i) {
+    for (int i = 0; i < 8; ++i) {
         cells[i] = {{20000, 20000, -20000, 20000, 1, 0, 0, 0, {sizeof(AreaMap)}}, 0};
         areaMaps[i] = &cells[i].map;
     }
@@ -678,6 +679,188 @@ static void swapScenes()
     assert(getStageSwapCount() == 1 && !controlLocks);
 }
 
+static void stage6Heights()
+{
+    setup(6, 0);
+    struct Band { int area, top, bottom, inside, outside; };
+    const Band bands[] = {
+        {11, -3318, -3889, 7, 11}, {12, -2700, -3200, 9, 12},
+        {13, -3899, -4500, 4, 13}, {40, -5500, -5600, 40, 0}
+    };
+    for (auto b : bands) {
+        cells[0].area = b.area;
+        for (int y : {b.top + 1, b.top, b.bottom, b.bottom - 1}) {
+            player.position.y = (float)y;
+            tick(updateStage6Area);
+            assert(currentArea == ((y > b.top || y < b.bottom) ? b.outside : b.inside));
+            assert(transition == currentArea && requested == currentArea - 1);
+        }
+    }
+    const int masks[] = {255, 65, 134, 134, 139, 10, 10, 38, 38, 6, 133,
+                         133, 20, 113, 34, 193, 129, 1, 97, 99, 193};
+    for (int i = 0; i < 21; ++i) {
+        cells[2].area = i;
+        tick(updateStage6Area);
+        assert(lightUpdates == 1 && lightGroups == stage6LightSets[i].count);
+        for (int k = 0; k < 8; ++k)
+            assert(mode[k] == ((masks[i] & (1 << k)) ? (k % 4 == 3 ? 0x7001 : 0) : -1));
+        assert(fixedFlameCounts[0] == (i == 17 ? 25 : 0));
+    }
+    cells[2].area = 9;
+    focus = {6000, -3700, -1800, 1};
+    tick(updateStage6Area);
+    assert(activeAreaMask == 0x110600);
+    for (int layout = 0; layout < 3; ++layout) {
+        stageLayout = layout;
+        missionFlags = 1;
+        for (int event : {0, 1}) {
+            stageEventIndex = event;
+            tick(updateStage6Area);
+            bool extra = (layout == 1 && !event) || (layout == 2 && event);
+            assert(!mode[0] && mode[6] == (extra ? 0x7001 : -1) && !lightUpdates);
+        }
+    }
+    const float angles[] = {1.5f, 3, -1.5f, 0};
+    const int x[] = {4615, 1268, 4923, 1083};
+    for (int i = 0; i < 4; ++i) {
+        setup(6, 0);
+        cells[0].area = 40 + i;
+        player.position.y = -5500;
+        player.stagePosition.w = 3;
+        player.rotation.y = angles[i];
+        missionFlags = 2;
+        tick(updateStage6Area);
+        assert(!fades && !controlLocks);
+        // Only the exact value 2 is excluded.
+        missionFlags = 6;
+        tick(updateStage6Area);
+        assert(areaChangeIndex == i && stageEventFlags == (4 << i) && areaFadeFrames == 30);
+        assert(fades == 1 && fade == ToBlack && controlLocks);
+        cells[0].area = 0;
+        for (int n = 0; n < 30; ++n)
+            tick(updateStage6Area);
+        ready = true;
+        for (int k = 0; k < (i < 2 ? 1 : 4); ++k) {
+            tick(updateStage6Area);
+            assert(pendingGeometry == &stage6AreaChanges[i].areas[k] && !draws);
+        }
+        assert(fades == 2 && fade == FromBlack && frames == 30 && !stageEventFlags);
+        assert(player.position.x == x[i] && player.position.w == 3 && !resets && !controlLocks);
+    }
+}
+
+static void stage7Heights()
+{
+    setup(7, 0);
+    const int masks[] = {127, 25, 23, 46, 45, 9, 7, 13, 11, 7, 12, 9,
+                         25, 13, 1, 6, 13, 11, 6, 11, 7, 27};
+    for (int i = 0; i < 22; ++i) {
+        cells[4].area = i;
+        player.areaLayer = 4;
+        tick(updateStage7Area);
+        assert(stage7CurrentArea == i && lightGroups == stage7LightSets[i].count);
+        assert(fixedFlameCounts[4] == ((activeAreaMask & 0x50400) ? 7 : 0));
+        int n = 0;
+        for (int k : {4, 5, 0, 1, 2, 3, 6}) {
+            if (masks[i] & (1 << k)) {
+                assert(order[n++] == k && mode[k] == (k == 6 ? 0x7001 : k >= 4 ? 1 : 0));
+            }
+        }
+        assert(n == draws);
+    }
+    player.areaLayer = 4;
+    cells[4].area = 4;
+    cells[5].area = 7;
+    cells[6].area = 16;
+    cells[7].area = 13;
+    for (int i = 0; i < 4; ++i)
+        cells[i].area = 30 + i;
+    for (int i = 0; i < 3; ++i) {
+        const int y[] = {-1240, -2940, -5500};
+        focus.y = (float)y[i];
+        tick(updateStage7Area);
+        assert(player.areaLayer == i + 5 && currentArea == 31 + i);
+        assert(stage7CurrentArea == cells[4 + i].area);
+    }
+    transition = requested = -1;
+    cells[3].area = 100;
+    tick(updateStage7Area);
+    assert(transition == -1 && requested == 75);
+    cells[3].area = 25;
+    tick(updateStage7Area);
+    assert(transition == 25 && requested == 75);
+    struct Trigger { int area, height, flag; };
+    const Trigger triggers[] = {
+        {70, -650, 0x400}, {74, -1600, 0x4000}, {75, -3750, 0x8000},
+        {86, -3750, 0x8000}, {76, -3750, 0x10000}, {85, -3750, 0x10000}
+    };
+    for (auto t : triggers) {
+        cells[3].area = t.area;
+        player.position.y = (float)t.height;
+        tick(updateStage7Area);
+        assert(stageEffectFlags == (unsigned)t.flag);
+        tick(updateStage7Area);
+        assert(!stageEffectFlags);
+        player.position.y += 0.25f;
+        tick(updateStage7Area);
+        assert(!stageEffectFlags && !(stage7AreaFlags & t.flag));
+        player.position.y -= 0.25f;
+        tick(updateStage7Area);
+        assert(stageEffectFlags == (unsigned)t.flag);
+        cells[3].area = 0;
+        tick(updateStage7Area);
+    }
+    for (int area : {71, 72, 73, 77}) {
+        cells[3].area = area;
+        tick(updateStage7Area);
+        assert(stageEffectFlags & (1u << (area - 60)));
+    }
+}
+
+static void stage7Events()
+{
+    for (int layout = 0; layout < 3; ++layout) {
+        setup(7, layout);
+        missionFlags = 1;
+        for (int event = 0; event < 5; ++event) {
+            stageEventIndex = event;
+            tick(updateStage7Area);
+            if (layout == 1 && (event == 2 || event == 3)) {
+                assert(draws == 2 && !mode[3] && mode[6] == 0x7001);
+                assert(activeAreaMask == 0x1000 && fixedFlameCounts[2] == 22);
+            } else {
+                expectSlots(layout ? 15 : 9);
+                assert(!activeAreaMask && !fixedFlameCounts[2]);
+            }
+        }
+    }
+    setup(7, 1);
+    cells[4].area = 3;
+    missionFlags = 2;
+    stageEventIndex = 1;
+    tick(updateStage7Area);
+    assert(activeAreaMask == 0x800);
+    stageEventIndex = 3;
+    tick(updateStage7Area);
+    assert(activeAreaMask == 0x1000 && draws == 2 && !mode[3] && mode[6] == 0x7001);
+    missionFlags = 0;
+    tick(updateStage7Area);
+    assert(activeAreaMask == 0x1c && mode[6] == 0x7001 && draws == 5);
+    for (int i = 0; i < 2; ++i) {
+        setup(7, 1);
+        player.stagePosition.w = 2;
+        missionFlags = ReplaceStageAreas;
+        areaChangeIndex = i;
+        stageEventFlags = 4;
+        setPlayerControlLock(1);
+        ready = true;
+        tick(updateStage7Area);
+        assert(!draws && loads == 1 && pendingGeometry == stage7AreaChanges[i].areas);
+        assert(!stageEventFlags && !controlLocks && !fades && !resets);
+        assert(player.position.x == (i ? 3011 : 2300) && player.position.w == 2);
+    }
+}
+
 int main()
 {
     mission = &session;
@@ -692,4 +875,7 @@ int main()
     lateRooms();
     lateEntrances();
     swapScenes();
+    stage6Heights();
+    stage7Heights();
+    stage7Events();
 }
