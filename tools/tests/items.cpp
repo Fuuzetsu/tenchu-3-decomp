@@ -5,6 +5,8 @@
 #include "draw_packets.h"
 #include "effect_render.h"
 #include "item_manager.h"
+#include "item_hook.h"
+#include "effect_playback.h"
 #include "item_actions.h"
 #include "enemy.h"
 #include "model.h"
@@ -81,6 +83,7 @@ ApiMatrix *apiIdentity(ApiMatrix *matrix)
     static_cast<Matrix4 &>(*matrix) = identity;
     return matrix;
 }
+void drawTrailStrip(int, unsigned) { assert(false); }
 template <> void drawTextureQuad<InverseSourceAlpha>(int, unsigned) { assert(false); }
 
 static void tick(int alternate = 0)
@@ -322,7 +325,7 @@ void jointPosition(Vec4 *position, ModelLighting *model, int joint)
         *position = pinJoints[joint];
         return;
     }
-    if (joint == 20) {
+    if (joint == 20 || joint == 17) {
         assert(model == &actor.lighting);
         *position = {3, 4, 0, 1};
         return;

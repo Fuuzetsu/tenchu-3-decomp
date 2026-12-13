@@ -26,6 +26,7 @@ UNIT_FLAGS = {
     "stage/gero_ground.cpp": ["/GS"],
     "stage/fuse.cpp": ["/GS"],
     "stage/hit_spark.cpp": ["/GS"],
+    "stage/hook_draw.cpp": ["/GS"],
     "stage/item_sound.cpp": ["/GS"],
     "stage/karyu.cpp": ["/GS"],
     "stage/recorded_effects.cpp": ["/GS"],

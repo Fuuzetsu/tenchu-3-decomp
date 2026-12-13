@@ -738,6 +738,7 @@
 00277d40 00277d70 reviewed Item aiming, surface contacts and terrain sweeps
 00277e30 00277e30 reviewed Effect drawing and screen capture
 00279ac0 00279ac0 reviewed Item definitions, spawn modes and pinwheel attachments
+00279b30 0027b0f0 reviewed Retrieving hook and iron spike
 0027bac0 0027bac0 reviewed Camera setup
 0027bb30 0027bb30 reviewed Screen effects and stage setup
 0027bb40 0027bb40 reviewed Held items, airborne actions and timed effects

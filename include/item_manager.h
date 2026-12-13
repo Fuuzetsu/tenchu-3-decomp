@@ -26,35 +26,44 @@ struct WorldItem : CollisionBody {
         Vec4 velocity, previousPosition;
         struct { WorldItem *parentItem; float targetSpin, spin; short spinTime; };
     };
-    union { float bounceSpeed, fuseHeight, arcFrames, travelDistance, turnStep; };
-    union { float riseDistance, verticalSpeed, arcAngle; };
     union {
         struct {
-            short timer;
-            union { short flashTime, actionTime; };
+            union { float bounceSpeed, fuseHeight, arcFrames, travelDistance, turnStep; };
+            union { float riseDistance, verticalSpeed, arcAngle; };
+            union {
+                struct {
+                    short timer;
+                    union { short flashTime, actionTime; };
+                };
+                float verticalDrift;
+            };
+            union { float heading, travelScale, gravity, fallSpeed; };
+            union {
+                struct {
+                    short traceNext;
+                    union { short ringIndex; unsigned short contents; };
+                };
+                int actionState;
+                CollisionBody *hitBody;
+                Actor *trappedActor;
+                float scatterAngle, initialYaw;
+            };
+            union {
+                struct CompoundBody *compound;
+                short alternateRingIndex, variant;
+                unsigned short quantity;
+            };
+            int settledCount;
+            short part, scatterMode;
+            unsigned char unknown2D8[0xc];
+            short hookState, unknown2E6;
         };
-        float verticalDrift;
-    };
-    union { float heading, travelScale, gravity, fallSpeed; };
-    union {
         struct {
-            short traceNext;
-            union { short ringIndex; unsigned short contents; };
-        };
-        int actionState;
-        CollisionBody *hitBody;
-        Actor *trappedActor;
-        float scatterAngle, initialYaw;
+            Vec4 anchor;
+            float frames, interval, phase, phaseY;
+            float lateral, lift, frequency, terminalPhase;
+        } reel;
     };
-    union {
-        struct CompoundBody *compound;
-        short alternateRingIndex, variant;
-        unsigned short quantity;
-    };
-    int settledCount;
-    short part, scatterMode;
-    unsigned char unknown2D8[0xc];
-    short hookState, unknown2E6;
 };
 
 struct ItemManager : Task {

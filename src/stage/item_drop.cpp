@@ -1,9 +1,9 @@
 #include "item_actions.h"
+#include "item_hook.h"
 #include "item_flight.h"
 #include "replay_effects.h"
 #include "screen.h"
 
-void returnHook(void *data);
 
 void resolveItemMovement(WorldItem *item)
 {

@@ -3830,8 +3830,7 @@ The item suite passes address and undefined-behavior checks.
 The 60 records at 004d4308 index 42 distinct callback arrays. Two
 codes (28 and 31) use the same short pair. Other arrays include
 separate contact actions. Some have identical contents at different
-addresses. These references identify callback destinations, including
-ones whose bodies still await recovery.
+addresses. The references identify 56 distinct callback destinations.
 
 As a cross-check, the supplied Wrath of Heaven ELF has a 58-entry
 table at file offset 003176b0. All 58 leading words and all pairwise
@@ -4133,3 +4132,29 @@ actor with the item so both status values can be tried in bounds.
 It also checks the creation and release order, cancellation, angle
 spacing, camera pitch, alternating traces, one-shot impact light and
 retirement. Normal and sanitized runs pass.
+
+## Retrieving hook and iron spike
+
+All 56 distinct handlers in the item definitions now have matching
+source. Codes 1 and 2 share a launch and return path. Mode 6 uses
+the owner's facing, with a small downward component for code 2 on
+category 3. Other modes trace along the camera direction. The 50 Hz
+path increases speed and then multiplies displacement by 1.2 again.
+
+Only code 2 can retrieve an active, unreserved item within a squared
+distance of 1,728. A failed inventory check stops that search. The
+selected item follows the hook, drops back into mode 5 on cancellation
+or enters the owner's inventory when the hook is consumed.
+
+Retraction aims at joint 17 while retaining the anchor height. The
+largest signed coordinate difference determines the divisor for the
+frame count, with no guard for zero. The ordinary draw walks back
+along the cable on each view. The alternate redraw starts two sine
+waves from zero and submits only to view 0. Both outgoing draws and
+the alternate return draw record the first and last points as long
+effect 34 on the host.
+
+The item fixture checks both codes at both rates, obstacle contact,
+registration, strip lengths, texture coordinates, endpoint recording,
+reservation, cancellation and delivery. It passes normally and with
+address and undefined-behavior sanitizers.

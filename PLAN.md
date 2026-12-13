@@ -1221,3 +1221,11 @@ item table callbacks are spread shots, the hook and the iron spike.
 checks 1,075,155 code/table bytes, 227,000 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Continue with
 the hook, iron spike and their cable rendering and contact helpers.
+
+## Retrieving hook and iron spike
+
+2,558 reviewed functions and 51 generated entries match. The build
+checks 1,081,593 code/table bytes, 227,012 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. All 56 distinct
+item table callbacks have matching source. Continue with KUMIHIMO
+and the independent grappling hook and targeting tasks.

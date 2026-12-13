@@ -19,7 +19,6 @@ int moveWorldItem(WorldItem *item, const Vec4 *step, Vec4 *out, Vec4 *normal,
         *normal = {1, 0, 0, 0};
     return motionResult;
 }
-void returnHook(void *) { assert(false); }
 CollisionBody *contactPlayerOne(CollisionBody *, short *) { return contacts[0]; }
 CollisionBody *contactPlayerTwo(CollisionBody *, short *) { return contacts[1]; }
 CollisionBody *findOtherContact(CollisionBody *, short *) { return contacts[2]; }
@@ -332,6 +331,7 @@ static void checkPinwheelTriggering()
 #include "item_placement.cpp"
 #include "item_devices.cpp"
 #include "item_projectile.cpp"
+#include "item_hook.cpp"
 
 static void checkBehavior()
 {
@@ -360,6 +360,7 @@ static void checkBehavior()
     checkPinwheelFlight();
     checkRevival();
     checkSpreadShots();
+    checkItemHooks();
     assert(!actorBodyCount);
     finish();
 }
