@@ -13,6 +13,8 @@ void createStage30Gate();
 
 int queryStage0Box(Vec4 *position);
 void updateStage0Area(Vec4 *focus);
+void updateStage0Alternate(Vec4 *focus);
+int inTowerView();
 void updateStage16Area(Vec4 *focus);
 
 int queryStage1Box(Vec4 *position);

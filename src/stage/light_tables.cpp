@@ -3,17 +3,17 @@
 
 // There are up to four groups per area. Some unused indices are
 // populated, so the count alone determines which groups participate.
-extern LightPreset stage0Group3[37];
+extern LightPreset stage0SharedLights[41];
 
 DATA_SECTION AreaLightGroup stage0LightGroups[] = {
-    {37, stage0Group3}
+    {37, stage0SharedLights + 4}
 };
 
 DATA_SECTION AreaLightSet stage0LightSets[] = {
     {1, {0, 255, 255, 255}}
 };
 
-DATA_SECTION AreaLightGroup stage16LightGroup = {37, stage0Group3};
+DATA_SECTION AreaLightGroup stage16LightGroup = {37, stage0SharedLights + 4};
 
 extern LightPreset stage1Group2[23];
 extern LightPreset stage1Group1[3];

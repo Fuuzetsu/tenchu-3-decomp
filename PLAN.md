@@ -842,3 +842,10 @@ missions and the relocation of nearby enemies.
 checks 603,528 code/table bytes, 215,289 data bytes, 23,266,691 BSS bytes
 and 632 bytes of exception code and metadata. Trace stage 0 and 3
 area callbacks and the thunder effect used by the storm scene.
+
+## Stage 0 mesh and height swaps
+
+1,741 reviewed game functions and 51 generated entries match. The build
+checks 605,357 code/table bytes, 215,309 data bytes, 23,266,692 BSS bytes
+and 632 bytes of exception code and metadata. Trace stage 3 area
+changes and the scene tasks behind the weather effects.

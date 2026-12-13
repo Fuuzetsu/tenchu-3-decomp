@@ -60,3 +60,4 @@ void relocateStage0Player();
 
 extern unsigned short areaFadeFrames, areaChangeIndex;
 int beginAreaTransition(int frames, unsigned short index, unsigned short flags);
+int beginGatedAreaTransition(int frames, unsigned short index, unsigned short flags);

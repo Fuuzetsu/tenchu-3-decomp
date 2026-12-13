@@ -245,6 +245,7 @@
 0019c150 0019c700 reviewed Skill demonstration and reveal
 0019c800 0019cec0 reviewed Orbiting symbols and reveal fragments
 0019d700 0019d780 reviewed Skill demonstration and reveal
+001a80c0 001a80c0 reviewed Stage 0 mesh and height swaps
 001d4ea0 001d51f0 reviewed Enemy archive and route search
 001d52c0 001d6030 reviewed Enemy placement and patrol commands
 001d6240 001d65c0 reviewed Starting an enemy task
@@ -376,17 +377,21 @@
 002199d0 00219b00 reviewed Area light selection and fixed scenes
 00219ba0 00219ba0 reviewed Area geometry loading and transitions
 00219bf0 0021a010 reviewed Area light selection and fixed scenes
+0021a060 0021a3f0 reviewed Stage 0 mesh and height swaps
 0021a4c0 0021a4c0 reviewed Extra missions and bonus transitions
 0021a590 0021a590 reviewed Mission loaders, fall zones and event gates
 0021a670 0021a670 reviewed Multi-step startup and animated scenery
 0021a940 0021a940 reviewed Stage introductions and relocation
 0021aa50 0021aa50 reviewed Mission alignment boxes and garden areas
 0021ab40 0021add0 reviewed Mission events, scene files and captions
+0021ae80 0021ae80 reviewed Stage 0 mesh and height swaps
 0021b0a0 0021b0a0 reviewed Extra missions and bonus transitions
 0021b160 0021b160 reviewed Multi-step startup and animated scenery
 0021b170 0021b170 reviewed Stage map loading and selection
+0021b1f0 0021b1f0 reviewed Stage 0 mesh and height swaps
 0021b260 0021b380 reviewed Multi-step startup and animated scenery
 0021b3c0 0021b3c0 reviewed Area geometry loading and transitions
+0021b3f0 0021b3f0 reviewed Stage 0 mesh and height swaps
 0021b7c0 0021b7c0 reviewed Lighting geometry
 0021b920 0021b920 reviewed Early mission rooms and pursuing enemies
 0021bc70 0021bc70 reviewed Mission loaders, fall zones and event gates

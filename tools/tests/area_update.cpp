@@ -9,7 +9,9 @@
 #include "fixed_flames.h"
 #include "mission_event.h"
 #include "player_camera.h"
+#include "resource.h"
 #include "results.h"
+#include "stage_maps.h"
 #include "save.h"
 #include "screen.h"
 #include "stage_callbacks.h"
@@ -71,7 +73,13 @@ short actorPauses() { return 0; }
 short gameplaySuspended() { return 0; }
 int carriedCount(int, Loadout *) { assert(false); return 0; }
 int waitForAreaLoads() { return 1; }
-int loadAreaGeometry() { ++loads; return ready; }
+int loadAreaGeometry()
+{
+    ++loads;
+    if (!currentStage && ready)
+        loadedAreas[0] = AreaReady | pendingGeometry->mesh;
+    return ready;
+}
 
 void resetCameraController(CameraController *, const Vec4 *p, float angle, int mode)
 {
@@ -1011,6 +1019,116 @@ static void earlyTransitions()
     }
 }
 
+extern signed char stopStageRain;
+static signed char *heightDone;
+static HeightMap alternate;
+HeightMap *heightMaps[8];
+
+int readResource(const char *path, void *buffer, int offset, int size, signed char *done)
+{
+    assert(!heightDone && !alternateHeightMap && path == heightMapPaths[0] && buffer == &alternate);
+    auto h = stage0HeightChanges[areaChangeIndex].replacements;
+    assert(offset == h->offset && size == h->bytes);
+    heightDone = done;
+    return 1;
+}
+
+static void firstStageLights()
+{
+    setup(0, 0);
+    for (int mesh : {0, 1, 2, 4}) {
+        loadedAreas[0] = AreaReady | mesh;
+        tick(updateStage0Area);
+        assert(activeAreaMask == (1u << mesh) && draws == (mesh == 2 ? 3 : 2));
+        assert(mode[0] == 0 && mode[1] == 0x7001 && lightUpdates == 1);
+        if (mesh <= 1) {
+            assert(areaLights.count == 19 && !lightGroups);
+            auto first = areaLights.entries[0].preset;
+            assert(first->x == (mesh ? 7218 : 1709));
+            for (int i = 0; i < 19; ++i) {
+                auto p = areaLights.entries[i].preset;
+                assert(p == &first[i] && p->enabled);
+                if (mesh && i >= 4)
+                    assert(p == &stage16LightGroup.presets[i - 4]);
+            }
+        } else {
+            assert(lightGroups == 1 && groups[0] == &stage0LightGroups[0]);
+        }
+    }
+    missionFlags = 1;
+    for (int layout = 0; layout < 3; ++layout) {
+        stageLayout = layout;
+        for (int event : {-1, 0, 1}) {
+            stageEventIndex = event;
+            tick(updateStage0Area);
+            assert(!lightUpdates && stageViewMode == (layout && !event));
+            assert(mode[2] == ((layout == 1 && event < 1) || (layout == 2 && !event) ? 0 : -1));
+        }
+    }
+}
+
+static void firstStageExits()
+{
+    const int flags[] = {0x1000, 0x200, 0x400, 0x800, 0x10, 0x20, 0x40, 0x80};
+    const int change[] = {2, 3, 3, 2, 0, 1, 2, 1};
+    const int arrival[] = {7, 4, 5, 6, 1, 0, 2, 3};
+    const float facing[] = {0, 0, 0, 3, 0, 0, -1.5f, 1.5f};
+    Vec4 query = {0, 1, 0, 1};
+    heightMaps[3] = &alternate;
+    for (int k = 0; k < 8; ++k) {
+        setup(0, 0);
+        heightDone = 0;
+        alternateHeightMap = heightMaps[3];
+        gameFlags = k & 1 ? Timing50Hz : 0;
+        cells[0].area = 36 + k;
+        player.rotation.y = facing[k];
+        if (k < 2) {
+            tick(updateStage0Area);
+            assert(!fades);
+            player.stateFlags = 0x20000000;
+        }
+        tick(updateStage0Area);
+        assert(fades == 1 && fade == ToBlack && frames == (k & 1 ? 25 : 30));
+        assert(areaChangeIndex == change[k] && stageEventFlags == flags[k]);
+        cells[0].area = 0;
+        for (int i = frames; i; --i)
+            tick(updateStage0Area);
+        tick(updateStage0Area);
+        assert(loads == 1 && !draws && !heightDone && stage0HeightMap(&query) == &alternate);
+        ready = true;
+        tick(updateStage0Area);
+        assert(!draws && !heightDone && !stage0HeightMap(&query));
+        assert(pendingGeometry == stage0AreaChanges[change[k]].areas);
+        tick(updateStage0Area);
+        assert(heightDone && !*heightDone && !stage0HeightMap(&query));
+        tick(updateStage0Area);
+        assert(!draws && fades == 1 && !stage0HeightMap(&query));
+        *heightDone = 1;
+        tick(updateStage0Area);
+        assert(stage0HeightMap(&query) == &alternate && fades == 2 && fade == FromBlack && !resets);
+        const auto &p = stage0Arrivals[arrival[k]];
+        assert(player.position.x == p.x && player.position.y == p.y && player.position.z == p.z);
+        assert(player.lighting.rotation.y == wrapAngle(p.w) && !stageEventFlags);
+        finished = true;
+        tick(updateStage0Area);
+        assert(!missionFlags && !timerFlags && !controlLocks && draws);
+    }
+    setup(0, 2);
+    updateStageArea = updateStage0Area;
+    stageEventIndex = 4;
+    eventState = 2;
+    tick(updateStageArea);
+    assert(updateStageArea == updateStage0Alternate && !stageSlotIndex && !draws);
+    tick(updateStageArea);
+    assert(stageSlotIndex == 1 && !stopStageRain && pendingGeometry == stage0AlternateAreaChanges->areas);
+    ready = true;
+    tick(updateStageArea);
+    assert(stageSlotIndex == 2 && stopStageRain && stageEventFlags == 0x100);
+    assert(stageViewMode == 1 && !stageView && draws == 1 && !mode[0]);
+    tick(updateStageArea);
+    assert(draws == 1 && !mode[0] && loads == 2);
+}
+
 int main()
 {
     mission = &session;
@@ -1030,4 +1148,6 @@ int main()
     stage7Events();
     earlyRooms();
     earlyTransitions();
+    firstStageLights();
+    firstStageExits();
 }

@@ -43,14 +43,14 @@ DATA_SECTION LightPreset stage0Group1[] = {
     { 3500, -1550, -10650, 100,  1.999f, 1.498f, 1.002f,  1, 0, 0x0000 }
 };
 
-DATA_SECTION LightPreset stage0Group2[] = {
+// Stage 0 reads 19 lights from here. Its tower group begins at
+// the fifth entry and shares the next 15 lights.
+DATA_SECTION LightPreset stage0SharedLights[] = {
     { 7218, -1959, -1099, 150,  1.999f, 1.498f, 1.002f,  1, 0, 0x0000 },
     { 8176, -2779, -1173, 250,  1.999f, 1.498f, 1.002f,  1, 0, 0x0800 },
     { 8279, -1960, -456, 150,  1.999f, 1.498f, 1.002f,  1, 0, 0x0800 },
-    { 8279, -1960, -1059, 150,  1.999f, 1.498f, 1.002f,  1, 0, 0x0800 }
-};
-
-DATA_SECTION LightPreset stage0Group3[] = {
+    { 8279, -1960, -1059, 150,  1.999f, 1.498f, 1.002f,  1, 0, 0x0800 },
+    // Start of the 37-light tower group.
     { 11950, -242, -6375, 150,  1.999f, 1.498f, 1.002f,  1, 0, 0x0000 },
     { 11980, -242, -6677, 150,  1.999f, 1.498f, 1.002f,  1, 0, 0x0000 },
     { 11859, -269, -6848, 150,  1.999f, 1.498f, 1.002f,  1, 0, 0x0000 },

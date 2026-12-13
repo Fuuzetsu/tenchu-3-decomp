@@ -113,7 +113,7 @@ void relocateStage29Player()
     missionFlags = ReplaceStageAreas | AreaFadePending;
 }
 
-int beginStage29Transition(int frames, unsigned short index, unsigned short flags)
+int beginGatedAreaTransition(int frames, unsigned short index, unsigned short flags)
 {
     if (eventEligibility(playerActors[0]) != 1)
         return 0;
@@ -138,12 +138,12 @@ int beginStage29Transition(int frames, unsigned short index, unsigned short flag
 signed char checkStage29Transition()
 {
     switch ((int)currentArea) {
-    case 40: return beginStage29Transition((gameFlags & Timing50Hz) ? 25 : 30, 1, 0x10);
-    case 41: return beginStage29Transition((gameFlags & Timing50Hz) ? 25 : 30, 0, 0x20);
-    case 42: return beginStage29Transition((gameFlags & Timing50Hz) ? 25 : 30, 1, 0x40);
-    case 43: return beginStage29Transition((gameFlags & Timing50Hz) ? 25 : 30, 0, 0x80);
-    case 44: return beginStage29Transition((gameFlags & Timing50Hz) ? 25 : 30, 1, 0x100);
-    case 45: return beginStage29Transition((gameFlags & Timing50Hz) ? 25 : 30, 0, 0x200);
+    case 40: return beginGatedAreaTransition((gameFlags & Timing50Hz) ? 25 : 30, 1, 0x10);
+    case 41: return beginGatedAreaTransition((gameFlags & Timing50Hz) ? 25 : 30, 0, 0x20);
+    case 42: return beginGatedAreaTransition((gameFlags & Timing50Hz) ? 25 : 30, 1, 0x40);
+    case 43: return beginGatedAreaTransition((gameFlags & Timing50Hz) ? 25 : 30, 0, 0x80);
+    case 44: return beginGatedAreaTransition((gameFlags & Timing50Hz) ? 25 : 30, 1, 0x100);
+    case 45: return beginGatedAreaTransition((gameFlags & Timing50Hz) ? 25 : 30, 0, 0x200);
     }
     return 0;
 }

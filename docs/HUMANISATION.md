@@ -2794,3 +2794,23 @@ room 5 override, both random choices, skipped actors, the storm
 transition and both player arrivals. The bamboo tick, flash state,
 random result, sky selection and hardware light load are supplied
 at their interfaces.
+
+## Stage 0 mesh and height swaps
+
+Eight area codes select four mesh changes and eight arrivals. Two
+codes require player state bit 0x20000000. Four check facing. Changing
+the mesh clears the alternate height pointer until slot 3 finishes
+loading. The 50 Hz fade takes 25 frames in both directions. Layout
+2 event 4 installs a separate callback that replaces the first mesh
+and signals the Rains task to stop.
+
+The first two meshes each take 19 fixed lights. The second list
+overlaps the tower group's first 15 entries. One 41-element array
+covers both ranges, allowing both host and Xbox code to use the
+original addresses without crossing an array boundary.
+
+Host tests drive all eight changes through mesh and height delays,
+check the alternate pointer and arrival vectors, and exercise both
+fixed lists and the tower group. They also test the extra draw slot
+on opening cuts and the separate layout 2 replacement. The loader
+and asynchronous read completions are supplied by the harness.
