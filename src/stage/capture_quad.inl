@@ -31,6 +31,7 @@
             v[j].u = ((randomUnit() + (-0.5f)) * 10.0f + point.x) * 2.0f / divisor;
 #endif
             v[j].v = (randomUnit() + (-0.5f)) * 10.0f + point.y;
+#ifndef UNCLAMPED_CAPTURE
             if (v[j].u < 0.0f)
                 v[j].u = 0.0f;
             else if (v[j].u > captureWidth)
@@ -39,6 +40,7 @@
                 v[j].v = 0.0f;
             else if (v[j].v > captureHeight)
                 v[j].v = captureHeight;
+#endif
         }
         point = ApiVector4(0, 0, 0, 1);
         apiTransform4(&point, &point, &world);

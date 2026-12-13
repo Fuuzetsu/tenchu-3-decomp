@@ -1568,3 +1568,8 @@ and 51 generated functions.
 Thirty functions match, covering RBall, both Encha variants and
 Enced, including tracked effects 98 through 101. The totals are
 3,202 reviewed and 51 generated functions.
+
+## Cutscene explosions, shimmer and debris
+
+Thirty functions and the seven rubble file IDs match. The totals are
+3,232 reviewed and 51 generated functions.

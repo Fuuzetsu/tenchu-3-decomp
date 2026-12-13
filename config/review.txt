@@ -316,11 +316,14 @@
 00127b60 00128200 reviewed Fixed spheres and cutscene discharge
 001287e0 00128bb0 reviewed Stage cut commands and particle tasks
 001290b0 0012ba50 reviewed Orb trails and enchantment effects
+0012bb40 0012dac0 reviewed Cutscene explosions, shimmer and debris
 0012e020 0012e0f0 reviewed Cutscene light commands and attachments
 0012e1a0 0012e710 reviewed Stage cut commands and particle tasks
 0012ec40 0012ec40 reviewed Joint bleeding and cut timing
 0012ecd0 0012f910 reviewed Orb trails and enchantment effects
+00130050 00130f20 reviewed Cutscene explosions, shimmer and debris
 00131450 00132140 reviewed Cutscene light commands and attachments
+00132840 00133070 reviewed Cutscene explosions, shimmer and debris
 001335a0 001344b0 reviewed Stage cut commands and particle tasks
 001349e0 00134ab0 reviewed Electrical damage and cutscene arcs
 00134b00 00134dc0 reviewed Fixed spheres and cutscene discharge

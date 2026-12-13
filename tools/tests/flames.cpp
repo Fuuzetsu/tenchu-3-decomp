@@ -436,6 +436,7 @@ void checkFrameEffects();
 void checkAuras();
 void checkCutLights();
 void checkCutCommands();
+void checkCutDebris();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -464,6 +465,7 @@ int main()
     checkAuras();
     checkCutLights();
     checkCutCommands();
+    checkCutDebris();
     checkCutParticles();
     checkRibbons();
 }

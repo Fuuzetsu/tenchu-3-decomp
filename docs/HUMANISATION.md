@@ -5498,3 +5498,30 @@ flags. The tracked path tests effects 98 through 101, a full ID
 pool, position updates and client timeout using local fixtures.
 The original failed-allocation write through a null task remains
 in the tracked constructor and is excluded from runtime tests.
+
+## Cutscene explosions, shimmer and debris
+
+cExpl lives for the script argument plus 90 ticks. With more
+than 90 ticks remaining after decrement, it adds an orange light
+except in stage 7. The four layers use different restart thresholds.
+Haze falls through after decrementing the initial five, so its
+particles are created on both of the first two ticks. Smoke counts
+down from ten before entering its setup state. Only fire and shadows
+check the projected center. Smoke uses a three-component coordinate
+transform. The first ten fire particles use inverse source alpha and
+the last ten are additive. Shadows use a four-tile subtractive pass.
+
+shimm samples the screen 30 units in front of the camera, with
+unclamped capture coordinates. RDust uses the supplied vertical
+extent for spawning. Its two modes differ in launch velocity and
+acceleration. The rubble sequence uses files 441 through 447 from
+stage 9, layout 1. Each model falls until it reaches or crosses
+Y = -1000, without clamping the last step. On exit, phase 100 hides
+the model and leaves its dust active for one tick. Phase 101 releases
+the model.
+
+The tests check light suppression and duration, blend changes,
+particle lifetimes and sizes, negative capture U at the left edge,
+both RDust modes with wind, all seven model IDs, overshoot and
+two-stage cleanup. The shared effect fixture supplies the model
+and graphics interfaces and runs the recovered scheduler.

@@ -5,6 +5,7 @@
 // Only the interfaces used by the conversion paths are declared here.
 // Several default constructors share an address in this build.
 struct ApiVector3 {
+    operator float *();
     ApiVector3();
     ApiVector3(float x, float y, float z);
     ApiVector3 operator+(const ApiVector3 &other) const;

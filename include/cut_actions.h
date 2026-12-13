@@ -1,11 +1,8 @@
 #pragma once
 
 #include "cut_effects.h"
+#include "cut_explosion.h"
 #include "stage.h"
-
-struct CutExplosion : Task {
-    Vec4 position, extent;
-};
 
 struct Portal : Task {
     Vec4 position;
@@ -25,7 +22,6 @@ Task *createHyaBlood(const Vec4 *position);
 Task *createHyaDrops(const Vec4 *position);
 Task *createCutFlash(const Vec4 *position, int duration);
 void createAppearGroup(short cut);
-CutExplosion *createCutExplosion(const Vec4 *position, short delay);
 Task *createShimmer(const Vec4 *direction);
 void scatterFireBursts(const Vec4 *position);
 void startCutSphere();
@@ -38,7 +34,7 @@ Task *changePortalColor(int mode);
 Task *releasePortalEffect();
 Task *createIzuThunder(const Vec4 *position);
 Task *createCutWind(const Vec4 *direction, short cut);
-Task *createRingDust(const Vec4 *position, float radius, int mode);
+Task *createRingDust(const Vec4 *position, float height, int mode);
 
 Task *createCutEnergy(short cut);
 Task *createCutShot();
