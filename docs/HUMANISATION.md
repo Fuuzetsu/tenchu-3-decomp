@@ -4663,3 +4663,24 @@ only whether the flags were nonzero, so playback can lose bit 5.
 The item tests exercise both limits, cross-screen merging, playback
 at frame 199, both potion timings, status expiry, food, placements and
 the two charm event lists. Effect creation is observed at its interface.
+
+## Health bars, damage trails and collected funds
+
+Each screen takes up to five requests, newest first. It fills empty
+slots from the previous frame, skipping expired and refreshed entries.
+Both screens consume the same queue. The second update clears it in
+split screen. Local split screen uses two columns, while a connected
+session uses the five-column layout with no horizontal offset.
+
+The renderer draws a black backing, the last damaged extent, the current
+fill, a frame and the health digits. The first four updates draw the
+loss in black. Its white flash then fades by 12 per update. The previous
+health starts falling by one after 30 updates. Healing immediately resets
+the trail. Redraw retains the delay, flash and lifetime. A hidden overlay
+still selects the visible list, then skips aging and drawing.
+
+The money task initializes from player one's funds. It adds at most
+five per unpaused update and applies decreases immediately, even when
+hidden. Both counters omit leading zeroes. The host test captures sprite
+packets for three digit styles, split-screen and connected placement,
+the damage sequence, expiry, pause, amount changes and HUD shutdown.

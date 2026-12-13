@@ -1345,3 +1345,10 @@ the action 90 handlers, then use the complete callback table in tests.
 checks 1,213,918 code/table bytes, 246,334 data bytes, 23,385,999 BSS
 bytes and 632 bytes of exception code and metadata. Follow pending
 health notices through the per-screen lists, bars and digits.
+
+## Health bars, damage trails and collected funds
+
+2,764 reviewed functions and 51 generated entries match. The build
+checks 1,218,345 code/table bytes, 246,670 data bytes, 23,385,999 BSS
+bytes and 632 bytes of exception code and metadata. Continue with
+aimed items and the remaining action 90 callbacks.

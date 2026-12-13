@@ -428,7 +428,9 @@
 001fff40 001fff40 reviewed Motion banks, pose updates and visibility
 001ffff0 00200050 reviewed BOH collision archive and triangle geometry
 00200080 00200080 reviewed Stealth gauge awards and fragments
+00203150 00203510 reviewed Health bars, damage trails and collected funds
 00203670 00203830 reviewed Consumables, placed items and health notices
+00203920 00204350 reviewed Health bars, damage trails and collected funds
 00204580 00204700 reviewed World item lifetime, enemy attention and visibility
 00204710 00204890 reviewed Enemy placement and patrol commands
 00204a00 00204a00 reviewed Fire breath and moving contacts
