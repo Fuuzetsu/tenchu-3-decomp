@@ -2018,3 +2018,11 @@ The 4,694-byte title controller and 1,954-byte menu renderer
 match. The expanded scheduler tests pass with both sanitizers.
 The survey has 4,097 reviewed functions, 57 generated matches and
 1,862 unclassified entries.
+
+## Localized title and shared menu flow
+
+The 5,986-byte localized loop matches, including its renderer.
+Both versions rebuild exactly with shared menu cases and the
+expanded tests pass under both sanitizers. The survey has 4,098
+reviewed functions, 57 generated matches and 1,861 unclassified
+entries.

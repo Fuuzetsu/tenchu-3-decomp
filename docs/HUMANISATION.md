@@ -7005,3 +7005,21 @@ drawing callbacks and scheduler. It checks the intro and skip, a
 disconnect, both versions of index four, the delay while a save task
 is active, returning from options and the idle exit. Simulated devices,
 music, warnings and submenu callbacks supply the external events.
+
+## Localized title and shared menu flow
+
+The localized controller pulses the Start prompt and fades in the
+menu over eight ticks. The background darkens by 13 per RGB channel
+on each tick. The list skips the locked stage 17 option. The
+localized table places the session entry ahead of the unlock check
+in the switch, and the Japanese controller places it after. The
+shared cases in menu_flow.inl keep both orders and the different
+timeout checks, music states and page restores.
+
+The title test runs both controllers. It checks the pulsing prompt,
+the timer during a save warning, selection with two controllers,
+the additional entry, the idle timeout and the return to the
+tutorial menu. Tutorial choice two enters stage 28 directly. Only
+the ordinary localized exit releases title_E.con in this controller.
+Submenu completion, device status and music acknowledgements are
+still supplied by the fixture.

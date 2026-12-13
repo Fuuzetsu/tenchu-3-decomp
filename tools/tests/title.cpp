@@ -35,7 +35,6 @@ int TextureCache::loadGroup(const char *path, int mode)
     return ++groups;
 }
 
-void runLocalizedTitle(void *) { assert(false); }
 void finishFade(FadeMode mode) { fade = mode; }
 void startFade(int frames, FadeMode mode) { fade = mode; fadeTime = frames; }
 void setFog(float start, float end, int, int, int, int, float scale)
@@ -314,6 +313,90 @@ static void checkJapaneseMenu()
     assert(fadeTime == 30);
 }
 
+static int releases;
+void TextureCache::releaseGroup(const char *path)
+{
+    assert(!std::strcmp(path, "title_E.con"));
+    ++releases;
+}
+
+static TitleTask *startLocalized(bool unlocked)
+{
+    choice = 0;
+    gameMode = TitleScreen;
+    releaseLanguage = English;
+    gameLanguage = French;
+    progress.missions[0][12].rank[0] = unlocked ? 0 : -1;
+    music = MusicPlaying;
+    nextMode = primary = warnings = 0;
+    auto *menu = startTitleMenu(30, &choice);
+    tick();
+    assert(menu->update == runLocalizedTitle);
+    tick();
+    return menu;
+}
+
+static void checkLocalizedMenu()
+{
+    auto *menu = startLocalized(false);
+    assert(menu->phase == 1 && menu->opacity == 125 && menu->sprites[5].rgba == 0x7d808080);
+    for (int i = 0; i < 42; ++i)
+        tick();
+    assert(menu->blink == 1 && !menu->opacity);
+    tick(Start);
+    assert(menu->phase == 2 && menu->display == 1);
+    for (int i = 0; i < 8; ++i)
+        tick();
+    assert(menu->phase == 3 && menu->display == 2 && warnings == 1);
+    assert(menu->sprites[0].rgba == 0x80181818 && menu->sprites[6].rgba == 0x80808080);
+    auto start = menu->startTime;
+    activeSaveTask = menu;
+    tick();
+    assert(menu->phase == 3 && menu->startTime == start + 1);
+    activeSaveTask = nullptr;
+    tick();
+    assert(menu->sprites[7].rgba == 0x40404040);
+    twoControllers = true;
+    tick(0, Down);
+    waitFor(menu, 4);
+    tick(ButtonA);
+    tick();
+    assert(menu->phase == 11 && menu->display == 3 && menu->sprites[13].rgba == 0x80808080);
+    tick(0, Down);
+    assert(menu->sprites[14].rgba == 0x80808080);
+    tick(ButtonA);
+    finish(1);
+    assert(releases == 1 && nextMode == 3 && (gameFlags & SplitScreen));
+
+    menu = startLocalized(true);
+    tick(Start);
+    waitFor(menu, 4);
+    tick(0, Up);
+    waitFor(menu, 4);
+    assert(menu->cursor == 5);
+    tick(ButtonA);
+    finish(5);
+    assert(releases == 2 && nextMode == 2);
+
+    menu = startLocalized(false);
+    frameTimers[UnpausedFrames] = menu->startTime + menu->timeout;
+    tick();
+    finish((unsigned)-2);
+    assert(releases == 3 && fadeTime == 30);
+
+    // Returning from the tutorial reopens it immediately. Starting the
+    // playable tutorial bypasses the ordinary title texture release.
+    titleReturn = 1;
+    menu = startLocalized(false);
+    assert(!titleReturn && menu->phase == 40 && menu->cursor == 3);
+    tick();
+    assert(menu->phase == 42 && submenuId == 26 && track == 26);
+    *submenuResult = 2;
+    music = MusicIdle;
+    finish(4);
+    assert(currentStage == 28 && releases == 3);
+}
+
 int main()
 {
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
@@ -323,4 +406,5 @@ int main()
     checkGlyphs();
     checkLayers();
     checkJapaneseMenu();
+    checkLocalizedMenu();
 }
