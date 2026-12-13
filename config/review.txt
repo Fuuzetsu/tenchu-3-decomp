@@ -964,8 +964,10 @@
 002ee600 002ee9e0 reviewed Breath, water regions and foot splashes
 002f1410 002f1410 reviewed Enemy updates and frame playback
 002f1450 002f1450 reviewed Revival, placement searches and the complete item dispatcher
+002f1490 002f1ef0 reviewed Attachment contact bounds and remote draws
 002f2710 002f2940 reviewed Legacy joints, stage effects and cloth wind
 002f2960 002f2960 reviewed Model frame and viewport passes
+002f29a0 002f29a0 reviewed Attachment contact bounds and remote draws
 002f3840 002f3990 reviewed Frame scripts, footsteps and model channels
 002f3a20 002f5180 reviewed Equipment attachment tasks
 002f5210 002f6b80 reviewed Equipment ribbons and droplets
@@ -974,5 +976,7 @@
 002f8950 002f8950 reviewed Equipment changes and timed particles
 002f8ca0 002f8d40 reviewed Legacy joints, stage effects and cloth wind
 002f8d80 002f9680 reviewed Equipment attachment tasks
+002f9900 002f9940 reviewed Attachment contact bounds and remote draws
 002f99c0 002f99c0 reviewed Lighting geometry
+002f9a30 002f9a70 reviewed Attachment contact bounds and remote draws
 002fad50 002fad50 generated Shared empty destructor

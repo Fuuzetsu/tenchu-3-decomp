@@ -21,7 +21,7 @@
 #endif
     case 1:
         if (current->parentModel) {
-            attachModel(&current->lighting, current->parentModel, (unsigned short)current->mode, 1);
+            attachModel(&current->lighting, current->parentModel, current->mode, 1);
             ++current->phase;
         }
     case 2:

@@ -59,3 +59,9 @@ struct TubaSparks : Task {
 void updateTuba(void *data);
 void drawTuba(void *data);
 void drawTubaLines(TubaSparks *sparks);
+
+void highlightModel(ModelLighting *model);
+void extendSegment(Vec4 *out, const Vec4 *end, const Vec4 *start, float factor);
+void scaledDifference(Vec4 *out, const Vec4 *end, const Vec4 *start, float factor);
+void transformEffectPoint(Vec4 *out, const Vec4 *point, const Vec4 *offset);
+void applyBoundsTransform(Vec4 *point);

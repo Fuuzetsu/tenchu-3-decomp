@@ -43,7 +43,7 @@
 #endif
     case 1:
         if (s.item->parentModel) {
-            attachModel(&s.item->lighting, s.item->parentModel, (unsigned short)s.item->mode, 0);
+            attachModel(&s.item->lighting, s.item->parentModel, s.item->mode, 0);
             ++s.item->phase;
         }
         break;

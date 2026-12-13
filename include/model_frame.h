@@ -83,6 +83,7 @@ void drawStageMesh(ModelDrawNode *node, int mode);
 void drawModelAxes(ModelLighting *model, int mode);
 void setModelHighlight(int level, int red, int green, int blue, int alpha);
 void queueRemoteEffect(ModelLighting *model, int id);
+void drawRemoteEffects();
 void drawStencilShade(void *device, unsigned color);
 void renderLegacyModel(ModelLighting *model, int mode);
 void renderActorModel(ModelLighting *model, int mode);

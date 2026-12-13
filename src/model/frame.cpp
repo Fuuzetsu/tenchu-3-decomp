@@ -13,7 +13,6 @@
 extern "C" int sprintf(char *dest, const char *format, ...);
 extern void *graphicsDevice;
 void flushModelPass();
-void drawRemoteEffects();
 
 DATA_SECTION char debugText[256] = {};
 DATA_SECTION unsigned short modelDrawFlags = 0;

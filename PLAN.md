@@ -1404,3 +1404,9 @@ two bow paths, delayed restoration, health costs and Puppet tasks add
 Fourteen functions match for the spline evaluator, solid and capture
 strips, droplets and eTuba sparks. The total is 2,847 reviewed and
 51 generated functions.
+
+## Attachment contact bounds and remote draws
+
+Eight more functions match for contact bounds, model transforms and
+the remote drawing queue. The totals are 2,855 reviewed and 51 generated
+functions.

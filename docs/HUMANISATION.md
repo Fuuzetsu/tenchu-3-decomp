@@ -4888,3 +4888,24 @@ tail's brightness drives a dynamic light.
 Host tests check the 112 vertices per strip, clamped boundary values,
 colors and capture coordinates, the two-view and online variants,
 droplet expiry and the line groups, light and stop flag.
+
+## Attachment contact bounds and remote draws
+
+A contact segment spans the component-wise bounds of both the current
+and previous endpoint pairs. The reset flag copies the current pair
+over the previous one. A paired child can leave the flag for the
+parent. Attachments use the most recent trail entry, an extended pair
+of joints, or the corners of the actor's body. Mode 8 alternates joint
+pairs according to frame parity. Models 34 and 35 also support selecting
+a single binding by mask. Damage defaults to five when nonpositive.
+
+The remote queue uses joints 4, 5 and 7. Its matrix conversion changes
+the same signs as the legacy mesh drawing path. Entry 95 draws 89 on
+joint 5, while entry 89 uses joint 4. Some models draw a second copy
+with a half turn about Y or about both X and Y. Entries 85 and 105
+instead use the following model ID for their second draw.
+
+Tests drive all eight joint pairs, body fallback, history reset,
+paired binding selection and the two frame parities. They also check
+the queued draws, null entries, special rotations and the 32-entry
+limit through the joint and matrix functions.
