@@ -913,3 +913,10 @@ breath and bubble effects from the enemy startup calls.
 checks 673,196 code/table bytes, 222,320 data bytes, 23,328,296 BSS bytes
 and 632 bytes of exception code and metadata. Follow the two stage
 ripple variants that also consult the water region query.
+
+## Stage ripples and spray
+
+1,867 reviewed game functions and 51 generated entries match. The build
+checks 686,476 code/table bytes, 222,393 data bytes, 23,328,296 BSS bytes
+and 632 bytes of exception code and metadata. Follow the animation
+frame dispatcher that selects ripple, spray and model effects.

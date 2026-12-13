@@ -3026,3 +3026,29 @@ lives 40 ticks, the single ring 60. Their alpha ramps use truncated
 integer division. Tests cover 23 water sites, the three joint
 choices, every visible tick in both views, redraws without motion,
 model submission, health, wind and a full breath interval.
+
+## Stage ripples and spray
+
+The hamon task expands a diamond by four units per tick after
+initializing it at radius 16. Its first 30 draws crossfade two
+texture tiles with a third subtractive layer. On the last ten ticks
+the same additive call runs twice. The hamo2 variant starts at 60
+and expands by five, drawing on the initial tick too. It continues
+to submit after its alpha reaches zero. The shared renderer tests
+all four points, accepts any one and sorts by the depth of the
+last. The kosiH task requests a wide ring from joint 10 every 50
+ticks.
+
+Three sibuki tasks share a four-slot layout. A negative region
+allows spray even where it suppresses ripples. Standing sheets
+alternate their axes and contract as tiles change. The other two
+face the camera. The larger spray sets the caller's w to one.
+Fine spray takes the surface height only on stage 5, where both
+moving variants draw with a red tint. All three retire when the
+first slot expires, even with time remaining in the other slots.
+
+Tests run both ring lifetimes in split screen, check per-layer
+packets and clipping with zero or one visible corner, and follow
+the joint source. They exercise both spread settings, negative
+regions, stage 5 tint and the difference in final draw counts
+between the standing and moving variants.

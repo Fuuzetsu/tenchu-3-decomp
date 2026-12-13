@@ -86,6 +86,7 @@ case "${1:-}" in
         tools/tests/flying.cpp src/stage/{actor_status,fireflies,fly,flying_groups,flying_motion,flying_wings,mosquito}.cpp \
         src/stage/{firefly_group,firefly_motion,firefly_sites}.cpp \
         tools/tests/model_effects.cpp src/stage/{breath,breath_draw,bubbles,foot_splash,foot_splash_draw,water_region}.cpp \
+        tools/tests/stage_ripple.cpp src/stage/{ripple_source,ripple_motion,ripple_draw,spray,spray_motion,spray_draw}.cpp \
         src/stage/{lightning,rain,rain_draw,rain_particles,rain_splash,thunder,weather_region}.cpp src/math/truncate.cpp \
         tools/tests/{area_lights,scenery,stage_effects}.cpp src/stage/{area_lights,area_moon,control,cut_tasks,event_lights,flame_*}.cpp \
         src/stage/{fixed_flames,fixed_scenes,fixed_start,light_tables,moon,start_missions,start_scene,visible_flames}.cpp \

@@ -433,6 +433,7 @@ void checkSkyDraws();
 void checkModelRain();
 void checkFlying();
 void checkModelEffects();
+void checkStageRipples();
 void checkStageEffects();
 
 int main()
@@ -454,4 +455,5 @@ int main()
     checkModelRain();
     checkFlying();
     checkModelEffects();
+    checkStageRipples();
 }
