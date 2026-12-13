@@ -8,7 +8,7 @@ struct InventoryStorage {
             Loadout backup[2];
             Inventory players[2];
         };
-        // During the item-room fly-in, empty cells use stock index -1.
+        // In the item room, empty cells use stock index -1.
         // That word is the end of player two's backup loadout on Xbox.
         struct {
             unsigned char prefix[2 * sizeof(Loadout) - sizeof(Stock)];

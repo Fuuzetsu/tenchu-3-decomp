@@ -5,6 +5,8 @@
 #include "model_frame.h"
 #include "sprite.h"
 
+enum ItemWarning { StackFull = 1, AllowanceUsed, NoFreeSlot, TooExpensive };
+
 struct ItemSelection : Task {
     Vec4 *eyes, *targets;
     ItemWindow *window;

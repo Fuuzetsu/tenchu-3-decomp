@@ -3,7 +3,9 @@
 #include "block_pool.h"
 #include "character.h"
 #include "doors.h"
+#include "draw_queue.h"
 #include "effect_render.h"
+#include "packet_api.h"
 #include "fade.h"
 #include "game_state.h"
 #include "input.h"
@@ -121,6 +123,84 @@ static int sky, candlesCreated, torchesCreated, treeFile;
 static unsigned char *discArchive;
 static SpritePacket *lastPrepared;
 
+DrawQueue drawQueue;
+DrawQueue::DrawQueue() {}
+PacketCursor *packetCursor;
+static SpritePacket scratchSprite;
+SpritePacket *spriteBuffer = &scratchSprite;
+static LegacyModel meshes[32];
+LegacyModel::LegacyModel() {}
+LegacyModel::~LegacyModel() {}
+static int markers, numbers, selectedIcon, bagIcons, lastSound, fundsDrawn, labelCount;
+static int messageTexture, messageV;
+static unsigned markerColor;
+
+void effectProjection(int view, Matrix4 *matrix) { assert(!view); *matrix = identity; }
+ApiMatrix *apiRotateZ(ApiMatrix *out, float angle)
+{
+    assert(angle == menu->angle);
+    return apiIdentity(out);
+}
+void DrawQueue::screenSprite(const TexturedPoint *points)
+{
+    if (!markers) {
+        ++markers;
+        assert(points[0].u == 223.0f / 512 && points[3].v == 191.0f / 512);
+        assert(points[0].z == 0.1108941f);
+        markerColor = points[0].color;
+    } else {
+        ++numbers;
+        assert(points[0].v == 454.0f / 512 && points[3].v == 419.0f / 512);
+        assert(points[0].z == 0.11105686f);
+        assert(points[0].color == 0x80505050 || points[0].color == 0x80808080);
+        assert(points[2].u - points[0].u == 18.0f / 512);
+    }
+}
+int playChannelEffect(unsigned short id, unsigned char channel, unsigned short left, unsigned short right)
+{
+    assert(left == 0x3fff && right == left);
+    assert(channel == (id == 22 ? 1 : id == 39 ? 3 : 2));
+    lastSound = id;
+    return 1;
+}
+PacketCursor *setPacketBlend(PacketCursor *p, unsigned mode) { assert(mode == 68); return p; }
+PacketCursor *packetState(PacketCursor *p, unsigned mode) { assert(!mode); return p; }
+PacketCursor *passPacket(PacketCursor *p, unsigned) { return p; }
+void finishPackets(PacketCursor *) {}
+static int texture;
+PacketCursor *setPacketTexture(PacketCursor *p, int slot) { texture = slot; return p; }
+PacketCursor *submitSprite(PacketCursor *p, const SpritePacket *packet)
+{
+    if (packet != spriteBuffer) {
+        assert(packet == &menu->labels[labelCount++] && texture == packet->texture);
+    } else if (texture == 3) {
+        if (packet->corners[0].x == 0x6f00) {
+            int item = itemMenu[stageLayout][menu->cursor].id;
+            assert(packet->uv[0].v == itemIcons[item].row * 512 + 16);
+            ++selectedIcon;
+        } else if (packet->corners[0].y == 0x84c0) {
+            int item = loadouts[0].slots[bagIcons++].item;
+            assert(packet->uv[0].v == itemIcons[item].row * 512 + 8);
+        } else {
+            assert(packet->uv[1].u - packet->uv[0].u == 18 * 16);
+        }
+    } else if (menu->messageTime) {
+        messageTexture = texture;
+        messageV = packet->uv[0].v;
+    }
+    return p;
+}
+void drawFunds(int x, int y, short width, short height, int amount)
+{
+    assert(stageLayout == Tesshu && width == 10 && height == 18);
+    if (x == 20) {
+        assert(y == 380 && amount == itemLimits[itemMenu[Tesshu][menu->cursor].id].price);
+    } else {
+        assert(x == 300 && y == 82 && amount == menu->funds);
+    }
+    ++fundsDrawn;
+}
+
 void prepareResource(int mode) { assert(!mode); }
 FileReadTask *startFileRead(const char *path, void *dest, int size, unsigned char *done)
 {
@@ -200,6 +280,8 @@ void initLegacyItem(ModelLighting *model, const int *offset, unsigned variant, i
     assert(offset == menu->geometry + itemModelOffsets[packed]);
     if (discArchive)
         assert(!std::memcmp(offset, "KMDv", 4));
+    model->legacy = &meshes[slot];
+    model->legacy->materialCount = 2;
     ++loaded;
 }
 void setModelLights(ModelLighting *model, int a, int b, int c, int d, int ambient)
@@ -250,13 +332,106 @@ TorchTask *createTorches(Vec4 *positions, short *lights, short *count, short cap
     ++torchesCreated;
     return nullptr;
 }
-void updateItemSelection(void *) { assert(false); }
+
 
 static void frame()
 {
     resetEffectQueue();
     draws = trees = submitted = 0;
     runTasks(0);
+}
+
+static void selectFrame(unsigned press = 0, unsigned move = 0)
+{
+    menuButtons[0] = move;
+    pressedButtons[0] = press;
+    markers = numbers = selectedIcon = bagIcons = lastSound = fundsDrawn = labelCount = 0;
+    messageTexture = messageV = 0;
+    frame();
+    menuButtons[0] = pressedButtons[0] = 0;
+    assert(trees == 1 && submitted == 1 && markers == 1 && labelCount == 5);
+    assert(bagIcons == loadouts[0].size);
+    int slot = menu->cursor;
+    int id = itemMenu[stageLayout][slot].id;
+    bool active = inventoryStorage.players[0].stock[id].flags & StockUnlocked;
+    assert(selectedIcon == active && markerColor == (active ? 0xff808080 : 0x80404040));
+    assert(fundsDrawn == (stageLayout == Tesshu ? 1 + active : 0));
+    if (active) {
+        assert(meshes[slot].materials[0].diffuse.x == 0.875f);
+        assert(meshes[slot].materials[1].ambient.y == 0.4375f);
+    }
+    if (menu->messageTime) {
+        auto &warning = itemMessages[menu->message - 1];
+        assert(warning.texture == messageTexture && warning.v * 16 == messageV);
+    }
+}
+
+static void checkSelection(int hero)
+{
+    auto *stock = inventoryStorage.players[0].stock;
+    auto &bag = loadouts[0];
+    auto &screen = *menu;
+    auto &cells = itemMenu[hero];
+    selectFrame();
+    assert(screen.phase == 2 && numbers == loaded + 1);
+    int first = screen.cursor;
+    selectFrame(0, Left);
+    assert(lastSound == 22 && screen.cursor == cells[first].left);
+    assert(meshes[first].materials[0].diffuse.x == .5f);
+    selectFrame(0, Right);
+    assert(screen.cursor == first);
+    int item = cells[first].id;
+    stock[item].flags &= ~StockUnlocked;
+    selectFrame(ButtonA);
+    assert(!selectedIcon && !lastSound && bag.size == 1);
+    inputCodes = EnableItems | Restock;
+    screen.funds = 99999998;
+    selectFrame();
+    assert(!inputCodes && screen.funds == 99999999 && stock[3].count == 99);
+    assert(selectedIcon && stock[item].count == 10);
+    screen.funds = 3210;
+    if (hero == Tesshu) {
+        screen.cursor = 0;
+        assert(cells[0].id == 26 && itemLimits[26].price == 1800);
+        selectFrame(ButtonA);
+        assert(screen.funds == 1410 && screen.remaining == -2 && stock[26].count == 9);
+        selectFrame(ButtonA);
+        assert(screen.message == TooExpensive && screen.messageTime == 239 && lastSound == 20);
+        selectFrame(ButtonB);
+        assert(bag.size == 1 && stock[26].count == 10 && screen.funds == 3210);
+        assert(lastSound == 52 && screen.remaining == -1);
+    } else {
+        for (int i = 0; i < 5; ++i)
+            selectFrame(ButtonA);
+        assert(bag.size == 2 && bag.slots[1].count == 5 && screen.remaining == 10);
+        selectFrame(ButtonA);
+        assert(screen.message == StackFull && screen.messageTime == 239 && lastSound == 20);
+        selectFrame(0, Left);
+        assert(!screen.message && !screen.messageTime);
+        screen.cursor = 13;
+        for (int i = 0; i < 10; ++i)
+            selectFrame(ButtonA);
+        assert(!screen.remaining && bag.slots[2].count == 10);
+        selectFrame(ButtonA);
+        assert(screen.message == AllowanceUsed && stock[3].count == 89);
+        screen.cursor = first;
+        for (int i = 0; i < 5; ++i)
+            selectFrame(ButtonB);
+        assert(bag.size == 2 && bag.slots[1].item == 3 && bag.slots[1].count == 10);
+        assert(screen.remaining == 5 && stock[item].count == 10);
+        inputCodes = ItemMenuOption;
+        for (int i = 0; i < 5; ++i) {
+            screen.cursor = i;
+            selectFrame(ButtonA);
+        }
+        assert(bag.size == 6 && screen.message == NoFreeSlot && screen.remaining == -1);
+        assert(screen.labels[1].corners[0].x == 0xaa70);
+        screen.cursor = 0;
+        for (int i = 0; i < 3; ++i)
+            selectFrame(ButtonA);
+        assert(bag.slots[2].count == 4 && !screen.messageTime);
+        inputCodes = 0;
+    }
 }
 
 static void checkCamera(unsigned char *data, int index)
@@ -326,9 +501,12 @@ static void checkRoom(int character, int stage, int expectedTree, bool fullExit)
         checkCamera(menu->entrance, i);
     }
     assert(menu->update == updateItemSelection && menu->phase == 0 && fades == 1);
+    checkSelection(character);
     menu->funds = 2500;
-    menu->update = leaveItemRoom;
-    menu->phase = fullExit ? 0 : 2;
+    selectFrame(Start);
+    assert(menu->update == leaveItemRoom && menu->phase == 2 && lastSound == 39);
+    if (fullExit)
+        menu->phase = 0;
     if (fullExit) {
         for (int i = 0; i < 89; ++i) {
             frame();
@@ -361,6 +539,8 @@ int main(int argc, char **argv)
                       resourceEntries, ResourceSlots);
     initTasks();
     initView();
+    confirmButton = ButtonA;
+    cancelButton = ButtonB;
     checkWindow();
 #ifdef DISC_ARCHIVE
     assert(argc == 2);

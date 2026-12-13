@@ -7406,3 +7406,22 @@ also retain five older model entries per language. The fixture
 runs both camera paths with the original data and checks all six
 language directories with synthetic tracks, including an empty
 cell test with a nonzero second backup.
+
+## Item selection and spending
+
+The cursor follows four links in each of the 32 cells. The highlighted
+model gets brighter material colours, a light and a turning marker.
+The large icon starts one pixel below the top of the texture cell.
+The row of carried icons uses half a pixel. Empty cells can read the
+same stock index -1 as in the opening camera move.
+
+The six visible slots include the initial item. Rikimaru and Ayame
+start with an allowance of 15. Tesshu starts at -1 and can keep
+spending as the counter falls. The menu debits and refunds the price
+for all three but only checks and saves money for Tesshu. Removing
+the last copy shifts the rest of the row, including a spare slot.
+
+The tests distinguish running out of allowance, slots, stack space
+and money. Each warning uses 240 frames, including the first draw.
+They also check restocking, the alternate carry limit, both icon
+offsets and the Start shortcut into cleanup.

@@ -2158,3 +2158,10 @@ The inventory and both backup loadouts share their original
 648 bytes. Rechecked the existing item, stage and results users.
 The survey has 4,184 reviewed functions, 57 generated matches
 and 1,775 unclassified entries.
+
+## Item selection and spending
+
+The item controller matches across 7,823 bytes of code and tables
+and 144 bytes of data. Native and sanitizer tests pass. The survey
+has 4,185 reviewed functions, 57 generated matches and 1,774
+unclassified entries.
