@@ -310,6 +310,7 @@ static void footprints()
 void checkJointFlames();
 void checkSkillEffects();
 void checkWrath();
+void checkBloodEffects();
 
 void checkFrameEffects()
 {
@@ -327,6 +328,7 @@ void checkFrameEffects()
     checkJointFlames();
     checkSkillEffects();
     checkWrath();
+    checkBloodEffects();
     online = host = 0;
     actor.lighting.joints = nullptr;
 }

@@ -3293,3 +3293,24 @@ does not write the packet flags. The host harness zeroes automatic
 storage and makes no claim about the console's blend or shade settings
 for those four quads. The last short in each layer is written but no
 reader occurs in these functions.
+
+## Ground probes and death marks
+
+The three ground queries write their answer even when the caller is
+more than five units from the sampled height. A hit on the short
+collision trace returns success directly with the face's stored
+normal. The clearance probe instead returns ten on contact and
+otherwise returns the terrain height.
+
+Death scatters five diamonds, aligns their corners to the surface,
+expands them over thirty ticks and fades over the last hundred ticks
+of a 2,600-tick lifetime. Layout two in stage zero can keep the input
+height. An empty height test in this branch reproduces VC7.1 register
+selection. Each draw clips four vertices and sorts on the last one's
+transformed depth. Three marks use ordinary blending and two use
+subtraction. Regional modes three and four both suppress this task.
+An online host records effect one before the split-screen gate.
+
+The host test drives a complete lifetime, inactive position, stage
+two and nine exclusions, two-view redraw and early teardown. It uses
+a fixed height and face to check the collision and fallback paths.

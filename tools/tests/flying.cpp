@@ -13,6 +13,7 @@ Actor *playerActors[2] = {&actor};
 static unsigned char active;
 
 unsigned char positionIsActive(const Vec4 *) { return active; }
+void setTestPositionActive(bool value) { active = value; }
 template <> void drawSolidList<PointList, InverseSourceAlpha>(int, unsigned) { assert(false); }
 
 static void tick(unsigned first, unsigned second, int alternate = 0)
