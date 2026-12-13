@@ -1669,3 +1669,8 @@ are 3,561 reviewed and 51 generated functions.
 Eleven functions close the gap between DAura and Vanish. The
 896 functions from 0x11f740 through the last rain spray renderer
 now match. The totals are 3,572 reviewed and 51 generated functions.
+
+## Snowfall shelters, ground mist and stage haze
+
+Twenty functions and the ten snow regions match. The totals
+are 3,592 reviewed and 51 generated functions.

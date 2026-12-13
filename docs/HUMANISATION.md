@@ -5907,3 +5907,24 @@ On the last visible tick the lines outlive their point sprites.
 Tests cover the three recording events, a playback timeout,
 both camera directions, the transition to pulsing, delayed arcs,
 paused frames and expiration.
+
+## Snowfall shelters, ground mist and stage haze
+
+Snows samples a point 400 units ahead of the camera. A horizontal
+rectangle suspends the 120 flakes and 70 ground points while the
+20 mist sprites keep moving. Independently, ten boxes control
+visibility at draw time. The first matching box wins and returns
+one of five nonzero region codes. The lower bounds are inclusive.
+The upper bounds are exclusive.
+
+Wind moves the mist and ground points eight times as far as the
+flakes. Both ground layers add the terrain query's return value
+to the height written through its pointer. The point list uses
+the camera transform alone. High brightness wraps at eight bits
+in the point color, including the flash at seven and eight ticks.
+
+Haze follows a point 200 units ahead. Its 32 particles fade
+outside a radius of 240. It honors both the stage 9 ground-mark
+exception and mission bit 2. Tests cover region overlap, the
+rectangle, wind, packed point counts, the flash, the two draw
+gates, drift beyond the radius and stage end.

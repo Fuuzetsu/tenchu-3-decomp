@@ -190,6 +190,7 @@ case "${1:-}" in
         tools/tests/ectoplasm.cpp src/stage/{ectoplasm,ectoplasm_draw}.cpp \
         tools/tests/vanish.cpp src/stage/{death_aura,vanish,vanish_draw,spout}.cpp \
         tools/tests/hadou.cpp src/stage/{hadou,hadou_arcs,hadou_draw}.cpp \
+        tools/tests/snowfall.cpp src/stage/{snowfall,snowfall_draw,haze}.cpp \
         src/stage/{siki_trail,siki_draw}.cpp \
         src/stage/{mc_gun,mc_particles,mc_draw}.cpp \
         src/stage/{cut_orb,cut_orb_draw}.cpp \

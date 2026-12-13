@@ -421,6 +421,7 @@
 001a7f90 001a8010 reviewed Stage rain and weather regions
 001a80c0 001a80c0 reviewed Stage 0 mesh and height swaps
 001a80d0 001aa7e0 reviewed Stage rain and weather regions
+001aaee0 001acdc0 reviewed Snowfall shelters, ground mist and stage haze
 001bc1a0 001bc580 reviewed Gero spray, trails and ground marks
 001bc670 001bc670 reviewed Fire breath and moving contacts
 001bd530 001bda10 reviewed Fire breath and moving contacts

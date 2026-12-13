@@ -457,6 +457,7 @@ void checkArmEffects();
 void checkEctoplasm();
 void checkVanish();
 void checkHadou();
+void checkSnowfall();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -502,6 +503,7 @@ int main()
     checkEctoplasm();
     checkVanish();
     checkHadou();
+    checkSnowfall();
     checkCutParticles();
     checkRibbons();
 }
