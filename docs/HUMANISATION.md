@@ -5331,3 +5331,16 @@ The scene test runs the role callbacks and delays the victim's
 completion to check that the manager waits for every request.
 Only the lead opens a shot. Shot 41 selects the effect named
 EffectEnemyJointStealthKaguraWolf1 in the executable.
+
+## Kagura and wolf scene effects
+
+Shot 41 starts a task with 56 mist sprites. The initial lives are
+staggered over 90 frames. A sprite reaching zero stays in the mesh
+for one frame before the task places it again. The glow fixes its
+center below victim joint 8 on frame 181. Two crossed layers rotate
+at different speeds as the center pulses. The independent ground
+mark stops on frame 460 at 50 Hz and frame 552 at 60 Hz.
+
+The scheduler test checks the sprite batch, pulse limits, rotating
+layers, mark cutoff and removal when the scene ends. It intercepts
+the directional effect and checks the 120-frame rise in strength.

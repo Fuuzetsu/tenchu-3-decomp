@@ -1516,3 +1516,8 @@ temporary actors and player damage. The totals are 3,047 reviewed and
 
 Three actions match for the lead, helper and victim. The totals are
 3,050 reviewed and 51 generated functions.
+
+## Kagura and wolf scene effects
+
+Five functions match for shot 41 including the mist, glow and
+ground mark. The totals are 3,055 reviewed and 51 generated functions.

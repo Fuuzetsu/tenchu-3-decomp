@@ -159,6 +159,7 @@ case "${1:-}" in
         tools/tests/joint_flames.cpp src/stage/{burning,joint_flames,joint_flame_draw,recorded_ids}.cpp \
         tools/tests/wire.cpp src/stage/{wire_effect,wire_draw}.cpp \
         tools/tests/arrow_fire.cpp src/stage/{arrow_fire,arrow_fire_particles}.cpp \
+        tools/tests/kagura_wolf.cpp src/stage/{kagura_draw,kagura_mist,kagura_wolf}.cpp \
         tools/tests/puppet.cpp src/stage/{puppet,puppet_draw,puppet_manager}.cpp \
         tools/tests/ribbons.cpp src/math/spline.cpp src/stage/{attachment_ribbon,ribbon_draw,attachment_blood,attachment_sparks}.cpp \
         tools/tests/skill_effects.cpp src/stage/{prop_draw,skill_cast,skill_draw,skill_dust,skill_glyphs,skill_motion}.cpp \

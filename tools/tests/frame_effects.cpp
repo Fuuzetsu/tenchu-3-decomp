@@ -321,6 +321,7 @@ static void footprints()
 void checkJointFlames();
 void checkWireEffects();
 void checkArrowFire();
+void checkKaguraWolf();
 void checkPuppets();
 void checkSkillEffects();
 void checkWrath();
@@ -345,6 +346,7 @@ void checkFrameEffects()
     checkJointFlames();
     checkWireEffects();
     checkArrowFire();
+    checkKaguraWolf();
     checkPuppets();
     checkSkillEffects();
     checkWrath();
