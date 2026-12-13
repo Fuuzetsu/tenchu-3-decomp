@@ -131,8 +131,75 @@ static unsigned healSequence(int player)
     return result;
 }
 
+static void testAssignments()
+{
+    playerPort[0] = playerPort[1] = UnassignedPort;
+    assert(!hasTwoControllers() && !bothControllersPresent());
+    controllerPorts[1].handle = &controllerPorts[1];
+    controllerPorts[1].analog[0] = 1;
+    controllerPorts[3].analog[0] = 255;
+    selectPrimaryController();
+    assert(playerPort[0] == 1 && !hasTwoControllers());
+    controllerPorts[3].handle = &controllerPorts[3];
+    selectPrimaryController();
+    assert(playerPort[0] == 3 && hasTwoControllers() && !bothControllersPresent());
+    playerPort[1] = 1;
+    assert(bothControllersPresent());
+    controllerPorts[1] = {};
+    assert(!bothControllersPresent());
+    controllerPorts[3] = {};
+    selectPrimaryController();
+    assert(playerPort[0] == 3);
+}
+
+static void testSharedInput()
+{
+    initInput();
+    auto &a = controllerPorts[0];
+    auto &b = controllerPorts[2];
+    a.handle = &a;
+    b.handle = &b;
+    a.buttons = Left;
+    b.analog[0] = 1;
+    a.leftX = b.leftX = 7864;
+    updateSharedInput();
+    assert(sharedButtons == (Left | ButtonA) && sharedPressed == sharedButtons);
+    assert(sharedMenuButtons == sharedButtons && sharedRepeatButtons == sharedButtons);
+    assert(sharedStickSpeed == 0 && sharedPadData[6] == 127);
+    for (int i = 1; i <= 26; ++i) {
+        updateSharedInput();
+        assert(!sharedPressed && !sharedReleased);
+        assert(sharedRecentButtons == (i < 6 ? sharedButtons : 0));
+        assert(sharedRepeatButtons == (i == 16 ? sharedButtons : 0));
+        assert(sharedMenuButtons == (i == 26 ? sharedButtons : 0));
+    }
+
+    a.buttons = b.analog[0] = 0;
+    a.leftX = b.leftX = 20000;
+    b.rightY = -32768;
+    updateSharedInput();
+    assert(sharedReleased == (Left | ButtonA) && !sharedButtons);
+    assert(sharedStickButtons == Left && sharedStickSpeed == 2 && sharedRightStickMoved);
+    assert(sharedStickPressed == Left && sharedPadData[5] == 255);
+    b.leftX = -20000;
+    updateSharedInput();
+    assert(!sharedStickSpeed && !sharedStickButtons && sharedRecentStickButtons == Left);
+    b.handle = nullptr;
+    updateSharedInput();
+    assert(!sharedStickButtons && sharedStickSpeed == 2 && !sharedRightStickMoved);
+    a.leftX = 22000;
+    updateSharedInput();
+    assert(sharedStickButtons == Right && sharedStickSpeed == 2);
+    a = {};
+    b = {};
+    updateSharedInput();
+    assert(!sharedMenuButtons && !sharedButtons && !sharedStickButtons);
+}
+
 int main()
 {
+    testAssignments();
+    testSharedInput();
     setGameMode(InMission);
     assert(changeGameMode(ItemScreen) == InMission);
     assert(swapGameMode() == InMission);

@@ -80,37 +80,40 @@ int setPadMotors(int player, int slot, const unsigned char *power)
 // The downstream input decoder expects an active-low packet, with the
 // right stick first and both Y axes increasing downwards.
 #define PAD controllerPorts[playerPort[player]]
-#define PRESSURE_BIT(i) ((PAD.analog[i] > 0) << (i))
-
 int readPad(int player, int slot, unsigned char *data)
 {
-    unsigned short axis;
+    unsigned short stickAxis;
     if (playerPort[player] < 0)
         return 32;
-    data[0] = 0;
-    data[1] = 0x70;
-    data[2] = (PRESSURE_BIT(0) | PRESSURE_BIT(1) | PRESSURE_BIT(2) | PRESSURE_BIT(3) |
-               PRESSURE_BIT(4) | PRESSURE_BIT(5) | PRESSURE_BIT(6) | PRESSURE_BIT(7)) ^ 0xff;
-    data[3] = PAD.buttons ^ 0xff;
-    axis = PAD.rightX + 32768;
-    data[4] = axis * 255 / 65535;
-    axis = -(PAD.rightY - 32767);
-    data[5] = axis * 255 / 65535;
-    axis = PAD.leftX + 32768;
-    data[6] = axis * 255 / 65535;
-    axis = -(PAD.leftY - 32767);
-    data[7] = axis * 255 / 65535;
-    data[8] = 0;
-    data[9] = 0;
-    data[10] = 0;
-    data[11] = 0;
-    data[12] = 0;
-    data[13] = 0;
-    data[14] = 0;
-    data[15] = 0;
-    data[16] = 0;
-    data[17] = 0;
-    data[18] = 0;
-    data[19] = 0;
+#define PACKET data
+#include "pack_controller.inl"
     return 32;
+}
+
+int hasTwoControllers()
+{
+    unsigned count = 0;
+    for (unsigned i = 0; i < 4; ++i) {
+        if (controllerPorts[i].handle)
+            ++count;
+    }
+    if (count >= 2)
+        return 1;
+    return 0;
+}
+
+int bothControllersPresent()
+{
+    if (playerPort[0] >= 0 && playerPort[1] >= 0 &&
+        controllerPorts[playerPort[0]].handle && controllerPorts[playerPort[1]].handle)
+        return 1;
+    return 0;
+}
+
+void selectPrimaryController()
+{
+    for (unsigned i = 0; i < 4; ++i) {
+        if (controllerPorts[i].handle && controllerPorts[i].analog[0] > 0)
+            playerPort[0] = i;
+    }
 }

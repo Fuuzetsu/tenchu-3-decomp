@@ -1815,3 +1815,9 @@ Ten more entries add 3,245 instruction bytes and a 16-byte switch
 table, including the special pass previously referenced by the draw
 queue. Excluding the five XMV methods leaves a provisional 5,959
 game functions. The survey has 3,929 reviewed and 2,030 unclassified.
+
+## Shared menu input and controller selection
+
+Four more functions contribute 2,964 instruction bytes and 108 bytes
+of state. There are 3,933 reviewed and 2,026 unclassified entries.
+The combined packet and per-player adapter now share the packing code.

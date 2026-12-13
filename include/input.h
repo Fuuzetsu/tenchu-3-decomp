@@ -59,6 +59,22 @@ extern unsigned short sharedRepeatTimer;
 extern unsigned repeatButtons[2];
 extern short keyTimer[16][2];
 
+extern float sharedStickHeading;
+extern unsigned sharedStickPressed;
+extern StickAxes sharedSticks;
+extern unsigned sharedRecentButtons;
+extern short sharedStickSpeed;
+extern short sharedRightStickMoved;
+extern unsigned sharedMenuButtons;
+extern unsigned sharedReleased;
+extern unsigned sharedRecentStickButtons;
+extern unsigned sharedStickButtons;
+extern unsigned sharedPreviousStickButtons;
+extern unsigned sharedRepeatButtons;
+extern short sharedKeyTimer[16];
+extern unsigned char sharedPadData[32];
+void updateSharedInput();
+
 int initInput();
 void resetInput(int player);
 int pollInput(int player);

@@ -6422,3 +6422,23 @@ levels and restoration of render state. The disc check exercises
 37 direct and five streamed opens with the real headers. The decoder,
 device and operating system calls are simulated. Five forwarding
 methods enter the XMV section and are excluded.
+
+## Shared menu input and controller selection
+
+The title and menu code can count two connected pads or require
+both assigned ports. Selection scans all four connected ports and
+keeps the last one with pressure on A. An empty scan leaves the
+previous selection intact.
+
+The shared packet includes unassigned ports. The game ORs buttons,
+adds axes outside the inclusive dead zone of ±7864 and narrows the
+totals to signed shorts without saturation. This path and the
+per-player adapter use the same active-low packet layout. Six samples
+of button and stick edges feed separate histories. Button repeat uses
+a shared countdown, while the menu mask uses sixteen timers with a
+longer initial delay.
+
+The input fixture checks two simultaneous presses, disconnection,
+history expiration, repeats and cancellation or overflow of summed
+axes. An X value of 20000 reaches speed two before the quantized
+stick generates Right. At 22000 both tests pass.

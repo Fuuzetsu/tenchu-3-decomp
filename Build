@@ -11,7 +11,7 @@ case "${1:-}" in
     host=(g++ -O2 -std=c++17 -fno-builtin -ffunction-sections -Wl,--gc-sections -Iinclude
           -D__stdcall= '-D__declspec(x)=')
     "${host[@]}" tools/tests/input.cpp \
-        src/system/{controller,game_state,input,input_state,input_codes,poll_input}.cpp \
+        src/system/{controller,game_state,input,input_state,input_codes,poll_input,shared_input}.cpp \
         src/stage/{player,skills,skill_menu,actor_status,surfaces}.cpp src/results/score.cpp -o .build/test-input
     .build/test-input
     "${host[@]}" tools/tests/text.cpp src/math/projection.cpp \
