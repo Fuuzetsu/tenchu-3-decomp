@@ -4,6 +4,7 @@
 #include "cut_explosion.h"
 #include "portal.h"
 #include "stage.h"
+#include "stage26_river.h"
 #include "water_pillar.h"
 
 extern Task *lastLifeEffect;
@@ -37,5 +38,3 @@ Task *createCutSpark(const Vec4 *position);
 Task *createWindCocoon();
 Task *createDischarge();
 void createRubbleGroup();
-
-void createStage26FallWater();

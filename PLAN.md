@@ -1708,3 +1708,9 @@ The totals are 3,700 reviewed and 51 generated functions.
 Thirty-five functions and the three river layers match. The
 totals are 3,735 reviewed and 51 generated functions. The
 remaining 2,491 entries still need classification or recovery.
+
+## River grids, mist and splash sites
+
+Twenty-eight functions match from 0x2e5950 through 0x2ed3e0.
+The totals are 3,763 reviewed and 51 generated functions.
+The disc tests passed at 3c79cdb with the known exceptions.

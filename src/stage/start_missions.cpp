@@ -7,6 +7,7 @@
 #include "player_camera.h"
 #include "stage.h"
 #include "stage17_effects.h"
+#include "stage26_river.h"
 #include "stage30.h"
 #include "stage_control.h"
 
@@ -18,7 +19,6 @@ void createStage2Props();
 void createStage2Boss();
 void createStage8Fence();
 void createStage26Grass();
-void createStage26River();
 void createStage29Lamps();
 
 int startStage2()

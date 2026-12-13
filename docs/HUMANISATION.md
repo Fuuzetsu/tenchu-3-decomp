@@ -6090,3 +6090,34 @@ runs during suspension. Split screen advances twice and sends
 both sets to view zero. Scheduler tests cover this timing,
 alpha saturation, both spray limits, tile selection, joint
 positions, respawn thresholds and the independent lifetimes.
+
+## River grids, mist and splash sites
+
+Stage 26 starts a 22 by 8 river, a four row edge and a single
+strip of six quads. A scene cue creates a separate 18 by 18
+pool for one cut. The builders reserve four vertices per cell
+but share the points between neighbours. Odd rows shift left,
+and the edge and lip offset odd columns in Z. The main grid
+fades at its last row. The texture numbers stored on the cells
+are 328 while the draw commands bind texture 236.
+
+All four surfaces convert the integer UVs and swap red and
+blue as they emit each quad. A cell survives if at least one
+corner passes the view test. The lip scrolls once. The other
+three grids scroll twice at a two to one speed ratio. The
+first command reads a depth before its first transform. The
+next uses the previous pass's final corner. The host fixture
+zeroes automatic storage and makes no assumption about the
+first depth on Xbox.
+
+The eight fixed sites each run separate 20 tick drop and ring
+pools. The draw loop tests the drop lifetime for both. Spray
+at the river lip produces one drifting foam particle per tick
+and one mist particle every seven ticks. Scene playback hides
+these tasks without stopping their timers. The cut pool is
+still visible until the cut changes.
+
+Tests exercise the stage creator and check all eight sites,
+the 361, 207, 45 and 14 grid points, staggered rows, texture
+wrap, fades, layers, clipping, scene suppression, split screen
+and end of stage cleanup.

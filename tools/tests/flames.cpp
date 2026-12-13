@@ -464,6 +464,7 @@ void checkFoliage();
 void checkPortal();
 void checkWaterfall();
 void checkWaterPillar();
+void checkStage26River();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -516,6 +517,7 @@ int main()
     checkPortal();
     checkWaterfall();
     checkWaterPillar();
+    checkStage26River();
     checkCutParticles();
     checkRibbons();
 }

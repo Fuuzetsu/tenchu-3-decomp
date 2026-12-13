@@ -1,5 +1,6 @@
 #include "cut_quad.h"
 #include "screen.h"
+#include "water_billboard.h"
 #include "water_pillar.h"
 
 void createStage26FootSplash(const Vec4 *position)
@@ -86,14 +87,7 @@ void renderStage26FootSplash(Stage26FootSplash *effect, int screen)
         world.rows[3].y = -effect->position.y;
         world.rows[3].z = FLOAT_COMPONENT(effect->position.z);
         float size = (20 - effect->life) * 2.0f + 20;
-        v[0].x = -size;
-        v[0].y = -size;
-        v[1].x = FLOAT_COMPONENT(size);
-        v[1].y = -size;
-        v[2].x = -size;
-        v[2].y = FLOAT_COMPONENT(size);
-        v[3].x = FLOAT_COMPONENT(size);
-        v[3].y = FLOAT_COMPONENT(size);
+        WATER_SQUARE(size);
         v[0].z = v[1].z = v[2].z = v[3].z = 0;
         v[0].color = v[1].color = v[2].color = v[3].color =
             (unsigned((unsigned char)(effect->life * 1.5f)) << 24) | 0x7d5a64;
@@ -105,15 +99,7 @@ void renderStage26FootSplash(Stage26FootSplash *effect, int screen)
         world.rows[3].x = FLOAT_COMPONENT(effect->surface.x);
         world.rows[3].y = -effect->surface.y;
         world.rows[3].z = FLOAT_COMPONENT(effect->surface.z);
-        v[0].x = -size;
-        v[1].x = FLOAT_COMPONENT(size);
-        v[2].x = -size;
-        v[3].x = FLOAT_COMPONENT(size);
-        v[0].y = v[1].y = v[2].y = v[3].y = 0;
-        v[0].z = -size;
-        v[1].z = -size;
-        v[2].z = FLOAT_COMPONENT(size);
-        v[3].z = FLOAT_COMPONENT(size);
+        WATER_SURFACE(size);
         v[0].color = v[1].color = v[2].color = v[3].color =
             (unsigned(effect->ringLife) << 24) | 0x7d5a64;
         SUBMIT_SPLASH();

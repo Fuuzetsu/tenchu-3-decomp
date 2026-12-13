@@ -146,7 +146,8 @@ case "${1:-}" in
         src/math/{copy,distance,vector}.cpp src/draw/{effect_pass,effect_queue,effect_render,effect_view,instance,queue,screen_capture,screen_quad,trail}.cpp \
         -o .build/test-effects
     .build/test-effects
-    "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing tools/tests/flames.cpp \
+    # River grids enqueue their first depth before setting the clip point.
+    "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing -ftrivial-auto-var-init=zero tools/tests/flames.cpp \
         tools/tests/sky.cpp src/stage/{sky,sky_color,sky_grid,sky_points,sky_tables}.cpp src/draw/color.cpp \
         tools/tests/sky_render.cpp src/stage/{landscape,sky_draw,sky_stars}.cpp src/camera/anchors.cpp \
         tools/tests/model_rain.cpp src/stage/{model_rain,model_rain_draw}.cpp src/model/step.cpp \
@@ -197,6 +198,7 @@ case "${1:-}" in
         tools/tests/portal.cpp src/stage/{portal,portal_cues,portal_draw,portal_rings,portal_trails}.cpp \
         tools/tests/waterfall.cpp src/stage/{effect_mask,fall_rings,fall_ring_draw,fall_stream,fall_stream_draw}.cpp \
         tools/tests/water_pillar.cpp src/stage/{waterfall_spray,water_pillar,water_pillar_draw,stage26_spray,stage26_foot_splash,river_flash}.cpp \
+        tools/tests/stage26_river.cpp src/stage/{stage26_river,river_grid,river_draw,river_particles,river_particle_draw}.cpp \
         src/stage/{waterfall,waterfall_draw,waterfall_particles}.cpp \
         src/stage/{siki_trail,siki_draw}.cpp \
         src/stage/{mc_gun,mc_particles,mc_draw}.cpp \
