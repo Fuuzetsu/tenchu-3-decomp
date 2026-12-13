@@ -65,8 +65,14 @@ struct ActorImpact {
     short category, unknown6e6;
     float angle;
     unsigned char unknown6ec[8], reaction, unknown6f5;
-    unsigned char unknown6f6[0x16];
+    unsigned char unknown6f6[6];
+    int knockedDown;
+    float drift;
+    int delay;
+    int unknown708;
     int count;
+    unsigned char unknown710[8];
+    int fallAnimation, downAnimation, getUpAnimation;
 };
 
 struct Actor : CollisionBody {
@@ -76,7 +82,7 @@ struct Actor : CollisionBody {
     Vec4 previousPosition;
     Vec4 movement;
     Vec4 anchorA, anchorB;
-    Vec4 unknown2a8;
+    Vec4 landingPosition;
     Vec4 routeTarget;
     Vec4 homePosition;
     Vec4 localAnchor;
@@ -101,7 +107,9 @@ struct Actor : CollisionBody {
     unsigned char unknown350[0x18];
     float viewHeight;
     ActorAttachment *attachment;
-    unsigned char unknown370[0x10];
+    unsigned char unknown370[8];
+    float dropSpeed;
+    int unknown37c;
     int unknown380;
     short effectTimer, effectDelay, timer388, appearanceTimer, fadeTimer;
     unsigned short viewType;
@@ -173,15 +181,15 @@ struct Actor : CollisionBody {
     short unknown55c;
     unsigned char unknown55e, unknown55f;
     Task *enemyEffects[4];
-    int unknown570;
+    struct Kumihimo *cord;
     float unknown574;
     int collectedFunds;
     int funds;
     unsigned short changeFlags;
     short timer582, timer584;
     short unknown586;
-    int unknown588;
-    short unknown58c;
+    CollisionBody *damageSource;
+    short damageCategory;
     short areaGrace;
     unsigned char unknown590[0x680 - 0x590];
     ActorInputHistory inputHistory;
@@ -193,7 +201,7 @@ struct Actor : CollisionBody {
             float viewZ, viewDistance;
         };
     };
-    unsigned char unknown710[0x20];
+    unsigned char unknown724[0xc];
     Loadout bag;
     unsigned char unknown768[6];
     short enemyGroup;
@@ -327,6 +335,7 @@ enum ActorFlags {
     ActorReady = 1, ActorActive = 2, AnimationBlending = 4, AnimationEnded = 8,
     AnchorsSet = 0x10, AttackActive = 0x1000, ActorInEvent = 0x2000,
     ActorDetached = 0x4000, MovementBlocked = 0x8000, GuardActive = 0x10000, SharedAnimation = 0x8000000,
+    ActorLanded = 0x20000,
     ActorRemoved = 0x80000000
 };
 
@@ -378,3 +387,12 @@ void setAttackMask(ModelLighting *model, unsigned mask);
 void setAttackDamage(ModelLighting *model, Actor *actor, unsigned mask, float damage, unsigned flags);
 void requestModelEffect(ModelLighting *model, int enable);
 void requestAlternateEffect(ModelLighting *model, int enable);
+
+int stepActorDrop(Actor *actor, float speed, float gravity);
+void startActorDrop(Actor *actor);
+void finishActorDrop(Actor *actor);
+int applyActorDamage(Actor *actor, float damage, CollisionBody *source, unsigned flags);
+int damageActor(Actor *actor, float damage, CollisionBody *source);
+int damageActor(Actor *actor, float damage, CollisionBody *source, unsigned flags);
+void playerKnockdown(Actor *actor);
+void enemyKnockdown(Actor *actor);

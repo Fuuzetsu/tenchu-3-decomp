@@ -209,6 +209,8 @@
 000a3540 000a3550 reviewed Skill demonstration and reveal
 000a6030 000a6090 reviewed Actor suspension and stage tasks
 000a60a0 000a6120 reviewed Actor status and positioning
+000a6260 000a6260 reviewed Kumihimo, actor drops and damage credit
+000a68e0 000a6940 reviewed Kumihimo, actor drops and damage credit
 000a6ae0 000a6b70 reviewed Actor status and positioning
 000a6ec0 000a6ec0 reviewed Enemy updates and frame playback
 000acde0 000acde0 reviewed Model lighting queries
@@ -419,6 +421,7 @@
 00205cd0 00205cd0 reviewed Item arcs, flash visibility and actor hit attribution
 002060e0 002060e0 reviewed Enemy updates and frame playback
 002066d0 002066d0 reviewed Stealth attack classification and rewards
+00206850 00206f60 reviewed Kumihimo, actor drops and damage credit
 00206f80 00206f80 reviewed Enemy updates and frame playback
 002070f0 002070f0 reviewed Item placement, collection and contact rules
 00208d90 00208f30 reviewed Item arcs, flash visibility and actor hit attribution
@@ -715,6 +718,7 @@
 00251e50 00251f00 reviewed Controller polling and repeat
 00251f80 00251fd0 reviewed Button sequences and dispatch
 002523d0 002523d0 reviewed Controller polling and repeat
+00262980 00262b50 reviewed Kumihimo, actor drops and damage credit
 00263aa0 00263aa0 reviewed Terrain sampling and camera clearance
 00263c90 00263c90 reviewed Item aiming, surface contacts and terrain sweeps
 00264190 00264190 reviewed Stealth attack classification and rewards
@@ -737,8 +741,10 @@
 00277d10 00277d10 reviewed Matrices and projection
 00277d40 00277d70 reviewed Item aiming, surface contacts and terrain sweeps
 00277e30 00277e30 reviewed Effect drawing and screen capture
+00277ed0 00277ed0 reviewed Kumihimo, actor drops and damage credit
 00279ac0 00279ac0 reviewed Item definitions, spawn modes and pinwheel attachments
 00279b30 0027b0f0 reviewed Retrieving hook and iron spike
+0027b4b0 0027ba20 reviewed Kumihimo, actor drops and damage credit
 0027bac0 0027bac0 reviewed Camera setup
 0027bb30 0027bb30 reviewed Screen effects and stage setup
 0027bb40 0027bb40 reviewed Held items, airborne actions and timed effects

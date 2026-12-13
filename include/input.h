@@ -81,3 +81,4 @@ enum InputCode {
     ExtraMission = 0x20000000, RegionalOption = 0x40000000
 };
 unsigned remapButtons(unsigned buttons, int player);
+extern signed char autoRevive[2];

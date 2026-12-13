@@ -4158,3 +4158,44 @@ The item fixture checks both codes at both rates, obstacle contact,
 registration, strip lengths, texture coordinates, endpoint recording,
 reservation, cancellation and delivery. It passes normally and with
 address and undefined-behavior sanitizers.
+
+## Kumihimo, actor drops and damage credit
+
+The KUMIHIMO task is a cord with 16 points at 20-unit intervals.
+Action 33 uses a fixed anchor computed from joint 24. Its line starts
+at joint 7, follows that joint until release at frame 278, then loses
+one point per update. The victim's cord starts at joint 10 and extends
+vertically. Frame 280 applies 20 base damage. Frame 380 releases the
+vertical line, which holds its length for another 16 updates including
+the last update that destroys it. Both use integer alpha steps and
+submit a single strip to each active view.
+
+The interruption path switches to shared animation 199 and continues
+through the ordinary event block once. The following update plays a
+separate empty event list. The drop helper waits for landing and the
+end of the animation. Landing adjusts model height by the difference
+between the saved landing point and the current stage position.
+Normal recovery sets up the three knockdown animations and selects
+player or enemy recovery. Zero health selects action 24.
+
+Damage for categories 3000 through 5099 only snapshots the old health.
+Other categories scale damage by difficulty and a random factor.
+The source lookup reads the model slot at offset 0x178 before classifying
+the source. The slot is shared by world items and actors, but extends
+beyond several smaller contact records. The fixture exercises a small
+attack body at alert level 8, which skips the read.
+
+The direct contact, the actor receiving credit and the actor eligible
+for healing can differ. The health reward checks the original source
+against the two player pointers. The credited player receives an
+innocent, stealth or regular kill. Only the regular branch clears
+the victim's funds. A player with automatic revival enabled recovers
+maximum health after the score update.
+
+The combat fixture runs the two cord tasks through the scheduler,
+checks both render queues and exercises interrupted, fatal and
+surviving reactions, the two timing rates and all three difficulties.
+It checks the event lists selected at the playback boundary. The
+independent event tests cover playback itself. The fixture also
+checks the two players' counters, health display, cloth reset, gauge
+amounts, blocked hits and healing.

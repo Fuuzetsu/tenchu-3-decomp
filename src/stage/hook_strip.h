@@ -21,3 +21,6 @@
         appendTrailVertex(0, &point, 49, 123, &written, 0);           \
     else                                                              \
         appendTrailVertex(0, &point, 73, 123, &written, 0)
+
+PacketCursor *appendCordVertex(PacketCursor *cursor, const Vec4 *point, int u, int v,
+                               int *written, unsigned alpha, void *unused);

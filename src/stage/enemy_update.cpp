@@ -83,7 +83,7 @@ void updateEnemy(void *task)
     case 2:
         zeroVector(&actor->previousPosition);
         zeroVector(&actor->movement);
-        zeroVector(&actor->unknown2a8);
+        zeroVector(&actor->landingPosition);
         zeroVector(&actor->routeTarget);
         zeroVector(&actor->unknown2e8);
         actor->enemyTarget = 0;
@@ -96,8 +96,8 @@ void updateEnemy(void *task)
         actor->partner = 0;
         actor->interactionItem = 0;
         actor->unknown380 = 0;
-        actor->unknown588 = 0;
-        actor->unknown58c = -1;
+        actor->damageSource = 0;
+        actor->damageCategory = -1;
         actor->timer582 = 0;
         actor->unknown55f = 0;
         actor->timer584 = 0;

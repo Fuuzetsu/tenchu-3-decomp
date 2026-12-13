@@ -1229,3 +1229,11 @@ checks 1,081,593 code/table bytes, 227,012 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. All 56 distinct
 item table callbacks have matching source. Continue with KUMIHIMO
 and the independent grappling hook and targeting tasks.
+
+## Kumihimo, actor drops and damage credit
+
+2,572 reviewed functions and 51 generated entries match. The build
+checks 1,087,632 code/table bytes, 227,253 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. The Xbox disc
+checks passed again after the item callbacks. Continue with grapple
+targeting, travel, attachment and the remaining stage markers.
