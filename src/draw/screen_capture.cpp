@@ -1,4 +1,5 @@
 #include "screen_capture.h"
+#include "movie.h"
 #include "draw_queue.h"
 #include "linkage.h"
 #include "skill_demo.h"
@@ -14,9 +15,6 @@ DATA_SECTION int pendingScale = 0;
 DATA_SECTION float captureWidth = 0;
 DATA_SECTION float captureHeight = 0;
 DATA_SECTION unsigned char historyAlpha = 0;
-
-extern int overlayFrame;
-extern int overlayActive;
 
 #define DROP(resource) releaseGraphicsResource(resource); resource = 0
 

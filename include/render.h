@@ -9,8 +9,8 @@ enum RenderState {
     DestinationBlend = 63, DepthWriteEnable = 64, ShadeMode = 66,
     ColorWriteEnable = 67, StencilPass = 69, StencilFunction = 70, BlendOperation = 74,
     FogEnable = 92, FogStart = 94, FogEnd = 95, LightingEnable = 102,
-    ColorVertexEnable = 105, FogColor = 138,
-    DepthEnable = 143, StencilEnable = 144, CullMode = 147
+    ColorVertexEnable = 105, FogColor = 138, FillMode = 139,
+    DepthEnable = 143, StencilEnable = 144, CullMode = 147, YuvEnable = 160
 };
 
 enum StageState {
@@ -23,11 +23,11 @@ enum {
     CompareLess = 0x201, CompareLessEqual = 0x203, CompareGreaterEqual = 0x206, CompareAlways = 0x207,
     StencilKeep = 0x1e00, StencilIncrement = 0x1e02, StencilDecrement = 0x1e03,
     WriteAllColors = 0x01010101, Index16 = 0x65, CullClockwise = 0x900,
-    Flat = 0x1d00, Gouraud = 0x1d01,
+    FillSolid = 0x1b02, Flat = 0x1d00, Gouraud = 0x1d01,
     BlendOne = 1, SourceAlpha = 0x302, InverseSourceAlpha = 0x303,
     Add = 0x8006, ReverseSubtract = 0x800b,
     Wrap = 1, Clamp = 3, LinearFilter = 2, Modulate = 4, Modulate2x = 5, Modulate4x = 6,
-    DisableStage = 1, AddSmooth = 11, SelectArg2 = 3, UseTexture = 2, UseDiffuse = 0,
+    DisableStage = 1, SelectArg1 = 2, AddSmooth = 11, SelectArg2 = 3, UseTexture = 2, UseDiffuse = 0,
     PointList = 1, LineList = 2, LineStrip = 4, TriangleList = 5, TriangleStrip = 6,
     TriangleFan = 7, QuadList = 8,
     WorldColorFormat = 0x42, WorldNormalFormat = 0x112, WorldTextureFormat = 0x142, ColorFormat = 0x44, TextureFormat = 0x144

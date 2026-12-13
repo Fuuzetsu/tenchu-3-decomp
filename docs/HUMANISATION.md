@@ -6392,3 +6392,33 @@ ID endpoints and conversion between the game and device X axes.
 
 The listener mode and timer frequency getters share an instruction
 sequence. The build checks each member against the same address.
+
+## Movie playback and preview textures
+
+The six story paths use one-based IDs. The map table has 31 slots,
+including 19 empty strings, and the three tutorial rows repeat NAGE
+and differ in capitalization for Camera. These references resolve
+to 42 distinct XMV files on this disc. The path for from.xmv has no
+file here.
+
+The direct path is used for silent, repeating previews. It returns
+inside the audio loop if a stream is present. The story player takes
+three calls to start, allocates two packets from the header's capacity
+and enables every audio stream with the music volume on both channels.
+Completion of a pending read rotates the buffers. An incomplete read
+returns an empty packet. Closing can return early on a wait or file
+error, leaving the buffers and textures allocated.
+
+A tick adds 20 or 16.7 milliseconds. A skipped decode takes the same
+retry path as a decoder with no output. Producing a frame increments
+the counter and flips the target. The first queued frame therefore
+has a previous image to present. Zero blend inputs select the special
+draw pass, which samples a YUY2 texture with pixel coordinates. It
+restores six render states and four texture states. The YUV enable
+index reflects the removed multisample-type slot in this XDK.
+
+Host checks cover retry and completion, both regions, errors, audio
+levels and restoration of render state. The disc check exercises
+37 direct and five streamed opens with the real headers. The decoder,
+device and operating system calls are simulated. Five forwarding
+methods enter the XMV section and are excluded.

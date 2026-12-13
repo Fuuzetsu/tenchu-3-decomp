@@ -192,8 +192,10 @@
 0005f370 0005f370 reviewed Texture cache
 0005f3c0 0005f3c0 reviewed Media containers
 0005f400 0005f400 reviewed Texture cache
+0005f420 0005fdd0 reviewed Movie playback and preview textures
 00060120 00060180 reviewed Listener tracking and sound mixing
 000601b0 000601d0 library VC7.1 math inlines for log10(float) and log10f
+000601f0 00060280 library XMV decoder forwarding inlines
 00060630 00060630 reviewed Detached joints and floor collision
 00061a60 00061a60 reviewed Detached joints and floor collision
 00061ae0 00062490 reviewed Ground probes and death marks

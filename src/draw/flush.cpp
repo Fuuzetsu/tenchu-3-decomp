@@ -1,6 +1,5 @@
 #include "draw_queue.h"
-
-extern "C" void DrawSpecialPass();
+#include "movie.h"
 
 void DrawQueue::flush()
 {

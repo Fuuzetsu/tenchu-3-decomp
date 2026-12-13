@@ -646,6 +646,76 @@ def check_samples(disc, sector, entries):
     )
 
 
+def check_movies(disc):
+    paths = set()
+    for address, count in [(0x45A490, 6), (0x4F5FF8, 31), (0x4FA8F0, 27)]:
+        table = disc.image.read(address, count * 4)
+        for pointer in unpack_from(f"<{count}I", table):
+            name = disc.image.read(pointer, 80).split(b"\0")[0]
+            if name:
+                require(name.startswith(b"D:\\media\\movie\\"), "Unexpected film path")
+                paths.add(name[3:].lower().replace(b"\\", b"/"))
+
+    def movies(root, location):
+        for name, sector, size, folder in entries(read_at(disc.stream, *location)):
+            path = root + name
+            if folder:
+                yield from movies(path + b"/", (sector, size))
+            elif name.endswith(b".xmv"):
+                yield path, sector, size
+
+    headers = bytearray()
+    seen = set()
+    formats = Counter()
+    for path, sector, size in movies(b"", disc.root):
+        require(size >= 4096, f"Truncated movie {path}")
+        seen.add(path)
+        data = read_at(disc.stream, sector, 4096)
+        first, capacity, magic, version, width, height = unpack_from(
+            "<II4sIII", data, 4
+        )
+        streams = unpack_from("<H", data, 32)[0]
+        require(magic == b"xobX" and version == 4, f"Unexpected XMV header {path}")
+        require(0 < first <= capacity <= size, f"Invalid XMV packet size {path}")
+        formats[width, height, streams] += 1
+        headers.extend(data)
+    require(paths == seen | {b"media/movie/ntsc/from.xmv"}, "Movie reference mismatch")
+    require(
+        formats
+        == {(144, 96, 0): 12, (224, 168, 0): 25, (640, 480, 0): 2, (640, 480, 1): 3},
+        "Unexpected preview or movie counts",
+    )
+    harness = Path(".build/test-movie")
+    harness.parent.mkdir(exist_ok=True)
+    subprocess.run(
+        [
+            "g++",
+            "-O2",
+            "-std=c++17",
+            "-fno-builtin",
+            "-ffunction-sections",
+            "-Wl,--gc-sections",
+            "-Iinclude",
+            "-D__stdcall=",
+            "-D__declspec(x)=",
+            "tools/tests/movie.cpp",
+            "src/draw/movie.cpp",
+            "src/draw/movie_open.cpp",
+            "src/draw/movie_draw.cpp",
+            "src/draw/movie_paths.cpp",
+            "src/audio/volume.cpp",
+            "src/audio/level.cpp",
+            "-o",
+            harness,
+        ],
+        check=True,
+    )
+    subprocess.run([harness, "disc"], input=headers, check=True)
+    print(
+        "42 XMV headers verified through 37 direct and 5 streamed opens. Only from.xmv is absent."
+    )
+
+
 def check_audio(image, contents):
     def names(va, count):
         addresses = unpack_from(f"<{count}I", image.read(va, count * 4))
@@ -861,6 +931,7 @@ def main():
     args = parser.parse_args()
     with args.iso.open("rb") as stream:
         disc = Disc(stream)
+        check_movies(disc)
         camera_data(disc)
         game_over(disc)
         check_enemies(disc)

@@ -102,7 +102,12 @@ The probe objects never enter the reconstructed image or the game totals.
 ./dev.sh ./Build test-disc '/path/to/Tenchu - Return From Darkness.iso'
 ```
 
-This uses the game partition directly. It checks the camera files against
+This uses the game partition directly. All 42 XMV movies are checked
+against the game path tables. Their headers are passed through the
+recovered preview and streaming startup paths with a simulated decoder.
+The executable also names from.xmv, which is absent from this disc.
+
+The test checks the camera files against
 the archive index, then runs the recovered shot player at both frame
 rates with deterministic draws, host transforms and scripted collision
 results. It compares the recovered C++ decompressor with an independent

@@ -1808,3 +1808,10 @@ Five entries add 1,872 instruction bytes and 50 bytes of switch
 tables. The room presets, constants and per-player mask also match.
 The current estimate is 5,964 game functions, with 3,919 reviewed
 and 2,045 unclassified.
+
+## Movie playback and preview textures
+
+Ten more entries add 3,245 instruction bytes and a 16-byte switch
+table, including the special pass previously referenced by the draw
+queue. Excluding the five XMV methods leaves a provisional 5,959
+game functions. The survey has 3,929 reviewed and 2,030 unclassified.
