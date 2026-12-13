@@ -17,15 +17,16 @@ struct ActorAnimation {
 struct ActorFrameEvent;
 
 struct ActorAttachment : CollisionBody {
-    short phase, frame;
+    unsigned short phase;
+    short frame;
     unsigned short id;
-    short unknowna6;
+    short trailIndex;
     ModelLighting lighting;
     Actor *owner;
     ModelLighting *parentModel;
-    short unknown248, mode;
+    short trailFrame, mode;
     ActorAttachment *children[2];
-    unsigned char unknown254[0x40];
+    Vec4 endpoints[2], previousEndpoints[2];
 };
 
 struct ActionBlend {

@@ -4784,3 +4784,28 @@ references at indices 25, 48 and 66. Bank 32 has 31 at 27 and 43.
 The last is animation 207 of type 84, selecting index 20 in bank 7.
 The checker compares all six combinations and their frequencies. This
 is a directory check and does not establish reachability during play.
+
+## Equipment attachment tasks
+
+The Weapon task has two allocation sizes. Empty hands (0 and 3) and the
+parents for 14 and 24 stop after the previous endpoint pair. Other
+models have eight pairs of trail samples, effect storage and an area
+cache. The child is in slot 1. Initial creation of an off-hand copy of
+6, 7, 20 or 28 turns X and Y by half a revolution. Reusing an existing
+model instead turns Z. Reuse passes through phases 100 and 101, while
+replacing an empty hand or paired parent starts a new task.
+
+Phase zero also attempts the first bind. Phase one binds again. The
+main model tests the parent's requested frame, while redraw and the
+paired parent test the submitted frame. A successful redraw refreshes
+the current sample without advancing the ring. The visible contact
+effect on update uses the oldest sample after advancing the cursor.
+Hidden models and empty hands take their midpoint from the source
+body. Remote updates skip drawing and attack segment updates but
+still bind to the parent and advance the trail using the current
+projection.
+
+The host fixture runs creation, replacement, shutdown and alternate
+frames through the task pool. It records model, attack and effect
+calls and checks the two reflection paths, frame gates, area culling,
+ring wrap, midpoint selection and local versus remote dispatch.

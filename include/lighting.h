@@ -89,7 +89,7 @@ struct ModelDrawNode {
 };
 
 struct ModelLighting : ModelDrawNode {
-    void *viewData[2][2];
+    union { void *viewData[2][2]; void *viewSlots[4]; };
     void *resource, *base;
     struct JointPose *joints;
     unsigned char *motion, *motionData;
@@ -110,8 +110,10 @@ struct ModelLighting : ModelDrawNode {
     Vec4 origin, lightScale;
     struct ModelChannel *channels[4];
     void *unknownC0;
-    unsigned char unknownC4[0xc];
-    int detailPart;
+    union {
+        struct { unsigned char unknownC4[0xc]; int detailPart; };
+        int channelParts[4];
+    };
     unsigned renderFlags;
     unsigned short modelId;
     unsigned short attachmentMode, parentJoint, textureSet;
@@ -119,6 +121,7 @@ struct ModelLighting : ModelDrawNode {
     Matrix4 transform;
     union {
         unsigned short nearest[4];
+        unsigned nearestPair;
         struct { unsigned short nearby[2], lightIndex, unknown166; };
     };
     unsigned short slowFrames, jointCount;

@@ -102,6 +102,11 @@ case "${1:-}" in
     "${host[@]}" -ftrivial-auto-var-init=zero tools/tests/health.cpp src/math/truncate.cpp \
         src/stage/{health_bars,health_digits,health_hud,health_queue}.cpp -o .build/test-health
     .build/test-health
+    "${host[@]}" tools/tests/attachments.cpp \
+        src/math/{copy,orientation,projection,transform,truncate,vector}.cpp \
+        src/stage/{attachment,attachment_model,attachment_pair}.cpp \
+        src/system/{block_pool,empty_task,task}.cpp -o .build/test-attachments
+    .build/test-attachments
     "${host[@]}" -fno-pie -no-pie tools/tests/effects.cpp \
         src/math/{copy,distance,vector}.cpp src/draw/{effect_pass,effect_queue,effect_render,effect_view,instance,queue,screen_capture,screen_quad,trail}.cpp \
         -o .build/test-effects

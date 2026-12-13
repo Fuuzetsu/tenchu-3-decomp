@@ -1379,3 +1379,10 @@ checks pass. Continue with action 84 and its animation and blend tables.
 All 68 animation and 65 blend lists and the four equipment pointer
 tables match, adding 119,040 bytes. The build checks 366,737 data
 bytes. The count remains 2,798 reviewed and 51 generated functions.
+
+## Equipment attachment tasks
+
+Twelve functions match for model creation, reuse, update, redraw and
+retirement, including remote and empty-hand variants. There are 2,810
+reviewed and 51 generated functions. The trail and attack routines
+called by the task still need recovery.
