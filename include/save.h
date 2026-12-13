@@ -32,12 +32,20 @@ struct SaveData {
     signed char vibration[4], settings[4];
     unsigned short flags;
     signed char setting52;
-    signed char settings53[5];
+    signed char manualCamera[4];
     GameProgress progress;
     unsigned unknown430;
 };
 
-extern SaveData gameSave;
+// On the last frame of the controller menu a port of -2 reads icons
+// from 24 bytes before the save file. Keep this zero-filled prefix in
+// memory only. Disc I/O transfers the SaveData member.
+struct SaveBuffer {
+    unsigned char reserved[24];
+    SaveData data;
+};
+
+extern SaveBuffer gameSave;
 extern GameProgress progress, retryProgress;
 
 void resetSaveData();

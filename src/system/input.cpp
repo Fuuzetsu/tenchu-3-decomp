@@ -85,7 +85,7 @@ void resetInput(int player)
 
 void vibrate(int player, short small, short large, int frames)
 {
-    if ((player == 0 || player == 1) && gameSave.vibration[playerPort[player]]) {
+    if ((player == 0 || player == 1) && gameSave.data.vibration[playerPort[player]]) {
         motorUpdate[player] = 1;
         motorStrength[player][0] = small;
         motorStrength[player][1] = large;

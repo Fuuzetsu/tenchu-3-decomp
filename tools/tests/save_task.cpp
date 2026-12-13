@@ -30,7 +30,7 @@ int saveExists() { return exists; }
 int availableSaveBlocks(unsigned required) { assert(required == 3); return blocks; }
 int readGameSave(SaveData *data)
 {
-    assert(data == &gameSave);
+    assert(data == &gameSave.data);
     if (readable)
         data->progress.unlocks = 85;
     return readable;
@@ -40,7 +40,7 @@ int writeGameSave(SaveData *data)
     if (data == &newGame)
         ++resets;
     else {
-        assert(data == &gameSave && data->progress.unlocks == 98);
+        assert(data == &gameSave.data && data->progress.unlocks == 98);
         ++writes;
     }
     return writable;
@@ -88,7 +88,7 @@ static void waitFrames(int frames)
 int main()
 {
     initializeSaveState();
-    assert(gameSave.version == 10 && progress.unlocks == 3);
+    assert(gameSave.data.version == 10 && progress.unlocks == 3);
     beginAutoLoad();
     tick();
     assert(autoLoadResult == 20 && !activeSaveTask && !sprites);
@@ -166,7 +166,7 @@ int main()
     assert(dashboard == 1);
     tick(ButtonB);
     tick(ButtonA);
-    assert(!activeSaveTask && !gameSave.settings[1]);
+    assert(!activeSaveTask && !gameSave.data.settings[1]);
     blocks = 3;
     writable = 0;
     beginSave(0);

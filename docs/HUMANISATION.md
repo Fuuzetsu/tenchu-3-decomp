@@ -7073,3 +7073,28 @@ The host fixture runs the allocator and task scheduler with simulated
 graphics, audio, save operations and input. It checks a delayed group
 load, menu wrapping, accepting and reverting settings, both transfer
 directions, brightness, controller release and 50/60 Hz sound timing.
+
+## Volume, voice and controller settings
+
+The sound page updates two sliders immediately, and confirm restores
+the selected value from the new-game settings. A new horizontal press
+on the effects row starts the SELop task. English, French and region
+six can select a third voice choice. Its B-side label and confirmation
+depend on bit zero of the save flags. Changing voices releases all
+three sets of banks and clears the cache. The output-mode editor and
+restart sequence for track 28 are still compiled, although the menu
+skips the corresponding artwork and never selects that editor.
+
+The controller page edits one column. It inverts the saved mapping,
+swaps two physical buttons and writes the inverse back. It also sets
+vibration and the manual camera toggle used in the player update.
+The closing animation draws one more frame after clearing both port
+assignments. In that frame, port -2 reads the eight icon positions
+from 0x1ba2728, in zero-filled memory immediately before the file.
+SaveBuffer includes this prefix so the icon lookup stays in bounds.
+All file transfers and resets still use the 0x434-byte data member.
+
+The native tests check both volume extremes, repeat task ownership,
+locked and unlocked voices, bank cleanup, the retained music restart,
+button remapping, motor pulses, default settings and the final icon
+positions. The audio, vibration and storage interfaces are simulated.

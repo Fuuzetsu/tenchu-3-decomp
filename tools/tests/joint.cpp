@@ -55,7 +55,7 @@ static int blends;
 static short suspended;
 
 int playerPort[2] = {2, 3};
-SaveData gameSave;
+SaveBuffer gameSave;
 unsigned recentButtons[2];
 PlayerCamera *playerCameras[2] = {bindings, bindings + 1};
 Matrix4 identity;
@@ -440,7 +440,7 @@ int main()
     actions[97] = jointAttacker<110, playActorAnimation>;
     actions[98] = jointAttacker<111, playSharedAnimation>;
     actions[99] = jointVictim<112>;
-    gameSave.controls[3][0] = 1;
+    gameSave.data.controls[3][0] = 1;
     assert(remapButtons(Left | Start | ButtonX, 1) == (Left | Start | ButtonB));
     checkScene(2, 9, false, false, 3);
     checkScene(9, 12, true, false, 3);

@@ -19,7 +19,7 @@
 
 Actor *playerActors[2];
 MissionStats missionStats[2];
-SaveData gameSave;
+SaveBuffer gameSave;
 float healthBeforeChange[2], healthAfterChange[2];
 unsigned gameFlags, missionFlags, stageSignals, repeatButtons[2];
 int jointPlayback;
@@ -81,7 +81,7 @@ static bool near(float a, float b) { return absoluteValue(a-b) < 0.0001f; }
 static void resetCombat()
 {
     gameFlags = stageSignals = stageActors.alertLevel = 0;
-    gameSave.difficulty = 1;
+    gameSave.data.difficulty = 1;
     type.behaviors = behaviors;
     type.actions = actions;
     enemy = {};
@@ -113,7 +113,7 @@ static void checkDamage()
 {
     for (int difficulty : {0, 1, 2}) {
         resetCombat();
-        gameSave.difficulty = difficulty;
+        gameSave.data.difficulty = difficulty;
         assert(!damageActor(&enemy, 10, nullptr));
         assert(near(enemy.health, 100 - 7 * (difficulty == 0 ? 1.3f : difficulty == 1 ? 1 : 0.8f)));
         assert(enemy.damageCategory == -1 && enemy.previousHealth == 100);

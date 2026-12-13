@@ -164,7 +164,7 @@ static void fail(int hero, int difficulty, bool split)
     flow.retries = 1;
     currentStage = 2;
     stageLayout = hero;
-    gameSave.difficulty = difficulty;
+    gameSave.data.difficulty = difficulty;
     gameFlags = split ? SplitScreen : 0;
     screenEffects = BlendModeMask;
     stageSignals = 0;
@@ -208,7 +208,7 @@ static void choose(unsigned result)
     for (int i = 0; i < 4; ++i)
         runGameOver(&flow);
     assert(closed == 2 && music == MusicIdle);
-    assert(progress.inventory[0].items[1].count == (gameSave.difficulty <= 1 ? 37 : 0));
+    assert(progress.inventory[0].items[1].count == (gameSave.data.difficulty <= 1 ? 37 : 0));
     assert(flow.phase == (result == 1 ? 100 : 200));
     runGameOver(&flow);
 }
@@ -221,7 +221,7 @@ int main()
     choose(2);
     assert(flow.update == selectMissionItems && gameMode == ItemScreen);
     fail(Ayame, 1, true);
-    gameSave.settings[1] = 1;
+    gameSave.data.settings[1] = 1;
     choose(1);
     assert(flow.phase == 101 && activeSaveTask && !titles);
     runGameOver(&flow);

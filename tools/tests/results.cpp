@@ -354,7 +354,7 @@ static void checkProgress()
 
     for (int difficulty : {0, 1, 2}) {
         reset(Ayame);
-        gameSave.difficulty = difficulty;
+        gameSave.data.difficulty = difficulty;
         for (int h = 0; h < 3; ++h) {
             for (int i = 0; i < (h == Tesshu ? 8 : 12); ++i) {
                 MissionRecord &record = progress.missions[h][i];
@@ -366,7 +366,7 @@ static void checkProgress()
         progress.missions[Ayame][11].cleared = 0;
         screen.update(&screen);
         assert(progress.missions[Rikimaru][12].rank[0] == (difficulty ? 0 : -1));
-        assert(gameSave.flags & 1);
+        assert(gameSave.data.flags & 1);
         for (int i = 1; i < 6; ++i)
             assert(progress.extra[i].rank[0] == 0);
         assert(progress.unlocks & (1 << 2));
@@ -391,7 +391,7 @@ static void checkProgress()
     assert(screen.score == 370 && screen.killPoints == 20 && screen.stealthKillPoints == 60);
     assert(draws == 15 && screen.bonuses[0].item == 41);
     assert(screen.bonuses[1].item == 17 && screen.bonuses[1].count == 4);
-    assert(!(gameSave.flags & 1) && !(progress.unlocks & (1 << 2)));
+    assert(!(gameSave.data.flags & 1) && !(progress.unlocks & (1 << 2)));
 }
 
 static void tick(unsigned buttons = 0)

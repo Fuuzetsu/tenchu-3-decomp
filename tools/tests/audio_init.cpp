@@ -3,7 +3,7 @@
 #include "mock_mixer_lists.h"
 #include "save.h"
 
-SaveData gameSave;
+SaveBuffer gameSave;
 GameAudio *gameAudio;
 extern const float soundDistanceFactor = 0.01f;
 static unsigned opens, polls, starts, updates, clears, loads;
@@ -67,8 +67,8 @@ void GameAudio::update() { ++updates; }
 
 int main()
 {
-    gameSave.effectsVolume = 0;
-    gameSave.musicVolume = 100;
+    gameSave.data.effectsVolume = 0;
+    gameSave.data.musicVolume = 100;
     initAudio();
     GameAudio *audio = gameAudio;
     assert(!musicVolume && effectsVolume == -6400 && starts == 1);
@@ -79,8 +79,8 @@ int main()
     AudioEnvironment dry = {};
     assert(!memcmp(&audio->environment, &dry, sizeof(dry)));
 
-    gameSave.effectsVolume = 100;
-    gameSave.musicVolume = 0;
+    gameSave.data.effectsVolume = 100;
+    gameSave.data.musicVolume = 0;
     initAudio();
     updateAudio();
     assert(gameAudio == audio && starts == 2 && polls == 3 && updates == 1);

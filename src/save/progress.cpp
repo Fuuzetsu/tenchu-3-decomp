@@ -1,7 +1,7 @@
 #include "save.h"
 #include "linkage.h"
 
-DATA_SECTION SaveData gameSave = {};
+DATA_SECTION SaveBuffer gameSave = {};
 DATA_SECTION GameProgress progress = {};
 DATA_SECTION GameProgress retryProgress = {};
 
@@ -49,13 +49,13 @@ DATA_SECTION SaveData newGame = {
 
 void resetSaveData()
 {
-    gameSave = newGame;
-    progress = gameSave.progress;
+    gameSave.data = newGame;
+    progress = gameSave.data.progress;
 }
 
 void restoreProgress()
 {
-    progress = gameSave.progress;
+    progress = gameSave.data.progress;
 }
 
 void restoreRetryInventory()

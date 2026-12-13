@@ -48,7 +48,7 @@ unsigned short volumeSetting(signed char percent)
 
 void limitMusicVolume(unsigned short left, unsigned short right)
 {
-    unsigned short limit = volumeSetting(gameSave.musicVolume);
+    unsigned short limit = volumeSetting(gameSave.data.musicVolume);
     if (left > limit)
         left = limit;
     if (right > limit)

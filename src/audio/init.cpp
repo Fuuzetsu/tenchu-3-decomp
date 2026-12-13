@@ -44,8 +44,8 @@ void initAudio()
 {
     if (!gameAudio)
         gameAudio = new GameAudio;
-    unsigned short music = volumeSetting(gameSave.musicVolume);
-    unsigned short effects = volumeSetting(gameSave.effectsVolume);
+    unsigned short music = volumeSetting(gameSave.data.musicVolume);
+    unsigned short effects = volumeSetting(gameSave.data.effectsVolume);
     setMusicVolume(music, music);
     setEffectsVolume(effects, effects);
     gameAudio->loadCommonBank();

@@ -306,7 +306,7 @@ static void checkTitle()
 int main()
 {
     resetSaveData();
-    gameSave.progress.unlocks = 17;
+    gameSave.data.progress.unlocks = 17;
     createMission(3, 9);
     assert(mission == &proc && proc.idleSeconds == 3 && proc.limitSeconds == 9 && proc.group == 1);
     assert(progress.unlocks == 17 && proc.update == beginStartup);
@@ -318,10 +318,10 @@ int main()
     tick();
     tick();
     assert(saves == 1 && gameMode == 14 && !regions);
-    gameSave.musicVolume = gameSave.effectsVolume = 19;
+    gameSave.data.musicVolume = gameSave.data.effectsVolume = 19;
     activeSaveTask = nullptr;
     tick();
-    assert(gameSave.musicVolume == 100 && gameSave.effectsVolume == 100 && regions == 1);
+    assert(gameSave.data.musicVolume == 100 && gameSave.data.effectsVolume == 100 && regions == 1);
     tick();
     assert(proc.update == playOpening);
     checkOpening(0);

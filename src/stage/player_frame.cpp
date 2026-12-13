@@ -68,7 +68,7 @@ void updateStagePlayer(void *data)
             }
         } else {
             READ_PLAYER_PAD();
-            if (gameSave.settings53[playerPort[actor->playerIndex]]) {
+            if (gameSave.data.manualCamera[playerPort[actor->playerIndex]]) {
                 if (actor->pressedButtons & WhiteButton)
                     actor->whiteButtonLatched ^= 1;
                 if (actor->whiteButtonLatched)

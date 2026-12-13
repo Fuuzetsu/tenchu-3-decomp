@@ -128,7 +128,7 @@ void checkEnemyMaster()
     for (int pal = 0; pal < 2; ++pal) {
         missionFlags = 2;
         gameFlags = pal ? Timing50Hz : 0;
-        gameSave.difficulty = 1;
+        gameSave.data.difficulty = 1;
         players[0].requests = 0;
         enemy.flags = ActorReady;
         pendingDefeatSource = &enemy;

@@ -124,7 +124,7 @@ void runGameOver(void *data)
         break;
     case 35:
         releaseScene(20);
-        if (!(gameFlags & SplitScreen) && gameSave.difficulty <= 1)
+        if (!(gameFlags & SplitScreen) && gameSave.data.difficulty <= 1)
             restoreRetryInventory();
         switch (musicState()) {
         case MusicIdle:

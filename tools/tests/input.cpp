@@ -13,7 +13,7 @@
 ControllerPort controllerPorts[4];
 unsigned short releaseLanguage;
 int onlineEnabled, sessionConnected;
-SaveData gameSave;
+SaveBuffer gameSave;
 static int warning;
 GameProgress progress;
 short currentStage;
@@ -241,7 +241,7 @@ int main()
     frame(0, 0);
     assert(!recentButtons[0]);
 
-    gameSave.vibration[3] = 1;
+    gameSave.data.vibration[3] = 1;
     vibrate(0, 0, 255, 2);
     frame(0, 0);
     assert(leftMotor[0] == 1 && rightMotor[0] == 1);

@@ -11,7 +11,7 @@
 #include <cassert>
 #include <initializer_list>
 
-SaveData gameSave;
+SaveBuffer gameSave;
 Actor *playerActors[2];
 ActorAction enemyExitActions[114];
 unsigned controlLocks;
@@ -105,11 +105,11 @@ static void reset(int player = 0)
     gameMode = InMission;
     gameFlags = controlLocks = missionFlags = 0;
     playerFrameSteps = playerFramesReady = playerReadIndex = 0;
-    gameSave = {};
+    gameSave.data = {};
     for (int i = 0; i < 2; ++i) {
         playerPort[i] = 1 - i;
         for (int j = 0; j < 8; ++j)
-            gameSave.controls[i][j] = j;
+            gameSave.data.controls[i][j] = j;
         stickHeading[i] = 0;
         stickSpeed[i] = 2;
         sticks[i].all = 0x05060304;
@@ -149,8 +149,8 @@ static void cameraCuts()
 static void controls()
 {
     reset();
-    gameSave.settings53[1] = 1;
-    gameSave.controls[1][0] = 6;
+    gameSave.data.manualCamera[1] = 1;
+    gameSave.data.controls[1][0] = 6;
     stickPressed[0] = ButtonX;
     updateStagePlayer(&actor);
     assert(actor.whiteButtonLatched && actor.buttons == WhiteButton);

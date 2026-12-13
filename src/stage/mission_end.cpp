@@ -145,7 +145,7 @@ int saveAfterMission(Mission *state)
         return 0;
     if (getGameMode() == 12 || getGameMode() == 13)
         return 0;
-    if (gameSave.settings[1]) {
+    if (gameSave.data.settings[1]) {
         changeGameMode(14);
         beginSave(1);
         return 1;

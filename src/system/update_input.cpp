@@ -186,7 +186,7 @@ int updateInput()
                     progress.missions[player][mission].skillEarned = 1;
             }
         }
-        gameSave.flags |= 1;
+        gameSave.data.flags |= 1;
         progress.unlocks = 0xfffff;
         for (player = 0; player < 6; ++player) {
             if (progress.extra[player].rank[0] < 0)
@@ -217,7 +217,7 @@ int updateInput()
     }
     if (gameLanguage == English || gameLanguage == French) {
         if (cheats & RegionalOption) {
-            gameSave.flags |= 1;
+            gameSave.data.flags |= 1;
             playOnChannel(27, 8);
         }
     }

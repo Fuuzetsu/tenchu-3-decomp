@@ -1,4 +1,5 @@
 #include "audio.h"
+#include "audio_path.h"
 #include "block_pool.h"
 #include "fade.h"
 #include "options.h"
@@ -8,13 +9,17 @@
 #include "settings.h"
 #include "texture_cache.h"
 #include <cassert>
+#include <cstddef>
 #include <cstring>
 
+static_assert(offsetof(SaveBuffer, data) + offsetof(SaveData, controls) == 32);
+static_assert(sizeof(SaveData) == 0x434);
+unsigned pressedButtons[2], stickPressed[2], menuButtons[2];
 unsigned repeatButtons[2], sharedPressed, sharedButtons, sharedStickPressed, sharedStickButtons, sharedMenuButtons;
 unsigned confirmButton = ButtonA, cancelButton = ButtonB;
 unsigned short gameLanguage, releaseLanguage;
 int playerPort[2];
-SaveData gameSave;
+SaveBuffer gameSave;
 GameProgress progress;
 Task *activeSaveTask;
 TextureCache textureCache;
@@ -59,8 +64,15 @@ PacketCursor *submitSprite(PacketCursor *p, const SpritePacket *sprite)
     return p;
 }
 void selectPrimaryController() { playerPort[0] = 1; playerPort[1] = 0; }
+static int stoppedPorts, motorTime;
+void stopVibration(int player) { stoppedPorts |= 1 << player; }
 void forceVibration(int player, short small, short large, int count)
 {
+    if (count) {
+        assert(!player && small == 1 && ((large == 100 && count == 10) || (large == 120 && count == 30)));
+        motorTime = count;
+        return;
+    }
     assert(player >= 0 && player <= 1 && !small && !large && !count);
     ++motorStops;
 }
@@ -80,14 +92,29 @@ void beginLoad(signed char confirm) { assert(!confirm); ++loads; activeSaveTask 
 void applySettings() { ++applied; }
 void applyRegionalEffects() { ++regional; }
 void runMissionRanks(void *) { assert(false); }
-void runSoundOptions(void *) { assert(false); }
-void runControlOptions(void *) { assert(false); }
+SaveData newGame;
+GameAudio *gameAudio;
+static int bankStep, restarts;
+static bool closed;
+TrackCache::TrackCache() {}
+TrackCache::~TrackCache() {}
+EffectSlot::EffectSlot() {}
+ApiVector3::ApiVector3() {}
+GameAudio::GameAudio() {}
+void GameAudio::closeSceneBank() { assert(bankStep++ == 0); }
+void GameAudio::closePlayerBanks() { assert(bankStep++ == 1); }
+void GameAudio::closeStageBank() { assert(bankStep++ == 2); }
+void GameAudio::clearBankCache() { assert(bankStep++ == 3); }
+int closeMusic() { closed = true; return 1; }
+int musicState() { return closed ? MusicIdle : MusicPlaying; }
+int loadLoopingMusic(unsigned short track) { assert(track == 28 && closed); return 1; }
+int playMusic(unsigned short track) { assert(track == 28); ++restarts; return 1; }
 void runSkillList(void *) { assert(false); }
 
 static void tick(unsigned press = 0, unsigned move = 0)
 {
-    sharedPressed = sharedButtons = press;
-    sharedMenuButtons = sharedStickPressed = sharedStickButtons = move;
+    pressedButtons[0] = sharedPressed = sharedButtons = press;
+    menuButtons[0] = stickPressed[0] = sharedMenuButtons = sharedStickPressed = sharedStickButtons = move;
     runTasks(0);
 }
 
@@ -149,19 +176,19 @@ static void checkOptions()
     tick(0, Down);
     tick(ButtonA);
     tick(0, Left);
-    assert(menu->difficulty == 2 && !gameSave.difficulty && lastSound == 22);
+    assert(menu->difficulty == 2 && !gameSave.data.difficulty && lastSound == 22);
     tick(ButtonB);
     assert(!menu->difficulty && menu->phase == 2);
     tick(ButtonA);
     tick(Right);
     tick(ButtonA);
-    assert(gameSave.difficulty == 1 && lastSound == 39);
+    assert(gameSave.data.difficulty == 1 && lastSound == 39);
     for (int i = 0; i < 3; ++i)
         tick(0, Down);
     tick(ButtonA);
     tick(0, Right);
     tick(ButtonA);
-    assert(gameSave.settings[0] == 1);
+    assert(gameSave.data.settings[0] == 1);
     tick(0, Down);
     tick(ButtonA);
     assert(menu->page == 8 && playerPort[0] == 1);
@@ -174,13 +201,13 @@ static void checkOptions()
     tick(0, Up);
     tick(ButtonA);
     tick(Left);
-    assert(menu->autoSave && !gameSave.settings[1]);
+    assert(menu->autoSave && !gameSave.data.settings[1]);
     tick(ButtonB);
-    assert(!menu->autoSave && !gameSave.settings[1]);
+    assert(!menu->autoSave && !gameSave.data.settings[1]);
     tick(ButtonA);
     tick(Right);
     tick(ButtonA);
-    assert(gameSave.settings[1] == 1 && menu->row == 2);
+    assert(gameSave.data.settings[1] == 1 && menu->row == 2);
     for (int i = 0; i < 2; ++i) {
         tick(0, Down);
         tick(ButtonA);
@@ -224,7 +251,7 @@ static void checkOptions()
     tick(ButtonA);
     tick(0, Right);
     tick(ButtonA);
-    assert(gameSave.settings[3] == 1 && regional == 1);
+    assert(gameSave.data.settings[3] == 1 && regional == 1);
     closeMenu();
 }
 
@@ -247,11 +274,116 @@ static void checkRepeat()
     gameFlags = 0;
 }
 
+static void checkSound()
+{
+    GameAudio audio;
+    gameAudio = &audio;
+    gameSave.data.musicVolume = 100;
+    gameSave.data.effectsVolume = 0;
+    newGame.musicVolume = 65;
+    newGame.effectsVolume = 80;
+    openMenu(English);
+    tick(0, Down);
+    tick(0, Down);
+    tick(ButtonA);
+    waitFor(runSoundOptions, 2);
+    tick(Right);
+    assert(gameSave.data.musicVolume == 100 && menu->art.sprites[8].corners[0].x == (soundOptionArt[8].x + 1728 + 176) * 16);
+    tick(0, Left);
+    assert(gameSave.data.musicVolume == 99);
+    tick(ButtonA);
+    assert(gameSave.data.musicVolume == 65);
+    tick(0, Down);
+    tick(Left);
+    assert(menu->row == 1 && gameSave.data.effectsVolume == 0 && taskCount == 5 && lastSound == 27);
+    tick(Right);
+    assert(gameSave.data.effectsVolume == 1 && taskCount == 5);
+    tick(ButtonA);
+    tick();
+    assert(gameSave.data.effectsVolume == 80 && taskCount == 4);
+    tick(0, Down);
+    tick(ButtonA);
+    tick(Left);
+    tick(ButtonA);
+    assert(lastSound == 20 && menu->phase == 20 && menu->voice == 2 && !gameSave.data.voiceOption && !bankStep);
+    gameSave.data.flags |= 1;
+    tick(ButtonA);
+    assert(bankStep == 4 && gameSave.data.voiceOption == 2 && menu->phase == 2);
+    tick(0, Down);
+    assert(menu->row == 0);
+
+    // Exercise the retained output-mode path directly. Its row is skipped.
+    menu->phase = 10;
+    tick(Right);
+    tick(ButtonA);
+    assert(menu->phase == 11 && gameSave.data.settings[2] == 1);
+    tick();
+    assert(restarts == 1 && menu->phase == 2);
+    tick(Back);
+    waitFor(runLocalizedOptions, 2);
+    assert(menu->cursor == 2);
+    closeMenu();
+    gameAudio = nullptr;
+}
+
+static void checkControls()
+{
+    for (int i = 0; i < 8; ++i)
+        newGame.controls[1][i] = gameSave.data.controls[1][i] = i;
+    openMenu(English);
+    for (int i = 0; i < 3; ++i)
+        tick(0, Down);
+    tick(ButtonA);
+    assert(controlArt[4].u == 166);
+    waitFor(runControlOptions, 2);
+    assert(playerPort[0] == 1 && menu->controlRow[0] == 0);
+    tick(ButtonA);
+    tick(0, Left);
+    assert(menu->binding[0] == 7 && menu->controlMode[0] == 1);
+    tick(Back);
+    assert(!gameSave.data.controls[1][0] && !menu->controlMode[0]);
+    tick(ButtonA);
+    tick(0, Right);
+    tick(ButtonA);
+    assert(gameSave.data.controls[1][0] == 1 && gameSave.data.controls[1][1] == 0);
+    assert(menu->art.sprites[27].corners[0].y == (controlArt[6].y / 2 + 1936) * 16);
+    assert(!gameSave.data.controls[0][0]);
+
+    for (int i = 0; i < 3; ++i)
+        tick(0, Up);
+    assert(menu->controlRow[0] == 8);
+    tick(ButtonA);
+    tick(0, Right);
+    assert(menu->vibration[0] == 1 && !gameSave.data.vibration[1] && motorTime == 10);
+    tick(ButtonA);
+    assert(motorTime == 30 && gameSave.data.vibration[1] == 1);
+    tick(0, Down);
+    tick(ButtonA);
+    tick(Left);
+    tick(ButtonA);
+    assert(gameSave.data.manualCamera[1] == 1);
+    tick(0, Down);
+    tick(ButtonA);
+    assert(!gameSave.data.manualCamera[1] && !gameSave.data.vibration[1]);
+    assert(!std::memcmp(gameSave.data.controls[1], newGame.controls[1], 8));
+    tick(Back);
+    tick();
+    assert(stoppedPorts == 15 && menu->phase == 101);
+    tick();
+    assert(playerPort[0] == UnassignedPort && menu->update == leaveOptionPage);
+    for (int i = 27; i < 35; ++i)
+        assert(menu->art.sprites[i].corners[0].y == (controlArt[5].y / 2 + 1936) * 16);
+    waitFor(runLocalizedOptions, 2);
+    closeMenu();
+}
+
 int main()
 {
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
                       resourceEntries, ResourceSlots);
     initTasks();
     checkOptions();
+    checkSound();
+    checkControls();
     checkRepeat();
 }

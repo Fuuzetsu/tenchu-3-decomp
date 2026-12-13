@@ -2041,3 +2041,11 @@ Twelve functions match across 12,386 code and table bytes, with
 15,758 additional data bytes. The native menu tests pass under
 both sanitizers. The survey has 4,115 reviewed functions, 57
 generated matches and 1,844 unclassified entries.
+
+## Volume, voice and controller settings
+
+Both callbacks match across 7,120 code and table bytes. Existing
+save references still match after accounting for the 24 bytes of
+zero-filled storage preceding the file. Native tests pass under both
+sanitizers. The survey has 4,117 reviewed functions, 57 generated
+matches and 1,842 unclassified entries.

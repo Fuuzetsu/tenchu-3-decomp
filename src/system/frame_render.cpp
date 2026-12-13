@@ -160,7 +160,7 @@ int GameApplication::render()
             if (gameFlags & GamePaused) {
                 if (!(pauseMusicFlags & 0x8000) && !(controlLocks & 16))
                     pauseMusic();
-                if (tryPauseEffect(4, volumeSetting(gameSave.effectsVolume), volumeSetting(gameSave.effectsVolume)))
+                if (tryPauseEffect(4, volumeSetting(gameSave.data.effectsVolume), volumeSetting(gameSave.data.effectsVolume)))
                     usingPauseEffect = 1;
                 else
                     playOnChannel(4, 0);
@@ -168,7 +168,7 @@ int GameApplication::render()
                 if (!(pauseMusicFlags & 0x8000) && !(controlLocks & 16))
                     resumeMusic();
                 if (usingPauseEffect) {
-                    tryPauseEffect(5, volumeSetting(gameSave.effectsVolume), volumeSetting(gameSave.effectsVolume));
+                    tryPauseEffect(5, volumeSetting(gameSave.data.effectsVolume), volumeSetting(gameSave.data.effectsVolume));
                     usingPauseEffect = 0;
                 } else {
                     playOnChannel(5, 0);

@@ -86,7 +86,7 @@ void stepFallAction(Actor *actor)
                 actor->stateFlags |= 0x800000;
                 if (isPlayerActor(actor)) {
                     vibrate(actor->playerIndex, 1, 100, 30);
-                    if (gameSave.difficulty > 1)
+                    if (gameSave.data.difficulty > 1)
                         recordNoise(&actor->lighting.position, 4000000);
                 }
             } else {

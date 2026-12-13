@@ -225,7 +225,7 @@ void runMission(void *data)
             flow->phase = 10000;
         if ((flow->player->requests & PlayerFailed) || (flow->player->requests & PlayerFinished)) {
             changeGameMode(InCutscene);
-            if (gameSave.difficulty <= 0) {
+            if (gameSave.data.difficulty <= 0) {
                 if (!(stageSignals & DeclinedContinue) && flow->player->requests == PlayerFailed) {
                     flow->menuChoice = 0;
                     startContinue((int *)&flow->menuChoice);

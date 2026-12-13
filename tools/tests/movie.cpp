@@ -12,7 +12,7 @@
 #include <initializer_list>
 
 GameAudio *gameAudio;
-SaveData gameSave;
+SaveBuffer gameSave;
 unsigned gameFlags;
 BlockPool resourcePool;
 FileQueue fileQueue;
@@ -241,7 +241,7 @@ int main(int argc, char **)
     header[8] = 2;
     checkStream(storyMovies[1]);
     assert(lastLevel == -6400);
-    gameSave.musicVolume = 100;
+    gameSave.data.musicVolume = 100;
     checkStream(storyMovies[1]);
     assert(lastLevel == 0);
     creates = enabled = 0;

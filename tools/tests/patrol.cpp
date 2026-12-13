@@ -48,7 +48,7 @@ static void setupZones()
 static float drop;
 
 MissionStats missionStats[2];
-SaveData gameSave;
+SaveBuffer gameSave;
 Actor *playerActors[2];
 unsigned char *enemyPatterns[32];
 static bool online, sessionHost, modelAvailable, loadComplete;
@@ -402,7 +402,7 @@ static void checkDifficulty(int initial)
     for (int level = 0; level < 3; ++level) {
         initTasks();
         initEnemies(currentStage);
-        gameSave.difficulty = level;
+        gameSave.data.difficulty = level;
         online = level != 0;
         sessionHost = level == 2;
         runTasks(0);

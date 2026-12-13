@@ -210,7 +210,7 @@ case "${1:-}" in
         src/draw/sprite.cpp src/math/{projection,truncate}.cpp -o .build/test-title
     .build/test-title
     "${host[@]}" tools/tests/options.cpp \
-        src/title/{options_load,options_art,options_menu,options_transition,options_prompts,options_save,options_sound}.cpp \
+        src/title/{options_load,options_art,options_menu,options_transition,options_prompts,options_save,options_sound,options_volume,options_controls}.cpp \
         src/system/{block_pool,game_state,task}.cpp src/draw/sprite.cpp -o .build/test-options
     .build/test-options
     "${host[@]}" tools/tests/mission_run.cpp \

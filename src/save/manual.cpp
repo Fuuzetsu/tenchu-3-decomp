@@ -33,12 +33,12 @@ void updateLoad(void *data)
         }
         ++work->phase;
     case 11:
-        if (!readGameSave(&gameSave)) {
+        if (!readGameSave(&gameSave.data)) {
             work->phase = 20;
             work->message = UnreadableSave;
             break;
         }
-        progress = gameSave.progress;
+        progress = gameSave.data.progress;
         work->message = ReadingSave;
         work->timer = 60;
         ++work->phase;
@@ -83,7 +83,7 @@ void beginSave(signed char confirmExit)
 {
     SaveTask *work = (SaveTask *)createTask(updateSave, 31000, sizeof(SaveTask), "MCGSAVE");
     activeSaveTask = work;
-    gameSave.progress = progress;
+    gameSave.data.progress = progress;
     work->previous = -1;
     work->unknown26 = -1;
     work->confirmExit = confirmExit;
@@ -137,7 +137,7 @@ void updateSave(void *data)
         }
         break;
     case 12:
-        if (!writeGameSave(&gameSave)) {
+        if (!writeGameSave(&gameSave.data)) {
             work->phase = 20;
             work->message = WriteFailed;
             break;
@@ -167,7 +167,7 @@ void updateSave(void *data)
             work->message = InsufficientSpace;
             break;
         }
-        if (!writeGameSave(&gameSave)) {
+        if (!writeGameSave(&gameSave.data)) {
             work->phase = 20;
             work->message = WriteFailed;
             break;
@@ -180,7 +180,7 @@ void updateSave(void *data)
     case 40:
         if (pressedButtons[0] & ButtonA) {
             work->message = NoSaveMessage;
-            gameSave.settings[1] = 0;
+            gameSave.data.settings[1] = 0;
             finished = 1;
         } else if (pressedButtons[0] & ButtonB) {
             work->message = ConfirmExit;

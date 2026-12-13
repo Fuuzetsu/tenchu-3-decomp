@@ -31,7 +31,7 @@ DrawQueue drawQueue;
 TextureCache textureCache;
 PacketCursor *packetCursor;
 Task *activeSaveTask;
-SaveData gameSave;
+SaveBuffer gameSave;
 GameProgress progress;
 short enemyLayout, missionNumber;
 int titleReturn;
@@ -157,7 +157,7 @@ static void checkResults()
     missionNumber = 0;
     showResults(&flow);
     assert(currentStage == 3 && flow.update == selectMission && gameMode == MissionScreen);
-    gameSave.settings[1] = 0;
+    gameSave.data.settings[1] = 0;
     enemyLayout = 2;
     progress = {};
     progress.missions[0][1].rank[2] = -1;
@@ -174,7 +174,7 @@ static void checkResults()
     showResults(&flow);
     showResults(&flow);
     assert(currentStage == 4 && !enemyLayout && !progress.missions[0][2].rank[0]);
-    gameSave.settings[1] = 1;
+    gameSave.data.settings[1] = 1;
     chooseResult(4, 2);
     assert(activeSaveTask && flow.phase == 503);
     activeSaveTask = nullptr;
@@ -190,7 +190,7 @@ static void checkResults()
     assert(titleReturn && titles == 1);
     stageLayout = Tesshu;
     missionNumber = 7;
-    gameSave.settings[1] = 0;
+    gameSave.data.settings[1] = 0;
     chooseResult(0, 1);
     showResults(&flow);
     showResults(&flow);
@@ -284,7 +284,7 @@ int main()
     flow.resultFlags = 32;
     showCoopResults(&flow);
     assert(!sessionInterrupted && returningToLobby && flow.update == updateSessionMenu);
-    gameSave.settings[1] = 1;
+    gameSave.data.settings[1] = 1;
     currentStage = 28;
     assert(!saveAfterMission(&flow));
     currentStage = 5;

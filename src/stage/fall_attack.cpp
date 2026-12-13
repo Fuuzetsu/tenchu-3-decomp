@@ -20,7 +20,7 @@ Actor *tryAirStealthAttack(Actor *actor)
             break;
         }
     }
-    if (currentStage != 22 && !gameSave.settings[0])
+    if (currentStage != 22 && !gameSave.data.settings[0])
         return match;
     if (actor->attachment->id != 17 && actor->attachment->id != 21) {
         bodyCount = actorBodyCount;

@@ -12,7 +12,7 @@ void runSaveOptions(void *data)
     SpritePacket *part;
     switch (current->phase) {
     case 0:
-        current->autoSave = gameSave.settings[1];
+        current->autoSave = gameSave.data.settings[1];
         current->alpha = 0;
         for (i = 10; i <= 11; ++i) {
             part = &current->art.sprites[i];
@@ -75,7 +75,7 @@ void runSaveOptions(void *data)
         if ((sharedPressed & cancelButton) || (sharedPressed & (Back | ButtonB))) {
             for (i = 10; i <= 11; ++i)
                 current->art.sprites[i].rgba = 0x808080;
-            current->autoSave = gameSave.settings[1];
+            current->autoSave = gameSave.data.settings[1];
             playChannelEffect(52, 1, 0x3fff, 0x3fff);
             current->phase = 2;
             break;
@@ -84,7 +84,7 @@ void runSaveOptions(void *data)
             for (i = 10; i <= 11; ++i)
                 current->art.sprites[i].rgba = 0x808080;
             playChannelEffect(39, 1, 0x3fff, 0x3fff);
-            gameSave.settings[1] = current->autoSave;
+            gameSave.data.settings[1] = current->autoSave;
             current->phase = 2;
         }
         break;

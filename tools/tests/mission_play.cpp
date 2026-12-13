@@ -156,7 +156,7 @@ static void enter(int stage, bool split = false)
     sessionExit = sessionInterrupted = returningToLobby = 0;
     stageSignals = 0;
     gameFlags = split ? SplitScreen : 0;
-    gameSave.difficulty = 0;
+    gameSave.data.difficulty = 0;
     music = MusicIdle;
     answer = nullptr;
     setGameMode(0);
@@ -217,7 +217,7 @@ static void checkContinue()
     tick();
     assert(flow.update == runGameOver && stageSignals == 8 && !timer && !ambience);
     enter(28);
-    gameSave.difficulty = 1;
+    gameSave.data.difficulty = 1;
     actors[0].requests = 1;
     tick();
     assert(!answer && flow.skipIntro && flow.update == runGameOver);
@@ -261,7 +261,7 @@ static void checkFinish()
     tick();
     assert(flow.update == finishMission && screenEffects == 8);
     enter(16);
-    gameSave.difficulty = 2;
+    gameSave.data.difficulty = 2;
     music = MusicFading;
     leave(1);
     tick();

@@ -25,16 +25,17 @@ struct OptionsTask : Task {
     SpriteLayout *layout;
     int *result;
     void *archive;
-    Task *preview;
+    unsigned previousButtons;
     int phase, count;
     short frames, slide, alpha;
     unsigned char ready;
     signed char cursor, row, column, page, unknown47;
     signed char difficulty, stealthKills, regionalEffects, unknown4b;
     signed char musicVolume, effectsVolume, soundMode, voice;
-    signed char controlSet[2], controlRow[2], controlMode[2], controls[18];
+    signed char vibration[2], controlRow[2], controlMode[2];
+    signed char binding[2], byAction[2][8];
     signed char autoSave, skillPhase, skillVisible, unknown6b;
-    signed char vibration[2], scroll, scrollDelay;
+    signed char manualCamera[2], scroll, scrollDelay;
     union {
         OptionPackets art;
         void *legacySlots[256];

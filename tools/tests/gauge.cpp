@@ -19,7 +19,7 @@
 
 static Actor player;
 Actor *playerActors[2] = {&player};
-SaveData gameSave;
+SaveBuffer gameSave;
 int playerPort[2] = {0, 1};
 short currentStage, screenFadeAlpha;
 unsigned releasedButtons[2], repeatButtons[2];
@@ -557,7 +557,7 @@ int main()
     firstProjection.rows[0].x = firstProjection.rows[1].y = firstProjection.rows[2].z = 0.001f;
     firstProjection.rows[3].z = 0.5f;
     viewports[0].scaleY = 0.5f;
-    gameSave.controls[0][1] = 1;
+    gameSave.data.controls[0][1] = 1;
     currentStage = 3;
     clearEvent = &stageClear;
     enableClearEvent();

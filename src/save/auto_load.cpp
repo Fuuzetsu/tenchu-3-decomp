@@ -51,12 +51,12 @@ void updateAutoLoad(void *data)
         }
         ++work->phase;
     case 1:
-        if (!readGameSave(&gameSave)) {
+        if (!readGameSave(&gameSave.data)) {
             autoLoadResult = 10;
             finished = 1;
             break;
         }
-        progress = gameSave.progress;
+        progress = gameSave.data.progress;
         work->message = LoadComplete;
         work->timer = 60;
         ++work->phase;

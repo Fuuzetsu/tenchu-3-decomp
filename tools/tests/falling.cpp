@@ -12,7 +12,7 @@
 unsigned gameFlags, inputCodes;
 unsigned short activeSkills[2];
 MissionStats missionStats[2];
-SaveData gameSave;
+SaveBuffer gameSave;
 CollisionBody *playerBodies[2], **actorBodies;
 short actorBodyCount;
 
@@ -81,7 +81,7 @@ static void setupFall(bool enemy = false)
     actor.flags = AttackActive | GuardActive;
     actor.lighting.renderFlags = 0x100000;
     gameFlags = 0;
-    gameSave = {};
+    gameSave.data = {};
     activeSkills[0] = 0;
     attachment.id = 1;
     actorBodies = bodies;
@@ -152,7 +152,7 @@ static void checkLandings()
             for (int difficulty : {1, 2}) {
                 for (int distance : {600, 601}) {
                     setupFall(enemy);
-                    gameSave.difficulty = difficulty;
+                    gameSave.data.difficulty = difficulty;
                     actor.stateFlags = 32;
                     actor.lighting.rotation.x = 0.25f;
                     actor.updateAction(&actor);
@@ -262,7 +262,7 @@ static void checkTargeting()
     currentStage = 22;
     assert(tryAirStealthAttack(&actor) == &target && attempts == 1);
     currentStage = 0;
-    gameSave.settings[0] = 1;
+    gameSave.data.settings[0] = 1;
     gameFlags = SplitScreen;
     type.character = 3;
     assert(!tryAirStealthAttack(&actor));

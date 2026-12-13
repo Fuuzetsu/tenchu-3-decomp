@@ -31,7 +31,7 @@
                     break;
             }
             if (complete) {
-                switch (gameSave.difficulty) {
+                switch (gameSave.data.difficulty) {
                 case 1:
                 case 2:
                     if (progress.missions[Rikimaru][12].rank[0] < 0)
@@ -58,7 +58,7 @@
                 break;
         }
         if (complete)
-            gameSave.flags |= 1;
+            gameSave.data.flags |= 1;
 
         for (index = 2; index <= 19; ++index) {
             switch (index) {

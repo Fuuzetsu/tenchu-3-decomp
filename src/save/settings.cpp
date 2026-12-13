@@ -23,7 +23,7 @@ enum { ConsoleEnglish = 1, ConsoleJapanese = 2 };
 
 // The option stored in the save is relative to the release language.
 #define APPLY_VOICE_OPTION()                                                           \
-    switch (gameSave.voiceOption) {                                                    \
+    switch (gameSave.data.voiceOption) {                                               \
     case 0:                                                                            \
         textLanguage = defaultLanguages[releaseLanguage].text;                         \
         voiceLanguage = defaultLanguages[releaseLanguage].voice;                       \
@@ -43,9 +43,9 @@ void applySettings()
 {
     unsigned short volume;
     applyRegionalEffects();
-    volume = volumeSetting(gameSave.musicVolume);
+    volume = volumeSetting(gameSave.data.musicVolume);
     limitMusicVolume(volume, volume);
-    volume = volumeSetting(gameSave.effectsVolume);
+    volume = volumeSetting(gameSave.data.effectsVolume);
     setEffectsVolume(volume, volume);
     APPLY_VOICE_OPTION()
 }
@@ -53,7 +53,7 @@ void applySettings()
 void applyRegionalEffects()
 {
     if (releaseLanguage == Japanese) {
-        if (gameSave.settings[3])
+        if (gameSave.data.settings[3])
             regionalEffectMode = 0;
         else
             regionalEffectMode = 4;
@@ -87,18 +87,18 @@ void initLanguages()
 
     if (releaseLanguage == Japanese || releaseLanguage == French) {
         if (XGetLanguage() == ConsoleEnglish)
-            gameSave.voiceOption = 1;
+            gameSave.data.voiceOption = 1;
         else if (XGetLanguage() == ConsoleJapanese)
-            gameSave.voiceOption = 0;
+            gameSave.data.voiceOption = 0;
         else
-            gameSave.voiceOption = 0;
+            gameSave.data.voiceOption = 0;
     } else {
         if (XGetLanguage() == ConsoleEnglish)
-            gameSave.voiceOption = 0;
+            gameSave.data.voiceOption = 0;
         else if (XGetLanguage() == ConsoleJapanese)
-            gameSave.voiceOption = 1;
+            gameSave.data.voiceOption = 1;
         else
-            gameSave.voiceOption = 0;
+            gameSave.data.voiceOption = 0;
     }
     APPLY_VOICE_OPTION()
 }

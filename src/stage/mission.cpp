@@ -113,8 +113,8 @@ void loadStartupSave(void *data)
     case 200:
         if (activeSaveTask)
             break;
-        gameSave.musicVolume = newGame.musicVolume;
-        gameSave.effectsVolume = newGame.effectsVolume;
+        gameSave.data.musicVolume = newGame.musicVolume;
+        gameSave.data.effectsVolume = newGame.effectsVolume;
         swapGameMode();
         applyRegionalEffects();
         state->phase = 1000;

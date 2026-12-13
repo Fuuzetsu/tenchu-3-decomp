@@ -14,7 +14,7 @@ int applyActorDamage(Actor *actor, float damage, CollisionBody *source, unsigned
     int silent = 0;
     int lethal = 0;
 
-    switch (gameSave.difficulty) {
+    switch (gameSave.data.difficulty) {
     case 0:
         damage *= isPlayerActor(actor) ? 0.8f : 1.3f;
         break;

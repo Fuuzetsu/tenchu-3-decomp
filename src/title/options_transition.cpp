@@ -71,7 +71,7 @@ void enterOptionPage(void *data)
                 out->delay = step->delay;
                 break;
             case OptionMove::Slider:
-                out->corners[0].x += ((step->delay ? gameSave.effectsVolume : gameSave.musicVolume) * 176 << 4) / 100;
+                out->corners[0].x += ((step->delay ? gameSave.data.effectsVolume : gameSave.data.musicVolume) * 176 << 4) / 100;
                 out->corners[1].x = out->corners[0].x + out->width;
                 out->rgba &= 0xffffff;
                 break;

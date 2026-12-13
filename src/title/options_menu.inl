@@ -19,11 +19,11 @@ void OPTION_MENU(void *data)
     SpritePacket *out;
     switch (menu->phase) {
     case 0:
-        menu->difficulty = gameSave.difficulty;
+        menu->difficulty = gameSave.data.difficulty;
 #if JAPANESE_MENU
-        menu->regionalEffects = gameSave.settings[3];
+        menu->regionalEffects = gameSave.data.settings[3];
 #endif
-        menu->stealthKills = gameSave.settings[0];
+        menu->stealthKills = gameSave.data.settings[0];
         menu->alpha = 0;
         for (k = FirstArrow; k <= FirstArrow + 1; ++k) {
             out = &menu->art.sprites[k];
@@ -156,7 +156,7 @@ void OPTION_MENU(void *data)
         if ((sharedPressed & cancelButton) || (sharedPressed & (Back | ButtonB))) {
             for (k = FirstArrow; k <= FirstArrow + 1; ++k)
                 menu->art.sprites[k].rgba = 0x808080;
-            menu->difficulty = gameSave.difficulty;
+            menu->difficulty = gameSave.data.difficulty;
             playChannelEffect(52, 1, 0x3fff, 0x3fff);
             --menu->phase;
             break;
@@ -166,7 +166,7 @@ void OPTION_MENU(void *data)
                 menu->art.sprites[k].rgba = 0x808080;
             playChannelEffect(39, 1, 0x3fff, 0x3fff);
             --menu->phase;
-            gameSave.difficulty = menu->difficulty;
+            gameSave.data.difficulty = menu->difficulty;
         }
         break;
 #if JAPANESE_MENU
@@ -178,7 +178,7 @@ void OPTION_MENU(void *data)
         if ((sharedPressed & cancelButton) || (sharedPressed & (Back | ButtonB))) {
             for (k = FirstArrow; k <= FirstArrow + 1; ++k)
                 menu->art.sprites[k].rgba = 0x808080;
-            menu->regionalEffects = gameSave.settings[3];
+            menu->regionalEffects = gameSave.data.settings[3];
             playChannelEffect(52, 1, 0x3fff, 0x3fff);
             menu->phase = 2;
             break;
@@ -187,7 +187,7 @@ void OPTION_MENU(void *data)
             for (k = FirstArrow; k <= FirstArrow + 1; ++k)
                 menu->art.sprites[k].rgba = 0x808080;
             playChannelEffect(39, 1, 0x3fff, 0x3fff);
-            gameSave.settings[3] = menu->regionalEffects;
+            gameSave.data.settings[3] = menu->regionalEffects;
             applyRegionalEffects();
             menu->phase = 2;
         }
@@ -201,7 +201,7 @@ void OPTION_MENU(void *data)
         if ((sharedPressed & cancelButton) || (sharedPressed & (Back | ButtonB))) {
             for (k = FirstArrow; k <= FirstArrow + 1; ++k)
                 menu->art.sprites[k].rgba = 0x808080;
-            menu->stealthKills = gameSave.settings[0];
+            menu->stealthKills = gameSave.data.settings[0];
             playChannelEffect(52, 1, 0x3fff, 0x3fff);
             menu->phase = 2;
             break;
@@ -210,7 +210,7 @@ void OPTION_MENU(void *data)
             for (k = FirstArrow; k <= FirstArrow + 1; ++k)
                 menu->art.sprites[k].rgba = 0x808080;
             playChannelEffect(39, 1, 0x3fff, 0x3fff);
-            gameSave.settings[0] = menu->stealthKills;
+            gameSave.data.settings[0] = menu->stealthKills;
             menu->phase = 2;
         }
         break;

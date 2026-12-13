@@ -95,7 +95,7 @@ void updateEnemyMaster(void *task)
     if ((stageActors.playerEventFlags & 3) == 3) {
         if (!(stageActors.playerEventFlags & 4)) {
             if (missionFlags & 2) {
-                if (gameSave.difficulty <= 0) {
+                if (gameSave.data.difficulty <= 0) {
                     controlLocks |= 8;
                     if (pendingDefeatSource && pendingDefeatSource->health == 0.0f) {
                         defeatSource = 0;
@@ -147,7 +147,7 @@ void updateEnemyMaster(void *task)
             }
         } else {
             if ((missionFlags & 2) && pendingDefeatSource) {
-                if (gameSave.difficulty <= 0) {
+                if (gameSave.data.difficulty <= 0) {
                     if (pendingDefeatSource->health != 0.0f)
                         playDefeatResponse(pendingDefeatSource, gameFlags & Timing50Hz ? 75 : 90);
                 } else {

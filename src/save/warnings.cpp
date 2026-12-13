@@ -182,7 +182,7 @@ void updateSpaceWarning(void *data)
         if (pressedButtons[0] & ButtonA) {
             forceControllerCheck = 0;
             work->message = NoSaveMessage;
-            gameSave.settings[1] = 0;
+            gameSave.data.settings[1] = 0;
             finished = 1;
         } else if (pressedButtons[0] & ButtonB) {
             work->message = ConfirmExit;
@@ -201,7 +201,7 @@ void updateSpaceWarning(void *data)
     case 20:
         if (sharedPressed & ButtonA) {
             work->message = NoSaveMessage;
-            gameSave.settings[1] = 0;
+            gameSave.data.settings[1] = 0;
             finished = 1;
         } else if (sharedPressed & ButtonB) {
             work->message = ConfirmExit;

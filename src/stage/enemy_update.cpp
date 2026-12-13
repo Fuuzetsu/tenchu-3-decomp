@@ -35,7 +35,7 @@ void updateEnemy(void *task)
             }
             actor->combatFlags = 0;
             actor->type = actorTypes[PLACEMENT.type];
-            switch (gameSave.difficulty) {
+            switch (gameSave.data.difficulty) {
             case 0: difficulty = 1; break;
             case 1: difficulty = 2; break;
             case 2: difficulty = 4;

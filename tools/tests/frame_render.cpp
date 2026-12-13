@@ -39,7 +39,7 @@ DrawQueue drawQueue;
 Camera cameras[4], *primaryCamera = cameras, *secondaryCamera = cameras + 1;
 ProjectionSettings viewports[3];
 ControllerPort controllerPorts[4];
-SaveData gameSave;
+SaveBuffer gameSave;
 VoiceService voiceService;
 OnlineTasks onlineTasks;
 int onlineEnabled, sessionConnected, sessionHost, jointPlayback, playbackPaused;
@@ -135,7 +135,7 @@ extern "C" int Present(void *, void *, void *, void *)
 int main()
 {
     GameApplication app;
-    gameSave.effectsVolume = 55;
+    gameSave.data.effectsVolume = 55;
     controllerPorts[0].handle = controllerPorts[1].handle = &app;
     playerPort[0] = 0;
     playerPort[1] = 1;

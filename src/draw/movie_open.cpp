@@ -28,7 +28,7 @@ struct MovieHeader {
                                            MovieYuy2, 0, &movieTextures[index])
 
 #define SET_MOVIE_LEVELS(mix, levels)                                         \
-    volume = volumeSetting(gameSave.musicVolume) / 16383.0f;                  \
+    volume = volumeSetting(gameSave.data.musicVolume) / 16383.0f;             \
     if (volume != 0.0f)                                                       \
         attenuation = clampLevel(-10000, (int)(log10(volume) * 2000.0f), 0);  \
     else                                                                      \
