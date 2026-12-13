@@ -455,6 +455,7 @@ void checkMagicSpark();
 void checkCutWave();
 void checkArmEffects();
 void checkEctoplasm();
+void checkVanish();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -498,6 +499,7 @@ int main()
     checkCutWave();
     checkArmEffects();
     checkEctoplasm();
+    checkVanish();
     checkCutParticles();
     checkRibbons();
 }

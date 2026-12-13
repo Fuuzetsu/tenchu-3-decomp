@@ -1,3 +1,4 @@
+#include "vanish.h"
 #include "actor_events.h"
 #include "enemy.h"
 #include "linkage.h"
@@ -88,7 +89,6 @@ void clearAttachmentHighlight(ActorAttachment *attachment)
         attachment->children[1]->lighting.highlighted = 0;
 }
 
-void createDeathAura(ModelLighting *model);
 
 int updateFallingActor(Actor *actor)
 {

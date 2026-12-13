@@ -292,6 +292,7 @@
 000de6e0 000deb50 reviewed Ground dust, sparks and recorded effects
 000e0f50 000e21e0 reviewed Fire arrow hit and attached effects
 000e3740 000e3740 library D3DX four-vector scalar division inline
+000e6fd0 000e7560 reviewed Death aura, vanish and spout particles
 000e8460 000ea5c0 reviewed McGun replay layers
 000eaac0 000eca00 reviewed Spotlights and ending effects
 000ecb30 000ee1d0 reviewed Electrical damage and cutscene arcs
@@ -393,6 +394,8 @@
 00176d40 001774f0 reviewed Skull aura and capture detail
 00177d40 00177d40 reviewed Starting an enemy task
 00177d60 0017aca0 reviewed Ectoplasm and the Siki trail
+0017b480 0017c240 reviewed Death aura, vanish and spout particles
+0017eaf0 001800d0 reviewed Death aura, vanish and spout particles
 00180150 00184680 reviewed Live and recorded explosions
 00184ac0 00186580 reviewed Smoke ball and fuse tracking
 001868c0 0018b6c0 reviewed SINM bursts, power auras and change clouds

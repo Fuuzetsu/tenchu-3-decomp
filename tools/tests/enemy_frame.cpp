@@ -33,7 +33,7 @@ void playActorVoice(Actor *, int) { ++voices; }
 int deathSlotActive(Actor *) { return 0; }
 void unregisterPlayer(int) {}
 void addPlayerCameraFlags(short, unsigned short) {}
-void createDeathAura(ModelLighting *) {}
+Task *createDeathAura(ModelLighting *) { return 0; }
 void queueHealthDisplay(int player, Actor *, int, unsigned flags)
 {
     ++healthDisplays;

@@ -188,6 +188,7 @@ case "${1:-}" in
         tools/tests/cut_wave.cpp src/stage/{cut_wave,cut_wave_draw,rising_rock}.cpp \
         tools/tests/arm_effect.cpp src/stage/{arm_effect,arm_draw,arm_spark,magic_guard}.cpp \
         tools/tests/ectoplasm.cpp src/stage/{ectoplasm,ectoplasm_draw}.cpp \
+        tools/tests/vanish.cpp src/stage/{death_aura,vanish,vanish_draw,spout}.cpp \
         src/stage/{siki_trail,siki_draw}.cpp \
         src/stage/{mc_gun,mc_particles,mc_draw}.cpp \
         src/stage/{cut_orb,cut_orb_draw}.cpp \

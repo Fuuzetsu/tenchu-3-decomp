@@ -1,14 +1,7 @@
 #pragma once
 
 #include "cut_actions.h"
-
-template<int N> struct RisingColumns {
-    Vec4 position[N], base[N], velocity[N];
-    short tile[N];
-    float size[N];
-    unsigned char alpha[N];
-    short timer[N], phase[N];
-};
+#include "rising_columns.h"
 
 struct WaveColumns : RisingColumns<64> {};
 struct RockColumns : RisingColumns<40> {};

@@ -53,6 +53,7 @@ UNIT_FLAGS = {
     "stage/send_menu.cpp": ["/GS"],
     "stage/session_update.cpp": ["/GS"],
     "stage/sinm.cpp": ["/GS"],
+    "stage/spout.cpp": ["/GS"],
     "stage/skill_cast.cpp": ["/GS"],
     "stage/smoke_ball.cpp": ["/GS"],
     "stage/wrath.cpp": ["/GS"],

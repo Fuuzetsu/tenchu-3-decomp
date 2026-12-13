@@ -5863,3 +5863,29 @@ Tests check the two view queues, wind, fade timing, the trail's
 first eight accelerations, its full extension and retraction,
 and capture coordinates in local and online layouts. Both copies
 of the solid strip use the first view, like the Ectop glow.
+
+## Death aura, vanish and spout particles
+
+The DAura used on model 44 samples sixteen joints once. Vanish
+uses the same joint order and a longer set of durations, with a
+single joint for models 41, 55, 56 and 57. Both choose particle
+counts using the distance to the first sampled joint. The death
+beam rises from the second joint, which also starts a mode 3
+ofuda effect. The cutscene aura uses the same task label but
+tracks a live joint.
+
+A Vanish ember group occupies 172 bytes. Its update handles
+four embers. Close views draw up to eight, reading the four
+velocities as extra positions and the phases as timers. The
+overlaid fields keep those reads inside the original group.
+A test moves the extra positions in front of the camera and
+checks all four additional submissions, including opacity
+from the low and high bytes of the first timer. Far views still
+submit just one ember and two smoke particles.
+
+Spout uses the rising column geometry from the cutscene wave.
+It uses an identity matrix translated to each midpoint and
+alternates two colors. Replay 31 writes the six color bytes
+in pairs across three shorts. Tests check those shorts, both
+colors, halved alpha, the 85-unit dark variant and the joint
+flash that starts two steps beyond a sampled joint.

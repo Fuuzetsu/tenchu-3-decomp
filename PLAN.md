@@ -1658,3 +1658,8 @@ and 51 generated functions.
 
 Twenty-two functions match. The totals are 3,535 reviewed
 and 51 generated functions.
+
+## Death aura, vanish and spout particles
+
+Twenty-six functions and three 16-entry tables match. The totals
+are 3,561 reviewed and 51 generated functions.
