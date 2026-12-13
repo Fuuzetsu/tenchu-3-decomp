@@ -1,11 +1,12 @@
+        enum { pointCount = sizeof(bolt->point[0]) / sizeof(Vec4) };
         test = ApiVector4(0, 0, 0, 1);
         int point, count;
-        for (point = 0; point < 8; ++point) {
+        for (point = 0; point < pointCount; ++point) {
             test.x += bolt->point[slot][point].x;
             test.y += -bolt->point[slot][point].y;
             test.z += bolt->point[slot][point].z;
         }
-        test /= 8;
+        test /= pointCount;
         test.w = 1;
         world.rows[3].x = FLOAT_COMPONENT(test.x);
         world.rows[3].y = FLOAT_COMPONENT(test.y);
@@ -18,7 +19,7 @@
         appendEffectWord(sizeof(TexturedPoint));
         appendEffectMatrix(&world);
         count = 0;
-        for (point = 0; point < 8; ++point) {
+        for (point = 0; point < pointCount; ++point) {
             face[0].x = -test.x + bolt->point[slot][point].x - 16;
             face[1].x = -test.x + bolt->point[slot][point].x + 16;
             face[2].x = -test.x + bolt->point[slot][point].x - 16;

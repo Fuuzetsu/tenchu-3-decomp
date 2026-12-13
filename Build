@@ -173,6 +173,8 @@ case "${1:-}" in
         tools/tests/auras.cpp src/stage/{aura_breath,aura_smoke,second_aura,second_aura_draw,skull,skull_draw,head_aura,head_draw,sphere_draw,sphere_glow}.cpp \
         tools/tests/cut_lights.cpp src/model/lighting.cpp src/stage/{cut_fade,cut_fuse,cut_light_commands,cut_lights,fuse,fuse_draw}.cpp \
         tools/tests/cut_commands.cpp src/stage/{cut_commands,cut_moth,cut_dust,cut_aura,cut_curse,cut_sprites_draw,wind}.cpp \
+        src/stage/{cut_orb,cut_orb_draw}.cpp \
+        src/stage/{enchant_burst,enchant_draw,enchant_motion,enchantment}.cpp \
         src/stage/{ayame_sparks,ayame_sparks_draw,iza_light,iza_light_draw,wand_light}.cpp \
         src/stage/{cut_sphere,discharge}.cpp \
         tools/tests/cut_particles.cpp src/stage/{appear,appear_draw,cut_circle,hya_draw,hya_effects,life_draw,life_effects,life_motion,mirror}.cpp src/draw/textured_point.cpp \

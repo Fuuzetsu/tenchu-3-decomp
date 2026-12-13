@@ -1562,3 +1562,9 @@ healing, model fade, fuse, wand, AyaSpk and IzaEf. The totals are
 The 28-entry callback table and 31 functions match, including
 MothF, CDust, DAura, HdMoe and Curse. The totals are 3,172 reviewed
 and 51 generated functions.
+
+## Orb trails and enchantment effects
+
+Thirty functions match, covering RBall, both Encha variants and
+Enced, including tracked effects 98 through 101. The totals are
+3,202 reviewed and 51 generated functions.

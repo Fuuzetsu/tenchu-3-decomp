@@ -5471,3 +5471,30 @@ A zero index would read before the array, so the fixture uses index
 one. It checks the midpoint, tile animation and 60-frame fade limit.
 The tests also exercise alternate draws, wind drift, range culling,
 cut changes, stage shutdown and scene cancellation.
+
+## Orb trails and enchantment effects
+
+The two RBall modes always follow joint 20, although they store
+the requested joint. Four trails shift 18 samples each. The first
+six segment starts wrap their alpha through a byte. The point
+pass uses all 18 samples to place each batch. The optional Sphe2
+follows the center and reaches alpha 189 before settling at 180.
+Its final 29 steps leave alpha at 35 until the cut changes.
+
+Encha has a joint-driven form with a 60-frame ramp and a tracked
+point form with a 30-frame ramp. Both drive two glows, 40 sprites
+and ten arcs. A steady effect stays at the maximum radius until
+given a fade command. The split-screen loop sends both arc passes
+to view zero. With the glows culled, the test sees 60 submissions
+to the first view and 40 to the second. Enced takes a snapshot
+instead of following the source. Its rotating flash ends before
+the dust. The renderer checks the addresses of the phase and life
+arrays, so even expired slots can submit transparent quads.
+
+The command tests now run the orb, enchantment and burst in the
+scheduler. They verify both trail batches, the animation boundaries,
+the split-screen counts, stage 6 cancellation and the child stop
+flags. The tracked path tests effects 98 through 101, a full ID
+pool, position updates and client timeout using local fixtures.
+The original failed-allocation write through a null task remains
+in the tracked constructor and is excluded from runtime tests.

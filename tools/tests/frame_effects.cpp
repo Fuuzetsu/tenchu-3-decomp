@@ -24,6 +24,7 @@ static Actor actor, target;
 
 int randomInt() { return effectRoll; }
 int isSessionHost() { return host; }
+void setTestSessionHost(bool value) { host = value; }
 void playActorSound(unsigned short id, CollisionBody *source)
 {
     assert(source == &actor);

@@ -25,6 +25,8 @@ UNIT_FLAGS = {
     "stage/g_effect.cpp": ["/GS"],
     "stage/gero_ground.cpp": ["/GS"],
     "stage/grapple_draw.cpp": ["/GS"],
+    "stage/enchantment.cpp": ["/GS"],
+    "stage/enchant_burst.cpp": ["/GS"],
     "stage/fuse.cpp": ["/GS"],
     "stage/hit_spark.cpp": ["/GS"],
     "stage/hook_draw.cpp": ["/GS"],

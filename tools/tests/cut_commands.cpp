@@ -1,9 +1,12 @@
 #include "bleed.h"
 #include "cut_actions.h"
+#include "cut_orb.h"
 #include "cut_sprites.h"
 #include "life_effects.h"
-#include "settings.h"
 #include "effect_render.h"
+#include "enchantment.h"
+#include "recorded_frame.h"
+#include "settings.h"
 #include "mission_event.h"
 #include "model_motion.h"
 #include "screen.h"
@@ -21,31 +24,9 @@ static JointPose joints[34];
 static Vec4 value;
 Portal *stagePortal;
 
-struct Enchantment { short mode; };
-static Enchantment spell;
-static int ballMode;
-Enchantment *createEnchantment(ModelLighting *model, short joint)
-{
-    assert(model == &actor.lighting && joint == 12);
-    return &spell;
-}
-void changeEnchantment(Enchantment *effect, short mode)
-{
-    assert(effect == &spell);
-    effect->mode = mode;
-}
-Task *endEnchantment(ModelLighting *model, short joint)
-{
-    assert(model == &actor.lighting && joint == 12);
-    spell.mode = -1;
-    return nullptr;
-}
-Task *createRBall(ModelLighting *model, short joint, short mode)
-{
-    assert(model == &actor.lighting && joint == 12);
-    ballMode = mode;
-    return nullptr;
-}
+void setTestSessionHost(bool value);
+void setTestPositionActive(bool value);
+extern int online;
 
 static void command(int stage, int type)
 {
@@ -166,6 +147,160 @@ static void checkDust()
     assert(!stageWind);
 }
 
+static void checkOrbs()
+{
+    for (int stage : {4, 17}) {
+        command(stage, stage == 4 ? 7 : 0);
+        auto *orb = static_cast<CutOrb *>(taskHead->next);
+        assert(orb->joint == 12 && orb->center.x == 20 && orb->time == 70);
+        assert(orb->next == orb->glow && orb->glow->source == &orb->center);
+        joints[20].world.rows[3].x = 50;
+        tick();
+        assert(orb->center.x == 50 && orb->glow->alpha == 9);
+        assert(orb->trails.point[3][17].x == 50 && orb->trails.life[3] == 9);
+        auto *lines = EFFECT_WORDS(0) + EFFECT_OFFSETS(0)[0];
+        auto *points = EFFECT_WORDS(0) + EFFECT_OFFSETS(0)[4];
+        assert(lines[25].bits == 0x686e80b2 && lines[22 + 17 * 24].bits == 17);
+        assert(points[25].bits == 0x026e80b2 && points[22 + 18 * 24].bits == 18);
+        orb->trails.velocity[0].x = 2;
+        tick();
+        assert(orb->trails.point[0][0].x == 52 && orb->trails.point[0][1].x == 50);
+        for (int i = 2; i < 21; ++i)
+            tick();
+        assert(orb->glow->alpha == 189);
+        tick();
+        assert(orb->glow->alpha == 180);
+        for (int i = 22; i < 71; ++i)
+            tick();
+        assert(!orb->time && orb->glow->alpha == 35);
+        ++eventCut;
+        tick();
+        assert(!effectCount[0] && orb->glow->stop);
+        finish();
+        joints[20].world.rows[3].x = 20;
+
+        command(stage, stage == 4 ? 8 : 1);
+        orb = static_cast<CutOrb *>(taskHead->next);
+        assert(!orb->mode && !orb->time && taskCount == 3);
+        tick();
+        assert(effectCount[0] == 8);
+        tick(1);
+        assert(effectCount[0] == 8 && orb->trails.life[0] == 9);
+        finish();
+    }
+}
+
+static void checkEnchantment()
+{
+    currentStage = 6;
+    setTestPositionActive(false);
+    command(6, 1);
+    auto *spell = cutEnchantment;
+    assert(taskCount == 5 && spell->joint == 12 && spell->time == 60);
+    assert(spell->inner->source == &spell->center && spell->outer->source == &spell->center);
+    tick();
+    assert(!spell->radius && spell->time == 59 && effectCount[0] == 50);
+    tick();
+    assert(spell->inner->radius == 0.6f && spell->outer->radius == 1.2f);
+    assert(spell->sparks.tile[39] == 3 && color() == 0x14504060);
+
+    // The second arc pass also goes to the first view.
+    auto savedView = secondViewMatrix, savedProjection = secondProjection;
+    secondViewMatrix = firstViewMatrix;
+    secondProjection = firstProjection;
+    gameFlags = SplitScreen;
+    resetEffectQueue();
+    runTasks(1);
+    assert(effectCount[0] == 60 && effectCount[1] == 40 && spell->time == 58);
+    gameFlags = 0;
+    secondViewMatrix = savedView;
+    secondProjection = savedProjection;
+
+    for (int i = 2; i < 61; ++i)
+        tick();
+    assert(spell->mode == EnchantSteady && spell->time == 60 && spell->radius == 60);
+    command(6, 2);
+    assert(spell->mode == EnchantFading && spell->time == 60);
+    for (int i = 0; i < 60; ++i)
+        tick();
+    assert(!spell->time && spell->radius == 1 && effectCount[0] == 10);
+    tick();
+    assert(spell->inner->stop && spell->outer->stop);
+    finish();
+
+    command(6, 1);
+    missionFlags = 0;
+    tick();
+    assert(!(cutEnchantment->taskFlags & TaskActive));
+    finish();
+    missionFlags = SceneRunning;
+    cutEnchantment = nullptr;
+    command(6, 3);
+    auto *burst = static_cast<EnchantBurst *>(taskHead->next);
+    assert(burst->center.x == 12 && burst->time == 60);
+    tick();
+    assert(effectCount[0] == 30 && !burst->flash.alpha);
+    tick();
+    assert(effectCount[0] == 31 && burst->flash.radius == 2 && burst->flash.alpha == 80);
+    for (int i = 2; i < 60; ++i)
+        tick();
+    assert(!burst->time && !burst->flash.life && burst->dust.phase[29] == 2);
+    assert(effectCount[0] == 30 && color() == 0x804040);
+    tick();
+    assert(!effectCount[0]);
+    finish();
+}
+
+static void checkTrackedEnchant()
+{
+    Vec4 position = {30, 10, 200, 1};
+    online = 1;
+    setTestSessionHost(true);
+    clearRecordedEffects();
+    unsigned savedMask = recordedEffectMask;
+    recordedEffectMask = 3;
+    auto *spell = static_cast<Enchantment *>(createEnchant(&position));
+    assert(spell->id == 2 && recordedEffectMask == 7 && spell->time == 30);
+    assert(shortEffectCount == 1 && shortEffects[0].type == 98 && shortEffects[0].option == 2);
+    position.x += 5;
+    tick();
+    assert(spell->center.x == 35 && shortEffects[1].type == 99 && shortEffects[1].value[0] == 35);
+    changeEnchant(spell, EnchantFading);
+    assert(recordedEffectMask == 3 && shortEffects[2].type == 101 && shortEffects[2].option == 2);
+    auto *burst = static_cast<EnchantBurst *>(endEnchant(&position));
+    assert(shortEffectCount == 4 && shortEffects[3].type == 100 && burst->center.x == 35);
+    tick();
+    assert(spell->time == 29 && spell->radius == 30 && shortEffectCount == 4);
+    finish();
+
+    recordedEffectMask = ~0u;
+    clearRecordedEffects();
+    spell = static_cast<Enchantment *>(createEnchant(&position));
+    assert(spell->id == 255);
+    tick();
+    changeEnchant(spell, EnchantFading);
+    assert(!shortEffectCount);
+    finish();
+    recordedEffectMask = savedMask;
+
+    setTestSessionHost(false);
+    auto savedId = recordedEffectId;
+    int savedTimer = recordedTimers[5];
+    recordedEffectId = 5;
+    recordedTimers[5] = 1;
+    spell = static_cast<Enchantment *>(createEnchant(&position));
+    tick();
+    assert(spell->id == 5 && spell->mode == EnchantGrowing);
+    tickRecordedTimers();
+    tick();
+    assert(spell->mode == EnchantFading && spell->radius == 30 && spell->time == 29);
+    assert(!shortEffectCount);
+    finish();
+    recordedEffectId = savedId;
+    recordedTimers[5] = savedTimer;
+    online = 0;
+}
+
 static void checkDispatch()
 {
     unsigned active = 0;
@@ -217,19 +352,6 @@ static void checkDispatch()
     command(4, 9);
     assert(!portal.visible);
     stagePortal = nullptr;
-    for (int stage : {4, 17}) {
-        ballMode = -1;
-        command(stage, stage == 4 ? 7 : 0);
-        assert(ballMode == 1);
-        command(stage, stage == 4 ? 8 : 1);
-        assert(!ballMode);
-    }
-    command(6, 1);
-    assert(cutEnchantment == &spell);
-    command(6, 2);
-    assert(spell.mode == 2);
-    command(6, 3);
-    assert(spell.mode == -1);
 }
 
 void checkCutCommands()
@@ -260,6 +382,9 @@ void checkCutCommands()
     }
     checkSprites();
     checkDust();
+    checkOrbs();
+    checkEnchantment();
+    checkTrackedEnchant();
     checkDispatch();
     primaryCamera = savedCamera;
     currentStage = savedStage;
