@@ -76,8 +76,8 @@ int main()
     assert(!audio->stream && audio->track == -1 && audio->musicState == MusicIdle);
     for (auto &slot : audio->effects)
         assert(!slot.sound && slot.id == 0xffff && slot.channel == 0xffff);
-    for (auto parameter : audio->environment.parameters)
-        assert(!parameter);
+    AudioEnvironment dry = {};
+    assert(!memcmp(&audio->environment, &dry, sizeof(dry)));
 
     gameSave.effectsVolume = 100;
     gameSave.musicVolume = 0;

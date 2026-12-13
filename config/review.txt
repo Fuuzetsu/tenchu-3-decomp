@@ -1087,10 +1087,13 @@
 002bf2b0 002bf5c0 reviewed Settings and game audio
 002bf5e0 002bf6d0 reviewed Game audio startup
 002bf6e0 002bf8f0 reviewed Settings and game audio
+002bf9a0 002bfbb0 reviewed Actor sound range and room selection
 002bfcf0 002bfcf0 reviewed Sliding doors and keys
 002bfd30 002bff50 reviewed Settings and game audio
+002bff60 002c0090 reviewed Actor sound range and room selection
 002c03b0 002c03b0 reviewed Settings and game audio
 002c03e0 002c03e0 reviewed Listener tracking and sound mixing
+002c0400 002c0400 reviewed Actor sound range and room selection
 002c0420 002c0e20 reviewed Inventory and carried items
 002c3060 002c3620 reviewed Inventory and carried items
 002ca1b0 002ca1b0 reviewed Matrices and projection

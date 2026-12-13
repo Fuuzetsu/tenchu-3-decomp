@@ -6369,3 +6369,26 @@ starts sound 79 at the origin with looping enabled. The host test stalls
 the extraction twice, checks the initial slots and environment, then
 swaps the volume settings and re-enters startup. The device and archive
 operations are test doubles.
+
+## Actor sound range and room selection
+
+The three listener presets store room and high-frequency levels, decay,
+reflection and reverb settings, diffusion, density and reference frequency.
+Stage zero has three open boxes with lower height limits. Stage one has
+one box. Stages 4, 10 and 12 always select the default reverb and stage
+13 tests height alone. The game updates the room for each present player
+in sequence, then picks the closer player for the sound, favoring the
+first on ties. With two players the last room applied can therefore
+belong to the farther player.
+
+Playback records the original ID even with no listeners. Categories up
+to four shift IDs 1001 through 1999 by 1000 when the source differs
+from player one. Both reverb branches make the same call. The heading
+and level arguments survive in the caller but are unused by that call.
+Modes 0, 1 and 3 center sounds nearer than 180 and discard those beyond
+1500. The other path checks X equality alone. The host tests cover the
+box faces and height limits, player selection, both range thresholds,
+ID endpoints and conversion between the game and device X axes.
+
+The listener mode and timer frequency getters share an instruction
+sequence. The build checks each member against the same address.

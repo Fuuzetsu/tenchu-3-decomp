@@ -1801,3 +1801,10 @@ bytes and 250 exception bytes. The earliest confirmed exception cleanup
 now begins at 0x33a470. There are 3,914 reviewed functions and 2,050
 unclassified entries. All 531 banks passed disc verification after the
 mixer lifecycle changes.
+
+## Actor sound range and room selection
+
+Five entries add 1,872 instruction bytes and 50 bytes of switch
+tables. The room presets, constants and per-player mask also match.
+The current estimate is 5,964 game functions, with 3,919 reviewed
+and 2,045 unclassified.

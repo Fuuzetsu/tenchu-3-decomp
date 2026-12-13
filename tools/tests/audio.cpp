@@ -143,7 +143,7 @@ extern "C" int setDeviceOrientation(void *, float, float, float, float x, float 
 }
 extern "C" int setDeviceEnvironment(void *, const AudioEnvironment *settings, unsigned mode)
 {
-    assert(settings->parameters[11] == 123 && mode == 1);
+    assert(settings->hfReference == 123 && mode == 1);
     return ++environments;
 }
 
@@ -411,7 +411,7 @@ static void checkListener()
     audio.update();
     assert(scene.position.x == 8 && positionWrites == 2);
     AudioEnvironment room = {};
-    room.parameters[11] = 123;
+    room.hfReference = 123;
     audio.setEnvironment(room);
     audio.setEnvironment(room);
     assert(environments == 1);
