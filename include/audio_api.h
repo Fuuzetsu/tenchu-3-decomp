@@ -34,6 +34,10 @@ public:
     void *device();
     void markChanged();
     void setEnvironment(const AudioEnvironment *settings);
+    void update();
+    bool usesBank(SoundBank *bank);
+    void stopBank(SoundBank *bank);
+    int createEffect(SoundBank *bank, AudioSample *sample, AudioScene *scene, SoundEffect **out);
     int retireEffect(SoundEffect *sound);
     void clearEffects();
     void openStream(const char *path, MusicStream **stream);
@@ -121,11 +125,41 @@ public:
 
 void __stdcall soundCallback(void *context, unsigned event, unsigned status);
 
+struct SampleIterator {
+    AudioSample **item;
+    SampleIterator(AudioSample **entry);
+    SampleIterator &operator++();
+    AudioSample *&operator*() const;
+    bool operator!=(const SampleIterator &other) const;
+};
+
+struct SampleList {
+    unsigned char storage[16];
+    SampleList();
+    ~SampleList();
+    SampleIterator begin();
+    SampleIterator end();
+    AudioSample *&operator[](unsigned index);
+    void push_back(AudioSample *const &sample);
+    void clear();
+};
+
 class SoundBank {
 public:
+    AudioMixer *mixer;
+    SampleList samples;
+    unsigned char *preload;
+    SampleHeader *headers;
+    unsigned count, alignment;
+    int stream;
+    MediaArchive *files;
+    int step;
+    AudioPath archiveDir, preloadName, tailName, cacheDir;
+
+    SoundBank(AudioMixer *owner = 0);
     int getSound(SoundEffect **out, unsigned sample, AudioScene *scene);
-    void open(const char *folder, const char *language, MediaArchive *archive,
+    int open(const char *folder, const char *language, MediaArchive *archive,
               const char *preload, const char *tail);
-    void close();
+    int close();
     bool ready();
 };

@@ -14,6 +14,7 @@ struct AudioPath {
 };
 
 AudioPath operator+(const AudioPath &prefix, const char *name);
+AudioPath operator+(const AudioPath &directory, const AudioPath &filename);
 
 extern const char *trackNames[66];
 extern const char *stageBankNames[69];

@@ -66,3 +66,7 @@ int AudioSample::read(unsigned offset, unsigned char *out, unsigned size, AudioR
         *actual = loaded;
     return 0;
 }
+
+AudioSample::~AudioSample()
+{
+}

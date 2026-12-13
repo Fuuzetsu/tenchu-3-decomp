@@ -1,4 +1,5 @@
 #include "audio_api.h"
+#include "audio_path.h"
 #include "block_pool.h"
 #include "file_api.h"
 #include "stage.h"
@@ -192,25 +193,6 @@ int SoundBank::getSound(SoundEffect **out, unsigned sample, AudioScene *scene)
 }
 BlockPool resourcePool;
 
-AudioPath::AudioPath() { storage[0] = 0; }
-AudioPath::AudioPath(const char *text) { *this = text; }
-AudioPath::~AudioPath() {}
-const char *AudioPath::c_str() { return (const char *)storage; }
-AudioPath &AudioPath::operator=(const char *text)
-{
-    assert(strlen(text) < sizeof(storage));
-    strcpy((char *)storage, text);
-    return *this;
-}
-AudioPath &AudioPath::operator=(const AudioPath &other)
-{
-    return *this = (const char *)other.storage;
-}
-AudioPath operator+(const AudioPath &prefix, const char *text)
-{
-    return AudioPath((string((const char *)prefix.storage) + text).c_str());
-}
-
 TrackIterator::TrackIterator(TrackEntry *entry) : item(entry) {}
 TrackEntry &TrackIterator::operator*() const { return *item; }
 bool TrackIterator::operator!=(const TrackIterator &other) const { return item != other.item; }
@@ -272,15 +254,19 @@ void BlockPool::release(PoolAddress *handle)
     assert(handle && *handle == mapping);
     ++releases;
 }
-void SoundBank::open(const char *root, const char *dir, MediaArchive *archive,
+SampleList::SampleList() {}
+SampleList::~SampleList() {}
+SoundBank::SoundBank(AudioMixer *owner) : mixer(owner) {}
+int SoundBank::open(const char *root, const char *dir, MediaArchive *archive,
                      const char *data, const char *tail)
 {
     opened = this;
     folder = root;
     language = dir;
     source = archive;
-    samples = data;
-    tailName = tail;
+    ::samples = data;
+    ::tailName = tail;
+    return 0;
 }
 bool SoundBank::ready() { return readyFlag; }
 

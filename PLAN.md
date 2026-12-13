@@ -1756,3 +1756,10 @@ more library functions.
 13 functions add 2,137 instruction bytes. The survey counts 3,848
 reviewed entries and 2,129 unclassified. The expanded disc check verifies
 all 531 preload/stream pairs including 20,348 samples with disk tails.
+
+## Loading and closing sound banks
+
+Five more reviewed functions add 1,886 instruction bytes and one
+20-byte switch table. The matching exception machinery adds 298 bytes.
+All 531 banks passed the loader test on the supplied Xbox disc. The
+survey has 3,853 reviewed and 2,124 unclassified entries.

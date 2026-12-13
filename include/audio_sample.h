@@ -29,6 +29,7 @@ struct AudioSample {
     unsigned alignment;
 
     AudioSample(SampleHeader *info, unsigned char *data, int stream, unsigned sectorSize);
+    ~AudioSample();
     SampleHeader *info();
     unsigned byteCount();
     int read(unsigned offset, unsigned char *out, unsigned size, AudioRead *request, unsigned *actual);

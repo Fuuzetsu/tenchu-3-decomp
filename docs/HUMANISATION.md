@@ -6240,3 +6240,27 @@ unaligned requests, short copies, failed and reordered reads, playback
 lengths, loop reset, the fade midpoint and both grace periods. They
 supply the stream interface and emulate completions without touching
 disk. Names for the two timed device operations are provisional.
+
+## Loading and closing sound banks
+
+Reviewed five functions. Opening a bank first tries to close any
+previous contents. A reference from the mixer stops that bank's
+effects and returns a failure code. The open loop updates the mixer
+and tries again. Once free, the loader probes the .mls cache file.
+A missing file starts extraction. A hit skips directly to the .mlp
+read. Other probe failures display the disc error.
+
+Each phase takes a separate poll, even after a successful read. Opening
+the stream uses asynchronous, unbuffered reads. After building the
+sample vector, the next call reports ready. The sample lookup clears
+the output pointer before checking the unsigned index. Closing frees
+the sample objects, stream handle and preload block. It does not reset
+the count or the header pointer. The root path helper and disk sector
+API names are inferred from the backslash search and alignment test.
+
+The host exercises replacement while busy, both cache paths, retries,
+bad handles and invalid indices. The disc check feeds each real .mlp
+into the recovered loader and checks every sample's in-memory bytes,
+offset of its first streamed read if any and decoded length. It
+compares the number of samples and total length per bank against the
+independent parser. Disk completions are simulated.

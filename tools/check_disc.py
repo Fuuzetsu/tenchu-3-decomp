@@ -608,6 +608,7 @@ def check_samples(disc, sector, entries):
         cursor = 4 + n * 36
         require(0 < n and cursor <= length, f"Invalid sound directory in {name}")
         stream_cursor = 0
+        decoded = 0
         for i in range(n):
             record = unpack_from("<IIIHHIIHHHHI", data, 4 + 36 * i)
             start, resident, stream, tag, channels, rate, bps = record[:7]
@@ -627,11 +628,18 @@ def check_samples(disc, sector, entries):
                 require(resident % 512 == 0, f"Unaligned split at {name} sample {i}")
                 stream_cursor += (size - resident + 511) & ~511
                 streamed += 1
-            total += size
+            decoded += size
         require(
             cursor <= length and stream_cursor <= stream_length, f"Overrun in {name}"
         )
+        result = subprocess.check_output(
+            [".build/test-bank_loader", "disc"], input=data, timeout=30
+        )
+        require(
+            tuple(map(int, result.split())) == (n, decoded), f"Bank mismatch in {name}"
+        )
         count += n
+        total += decoded
         banks += 1
     print(
         f"{banks} banks, {count} samples, {streamed} streamed, {total} PCM bytes verified"
@@ -819,6 +827,23 @@ def media(disc):
         check=True,
     )
     subprocess.run(["bash", "tools/tests/mesh.sh"], check=True)
+    subprocess.run(
+        [
+            "g++",
+            "-O2",
+            "-fno-strict-aliasing",
+            "-fno-builtin",
+            "-Iinclude",
+            "-D__stdcall=",
+            "-D__declspec(x)=",
+            "tools/tests/bank_loader.cpp",
+            "src/audio/bank_loader.cpp",
+            "src/audio/sample.cpp",
+            "-o",
+            ".build/test-bank_loader",
+        ],
+        check=True,
+    )
     contents = {k: media_archive(disc, k, harness) for k in "egimst"}
     total = sum(map(len, contents.values()))
     require(total == 8466, "Unexpected media entry count")
