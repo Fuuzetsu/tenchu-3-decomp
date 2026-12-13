@@ -1590,3 +1590,8 @@ reviewed and 51 generated functions.
 Fourteen functions, both red light presets and the two effect
 origins match. The totals are 3,275 reviewed and 51 generated
 functions.
+
+## Joint playback mist
+
+Two functions and the 3,544-byte overlay record match. The totals
+are 3,277 reviewed and 51 generated functions.

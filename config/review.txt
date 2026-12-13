@@ -338,6 +338,7 @@
 0013c3f0 0013fdb0 reviewed Stage 9 boss effects
 00140250 00141160 reviewed Kagura and wolf scene effects
 00141cd0 001421c0 reviewed Player joint scene overlay
+00142d20 00142d40 reviewed Joint playback mist
 00143ae0 00143ae0 reviewed Actor animation blending and shared motion
 00147b30 00147f10 reviewed Gero spray, trails and ground marks
 00159290 00159290 reviewed Falling paper charm and surface alignment

@@ -5588,3 +5588,14 @@ and joint 8 select a single expanding mark or a pair at joints
 Both split-screen submissions use view zero. Scheduler tests
 cover these timing differences, angle gating, lighting, spark
 batches, the mist limit, both actor paths and stage teardown.
+
+## Joint playback mist
+
+The frame loop branches on jointPlayback. When set, it updates a
+fixed PlayerJointEffect in view one. Otherwise it clears the entire
+record. This path advances 50 slots, draws all 50 and spans the
+whole display even when offline. The separate player task advances
+100 and clips its first 50 against each half in local play. Both
+versions share the motion, fades, textured layers and 640-step
+scroll. Host checks cover the unused upper slots, reset size,
+view selection and the scroll clamp.

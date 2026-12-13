@@ -41,3 +41,7 @@ void createPlayerJointEffect(JointScene *scene, int option);
 void updatePlayerJointEffect(void *data);
 void drawPlayerJointEffect(void *data);
 void renderJointOverlay(PlayerJointEffect *mist);
+
+extern PlayerJointEffect jointPlaybackMist;
+void resetJointPlaybackMist();
+void updateJointPlaybackMist();

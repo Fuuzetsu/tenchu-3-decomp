@@ -9,12 +9,12 @@ template <> void drawOrthoColor<InverseSourceAlpha>(int, unsigned) { assert(fals
 template <> void drawOrthoTexture<BlendOne>(int, unsigned) { assert(false); }
 template <> void drawOrthoTexture<InverseSourceAlpha>(int, unsigned) { assert(false); }
 
-static void checkLayer(int view, unsigned count, int scroll)
+static void checkLayer(int view, unsigned count, int scroll, bool fullWidth = false)
 {
     const EffectWord *base = EFFECT_WORDS(view);
     assert(effectCount[view] == count + 2);
-    float left = online ? 0 : view * 320;
-    float right = online ? 640 : (view + 1) * 320;
+    float left = online || fullWidth ? 0 : view * 320;
+    float right = online || fullWidth ? 640 : (view + 1) * 320;
     assert(base[0].bits == 41 && base[1].bits == EFFECT_ADDRESS(drawOrthoColor<InverseSourceAlpha>));
     assert(base[21].scalar == left && base[26].scalar == right);
     assert(base[25].bits == 0xff000000);
@@ -84,6 +84,23 @@ void checkJointEffect()
     runTasks(1);
     runTasks(0);
     assert(taskCount == 2 && !effectCount[0] && !effectCount[1]);
+    // Joint playback draws the whole of view one even with no online session.
+    resetJointPlaybackMist();
+    auto &playback = jointPlaybackMist;
+    updateJointPlaybackMist();
+    assert(!effectCount[0] && effectViewIndex == 1 && playback.frame == 1);
+    checkLayer(1, 50, 1, true);
+    assert(playback.phase[49] == 1 && !playback.phase[50]);
+    playback.scroll = 640;
+    playback.x[49] = 50;
+    playback.alpha[99] = 12;
+    resetEffectQueue();
+    updateJointPlaybackMist();
+    checkLayer(1, 50, 640, true);
+    assert(playback.alpha[49] == 1 && playback.alpha[99] == 12);
+    resetJointPlaybackMist();
+    assert(!playback.frame && !playback.phase[49] && !playback.alpha[99]);
+    resetEffectQueue();
     online = 1;
     roll = savedUnit;
     effectRoll = savedRoll;
