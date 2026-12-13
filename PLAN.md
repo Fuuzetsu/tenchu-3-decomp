@@ -2119,3 +2119,11 @@ effects and portrait flames still match with shared sampling and
 motion source. Both sanitizer checks pass. The survey has 4,150
 reviewed functions, 57 generated matches and 1,809 unclassified
 entries.
+
+## Single-player character selection
+
+Eight functions match across 6,542 bytes of code and tables.
+The menu harness passes 60 scheduler cases and both sanitizers.
+The selector archive checks pass on the supplied Xbox disc.
+The survey has 4,158 reviewed functions, 57 generated matches
+and 1,801 unclassified entries.

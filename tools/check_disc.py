@@ -310,7 +310,75 @@ def check_archives(disc):
         check=True,
     )
     game_over(disc, harness)
+    character_selection(disc, harness)
     result_archives(disc, harness)
+
+
+def character_selection(disc, harness):
+    """Verify the three shipped SELCHR directories and their legacy motion banks."""
+    tags = [b"K2Tx"] * 5 + [b"KMDv", b"TEXx", b"MTLt"]
+    motions = entries = 0
+    for lang in range(3):
+        path, length = unpack_from("<II", disc.image.read(0x4F32A8 + 8 * lang, 8))
+        name = disc.image.read(path, 24).split(b"\0")[0].decode("ascii")
+        require(name.endswith(";1"), name)
+        archive = disc.read(name[1:-2].replace("\\", "/"))
+        require(len(archive) <= length < len(archive) + SECTOR, name)
+        spans = []
+        for i, tag in enumerate(tags):
+            off, packed, size, _ = unpack_from(
+                "<4I", disc.image.read(0x4F32D8 + (lang * 8 + i) * 16, 16)
+            )
+            spans.append((off, off + packed))
+            data = archive[off : off + packed]
+            require(len(data) == packed, name)
+            actual = subprocess.check_output(
+                [harness, str(packed), str(size)], input=data
+            )
+            require(actual[:4] == tag and actual == reference(data, size), name)
+            entries += 1
+            if tag != b"MTLt":
+                continue
+            count = unpack_from("<I", actual, 4)[0]
+            require(count == (16 if lang == 0 else 15), name)
+            offsets = unpack_from(f"<{count}I", actual, 8)
+            require(offsets[0] == 80, name)
+            for start, end in zip(offsets, offsets[1:] + (len(actual),)):
+                marker, last, frames = unpack_from("<4sHH", actual, start)
+                require(marker == b"KMTv" and frames == last + 2, name)
+                require(end - start == 16 + 240 * ((frames + 1) // 2), name)
+                motions += 1
+            # The fourth list substitutes a Japanese-only Tesshu confirmation.
+            for actor in (0, 1, 3 if lang == 0 else 2):
+                table = unpack_from("<I", disc.image.read(0x4F3954 + 4 * actor, 4))[0]
+                for j in range(5):
+                    index = unpack_from("<I", disc.image.read(table + 8 * j, 4))[0]
+                    require(2 <= index < count + 2, name)
+        if lang == 0:
+            # SELCHRJ has a ninth packed texture beyond its eight directory entries.
+            start = max(end for _, end in spans)
+            tail = archive[start:]
+            require(len(tail) == 0x229B0, name)
+            decoded = subprocess.check_output(
+                [harness, str(len(tail)), str(0x46480)], input=tail
+            )
+            require(decoded == reference(tail, 0x46480), name)
+            require(
+                decoded[:4] == b"K2Tx"
+                and unpack_from("<HH", decoded, 16) == (640, 448),
+                name,
+            )
+            spans.append((start, len(archive)))
+        spans.sort()
+        require(
+            spans[0][0] == 0
+            and spans[-1][1] == len(archive)
+            and all(a[1] == b[0] for a, b in zip(spans, spans[1:])),
+            name,
+        )
+    print(
+        f"{entries} character selection entries, one extra texture and {motions} motion tracks verified"
+    )
 
 
 def game_over(disc, harness):

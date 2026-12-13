@@ -7294,3 +7294,27 @@ The native tests inspect all four vertices in every queued quad
 for both request sizes. Fifteen particles produce seven quads and
 twenty produce ten. They also check the random draw count, the
 double velocity step and the draw-only callback.
+
+## Single-player character selection
+
+The three on-screen positions map to Rikimaru, Tesshu and Ayame.
+Unlock bit 2 enables the center position. Otherwise Japanese text
+selects a two-figure layout, while the other languages still start
+three figures but skip the middle position. The release region
+selects the name tiles and the six flame placements independently.
+Each move changes the figure poses and distributes local light
+indices and ambient colors to the figures and scenery. The fire
+task computes two brightness waves but never applies the results.
+
+The selector waits for a signal from the figures before enabling
+input and another after a choice. Cancel and confirm are separate
+tests, in that order. Both paths wait for the music fade, shut down
+the child tasks and defer the result until after freeing the bank.
+
+Native tests exercise six language directories and two region
+branches, menu edges, both exit paths, delayed audio across timer
+wrap and the projected label packets. The disc test checks the
+five texture pages, model, textures and 46 animation tracks across
+the three shipped archives. The Japanese file also contains a
+packed 640 by 448 texture after the last listed entry. The loader
+never requests that trailing page through the directory.

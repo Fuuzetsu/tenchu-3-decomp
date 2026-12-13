@@ -1,0 +1,242 @@
+#include "audio.h"
+#include "block_pool.h"
+#include "character.h"
+#include "character_menu.h"
+#include "fade.h"
+#include "game_state.h"
+#include "input.h"
+#include "packet_api.h"
+#include "portrait_flame.h"
+#include "resource.h"
+#include "save.h"
+#include "settings.h"
+#include "stage_resources.h"
+#include "texture_cache.h"
+#include "view.h"
+#include <cassert>
+#include <cstring>
+
+unsigned short gameLanguage, releaseLanguage, stageLayout;
+unsigned stageSignals;
+static Camera camera;
+Camera *primaryCamera = &camera;
+ViewState primaryView;
+PacketCursor *packetCursor;
+TextureCache textureCache;
+TextureIndex::TextureIndex() {}
+TextureIndex::~TextureIndex() {}
+TextureCache::TextureCache() {}
+TextureCache::~TextureCache() {}
+
+static CharacterMenu *menu;
+static int loaded, released, pages, prepared, texture, drawn, channel, sound;
+static int scenery, effects, figures, shadows;
+static bool musicReady, allowFade;
+static unsigned char *ready;
+static SpritePacket labels[7];
+float randomUnit() { return .5f; }
+int randomBelow(int limit) { return limit / 2; }
+int musicState() { return MusicPlaying; }
+int playMusic(unsigned short track) { assert(track == 10); return musicReady; }
+int fadeMusic(unsigned short rate) { assert(rate == 550); return allowFade; }
+void startFade(int, FadeMode) {}
+int fadeComplete() { return allowFade; }
+int playChannelEffect(unsigned short id, unsigned char slot, unsigned short left, unsigned short right)
+{
+    assert(left == 0x3fff && right == left);
+    sound = id;
+    channel = slot;
+    return 1;
+}
+
+void prepareResource(int mode) { assert(!mode); }
+FileReadTask *startFileRead(const char *path, void *buffer, int size, unsigned char *done)
+{
+    assert(buffer && buffer == menu->archive && !*done);
+    assert(path == selectionFiles[gameLanguage].path && size == (int)selectionFiles[gameLanguage].size);
+    assert(!std::strncmp(path, "\\TDATA\\SELCHR", 13));
+    ready = done;
+    return nullptr;
+}
+
+int TextureCache::loadGroup(const char *name, int mode)
+{
+    assert(mode == -1 && loaded < 2);
+    assert(!std::strcmp(name, loaded ? "chr_sel_moji_E.con" : "charselect.con"));
+    ++loaded;
+    return 1;
+}
+void TextureCache::releaseGroup(const char *name)
+{
+    assert(!std::strcmp(name, released ? "chr_sel_effect_E.con" : "charselect.con"));
+    ++released;
+}
+int loadResultTexture(unsigned char *archive, ArchiveEntry *entry, int mode)
+{
+    assert(!mode && archive == menu->archive && entry == &selectionPages[gameLanguage][pages]);
+    return 30 + pages++;
+}
+void selectResultTexture(int slot, int mode)
+{
+    assert(!mode && slot == 29 + pages);
+}
+unsigned char *unpackEntry(const unsigned char *archive, const ArchiveEntry *entry)
+{
+    assert(archive == menu->archive && entry == &selectionPages[gameLanguage][7]);
+    void *bank;
+    resourcePool.allocate(&bank, entry->size);
+    *(unsigned *)bank = 0x744c544d;
+    return (unsigned char *)bank;
+}
+void prepareSprite(SpritePacket *, int corners) { assert(corners == 2); ++prepared; }
+PacketCursor *resetPacketBlend(PacketCursor *p) { drawn = 0; return p; }
+PacketCursor *setPacketBlend(PacketCursor *p, unsigned mode) { assert(mode == 68); return p; }
+PacketCursor *setPacketTexture(PacketCursor *p, int slot) { texture = slot; return p; }
+PacketCursor *packetState(PacketCursor *p, unsigned mode) { assert(!mode); return p; }
+PacketCursor *submitSprite(PacketCursor *p, const SpritePacket *sprite)
+{
+    assert(sprite->flags == EnableBlend && sprite->texture == texture && drawn < 7);
+    labels[drawn++] = *sprite;
+    return p;
+}
+
+SelectionScenery *startSelectionScenery(CharacterMenu *parent, int index)
+{
+    assert(parent == menu && index == scenery++);
+    return nullptr;
+}
+SelectionEffect *startSelectionEffect(CharacterMenu *parent, int index, int duration)
+{
+    assert(parent == menu && duration == 12 && index == effects++ + (menu->layout ? 10 : 0));
+    return nullptr;
+}
+SelectionShadow *startSelectionShadow(CharacterMenu *parent, int index)
+{
+    assert(parent == menu && !index);
+    ++shadows;
+    return nullptr;
+}
+CharacterFigure *startCharacterFigure(CharacterMenu *parent, int index)
+{
+    assert(parent == menu && index == figures++);
+    return nullptr;
+}
+PortraitFlame *startPortraitFlame(const Vec4 *origin, float width, int count)
+{
+    auto *task = (PortraitFlame *)createTask(nullptr, 200, sizeof(PortraitFlame), "test");
+    task->origin = *origin;
+    task->width = width;
+    task->count = count;
+    return task;
+}
+PortraitFlame *startPortraitHaze(const Vec4 *origin, float width, int count)
+{
+    return startPortraitFlame(origin, width, count);
+}
+
+static void frame(unsigned button = 0, unsigned stick = 0)
+{
+    pressedButtons[0] = button;
+    stickPressed[0] = stick;
+    ++frameTimers[UnpausedFrames];
+    runTasks(0);
+}
+
+static void checkMenu(bool unlocked, int target)
+{
+    unsigned result = 0;
+    loaded = released = pages = prepared = drawn = 0;
+    scenery = effects = figures = shadows = 0;
+    ready = nullptr;
+    musicReady = allowFade = false;
+    stageLayout = 99;
+    progress.unlocks = unlocked ? 4 : 0;
+    int layout = unlocked ? 1 : gameLanguage ? 2 : 0;
+    menu = openCharacterSelection(&result, 0);
+    assert(menu->layout == layout && menu->wind == stageWind && stageWind->period == 3000);
+    frame();
+    frame();
+    assert(menu->phase == 1 && ready && !loaded && (gameFlags & 0x1000000));
+    *ready = 1;
+    frame();
+    assert(!menu->archive && *(unsigned *)menu->motion == 0xf44c544d && pages == 5 && loaded == 2);
+    assert(!(gameFlags & 0x1800000) && menu->phase == 2);
+    frame();
+    assert(menu->update == updateCharacterMenu && shadows == 1);
+    assert(scenery == (layout ? 5 : 6) && effects == (layout ? 4 : 2) && figures == (layout ? 3 : 2));
+    assert(ambientColors[1].y == 0.319f && prepared == (releaseLanguage ? 9 : 12));
+    frame();
+    assert(camera.focalLength == 800 && camera.eye.y == -134.22202f);
+    Light saved[17];
+    std::memcpy(saved, lights, sizeof(saved));
+    frame();
+    assert(menu->timer == 20 && menu->visible == 0x30);
+    for (int i = 0; i < 23; ++i)
+        frame();
+    assert(menu->phase == 3 && menu->signals == 1 && !drawn);
+    assert(!std::memcmp(saved, lights, sizeof(saved)));
+    menu->signals |= 2;
+    frame();
+    frame();
+    assert(menu->phase == 5 && sound == 39);
+    musicReady = true;
+    frame();
+    frame();
+    assert(menu->phase == 100 && drawn == (unlocked ? 7 : 6));
+    frame();
+    assert(menu->flame->count == (releaseLanguage ? 300 : 205));
+    assert(menu->haze->count == (releaseLanguage ? 20 : 15));
+    assert(labels[drawn - 2].rgba == selectedColors[1]);
+    assert(labels[drawn - 2].corners[0].x == (1728 + (releaseLanguage ? 48 : 80)) * 16);
+    frame(0, Right);
+    assert(menu->cursor == (unlocked ? 1 : 2) && sound == 38);
+    frame(Right);
+    assert(menu->cursor == 2 && menu->pose[Ayame] == 2 && menu->lightSets[3][0] == 4);
+    frame(Left);
+    frame(Left);
+    if (target == Ayame || target == Tesshu)
+        frame(Right);
+    if (target == Ayame && unlocked)
+        frame(Right);
+    frame(target < 0 ? ButtonB : ButtonA);
+    frame();
+    assert(stageLayout == 99 && menu->phase == (target < 0 ? 800 : 700));
+    allowFade = true;
+    frame();
+    if (target >= 0) {
+        assert(stageLayout == target && menu->pose[target] == 4 && menu->phase == 701);
+        menu->signals |= 8;
+    }
+    for (int i = 0; !result && i < 24; ++i)
+        frame();
+    assert(result == (target < 0 ? 1u : 2u) && released == 2 && !stageWind);
+    frame();
+    assert(taskCount == 2);
+}
+
+int main()
+{
+    resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
+                      resourceEntries, ResourceSlots);
+    initTasks();
+    confirmButton = ButtonA;
+    cancelButton = ButtonB;
+    primaryView.viewProjection.rows[3].w = 1;
+    for (gameLanguage = 0; gameLanguage < 6; ++gameLanguage) {
+        for (releaseLanguage = 0; releaseLanguage <= 1; ++releaseLanguage) {
+            checkMenu(false, -1);
+            checkMenu(false, Ayame);
+            checkMenu(true, Rikimaru);
+            checkMenu(true, Tesshu);
+            checkMenu(true, Ayame);
+        }
+    }
+    sound = 0;
+    frameTimers[UnpausedFrames] = -2;
+    delaySelectionSound(nullptr, 57, 3, 3);
+    frame();
+    frame();
+    assert(!sound);
+    frame();
+    assert(sound == 57 && channel == 3);
+}

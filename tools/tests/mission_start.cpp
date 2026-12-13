@@ -1,3 +1,4 @@
+#include "character_menu.h"
 #include "multiplayer_menu.h"
 #include "mission_preview.h"
 #include "area_loading.h"
@@ -83,7 +84,7 @@ int onlineSessionActive() { return onlineEnabled; }
 void prepareMissionMenu() {}
 void openItemSelection(unsigned *choice) { selection = choice; }
 MultiplayerMenu *openMultiplayerMenu(unsigned *choice) { selection = choice; *selection = 0; return 0; }
-void openCharacterSelection(unsigned *choice, int mode) { assert(!mode); selection = choice; }
+CharacterMenu *openCharacterSelection(unsigned *choice, int mode) { assert(!mode); selection = choice; return 0; }
 void openMissionSelection(unsigned *choice) { selection = choice; *selection = 0; }
 MissionPreview *openMissionPreview(unsigned *choice, int stage) { selection = choice; menuStage = stage; return nullptr; }
 
