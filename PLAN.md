@@ -1719,3 +1719,18 @@ The disc tests passed at 3c79cdb with the known exceptions.
 
 Twenty-two functions match from 0x2eef60 through 0x2f1401.
 The totals are 3,785 reviewed and 51 generated functions.
+
+## VC7.1 standard library identification
+
+The compiler probes account for 231 previously unclassified entries
+and 20,824 instruction bytes in the audio and media regions. They
+cover strings, vectors, maps, deques, adapters, algorithms, allocators
+and exception helpers. Adjacent game-specific operations including
+0x28190 and 0x2a590 remain in scope. The four shared addresses in
+the probe's folded set retain their earlier classifications.
+
+The provisional game count falls from 6,226 to 5,995. The 3,785
+reviewed functions cover 1,816,231 of 2,965,670 instruction bytes.
+There are 2,210 unclassified entries. No library matches are credited
+as recovered game code. The complete comparison checks all tagged
+ranges on each run.

@@ -38,9 +38,12 @@
 00026b00 00026ce0 reviewed Settings and game audio
 00027250 00027510 reviewed Settings and game audio
 00027900 00027d10 reviewed Settings and game audio
+00027f00 00028130 library VC7.1 STL string and vector operations
+000281d0 00029570 library VC7.1 STL iterators, algorithms, containers, strings and exceptions
 000295b0 00029610 library C and C++ math inlines for cosf, sinf, fabs(float) and fabsf
 00029630 00029630 library D3DX three-vector constructor inline
 000296d0 000296d0 library D3DX three-vector length inline
+00029780 00029960 library VC7.1 STL character traits, placement new and exceptions
 00029990 000299c0 reviewed Media containers
 000299f0 000299f0 generated Media archive base destruction
 00029a10 00029a30 reviewed Media containers
@@ -1107,4 +1110,8 @@
 002f9900 002f9940 reviewed Attachment contact bounds and remote draws
 002f99c0 002f99c0 reviewed Lighting geometry
 002f9a30 002f9a70 reviewed Attachment contact bounds and remote draws
+002fa2c0 002fabd0 library VC7.1 STL vector and string operations
 002fad50 002fad50 generated Shared empty destructor
+002fbf40 002fee90 library VC7.1 STL map, deque, stack and related iterators and algorithms
+002feef0 002fef40 library VC7.1 STL out_of_range helpers
+003015a0 00301c80 library VC7.1 STL deque, allocators and fill_n

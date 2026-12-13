@@ -51,7 +51,9 @@ tested against this game's own code.
 [flake.nix](flake.nix) pins [wibo 1.2.0](https://github.com/decompals/wibo/releases/tag/1.2.0)
 and the Win32 7.1 compiler in the
 [20261205 tools release](https://github.com/dbalatoni13/compilers/releases/tag/compilers_20261205).
-Nix checks both hashes and extracts only the compiler and required DLLs.
+Nix checks both hashes and extracts the compiler, required DLLs and
+Win32 7.1 headers. Only the standard library identification probes use
+those headers. They are built separately from the game sources.
 No compiler, Xbox SDK, original executable or game data is checked in.
 
 ## Graphics interfaces

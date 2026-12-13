@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 from coff import Contribution, read_object
+from library_probe import verify_library
 from regions import audit
 from vertex_shader import build_shaders
 from xbe import Image, ORIGINAL, ROOT, verify
@@ -206,7 +207,9 @@ def check(selected: str | None = None) -> None:
     image = Image(ORIGINAL.read_bytes())
     rebuilt = bytearray(image.data)
     entries = read_map(ROOT / "config/symbols.txt")
-    audit(image, entries.values())
+    spans, _ = audit(image, entries.values())
+    if not selected:
+        verify_library(image, spans, FLAGS, BUILD)
     addresses = {s: p.address for s, p in entries.items()}
     units = sorted(
         p.relative_to("src").as_posix()

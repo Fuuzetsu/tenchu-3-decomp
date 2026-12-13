@@ -22,6 +22,7 @@
         mkdir -p "$out/bin" "$out/lib"
         unzip -qj ${compilers} 'Win32/7.1/cl.exe' 'Win32/7.1/c1.dll' \
            'Win32/7.1/c1xx.dll' 'Win32/7.1/c2.dll' 'Win32/7.1/mspdb71.dll' -d "$out/lib"
+        unzip -qj ${compilers} 'Win32/7.1/Include/*' -d "$out/lib/include"
         cat > "$out/bin/cl71" <<SCRIPT
         #!${pkgs.runtimeShell}
         exec ${wibo} "$out/lib/cl.exe" "\$@"

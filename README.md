@@ -86,6 +86,16 @@ Library ranges must have none. Unclassified entries include possible
 third-party code. The generated and startup rows distinguish recovered
 and pending compiler-generated entries, including the array constructor helper.
 
+For each range labelled `VC7.1 STL`, `check-all` compiles
+[standard library probes](tools/library_probe.cpp) against the pinned
+headers. The [comparison](tools/library_probe.py) checks the function
+size, instruction bytes, local labels, constants and relocation targets.
+Each call to another candidate needs a matching callee with the name
+requested by the compiler. This disambiguates short wrappers. Several
+template parameters can yield identical code. The probes establish
+library membership without assuming those exact C++ source types.
+The probe objects never enter the reconstructed image or the game totals.
+
 ## Optional disc checks
 
 ```sh
