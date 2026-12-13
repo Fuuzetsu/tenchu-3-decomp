@@ -410,9 +410,9 @@ signed char rikimaruEvent7()
 
 signed char ayameEvent7()
 {
-    if (!stage7EventCount && stageEventIndex == 2) {
+    if (!stageSwapCount && stageEventIndex == 2) {
         enableClearEvent();
-        ++stage7EventCount;
+        ++stageSwapCount;
     }
     switch (currentArea) {
     case 45:

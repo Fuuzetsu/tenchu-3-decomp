@@ -2715,3 +2715,29 @@ bypass values, disabled checks, all 16 stage 4 rooms and 18 stage 5
 rooms on three layouts. They check draw modes, flame timing, event
 overrides and delayed replacement. Streaming requests are intercepted
 at the queue interface here.
+
+## Late mission entrances and stage 9 scene swap
+
+The entrance in area 40 uses facing 3 on stage 8 and facing 2 on
+stage 9. Stage 8 copies only XYZ, preserving the fourth component.
+Stage 9 resets the camera and selects the third sky variation. The
+blue light in room 9 uses the same position as the St09StageBoss
+task. Player layer 1 selects the alternate room map.
+
+The swap path replaces the area callback, marks actors for removal,
+waits five ticks, and then requests the second set of model resources.
+The callback waits for a completion byte before setting event bit
+0x100. Pausing freezes the state machine. Once it reaches step 8 the
+event scenery can draw while paused.
+
+The two removal lists differ at character 71 versus 72. Both scan
+31 actor slots using the stage 9 count for the first layout and
+difficulty. Layout 2 has no event manager or identified removal list.
+The shared counter previously named for stage 7 also tracks the
+start of this swap.
+
+The host cases check both entrances, all 22 light sets, the conditional
+area 6 request, the five layout 1 event masks, the two removal lists
+including slots 30 and 31, and paused and delayed swaps. These tests
+supply the ready byte. The resource tests drive the loader separately.
+The sky and boss effect calls are intercepted.

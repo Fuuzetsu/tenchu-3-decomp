@@ -190,6 +190,7 @@
 0009c090 0009d560 reviewed Camera setup
 0009d7f0 0009d810 reviewed Skill demonstration and reveal
 0009d830 0009d830 reviewed Extra missions and bonus transitions
+0009d850 0009d850 reviewed Late mission entrances and stage 9 scene swap
 000a2b30 000a2b30 reviewed Mission events, scene files and captions
 000a3540 000a3550 reviewed Skill demonstration and reveal
 000a6030 000a6090 reviewed Actor suspension and stage tasks
@@ -458,21 +459,26 @@
 0022ab00 0022ab00 reviewed Area geometry loading and transitions
 0022ae20 0022ae20 reviewed Lighting geometry
 0022af00 0022af00 reviewed Mission effect startup, fixed flames and moon rendering
+0022afb0 0022afb0 reviewed Late mission entrances and stage 9 scene swap
 0022b250 0022b250 reviewed Mission loaders, fall zones and event gates
 0022b2c0 0022b2c0 reviewed Mission effect startup, fixed flames and moon rendering
 0022b320 0022b320 reviewed Area geometry loading and transitions
+0022b360 0022b3a0 reviewed Late mission entrances and stage 9 scene swap
 0022b4c0 0022b4c0 reviewed Mission loaders, fall zones and event gates
 0022b500 0022b500 reviewed Mission events, scene files and captions
 0022b570 0022b620 reviewed Mission effect startup, fixed flames and moon rendering
+0022b880 0022b880 reviewed Late mission entrances and stage 9 scene swap
 0022bc10 0022bc10 reviewed Mission loaders, fall zones and event gates
 0022bcb0 0022bcb0 reviewed Mission effect startup, fixed flames and moon rendering
 0022bcf0 0022bcf0 reviewed Area geometry loading and transitions
+0022bd40 0022bd40 reviewed Late mission entrances and stage 9 scene swap
 0022bd90 0022bd90 reviewed Stage map loading and selection
 0022bdd0 0022bdd0 reviewed Mission loaders, fall zones and event gates
 0022be80 0022be80 reviewed Starting an enemy task
 0022c000 0022c100 reviewed Mission events, scene files and captions
 0022c1d0 0022c1d0 reviewed Actor status and positioning
 0022c280 0022c330 reviewed Mission effect startup, fixed flames and moon rendering
+0022c3e0 0022c760 reviewed Late mission entrances and stage 9 scene swap
 0022c770 0022c770 reviewed Extra missions and bonus transitions
 0022c9d0 0022c9d0 reviewed Mission loaders, fall zones and event gates
 0022ca70 0022ca70 reviewed Mission effect startup, fixed flames and moon rendering

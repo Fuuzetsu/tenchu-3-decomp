@@ -821,3 +821,10 @@ area updates, including their transition gates and mesh sorting.
 checks 593,195 code/table bytes, 213,841 data bytes, 23,266,690 BSS bytes
 and 632 bytes of exception code and metadata. Trace the late mission
 area and event transitions and follow the remaining draw masks.
+
+## Late mission entrances and stage 9 scene swap
+
+1,717 reviewed game functions and 51 generated entries match. The build
+checks 596,258 code/table bytes, 214,145 data bytes, 23,266,691 BSS bytes
+and 632 bytes of exception code and metadata. Trace the height gates,
+transitions and moving scenery on stages 6 and 7.

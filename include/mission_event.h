@@ -11,7 +11,7 @@ struct EventLight {
 
 extern EventLight eventLights[24];
 extern unsigned short eventState, eventRequests, eventFlags;
-extern signed char eventReady, stage7EventCount;
+extern signed char eventReady, stageSwapCount;
 extern unsigned eventCapacity;
 extern short eventDelay, eventCut, eventFrame;
 extern unsigned char eventRoute[4];

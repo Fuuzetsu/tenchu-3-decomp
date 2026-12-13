@@ -46,6 +46,8 @@ void updateStage8Area(Vec4 *focus);
 
 int stage9FallZone(const Vec4 *position, int layer);
 void updateStage9Area(Vec4 *focus);
+void updateStage9SwapArea(Vec4 *focus);
+int getStageSwapCount();
 
 int queryStage17Box(Vec4 *position);
 void updateStage17Area(Vec4 *focus);

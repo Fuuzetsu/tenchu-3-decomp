@@ -4,6 +4,7 @@
 #include "camera_control.h"
 #include "camera_data.h"
 #include "continue.h"
+#include "controller.h"
 #include "environment.h"
 #include "fixed_flames.h"
 #include "mission_event.h"
@@ -27,7 +28,9 @@ CameraController *cameraControllers[2];
 StageActors stageActors;
 GameProgress progress;
 MissionStats missionStats[2];
-short currentStage, eventCut;
+short currentStage;
+signed char stageSlotIndex;
+unsigned short controllerFlags;
 unsigned short stageView, stageLayout, cameraZone, areaDrawModes[8];
 unsigned char hideOverlay, areaLoadStep;
 signed char currentArea;
@@ -103,6 +106,7 @@ static void setup(short stage, int layout)
     currentStage = stage;
     stageLayout = layout;
     stageEventIndex = 0;
+    eventRoute[0] = stageSwapCount = eventState = controllerFlags = 0;
     missionFlags = timerFlags = gameFlags = stageEventFlags = 0;
     stageActors.playerLockFlags = controlLocks = 0;
     areaFadeFrames = areaChangeIndex = 0;
@@ -498,6 +502,182 @@ static void gardens()
     assert(!missionFlags);
 }
 
+static signed char *swapDone;
+static int bossEffects;
+
+void createStage9BossEffect() { ++bossEffects; }
+
+void startStage9Swap(signed char *ready)
+{
+    assert(!*ready && !swapDone);
+    swapDone = ready;
+}
+
+static void expectSlots(int mask)
+{
+    for (int i = 0; i < 8; ++i)
+        assert(mode[i] == (mask & (1 << i) ? 0 : -1));
+}
+
+static void lateRooms()
+{
+    setup(8, 0);
+    const int masks8[] = {15, 3, 4, 11, 14, 7, 5, 2, 7, 13, 7, 6};
+    for (int i = 0; i < 12; ++i) {
+        cells[1].area = i;
+        stageEventIndex = i & 1;
+        tick(updateStage8Area);
+        expectSlots(masks8[i] | (stageEventIndex ? 16 : 0));
+        assert(lightUpdates == 1 && lightGroups == stage8LightSets[i].count && stageView);
+    }
+    missionFlags = 1;
+    tick(updateStage8Area);
+    expectSlots(15);
+    assert(!lightUpdates);
+
+    setup(9, 1);
+    const int masks9[] = {255, 25, 11, 81, 46, 102, 112, 37, 5, 1};
+    for (int layer = 0; layer < 2; ++layer) {
+        player.areaLayer = layer;
+        for (int i = 0; i < 10; ++i) {
+            cells[2 - layer].area = 0;
+            cells[1 + layer].area = i;
+            tick(updateStage9Area);
+            expectSlots(masks9[i]);
+            assert(lightUpdates == 1 && lightGroups == stage9LightSets[i].count && stageView);
+            assert(areaLights.count == (i == 9));
+            if (i == 9) {
+                auto p = areaLights.entries[0].preset;
+                assert(p->blue == 1 && p->x == 1500 && p->z == -940 && p->radius == 100);
+            }
+        }
+    }
+    cells[0].area = 6;
+    cells[2].area = 5;
+    for (int layout = 0; layout < 3; ++layout) {
+        stageLayout = layout;
+        for (int state = 0; state < 3; ++state) {
+            eventState = state;
+            tick(updateStage9Area);
+            assert(currentArea == (layout == 1 && state == 2 ? 6 : 0));
+            assert(transition == currentArea && requested == currentArea - 1);
+        }
+    }
+    missionFlags = 2;
+    tick(updateStage9Area);
+    expectSlots(1);
+}
+
+static void lateEntrances()
+{
+    for (int stage : {8, 9}) {
+        setup(stage, 0);
+        auto update = stage == 8 ? updateStage8Area : updateStage9Area;
+        player.stagePosition.w = 7;
+        cells[0].area = 40;
+        tick(update);
+        assert(!fades && !missionFlags && requested == 39);
+        requested = -2;
+        player.rotation.y = stage == 8 ? -1.5f : 3.0f;
+        tick(update);
+        assert(requested == -2 && areaFadeFrames == 30 && controlLocks);
+        assert(stageEventFlags == (stage == 8 ? 1 : 16));
+        cells[0].area = 1;
+        for (int i = 0; i < 30; ++i)
+            tick(update);
+        ready = true;
+        tick(update);
+        assert(!draws && loads == 1 && controllerFlags == 1 && stageEventFlags == 0x200);
+        assert(player.cameraMode == RebaseCamera && fades == 1);
+        if (stage == 8) {
+            assert(!controlLocks && !resets && player.position.w == 7);
+            assert(player.position.x == 4627 && player.position.y == -2605.5f && player.position.z == -10004);
+        } else {
+            assert(controlLocks && resets == 1 && bossEffects == 1 && sky == 3);
+            assert(player.position.x == 1510 && player.position.w == 1);
+            cells[0].area = 40;
+        }
+        finished = true;
+        tick(update);
+        assert(!controlLocks && !missionFlags && fades == 1);
+    }
+}
+
+static void swapScenes()
+{
+    const int masks[] = {1, 1, 9, 2, 2};
+    for (int layout = 0; layout < 3; ++layout) {
+        setup(9, layout);
+        missionFlags = 1;
+        for (int event = 0; event < 5; ++event) {
+            stageEventIndex = event;
+            tick(updateStage9Area);
+            expectSlots(!layout ? 9 : layout == 1 ? masks[event] : 255);
+            assert(!lightUpdates);
+        }
+    }
+    for (int layout : {0, 1}) {
+        setup(9, layout);
+        stageEventIndex = 2;
+        stageEventFlags = layout ? 2 : 8;
+        eventRoute[0] = 1;
+        updateStageArea = updateStage9Area;
+        areaFadeFrames = 1;
+        gameFlags = GamePaused;
+        tick(updateStageArea);
+        assert(areaFadeFrames == 1 && !getStageSwapCount() && controlLocks);
+        gameFlags = 0;
+        tick(updateStageArea);
+        assert(!areaFadeFrames && !getStageSwapCount());
+        tick(updateStageArea);
+        assert(updateStageArea == updateStage9SwapArea && !stageSlotIndex && getStageSwapCount() == 1);
+        assert(!draws && fades == 1 && !frames && fade == ToBlack);
+        Actor actors[8] = {};
+        ActorType types[8] = {};
+        const int ids[] = {23, 55, 56, 64, 71, 72, 23, 23};
+        const int slots[] = {0, 1, 2, 3, 4, 5, 30, 31};
+        for (int k = 0; k < 8; ++k) {
+            types[k].character = ids[k];
+            actors[k].type = &types[k];
+            stageActors.actors[slots[k]] = &actors[k];
+        }
+        swapDone = 0;
+        tick(updateStageArea);
+        assert(stageSlotIndex == 1 && controllerFlags == 1 && gameFlags == 0x1800000);
+        for (int k = 0; k < 8; ++k) {
+            assert(actors[k].removeRequested == (k < 4 || k == layout + 4 || k == 6));
+            stageActors.actors[slots[k]] = 0;
+        }
+        for (int i = 2; i <= 6; ++i) {
+            tick(updateStageArea);
+            assert(stageSlotIndex == i && !swapDone && !draws);
+        }
+        tick(updateStageArea);
+        assert(stageSlotIndex == 7 && swapDone && !*swapDone);
+        tick(updateStageArea);
+        assert(stageSlotIndex == 7 && !(stageEventFlags & 0x100));
+        *swapDone = 1;
+        gameFlags |= GamePaused;
+        tick(updateStageArea);
+        assert(stageSlotIndex == 7 && !draws);
+        gameFlags &= ~GamePaused;
+        tick(updateStageArea);
+        assert(stageSlotIndex == 8 && !draws && !gameFlags && (stageEventFlags & 0x100));
+        tick(updateStageArea);
+        expectSlots(9);
+        gameFlags |= GamePaused;
+        tick(updateStageArea);
+        expectSlots(9);
+    }
+    setup(9, 0);
+    stageEventIndex = 4;
+    tick(updateStage9Area);
+    assert(!getStageSwapCount());
+    eventState = 2;
+    tick(updateStage9Area);
+    assert(getStageSwapCount() == 1 && !controlLocks);
+}
+
 int main()
 {
     mission = &session;
@@ -509,4 +689,7 @@ int main()
     bonusTransitions();
     boxQueries();
     gardens();
+    lateRooms();
+    lateEntrances();
+    swapScenes();
 }

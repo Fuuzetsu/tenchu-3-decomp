@@ -18,7 +18,7 @@ DATA_SECTION float previousEventCamera[3] = {};
 DATA_SECTION unsigned short eventMask = 0;
 DATA_SECTION short eventDelay = 0;
 DATA_SECTION signed char eventReady = 0;
-DATA_SECTION signed char stage7EventCount = 0;
+DATA_SECTION signed char stageSwapCount = 0;
 DATA_SECTION unsigned short eventFlags = 0;
 DATA_SECTION short eventFrame = 0;
 DATA_SECTION unsigned char *eventScene = 0;
@@ -56,7 +56,7 @@ void resetMissionScript()
     eventMask = 0;
     eventDelay = -1;
     eventReady = 0;
-    stage7EventCount = 0;
+    stageSwapCount = 0;
     eventFlags = 0;
     eventFrame = 0;
     eventCaptions = 0;
