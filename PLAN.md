@@ -941,3 +941,10 @@ frame packing and remote playback for the four recording lists.
 checks 706,392 code/table bytes, 222,533 data bytes, 23,382,789 BSS bytes
 and 632 bytes of exception code and metadata. Recover the game effect
 dispatcher fed by the two recorded streams.
+
+## Recorded effect dispatch
+
+1,924 reviewed game functions and 51 generated entries match. The build
+checks 709,982 code/table bytes, 222,537 data bytes, 23,383,301 BSS bytes
+and 632 bytes of exception code and metadata. Follow the corresponding
+task constructors and the effect records they write on the host.

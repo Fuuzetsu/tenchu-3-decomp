@@ -29,6 +29,7 @@ void unpackEffectDirection(Vec4 *out, const short *direction);
 unsigned char effectActorId(void *data);
 unsigned char effectModelId(ModelLighting *model);
 Actor *effectActor(unsigned char id);
+extern Vec4 recordedPositions[32];
 extern int recordedTimers[32];
 extern unsigned char recordedEffectId;
 extern unsigned recordedEffectMask;

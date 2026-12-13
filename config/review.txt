@@ -227,6 +227,7 @@
 000c64d0 000c6540 reviewed Recording and replaying item and effect frames
 000c65b0 000c6600 reviewed Ground dust, sparks and recorded effects
 000c6630 000c67f0 reviewed Recording and replaying item and effect frames
+000c6810 000c6810 reviewed Recorded effect dispatch
 000c7620 000ccf60 reviewed Flame tasks, event lights and heat shimmer
 000cd4f0 000cd4f0 reviewed Camera playback
 000cd540 000cd540 reviewed Stage rain and weather regions

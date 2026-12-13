@@ -103,6 +103,9 @@ case "${1:-}" in
         src/stage/{actors,effect_slots,record_item,recorded_draw,recorded_effects,recorded_frame,recorded_ids}.cpp \
         src/model/{cache,legacy_cache,legacy_files,legacy_init}.cpp src/draw/effect_view.cpp -o .build/test-effect_playback
     .build/test-effect_playback
+    "${host[@]}" tools/tests/effect_dispatch.cpp src/stage/{actors,effect_dispatch,effect_slots,recorded_ids}.cpp \
+        src/math/copy.cpp src/model/step.cpp -o .build/test-effect_dispatch
+    .build/test-effect_dispatch
     "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing tools/tests/water.cpp \
         src/system/{game_state,pause}.cpp src/stage/checkpoint.cpp src/draw/{color,instance,message_window,queue,sprite,submit}.cpp \
         tools/tests/ayame.cpp src/results/{ayame_scene,flower,flower_camera,flower_paths,flower_wave,falling_flowers,floating_flowers}.cpp \

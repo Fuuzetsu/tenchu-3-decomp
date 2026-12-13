@@ -3145,3 +3145,26 @@ plain item, seven long and fifteen short effects. It observes draw
 and effect calls, verifies packed signed components, tests all 14
 actor IDs and exhausts the effect ID mask. Graphics calls and effect
 dispatch are test doubles in this check.
+
+## Recorded effect dispatch
+
+The byte selector accepts 56 values. Actor effects locate the model
+by ID, sometimes passing its live rotation, health or action by
+reference. Two read joints 15 and 10 directly. The remaining cases
+include world positions, normalized cut directions, a pair of RGB
+triples, two endpoints and duration changes. Task names are inferred
+from creation strings, argument use and packet writers. Abbreviated
+names such as SINM remain provisional.
+
+The 32 shared positions outlive the dispatch stack. A start packet
+sets its timer to 300 and publishes its ID before task creation. A
+move changes just the position. Stop clears the timer. Types 87 and
+88 index the timer with the first signed word. Type 97 passes two
+models to ArmSp and falls through to type 98, using the first actor
+ID as an enchant slot. Only the charge case checks for a player ID.
+Other slot indices are assumed valid.
+
+The host test runs all 256 selectors, checks each resulting callback
+and argument, and checks the entire timer and position banks. It uses
+real actor and joint lookup and observes task requests at the callee
+boundary. It verifies both calls and the order for type 97.
