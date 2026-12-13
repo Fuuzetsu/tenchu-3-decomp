@@ -1093,6 +1093,7 @@
 002aa9e0 002aa9e0 reviewed Single-player result choices and progression
 002aaa60 002ac3d0 reviewed Mission grades, unlocks and item rewards
 002acf60 002adf50 reviewed Score reveal, reward sequencing and verdict
+002ae440 002ae990 reviewed Monzen scene and camera tracks
 002aea50 002af4f0 reviewed Rank-dependent result backdrops
 002af910 002b0310 reviewed Reward rows and Tesshu payout
 002b1390 002b1700 reviewed Mission results

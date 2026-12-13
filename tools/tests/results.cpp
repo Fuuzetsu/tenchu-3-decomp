@@ -242,8 +242,8 @@ static void advance(ArchiveEntry *entries, int count, int unpacked)
     if (unpacked == 6) {
         assert(monzen.screen == &screen && monzen.choice == &choice);
         assert(monzen.camera == expanded + 7 && monzen.motion == expanded + 8);
-        assert(monzen.scene == expanded + 9 && monzen.equipment == expanded + 10);
-        assert(monzen.extra == expanded + 11 && !screen.ready);
+        assert(monzen.scene == expanded + 9 && monzen.doors == expanded + 10);
+        assert(monzen.textures == expanded + 11 && !screen.ready);
         screen.update(&screen);
         assert(screen.phase == 2);
         screen.ready = 1;

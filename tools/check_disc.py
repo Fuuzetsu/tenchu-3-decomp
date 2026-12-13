@@ -183,6 +183,26 @@ def reference(data, size):
 
 def result_archives(disc, harness):
     """Check every localized results group, including the release 6 alternate art."""
+    monzen = Path(".build/disc-monzen")
+    subprocess.run(
+        [
+            "g++",
+            "-O2",
+            "-std=c++17",
+            "-fno-builtin",
+            "-fno-strict-aliasing",
+            "-Iinclude",
+            "-D__stdcall=",
+            "-D__declspec(x)=",
+            "tools/tests/monzen.cpp",
+            "src/results/monzen.cpp",
+            "src/math/copy.cpp",
+            "-o",
+            monzen,
+        ],
+        check=True,
+    )
+    tracks = 0
     seen = {}
     total = count = 0
     for language in range(3):
@@ -225,7 +245,7 @@ def result_archives(disc, harness):
                     )
                     spans.extend(alternate[7:9])
                 end = 0
-                for row in spans:
+                for member, row in enumerate(spans):
                     off, packed, size, _ = unpack_from("<4I", row)
                     require(off == end and 0 < packed <= length - off, name)
                     end += packed
@@ -242,10 +262,29 @@ def result_archives(disc, harness):
                         )
                         seen[data] = size
                     require(seen[data] == size, name)
+                    if group == 12 and character < 2 and member == 7:
+                        camera = reference(data, size)
+                        frames = unpack_from("<I", camera)[0]
+                        require(
+                            frames == 240 and size == 16 + frames * 32, "Monzen track"
+                        )
+                        for last, addr in [(frames, 0x40A49C), (frames * 2, 0x40A490)]:
+                            xyz = b"".join(
+                                disc.image.read(addr - i * 4, 4) for i in range(3)
+                            )
+                            require(
+                                camera[last * 16 : last * 16 + 16]
+                                == xyz + pack("<f", 1.0),
+                                "Monzen skip pose",
+                            )
+                        subprocess.run([monzen, "disc"], input=camera, check=True)
+                        tracks += 1
                     total += size
                     count += 1
                 require(0 <= length - end < SECTOR, name)
         require(cursor == len(archive), name)
+    require(tracks == 6, "Monzen camera track coverage")
+    print("Six 240-frame Monzen tracks matched in full and skipped playback")
     require((count, len(seen)) == (1752, 165), "Results archive coverage")
     print(
         f"{count} results entries ({len(seen)} distinct) verified across three archives, {total} expanded bytes"

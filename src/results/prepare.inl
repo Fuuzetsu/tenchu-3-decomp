@@ -263,8 +263,8 @@ void updateResults(void *data)
                 animation->camera = unpackEntry(display->archive, &textures[7]);
                 animation->motion = unpackEntry(display->archive, &textures[8]);
                 animation->scene = unpackEntry(display->archive, &textures[9]);
-                animation->equipment = unpackEntry(display->archive, &textures[10]);
-                animation->extra = unpackEntry(display->archive, &textures[11]);
+                animation->doors = unpackEntry(display->archive, &textures[10]);
+                animation->textures = unpackEntry(display->archive, &textures[11]);
                 display->ready = 0;
             }
             freeFileBuffer(display->archive);

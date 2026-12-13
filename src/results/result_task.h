@@ -2,6 +2,7 @@
 
 #include "block_pool.h"
 #include "items.h"
+#include "model_frame.h"
 #include "result_art.h"
 #include "results.h"
 #include "task.h"
@@ -43,10 +44,12 @@ struct ResultBackdrop : Task {
 struct MonzenTask : Task {
     ResultTask *screen;
     unsigned *choice;
-    void *positions, *targets;
-    unsigned char *motion, *scene, *equipment, *extra, *camera;
+    Vec4 *eyes, *targets;
+    unsigned char *motion, *scene, *doors, *textures, *camera;
     int phase;
-    unsigned char unknown48[0x1aa30 - 0x48];
+    int frames, unknown4c;
+    ModelLighting actor, leftDoor, rightDoor;
+    StageDrawNode stage;
 };
 
 extern TaskCallback resultBackgrounds[5];

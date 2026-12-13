@@ -189,6 +189,9 @@ case "${1:-}" in
         src/results/{backdrop_art,stage_backdrop,master_backdrop,tesshu_backdrop}.cpp src/draw/sprite.cpp src/math/projection.cpp \
         src/items/{inventory,limits,loadout,save,storage}.cpp src/save/progress.cpp -o .build/test-results
     .build/test-results
+    "${host[@]}" tools/tests/monzen.cpp \
+        src/results/monzen.cpp src/math/copy.cpp -o .build/test-monzen
+    .build/test-monzen
     "${host[@]}" tools/tests/commands.cpp \
         src/math/angles.cpp src/stage/{actor_commands,command_actions,command_patterns,enemy_init,item_use}.cpp -o .build/test-commands
     .build/test-commands

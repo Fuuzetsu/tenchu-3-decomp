@@ -6774,3 +6774,20 @@ the value. ResultTask exposes the underlying area through the end of
 the sprite array so the host can also model the read. Tests use the
 real sprite builder and fixed-point conversion. They verify normal
 playback, skip, the final blend, scrolling and task destruction.
+
+## Monzen scene and camera tracks
+
+The lowest result rank uses a separate Monzenbarai scene for
+Rikimaru and Ayame. The actor carries the left and right door
+models on joints 5 and 7. The result task waits for the mesh to
+open, the doors to attach and the sky to start. The first camera
+step starts the actor animation without submitting the stage node.
+
+The camera member has a 16-byte header followed by 240 eye vectors
+and 240 targets. The skip handler writes the final pose directly.
+The disc test plays all six character and language copies through
+the recovered callback, checks every eye and target and checks
+the skip constants against the final samples. A synthetic track
+in the host test also catches swapping the two streams. The scene
+fixture models the delayed mesh open, attachments, draw requests
+and release order without invoking the Xbox graphics APIs.

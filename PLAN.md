@@ -1930,3 +1930,10 @@ reviewed functions and 1,951 unclassified entries.
 The three sprite-based backdrops add 3,751 code and table bytes.
 The survey has 4,011 reviewed functions and 1,948 unclassified
 entries. The separate 3D scene remains to be checked.
+
+## Monzen scene
+
+The two 3D scene callbacks add 1,530 matching code and table bytes.
+Both full and skipped playback pass for the six shipped camera tracks.
+The survey has 4,013 reviewed game functions, 57 generated matches
+and 1,946 unclassified entries.
