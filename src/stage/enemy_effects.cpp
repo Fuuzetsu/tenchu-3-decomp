@@ -1,8 +1,8 @@
 #include "enemy.h"
+#include "model_rain.h"
 #include "screen.h"
 #include "stage_resources.h"
 
-Task *createRain(int amount, ModelLighting *model);
 void createBreath(ModelLighting *model, float *health);
 void createBubbles(ModelLighting *model, float *health);
 void createOniEffects(ModelLighting *model, float *health);

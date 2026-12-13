@@ -4,6 +4,7 @@
 #include "fixed_flames.h"
 #include "linkage.h"
 #include "mission_event.h"
+#include "model_rain.h"
 #include "model_draw.h"
 #include "model_motion.h"
 #include "stage.h"
@@ -31,7 +32,6 @@ DATA_SECTION TreePlacement stage5Trees[] = {
     {99, {5493, -1200, -6219, 1}, 0}
 };
 
-Task *createRain(int amount, ModelLighting *tree);
 void createFireflies();
 void createBats();
 void createStage4Locks();

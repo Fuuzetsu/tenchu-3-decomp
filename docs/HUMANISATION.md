@@ -2934,3 +2934,23 @@ culling, geometry and texture selection, including side and tilted
 landscape views. Device calls, the session check and the moon
 submission are observed at their interfaces. The separate model
 frame test also uses the shared drawSky entry point.
+
+## Rain on models
+
+The lower-case rains task attaches to a model. Its count is the
+requested amount minus three, with a fallback of two for nonpositive
+results. It skips split screen and requires the model to have been
+submitted on this frame. Each update chooses between 15 of the 16
+stored joint pairs, picks a point on the bone and moves it up by as
+much as 20 units. Stage 4 uses the fifth texture tile. Other stages
+randomize among four entries with two distinct patterns and revert
+to the first on a redraw.
+
+A rejected center advances the loop counter but leaves the drop
+pointer in place. The redraw test puts a rejected point before two
+visible points to check that only the first two packets reach the
+queue. It uses the recovered joint lookup and interpolation on
+synthetic world matrices. The stage startup tests check both
+27-drop tree allocations, their source models and cleanup. The
+standalone task test covers the five-drop request, visibility,
+stage restrictions, the small-count fallback and both stop paths.

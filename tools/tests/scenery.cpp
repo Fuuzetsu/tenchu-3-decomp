@@ -7,6 +7,7 @@
 #include "legacy_files.h"
 #include "mission_event.h"
 #include "model_motion.h"
+#include "model_rain.h"
 #include "screen.h"
 #include "stage.h"
 #include "stage_control.h"
@@ -52,13 +53,20 @@ void createStage7Traps() {}
 void createStage7Gears() {}
 void createStage7LargeGear() { ++largeGear; }
 
-Task *createRain(int amount, ModelLighting *model)
+static void checkTreeRain()
 {
-    assert(amount == 30 && model->modelId == 96 + rain && model->ambientIndex == 8);
-    assert(model->nearest[3] == 3 && model->flags & 2);
-    ++rain;
-    return nullptr;
+    for (auto task = taskHead; task; task = task->next) {
+        if (task->update != updateModelRain)
+            continue;
+        auto effect = static_cast<ModelRain *>(task);
+        assert(effect->count == 27 && effect->drops);
+        auto model = effect->source;
+        assert(model->modelId == 97 - rain && model->ambientIndex == 8);
+        assert(model->nearest[3] == 3 && model->flags & 2);
+        ++rain;
+    }
 }
+
 int prepareBackgroundBlock(void *block) { assert(block); return 0; }
 void initBackgroundEntry(void *work, void *block) { assert(work && block); ++background; }
 void submitBackgroundEntry(void *work, int mode) { assert(work && !mode); ++submitted; }
@@ -182,6 +190,7 @@ void checkScenery()
                 assert(draws == 2);
                 break;
             case 4:
+                checkTreeRain();
                 assert(rain == 2 && stage4GroupCount == 1 && splash == 1);
                 tick(1);
                 assert(!advanced && draws == 2);

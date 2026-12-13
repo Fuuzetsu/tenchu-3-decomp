@@ -885,3 +885,10 @@ and landscape presets through the render passes and split views.
 checks 642,798 code/table bytes, 220,106 data bytes, 23,328,296 BSS bytes
 and 632 bytes of exception code and metadata. Trace the smaller rains
 task attached to enemy models and scenery.
+
+## Rain on models
+
+1,806 reviewed game functions and 51 generated entries match. The build
+checks 645,812 code/table bytes, 220,264 data bytes, 23,328,296 BSS bytes
+and 632 bytes of exception code and metadata. Trace the airborne
+effects attached to actors and placed by stage startup.
