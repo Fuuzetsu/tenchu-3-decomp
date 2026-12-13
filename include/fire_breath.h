@@ -32,7 +32,8 @@ struct AttackBody : CollisionBody {
 };
 
 struct FirePulse : AttackBody {
-    unsigned char unknownB4[8];
+    unsigned char unknownB4[4];
+    short hit, unknownBA;
     float speed, distance;
     unsigned unknownC4;
     short phase;

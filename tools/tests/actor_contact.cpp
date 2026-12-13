@@ -340,6 +340,7 @@ static void drag()
 #include "wall_impact.cpp"
 #include "status_hits.cpp"
 #include "guard.cpp"
+#include "special_contact.cpp"
 
 int main()
 {
@@ -359,4 +360,5 @@ int main()
     hookAndWallImpact();
     statusHits();
     guardActions();
+    specialContacts();
 }

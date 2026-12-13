@@ -5240,3 +5240,21 @@ and model-specific exceptions reuse existing hit reactions.
 Host fixtures check frontal and rear attacks, the random threshold,
 meter use and recovery, both timing modes, deflection choices,
 animation and channel changes, recoil distance and the effect offset.
+
+## Item and hazard hit dispatch
+
+The first contact switch distinguishes actor attacks, normal damage,
+a special reaction already selected, and a rejected contact. The
+contact body can be an actor, world item, attachment, breath pulse,
+Gero spray or stage hazard. Each branch reads its own source layout.
+The stage blast sets a trigger before checking the target's state.
+The trap claims its victim before applying the character resistance
+rule. Both writes can persist on a rejected hit.
+
+Four helpers handle resistance, blast knockback and the damage
+multiplier for categories 9000 through 9999. The host fixture runs
+the dispatcher with the real blast falloff, guard and item lifetime
+helpers. A damage stub isolates action selection from scoring and
+difficulty. Tests exercise every explicit category, hook return,
+paired spike actions, owners, projectile cleanup, lethal and resisted
+traps, blast distance, the flame hit limit and contact feedback.

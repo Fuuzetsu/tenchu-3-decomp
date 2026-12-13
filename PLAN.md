@@ -1489,3 +1489,8 @@ Six functions match for the effect selector and actions 68, 69, 89,
 
 Seven functions match for guard selection, deflection and four
 actions. The totals are 3,024 reviewed and 51 generated functions.
+
+## Item and hazard hit dispatch
+
+Five functions match for special contact dispatch and item resistance.
+The totals are 3,029 reviewed and 51 generated functions.
