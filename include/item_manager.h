@@ -104,7 +104,8 @@ struct ItemManager : Task {
     short count, ringIndex;
     unsigned short phase;
     short riceColor;
-    unsigned char unknown34, frame, contactIndex, floorChecked;
+    signed char usesThisFrame;
+    unsigned char frame, contactIndex, floorChecked;
     void *timedSource;
     short time;
     unsigned short flags;

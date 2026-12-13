@@ -79,7 +79,7 @@ static void checkWallCloth()
             assert(!wantsWallCamouflage(&actor));
             activeSkills[0] = WallCamouflage;
             actor.updateAction(&actor);
-            assert(actor.wall.state == 30 && actor.resumeAnimation == 146);
+            assert(actor.wall.state == 30 && actor.itemMotion.resumeAnimation == 146);
             actor.pressedButtons = 0;
             actor.updateAction(&actor);
             assert(actor.usingCamouflage && actor.animation == 233 && actor.wall.state == 31);
@@ -255,9 +255,9 @@ static void checkWallActions()
         assert(actor.wall.state == (side == -1 ? 3 : 4));
         actor.recentButtons = ButtonY;
         actor.updateAction(&actor);
-        assert(actor.itemAnimation == (side == -1 ? 151 : 152));
-        assert(actor.itemSide == (side == -1 ? 2 : 1));
-        assert(actor.resumeAction == 63 && actor.resumeState == 2);
+        assert(actor.itemMotion.animation == (side == -1 ? 151 : 152));
+        assert(actor.itemMotion.side == (side == -1 ? 2 : 1));
+        assert(actor.itemMotion.resumeAction == 63 && actor.itemMotion.resumeState == 2);
         actor.recentButtons = 0;
         actor.stickHeading = -actor.stickHeading;
         actor.updateAction(&actor);

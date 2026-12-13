@@ -17,7 +17,7 @@ void useGrapple(Actor *actor)
         actor->flags |= 0x20;
         actor->lighting.motionFlags |= 1;
         actor->stateFlags = 16;
-        playActorAnimation(actor, 153, actor->itemBlendFrames);
+        playActorAnimation(actor, 153, actor->itemMotion.blendFrames);
         actor->interactionItem = spawnItem(actor, 0, 0);
         playActorSound(26, actor);
         hook->progress = 0;

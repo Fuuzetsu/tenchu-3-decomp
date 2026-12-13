@@ -4602,3 +4602,33 @@ interfaces. It checks both slide directions, edge and passage changes,
 the trigger release, both camouflage exits with real cloth registration,
 the animal call, all four jump callbacks, the two attack branches,
 landing, falling, and the effect of actor list order.
+
+## Inventory dispatch and throws from cover
+
+Item use checks a signed counter before it touches the loadout. The
+sixth successful action is allowed. The item manager resets the count
+after updating the pool. A status bit can add a restriction to the
+state passed to the inventory routine. The actor records the result
+as a 16-bit code even on failure. Ordinary use switches to action 90
+and immediately calls the new action pointer. Equipment changes go to
+84 and call the equipment handler directly. Code 10044 plays an alert
+without reporting a successful action.
+
+Action 90 assembles 60 callbacks locally. Some slots are empty, and
+two pairs share callbacks. The table is verified with external symbols
+for handlers still being recovered. Names for slots 15, 17 and 51
+remain provisional. Cover and item use share the action workspace.
+The first 64 bytes stay available for the wall pose during the throw.
+The item fields distinguish the frame that shows the held object from
+the frame that releases it. The game tests both thresholds in the same
+update, so a large frame step can show and release the item at once.
+
+The grenade assigns model 9 a release frame of 40 and immediately
+overwrites it with 39. Preserve that second assignment. The other
+throws keep their model-specific timings. The caltrop case releases a
+group and only advances if allocation succeeded. The wall paths
+restore the saved action, phase and animation. The ceiling path returns
+to action 22. The inventory fixture supplies each tested action callback
+directly and observes the equipment handoff. It exercises the use cap,
+failed selection, an exchange, six items on three animation models,
+wall and ceiling throws and the caltrop group.

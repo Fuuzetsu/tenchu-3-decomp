@@ -1331,3 +1331,10 @@ through sideways movement, camera changes and release.
 checks 1,203,676 code/table bytes, 246,154 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Follow item use
 from the wall and the other player actions to the loadout dispatcher.
+
+## Inventory dispatch and throws from cover
+
+2,740 reviewed functions and 51 generated entries match. The build
+checks 1,208,294 code/table bytes, 246,262 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Continue through
+the action 90 handlers, then use the complete callback table in tests.

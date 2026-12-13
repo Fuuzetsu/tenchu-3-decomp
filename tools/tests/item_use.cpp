@@ -74,6 +74,7 @@ static void prepareUse()
     actor.attachment = &equipmentForUse;
     actor.type->character = Ayame;
     typeForUse.actions = actionsForUse;
+    typeForUse.behaviors = actionsForUse;
     for (auto &action : actionsForUse)
         action = idleActor;
     actionsForUse[62] = pullToGrapple;
@@ -82,7 +83,7 @@ static void prepareUse()
     primaryCamera->eye = {0, 0, 0, 1};
     primaryCamera->target = {0, -10, -100, 1};
     primaryCamera->angles.y = 0.25f;
-    actor.itemBlendFrames = 9;
+    actor.itemMotion.blendFrames = 9;
     actor.buttons = ButtonY;
     actor.action = 90;
     actor.stagePosition = actor.lighting.position = {0, 30, 0, 1};
@@ -144,7 +145,7 @@ static void checkHookCast()
             actor.lighting.rotation.y = 0.4f;
             use(&actor);
             int frame = id == 1 ? 16 : model == 6 ? 13 : 14;
-            assert(actor.phase == 4 && actor.animation == 104 && actor.itemReleaseFrame == frame);
+            assert(actor.phase == 4 && actor.animation == 104 && actor.itemMotion.releaseFrame == frame);
             assert(viewOverride == 2 && actor.postAction == turnAimNegative && actor.viewHeading == 0.4f);
             actor.postAction(&actor);
             actor.postAction(&actor);
@@ -352,11 +353,14 @@ static void checkAimHelpers()
     assert(probeActorGround(&actor, &depth) && depth == -49);
 }
 
+#include "item_dispatch.cpp"
+
 static void checkItemUse()
 {
     checkHookCast();
     checkGrappleMiss();
     checkPullEnd();
     checkAimHelpers();
+    checkItemDispatch();
     playerCameras[0] = nullptr;
 }

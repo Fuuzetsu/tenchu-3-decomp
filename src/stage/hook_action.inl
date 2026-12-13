@@ -9,7 +9,7 @@
         actor->lighting.motionFlags |= 1;
         unlockPlayerView(actor->playerIndex);
         actor->cameraMode = 37;
-        playActorAnimation(actor, 103, actor->itemBlendFrames);
+        playActorAnimation(actor, 103, actor->itemMotion.blendFrames);
         actor->interactionItem = spawnItem(actor, HOOK_ID, 0);
         playActorSound(25, actor);
         actor->grapple.timer = 0;
@@ -39,16 +39,16 @@
 #if HOOK_ID == 2
             actor->phase = 4;
             animation = &actor->animations[102];
-            actor->itemReleaseFrame = 13 + (animation->modelId != 6);
+            actor->itemMotion.releaseFrame = 13 + (animation->modelId != 6);
 #else
-            actor->itemReleaseFrame = 16;
+            actor->itemMotion.releaseFrame = 16;
             actor->phase = 4;
 #endif
             return;
         }
         break;
     case 4:
-        if (actor->lighting.frame >= actor->itemReleaseFrame) {
+        if (actor->lighting.frame >= actor->itemMotion.releaseFrame) {
             releaseHeldItem(actor->interactionItem);
             ++actor->phase;
         }

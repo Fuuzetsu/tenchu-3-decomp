@@ -225,6 +225,8 @@
 000ada20 000add50 reviewed Actor aim, hook casts and grapple movement
 000ae670 000ae670 library C math inline for atanf
 000ae690 000af250 reviewed Actor aim, hook casts and grapple movement
+000b32a0 000b3db0 reviewed Inventory dispatch and throws from cover
+000b5960 000b5d50 reviewed Inventory dispatch and throws from cover
 000b5e00 000b5e00 reviewed Item placement, collection and contact rules
 000b5f60 000b5f60 reviewed Actor aim, hook casts and grapple movement
 000b6a10 000b6a10 reviewed Stealth attack classification and rewards

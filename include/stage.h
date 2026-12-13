@@ -119,6 +119,18 @@ struct LedgeGrab {
     short smallFace, terrain;
 };
 
+// Throwing from cover keeps the wall state in the first 64 bytes.
+struct ItemMotion {
+    unsigned char work[0x40];
+    short unknown40, blendFrames;
+    unsigned short item;
+    short side;
+    unsigned char unknown48[8];
+    short animation, resumeAnimation, resumeAction, showFrame;
+    unsigned short releaseFrame;
+    short code, resumeState, unknown5e;
+};
+
 struct GrappleTarget {
     Vec4 position;
     Vec4 direction;
@@ -150,7 +162,7 @@ struct Actor : CollisionBody {
     ActorAction behavior;
     int animation;
     unsigned flags, stateFlags;
-    struct WorldItem *interactionItem;
+    union { struct WorldItem *interactionItem; struct CaltropGroup *caltrops; };
     int action, previousAction;
     ActorType *type;
     ActorAnimation *sharedAnimations;
@@ -257,13 +269,7 @@ struct Actor : CollisionBody {
         WallKickMotion wallKick;
         WallCling wall;
         struct { int unknown6d0Word, fallState; };
-        struct {
-            unsigned char actionWork[0x42];
-            short itemBlendFrames;
-            short unknown714, itemSide;
-            unsigned char unknown718[8];
-            short itemAnimation, resumeAnimation;
-        };
+        ItemMotion itemMotion;
         GrappleTarget grapple;
         LedgeGrab ledge;
         struct {
@@ -272,9 +278,6 @@ struct Actor : CollisionBody {
             float viewZ, viewDistance;
         };
     };
-    short resumeAction, unknown726;
-    unsigned short itemReleaseFrame;
-    short selectedItem, resumeState, unknown72e;
     Loadout bag;
     unsigned char unknown768[6];
     short enemyGroup;

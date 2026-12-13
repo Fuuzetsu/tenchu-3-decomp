@@ -65,7 +65,7 @@ void updateItemManager(void *data)
         item->update(item);
         item = item->prev;
     }
-    items->unknown34 = 0;
+    items->usesThisFrame = 0;
     switch (items->phase) {
     case 0:
         if (!(stageSignals & EndStage))

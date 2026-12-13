@@ -266,8 +266,8 @@ void wallClingAction(Actor *actor)
                 work->state = ResumeAfterCall;
             return;
         case ResumeAfterCall:
-            playActorAnimation(actor, actor->resumeAnimation, 4);
-            work->state = actor->resumeState;
+            playActorAnimation(actor, actor->itemMotion.resumeAnimation, 4);
+            work->state = actor->itemMotion.resumeState;
             return;
 
         case RaiseCloth:
@@ -330,8 +330,8 @@ void wallClingAction(Actor *actor)
             return;
         case ResumeAfterCover:
             actor->usingCamouflage = 0;
-            playActorAnimation(actor, actor->resumeAnimation, 4);
-            work->state = actor->resumeState;
+            playActorAnimation(actor, actor->itemMotion.resumeAnimation, 4);
+            work->state = actor->itemMotion.resumeState;
             return;
         }
 
@@ -445,30 +445,30 @@ void wallClingAction(Actor *actor)
     }
     if (actor->phase >= 2) {
         if (wantsWallCamouflage(actor)) {
-            actor->resumeAnimation = actor->animation;
-            actor->resumeState = work->state;
+            actor->itemMotion.resumeAnimation = actor->animation;
+            actor->itemMotion.resumeState = work->state;
             work->state = RaiseCloth;
             return;
         }
         if (wantsAnimalCall(actor)) {
-            actor->resumeAnimation = actor->animation;
-            actor->resumeState = work->state;
+            actor->itemMotion.resumeAnimation = actor->animation;
+            actor->itemMotion.resumeState = work->state;
             work->state = StartCall;
             return;
         }
         settings = &wallViews[work->direction];
         if (actor->cameraMode != settings->centerCamera && (actor->recentButtons & ButtonY)) {
             if (actor->cameraMode == settings->firstCamera) {
-                actor->itemAnimation = settings->firstItem;
-                actor->resumeAnimation = actor->animation;
-                actor->itemSide = settings->firstSide;
+                actor->itemMotion.animation = settings->firstItem;
+                actor->itemMotion.resumeAnimation = actor->animation;
+                actor->itemMotion.side = settings->firstSide;
             } else {
-                actor->itemAnimation = settings->secondItem;
-                actor->resumeAnimation = actor->animation;
-                actor->itemSide = settings->secondSide;
+                actor->itemMotion.animation = settings->secondItem;
+                actor->itemMotion.resumeAnimation = actor->animation;
+                actor->itemMotion.side = settings->secondSide;
             }
-            actor->resumeAction = 63;
-            actor->resumeState = 2;
+            actor->itemMotion.resumeAction = 63;
+            actor->itemMotion.resumeState = 2;
             if (useActorItem(actor))
                 return;
         }
