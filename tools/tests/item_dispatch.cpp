@@ -1,6 +1,5 @@
 // Connect the selected item in the loadout to actor action 90 and the
-// scheduler's held / released callbacks. Supply the per-item action
-// directly until the remaining action 90 handlers are linked here.
+// scheduler through the action 90 dispatcher. Equipment has its own path.
 static int dispatchCode;
 void changeEquipmentAction(Actor *owner)
 {
@@ -14,20 +13,20 @@ static int ordinaryUse(int item)
     return -1;
 }
 
-static void selectForUse(short id, ActorAction action)
+static void selectForUse(short id)
 {
     prepareUse();
     actor.action = 3;
     actor.bag.size = 1;
     actor.bag.slots[0] = {id, 2, 0};
     actor.bag.stageAction = ordinaryUse;
-    actionsForUse[90] = action;
+    actionsForUse[90] = dispatchItemAction;
     itemManager->usesThisFrame = 0;
 }
 
 static void checkItemDispatch()
 {
-    selectForUse(11, useSmokeBomb);
+    selectForUse(11);
     itemManager->usesThisFrame = 6;
     assert(!useActorItem(&actor) && actor.bag.slots[0].count == 2);
     updateItemManager(itemManager);
@@ -37,26 +36,25 @@ static void checkItemDispatch()
     assert(!startItemAction(&actor, 10049));
     itemManager->soundDelay[4] = 0;
     assert(!startItemAction(&actor, 10044) && itemManager->soundDelay[4]);
-    selectForUse(34, idleActor);
+    selectForUse(34);
     actor.bag.equipped = 10035;
     assert(useActorItem(&actor) && dispatchCode == 10034);
     assert(actor.bag.equipped == 10034 && actor.bag.slots[0].item == 35);
 
     struct Throw {
         short item;
-        ActorAction callback;
         int frames[3];
     } throws[] = {
-        {9, useGrenade, {39, 32, 39}},
-        {11, useSmokeBomb, {37, 33, 39}},
-        {12, usePoisonedRice, {37, 32, 40}},
-        {24, useDogWhistle, {37, 32, 38}},
-        {51, useScroll51, {35, 32, 38}},
-        {59, useFlashBomb, {37, 33, 39}}
+        {9, {39, 32, 39}},
+        {11, {37, 33, 39}},
+        {12, {37, 32, 40}},
+        {24, {37, 32, 38}},
+        {51, {35, 32, 38}},
+        {59, {37, 33, 39}}
     };
     for (auto test : throws) {
         for (int index = 0; index < 3; ++index) {
-            selectForUse(test.item, test.callback);
+            selectForUse(test.item);
             actor.animations[102].modelId = index == 0 ? 5 : index == 1 ? 6 : 9;
             actor.stateFlags = 2;
             assert(useActorItem(&actor) && actor.action == 90 && actor.previousAction == 3);
@@ -90,7 +88,7 @@ static void checkItemDispatch()
     }
 
     for (int side : {1, 2, 8}) {
-        selectForUse(11, useSmokeBomb);
+        selectForUse(11);
         actor.animations[102].modelId = 6;
         actor.stateFlags = side == 8 ? 0x8000000 : 8;
         actor.itemMotion.side = side;
@@ -111,7 +109,7 @@ static void checkItemDispatch()
         assert(actor.animation == 148 && actor.action == (side == 8 ? 22 : 63));
         releaseWorldItem(item);
     }
-    selectForUse(8, useCaltrop);
+    selectForUse(8);
     actor.animations[156].modelId = 6;
     assert(useActorItem(&actor) && actor.itemMotion.releaseFrame == 26);
     auto *group = actor.caltrops;
@@ -121,4 +119,52 @@ static void checkItemDispatch()
     assert(group->released && actor.phase == 2);
     releaseWorldItem(group);
     actor.animations[102].modelId = actor.animations[156].modelId = 0;
+}
+
+// Phase zero of the blowpipe and fire arrow replaces the table callback
+// with a stance-specific one before startItemAction returns.
+void fireDart(Actor *);
+void fireArrow(Actor *);
+
+static void checkItemTable()
+{
+    const ActorAction expected[60] = {
+        useGrapple, useIronSpike, useRetrievingHook, useHealingPotion, useAntidote,
+        useShuriken, useNeedle, fireDart, useCaltrop, useGrenade,
+        useMine, useSmokeBomb, usePoisonedRice, useColoredRice, useStrengthPotion,
+        useKaryuScroll, nullptr, useCamouflageScroll, fireArrow, nullptr,
+        useDisguise, nullptr, useRevival, useSpreadShot, useDogWhistle,
+        useMagazine, useBambooGun, useSpreadShot, nullptr, useDisguise,
+        usePinwheel, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
+        nullptr, useTrap, useFireworks, useCharm, nullptr, nullptr, useEgg, nullptr, useRiceBall, nullptr,
+        usePowderBox, useScroll51, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
+        useLongevityPotion, useFlashBomb
+    };
+    int normal = 0, equipment = 0;
+    for (short id = 0; id < 60; ++id) {
+        selectForUse(id);
+        dispatchCode = -1;
+        int code = ItemCodeBase + id;
+        int result = startItemAction(&actor, code);
+        assert(actor.actionItemCode == code);
+        if (id == 22) {
+            // The item menu refuses revival. The entry remains callable
+            // from the dispatcher, and defeat uses action 78 directly.
+            assert(!result && actor.action == 3);
+            setActorAction(&actor, 90);
+            actor.updateAction(&actor);
+            assert(actor.updateAction == useRevival);
+        } else if (expected[id]) {
+            assert(result && actor.action == 90 && actor.updateAction == expected[id]);
+            ++normal;
+        } else if ((id >= 32 && id <= 40) || id == 47) {
+            assert(result && actor.action == 84 && dispatchCode == code);
+            ++equipment;
+        } else {
+            assert(!result && actor.action == 3 && dispatchCode == -1);
+        }
+        while (itemManager->first)
+            releaseWorldItem(itemManager->first);
+    }
+    assert(normal == 35 && equipment == 10);
 }

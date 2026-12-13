@@ -161,8 +161,9 @@ case "${1:-}" in
     "${host[@]}" -fno-pie -no-pie -fno-strict-aliasing -ftrivial-auto-var-init=zero tools/tests/items.cpp \
         src/stage/{stage_items,stage_loadout,item_locations,stage_pickup,equipment_pickup,enemy_funds}.cpp src/items/{loadout,inventory,defaults}.cpp \
         src/stage/{aim_turn,actor_offset,actor_animation,item_use,grapple_action,grapple_pull,grapple_ground,hook_action}.cpp \
-        src/stage/{item_dispatch,item_release,item_throw_action}.cpp \
+        src/stage/{item_dispatch,item_callbacks,item_release,item_throw_action}.cpp \
         src/stage/{aimed_throw,aimed_shot,projectile_actions,ranged_actions}.cpp \
+        src/stage/{revival_action,revival_player,revival_point,revival_search}.cpp src/collision/triangle.cpp \
         src/stage/{health_queue,item_recovery,item_set_action,disguise,timed_flash}.cpp \
         src/stage/{aim_marker,item_effect_contacts,grapple,grapple_curve,grapple_draw,grapple_target}.cpp src/math/truncate.cpp \
         src/stage/{hook_pickup,hook_launch,hook_draw,hook_return,effect_slots}.cpp src/draw/trail.cpp \

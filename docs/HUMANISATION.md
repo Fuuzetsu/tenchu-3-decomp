@@ -4615,9 +4615,8 @@ and immediately calls the new action pointer. Equipment changes go to
 without reporting a successful action.
 
 Action 90 assembles 60 callbacks locally. Some slots are empty, and
-two pairs share callbacks. The table is verified with external symbols
-for handlers still being recovered. Names for slots 15, 17 and 51
-remain provisional. Cover and item use share the action workspace.
+two pairs share callbacks. All 34 distinct handlers match.
+The name for slot 51 remains provisional. Cover and item use share the action workspace.
 The first 64 bytes stay available for the wall pose during the throw.
 The item fields distinguish the frame that shows the held object from
 the frame that releases it. The game tests both thresholds in the same
@@ -4628,8 +4627,8 @@ overwrites it with 39. Preserve that second assignment. The other
 throws keep their model-specific timings. The caltrop case releases a
 group and only advances if allocation succeeded. The wall paths
 restore the saved action, phase and animation. The ceiling path returns
-to action 22. The inventory fixture supplies each tested action callback
-directly and observes the equipment handoff. It exercises the use cap,
+to action 22. The inventory fixture runs the dispatcher and observes
+the equipment handoff. It exercises the use cap,
 failed selection, an exchange, six items on three animation models,
 wall and ceiling throws and the caltrop group.
 
@@ -4729,3 +4728,36 @@ The item fixture uses the real scheduler allocation, task callbacks,
 actor timers and contact creation, intercepting screen draws, camera
 shake and appearance changes. It checks all three animation profiles,
 the stage 2 branches, expiry, both timing modes and a zero-length flash.
+
+## Revival, placement searches and the complete item dispatcher
+
+All three main player tables point action 78 to the same function as
+item callback 22. The ordinary selection path rejects that code. The
+revival check accepts only players without combat bit 28, takes one
+item from the loadout and sets action 78. The player switches to a
+temporary update and redraw pair. The charm's consumed flag starts
+the three-second delay. The phase test uses the old timer value and
+waits for it to be negative.
+
+A valid attacker supplies the center and heading for six probes. The
+center keeps the player's Y coordinate. Self damage, item damage and
+restricted characters use a ring of eight probes around the player,
+starting at a random eighth turn. Both searches test a 200-unit offset
+and wait through their remaining attempts after finding space. The
+ring counts the successful attempt immediately. Both fall back to the
+original position when all attempts fail.
+
+The placement test checks the floor, opposing wall corrections, a
+strict height difference below 120, a terrain wall and two diagonal
+paths. The Xbox reads a local correction count on a missed contact
+query without first assigning it. All four correction limits are zero
+in that case. The host build initializes the count to zero. Several
+early failures leave the scratch collision position displaced.
+
+Reappearance restores 100 health, collision registration, attachment
+highlighting and the normal update pair. The item fixture checks all
+60 entry codes, the separate revival path, contact timing, both searches,
+opposing triangles, blocked paths, fallback and the final handoff.
+The stage query results, draw boundary and normal player callbacks
+are supplied by the fixture. The equipment handler has its own entry
+point and is observed at the action 84 handoff.

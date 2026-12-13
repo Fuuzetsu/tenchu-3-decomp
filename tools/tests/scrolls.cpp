@@ -40,7 +40,7 @@ static void checkFlash(int hold, int fade)
 static void checkScrolls()
 {
     for (int model : {5, 6, 9}) {
-        selectForUse(15, useKaryuScroll);
+        selectForUse(15);
         actor.animations[218].modelId = model;
         scrollShakes = 0;
         assert(useActorItem(&actor) && actor.phase == 1);
@@ -62,7 +62,7 @@ static void checkScrolls()
         for (int hz : {60, 50}) {
             for (int id : {17, 20, 29}) {
                 bool disguise = id != 17;
-                selectForUse(id, disguise ? useDisguise : useCamouflageScroll);
+                selectForUse(id);
                 actor.type->appearance = model;
                 actor.animations[218].modelId = model;
                 gameFlags = hz == 50 ? Timing50Hz : 0;

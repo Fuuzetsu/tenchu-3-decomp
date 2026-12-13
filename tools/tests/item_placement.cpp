@@ -21,8 +21,14 @@ int terrainQuadMaterial(const Vec4 *, Vec4 *out, unsigned char *material)
     return 1;
 }
 
-int traceStageLine(CollisionBody *, const Vec4 *step, CollisionResult *hit, unsigned mask, unsigned flags)
+static int blockedRevivalLine, revivalLines;
+int traceStageLine(CollisionBody *body, const Vec4 *step, CollisionResult *hit, unsigned mask, unsigned flags)
 {
+    if (mask == 0x860000) {
+        assert(!flags && body == &actor);
+        hit->count = ++revivalLines == blockedRevivalLine;
+        return hit->count;
+    }
     if (mask == 0x60000) {
         assert(!flags);
         grappleTrace = *step;

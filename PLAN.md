@@ -1366,3 +1366,10 @@ callbacks remain to link the full item dispatch table in host tests.
 checks 1,230,223 code/table bytes, 247,689 data bytes, 23,385,999 BSS
 bytes and 632 bytes of exception code and metadata. Follow the revival
 item through its placement search and return to the player scheduler.
+
+## Revival, placement searches and the complete item dispatcher
+
+2,798 reviewed functions and 51 generated entries match. The build
+checks 1,234,746 code/table bytes, 247,697 data bytes, 23,385,999 BSS
+bytes and 632 bytes of exception code and metadata. The Xbox disc
+checks pass. Continue with action 84 and its animation and blend tables.

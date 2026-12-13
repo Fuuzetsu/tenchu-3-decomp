@@ -13,22 +13,14 @@ WeaponEffect *allocateWeaponEffect(int preset, unsigned short joint, ModelLighti
     return &arrow;
 }
 
-struct AimedItem {
-    short id;
-    ActorAction use;
-};
-
-static const AimedItem aimed[] = {
-    {5, useShuriken}, {6, useNeedle}, {25, useMagazine}, {30, usePinwheel},
-    {7, useBlowpipe}, {18, useFireArrow}
-};
+static const short aimed[] = {5, 6, 25, 30, 7, 18};
 
 static void checkLowThrows()
 {
-    for (const auto &test : aimed) {
+    for (int id : aimed) {
         for (int hz : {50, 60}) {
             for (bool cancel : {false, true}) {
-                selectForUse(test.id, test.use);
+                selectForUse(id);
                 arrows = 0;
                 gameFlags = hz == 50 ? Timing50Hz : 0;
                 actor.stateFlags = 0x20000000;
@@ -54,13 +46,13 @@ static void checkLowThrows()
                     assert(actor.phase == 3 && !itemManager->count && !arrows);
                     actor.updateAction(&actor);
                     assert(actor.phase == 4 && !actor.itemMotion.aimTime);
-                    if (test.id == 18) {
+                    if (id == 18) {
                         assert(arrows == 1 && arrow.joint == 1 && arrow.flags == 2);
                         assert(arrow.target.x == 77 && arrow.target.y == 88 && arrow.target.z == -1901);
                     } else {
                         auto *item = actor.interactionItem;
                         assert(item && item->spawnMode == 3);
-                        assert(item->category == ItemCodeBase + (test.id == 7 ? 55 : test.id));
+                        assert(item->category == ItemCodeBase + (id == 7 ? 55 : id));
                         releaseWorldItem(item);
                     }
                 }
@@ -77,13 +69,13 @@ static void checkLowThrows()
 
 static void checkStandingThrows()
 {
-    for (auto test : aimed) {
-        bool bow = test.id == 18, pipe = test.id == 7;
+    for (int id : aimed) {
+        bool bow = id == 18, pipe = id == 7;
         int mode = bow ? 39 : pipe ? 38 : 37;
         int ready = bow ? 202 : pipe ? 200 : 103;
         for (int model : {5, 6, 9}) {
             for (bool cancel : {false, true}) {
-                selectForUse(test.id, test.use);
+                selectForUse(id);
                 actor.animations[ready + 1].modelId = model;
                 arrows = 0;
                 viewState = 2;
@@ -94,7 +86,7 @@ static void checkStandingThrows()
                 assert(actor.phase == 1 && actor.animation == ready && actor.stateFlags == 16);
                 auto *held = actor.interactionItem;
                 if (!bow) {
-                    assert(held && held->category == ItemCodeBase + test.id);
+                    assert(held && held->category == ItemCodeBase + id);
                     setupWorldItem(held);
                     held->joint = 7;
                 }
@@ -143,7 +135,7 @@ static void checkStandingThrows()
                         assert(held->flags & ItemConsumed);
                         assert(actor.itemMotion.dart->action == itemDefinitions[55].actions[ItemReleased]);
                     } else {
-                        assert(held->action == itemDefinitions[test.id].actions[ItemReleased]);
+                        assert(held->action == itemDefinitions[id].actions[ItemReleased]);
                     }
                 }
                 actor.flags |= AnimationEnded;
@@ -161,7 +153,7 @@ static void checkSpreadAndGun()
     viewState = 1;
     for (int id : {23, 27}) {
         for (int model : {5, 6, 9}) {
-            selectForUse(id, useSpreadShot);
+            selectForUse(id);
             actor.animations[104].modelId = model;
             assert(useActorItem(&actor));
             auto *group = actor.spread;
@@ -183,7 +175,7 @@ static void checkSpreadAndGun()
         }
     }
 
-    selectForUse(26, useBambooGun);
+    selectForUse(26);
     assert(useActorItem(&actor));
     auto *gun = actor.interactionItem;
     gun->flags |= ItemCulled;

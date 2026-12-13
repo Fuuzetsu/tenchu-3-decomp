@@ -6,9 +6,28 @@ void createItemLight(Vec4 *) { ++impactLights; }
 
 static bool dartHit;
 static int projectileTraces;
-int collectStageHits(CollisionBody *body, const Vec4 *, CollisionResult *hit, unsigned mask,
-                     unsigned flags, StageHit *, int capacity, int *count)
+static int revivalWalls, revivalProbes;
+static unsigned revivalFloor;
+int collectStageHits(CollisionBody *body, const Vec4 *step, CollisionResult *hit, unsigned mask,
+                     unsigned flags, StageHit *hits, int capacity, int *count)
 {
+    if (mask == 0x860080) {
+        assert(body == &actor && !flags && capacity == 16 && step->y == 240);
+        ++revivalProbes;
+        hit->count = revivalFloor != 0;
+        hit->face.flags = revivalFloor;
+        hit->point.y = 10;
+        static StageTriangle walls[2];
+        for (int i = 0; i < revivalWalls; ++i) {
+            walls[i].b = {0, 0, 1, 0};
+            walls[i].c = {0, i ? -1.0f : 1.0f, 0, 0};
+            *(unsigned *)&walls[i].a.w = 0x840000;
+            hits[i].triangle = &walls[i];
+            hits[i].distance = 7;
+        }
+        *count = revivalWalls;
+        return hit->count || *count;
+    }
     assert(mask == 0x60000 && !flags && capacity == 16);
     assert(body->category == ItemCodeBase + 7 || body->category == ItemCodeBase + 23 ||
            body->category == ItemCodeBase + 27);

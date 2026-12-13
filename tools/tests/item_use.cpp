@@ -357,6 +357,7 @@ static void checkAimHelpers()
 #include "item_recovery.cpp"
 #include "aimed_items.cpp"
 #include "scrolls.cpp"
+#include "revival.cpp"
 
 static void checkItemUse()
 {
@@ -368,5 +369,7 @@ static void checkItemUse()
     checkItemRecovery();
     checkAimedItems();
     checkScrolls();
+    checkRevivalAction();
+    checkItemTable();
     playerCameras[0] = nullptr;
 }

@@ -111,13 +111,10 @@ static void checkHealthNotices()
 
 static void checkDrinkingPotions()
 {
-    const struct { short id; ActorAction action; } potions[] = {
-        {3, useHealingPotion}, {4, useAntidote}, {14, useStrengthPotion}, {58, useLongevityPotion}
-    };
-    for (auto potion : potions) {
+    for (int id : {3, 4, 14, 58}) {
         for (int model : {5, 6}) {
             for (int hz : {50, 60}) {
-                selectForUse(potion.id, potion.action);
+                selectForUse(id);
                 gameFlags = hz == 50 ? Timing50Hz : 0;
                 actor.health = 40;
                 actor.maxHealth = 90;
@@ -141,12 +138,12 @@ static void checkDrinkingPotions()
                 actor.updateAction(&actor);
                 assert(actor.itemMotion.applied && (item->flags & ItemConsumed) && !actor.stateFlags);
                 assert(actor.interactionItem == item);
-                if (potion.id == 3) {
+                if (id == 3) {
                     assert(actor.health == 90 && healthBeforeChange[0] == 40 && healthAfterChange[0] == 90);
                     assert(blueBursts == blue + 1);
-                } else if (potion.id == 4) {
+                } else if (id == 4) {
                     assert(!actorEffect(&actor) && !playerStatus[0] && violetBursts == violet + 1);
-                } else if (potion.id == 14) {
+                } else if (id == 14) {
                     assert((actor.statusFlags & 4) && actor.strengthTime == hz * 15);
                     assert(actor.strengthAura == &redAura && redAura.life == hz * 15);
                 } else {
@@ -168,14 +165,11 @@ static void checkDrinkingPotions()
 
 static void checkPlacedItems()
 {
-    const struct { short id; ActorAction action; } items[] = {
-        {10, useMine}, {13, useColoredRice}, {41, useTrap}, {42, useFireworks}, {50, usePowderBox}
-    };
-    for (auto test : items) {
-        selectForUse(test.id, test.action);
+    for (int id : {10, 13, 41, 42, 50}) {
+        selectForUse(id);
         assert(useActorItem(&actor) && actor.animation == 157);
         auto *item = actor.interactionItem;
-        assert(item && item->category == ItemCodeBase + test.id);
+        assert(item && item->category == ItemCodeBase + id);
         actor.lighting.frame = 31;
         actor.updateAction(&actor);
         assert(item->flags & ItemCulled);
@@ -188,7 +182,7 @@ static void checkPlacedItems()
         releaseWorldItem(item);
     }
     for (int model : {5, 6}) {
-        selectForUse(43, useCharm);
+        selectForUse(43);
         actor.animations[218].modelId = model;
         assert(useActorItem(&actor) && actor.animation == 218);
         auto *charm = actor.interactionItem;
@@ -203,7 +197,7 @@ static void checkPlacedItems()
         releaseWorldItem(charm);
     }
     for (int id : {46, 48}) {
-        selectForUse(id, id == 46 ? useEgg : useRiceBall);
+        selectForUse(id);
         actor.animations[53].modelId = id == 46 ? 6 : 5;
         actor.health = 10;
         actor.maxHealth = 100;

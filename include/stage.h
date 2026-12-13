@@ -60,6 +60,17 @@ struct ActorInputHistory {
     union { float headings[16]; unsigned char bytes[64]; };
 };
 
+struct ActorRevival {
+    Vec4 center;
+    unsigned char unknown10[6];
+    short delay;
+    float angle;
+    int attempt;
+    Vec4 destination;
+    float heading;
+    short useRing;
+};
+
 struct ActorImpact {
     Vec4 offset;
     CollisionBody *source;
@@ -270,6 +281,7 @@ struct Actor : CollisionBody {
     ActorInputHistory inputHistory;
     union {
         ActorImpact impact;
+        ActorRevival revival;
         ActorFall fall;
         WallKickMotion wallKick;
         WallCling wall;

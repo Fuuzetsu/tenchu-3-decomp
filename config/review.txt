@@ -214,6 +214,7 @@
 000a3540 000a3550 reviewed Skill demonstration and reveal
 000a6030 000a6090 reviewed Actor suspension and stage tasks
 000a60a0 000a6120 reviewed Actor status and positioning
+000a6160 000a6160 reviewed Revival, placement searches and the complete item dispatcher
 000a6260 000a6260 reviewed Kumihimo, actor drops and damage credit
 000a6480 000a6480 reviewed Wall actions, camouflage and directional jumps
 000a68e0 000a6940 reviewed Kumihimo, actor drops and damage credit
@@ -235,6 +236,7 @@
 000b5e00 000b5e00 reviewed Item placement, collection and contact rules
 000b5f60 000b5f60 reviewed Actor aim, hook casts and grapple movement
 000b6a10 000b6a10 reviewed Stealth attack classification and rewards
+000b6cc0 000b7010 reviewed Revival, placement searches and the complete item dispatcher
 000b7500 000b76c0 reviewed Stage lifecycle and event state
 000b7790 000b7790 reviewed Mission events, scene files and captions
 000b7970 000b79e0 reviewed Stage lifecycle and event state
@@ -474,6 +476,7 @@
 0020f5d0 0020f730 reviewed Actor aim, hook casts and grapple movement
 0020f8a0 0020f8a0 reviewed Continue prompt, player recovery and contact lists
 0020f920 0020f920 reviewed Joint stealth kill choreography
+0020fb50 0020fb50 reviewed Revival, placement searches and the complete item dispatcher
 0020fc40 0020fd30 reviewed Hanging, lateral movement and climbing
 0020fe10 0020fe10 reviewed Lighting geometry
 0020fe70 0020fe70 reviewed Vectors, angles and random numbers
@@ -789,6 +792,7 @@
 00270eb0 00271d50 reviewed Movement carry, cautious steps and paired actors
 00271db0 00271db0 reviewed Falling, landing and Wall Kick
 00272410 00272410 reviewed Enemy updates and frame playback
+00272480 00272480 reviewed Revival, placement searches and the complete item dispatcher
 00272ad0 00272ad0 reviewed Falling, landing and Wall Kick
 00273210 00273210 reviewed Movement carry, cautious steps and paired actors
 00273250 00273980 reviewed World item pool, timers and shadows
@@ -888,8 +892,10 @@
 0029c7a0 0029c7a0 reviewed Wall probing, alignment and attachment
 0029d340 0029d340 reviewed Enemy updates and frame playback
 0029d4e0 0029d4e0 reviewed Enemy placement and patrol commands
+0029d510 0029d510 reviewed Revival, placement searches and the complete item dispatcher
 0029d540 0029d540 reviewed Joint stealth kill choreography
 0029e6c0 0029e6c0 reviewed Aimed throws, spread shots, darts and fire arrows
+0029fb30 0029fc80 reviewed Revival, placement searches and the complete item dispatcher
 002a0db0 002a1130 reviewed Player and scene actor lifetimes
 002a1160 002a1930 reviewed Player camera subjects
 002a19a0 002a1e40 reviewed Player and scene actor lifetimes
@@ -945,6 +951,7 @@
 002e3210 002e5930 reviewed Water grid, ripples and falling drops
 002ee600 002ee9e0 reviewed Breath, water regions and foot splashes
 002f1410 002f1410 reviewed Enemy updates and frame playback
+002f1450 002f1450 reviewed Revival, placement searches and the complete item dispatcher
 002f2710 002f2940 reviewed Legacy joints, stage effects and cloth wind
 002f2960 002f2960 reviewed Model frame and viewport passes
 002f3840 002f3990 reviewed Frame scripts, footsteps and model channels
