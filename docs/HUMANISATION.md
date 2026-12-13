@@ -6514,3 +6514,19 @@ controller and camera code. It checks both samples, held inputs, a
 joint playback change, and the order from model submission through
 history, queue flush and presentation. Session and device calls are
 simulated.
+
+## Frame effects, pause label and overlay
+
+The screen ramp bits feed the existing gamma selector. The history
+blend uses 128 minus one quarter of the stored amount. Local split
+views get a two-pixel divider unless an overlay is pending. The check
+reads the same flag that submitting the deferred sprite clears.
+
+The pause label uses slot 14 and appears for the second half of each
+32-frame cycle. A missing required controller increases the dimmer
+factor from 0.30 to 0.54. The separate 184 by 57 indicator uses slot
+5 through the deferred overlay. Menu and game pulses keep independent
+angles. The game fades the last strength by a factor of 0.8 until it
+drops to one or less. The style argument is passed through but unused.
+The host test checks packet coordinates, colors, texture selection,
+blink timing, controller loss and suppression of the divider.

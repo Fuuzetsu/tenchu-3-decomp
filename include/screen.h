@@ -40,3 +40,5 @@ void setFrameBlend(unsigned mode, int amount);
 void drawFrameEffects();
 void pulseIndicator(int x, int y, int style, int restart);
 void fadeIndicator(int x, int y, int style);
+void pulseMenuIndicator(int x, int y, int style, int restart);
+extern int indicatorGrayscale;

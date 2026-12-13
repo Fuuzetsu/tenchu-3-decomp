@@ -3,13 +3,6 @@
 
 extern int holdFade;
 
-struct PendingOverlays {
-    RectPacket fade;
-    SpritePacket sprite;
-    int hasFade;
-    int hasSprite;
-};
-
 PendingOverlays pendingOverlays;
 
 void deferFade(const RectPacket *rect)

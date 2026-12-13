@@ -638,6 +638,7 @@
 00212520 00212520 reviewed Model lighting queries
 00212830 00212830 reviewed Vectors, angles and random numbers
 00212880 00212a30 reviewed Compressed assets
+00212b10 00212b10 reviewed Frame effects, pause label and overlay
 00212c50 00212c50 reviewed Game entry and initialization
 00212d10 00212e40 reviewed Frame timers and game modes
 00212ea0 00212ea0 reviewed Controller adapter and warnings
@@ -901,12 +902,14 @@
 0023d6f0 0023d840 reviewed Motion banks, pose updates and visibility
 0023d880 0023d9a0 reviewed Detached joints and floor collision
 0023da30 0023daa0 reviewed Motion banks, pose updates and visibility
+002454c0 00245700 reviewed Frame effects, pause label and overlay
 00250490 002506d0 reviewed Settings and game audio
 00250890 00250c40 reviewed Controller polling and repeat
 002515e0 002515e0 reviewed Button sequences and dispatch
 00251e50 00251f00 reviewed Controller polling and repeat
 00251f80 00251fd0 reviewed Button sequences and dispatch
 002523d0 002523d0 reviewed Controller polling and repeat
+00256260 00256260 reviewed Frame effects, pause label and overlay
 00257430 00257580 reviewed Knockdown and recovery
 00257690 00257b10 reviewed Falling, landing and Wall Kick
 002581c0 002581c0 reviewed Knockdown and recovery

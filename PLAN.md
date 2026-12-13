@@ -1842,3 +1842,9 @@ recording buffer. The survey has 3,943 reviewed functions and 2,016
 unclassified entries. With compiler-generated functions included,
 4,000 addresses now match. The frame fixture passes with address and
 undefined behavior sanitizers.
+
+## Frame effects, pause label and overlay
+
+Six routines add 1,380 bytes of code and share the deferred overlay
+state. The survey has 3,949 reviewed and 2,010 unclassified entries.
+Screen packet tests also pass under both sanitizers.
