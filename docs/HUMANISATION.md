@@ -5258,3 +5258,26 @@ helpers. A damage stub isolates action selection from scoring and
 difficulty. Tests exercise every explicit category, hook return,
 paired spike actions, owners, projectile cleanup, lethal and resisted
 traps, blast distance, the flame hit limit and contact feedback.
+
+## Model-specific damage reactions
+
+The selector visits the player check first. The remaining cases
+use model slots, named here for the mesh stems in the file table.
+Several slots share the same checks. The return values name the
+actions or side effects chosen by the caller. NPC07 returns the
+ordinary flinch value directly.
+
+BS03 can call the damage routine twice. After the first hit, a
+surviving guard with remaining time and damage below 40 takes a
+second application. The common enemy handler applies the same
+guard test before its first damage call. The host fixture checks
+the resulting health with a fixed subtraction stub, the recoil
+callback and its removal, and the boundary at 40 damage. BS11
+and EM15 separately count the fourth hit during a reaction.
+
+The player handler adjusts damage when status bit 0 is set, with
+different multipliers for attack types. Against appearance 27 on
+stage 5 the paired attack only proceeds inside an open rectangle.
+The fixture checks each edge and its adjacent interior point,
+the sight test, lethal threshold, prone hits, and the dispatch
+of all exceptional model slots.

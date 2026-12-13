@@ -1494,3 +1494,9 @@ actions. The totals are 3,024 reviewed and 51 generated functions.
 
 Five functions match for special contact dispatch and item resistance.
 The totals are 3,029 reviewed and 51 generated functions.
+
+## Model-specific damage reactions
+
+Thirteen functions match for player, enemy and model damage selection,
+including short recoil and guard timing. The totals are 3,042 reviewed
+and 51 generated functions.

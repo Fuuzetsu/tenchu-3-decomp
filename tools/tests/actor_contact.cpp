@@ -341,6 +341,7 @@ static void drag()
 #include "status_hits.cpp"
 #include "guard.cpp"
 #include "special_contact.cpp"
+#include "damage_reaction.cpp"
 
 int main()
 {
@@ -361,4 +362,5 @@ int main()
     statusHits();
     guardActions();
     specialContacts();
+    damageReactions();
 }
