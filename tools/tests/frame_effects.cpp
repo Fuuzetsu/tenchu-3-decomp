@@ -319,6 +319,7 @@ static void footprints()
 }
 
 void checkJointFlames();
+void checkWireEffects();
 void checkPuppets();
 void checkSkillEffects();
 void checkWrath();
@@ -341,6 +342,7 @@ void checkFrameEffects()
     footprints();
     online = host = 1;
     checkJointFlames();
+    checkWireEffects();
     checkPuppets();
     checkSkillEffects();
     checkWrath();

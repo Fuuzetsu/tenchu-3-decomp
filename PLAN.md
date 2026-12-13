@@ -1469,3 +1469,8 @@ callbacks. The totals are 2,989 reviewed and 51 generated functions.
 Seven functions and two frame event lists match for actions 79 and
 81, including movement, wall alignment and landing. The totals are
 2,996 reviewed and 51 generated functions.
+
+## Wire impact clouds
+
+Six functions match for both EFwire and EFwrb and the shared renderer.
+The totals are 3,002 reviewed and 51 generated functions.

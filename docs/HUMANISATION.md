@@ -5161,3 +5161,21 @@ The contact tests check the hook velocities at both rates with identical
 positions, both starting phases, the excluded 45 degree boundary, both
 signs of the wall anchor check, the camera and particle calls and the
 full recovery sequence with and without wall contact.
+
+## Wire impact clouds
+
+The wall impact creates EFwire and EFwrb. Each task has 20 particles
+and a 50 update lifetime. EFwrb scatters from the point of contact
+at once. EFwire waits until the timer is below 40, then projects
+a wider layer onto the contact plane. The layers use different
+lifetimes and particle replacement cutoffs.
+
+The renderer centers the batch on the average position of all 20
+slots. Only live particles contribute textured quads. The replay
+record is type 5 with a model index and three packed coordinates.
+Playback takes the direction from the model.
+
+The host test runs both tasks through expiration in split screen.
+It checks the replay record, alternate draw without advancement,
+the first and twelfth updates, texture coordinates, vertex alpha,
+empty packets, and early shutdown when the model goes away.

@@ -30,6 +30,7 @@ UNIT_FLAGS = {
     "stage/hook_draw.cpp": ["/GS"],
     "stage/item_loss.cpp": ["/GS"],
     "stage/item_sound.cpp": ["/GS"],
+    "stage/wire_effect.cpp": ["/GS"],
     "stage/karyu.cpp": ["/GS"],
     "stage/recorded_effects.cpp": ["/GS"],
     "stage/puppet.cpp": ["/GS"],

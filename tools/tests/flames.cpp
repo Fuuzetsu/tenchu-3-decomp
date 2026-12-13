@@ -19,7 +19,7 @@ float captureWidth = 640, captureHeight = 480;
 Wind *stageWind;
 int online, effectRoll = -1;
 int onlineSessionActive() { return online; }
-static float roll = 0.5f;
+float roll = 0.5f;
 float randomUnit() { return roll; }
 int randomBelow(int n) { return effectRoll < 0 ? n / 2 : effectRoll % n; }
 ApiVector4::ApiVector4(float a, float b, float c, float d)
