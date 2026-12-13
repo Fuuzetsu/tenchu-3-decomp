@@ -6929,3 +6929,20 @@ one frame per tick and records draw submissions. It also checks
 task cleanup on early retry, cancellation of the exit prompt and
 confirmation back to the title. Device rendering and audio calls
 use stand-ins.
+
+## Rikimaru Game Over scene
+
+The first two file slots reserve aligned model and texture buffers
+and set their ready flags without starting reads. Only the localized
+OVER0 file goes through readResourceFile. The three page calls use
+the same folded texture hooks as the result screen. The backdrop
+loads gameover1.con and later releases gameover1_E.con, retaining
+the different retail names.
+
+The camera moves in the YZ plane. Its center lies on the perpendicular
+bisector of the start and end points. The code searches whole degrees
+before refining the stopping angle and reducing speed over the end
+of the arc. The fixture follows the full path, checks the final eye,
+and exercises an early retry during the music delay. It tests both
+answers to the exit prompt and the two-stage backdrop release. The
+particle spawners, texture cache and platform drawing are stand-ins.

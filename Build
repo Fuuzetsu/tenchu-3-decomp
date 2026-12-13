@@ -199,6 +199,10 @@ case "${1:-}" in
     "${host[@]}" tools/tests/tesshu.cpp \
         src/results/{game_over_data,tesshu_load,tesshu_scene,crows}.cpp src/model/mark_motion.cpp src/math/copy.cpp -o .build/test-tesshu
     .build/test-tesshu
+    "${host[@]}" tools/tests/rikimaru.cpp \
+        src/results/{game_over_data,rikimaru_scene,rikimaru_camera,rikimaru_backdrop}.cpp \
+        src/math/{copy,vector,matrix,products}.cpp -o .build/test-rikimaru
+    .build/test-rikimaru
     "${host[@]}" tools/tests/mission_run.cpp \
         src/stage/{mission_failure,footprints,mission_end,mission_timer}.cpp src/save/progress.cpp src/system/game_state.cpp -o .build/test-mission_run
     .build/test-mission_run

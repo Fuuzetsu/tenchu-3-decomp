@@ -1989,3 +1989,10 @@ The five scene functions and motion bank marker add 3,185 matching
 code and table bytes. The three localized archives pass the scene
 fixture. There are 4,069 reviewed functions, 57 generated matches
 and 1,890 unclassified entries.
+
+## Rikimaru Game Over scene
+
+Six more routines match across 4,525 code and table bytes. All three
+character scene controllers are now matched. The camera and prompt
+tests pass with both sanitizers. The survey has 4,075 reviewed game
+functions, 57 generated matches and 1,884 unclassified entries.
