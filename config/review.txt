@@ -379,6 +379,7 @@
 0021a590 0021a590 reviewed Mission loaders, fall zones and event gates
 0021a670 0021a670 reviewed Multi-step startup and animated scenery
 0021a940 0021a940 reviewed Stage introductions and relocation
+0021aa50 0021aa50 reviewed Mission alignment boxes and garden areas
 0021ab40 0021add0 reviewed Mission events, scene files and captions
 0021b0a0 0021b0a0 reviewed Extra missions and bonus transitions
 0021b160 0021b160 reviewed Multi-step startup and animated scenery
@@ -389,6 +390,7 @@
 0021bc70 0021bc70 reviewed Mission loaders, fall zones and event gates
 0021bcf0 0021bcf0 reviewed Multi-step startup and animated scenery
 0021be10 0021be10 reviewed Mission loaders, fall zones and event gates
+0021be80 0021be80 reviewed Mission alignment boxes and garden areas
 0021bfd0 0021c040 reviewed Mission events, scene files and captions
 0021c1a0 0021c1a0 reviewed Stage map loading and selection
 0021c3a0 0021cdd0 reviewed Breakable objects, debris and bamboo
@@ -398,6 +400,7 @@
 0021d9f0 0021d9f0 reviewed Mission effect startup, fixed flames and moon rendering
 0021dad0 0021dad0 reviewed Mission loaders, fall zones and event gates
 0021db60 0021db60 reviewed Starting an enemy task
+0021dc70 0021dc70 reviewed Mission alignment boxes and garden areas
 0021dd30 0021ddf0 reviewed Mission events, scene files and captions
 0021de40 0021de40 reviewed Area geometry loading and transitions
 0021e640 0021e640 reviewed Lighting geometry
@@ -410,13 +413,16 @@
 0021f620 0021f620 reviewed Stage areas and item actions
 0021f6c0 0021f6c0 reviewed Breakable objects, debris and bamboo
 0021fab0 0021fc60 reviewed Mission events, scene files and captions
+0021fce0 0021fce0 reviewed Mission alignment boxes and garden areas
 0021ff00 0021ff70 reviewed Multi-step startup and animated scenery
 00220130 00220130 reviewed Mission effect startup, fixed flames and moon rendering
 002203f0 002203f0 reviewed Area geometry loading and transitions
 002206d0 002206d0 reviewed Multi-step startup and animated scenery
 00220910 00220910 reviewed Lighting geometry
 00220bc0 00220c70 reviewed Mission effect startup, fixed flames and moon rendering
+00220f40 00220f40 reviewed Mission alignment boxes and garden areas
 00221190 00221220 reviewed Mission loaders, fall zones and event gates
+002213b0 002213b0 reviewed Mission alignment boxes and garden areas
 002214e0 002215e0 reviewed Mission events, scene files and captions
 00221610 00221670 reviewed Multi-step startup and animated scenery
 002218b0 00221ab0 reviewed Mission loaders, fall zones and event gates
@@ -424,6 +430,7 @@
 00222520 00222520 reviewed Area geometry loading and transitions
 00222580 00222580 reviewed Stage areas and item actions
 002225f0 002225f0 reviewed Lighting geometry
+002229c0 002229c0 reviewed Mission alignment boxes and garden areas
 00222e40 00222e40 reviewed Mission loaders, fall zones and event gates
 00222f20 00223330 reviewed Multi-step startup and animated scenery
 00223350 00223350 reviewed Area geometry loading and transitions
@@ -435,6 +442,7 @@
 00225300 00225300 reviewed Mission loaders, fall zones and event gates
 00225380 00225380 reviewed Multi-step startup and animated scenery
 00225480 00225480 reviewed Area geometry loading and transitions
+00225850 00225850 reviewed Mission alignment boxes and garden areas
 002259a0 002259a0 reviewed Mission loaders, fall zones and event gates
 00225ae0 00225ae0 reviewed Stage area activation and floor transitions
 00225b60 00225c80 reviewed Mission events, scene files and captions
@@ -470,6 +478,7 @@
 0022ca70 0022ca70 reviewed Mission effect startup, fixed flames and moon rendering
 0022cb20 0022cb20 reviewed Extra missions and bonus transitions
 0022cb60 0022cb60 reviewed Stage map loading and selection
+0022cb90 0022cb90 reviewed Mission alignment boxes and garden areas
 0022cc60 0022cc60 reviewed Mission events, scene files and captions
 0022ccc0 0022ccc0 reviewed Lighting geometry
 0022cd40 0022cd40 reviewed Extra missions and bonus transitions
@@ -484,6 +493,7 @@
 0022d3f0 0022d990 reviewed Extra missions and bonus transitions
 0022db60 0022db60 reviewed Mission loaders, fall zones and event gates
 0022dc00 0022dc00 reviewed Mission effect startup, fixed flames and moon rendering
+0022dcd0 0022dcd0 reviewed Mission alignment boxes and garden areas
 0022ddc0 0022ddc0 reviewed Stage map loading and selection
 0022e0f0 0022e0f0 reviewed Breakable objects, debris and bamboo
 0022e120 0022e320 reviewed Extra missions and bonus transitions

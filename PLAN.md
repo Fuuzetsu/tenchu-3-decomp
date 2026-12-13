@@ -814,3 +814,10 @@ from stage startup through room changes, view selection and lighting.
 checks 589,128 code/table bytes, 212,465 data bytes, 23,266,682 BSS bytes
 and 632 bytes of exception code and metadata. Follow stage 0 through 9
 area updates, including their transition gates and mesh sorting.
+
+## Mission alignment boxes and garden areas
+
+1,708 reviewed game functions and 51 generated entries match. The build
+checks 593,195 code/table bytes, 213,841 data bytes, 23,266,690 BSS bytes
+and 632 bytes of exception code and metadata. Trace the late mission
+area and event transitions and follow the remaining draw masks.

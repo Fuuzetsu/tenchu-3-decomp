@@ -41,7 +41,7 @@ struct MapCell {
     AreaMap map;
     signed char area;
 };
-static MapCell cells[3];
+static MapCell cells[6];
 static int mode[8], draws, fades, frames, resets, sky, environment, setups;
 static int lightGroups, lightUpdates, loads;
 static const AreaLightGroup *groups[16];
@@ -111,7 +111,7 @@ static void setup(short stage, int layout)
     player = {};
     player.health = 100;
     focus = {10, 0, -10, 1};
-    for (int i = 0; i < 3; ++i) {
+    for (int i = 0; i < 6; ++i) {
         cells[i] = {{20000, 20000, -20000, 20000, 1, 0, 0, 0, {sizeof(AreaMap)}}, 0};
         areaMaps[i] = &cells[i].map;
     }
@@ -341,6 +341,163 @@ static void bonusTransitions()
     }
 }
 
+static int transition, requested;
+void checkAreaTransition(signed char area) { transition = area; }
+void requestArea(signed char area) { requested = area; }
+
+extern StageBox stage0Boxes[], stage1Boxes[], stage2Boxes[], stage3Boxes[];
+extern StageBox stage4Boxes[], stage6Boxes[], stage17Boxes[], stage29Boxes[];
+
+struct BoxTable {
+    int stage;
+    int (*query)(Vec4 *);
+    StageBox *boxes;
+    const char *alignment;
+    std::initializer_list<int> skips;
+};
+
+static void boxQueries()
+{
+    const BoxTable tables[] = {
+        {0, queryStage0Box, stage0Boxes, "4535", {14, 36, 37, 40, 41}},
+        {1, queryStage1Box, stage1Boxes, "54232542", {14, 26, 33, 34, 100, 101, 102, 104}},
+        {2, queryStage2Box, stage2Boxes, "55", {3, 5, 14}},
+        {3, queryStage3Box, stage3Boxes, "4554233242545433", {12, 14, 38, 39, 42, 43, 46, 47, 105, 111}},
+        {4, queryStage4Box, stage4Boxes, "332523", {5, 7, 14, 104}},
+        {6, queryStage6Box, stage6Boxes, "454223", {6, 7, 9, 12, 14, 101, 102, 106}},
+        {17, queryStage17Box, stage17Boxes, "234245", {14}},
+        {29, queryStage29Box, stage29Boxes, "3455", {40, 41, 42, 43}}
+    };
+    int boxes = 0;
+    for (const auto &t : tables) {
+        setup(t.stage, 0);
+        stageBoxQuery = t.query;
+        for (int value : t.skips) {
+            cells[0].area = cells[1].area = currentArea = value;
+            assert(inStageBox() == 1);
+        }
+        for (int i = 0; t.alignment[i]; ++i) {
+            ++boxes;
+            const auto &box = t.boxes[i];
+            int align = t.alignment[i] - '0';
+            player.position = {box.minX, box.minY, box.minZ, 1};
+            currentArea = i + 15;
+            int layer = player.position.x < 10500 ? 0 : 1;
+            cells[layer].area = currentArea;
+            cells[1 - layer].area = 0;
+            Vec4 position = {-1, -2, -3, 1};
+            assert(queryStageBox(&position) == align);
+            assert(position.y == -2 && position.w == 1);
+            if (align <= 3)
+                assert(position.x == -1 && position.z == (box.minZ + box.maxZ) * 0.5f);
+            else
+                assert(position.x == (box.minX + box.maxX) * 0.5f && position.z == -3);
+            player.position = {box.maxX, box.maxY, box.maxZ, 1};
+            assert(inStageBox() == align);
+            player.position.y += 1;
+            assert(inStageBox() == 1);
+            player.position.y -= 1;
+            stageLayout = 2;
+            bool disabled = (t.stage == 3 && i >= 6 && i <= 9) || (t.stage == 6 && i == 3);
+            assert(inStageBox() == (disabled ? 0 : align));
+            stageLayout = 0;
+            missionFlags = 2;
+            assert(inStageBox() == ((t.stage == 0 || t.stage == 29) ? 0 : align));
+            missionFlags = 0;
+        }
+        cells[0].area = cells[1].area = currentArea = 0;
+        assert(inStageBox() == 0);
+        if (t.stage == 1) {
+            player.position = {7420, -500, -21400, 1};
+            currentArea = 27;
+            assert(inStageBox() == 5);
+        }
+        if (t.stage == 3) {
+            cells[0].area = 12;
+            player.position.x = 10499;
+            assert(inStageBox() == 1);
+            player.position.x = 10500;
+            assert(!inStageBox());
+        }
+    }
+    assert(boxes == 52);
+}
+
+extern unsigned stageEventMask;
+extern unsigned stage5AreaMasks[18];
+
+static void gardens()
+{
+    setup(4, 0);
+    cells[0].area = 101;
+    const int masks[] = {15, 4, 5, 7, 3, 6, 5, 1, 12, 14, 11, 7, 5, 13, 6, 12};
+    for (int i = 0; i < 16; ++i) {
+        cells[1].area = i;
+        tick(updateStage4Area);
+        assert(transition == 101 && requested == 100 && currentArea == 101);
+        assert(lightUpdates == 1 && lightGroups == stage4LightSets[i].count);
+        const int passes[] = {0, 0x7000, 0x7000, 0x7001};
+        for (int k = 0; k < 8; ++k)
+            assert(mode[k] == ((masks[i] & (1 << k)) ? passes[k] : -1));
+    }
+    missionFlags = 3;
+    tick(updateStage4Area);
+    assert(!lightGroups && !lightUpdates && draws == 2 && !mode[2] && mode[7] == 0x7001);
+    loadedAreas[2] = 2;
+    areaDrawMeshes[7] = 0;
+    tick(updateStage4Area);
+    assert(!draws);
+    for (int layout = 0; layout < 3; ++layout) {
+        setup(5, layout);
+        stage5DrawTable = stage5DrawMasks;
+        stage5AreaLayer = layout ? 2 : 0;
+        stage5LastArea = 0;
+        cells[0].area = 4;
+        cells[2].area = 6;
+        cells[4].area = 100;
+        cells[5].area = 101;
+        activeAreaMask = 0x20000;
+        for (int i = 0; i < 18; ++i) {
+            unsigned previous = activeAreaMask;
+            cells[1].area = i;
+            stageEventIndex = 1;
+            tick(updateStage5Area);
+            assert(currentArea == (layout ? 6 : 4) && stage5LastArea == currentArea);
+            assert(stage5EnteredArea == (i ? 0 : currentArea));
+            assert(transition == (layout ? 101 : 100) && requested == currentArea - 1);
+            assert(stageEventMask == 2 && activeAreaMask == stage5AreaMasks[i]);
+            assert(fixedFlameCounts[1] == ((previous & 0x20000) ? 82 : 0));
+            assert(fixedFlameCounts[0] == ((previous & 0x10) ? 86 : 0));
+            assert(lightUpdates == 1 && lightGroups == stage5LightSets[i].count);
+            unsigned visible = layout == 1 && (i == 4 || i == 5) ? 0x11 : stage5DrawMasks[i];
+            for (int k = 0; k < 6; ++k)
+                assert(mode[k] == ((visible & (1 << k)) ? (k < 4 ? 0 : 0x7001) : -1));
+        }
+        missionFlags = 2;
+        tick(updateStage5Area);
+        assert(draws == 2 && !mode[0] && mode[4] == 0x7001 && activeAreaMask == 0x30);
+        missionFlags = 1;
+        stageEventIndex = 2;
+        tick(updateStage5Area);
+        assert(!lightUpdates && !lightGroups && stageEventMask == 4);
+        if (!layout)
+            assert(draws == 1 && !mode[1]);
+    }
+    missionFlags = ReplaceStageAreas;
+    areaFadeFrames = 1;
+    setPlayerControlLock(1);
+    tick(updateStage5Area);
+    assert(draws && !areaFadeFrames && !loads);
+    tick(updateStage5Area);
+    assert(!draws && loads == 1 && pendingGeometry == stage5AreaChanges[0].areas && controlLocks);
+    ready = true;
+    tick(updateStage5Area);
+    assert(!draws && !controlLocks && stageEventFlags == 0x40 && missionFlags == 0x9000);
+    finished = true;
+    tick(updateStage5Area);
+    assert(!missionFlags);
+}
+
 int main()
 {
     mission = &session;
@@ -350,4 +507,6 @@ int main()
     stage26();
     bonusRegions();
     bonusTransitions();
+    boxQueries();
+    gardens();
 }

@@ -2693,3 +2693,25 @@ box, time, transition and relocation code. They check both rates, all six
 arrivals, a delayed load, cut changes, room masks, selected light groups
 and camera state. Fade timing, geometry I/O, camera reset and renderer
 submissions are observed at their call boundaries.
+
+## Mission alignment boxes and garden areas
+
+The eight box callbacks select 52 boxes. They return zero for an
+unhandled area, one for a bypass or an outside player, and a direction
+from 2 through 5 for an inside player. The callback writes one centred
+coordinate before the inside test. Stage 1 aliases area 27 to 15.
+Stage 3 looks up the player's map again, switching at X = 10500.
+Layout 2 disables four stage 3 checks and one stage 6 check.
+
+Stage 4 uses separate masks for activity and mesh submission. Its
+normal pass considers only the first four slots. Mission flag 2
+selects slots 2 and 7 instead. Stage 5 records the entered area for
+one frame. Its room and area maps follow the player while its transition
+map follows the focus. The fixed flames consume the previous activity
+mask. The update publishes the new mask after the flame counts.
+
+The host checks cover both corners of all boxes, an outside player,
+bypass values, disabled checks, all 16 stage 4 rooms and 18 stage 5
+rooms on three layouts. They check draw modes, flame timing, event
+overrides and delayed replacement. Streaming requests are intercepted
+at the queue interface here.
