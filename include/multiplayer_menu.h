@@ -67,3 +67,6 @@ void selectCoopRoster(void *data);
 void selectMultiplayerStage(void *data);
 void drawMultiplayerBackdrop(void *data);
 void dropRosterPanel(void *data);
+
+extern signed char sessionStageRanks[6];
+extern short versusTimeChoice;

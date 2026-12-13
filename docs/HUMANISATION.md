@@ -7201,3 +7201,24 @@ fade. The native fixture checks all eight combinations, both loader
 branches, music retries, panel delay and shrinking height. A falling
 panel submits its final image even on the frame it marks itself for
 removal.
+
+## Multiplayer stage and time selection
+
+The picker uses the first rank of each extra mission to hide
+locked rows. Directional input skips them and stops at the list
+ends. The local unlock code clears negative ranks. In an online
+session the six session ranks take precedence and the code stays
+unconsumed. Cooperative play uses the mission description sheet.
+Versus adds the four time choices and swaps to the stage text.
+
+Either local pad can operate the picker. Online, the host sends
+previews and sends the final choice once while awaiting a reply.
+The guest reads the row and time from the low and high bytes of
+the remote choice. A confirmation sets bit 8 and the reply uses
+bit 32. The selected stage ID and time are committed only after
+the marker lands and the music and screen fades are accepted.
+
+Native tests use the game packet encoders with a local capture
+function. They check both peers, the interrupt path back to the
+roster, all twelve stage mappings, time wrap, row skipping, input
+suppression, cancellation, and cleanup after the fade.

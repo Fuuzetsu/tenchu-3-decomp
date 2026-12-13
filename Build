@@ -222,7 +222,8 @@ case "${1:-}" in
         src/system/{block_pool,task,game_state}.cpp src/draw/{sprite,color}.cpp src/math/{angles,truncate}.cpp -o .build/test-loading_screen
     .build/test-loading_screen
     "${host[@]}" tools/tests/multiplayer_menu.cpp \
-        src/title/{multiplayer_load,multiplayer_art}.cpp src/draw/sprite.cpp \
+        src/title/{multiplayer_load,multiplayer_art,multiplayer_stage}.cpp src/draw/sprite.cpp \
+        src/stage/{send_menu,session_packet,session_signals}.cpp src/system/{input_state,controller}.cpp src/save/progress.cpp \
         src/system/{block_pool,task,game_state,menu_input}.cpp -o .build/test-multiplayer_menu
     .build/test-multiplayer_menu
     "${host[@]}" tools/tests/mission_run.cpp \

@@ -2084,3 +2084,10 @@ Seven functions add 1,312 code and table bytes. The build also
 verifies 6,428 more data bytes and 24 BSS bytes. Native tests pass
 under both sanitizers. The survey has 4,134 reviewed functions,
 57 generated matches and 1,825 unclassified entries.
+
+## Multiplayer stage and time selection
+
+One function adds 4,158 code and table bytes and two fields add
+eight BSS bytes. The scheduler and local message tests pass under
+both sanitizers. The survey has 4,135 reviewed functions, 57
+generated matches and 1,824 unclassified entries.

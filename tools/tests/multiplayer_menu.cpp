@@ -5,6 +5,7 @@
 #include "input.h"
 #include "multiplayer_menu.h"
 #include "packet_api.h"
+#include "save.h"
 #include "session_packet.h"
 #include "texture_cache.h"
 #include "view.h"
@@ -12,8 +13,10 @@
 #include <cassert>
 #include <cstring>
 
-unsigned repeatButtons[2];
-int checkBothPads, sessionClosing, holdFade;
+int sessionClosing, holdFade;
+int sessionHost, sessionConnected, onlineEnabled, playerFramesReady, sessionExit;
+unsigned hostAddress = 1, guestAddress = 2;
+short currentStage;
 static Camera camera;
 Camera *primaryCamera = &camera;
 static SpritePacket output;
@@ -53,6 +56,55 @@ PacketCursor *submitSprite(PacketCursor *p, const SpritePacket *sprite)
     ++draws;
     return p;
 }
+
+static int previews, confirmations, releases, smokeStops, effects;
+static bool allowFade, fadeDone;
+static int fadeFrames;
+static FadeMode fade;
+static PreviewMessage lastPreview;
+static ConfirmationMessage lastConfirmation;
+
+SessionAddress::SessionAddress(const unsigned &ip, unsigned short number) { address = ip; port = number; }
+SessionAddress *SessionAddress::get() { return this; }
+
+int sendSessionPacket(SessionPacket *packet, SessionAddress *to)
+{
+    switch (packet->kind()) {
+    case MenuPreview:
+        assert(to && to->address == guestAddress && to->port == 1000);
+        memcpy(&lastPreview, packet->data(), sizeof(lastPreview));
+        ++previews;
+        break;
+    case MenuConfirmation:
+        assert(!to);
+        memcpy(&lastConfirmation, packet->data(), sizeof(lastConfirmation));
+        ++confirmations;
+        break;
+    default:
+        assert(false);
+    }
+    return 1;
+}
+
+int sessionExitRequested() { return sessionExit; }
+void TextureCache::releaseGroup(const char *name)
+{
+    const char *names[] = {"multi_back_E.con", "multi_chara_E.con", "multi_mission_E.con"};
+    assert(releases < 3 && !strcmp(name, names[releases]));
+    ++releases;
+}
+void stopMenuSmoke(MenuSmoke *) { ++smokeStops; }
+int musicState() { return MusicPlaying; }
+int fadeMusic(unsigned short rate) { assert(rate == 550); return allowFade; }
+int playChannelEffect(unsigned short id, unsigned char channel, unsigned short left, unsigned short right)
+{
+    assert(id == 38 || id == 39 || id == 52);
+    assert(channel == (id == 39 ? 2 : 1) && left == 0x3fff && right == 0x3fff);
+    ++effects;
+    return 1;
+}
+void startFade(int frames, FadeMode mode) { fadeFrames = frames; fade = mode; }
+int fadeComplete() { return fadeDone; }
 
 static void checkSetup(unsigned mode)
 {
@@ -99,6 +151,146 @@ static void checkSetup(unsigned mode)
     assert(taskCount == 2);
 }
 
+static unsigned result;
+static MultiplayerMenu *openStages(int versus, int online, int host)
+{
+    sessionConnected = onlineEnabled = online;
+    sessionHost = host;
+    result = previews = confirmations = releases = smokeStops = effects = 0;
+    sessionExit = inputCodes = queuedSignals = 0;
+    remoteSignals = online ? 56 : 0;
+    sessionFrame = 5;
+    musicReady = true;
+    allowFade = fadeDone = false;
+    currentStage = -1;
+    gameFlags = 0;
+    menuButtons[0] = menuButtons[1] = pressedButtons[0] = pressedButtons[1] = 0;
+    for (int i = 0; i < 6; ++i) {
+        progress.extra[i].rank[0] = i == 1 || i == 4 ? -1 : 0;
+        sessionStageRanks[i] = i == 2 || i == 4 ? -1 : 0;
+    }
+    MultiplayerMenu *menu = openMultiplayerMenu(&result);
+    menu->versus = versus;
+    menu->update = selectMultiplayerStage;
+    checkBothPads = 1;
+    for (int t = 0; t < 10; ++t) {
+        draws = 0;
+        runTasks(0);
+        assert(draws == (versus ? 20 : 16) + (online ? host : 2));
+        assert(menu->offset == 320 - 32 * (t + 1) && !remoteSignals);
+    }
+    assert(gameMode == MissionScreen && menu->phase == 10);
+    assert(menu->art.sprites[8].rgba == (online ? 0x80808080 : 0x00808080));
+    assert(menu->art.sprites[9].rgba == (online ? 0x00808080 : 0x80808080));
+    return menu;
+}
+
+static void finishStages(MultiplayerMenu *menu, int stage, int time)
+{
+    assert(menu->phase == 100 && menu->offset == 120 && fade == FromWhite && fadeFrames == 4);
+    menuButtons[0] = menuButtons[1] = pressedButtons[0] = pressedButtons[1] = 0;
+    for (int i = 0; i < 10; ++i)
+        runTasks(0);
+    assert(menu->phase == 101 && !result);
+    allowFade = true;
+    for (int i = 0; i < 51; ++i)
+        runTasks(0);
+    assert(menu->phase == 103 && fade == ToBlack && fadeFrames == 20);
+    runTasks(0);
+    assert(!result && currentStage == -1 && !releases && !smokeStops);
+    fadeDone = true;
+    runTasks(0);
+    assert(result == 1 && releases == 3 && smokeStops == 1 && !checkBothPads);
+    assert(currentStage == stage && versusTimeChoice == time && (gameFlags & 0x4000000));
+    runTasks(0);
+    assert(taskCount == 2);
+}
+
+static void checkStages()
+{
+    for (int versus = 0; versus <= 1; ++versus) {
+        for (int row = 0; row < 6; ++row) {
+            MultiplayerMenu *menu = openStages(versus, 0, 0);
+            setMenuRepeatBlock(1);
+            menuButtons[1] = Down;
+            runTasks(0);
+            assert(!menu->cursor[0]);
+            setMenuRepeatBlock(0);
+            runTasks(0);
+            assert(menu->cursor[0] == 2 && menu->art.sprites[14].texture == 107);
+            assert(menu->art.sprites[5].texture == (versus ? 246 : 247));
+            menuButtons[1] = Up;
+            runTasks(0);
+            runTasks(0);
+            assert(menu->cursor[0] == 0);
+            inputCodes = 0x4000;
+            menuButtons[1] = 0;
+            menuButtons[0] = LeftTrigger;
+            runTasks(0);
+            assert(menu->timeChoice == (versus ? 3 : 0));
+            assert(!inputCodes && progress.extra[1].rank[0] == 0);
+            menuButtons[0] = Down | Right;
+            for (int i = 0; i < row; ++i)
+                runTasks(0);
+            assert(menu->cursor[0] == row);
+            menuButtons[0] = 0;
+            pressedButtons[1] = confirmButton;
+            runTasks(0);
+            finishStages(menu, multiplayerStages[versus][row], versus ? (row + 3) % 4 : 0);
+        }
+        MultiplayerMenu *menu = openStages(versus, 0, 0);
+        pressedButtons[1] = cancelButton;
+        runTasks(0);
+        assert(menu->phase == 200);
+        for (int i = 0; i < 8; ++i)
+            runTasks(0);
+        assert(!result && !menu->phase && menu->update == (versus ? selectVersusRoster : selectCoopRoster));
+        destroyTask(menu);
+        runTasks(0);
+    }
+}
+
+static void checkSessionStages()
+{
+    MultiplayerMenu *menu = openStages(1, 1, 1);
+    inputCodes = 0x4000;
+    menuButtons[0] = Down;
+    menuButtons[1] = Left;
+    runTasks(0);
+    runTasks(0);
+    assert(menu->cursor[0] == 3 && !menu->timeChoice);
+    assert(inputCodes == 0x4000 && progress.extra[1].rank[0] == -1);
+    menuButtons[0] = 0;
+    pressedButtons[0] = confirmButton;
+    runTasks(0);
+    runTasks(0);
+    assert(previews == 14 && lastPreview.first == 3 && lastPreview.flags == 1);
+    assert(confirmations == 1 && lastConfirmation.first == 3 && !lastConfirmation.second);
+    assert(menu->phase == 10 && menu->timer == 1);
+    receiveSessionSignals(32);
+    runTasks(0);
+    assert(!remoteSignals);
+    finishStages(menu, 12, 0);
+
+    menu = openStages(1, 1, 0);
+    menuButtons[0] = Up;
+    pressedButtons[0] = cancelButton;
+    receiveMenuPreview({0, 1, 3});
+    runTasks(0);
+    assert(menu->cursor[0] == 1 && menu->timeChoice == 3 && !previews);
+    receiveMenuConfirmation({5, 2});
+    runTasks(0);
+    assert(!confirmations && !remoteSignals && queuedSignals == 32);
+    finishStages(menu, 11, 2);
+
+    menu = openStages(0, 1, 1);
+    sessionExit = 1;
+    runTasks(0);
+    assert(menu->update == selectCoopRoster && !menu->phase);
+    destroyTask(menu);
+    runTasks(0);
+}
+
 int main()
 {
     resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
@@ -115,4 +307,8 @@ int main()
     setMenuRepeatBlock(0);
     checkSetup(0);
     checkSetup(1);
+    confirmButton = ButtonA;
+    cancelButton = ButtonB;
+    checkStages();
+    checkSessionStages();
 }
