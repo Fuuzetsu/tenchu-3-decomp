@@ -175,6 +175,7 @@ case "${1:-}" in
     .build/test-items
     "${host[@]}" -ffp-contract=off -fno-pie -no-pie -fno-strict-aliasing -ftrivial-auto-var-init=zero tools/tests/ledges.cpp \
         src/stage/{actor_action,actor_attack,actor_status,aim_turn,grapple_ground,surfaces}.cpp \
+        src/stage/{fall_action,fall_motion,fall_attack,wall_kick}.cpp src/model/submit.cpp \
         src/stage/{ledge,ledge_axis,ledge_clearance,ledge_faces,ledge_terrain}.cpp src/model/pose.cpp src/lighting/patch.cpp \
         src/stage/{actor_animation,actor_offset,grapple_pull,ledge_action,ledge_align,ledge_grip,ledge_move}.cpp \
         src/collision/{archive,body,bounds,group,intersection,leaves,terrain,trace,triangle}.cpp \

@@ -4401,3 +4401,41 @@ the game's real animation selection and action transitions for both
 slide directions, narrow and normal probes, the stage 5 exception,
 a forbidden edge, the delay before dropping, the half-motion terrain
 step and the late trigger exit after 91 percent of the climb.
+
+## Falling, landing and Wall Kick
+
+The player and enemy versions of action 28 share a fall controller.
+The immediate path adds acceleration, limits upward speed to 45
+(35 at 50 Hz) and applies the 6/5 timing scale after the limit.
+The delayed path checks ceiling clearance at joint 1 for ten frames
+before doing the same work. The camera probe uses a 300-unit reach.
+
+Action 27 calls the same controller without changing the action number.
+The controller stores its initial height over the two 16-bit release
+counters. For a height of 60 the next tick reads phase 0 and time
+0x4270, clears flag 0x80 and writes both halves of the height back.
+The integrated fixture checks this separately from the isolated
+release callback test. A different float bit pattern can change the
+release branch.
+
+A descent over 180 selects the second pair of effects using the model
+height. The 600-unit hard landing threshold uses the contact height.
+Left Trigger bypasses that landing and can select action 16 during
+normal recovery, except on model 43. A hard player landing vibrates
+the controller. Above difficulty 1 it also records noise.
+
+An airborne attack tries stealth, Wall Kick and finally action 54.
+Stages 10 through 15 check the opposing player first. Otherwise the
+search takes the first eligible actor in list order. The pitch is
+compared to the sines of 30 and 80 degrees. If clamped, the direction
+is reconstructed from the angles. The attack mask changes for model 6.
+Landing starts a slide whose speed decays by 6 percent each frame,
+with dust every third tick. Recovery begins after 13 ticks at 60 Hz
+and 11 at 50 Hz.
+
+The host fixture checks the two timing modes, triangle clearance,
+contact thresholds, both actor callbacks, targeting bounds, player
+priority, all pitch paths, attack masks and the slide through return
+to idle. Joint positions, motion bank, stealth dispatch result, frame
+events, sound, noise, vibration and camera shake are supplied or
+observed at their interfaces.

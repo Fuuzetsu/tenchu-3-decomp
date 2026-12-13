@@ -217,6 +217,7 @@
 000a68e0 000a6940 reviewed Kumihimo, actor drops and damage credit
 000a6ae0 000a6b70 reviewed Actor status and positioning
 000a6ec0 000a6ec0 reviewed Enemy updates and frame playback
+000a7140 000a7460 reviewed Falling, landing and Wall Kick
 000a7970 000a7af0 reviewed Hanging, lateral movement and climbing
 000acde0 000acde0 reviewed Model lighting queries
 000ace40 000ace40 reviewed Enemy updates and frame playback
@@ -355,6 +356,7 @@
 001d9da0 001d9da0 reviewed Enemy updates and frame playback
 001da0c0 001da990 reviewed Actor voices, frame effects and snow
 001dad90 001dba50 reviewed Frame scripts, footsteps and model channels
+001dba90 001dba90 reviewed Falling, landing and Wall Kick
 001dbf70 001dbf70 reviewed Enemy updates and frame playback
 001dbff0 001dbff0 reviewed Frame scripts, footsteps and model channels
 001dc0b0 001dc630 reviewed Enemy updates and frame playback
@@ -451,8 +453,10 @@
 0020cda0 0020cda0 reviewed Gero spray, trails and ground marks
 0020ce20 0020ce20 reviewed Starting an enemy task
 0020cf10 0020cf70 reviewed Actor aim, hook casts and grapple movement
+0020e2f0 0020e2f0 reviewed Falling, landing and Wall Kick
 0020eb60 0020f0a0 reviewed Joint kill selection and sight lines
 0020f100 0020f100 reviewed Stealth attack classification and rewards
+0020f4e0 0020f4e0 reviewed Falling, landing and Wall Kick
 0020f5d0 0020f730 reviewed Actor aim, hook casts and grapple movement
 0020f8a0 0020f8a0 reviewed Continue prompt, player recovery and contact lists
 0020f920 0020f920 reviewed Joint stealth kill choreography
@@ -734,6 +738,8 @@
 00251e50 00251f00 reviewed Controller polling and repeat
 00251f80 00251fd0 reviewed Button sequences and dispatch
 002523d0 002523d0 reviewed Controller polling and repeat
+00257690 00257b10 reviewed Falling, landing and Wall Kick
+0025b830 0025b830 reviewed Falling, landing and Wall Kick
 00262980 00262b50 reviewed Kumihimo, actor drops and damage credit
 00263aa0 00263aa0 reviewed Terrain sampling and camera clearance
 00263c90 00263c90 reviewed Item aiming, surface contacts and terrain sweeps
@@ -751,7 +757,9 @@
 00270380 00270380 reviewed Ledge selection, terrain edges and clearance
 002706c0 002706c0 reviewed Actor aim, hook casts and grapple movement
 00270830 00270a10 reviewed Hanging, lateral movement and climbing
+00271db0 00271db0 reviewed Falling, landing and Wall Kick
 00272410 00272410 reviewed Enemy updates and frame playback
+00272ad0 00272ad0 reviewed Falling, landing and Wall Kick
 00273250 00273980 reviewed World item pool, timers and shadows
 00273a00 00273d00 reviewed World item lifetime, enemy attention and visibility
 00273d50 00273d50 reviewed Gero spray, trails and ground marks
@@ -839,8 +847,10 @@
 00296170 00296270 reviewed Actor status and positioning
 00296340 00296340 reviewed Mission skills and ability menu
 002963c0 002965c0 reviewed Actor status and positioning
+002967b0 002967b0 reviewed Falling, landing and Wall Kick
 00296a10 00296ad0 reviewed Actor aim, hook casts and grapple movement
 00296c50 00296cc0 reviewed Starting an enemy task
+00296f60 00296f60 reviewed Falling, landing and Wall Kick
 002976b0 00297a10 reviewed Stealth attack classification and rewards
 0029d340 0029d340 reviewed Enemy updates and frame playback
 0029d4e0 0029d4e0 reviewed Enemy placement and patrol commands

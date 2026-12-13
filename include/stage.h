@@ -76,6 +76,20 @@ struct ActorImpact {
     int fallAnimation, downAnimation, getUpAnimation;
 };
 
+struct ActorFall {
+    unsigned char unknown00[0x24];
+    float startHeight;
+};
+
+struct WallKickMotion {
+    Vec4 direction;
+    float heading;
+    unsigned char unknown14[0x14];
+    float pitch;
+    unsigned char unknown2c[0x20];
+    float speed;
+};
+
 struct LedgeGrab {
     Vec4 position;
     float heading;
@@ -127,7 +141,8 @@ struct Actor : CollisionBody {
     int action, previousAction;
     ActorType *type;
     ActorAnimation *sharedAnimations;
-    unsigned buttons, recentButtons, pressedButtons, unknown344;
+    unsigned buttons, recentButtons, pressedButtons;
+    float stickHeading;
     StickAxes stickAxes;
     short stickSpeed;
     signed char buttonBWindow, buttonBDelay;
@@ -135,13 +150,13 @@ struct Actor : CollisionBody {
     float turnGoal, turnStep, turned;
     float viewHeight;
     ActorAttachment *attachment;
-    unsigned char unknown370[8];
+    float dropAcceleration, unknown374;
     float dropSpeed;
-    int unknown37c;
+    float slideSpeed;
     int unknown380;
     short effectTimer, effectDelay, timer388, appearanceTimer, fadeTimer;
     unsigned short viewType;
-    unsigned char surface, unknown391;
+    unsigned char surface, landingBlend;
     unsigned char statusFlags;
     unsigned char playerIndex;
     int animationEndFrame;
@@ -165,7 +180,7 @@ struct Actor : CollisionBody {
     unsigned queuedInput;
     short guardTime, guardFrame;
     unsigned char unknown4b4[8];
-    union { short enemyDelay, pullFrames, alignTime; };
+    union { short enemyDelay, pullFrames, alignTime, fallDelay, slideTime; };
     short eventIndex;
     ActorFrameEvent *events;
     unsigned short actorIndex;
@@ -224,6 +239,8 @@ struct Actor : CollisionBody {
     ActorInputHistory inputHistory;
     union {
         ActorImpact impact;
+        ActorFall fall;
+        WallKickMotion wallKick;
         struct { int unknown6d0Word, fallState; };
         struct {
             unsigned char actionWork[0x42];

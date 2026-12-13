@@ -1289,3 +1289,10 @@ lateral ledge movement, corner traversal and the climb decision.
 checks 1,146,732 code/table bytes, 245,170 data bytes, 23,383,595 BSS
 bytes and 632 bytes of exception code and metadata. Follow action 28
 through aerial movement, landing and its attack transitions.
+
+## Falling, landing and Wall Kick
+
+2,675 reviewed functions and 51 generated entries match. The build
+checks 1,153,317 code/table bytes, 245,306 data bytes, 23,383,595 BSS
+bytes and 632 bytes of exception code and metadata. Continue through
+the movement dispatchers and the contacts that set the landing flag.
