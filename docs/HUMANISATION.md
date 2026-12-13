@@ -3737,3 +3737,31 @@ both rates, checks every live collision body and exercises cancellation,
 stage shutdown, both blend paths, all five slots and the first free
 slot after a fade. It passes under address and undefined-behavior
 sanitizers.
+
+## Gero spray, trails and ground marks
+
+Action 23 turns toward its target during animation 118. After the end
+flag it counts 120 ticks, checking the animation frame modulo 16 for
+emission. The return path restores horizontal coordinates and leaves
+vertical position alone for ordinary actors. Each spray has twenty
+drops and five trails. Joint 11 seeds their positions and joint 10
+orients their velocity. The trail renderer stretches between the head
+and one sample 10 to 19 steps back. Its rejection test uses the origin.
+All three spray passes and the mist pass submit to the first view.
+
+The moving contact runs before the drops and follows the first one.
+A shared item counter increments for each contact and enables the
+shape every fourth call. Two ticks before the spray expires, the body
+unregisters and switches to a two-step retirement callback. Only the
+first drop traces the ground. Wall contact computes clearance without
+leaving a mark. Ground contact starts a group of six marks and rerolls
+the loop bound as it emits mist. Only five marks expand and decrement
+their delays. The sixth starts with four coincident corners and only
+draws for an initial delay of 60. The rotated texture coordinates
+match those used by the blood renderer in a separate data range.
+
+Tests run the full action with controlled animation frames, follow
+four contacts for 64 updates, check their retirement and exercise
+both collision results, split-screen redraws, the sixth mark, delayed
+mist and the full ground fade. Address and undefined-behavior checks
+pass.

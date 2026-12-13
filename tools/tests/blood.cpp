@@ -120,6 +120,7 @@ void checkBloodEffects()
 }
 
 static bool hitWall;
+void setTestWall(bool enabled) { hitWall = enabled; }
 
 int traceBodyFiltered(CollisionBody *body, const Vec4 *, CollisionResult *hit, unsigned mask, unsigned flags, int strict)
 {

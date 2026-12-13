@@ -261,6 +261,7 @@
 00123de0 001250e0 reviewed Ground circle and mirror capture
 0012ec40 0012ec40 reviewed Joint bleeding and cut timing
 00143ae0 00143ae0 reviewed Actor animation blending and shared motion
+00147b30 00147f10 reviewed Gero spray, trails and ground marks
 00159290 00159290 reviewed Falling paper charm and surface alignment
 00159390 00159390 reviewed Vectors, angles and random numbers
 001593e0 0015a160 reviewed Falling paper charm and surface alignment
@@ -296,6 +297,7 @@
 001725d0 001725d0 reviewed Ground probes and death marks
 00172610 00172e40 reviewed Fire breath and moving contacts
 00173450 00174410 reviewed Head aura and spherical glow
+00174990 00176840 reviewed Gero spray, trails and ground marks
 00176d40 001774f0 reviewed Skull aura and capture detail
 00177d40 00177d40 reviewed Starting an enemy task
 00180150 00184680 reviewed Live and recorded explosions
@@ -322,6 +324,7 @@
 001a7f90 001a8010 reviewed Stage rain and weather regions
 001a80c0 001a80c0 reviewed Stage 0 mesh and height swaps
 001a80d0 001aa7e0 reviewed Stage rain and weather regions
+001bc1a0 001bc580 reviewed Gero spray, trails and ground marks
 001bc670 001bc670 reviewed Fire breath and moving contacts
 001bd530 001bda10 reviewed Fire breath and moving contacts
 001d4ea0 001d51f0 reviewed Enemy archive and route search
@@ -415,6 +418,7 @@
 0020c730 0020cb20 reviewed Frame scripts, footsteps and model channels
 0020cbc0 0020cbc0 reviewed Joint stealth kill choreography
 0020ccb0 0020ccb0 reviewed Fire breath and moving contacts
+0020cda0 0020cda0 reviewed Gero spray, trails and ground marks
 0020ce20 0020ce20 reviewed Starting an enemy task
 0020eb60 0020f0a0 reviewed Joint kill selection and sight lines
 0020f100 0020f100 reviewed Stealth attack classification and rewards
@@ -702,6 +706,7 @@
 00264b40 00264b40 reviewed Enemy updates and frame playback
 0026d110 0026d110 reviewed Joint kill selection and sight lines
 00272410 00272410 reviewed Enemy updates and frame playback
+00273d50 00273d50 reviewed Gero spray, trails and ground marks
 00277d10 00277d10 reviewed Matrices and projection
 00277e30 00277e30 reviewed Effect drawing and screen capture
 0027bac0 0027bac0 reviewed Camera setup

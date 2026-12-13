@@ -104,3 +104,15 @@ void releaseActorAnchors(Actor *actor)
     actor->lighting.motionFlags |= 16;
     actor->flags &= ~AnchorsSet;
 }
+
+void releaseHorizontalAnchors(Actor *actor)
+{
+    if (actor->category == 5100) {
+        releaseActorAnchors(actor);
+    } else {
+        actor->lighting.position.x = actor->stagePosition.x;
+        actor->lighting.position.z = actor->stagePosition.z;
+        actor->lighting.motionFlags |= 16;
+        actor->flags &= ~AnchorsSet;
+    }
+}

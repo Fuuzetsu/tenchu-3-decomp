@@ -316,6 +316,7 @@ void reattachActor(Actor *actor);
 void setActorAction(Actor *actor, int action);
 void finishActorAction(Actor *actor, unsigned short action);
 void releaseActorAnchors(Actor *actor);
+void releaseHorizontalAnchors(Actor *actor);
 void resetActorAction(Actor *actor, int rate, int alternateRate);
 void setActorAnchors(Actor *actor, int unused);
 void playActorAnimation(Actor *actor, int animation, int blendFrames);

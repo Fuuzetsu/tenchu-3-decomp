@@ -3,20 +3,9 @@
 #include "linkage.h"
 #include "screen.h"
 
-// Three 16-texel tiles with four rotations per tile. Coordinates
-// include the half-texel offset in the original fixed-point units.
-DATA_SECTION unsigned short bloodU[4][12] = {
-    {2312, 2312, 2552, 2552, 2056, 2056, 2296, 2296, 2312, 2312, 2552, 2552},
-    {2312, 2552, 2552, 2312, 2056, 2296, 2296, 2056, 2312, 2552, 2552, 2312},
-    {2552, 2312, 2312, 2552, 2296, 2056, 2056, 2296, 2552, 2312, 2312, 2552},
-    {2552, 2552, 2312, 2312, 2296, 2296, 2056, 2056, 2552, 2552, 2312, 2312}
-};
-DATA_SECTION unsigned short bloodV[4][12] = {
-    {520, 760, 760, 520, 776, 1016, 1016, 776, 776, 1016, 1016, 776},
-    {760, 760, 520, 520, 1016, 1016, 776, 776, 1016, 1016, 776, 776},
-    {520, 520, 760, 760, 776, 776, 1016, 1016, 776, 776, 1016, 1016},
-    {760, 520, 520, 760, 1016, 776, 776, 1016, 1016, 776, 776, 1016}
-};
+#define MARK_U bloodU
+#define MARK_V bloodV
+#include "mark_uv.inl"
 
 void drawBloodMark(BloodMarks *marks, BloodMark *mark)
 {

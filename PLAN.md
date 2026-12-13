@@ -1123,3 +1123,10 @@ manager and the actor action that emits its joint effect.
 checks 957,674 code/table bytes, 224,559 data bytes, 23,383,343 BSS bytes
 and 632 bytes of exception code and metadata. Follow the neighboring
 GeroA effect, its moving contact and the two splash layers.
+
+## Gero spray, trails and ground marks
+
+2,328 reviewed game functions and 51 generated entries match. The build
+checks 970,422 code/table bytes, 224,794 data bytes, 23,383,347 BSS bytes
+and 632 bytes of exception code and metadata. Follow the shared contact
+counter to the item scheduler, slot pool and shadow queue.
