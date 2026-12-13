@@ -1996,3 +1996,10 @@ Six more routines match across 4,525 code and table bytes. All three
 character scene controllers are now matched. The camera and prompt
 tests pass with both sanitizers. The survey has 4,075 reviewed game
 functions, 57 generated matches and 1,884 unclassified entries.
+
+## Rikimaru leaves
+
+The six emitter and particle routines add 5,369 matching code and
+table bytes. The effects harness passes under both sanitizers.
+There are 4,081 reviewed game functions, 57 generated matches
+and 1,878 unclassified entries.

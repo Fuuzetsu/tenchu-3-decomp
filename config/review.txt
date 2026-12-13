@@ -638,6 +638,7 @@
 00210000 00210000 reviewed Actor command histories
 00210190 00210190 reviewed Starting an enemy task
 002101d0 002106d0 reviewed Actor command histories
+00210720 00210f00 reviewed Rikimaru leaves
 00211c50 00211dc0 reviewed Stage lighting
 00211e50 00211f30 reviewed Model lighting queries
 00212080 002124d0 reviewed Stage lighting

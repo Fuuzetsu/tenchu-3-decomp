@@ -6946,3 +6946,20 @@ of the arc. The fixture follows the full path, checks the final eye,
 and exercises an early retry during the music delay. It tests both
 answers to the exit prompt and the two-stage backdrop release. The
 particle spawners, texture cache and platform drawing are stand-ins.
+
+## Rikimaru leaves
+
+The tumuji tasks move three groups of 80 leaves. Each leaf gets a
+radius, a speed from one of 24 ten-unit bands and three independent
+spin timers. The fourth vortex preset is present in the data. The
+kareha task starts 100 free leaves, falls through to its running
+state and emits one or two more every four ticks. The draw routine
+uses the previous height for free leaves and the new height for
+orbiting leaves. The two tones come from the sign of the dot
+product with the camera direction.
+
+The scheduler test checks 342 initial quads and 343 after four
+more ticks with fixed random inputs. It checks both face colors,
+the UV inset, the upward gust and the last quad submitted when a
+leaf lands. The scene finish flag suppresses the quad and leaves
+the emitters alive while their children unlink.

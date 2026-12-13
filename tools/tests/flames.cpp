@@ -466,6 +466,7 @@ void checkWaterfall();
 void checkWaterPillar();
 void checkStage26River();
 void checkSmoke();
+void checkSceneLeaves();
 void checkRibbons();
 void checkCutParticles();
 void checkStageEffects();
@@ -520,6 +521,7 @@ int main()
     checkWaterPillar();
     checkStage26River();
     checkSmoke();
+    checkSceneLeaves();
     checkCutParticles();
     checkRibbons();
 }

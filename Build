@@ -270,6 +270,7 @@ case "${1:-}" in
         tools/tests/water_pillar.cpp src/stage/{waterfall_spray,water_pillar,water_pillar_draw,stage26_spray,stage26_foot_splash,river_flash}.cpp \
         tools/tests/stage26_river.cpp src/stage/{stage26_river,river_grid,river_draw,river_particles,river_particle_draw}.cpp \
         tools/tests/smoke.cpp src/stage/{smoke,smoke_draw,smoke_wind,stage0_regions}.cpp \
+        tools/tests/scene_leaves.cpp src/results/{scene_leaves,leaf_spawn,leaf_motion}.cpp \
         src/stage/{splash_sites,splash_pools,stage_splash,splash_bursts,stage_layers}.cpp \
         src/stage/{waterfall,waterfall_draw,waterfall_particles}.cpp \
         src/stage/{siki_trail,siki_draw}.cpp \

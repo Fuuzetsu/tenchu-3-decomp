@@ -1,6 +1,7 @@
 #pragma once
 
 #include "smoke.h"
+#include "scene_leaves.h"
 
 struct RikimaruScene : Task {
     short step;
@@ -42,8 +43,3 @@ void moveRikimaruCamera(void *data);
 void updateRikimaruBackdrop(void *data);
 void closeRikimaruBackdrop(void *data);
 void redrawRikimaruBackdrop(void *data);
-
-struct LeafVortex;
-struct LeafFall;
-LeafVortex *createLeafVortex(const Vec4 *target, unsigned char *finished, int index);
-LeafFall *createLeafFall(const Vec4 *target, unsigned char *finished);
