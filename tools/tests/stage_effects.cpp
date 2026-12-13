@@ -60,7 +60,13 @@ void setBillboard(const Vec4 *position, const TexturedPoint *v)
 
 PacketCursor *packetCursor;
 PacketCursor *resetPacketBlend(PacketCursor *p) { return p; }
-PacketCursor *passPacket(PacketCursor *p, unsigned n) { assert(!n); return p; }
+unsigned splitPacketCalls;
+PacketCursor *passPacket(PacketCursor *p, unsigned n)
+{
+    assert(n <= 1);
+    splitPacketCalls += n;
+    return p;
+}
 PacketCursor *clearPacketTexture(PacketCursor *p) { return p; }
 PacketCursor *setPacketTexture(PacketCursor *p, int texture) { assert(texture == 25); return p; }
 PacketCursor *setPacketBlend(PacketCursor *p, unsigned alpha) { assert(alpha == 68); return p; }

@@ -927,3 +927,10 @@ frame dispatcher that selects ripple, spray and model effects.
 checks 694,802 code/table bytes, 222,499 data bytes, 23,328,296 BSS bytes
 and 632 bytes of exception code and metadata. Follow the ground dust,
 colored dust and spark tasks called by frame effects.
+
+## Ground dust, sparks and recorded effects
+
+1,910 reviewed game functions and 51 generated entries match. The build
+checks 702,914 code/table bytes, 222,525 data bytes, 23,329,848 BSS bytes
+and 632 bytes of exception code and metadata. Follow item visibility,
+frame packing and remote playback for the four recording lists.

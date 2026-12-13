@@ -3086,3 +3086,31 @@ voice thresholds and timer behavior using a synthetic sound bank,
 capture audio and cut calls, and verify both snow task lifetimes,
 wind, layer colors and UVs. Ground dust and spark requests are
 observed at their call boundaries.
+
+## Ground dust, sparks and recorded effects
+
+The two ground dust factories both skip water. GDust has a stage
+allowlist. GDst2 rejects split screen and stage 1. Each task starts
+ten particles at size 38, updates the tile every ten ticks and
+continues submitting even with zero alpha. Colored dust rotates
+30 particles independently, with a short window for reseeding near
+the start of its 120-tick lifetime. Its split-screen branch passes
+one to the packet stub but still loops over a single view.
+
+HtSpk emits eight line segments. Odd slots accelerate downwards.
+The tail subtracts velocity from the old head before the head moves
+forward. The average head position sets the depth and rejection
+test even after individual lines expire. A visible task with zero
+active lines still queues a packet ending in a zero count.
+
+Online hosts record spark type 11 as an eight-byte effect. The
+coordinates truncate towards zero to signed shorts. Recorded items
+and effects have four independent 32-slot staging lists. Empty item
+slots use model 65535 and effects use type 255. Only a mode of one
+selects a full 16-byte effect. The shorter copy takes the first
+three values. Both silently stop adding when full.
+
+Tests now exercise all the dust and spark paths through actor
+frame effects. They check the first and last packets, a zero-line
+draw, split-screen routing and the recording lists including full
+capacity, reset, short and long field copies and signed positions.

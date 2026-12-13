@@ -1,6 +1,8 @@
 #include "audio.h"
 #include "controller.h"
+#include "effect_playback.h"
 #include "effect_render.h"
+#include "stage_dust.h"
 #include "frame_effects.h"
 #include "model_motion.h"
 #include "screen.h"
@@ -12,11 +14,12 @@
 #include <initializer_list>
 
 extern int online, effectRoll;
+extern unsigned splitPacketCalls;
 unsigned short regionalEffectMode;
-static int host, positional, global, ground, paleDust, sparks, darkDust, modelEffect;
+static int host, positional, global, modelEffect;
 static int cuts, jointIndex, cutFlags, displayCount, displayPlayer;
 static unsigned displayFlagsSeen;
-static Vec4 cutDirection, dustPoint;
+static Vec4 cutDirection;
 static Actor actor, target;
 
 int randomInt() { return effectRoll; }
@@ -52,17 +55,6 @@ void requestModelEffect(ModelLighting *model, int enable)
     assert(model == &actor.lighting);
     modelEffect = enable;
 }
-void createGroundDust(Vec4 *) { ++ground; }
-void createGroundDust2(Vec4 *) { ++paleDust; }
-Task *createHitSpark(Vec4 *) { ++sparks; return nullptr; }
-Task *createColoredDust(Vec4 *position, unsigned color)
-{
-    assert(color == 0x303030);
-    ++darkDust;
-    dustPoint = *position;
-    return nullptr;
-}
-
 static void voices()
 {
     ActorType type = {};
@@ -175,6 +167,35 @@ static void clear()
     stageSignals = 0;
 }
 
+static void recordedEffects()
+{
+    clearRecordedEffects();
+    assert(!longEffectCount && !shortEffectCount && !packedItemCount && !rotatedItemCount);
+    LongEffect event = {11, 5, {}};
+    Vec4 p = {-10.9f, 11.9f, -32768.0f, 42};
+    packEffectPosition(event.value, &p);
+    unpackEffectPosition(&p, event.value);
+    assert(p.x == -10 && p.y == 11 && p.z == -32768 && p.w == 1);
+    for (int i = 0; i < 32; ++i) {
+        assert(freeLongEffect() == &longEffects[i] && freeShortEffect() == &shortEffects[i]);
+        event.option = i;
+        event.value[6] = 99 + i;
+        recordEffect(&event, 1);
+        recordEffect(&event, 0);
+        assert(shortEffects[i].option == i && shortEffects[i].value[1] == 11);
+        assert(longEffects[i].option == i && longEffects[i].value[6] == 99 + i);
+        assert(freeRotatedItem() == &rotatedItems[i] && freePackedItem() == &packedItems[i]);
+        rotatedItems[i].model = packedItems[i].model = i;
+    }
+    assert(!freeLongEffect() && !freeShortEffect() && !freeRotatedItem() && !freePackedItem());
+    recordEffect(&event, 1);
+    recordEffect(&event, 0);
+    assert(longEffectCount == 32 && shortEffectCount == 32);
+    clearRecordedEffects();
+    assert(!shortEffectCount && !longEffectCount && shortEffects[0].type == 255);
+    assert(packedItems[31].model == 65535 && rotatedItems[31].model == 65535);
+}
+
 static void footprints()
 {
     currentStage = 1;
@@ -186,7 +207,7 @@ static void footprints()
     assert(taskCount == 2);
     model.cameraDistanceSquared -= 1;
     applyFrameEffect(&actor, 1, 24);
-    assert(taskCount == 6 && !ground);
+    assert(taskCount == 6);
     tick(0);
     // The water and ripple tasks are outside the stage 1 pools.
     auto dust = static_cast<SnowDust *>(taskHead->next);
@@ -219,17 +240,61 @@ static void footprints()
 
     currentStage = 2;
     model.modelId = 19;
+    clearRecordedEffects();
+    online = host = 1;
     applyFrameEffect(&actor, 2, 29);
-    assert(taskCount == 2 && ground == 1 && sparks == 1);
+    online = host = 0;
+    assert(taskCount == 4 && shortEffectCount == 1 && !longEffectCount);
+    assert(shortEffects[0].type == 11 && shortEffects[0].value[0] == 29 && shortEffects[0].value[2] == 100);
+    auto spark = static_cast<HitSpark *>(taskHead->next);
+    auto groundCloud = static_cast<GroundDust *>(spark->next);
+    assert(spark->update == updateHitSpark && groundCloud->update == updateGroundDust);
+    tick(1);
+    assert(spark->life == 16 && groundCloud->life == 39);
+    auto p = EFFECT_WORDS(0);
+    assert(p[0].bits == 86 && p[85].bits == 8 && p[24].bits == 0xf7ff8850 && p[28].bits == 0xffe890);
+    tick(11);
+    assert(!spark->head[0].y && spark->head[1].y == 0.3f);
+    auto cloud = p + EFFECT_OFFSETS(0)[1];
+    assert(cloud[3].bits == 6 && cloud[22].scalar == -39 && cloud[25].bits == 0x301c1a14);
+    assert(cloud[26].scalar == 64.5f/256 && cloud[27].scalar == 192.5f/256);
+    for (int i = 3; i <= 40; ++i) {
+        tick(i <= 17 ? 11 : 10);
+        if (i == 8)
+            assert(p[0].bits == 22 && !p[21].bits);
+    }
+    tick(0);
+    tick(0);
+    assert(taskCount == 2);
+
     currentStage = 8;
     model.modelId = 18;
     applyFrameEffect(&actor, 1, 24);
-    assert(ground == 2 && paleDust == 1);
+    assert(taskCount == 4);
+    tick(0);
+    tick(20);
+    clear();
     model.modelId = 27;
     applyFrameEffect(&actor, 4, 0);
-    assert(darkDust == 2 && dustPoint.x == 24);
+    assert(taskCount == 5);
+    auto colored = static_cast<ColoredDust *>(taskHead->next);
+    assert(colored->update == updateColoredDust && colored->center.x == 24 && colored->color == 0x303030);
+    assert(static_cast<ColoredDust *>(colored->next)->center.x == 29);
+    gameFlags = SplitScreen;
+    assert(!splitPacketCalls);
+    tick(60);
+    assert(splitPacketCalls == 2);
+    gameFlags = 0;
+    assert(p[22].scalar == -135 && p[25].bits == 0x303030);
+    tick(60);
+    assert(p[22].scalar == -135.5f && p[25].bits == 0x0e303030);
+    assert(p[26].scalar == 64.5f/256 && p[27].scalar == 32.5f/256);
+    for (int i = 3; i <= 120; ++i)
+        tick(i <= 60 ? 60 : 0);
+    clear();
     spawnMaterialEffect(&actor, &actor.position);
-    assert(paleDust == 4);
+    assert(taskCount == 5);
+    clear();
 
     currentStage = 7;
     actor.viewType = 3;
@@ -252,6 +317,7 @@ void checkFrameEffects()
     firstProjection.rows[0].x = firstProjection.rows[1].y = firstProjection.rows[2].z = 0.001f;
     voices();
     directedEffects();
+    recordedEffects();
     footprints();
     actor.lighting.joints = nullptr;
 }

@@ -11,7 +11,10 @@
 00017010 00017010 reviewed Controller adapter and warnings
 00017040 00017050 reviewed Model frame and viewport passes
 00018c90 00019110 reviewed Enemy updates and frame playback
+00019fc0 00019fc0 reviewed Ground dust, sparks and recorded effects
+0001a140 0001a230 reviewed Ground dust, sparks and recorded effects
 0001a9b0 0001a9f0 reviewed Shared alert and defeat controller
+0001ac10 0001ac10 reviewed Ground dust, sparks and recorded effects
 00022560 000227e0 reviewed Resource memory
 00022850 00023330 reviewed Controller adapter and warnings
 00023720 00023d60 reviewed Texture cache
@@ -217,10 +220,12 @@
 000c50f0 000c50f0 reviewed Breakable objects, debris and bamboo
 000c5320 000c5320 reviewed Effect drawing and screen capture
 000c5560 000c5560 reviewed Breath, water regions and foot splashes
+000c65b0 000c6600 reviewed Ground dust, sparks and recorded effects
 000c7620 000ccf60 reviewed Flame tasks, event lights and heat shimmer
 000cd4f0 000cd4f0 reviewed Camera playback
 000cd540 000cd540 reviewed Stage rain and weather regions
 000d2820 000d2820 reviewed Matrices and projection
+000de6e0 000deb50 reviewed Ground dust, sparks and recorded effects
 000e3740 000e3740 library D3DX four-vector scalar division inline
 000f2840 000f4870 reviewed Flies, moths, fireflies, bats and mosquitoes
 000f4c50 000f59d0 reviewed Stage 30 firefly groups
@@ -229,6 +234,8 @@
 000f7e80 000fafa0 reviewed Stage ripples and spray
 000fb2f0 000fc490 reviewed Thunder and lightning
 0010e640 0010e730 reviewed Legacy joints, stage effects and cloth wind
+0010f6c0 0010fb80 reviewed Ground dust, sparks and recorded effects
+001185b0 00118a70 reviewed Ground dust, sparks and recorded effects
 00143ae0 00143ae0 reviewed Actor animation blending and shared motion
 00159390 00159390 reviewed Vectors, angles and random numbers
 00168b60 00168bc0 reviewed Starting an enemy task
