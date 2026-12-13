@@ -1130,3 +1130,10 @@ GeroA effect, its moving contact and the two splash layers.
 checks 970,422 code/table bytes, 224,794 data bytes, 23,383,347 BSS bytes
 and 632 bytes of exception code and metadata. Follow the shared contact
 counter to the item scheduler, slot pool and shadow queue.
+
+## World item pool, timers and shadows
+
+2,348 reviewed game functions and 51 generated entries match. The build
+checks 976,339 code/table bytes, 224,814 data bytes, 23,383,351 BSS bytes
+and 632 bytes of exception code and metadata. Follow active item
+callbacks through attachment, model setup, registration and release.

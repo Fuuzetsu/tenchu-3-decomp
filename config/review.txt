@@ -706,7 +706,10 @@
 00264b40 00264b40 reviewed Enemy updates and frame playback
 0026d110 0026d110 reviewed Joint kill selection and sight lines
 00272410 00272410 reviewed Enemy updates and frame playback
+00273250 00273980 reviewed World item pool, timers and shadows
 00273d50 00273d50 reviewed Gero spray, trails and ground marks
+00273dc0 00274ca0 reviewed World item pool, timers and shadows
+00277ca0 00277ca0 reviewed World item pool, timers and shadows
 00277d10 00277d10 reviewed Matrices and projection
 00277e30 00277e30 reviewed Effect drawing and screen capture
 0027bac0 0027bac0 reviewed Camera setup

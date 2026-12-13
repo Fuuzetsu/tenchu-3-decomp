@@ -3765,3 +3765,32 @@ four contacts for 64 updates, check their retirement and exercise
 both collision results, split-screen redraws, the sixth mark, delayed
 mist and the full ground fade. Address and undefined-behavior checks
 pass.
+
+## World item pool, timers and shadows
+
+The Items task owns 64 records of 0x2e8 bytes. It pops a free list,
+inserts at the head and steps the active list from oldest to newest.
+At 60 records it marks an eligible old item for retirement and clears
+the parent's matching part pointers for item 8. The request can still
+fail at 64. A separate 16-entry ring revokes the previous occupant's
+membership flag as each slot wraps. Remote clients select a shutdown
+callback for updates. The common setup assigns the normal draw callback
+even after the remote path has set its alternate.
+
+Eight sound delays and the timed effect count down on local updates.
+The two alert channels latch their sound choice until the stage alert
+level leaves 2. The contact index starts each tick at the frame byte.
+
+I-sdw queues up to 24 pointers. The projection path tries a 300-unit
+body trace before falling back to terrain and assumes a successful
+trace supplies a face. On both axes the third vertex can replace the
+maximum with a smaller coordinate. The draw pass adds the sum of both
+rises to the left corners and subtracts it from the right ones. It
+clears the queue after all views. The stored scale is unused here.
+
+Host tests exhaust and recycle the pool in all three network modes,
+remove entries during callbacks, cross the ring boundary and verify
+sound cooldowns and contact phases. They also check triangle selection,
+slope and distance cutoffs, both projection sources, and the vertices
+of all 24 shadows in each view. Address and undefined-behavior checks
+pass.
