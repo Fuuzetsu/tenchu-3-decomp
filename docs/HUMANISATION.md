@@ -8818,3 +8818,30 @@ slide timing, switches between objectives, dim layers, hidden players,
 colour and position of item markers, checkpoint requests and passing
 two marker positions from host to guest. AddressSanitizer and UBSan
 pass with automatic storage zeroed for untouched packet fields.
+
+## Stage animals and movement routes
+
+The Ani tasks use six models, four clip lists and 18 movement
+paths. The stage lists select 12 of the paths. Stage 0 chooses
+between two frogs and one rodent according to the layout. Stages
+3, 5, 26 and 28 use one list each. Model material names include
+kaeru00, nezu00 and kabuto_musi00. The cat name for the three
+NPC09 variants is inferred from their four-legged silhouette,
+raised tail, dimensions, movement and alarm response.
+
+The route interpreter reads four integers per step. Ground movement
+turns toward X and Z while the beetle follows a line through 3D
+space. Arrival is tested in X and Z even for that line. The frog
+leaves the ground at vertical speed −3, adds 0.25 per frame and
+lands four units above the floor. Its rest phase tests the old
+counter before decrementing. The rodent only accepts a floor height
+change smaller than 70 units.
+
+The cat reacts inside 200 units or 80 for particular player states.
+It plays sound 3130, emits noise and faces a player for 120 frames.
+In split-screen the approach command and the cat's reset condition
+both calculate two distances and test the first twice. The native
+test preserves that distinction from the initial nearest-player
+check. It also exercises all spawn lists, model load retries,
+route loops, landing, height limits, clip changes and task release.
+AddressSanitizer and UBSan pass.

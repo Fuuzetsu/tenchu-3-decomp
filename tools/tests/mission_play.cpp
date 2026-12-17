@@ -1,3 +1,5 @@
+#include "mini_map.h"
+#include "stage_animals.h"
 #include "stage_lights.h"
 #include "inventory.h"
 #include "ambient_sound.h"
@@ -108,7 +110,7 @@ void startAmbientSounds() { ++ambience; }
 void stopAmbientSounds() { --ambience; }
 ItemManager *startItemManager() { return 0; }
 void initEnemies(int stage) { assert(stage == currentStage); }
-void startStageAnimations(int stage) { assert(stage == currentStage); }
+void startStageAnimals(int stage) { assert(stage == currentStage); }
 void createBloodMarks() {}
 BurningManager *createBurningManager() { return 0; }
 PuppetManager *initPuppets() { return 0; }
@@ -116,7 +118,7 @@ WorldItem *startStageItems() { return 0; }
 StealthGauge *createStealthGauge(short player) { assert(!player); return 0; }
 Task *startWindowLights() { return 0; }
 Wind *startStageWind(int stage) { assert(stage == currentStage); return 0; }
-void startMiniMaps() {}
+MiniMap *startMiniMaps() { return 0; }
 void startFootprints() {}
 void resetStageLayers() {}
 void startSky() { ++sky; }

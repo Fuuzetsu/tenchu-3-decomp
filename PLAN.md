@@ -2575,3 +2575,10 @@ Fifteen functions match across 19,938 instruction bytes and 309
 table bytes. Another 11,708 bytes match for the projection, tile
 and objective tables. The survey has 4,779 reviewed functions,
 79 generated matches and 1,164 unclassified entries.
+
+## Stage animals and movement routes
+
+Twenty functions match across 5,220 instruction bytes and 332 table
+bytes. Models, clips, spawn lists and routes cover 2,024 data bytes.
+The survey has 4,799 reviewed functions, 79 generated matches and
+1,144 unclassified entries.

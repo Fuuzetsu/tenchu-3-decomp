@@ -110,6 +110,10 @@ case "${1:-}" in
         src/stage/{mini_map,map_area,map_bounds,map_coordinates,map_draw,map_markers,map_objectives,map_tiles}.cpp \
         src/stage/{actor_status,item_attachment,snowfall,weather_region}.cpp src/math/{angles,projection,truncate}.cpp -o .build/test-mini_map
     .build/test-mini_map
+    "${host[@]}" tools/tests/stage_animals.cpp \
+        src/stage/{actor_status,animal_motion,animal_paths,animal_routes,stage_animals}.cpp \
+        src/math/{angles,orientation,vector,copy,products,distance}.cpp -o .build/test-stage_animals
+    .build/test-stage_animals
     "${host[@]}" tools/tests/attachments.cpp \
         src/math/{copy,orientation,projection,transform,truncate,vector}.cpp \
         src/stage/{attachment,attachment_model,attachment_pair}.cpp \

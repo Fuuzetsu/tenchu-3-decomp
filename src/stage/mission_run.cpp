@@ -26,6 +26,7 @@
 #include "screen_capture.h"
 #include "seals.h"
 #include "sky.h"
+#include "stage_animals.h"
 #include "stage_collision.h"
 #include "stage_control.h"
 #include "stage_lights.h"
@@ -45,7 +46,6 @@ DATA_SECTION VersusRecord versusRecord = {};
 DATA_SECTION int missionModelCounter = 0;
 
 void startStage30Effects();
-void startStageAnimations(int stage);
 int checkEffectVolumes(unsigned short left, unsigned short right, unsigned short other);
 
 enum MissionSignal {
@@ -179,7 +179,7 @@ void runMission(void *data)
         startAmbientSounds();
         startItemManager();
         initEnemies(currentStage);
-        startStageAnimations(currentStage);
+        startStageAnimals(currentStage);
         createBloodMarks();
         createBurningManager();
         initPuppets();
