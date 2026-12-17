@@ -40,14 +40,14 @@ void useScroll51(Actor *actor)
 
 // Keep the animation and side chosen by the wall or ceiling handler.
 #define THROW_FROM_COVER()                                                     \
-    if (actor->stateFlags & 8) {                                               \
+    if (actor->stateFlags & StateOnWall) {                                     \
         actor->itemMotion.showFrame = 12;                                      \
         switch (animation->modelId) {                                          \
         default: actor->itemMotion.releaseFrame = 28; break;                    \
         case 6:                                                                \
             actor->itemMotion.releaseFrame = actor->itemMotion.animation == 151 ? 33 : 31; \
         }                                                                      \
-    } else if (actor->stateFlags & 0x8000000) {                                \
+    } else if (actor->stateFlags & StateOnCeiling) {                           \
         actor->itemMotion.showFrame = 20;                                      \
         actor->itemMotion.releaseFrame = 42;                                   \
     }
@@ -138,12 +138,12 @@ void useCaltrop(Actor *actor)
     case 0:
         actor->flags |= 32;
         animation = &actor->animations[156];
-        if (actor->stateFlags & 8) {
+        if (actor->stateFlags & StateOnWall) {
             if (animation->modelId == 6)
                 motion->releaseFrame = motion->animation == 151 ? 29 : 31;
             else
                 motion->releaseFrame = 28;
-        } else if (actor->stateFlags & 0x8000000) {
+        } else if (actor->stateFlags & StateOnCeiling) {
             actor->itemMotion.showFrame = 20;
             actor->itemMotion.releaseFrame = 42;
         } else {

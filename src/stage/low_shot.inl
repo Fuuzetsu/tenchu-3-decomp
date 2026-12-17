@@ -28,7 +28,7 @@
 #ifdef FIRE_ARROW
             actor->lighting.motionFlags &= ~1;
 #ifdef EQUIPPED_BOW
-            refundHeldItem(actor, ItemCodeBase + 33);
+            refundHeldItem(actor, ItemCodeBase + ItemId::Bow);
 #else
             refundHeldItem(actor, ItemCodeBase + 18);
             retireHeldItem(actor);

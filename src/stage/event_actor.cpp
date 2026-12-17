@@ -53,7 +53,7 @@ void updateEventPlayer(void *task)
     case 0:
         if (!(missionFlags & SceneRunning))
             return;
-        if (actor->statusFlags & 32)
+        if (actor->statusFlags & StatusDisguised)
             actor->wasDisguised = 1;
         else
             actor->wasDisguised = 0;
@@ -80,7 +80,7 @@ void updateEventPlayer(void *task)
         ++actor->eventPhase;
     case 1:
         // A disguise can expire while the actor is under script control.
-        if (actor->enemyGroup == 1 && actor->wasDisguised == 1 && !(actor->statusFlags & 32)) {
+        if (actor->enemyGroup == 1 && actor->wasDisguised == 1 && !(actor->statusFlags & StatusDisguised)) {
             actor->wasDisguised = 0;
             if (actor->eventEquipment & 1) {
                 setAttachmentVisibility(&actor->lighting, 1, 0);

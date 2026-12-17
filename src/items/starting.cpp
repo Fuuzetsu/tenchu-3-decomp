@@ -7,9 +7,19 @@ struct StartingItems {
 };
 
 StartingItems startingItems = {
-    { {5, 4}, {8, 4}, {18, 3}, {3, 1} },
-    { {5, 4}, {12, 3}, {3, 3}, {23, 2}, {20, 2}, {18, 3} },
-    { {3, 1}, {5, 3}, {12, 1}, {8, 3} }
+    {
+        {ItemId::Shuriken, 4}, {ItemId::Caltrop, 4},
+        {ItemId::FireArrow, 3}, {ItemId::HealingPotion, 1}
+    },
+    {
+        {ItemId::Shuriken, 4}, {ItemId::PoisonedRice, 3},
+        {ItemId::HealingPotion, 3}, {ItemId::SpreadShot, 2},
+        {ItemId::Disguise, 2}, {ItemId::FireArrow, 3}
+    },
+    {
+        {ItemId::HealingPotion, 1}, {ItemId::Shuriken, 3},
+        {ItemId::PoisonedRice, 1}, {ItemId::Caltrop, 3}
+    }
 };
 
 void giveStartingItems(int player)

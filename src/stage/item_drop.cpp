@@ -131,7 +131,7 @@ void updateDroppedItem(void *data)
         case ItemCodeBase + 20:
         case ItemCodeBase + 25:
         case ItemCodeBase + 29:
-        case ItemCodeBase + 49:
+        case ItemCodeBase + ItemId::DoorKey:
         case ItemCodeBase + 53:
             current->timer = 0;
             break;

@@ -14,7 +14,7 @@ void ceilingCling(Actor *actor)
     float rotation, angle;
     switch (actor->phase) {
     case 0:
-        actor->stateFlags = 0x8000200;
+        actor->stateFlags = StateOnCeiling | 0x200;
         actor->flags |= 0x100080;
         actor->flags &= ~0x160000;
         releaseActorAnchors(actor);
@@ -71,7 +71,7 @@ void ceilingCling(Actor *actor)
     case 20:
         actor->viewHeight = actor->lighting.position.y + 50;
         if (actor->flags & AnimationEnded) {
-            actor->stateFlags &= ~0x8000000;
+            actor->stateFlags &= ~StateOnCeiling;
             actor->flags |= 0x40000;
             actor->flags &= ~0x2002000;
             actor->dropSpeed = 7.7f;

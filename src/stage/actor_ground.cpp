@@ -37,7 +37,7 @@ void followGround(Actor *actor)
     s.faceRise = 0;
     s.terrainRise = 0;
     s.rise = 0;
-    if (actor->stateFlags & 8) {
+    if (actor->stateFlags & StateOnWall) {
         jointPosition(&actor->position, &actor->lighting, 1);
         addPosition(&actor->position, &actor->stagePosition);
         scaleXYZInPlace(&actor->position, 0.5f);
@@ -88,7 +88,7 @@ void followGround(Actor *actor)
                 actor->carryX += s.delta.x * SLOPE_PUSH;
                 actor->carryZ += s.delta.z * SLOPE_PUSH;
                 actor->flags |= 0x10000000;
-                s.supported = !(actor->stateFlags & 8);
+                s.supported = !(actor->stateFlags & StateOnWall);
             }
             actor->surface = s.material & 7;
             resetSurfaceView(actor);
@@ -110,7 +110,7 @@ void followGround(Actor *actor)
         unpairActors(actor);
         return;
     }
-    actor->stateFlags &= ~0x20000000;
+    actor->stateFlags &= ~StateLowStance;
     setActorAction(actor, 28);
 }
 

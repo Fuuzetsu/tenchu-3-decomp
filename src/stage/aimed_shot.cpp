@@ -143,7 +143,7 @@ void fireDart(Actor *actor)
 
 void useFireArrow(Actor *actor)
 {
-    if (actor->stateFlags & 0x20000000) {
+    if (actor->stateFlags & StateLowStance) {
         actor->updateAction = fireLowArrow;
         fireLowArrow(actor);
     } else {
@@ -154,7 +154,7 @@ void useFireArrow(Actor *actor)
 
 void useBlowpipe(Actor *actor)
 {
-    if (actor->stateFlags & 0x20000000) {
+    if (actor->stateFlags & StateLowStance) {
         actor->updateAction = fireLowDart;
         fireLowDart(actor);
     } else {

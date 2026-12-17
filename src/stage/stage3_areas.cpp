@@ -77,11 +77,11 @@ signed char checkStage3Transition()
             return beginAreaTransition(30, 0, 0x20);
         break;
     case 42:
-        if (!(playerActors[0]->stateFlags & 0x20000000))
+        if (!(playerActors[0]->stateFlags & StateLowStance))
             break;
         return beginAreaTransition(30, 0, 0x40);
     case 43:
-        if (!(playerActors[0]->stateFlags & 0x20000000))
+        if (!(playerActors[0]->stateFlags & StateLowStance))
             break;
         return beginAreaTransition(30, 0, 0x80);
     case 44:
@@ -101,11 +101,11 @@ signed char checkStage3Transition()
     case 47:
         return beginAreaTransition(30, 1, 0x800);
     case 38:
-        if (!(playerActors[0]->stateFlags & 0x20000000))
+        if (!(playerActors[0]->stateFlags & StateLowStance))
             break;
         return beginAreaTransition(30, 1, 0x1000);
     case 39:
-        if (!(playerActors[0]->stateFlags & 0x20000000))
+        if (!(playerActors[0]->stateFlags & StateLowStance))
             break;
         return beginAreaTransition(30, 2, 0x2000);
     }

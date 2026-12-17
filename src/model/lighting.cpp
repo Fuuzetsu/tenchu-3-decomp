@@ -44,7 +44,7 @@ void drawActorMesh(ModelLighting *model, int mode, int option)
     int i;
     int samples;
     for (i = 0; i < 2; ++i) {
-        if (&playerActors[i]->lighting == model && (playerActors[i]->stateFlags & 8))
+        if (&playerActors[i]->lighting == model && (playerActors[i]->stateFlags & StateOnWall))
             forceVisible = 1;
     }
     mesh = model->instance;

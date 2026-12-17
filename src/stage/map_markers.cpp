@@ -18,7 +18,7 @@ void drawMapPlayers(MiniMap *display)
             opponent = 0;
         if (actorEffectLevel(playerActors[opponent]) == 2)
             return;
-        if (playerActors[opponent]->stateFlags & 0x200000)
+        if (playerActors[opponent]->stateFlags & StateWallCamouflage)
             return;
         if (mapCoordinates(&screenX, &screenY, (int)display->area,
                            &playerActors[opponent]->stagePosition, display->viewport))
@@ -54,7 +54,7 @@ void drawMapItems(MiniMap *display)
                 continue;
             break;
         case 29:
-            if (!stageLayout && item->category == ItemCodeBase + 49 && stageEventIndex)
+            if (!stageLayout && item->category == ItemCodeBase + ItemId::DoorKey && stageEventIndex)
                 continue;
         }
         if (mapCoordinates(&px, &pointY, (int)display->area, &item->lighting.position, display->viewport)) {

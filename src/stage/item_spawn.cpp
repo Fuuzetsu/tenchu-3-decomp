@@ -17,8 +17,8 @@ WorldItem *spawnItemByCode(Actor *owner, int code, int mode)
     case ItemCodeBase + 2:
     case ItemCodeBase + 17:
     case ItemCodeBase + 20:
-    case ItemCodeBase + 49:
-    case ItemCodeBase + 50:
+    case ItemCodeBase + ItemId::DoorKey:
+    case ItemCodeBase + ItemId::PowderBox:
     case ItemCodeBase + 51:
     case ItemCodeBase + 52:
         flags = KeepItem;
@@ -118,7 +118,7 @@ void setupWorldItem(void *data)
             current->flags |= NoItemShadow;
         }
         current->update = updateWorldItem;
-        current->alternate = current->category == ItemCodeBase + 49 ? drawWorldKey : drawWorldItem;
+        current->alternate = current->category == ItemCodeBase + ItemId::DoorKey ? drawWorldKey : drawWorldItem;
         current->lighting.viewDetail[1] = 128;
         current->lighting.viewDetail[0] = 128;
         current->postAction = emptyTask;

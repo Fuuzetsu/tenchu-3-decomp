@@ -40,7 +40,7 @@ int playerSurfaceFlags(Actor *actor)
         if (actor->stateFlags & 0x46)
             break;
         flags |= 1;
-        if (actor->statusFlags & 32)
+        if (actor->statusFlags & StatusDisguised)
             break;
         flags |= 2;
         break;

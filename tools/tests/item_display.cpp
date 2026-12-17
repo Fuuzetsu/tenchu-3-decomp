@@ -175,15 +175,22 @@ static void consume()
     Loadout &bag = start(0);
     step(Right);
     assert(bag.selected == 2);
-    bag.pending = 0x40 | 4;
+    // Unlocking the door queues the key. A second use must not reach
+    // the stage callback while the icon is still shrinking.
+    bag.slots[2].item = 49;
+    bag.stageAction = [](int id) { assert(id == 49); return 1; };
+    assert(useSelectedItem(0, &bag) == -1 && bag.deferredUse == (0x40 | 49));
+    bag.stageAction = [](int) { assert(false); return -1; };
+    assert(useSelectedItem(0, &bag) == -1);
     for (int i = 0; i < 12; ++i) {
         step();
-        assert(bag.size == 3 && (bag.pending & 0x80) && icons.shrinkingItem == 4);
+        assert(bag.size == 3 && (bag.deferredUse & 0x80) && icons.shrinkingItem == 49);
+        assert(useSelectedItem(0, &bag) == -1);
         assert(bag.slots[2].radius == 24 - 2 * i && icons.shrink == 22 - 2 * i);
     }
     step();
     assert(bag.size == 2 && bag.previous == 2 && bag.selected == -1 && !quadCount);
-    assert(icons.shrinkingItem == -1 && bag.pending == 4);
+    assert(icons.shrinkingItem == -1 && bag.deferredUse == 49);
     step(Left);
     assert(bag.selected == 1 && bag.lastCursor == 1 && bag.previous == -1 && quadCount);
     bag.size = 8;

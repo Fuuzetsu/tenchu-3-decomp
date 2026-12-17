@@ -2,15 +2,15 @@
 #include "item_manager.h"
 
 // Normal use and equipment changes share the transition into behavior 6.
-#define SELECT_ITEM(action)                                          \
-    if ((actor->stateFlags & 2) && !(actor->stateFlags & 8)) {       \
-        actor->stateFlags &= ~2;                                     \
-        actor->itemMotion.blendFrames = 10;                                 \
-    } else {                                                         \
-        actor->itemMotion.blendFrames = 0;                                  \
-    }                                                                \
-    actor->itemMotion.code = code;                                      \
-    setActorBehavior(actor, 6);                                      \
+#define SELECT_ITEM(action)                                              \
+    if ((actor->stateFlags & 2) && !(actor->stateFlags & StateOnWall)) { \
+        actor->stateFlags &= ~2;                                         \
+        actor->itemMotion.blendFrames = 10;                              \
+    } else {                                                             \
+        actor->itemMotion.blendFrames = 0;                               \
+    }                                                                    \
+    actor->itemMotion.code = code;                                       \
+    setActorBehavior(actor, 6);                                          \
     setActorAction(actor, action)
 
 int startItemAction(Actor *actor, int code)
@@ -46,11 +46,13 @@ int useActorItem(Actor *actor)
     int code, state;
     if (itemManager->usesThisFrame >= 6)
         return 0;
+    // Once an item effect is active, apply the same restrictions as
+    // during its animation without changing the actor's current state.
     state = actor->stateFlags;
-    if (actor->statusFlags & 8)
-        state |= 0x800;
-    else if (actor->statusFlags & 32)
-        state |= 0x40000000;
+    if (actor->statusFlags & StatusCamouflaged)
+        state |= StateConcealed;
+    else if (actor->statusFlags & StatusDisguised)
+        state |= StateDisguise;
     code = useSelectedItem(state, &actor->bag);
     if (startItemAction(actor, code)) {
         ++itemManager->usesThisFrame;

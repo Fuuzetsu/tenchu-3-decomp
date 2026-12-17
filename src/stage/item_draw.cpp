@@ -78,7 +78,7 @@ void drawWorldItem(void *data)
 void drawWorldKey(void *data)
 {
     WorldItem *item = (WorldItem *)data;
-    if (item->category == ItemCodeBase + 49)
+    if (item->category == ItemCodeBase + ItemId::DoorKey)
         flashItemKey(item);
     drawItemModel(item);
     reuseItemShadow(item);

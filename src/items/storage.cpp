@@ -8,9 +8,9 @@ void storeLoadout(int player)
         addStock(player, loadouts[player].slots[i].item + ItemCodeBase,
                  loadouts[player].slots[i].count);
 
-    if (loadouts[player].pendingItem != -1) {
-        addStock(player, loadouts[player].pendingItem + ItemCodeBase, 1);
-        loadouts[player].pendingItem = -1;
+    if (loadouts[player].stockReward != -1) {
+        addStock(player, loadouts[player].stockReward + ItemCodeBase, 1);
+        loadouts[player].stockReward = -1;
     }
     clearCarriedItems(player);
 }

@@ -55,7 +55,7 @@ void collectWorldItem(Actor *actor, WorldItem *item)
         if (addItem(category, &actor->bag, amount) != -1) {
             if (isPlayerActor(actor)) {
                 setExtraItem(actor->playerIndex, category - ItemCodeBase);
-                if (item->category == ItemCodeBase + 50) {
+                if (item->category == ItemCodeBase + ItemId::PowderBox) {
                     actor->bag.pickupStatus = 1;
                     actor->bag.pickupTimer = 60;
                 }

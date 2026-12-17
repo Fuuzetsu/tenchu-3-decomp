@@ -26,7 +26,7 @@ int playerDamage(Actor *actor, CollisionBody *source)
             return EffectsOnly;
         }
     }
-    if (actor->stateFlags & 0x8000000) {
+    if (actor->stateFlags & StateOnCeiling) {
         applyActorDamage(actor, amount, source, 0);
         return DropHit;
     }

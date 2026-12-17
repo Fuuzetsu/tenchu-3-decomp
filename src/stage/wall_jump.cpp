@@ -105,9 +105,9 @@ void wallJumpAction(Actor *actor)
     WallCling *wall = &actor->wall;
     switch (actor->phase) {
     case 0:
-        if (actor->stateFlags & 8) {
+        if (actor->stateFlags & StateOnWall) {
             actor->lighting.rotation.y = wrapAngle((*actor->cameraSlot)->angles.y + 3.1415927f);
-            actor->stateFlags &= ~8;
+            actor->stateFlags &= ~StateOnWall;
         }
         actor->events = wallJumpEvents;
         wall->jumpDirection = actor->lighting.rotation.y;
@@ -120,9 +120,9 @@ void wallJumpLeftAction(Actor *actor)
     WallCling *wall = &actor->wall;
     switch (actor->phase) {
     case 0:
-        if (actor->stateFlags & 8) {
+        if (actor->stateFlags & StateOnWall) {
             actor->lighting.rotation.y = wrapAngle((*actor->cameraSlot)->angles.y + 3.1415927f);
-            actor->stateFlags &= ~8;
+            actor->stateFlags &= ~StateOnWall;
         }
         actor->events = wallJumpLeftEvents;
         wall->jumpDirection = wrapAngle(actor->lighting.rotation.y - 1.5707964f);
@@ -135,9 +135,9 @@ void wallJumpRightAction(Actor *actor)
     WallCling *wall = &actor->wall;
     switch (actor->phase) {
     case 0:
-        if (actor->stateFlags & 8) {
+        if (actor->stateFlags & StateOnWall) {
             actor->lighting.rotation.y = wrapAngle((*actor->cameraSlot)->angles.y + 3.1415927f);
-            actor->stateFlags &= ~8;
+            actor->stateFlags &= ~StateOnWall;
         }
         actor->events = wallJumpRightEvents;
         wall->jumpDirection = wrapAngle(actor->lighting.rotation.y + 1.5707964f);
@@ -150,9 +150,9 @@ void wallJumpBackAction(Actor *actor)
     WallCling *wall = &actor->wall;
     switch (actor->phase) {
     case 0:
-        if (actor->stateFlags & 8) {
+        if (actor->stateFlags & StateOnWall) {
             actor->lighting.rotation.y = wrapAngle((*actor->cameraSlot)->angles.y + 3.1415927f);
-            actor->stateFlags &= ~8;
+            actor->stateFlags &= ~StateOnWall;
         }
         actor->events = wallJumpBackEvents;
         wall->jumpDirection = wrapAngle(actor->lighting.rotation.y - 3.1415927f);

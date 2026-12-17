@@ -182,8 +182,8 @@ void changeEquipmentAction(Actor *actor)
         actor->attachment = replaceAttachment(21, 5, actor->attachment);
         actor->updateAction = switchEquipmentSet;
         break;
-    case 10033:
-        if (actor->stateFlags & 0x20000000) {
+    case ItemCodeBase + ItemId::Bow:
+        if (actor->stateFlags & StateLowStance) {
             actor->updateAction = useLowBow;
             useLowBow(actor);
         } else {

@@ -5,7 +5,7 @@ float actorBaseHeight(Actor *actor)
 {
     float y;
     if (actor->type->character == 103) {
-        if (actor->lighting.worldMax.y > actor->lighting.position.y && !(actor->stateFlags & 0x20000000))
+        if (actor->lighting.worldMax.y > actor->lighting.position.y && !(actor->stateFlags & StateLowStance))
             y = actor->lighting.worldMax.y;
         else
             y = actor->lighting.position.y;
@@ -41,7 +41,7 @@ void updateActorPosition(Actor *actor)
             jointPosition(&actor->stagePosition, &actor->lighting, 1);
             subtractPositionInPlace(&actor->stagePosition, &actor->anchorA);
             addPosition(&actor->stagePosition, &actor->anchorB);
-            if (actor->stateFlags & 0x8000000)
+            if (actor->stateFlags & StateOnCeiling)
                 actor->stagePosition.y = actor->lighting.worldMin.y + 60.0f;
             else if (actor->stateFlags & 0x204)
                 actor->stagePosition.y = actor->lighting.worldMax.y;
@@ -60,11 +60,11 @@ void updateActorPosition(Actor *actor)
     if (actor->stateFlags & 4) {
         jointPosition(&head, &actor->lighting, 10);
         actor->height = head.y - actor->stagePosition.y;
-    } else if (actor->stateFlags & 0x8000000) {
+    } else if (actor->stateFlags & StateOnCeiling) {
         actor->height = -60.0f;
     } else if (actor->stateFlags & 0x80000000) {
         actor->height = -90.0f;
-    } else if (actor->stateFlags & 0x20000000) {
+    } else if (actor->stateFlags & StateLowStance) {
         actor->height = -50.0f;
     } else if (actor->stateFlags & 0x2001020) {
         actor->height = actor->lighting.worldMin.y - actor->stagePosition.y;

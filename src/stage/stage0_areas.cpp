@@ -63,7 +63,7 @@ signed char checkStage0Transition()
             return CHANGE_AREA(1, 0x80);
         break;
     case 37:
-        if (!(playerActors[0]->stateFlags & 0x20000000))
+        if (!(playerActors[0]->stateFlags & StateLowStance))
             break;
         return CHANGE_AREA(3, 0x200);
     case 38:
@@ -75,7 +75,7 @@ signed char checkStage0Transition()
             return CHANGE_AREA(2, 0x800);
         break;
     case 36:
-        if (!(playerActors[0]->stateFlags & 0x20000000))
+        if (!(playerActors[0]->stateFlags & StateLowStance))
             break;
         return CHANGE_AREA(2, 0x1000);
     }

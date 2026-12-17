@@ -19,7 +19,7 @@ void updateRevivingPlayer(void *data)
     updateActorTimers(actor);
     actor->updateAction(actor);
     updateActorAnimation(actor);
-    if (!(actor->stateFlags & 0x800)) {
+    if (!(actor->stateFlags & StateConcealed)) {
         actor->lighting.position.w = 1.0f;
         updateActorLights(actor);
         drawActorModel(&actor->lighting, 2);
@@ -36,7 +36,7 @@ void updateRevivingPlayer(void *data)
 void redrawRevivingPlayer(void *data)
 {
     Actor *actor = (Actor *)data;
-    if (!(actor->stateFlags & 0x800)) {
+    if (!(actor->stateFlags & StateConcealed)) {
         actor->lighting.position.w = 1.0f;
         updateActorLights(actor);
         drawActorModel(&actor->lighting, 2);

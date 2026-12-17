@@ -67,7 +67,7 @@ void lowPickup(Actor *actor)
 
 void selectPickup(Actor *actor)
 {
-    if (actor->stateFlags & 0x20000000) {
+    if (actor->stateFlags & StateLowStance) {
         actor->updateAction = lowPickup;
         lowPickup(actor);
     } else {

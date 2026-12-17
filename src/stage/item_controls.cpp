@@ -109,7 +109,7 @@ void updateItemDisplay(void *task)
     else
         limit = MaxCarriedTypes;
 
-    if (!(icons->bag->pending & 0xc0)) {
+    if (!(icons->bag->deferredUse & ItemShrinkMask)) {
         if (icons->bag->selected == -1) {
             if (move) {
                 click = 1;
@@ -152,14 +152,14 @@ void updateItemDisplay(void *task)
         }
         if (icons->bag->selected >= icons->bag->size)
             icons->bag->selected -= icons->bag->size;
-    } else if (icons->bag->pending & 0x40) {
-        icons->bag->pending &= ~0xc0;
-        icons->bag->pending |= 0x80;
+    } else if (icons->bag->deferredUse & StartItemShrink) {
+        icons->bag->deferredUse &= ~ItemShrinkMask;
+        icons->bag->deferredUse |= WaitForItemShrink;
         icons->shrink = 24;
-        icons->shrinkingItem = icons->bag->pending & 0x3f;
+        icons->shrinkingItem = icons->bag->deferredUse & DeferredItemMask;
     } else if (!icons->shrink) {
-        icons->bag->pending &= ~0xc0;
-        consumeItem((icons->bag->pending & 0x3f) + ItemCodeBase, icons->bag);
+        icons->bag->deferredUse &= ~ItemShrinkMask;
+        consumeItem((icons->bag->deferredUse & DeferredItemMask) + ItemCodeBase, icons->bag);
         icons->shrinkingItem = -1;
     }
 

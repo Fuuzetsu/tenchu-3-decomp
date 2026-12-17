@@ -123,7 +123,7 @@ void crawlPassage(Actor *actor)
         actor->flags |= 32;
         actor->flags &= ~0x410;
         actor->cameraMode = 9;
-        actor->stateFlags = 0x20000000;
+        actor->stateFlags = StateLowStance;
         crawl->viewDistance = 120;
         crawl->guard = passageGuard(actor);
         if (crawl->guard)
@@ -166,7 +166,7 @@ void crawlPassage(Actor *actor)
         actor->update = updatePassagePlayer;
         actor->alternate = redrawPassagePlayer;
         if (!crawl->guard)
-            actor->stateFlags += 0x800;
+            actor->stateFlags += StateConcealed;
         actor->flags |= ActorInEvent;
         actor->lighting.renderFlags |= 0x80000000;
         actor->lighting.renderFlags |= 0x200;
@@ -275,11 +275,11 @@ void crawlPassage(Actor *actor)
         actor->alertState = 16;
         actor->targetDistance = 10000000;
         actor->lighting.flags |= 0x80;
-        actor->stateFlags = 0x20000080;
+        actor->stateFlags = StateLowStance | 0x80;
         ++actor->phase;
         break;
     case 103:
-        actor->stateFlags = 0x20008000;
+        actor->stateFlags = StateLowStance | 0x8000;
         ++actor->phase;
         break;
     case 104:
@@ -330,7 +330,7 @@ void updatePassagePlayer(void *data)
         actor->viewHeight = actor->stagePosition.y;
     if (!actor->playerIndex)
         updateStage(actor);
-    if (!(actor->stateFlags & 0x20000000)) {
+    if (!(actor->stateFlags & StateLowStance)) {
         actor->update = updateStagePlayer;
         actor->alternate = redrawStagePlayer;
         actor->lighting.renderFlags &= ~0x80000000;

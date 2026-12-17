@@ -32,7 +32,7 @@ void beeDestination(Bee *bee, Vec4 *point)
         copyVector(point, &bee->hive->model.position);
         return;
     }
-    if (actor->stateFlags & 0x8000000) {
+    if (actor->stateFlags & StateOnCeiling) {
         copyVector(point, &actor->lighting.position);
         return;
     }

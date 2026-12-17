@@ -1,3 +1,4 @@
+#include "character.h"
 #include "results.h"
 #include "stage.h"
 
@@ -5,58 +6,58 @@ signed char currentArea;
 StageBox stage2ItemBox = {950, 1120, 0, -100, -3400, -3500};
 extern StageBox stage3ItemBoxes[2];
 
-// Return -1 to use the regular item rules. Zero rejects the use,
-// one defers it to the stage and two consumes the selected item.
+// An unlocked door consumes the key after its icon shrinks. The powder
+// box instead goes straight to the player's item action.
 int stage2ItemAction(int item)
 {
     switch (item) {
-    case 49:
+    case ItemId::DoorKey:
         if (currentArea == 55 && !testPlayerBox(&stage2ItemBox, 0) &&
             unlockAreaDoor())
-            return 1;
-        return 0;
+            return DeferItemUse;
+        return RefuseItemUse;
     }
-    return -1;
+    return UseNormalItemRules;
 }
 
 int stage3ItemAction(int item)
 {
     switch (item) {
-    case 49:
+    case ItemId::DoorKey:
         if (currentArea == 78) {
-            if (missionStats[0].character == 2 &&
+            if (missionStats[0].character == Tesshu &&
                 !testPlayerBox(&stage3ItemBoxes[0], 0) && unlockAreaDoor())
-                return 1;
+                return DeferItemUse;
         } else if (currentArea == 93) {
-            if (missionStats[0].character != 2 &&
+            if (missionStats[0].character != Tesshu &&
                 !testPlayerBox(&stage3ItemBoxes[1], 0) && unlockAreaDoor())
-                return 1;
+                return DeferItemUse;
         }
-        return 0;
+        return RefuseItemUse;
     }
-    return -1;
+    return UseNormalItemRules;
 }
 
 int stage4ItemAction(int item)
 {
     switch (missionStats[0].character) {
-    case 0:
-        return -1;
-    case 1:
-        if (item == 50) {
+    case Rikimaru:
+        return UseNormalItemRules;
+    case Ayame:
+        if (item == ItemId::PowderBox) {
             if (stageArea(&mission->player->position, 0) == 49)
-                return 2;
-            return 0;
+                return AllowItemUse;
+            return RefuseItemUse;
         }
         break;
-    case 2:
-        if (item == 49)
-            return 0;
+    case Tesshu:
+        if (item == ItemId::DoorKey)
+            return RefuseItemUse;
     }
-    return -1;
+    return UseNormalItemRules;
 }
 
 int defaultItemAction(int item)
 {
-    return -1;
+    return UseNormalItemRules;
 }

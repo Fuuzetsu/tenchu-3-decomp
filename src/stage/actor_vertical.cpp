@@ -126,7 +126,7 @@ int handleCeilingHit(Actor *actor)
 
 void checkVerticalMotion(Actor *actor)
 {
-    if (actor->stateFlags & 0x8000000)
+    if (actor->stateFlags & StateOnCeiling)
         return;
     if (!(actor->stateFlags & 0x200)) {
         if (actor->type->category == 3400)

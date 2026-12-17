@@ -151,7 +151,7 @@ void useBow(Actor *actor)
     if (actor->recentButtons & (ButtonX | LeftTrigger)) {
         actor->lighting.motionFlags &= ~1;
         cancelWeaponEffect(s.motion->arrow);
-        refundHeldItem(actor, ItemCodeBase + 33);
+        refundHeldItem(actor, ItemCodeBase + ItemId::Bow);
         finishActorAction(actor, 34);
         if (actor->cameraMode == 40 && (actor->buttons & WhiteButton))
             lockPlayerView(actor->playerIndex);

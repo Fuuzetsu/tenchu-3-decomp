@@ -10,7 +10,7 @@ WorldItem *spawnStagePickup(const Vec4 *position, int category)
     WorldItem *current;
     unsigned flags;
     switch (category) {
-    case ItemCodeBase + 49: case ItemCodeBase + 50:
+    case ItemCodeBase + ItemId::DoorKey: case ItemCodeBase + ItemId::PowderBox:
     case ItemCodeBase + 51: case ItemCodeBase + 52:
         flags = KeepItem;
         break;
@@ -88,7 +88,7 @@ void setupStagePickup(void *data)
         case ItemCodeBase + 24: case ItemCodeBase + 25: case ItemCodeBase + 26:
         case ItemCodeBase + 27: case ItemCodeBase + 29: case ItemCodeBase + 30:
         case ItemCodeBase + 43: case ItemCodeBase + 44: case ItemCodeBase + 45:
-        case ItemCodeBase + 46: case ItemCodeBase + 48: case ItemCodeBase + 50:
+        case ItemCodeBase + 46: case ItemCodeBase + 48: case ItemCodeBase + ItemId::PowderBox:
         case ItemCodeBase + 51: case ItemCodeBase + 53: case ItemCodeBase + 56:
         case ItemCodeBase + 57: case ItemCodeBase + 58: case ItemCodeBase + 59:
             item->action = updatePlacedItem;
@@ -101,7 +101,7 @@ void setupStagePickup(void *data)
         case ItemCodeBase + 41:
             item->action = placeTrap;
             break;
-        case ItemCodeBase + 49: case ItemCodeBase + 52:
+        case ItemCodeBase + ItemId::DoorKey: case ItemCodeBase + 52:
             item->action = landKey;
             break;
         default:
@@ -136,7 +136,7 @@ void setupStagePickup(void *data)
         }
         item->postAction = emptyTask;
         item->update = updateWorldItem;
-        item->alternate = item->category == ItemCodeBase + 49 ? drawWorldKey : drawWorldItem;
+        item->alternate = item->category == ItemCodeBase + ItemId::DoorKey ? drawWorldKey : drawWorldItem;
         item->phase = 0;
     }
 }

@@ -1,4 +1,5 @@
 #include "loadout.h"
+#include "stage.h"
 
 int useSelectedItem(int state, Loadout *bag)
 {
@@ -10,32 +11,32 @@ int useSelectedItem(int state, Loadout *bag)
     item = bag->slots[bag->selected].item;
 
     // Only the first matching player-state test applies.
-    if (state & 8) {
-        if (itemDefaults[item].flags & 4)
+    if (state & StateOnWall) {
+        if (itemDefaults[item].flags & BlockedOnWall)
             return -1;
-    } else if (state & 0x20000000) {
-        if (itemDefaults[item].flags & 8)
+    } else if (state & StateLowStance) {
+        if (itemDefaults[item].flags & BlockedInLowStance)
             return -1;
-    } else if (state & 0x40000000) {
-        if (itemDefaults[item].flags & 0x10)
+    } else if (state & StateDisguise) {
+        if (itemDefaults[item].flags & BlockedInDisguise)
             return -1;
-    } else if (state & 0x08000000) {
-        if (itemDefaults[item].flags & 0x20)
+    } else if (state & StateOnCeiling) {
+        if (itemDefaults[item].flags & BlockedOnCeiling)
             return -1;
-    } else if (state & 0x800 || state & 0x200000) {
+    } else if (state & StateConcealed || state & StateWallCamouflage) {
         return -1;
     }
-    if (bag->pending & 0xc0)
+    if (bag->deferredUse & ItemShrinkMask)
         return -1;
 
     result = bag->stageAction(item);
-    if (result != -1) {
-        if (result == 1) {
-            bag->pending |= 0x40;
-            bag->pending |= (signed char)item;
+    if (result != UseNormalItemRules) {
+        if (result == DeferItemUse) {
+            bag->deferredUse |= StartItemShrink;
+            bag->deferredUse |= (signed char)item;
             return -1;
         }
-        if (result == 0)
+        if (result == RefuseItemUse)
             return -1;
     } else {
         if (itemDefaults[item].flags & RequiresStageAction)
@@ -128,7 +129,7 @@ int addItem(int code, Loadout *bag, int count)
         if (bag->slots[i].item == code) {
             if (bag->slots[i].count >= MaxStack)
                 return 0;
-            if (code == 33)
+            if (code == ItemId::Bow)
                 bag->slots[i].count += 3;
             else
                 bag->slots[i].count += count;
@@ -140,7 +141,7 @@ int addItem(int code, Loadout *bag, int count)
     if (bag->size >= MaxCarriedTypes)
         return 0;
     bag->slots[i].item = code;
-    if (code == 33)
+    if (code == ItemId::Bow)
         bag->slots[i].count = 3;
     else
         bag->slots[i].count = count;

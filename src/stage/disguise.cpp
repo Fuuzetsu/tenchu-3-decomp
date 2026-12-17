@@ -131,7 +131,7 @@ void useDisguise(Actor *actor)
     ActorAnimation *action;
     switch (actor->phase) {
     case 0:
-        actor->stateFlags = 0x40000000;
+        actor->stateFlags = StateDisguise;
         actor->flags |= 32;
         playActorAnimation(actor, 218, actor->itemMotion.blendFrames);
         actor->interactionItem = spawnItem(actor, actor->actionItemCode - ItemCodeBase, 0);
@@ -171,7 +171,7 @@ void useDisguise(Actor *actor)
         }
         setActorAppearance(&actor->lighting, appearance);
         actor->appearanceTimer = gameFlags & Timing50Hz ? 1000 : 1200;
-        actor->statusFlags |= 32;
+        actor->statusFlags |= StatusDisguised;
         actor->scrollDelay = gameFlags & Timing50Hz ? 25 : 30;
         ++actor->phase;
         break;
@@ -217,7 +217,7 @@ void useCamouflageScroll(Actor *actor)
     TimedFlash *effect;
     switch (actor->phase) {
     case 0:
-        actor->stateFlags = 0x800;
+        actor->stateFlags = StateConcealed;
         actor->flags |= 32;
         playActorAnimation(actor, 218, actor->itemMotion.blendFrames);
         actor->interactionItem = spawnItem(actor, 17, 0);
@@ -231,7 +231,7 @@ void useCamouflageScroll(Actor *actor)
             spawnChangeEffect(&actor->lighting.position, gameFlags & Timing50Hz ? 75 : 90);
             actor->lighting.flags |= 0x20000;
             actor->fadeTimer = gameFlags & Timing50Hz ? 750 : 900;
-            actor->statusFlags |= 8;
+            actor->statusFlags |= StatusCamouflaged;
             actor->scrollDelay = gameFlags & Timing50Hz ? 25 : 30;
             effect = startTimedFlash(4, 10);
             retireHeldItem(actor);

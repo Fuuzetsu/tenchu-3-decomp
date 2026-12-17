@@ -121,7 +121,7 @@ void updateStage2Boss(void *task)
             dir.z = 0;
             dir.w = 0;
             addBloodMark(&location, &dir, 0, 3);
-            spawnStagePickup(&bs10Pickup, 10049);
+            spawnStagePickup(&bs10Pickup, ItemCodeBase + ItemId::DoorKey);
             if (!current->releasePhase) {
                 unregisterActor(current);
                 ++current->releasePhase;

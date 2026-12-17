@@ -108,7 +108,7 @@ void stepDefeat(Actor *actor)
             switch (actor->attachment->id) {
             case 24:
                 if (actor->lighting.modelId != 40)
-                    spawnEquipment(actor->attachment, &s.origin, 10033);
+                    spawnEquipment(actor->attachment, &s.origin, ItemCodeBase + ItemId::Bow);
                 break;
             case 17:
                 DROP_EQUIPMENT(10032);

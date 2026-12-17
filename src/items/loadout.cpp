@@ -17,7 +17,7 @@ void resetInventory(int player)
     loadouts[player].selected = 0;
     loadouts[player].cursor = 0;
     loadouts[player].lastCursor = 0;
-    loadouts[player].pending = 0;
+    loadouts[player].deferredUse = 0;
 }
 
 void resetLoadout(int player)
@@ -27,9 +27,9 @@ void resetLoadout(int player)
     loadouts[player].cursor = 0;
     loadouts[player].lastCursor = 0;
     loadouts[player].previous = -1;
-    loadouts[player].pending = 0;
+    loadouts[player].deferredUse = 0;
     loadouts[player].slots[0].count = 1;
-    loadouts[player].slots[0].item = 0;
+    loadouts[player].slots[0].item = ItemId::GrapplingHook;
     loadouts[player].slots[0].radius = 0x10;
     extraItems[player].size = 0;
 }
@@ -39,8 +39,8 @@ void setupLoadout(int player, int reset)
     loadouts[player].selected = 0;
     loadouts[player].cursor = 0;
     loadouts[player].lastCursor = 0;
-    loadouts[player].pending = 0;
-    loadouts[player].pendingItem = -1;
+    loadouts[player].deferredUse = 0;
+    loadouts[player].stockReward = -1;
     switch (currentStage) {
     case 2:
         loadouts[player].stageAction = stage2ItemAction;
@@ -57,6 +57,6 @@ void setupLoadout(int player, int reset)
     if (reset == 1) {
         resetLoadout(player);
         loadouts[player].unknown08 = 0;
-        loadouts[player].quickItem = 3;
+        loadouts[player].quickItem = ItemId::HealingPotion;
     }
 }

@@ -13,7 +13,7 @@
     actor->lighting.rotation.x = 0; \
     actor->actorSerial = source->serial
 #define APPLY_BLAST(reaction) \
-    if (actor->stateFlags & 0x8000000) { \
+    if (actor->stateFlags & StateOnCeiling) { \
         applyActorDamage(actor, amount, source, 0); \
         setActorAction(actor, 88); \
         return SpecialReaction; \
@@ -49,7 +49,7 @@ int checkSpecialContact(Actor *actor, CollisionBody *source)
             return IgnoreContact;
         if (actorDamageCategory(ITEM->owner->category))
             ITEM->owner->appearanceTimer = 0;
-        if (actor->stateFlags & 0x8000000)
+        if (actor->stateFlags & StateOnCeiling)
             return NormalDamage;
         RECORD_SOURCE();
         if (actor->category == 9200 || (actor->flags & GuardActive))
@@ -174,7 +174,7 @@ int checkSpecialContact(Actor *actor, CollisionBody *source)
         RECORD_SOURCE();
         actor->impact.reaction = 1;
         amount = adjustItemDamage(actor, source->damage);
-        if (actor->stateFlags & 0x8000000) {
+        if (actor->stateFlags & StateOnCeiling) {
             applyActorDamage(actor, amount, source, 0);
             setActorAction(actor, 88);
             return SpecialReaction;
@@ -210,7 +210,7 @@ int checkSpecialContact(Actor *actor, CollisionBody *source)
             applyActorDamage(actor, source->damage, source, 0);
         else
             actor->previousHealth = actor->health;
-        if (actor->stateFlags & 0x8000000)
+        if (actor->stateFlags & StateOnCeiling)
             setActorAction(actor, 88);
         else
             setActorAction(actor, 73);
@@ -218,7 +218,7 @@ int checkSpecialContact(Actor *actor, CollisionBody *source)
 
     case 11000:
         REJECT_BUSY_ACTOR();
-        if (actor->stateFlags & 0x8000000)
+        if (actor->stateFlags & StateOnCeiling)
             return NormalDamage;
         actor->lighting.rotation.x = 0;
         return ((Actor *)source)->impact.source == actor ? IgnoreContact : NormalDamage;

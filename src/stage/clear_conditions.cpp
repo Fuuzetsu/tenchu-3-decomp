@@ -260,7 +260,7 @@ void clearStage4Layout2(ClearEvent *event)
     switch (event->phase) {
     case 0:
         if (INSIDE_CLEAR_ZONE(player, event->zone)) {
-            if (!carriedCount(10049, &player->bag))
+            if (!carriedCount(ItemCodeBase + ItemId::DoorKey, &player->bag))
                 break;
             ++event->phase;
         }

@@ -213,7 +213,7 @@ void processActorTrack(Actor *actor)
             actor->lighting.renderFlags |= 0x80000000;
             break;
         case 0x5d000000:
-            actor->bag.pendingItem = (short)(code & 0xffffff);
+            actor->bag.stockReward = (short)(code & 0xffffff);
             break;
         case 0x5b000000:
             if (actor->enemyGroup == 1) {

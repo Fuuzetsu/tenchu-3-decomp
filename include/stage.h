@@ -648,6 +648,23 @@ void clearActorStatusBit0(Actor *actor);
 void clearActorEffect(Actor *actor);
 int updateActorTimers(Actor *actor);
 
+// Actor::stateFlags tracks the current action. Concealment also covers
+// the hidden part of a revival or passage traversal.
+enum ActorStateFlags {
+    StateOnWall = 8,
+    StateConcealed = 0x800,
+    StateWallCamouflage = 0x200000,
+    StateOnCeiling = 0x08000000,
+    StateLowStance = 0x20000000,
+    StateDisguise = 0x40000000
+};
+
+// Actor::statusFlags persists after the scroll animation finishes.
+enum ActorStatusFlags {
+    StatusCamouflaged = 8,
+    StatusDisguised = 32
+};
+
 enum ActorFlags {
     ActorReady = 1, ActorActive = 2, AnimationBlending = 4, AnimationEnded = 8,
     AnchorsSet = 0x10, AttackActive = 0x1000, ActorInEvent = 0x2000,

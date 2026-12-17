@@ -171,7 +171,7 @@ void updatePlayerView(void *task)
         default:
             if (binding->subject->flags & 0x2000000)
                 start.y = binding->subject->viewHeight;
-            if (binding->subject->stateFlags & 0x20000000) {
+            if (binding->subject->stateFlags & StateLowStance) {
                 start.x -= sine(binding->subject->lighting.rotation.y) * binding->subject->passage.viewDistance;
                 start.z -= cosine(binding->subject->lighting.rotation.y) * binding->subject->passage.viewDistance;
                 binding->subject->passage.viewX = start.x;

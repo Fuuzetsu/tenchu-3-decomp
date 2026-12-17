@@ -58,14 +58,14 @@ void useRevival(Actor *actor)
             search->useRing = 1;
         }
         actor->interactionItem = spawnItem(actor, 22, 0);
-        actor->stateFlags &= ~0x800;
+        actor->stateFlags &= ~StateConcealed;
         actor->lighting.renderFlags |= 0x400;
         actor->update = updateRevivingPlayer;
         actor->alternate = redrawRevivingPlayer;
         ++actor->phase;
     case 1:
         if (actor->interactionItem->flags & ItemConsumed) {
-            actor->stateFlags = 0x800;
+            actor->stateFlags = StateConcealed;
             actor->lighting.renderFlags |= 0x80000000;
             actor->lighting.renderFlags |= 0x200;
             ++actor->phase;
@@ -89,7 +89,7 @@ void useRevival(Actor *actor)
         actor->phase = 6;
     case 6:
         startTimedFlash(0, 10);
-        actor->stateFlags &= ~0x800;
+        actor->stateFlags &= ~StateConcealed;
         reattachActor(actor);
         actor->previousHealth = healthAfterChange[actor->playerIndex];
         healthAfterChange[actor->playerIndex] = 100.0f;

@@ -154,7 +154,7 @@ int removeEnemy(Actor *actor)
             actor->lighting.renderFlags |= 0x400;
             actor->phase = 0;
             removeItemsByCode(ItemCodeBase + 32);
-            removeItemsByCode(ItemCodeBase + 33);
+            removeItemsByCode(ItemCodeBase + ItemId::Bow);
             if (!(actor->combatFlags & OutsideActiveArea)) {
                 if (!(actor->flags & ActorDetached)) {
                     unregisterActor(actor);

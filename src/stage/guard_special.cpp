@@ -39,7 +39,7 @@ void advanceGuardWallJump(Actor *actor, int animation)
             actor->flags &= ~0x100;
         }
         actor->stateFlags |= 2;
-        actor->stateFlags &= ~8;
+        actor->stateFlags &= ~StateOnWall;
         actor->flags |= AnchorsSet;
         actor->flags |= 32;
         setActorAnchors(actor, 135);

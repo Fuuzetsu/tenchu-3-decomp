@@ -220,7 +220,7 @@ static void reset(int hero = Rikimaru, int stage = 0, int player = 0)
     missionStats[player].time = 360001;
     loadouts[player] = {};
     loadouts[player].size = 1;
-    loadouts[player].pendingItem = -1;
+    loadouts[player].stockReward = -1;
     inventoryStorage.players[player] = {};
     inventoryStorage.players[player].active = 1;
     choice = 0;

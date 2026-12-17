@@ -93,7 +93,7 @@ enum WallState {
 #define REVEAL_ACTOR()                                                      \
     playFrameEvents(actor, actor->events);                                  \
     if (actor->lighting.frame > 6)                                          \
-        actor->stateFlags &= ~0x200000;                                     \
+        actor->stateFlags &= ~StateWallCamouflage;                          \
     if (actor->type->character == Ayame) {                                  \
         if (actor->lighting.frame > 8) {                                    \
             actor->lighting.instance->setCloth(0);                          \
@@ -143,7 +143,7 @@ void wallClingAction(Actor *actor)
             actor->lighting.rotation.y = turnHeading(actor->lighting.rotation.y, -actor->turnStep);
         } else {
             actor->lighting.rotation.y = work->heading;
-            actor->stateFlags |= 8;
+            actor->stateFlags |= StateOnWall;
             ++actor->phase;
         }
         return;
@@ -292,7 +292,7 @@ void wallClingAction(Actor *actor)
                 }
             }
             if (actor->lighting.frame > 115)
-                actor->stateFlags |= 0x200000;
+                actor->stateFlags |= StateWallCamouflage;
             if (actor->flags & AnimationEnded) {
                 playActorAnimation(actor, 234, 0);
                 ++work->state;
@@ -415,7 +415,7 @@ void wallClingAction(Actor *actor)
         actor->lighting.rotation.y = turnHeading(actor->lighting.rotation.y, actor->turnStep);
         if (actor->alignTime++ >= 12) {
             actor->lighting.rotation.y = work->entryHeading;
-            actor->stateFlags &= ~8;
+            actor->stateFlags &= ~StateOnWall;
             actor->flags &= ~0x100;
             actor->cameraMode = 0;
             setActorAction(actor, actor->combatFlags & 0x8000 ? 0 : 3);
@@ -427,7 +427,7 @@ void wallClingAction(Actor *actor)
         blends = &actor->actionBlends[55];
         blendTime = actor->combatFlags & 0x8000 ? blends->alternate : blends->normal;
         playActorAnimation(actor, 0, blendTime);
-        actor->stateFlags &= ~8;
+        actor->stateFlags &= ~StateOnWall;
         actor->phase = 3;
         return;
     }
@@ -484,7 +484,7 @@ void wallClingAction(Actor *actor)
                     setActorAction(actor, 16);
                     actor->lighting.rotation.y = actor->viewHeading;
                     actor->flags &= ~0x100;
-                    actor->stateFlags &= ~8;
+                    actor->stateFlags &= ~StateOnWall;
                 }
             }
         }

@@ -20,7 +20,7 @@ DATA_SECTION ProjectileAction projectileActions[7] = {
         actor->landingBlend = 37;                                  \
         actor->itemMotion.cancelBlend = 38;                         \
     }                                                              \
-    if (actor->stateFlags & 0x20000000)                             \
+    if (actor->stateFlags & StateLowStance)                         \
         throwLowProjectile(actor);                                 \
     else                                                           \
         throwProjectile(actor)

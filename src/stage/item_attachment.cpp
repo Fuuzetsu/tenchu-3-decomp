@@ -13,8 +13,8 @@ WorldItem *nextActiveMarker(WorldItem *previous)
                 if (!(item->flags & FromLoadout))
                     break;
             case ItemCodeBase + 13:
-            case ItemCodeBase + 49:
-            case ItemCodeBase + 50:
+            case ItemCodeBase + ItemId::DoorKey:
+            case ItemCodeBase + ItemId::PowderBox:
             case ItemCodeBase + 51:
             case ItemCodeBase + 52:
                 if (!(item->flags & ActiveItem))

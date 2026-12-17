@@ -86,7 +86,7 @@ int canPickUpItem(Actor *actor, WorldItem *item)
     case ItemCodeBase + 57:
         return 1;
     case ItemCodeBase + 32:
-    case ItemCodeBase + 33:
+    case ItemCodeBase + ItemId::Bow:
     case ItemCodeBase + 47:
         return 0;
     case ItemCodeBase + 53:
@@ -141,7 +141,7 @@ int checkItemContact(Actor *actor)
                 case 100:
                     return 0;
                 }
-            case ItemCodeBase + 33:
+            case ItemCodeBase + ItemId::Bow:
                 if (!isPlayerActor(actor))
                     return 0;
                 if (!canCarryItem(object->category, &actor->bag)) {

@@ -112,6 +112,6 @@ void resumeLowStance(Actor *actor)
 {
     setActorAction(actor, 8);
     actor->cameraMode = 9;
-    actor->stateFlags = 0x20000000;
+    actor->stateFlags = StateLowStance;
     actor->phase = 13;
 }

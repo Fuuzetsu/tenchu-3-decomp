@@ -47,8 +47,31 @@ static void selectForUse(short id)
     itemManager->usesThisFrame = 0;
 }
 
+static void checkItemRestrictions()
+{
+    // Shuriken are blocked on walls and ceilings. Caltrops are allowed
+    // there, but blocked in a low stance. Only the first state wins.
+    selectForUse(5);
+    assert(useSelectedItem(8, &actor.bag) == -1);
+    assert(useSelectedItem(0x08000000, &actor.bag) == -1);
+    assert(useSelectedItem(0x20000000, &actor.bag) == 10005);
+    assert(actor.bag.slots[0].count == 1);
+
+    selectForUse(8);
+    assert(useSelectedItem(0x20000000, &actor.bag) == -1);
+    assert(useSelectedItem(0x20000008, &actor.bag) == 10008);
+    assert(actor.bag.slots[0].count == 1);
+
+    selectForUse(3);
+    assert(useSelectedItem(0x800, &actor.bag) == -1);
+    assert(useSelectedItem(0x200000, &actor.bag) == -1);
+    assert(useSelectedItem(0x40000000, &actor.bag) == 10003);
+    assert(actor.bag.slots[0].count == 1);
+}
+
 static void checkItemDispatch()
 {
+    checkItemRestrictions();
     selectForUse(11);
     itemManager->usesThisFrame = 6;
     assert(!useActorItem(&actor) && actor.bag.slots[0].count == 2);

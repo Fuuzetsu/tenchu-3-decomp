@@ -126,14 +126,31 @@ Reviewed 19 functions from 0x2c0420 through 0x2c0ee0 and 0x2c3060 through
 
 * The 0x38-byte per-player loadout contains a stage callback at offset
   0x14, then four-byte slots. The seven-type limit leaves one spare
-  record. The copy in removePlayerItem includes this spare record.
-  The separate 0x1e-byte list has space for seven slots. The normal
-  loadout always starts with one copy of item zero. The checks in
-  useSelectedItem are ordered and only the first state mask applies.
+  record. The copy in removePlayerItem includes this record, which
+  doubles as the pickup timer and status. The separate 0x1e-byte list
+  has space for seven slots. Slot zero normally holds the grappling
+  hook. The down shortcut starts on the healing potion. Item names in
+  [the starting sets](../src/items/starting.cpp) follow the action
+  table at 0xb5960.
+* At 0xb5d50 the caller combines the action state with persistent
+  camouflage or disguise. At 0x2c0660 only the first matching state
+  selects an item restriction. Wall cling tests bit 4 in the item
+  flags, low stance tests 8, disguise tests 0x10 and ceiling cling
+  tests 0x20. Concealment and wall camouflage block use if none of
+  those earlier states matched. The default table sets no 0x10 bit.
+  The [host test](../tools/tests/item_dispatch.cpp) checks the order
+  with shuriken and caltrops.
+* Byte 5 of the bag holds a deferred item ID and two control bits.
+  After unlocking a door, 0x2c0660 sets 0x40. The HUD at 0x2c1270
+  replaces that with 0x80, shrinks the icon and consumes the item
+  once the countdown reaches zero. The low six bits retain the ID.
+  The next two bytes have an independent role. Actor track command
+  0x5d at 0xbacd0 sets a stock reward. Player teardown copies the bag
+  back and 0x2c3060 credits one copy when storing it.
 * External item codes start at 10000. Stock, rewards and slot records
   use unbased IDs. The reusable flag prevents normal consumption.
   Equipment exchanges replace the selected ID with the old equipment
-  and can then remove it. The count of item 33 increases by three.
+  and can then remove it. A bow pickup (ID 33) adds three uses.
   The limit of 25 applies to an existing stack after byte conversion.
   New stacks take the input byte directly. The stock helper checks 99
   after storing a 16-bit quantity.
@@ -158,18 +175,19 @@ and the pointers to active mission, trigger list and area maps.
   edges. A missing map or a point out of range returns signed byte -1.
   The 0x217830 wrapper turns this into area zero. The current area is set
   from this wrapper at 0x21a1a0 and 0x21a4e5.
-* Stage 2 and 3 item 49 checks require the current area, an inclusive
-  player box test and a matching locked door. The first such door
+* Using a door key (ID 49) on stages 2 and 3 requires the correct
+  area, an inclusive player box test and a matching locked door. The first such door
   is unlocked. The definition index selects a 0x38-byte record. Each
   door has stride 0x34c. The enclosing task is installed at 0x231d1c.
-  Stage 4 checks the area at the player's position directly for character
-  1 and item 50. The default action returns -1 for ordinary handling.
+  In stage 3, Tesshu uses area 78 and the other characters use area 93.
+  In stage 4, Ayame can use the powder box (ID 50) only in area 49.
+  This path goes directly to the item action. The default callback
+  returns -1 for ordinary handling.
 * StageBox stores X limits in ascending order and Y and Z in descending
   order. The box test returns its second argument inside and one outside.
   The midpoint function preserves subtraction, division and addition in
   that order. Positions are copied in 16-byte units and matrices in
   64-byte units through the game's two wrappers around external memcpy.
-  Actor and Mission describe only the fields reached so far.
 
 ## Stage lighting
 

@@ -216,7 +216,7 @@ void stepCrouch(Actor *actor, int animation, unsigned direction)
         break;
     }
     if (actor->flags & AnimationEnded)
-        actor->stateFlags &= ~8;
+        actor->stateFlags &= ~StateOnWall;
     if (!(actor->buttons & LeftTrigger)) {
         resetActorAction(actor, 4, 4);
         return;
@@ -235,12 +235,12 @@ void crouchForward(Actor *actor)
 {
     stepCrouch(actor, 136, Up);
     if (checkStageAlignment(actor)) {
-        actor->stateFlags &= ~8;
+        actor->stateFlags &= ~StateOnWall;
         setActorAction(actor, 8);
         return;
     }
     if (actor->recentButtons & ButtonY) {
-        actor->stateFlags &= ~8;
+        actor->stateFlags &= ~StateOnWall;
         if (useActorItem(actor))
             return;
     }
@@ -261,7 +261,7 @@ void crouchBack(Actor *actor)
 {
     stepCrouch(actor, 137, Down);
     if (actor->recentButtons & ButtonY) {
-        actor->stateFlags &= ~8;
+        actor->stateFlags &= ~StateOnWall;
         if (useActorItem(actor))
             return;
     }
@@ -271,11 +271,11 @@ void crouchBack(Actor *actor)
         return;
     }
     if ((actor->buttons & Left) || (actor->buttons & Right)) {
-        actor->stateFlags &= ~8;
+        actor->stateFlags &= ~StateOnWall;
         setActorAction(actor, 11);
         return;
     }
-    if (!(actor->flags & AnimationBlending) && !(actor->stateFlags & 8)) {
+    if (!(actor->flags & AnimationBlending) && !(actor->stateFlags & StateOnWall)) {
         if (tryWallCling(actor, 1, wrapAngle(actor->lighting.rotation.y - 3.1415927f)))
             return;
     }
@@ -291,7 +291,7 @@ void crouchLeft(Actor *actor)
 {
     float heading;
     if (actor->recentButtons & ButtonY) {
-        actor->stateFlags &= ~8;
+        actor->stateFlags &= ~StateOnWall;
         if (useActorItem(actor))
             return;
     }
@@ -301,13 +301,13 @@ void crouchLeft(Actor *actor)
         return;
     }
     if (actor->buttons & Down) {
-        actor->stateFlags &= ~8;
+        actor->stateFlags &= ~StateOnWall;
         setActorAction(actor, 11);
         return;
     }
     heading = turnHeading(actor->lighting.rotation.y, -1.5707964f);
     stepCrouch(actor, 138, Left);
-    if (!(actor->flags & AnimationBlending) && !(actor->stateFlags & 8)) {
+    if (!(actor->flags & AnimationBlending) && !(actor->stateFlags & StateOnWall)) {
         if (tryWallCling(actor, 1, wrapAngle(actor->lighting.rotation.y - 1.5707964f)))
             return;
     }
@@ -323,7 +323,7 @@ void crouchRight(Actor *actor)
 {
     float heading;
     if (actor->recentButtons & ButtonY) {
-        actor->stateFlags &= ~8;
+        actor->stateFlags &= ~StateOnWall;
         if (useActorItem(actor))
             return;
     }
@@ -333,13 +333,13 @@ void crouchRight(Actor *actor)
         return;
     }
     if (actor->buttons & Down) {
-        actor->stateFlags &= ~8;
+        actor->stateFlags &= ~StateOnWall;
         setActorAction(actor, 11);
         return;
     }
     heading = turnHeading(actor->lighting.rotation.y, 1.5707964f);
     stepCrouch(actor, 139, Right);
-    if (!(actor->flags & AnimationBlending) && !(actor->stateFlags & 8)) {
+    if (!(actor->flags & AnimationBlending) && !(actor->stateFlags & StateOnWall)) {
         if (tryWallCling(actor, 1, wrapAngle((float)(actor->lighting.rotation.y + (double)1.5707964f))))
             return;
     }
@@ -362,7 +362,7 @@ void crouchFlip(Actor *actor)
             releaseActorAnchors(actor);
         if (actor->flags & 0x400000)
             actor->lighting.rotation.y = turnHeading(actor->lighting.rotation.y, 3.1415927f);
-        actor->stateFlags &= ~8;
+        actor->stateFlags &= ~StateOnWall;
         setActorAnchors(actor, 135);
         actor->flags |= 32;
         playActorAnimation(actor, 140, !(actor->stateFlags & 2) && !(actor->flags & 0x400000) ? 4 : 0);
@@ -435,7 +435,7 @@ void enemyCrouchIdle(Actor *actor)
         return;
     }
     if (actor->recentButtons & ButtonY) {
-        actor->stateFlags &= ~8;
+        actor->stateFlags &= ~StateOnWall;
         if (useActorItem(actor))
             return;
     }

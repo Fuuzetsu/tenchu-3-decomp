@@ -67,7 +67,7 @@ short contactCategory(CollisionBody *test, CollisionBody *body)
 
 CollisionBody *contactPlayerOne(CollisionBody *test, short *category)
 {
-    if (playerActors[0]->stateFlags & 0x200000)
+    if (playerActors[0]->stateFlags & StateWallCamouflage)
         return 0;
     *category = contactCategory(test, playerBodies[0]);
     if (*category)
@@ -77,7 +77,7 @@ CollisionBody *contactPlayerOne(CollisionBody *test, short *category)
 
 CollisionBody *contactPlayerTwo(CollisionBody *test, short *category)
 {
-    if (playerActors[1]->stateFlags & 0x200000)
+    if (playerActors[1]->stateFlags & StateWallCamouflage)
         return 0;
     *category = contactCategory(test, playerBodies[1]);
     if (*category)

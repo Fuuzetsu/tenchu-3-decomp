@@ -16,13 +16,13 @@ enum { RevivalItem = ItemCodeBase + 22 };
 
 int actorEffectLevel(Actor *actor)
 {
-    if (actor->stateFlags & 0x200000)
+    if (actor->stateFlags & StateWallCamouflage)
         return 3;
-    if ((actor->stateFlags & 0x800) || (actor->stateFlags & 0x40000000))
+    if ((actor->stateFlags & StateConcealed) || (actor->stateFlags & StateDisguise))
         return 2;
-    if (actor->statusFlags & 8)
+    if (actor->statusFlags & StatusCamouflaged)
         return 2;
-    if (actor->statusFlags & 32)
+    if (actor->statusFlags & StatusDisguised)
         return 1;
     return 0;
 }
@@ -70,7 +70,7 @@ int updateActorTimers(Actor *actor)
             actor->goldTime = 0;
         }
     }
-    if (actor->statusFlags & 32) {
+    if (actor->statusFlags & StatusDisguised) {
         switch (actor->appearanceTimer) {
         case 0:
             spawnChangeEffect(&actor->lighting.position, (gameFlags & Timing50Hz) ? 75 : 90);
@@ -82,15 +82,15 @@ int updateActorTimers(Actor *actor)
         case -1:
             setActorAppearance(&actor->lighting, actor->type->appearance);
             --actor->appearanceTimer;
-            actor->statusFlags &= ~32;
+            actor->statusFlags &= ~StatusDisguised;
             break;
         }
     }
-    if (actor->statusFlags & 8) {
+    if (actor->statusFlags & StatusCamouflaged) {
         if (--actor->fadeTimer < 0) {
             actor->lighting.flags &= ~0x20000;
             spawnChangeEffect(&actor->lighting.position, (gameFlags & Timing50Hz) ? 75 : 90);
-            actor->statusFlags &= ~8;
+            actor->statusFlags &= ~StatusCamouflaged;
         } else {
             actor->lighting.flags |= 0x20000;
         }

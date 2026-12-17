@@ -138,10 +138,10 @@ void moveSingleActor(Actor *actor)
     if (actor->flags & 64)
         applyForwardOffset(actor, &s.start);
     s.limit = CARRY_LIMIT;
-    if (actor->stateFlags & 8) {
+    if (actor->stateFlags & StateOnWall) {
         if (!(actor->flags & ActorInEvent))
             s.contacts = moveOnWall(actor);
-    } else if (actor->stateFlags & 0x8000000) {
+    } else if (actor->stateFlags & StateOnCeiling) {
         s.contacts = moveOnCeiling(actor);
     } else if (actor->action == 12 && isPlayerActor(actor)) {
         s.contacts = resolveCarefulStep(actor);

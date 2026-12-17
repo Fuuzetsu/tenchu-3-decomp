@@ -57,12 +57,12 @@ int approachDoor(const Vec4 *position, const DoorZone *zone)
             return 0;
         middle = (zone->maxX - zone->minX) / 2.0f + zone->minX;
         if (position->x >= middle && position->x <= zone->maxX) {
-            if (playerActors[0]->stateFlags & 8)
+            if (playerActors[0]->stateFlags & StateOnWall)
                 return approachFromZEdge(zone, position->z, 3);
             if (direction == 1 && position->z <= zone->maxZ && position->z >= zone->minZ)
                 return 1;
         } else if (position->x >= zone->minX && position->x <= middle) {
-            if (playerActors[0]->stateFlags & 8)
+            if (playerActors[0]->stateFlags & StateOnWall)
                 return approachFromZEdge(zone, position->z, 1);
             if (direction == 3 && position->z <= zone->maxZ && position->z >= zone->minZ)
                 return 1;
@@ -72,12 +72,12 @@ int approachDoor(const Vec4 *position, const DoorZone *zone)
             return 0;
         middle = (zone->minZ - zone->maxZ) / 2.0f + zone->maxZ;
         if (position->z <= zone->maxZ && position->z >= middle) {
-            if (playerActors[0]->stateFlags & 8)
+            if (playerActors[0]->stateFlags & StateOnWall)
                 return approachFromXEdge(zone, position->x, 2);
             if (direction == 0 && position->x >= zone->minX && position->x <= zone->maxX)
                 return 1;
         } else if (position->z <= middle && position->z >= zone->minZ) {
-            if (playerActors[0]->stateFlags & 8)
+            if (playerActors[0]->stateFlags & StateOnWall)
                 return approachFromXEdge(zone, position->x, 0);
             if (direction == 2 && position->x >= zone->minX && position->x <= zone->maxX)
                 return 1;
@@ -90,7 +90,7 @@ int insideDoorZone(const Vec4 *position, const DoorZone *zone)
 {
     if (!zone)
         return 1;
-    if (playerActors[0]->stateFlags & 8) {
+    if (playerActors[0]->stateFlags & StateOnWall) {
         if (!zone->axis) {
             if (position->x < zone->minX || position->x > zone->maxX)
                 return 0;
