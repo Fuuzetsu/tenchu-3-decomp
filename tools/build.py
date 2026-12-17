@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+from assets import WARNING_SYMBOL, place_warning
 from coff import Contribution, read_object
 from library_probe import verify_library
 from regions import audit
@@ -288,6 +289,9 @@ def check(selected: str | None = None) -> None:
             raise ValueError(f"No source unit {selected}")
         units = [selected]
     seen = set()
+    if not selected:
+        asset_size = place_warning(image, entries, rebuilt)
+        seen.add(WARNING_SYMBOL)
     functions = code = data = bss = unwind = 0
     errors = 0
     with ThreadPoolExecutor(max_workers=8) as workers:
@@ -366,6 +370,9 @@ def check(selected: str | None = None) -> None:
             f"{unwind} compiler-generated exception code and table bytes verified separately"
         )
     if not selected:
+        print(
+            f"{asset_size} embedded DDS bytes verified separately using original image blocks"
+        )
         print("default.xbe matches exactly with remaining spans preserved")
 
 

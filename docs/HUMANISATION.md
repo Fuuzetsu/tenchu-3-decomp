@@ -10853,3 +10853,24 @@ The sky bounds at 0x8d0d60 and previous request list at 0x1bcfed0
 are inferred to occupy two vectors and 100 request pairs. The sky
 mask ignores its argument and model release bypasses the scan, so
 the storage extents are stronger evidence than the intended counts.
+
+## Archive page directories and warning image
+
+The legacy loading records beside the model request tables still
+name six ST10 through ST15 files. The versus and co-op sizes,
+paths and page lists are shared or equal. No live Xbox reader was
+found for these directories. Their labels follow the adjacent
+lists and original paths. Each language has a base loading page,
+six additional pages and three sets of ten. Distinct ranges fill the
+declared length exactly. The mission page lengths round up to the
+declared size in 2048-byte sectors.
+
+Each narration directory selects 25 of 33 slots. Two other tables
+on either side of those directories span a continuous 0x1c3ed0 bytes
+when sorted by offset. Their file is unidentified.
+
+The build regenerates the 128-byte DDS header for the embedded
+warning texture from dimensions, format and block geometry. Its
+131,072 compressed image bytes come from the original executable.
+The linker checks their hash and compares the whole texture.
+These bytes are reported separately from source data.

@@ -39,7 +39,9 @@ must agree in each object. A source path prefixed with `=` identifies
 a contribution folded onto an existing one by the original linker. Both
 must match independently and the span counts once. The build also verifies exception cleanup
 code and unwind records separately from game functions. BSS contributes
-layout only. The full build preserves all unowned bytes, writes
+layout only. The embedded warning texture has a separate asset rule.
+The build regenerates its DDS header and checks the original compressed
+blocks by SHA-256. The full build preserves all unowned bytes, writes
 `.build/default.xbe` and checks the complete SHA-256. The number of matched
 source functions measures recovery. An identical rebuilt executable alone
 does not establish completeness.

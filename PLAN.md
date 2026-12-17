@@ -3181,3 +3181,9 @@ All six table references in every record now resolve to source data.
 Matched another 500 bytes of BSS layout. Remaining external game
 state labels for the two stage layouts and the Ayame charm list
 are interior references to existing contributions.
+
+## Archive page directories and warning image
+
+Matched 9,528 bytes of directory entries and archive paths. Tests
+check the load, mission, narration and split page ranges. The embedded
+warning DDS now has a separate build rule and asset count.
