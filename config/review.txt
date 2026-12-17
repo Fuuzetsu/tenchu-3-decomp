@@ -283,8 +283,10 @@
 0006b7e0 0006d4f0 reviewed BS00 warp, ice, earth, thunder and grab
 0006d7d0 00070040 reviewed BS16 and BS17 attacks, paired actions and shared event lists
 000703c0 00070480 reviewed Boss and duel attack commands
+000704e0 00070a00 reviewed BS01 chain, rush and paired attacks
 00070a20 00070a20 reviewed Boss and duel combat decisions
 00071360 00071360 reviewed Attack chains and three-hit timing
+00071390 00072da0 reviewed BS01 chain, rush and paired attacks
 000730c0 00073160 reviewed Equipment and direction attack selectors
 000731b0 000731b0 reviewed Enemy decisions, guard conversations and action cleanup
 000731d0 00073410 reviewed Boss and duel attack commands

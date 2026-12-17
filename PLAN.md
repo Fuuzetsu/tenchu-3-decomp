@@ -2886,3 +2886,9 @@ functions, 79 generated matches and 456 unclassified entries.
 Recovered 24 functions, 10,572 instruction bytes, 499 table bytes
 and 2,237 data bytes. The survey counts 5,511 reviewed game
 functions, 79 generated matches and 432 unclassified entries.
+
+## BS01 chain, rush and paired attacks
+
+Matched 21 functions, 8,116 instruction bytes, 564 table bytes
+and 2,154 data bytes. The survey counts 5,532 reviewed game
+functions, 79 generated matches and 411 unclassified entries.

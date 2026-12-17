@@ -398,6 +398,7 @@ int main()
     bs22Throws();
     bs00Throw();
     slidingBossGrabs();
+    bs01Pairs();
     knockdown();
     hitActions();
     hitLaunch();

@@ -1,3 +1,4 @@
+#include "bs01_actions.h"
 #include "bs16_actions.h"
 #include "bs22_actions.h"
 #include "bs21_actions.h"
@@ -781,13 +782,16 @@ int hitPlayerBody(Actor *actor)
 
 static void duelDecisions()
 {
-    for (auto decide : {choosePl20Chain, choosePl01Chain, chooseThreeHitChain}) {
+    for (auto decide : {choosePl20Chain, choosePl01Chain, chooseThreeHitChain, chooseBs01Chain}) {
         bool shortChain = decide == chooseThreeHitChain;
+        bool sixHits = decide == chooseBs01Chain;
         int miss = decide == choosePl01Chain ? 30 : 50;
         int down = decide == choosePl20Chain ? 70 : 50;
-        for (int i = 0; i < (shortChain ? 2 : 3); ++i) {
+        for (int i = 0; i < (sixHits ? 5 : shortChain ? 2 : 3); ++i) {
             for (duelHit = 0; duelHit < 2; ++duelHit) {
                 int limit = duelHit ? 95 : i == 0 ? miss : 30;
+                if (sixHits)
+                    limit = duelHit ? (i < 3 ? 97 : 95) : (i ? 50 : 70);
                 for (roll = limit; roll <= limit + 1; ++roll) {
                     reset(false);
                     fighter.phase = i + 1;
@@ -807,24 +811,26 @@ static void duelDecisions()
                         assert(!(fighter.combatFlags & InhibitPatrolAction));
                     } else {
                         assert(fighter.behaviorPhase == 2 * i + 2 && (fighter.buttons & ButtonX));
-                        assert(!!(fighter.buttons & Down) == (!i && !shortChain && roll > down));
+                        assert(!!(fighter.buttons & Down) == (!i && !shortChain && !sixHits && roll > down));
                     }
                 }
             }
         }
     }
-    reset(false);
-    fighter.attackVariant = 1;
-    fighter.lighting.frame = 27;
-    readDuelFollowup(&fighter);
-    assert(!fighter.buttons);
-    fighter.alertState = 8;
-    fighter.lighting.frame = 26;
-    readDuelFollowup(&fighter);
-    assert(!fighter.buttons);
-    fighter.lighting.frame = 27;
-    readDuelFollowup(&fighter);
-    assert(fighter.buttons == ButtonX && !fighter.attackVariant);
+    for (auto follow : {readDuelFollowup, readBs01Followup}) {
+        reset(false);
+        fighter.attackVariant = 1;
+        fighter.lighting.frame = 27;
+        follow(&fighter);
+        assert(!fighter.buttons);
+        fighter.alertState = 8;
+        fighter.lighting.frame = 26;
+        follow(&fighter);
+        assert(!fighter.buttons);
+        fighter.lighting.frame = 27;
+        follow(&fighter);
+        assert(fighter.buttons == ButtonX && !fighter.attackVariant);
+    }
 }
 
 static void advanceDuel(ActorAction combo, ActorAction decide, int clip)
@@ -1240,6 +1246,63 @@ static void slidingChains()
     }
 }
 
+static void bs01Strikes()
+{
+    for (bool player : {false, true}) {
+        reset(player);
+        fighter.cameraSlot = &view;
+        bs01Combo(&fighter);
+        assert(fighter.animation == 116 && played == lists[8]);
+        pressX(bs01Combo, false, 13, 2, 117);
+        assert(fighter.attack.hitPlayer == 1 && fighter.slideSpeed == 5);
+        pressX(bs01Combo, false, 15, 3, 118);
+        assert(fighter.attack.hitPlayer == 2 && played == lists[9]);
+        pressX(bs01Combo, false, 39, 4, 116);
+        assert(!fighter.attack.hitPlayer && played == lists[10]);
+        for (int frame = 5; frame <= 12; ++frame) {
+            float speed = fighter.slideSpeed;
+            fighter.lighting.frame = frame;
+            bs01Combo(&fighter);
+            assert(played == lists[8] && fighter.slideSpeed == (frame == 5 ? speed : speed * 0.9f));
+        }
+        pressX(bs01Combo, false, 13, 5, 117);
+        pressX(bs01Combo, false, 15, 6, 119);
+        bs01Combo(&fighter);
+        assert(played == lists[11] && !fighter.attack.hitPlayer);
+    }
+
+    reset(false);
+    enemyMode = 1;
+    readBs01Guard(&fighter);
+    assert(!fighter.buttons);
+    enemyMode = 0;
+    readBs01Guard(&fighter);
+    assert(fighter.buttons == ButtonB);
+    for (auto strike : {bs01DirectionalAttack, bs01Rush}) {
+        reset(false);
+        fighter.actionBlends = blends;
+        strike(&fighter);
+        if (strike == bs01Rush) {
+            assert(fighter.animation == 88 && fighter.slideSpeed == 10 && hitFlags() == 641);
+            for (int frame = 5; frame <= 24; ++frame) {
+                float speed = fighter.slideSpeed;
+                fighter.lighting.frame = frame;
+                strike(&fighter);
+                bool moves = frame >= 6 && frame <= 23;
+                assert(fighter.slideSpeed == (moves ? speed * 0.94f : speed));
+            }
+            fighter.flags |= AnimationEnded;
+            strike(&fighter);
+            assert(fighter.animation == 91 && fighter.phase == 2);
+        } else {
+            assert(fighter.animation == 85 && voice == 24 && hitFlags() == 576);
+        }
+        fighter.flags |= AnimationEnded;
+        strike(&fighter);
+        assert(fighter.action == 3 && !(fighter.combatFlags & InhibitPatrolAction));
+    }
+}
+
 int main()
 {
     windows();
@@ -1258,4 +1321,5 @@ int main()
     bs21Strikes();
     bs22Strikes();
     slidingChains();
+    bs01Strikes();
 }

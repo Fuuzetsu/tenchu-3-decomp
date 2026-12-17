@@ -1,3 +1,4 @@
+#include "bs01_actions.h"
 #include "bs16_actions.h"
 #include "bs00_actions.h"
 #include "bs22_actions.h"
@@ -14,7 +15,7 @@ unsigned inputCodes;
 static int shakes, defeatVoices;
 static float grabDamage;
 static int hitVoice, vibrationMask;
-static bool surviveGrab, bs11Pair, duelPair;
+static bool surviveGrab, bs11Pair, duelPair, captureFinish;
 void vibrate(int slot, short low, short high, int frames)
 {
     if (bs11Pair) {
@@ -28,8 +29,9 @@ void vibrate(int slot, short low, short high, int frames)
 }
 void shakeCamera(int player, int index, int type, const Vec4 *point)
 {
-    if (duelPair) {
-        assert(player == -1 && index == 2 && type == 0 && point == &first.stagePosition);
+    if (duelPair || captureFinish) {
+        assert(player == -1 && index == 2 && type == 0);
+        assert(point == (captureFinish ? &::player.stagePosition : &first.stagePosition));
         ++shakes;
         return;
     }
@@ -791,5 +793,116 @@ static void slidingBossGrabs()
         }
         bs17Capture(&player);
         assert(player.action == 3 && !player.partner);
+    }
+}
+
+static void bs01Pairs()
+{
+    assert(bs01Events[16] == bs01Events[14] + 16 && bs01Events[16]->frame == 45);
+    grabPair(bs01Grab, bs01Held);
+    player.type->eventLists = bs01Events;
+    bs01Grab(&player);
+    bs01Held(&first);
+    assert(player.animation == 189 && first.animation == 190 && first.partner == &player);
+    landings = 0;
+    for (int frame : {47, 48, 49, 81, 82, 83, 85}) {
+        first.lighting.frame = frame;
+        bs01Held(&first);
+        assert(grabDamage == (frame < 48 ? 0 : frame < 82 ? 5 : 15));
+        assert(landings == (frame == 85));
+    }
+    first.flags |= AnimationEnded;
+    bs01Held(&first);
+    assert(first.phase == 2);
+    first.flags |= ActorLanded;
+    bs01Held(&first);
+    assert(first.phase == 4 && first.animation == 41);
+    player.flags |= AnimationEnded;
+    bs01Grab(&player);
+    assert(!player.partner && player.action == 3);
+
+    for (int path : {0, 1, 2, 3}) {
+        bool throwing = path == 3;
+        reset();
+        grabDamage = 0;
+        shakes = landings = 0;
+        player.type->eventLists = bs01Events;
+        player.shotSubject = &first;
+        first.shotTarget = first.grabPartner = &player;
+        first.sharedAnimations = player.animations;
+        player.action = throwing ? 52 : 38;
+        first.action = throwing ? 53 : 39;
+        ActorAction holder = throwing ? bs01Throw : bs01Capture;
+        ActorAction held = throwing ? bs01Thrown : bs01CaptureVictim;
+        holder(&player);
+        held(&first);
+        held(&first);
+        assert(player.shotId == 32 && first.shotId == (throwing ? 36 : 35));
+        assert(player.animation == (throwing ? 89 : 86) && first.animation == player.animation + 1);
+        if (throwing) {
+            // Neither side of the contradictory escape test can trigger it.
+            player.action = 3;
+            for (int phase : {1, 2}) {
+                player.phase = phase;
+                held(&first);
+                assert(first.phase == 2);
+            }
+            player.phase = 1;
+            first.lighting.frame = 83;
+            held(&first);
+            assert(landings == 1 && !grabDamage);
+            first.lighting.frame = 86;
+            duelPair = true;
+            held(&first);
+            duelPair = false;
+            assert(shakes == 1 && grabDamage == 20);
+            first.lighting.frame = 87;
+        } else if (path == 2) {
+            actions[73] = active;
+            player.action = 3;
+            held(&first);
+            assert(first.phase == 100);
+            held(&first);
+            assert(first.action == 73 && player.damageFlags == 0x8f0002);
+            continue;
+        } else {
+            first.statusFlags = path;
+            int count = 0;
+            float expected = 0;
+            for (ActorFrameEvent *event = bs01Events[13]; event->type != FrameEnd; ++event) {
+                if (event->type != FrameCallback)
+                    continue;
+                auto callback = (ActorAction)(unsigned long)event->value;
+                assert(callback == bs01CaptureHit);
+                roll = count++ & 1;
+                first.impact.reaction = 1;
+                callback(&player);
+                expected += path ? 0.7f : 1.0f;
+                assert(grabDamage == expected && !first.impact.reaction && hitVoice == 9 - roll);
+            }
+            assert(count == 21 && !shakes);
+            player.lighting.frame = 201;
+            captureFinish = true;
+            holder(&player);
+            captureFinish = false;
+            assert(shakes == 1 && grabDamage == expected + 15);
+            player.lighting.frame = 202;
+            first.lighting.frame = 219;
+            held(&first);
+            assert(first.phase == 2);
+            first.lighting.frame = 220;
+            held(&first);
+            assert(first.phase == 3);
+            first.lighting.frame = 263;
+            held(&first);
+            assert(landings == 1);
+            first.lighting.frame = 264;
+        }
+        first.flags |= AnimationEnded;
+        held(&first);
+        assert(first.animation == 41 && first.phase == (throwing ? 3 : 4));
+        player.flags |= AnimationEnded;
+        holder(&player);
+        assert(!player.partner && player.action == 3 && !first.cameraMode);
     }
 }

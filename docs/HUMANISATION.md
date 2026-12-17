@@ -9984,3 +9984,26 @@ the original event layout. They check both timing modes, split
 screen, interruption, protection, release and recovery with
 controlled input, animation and effect calls. AddressSanitizer
 and UBSan pass.
+
+## BS01 chain, rush and paired attacks
+
+The fourth and fifth swings repeat clips 116 and 117. Only
+the fourth swing slides, because the first phase skips the
+movement switch. Contact latches the higher threshold before
+the input window opens. BS01 accepts a roll equal to the
+threshold. After contact the five limits are 97, 97, 97, 95
+and 95. After a miss they are 70, 50, 50, 50 and 50.
+
+The capture list calls the same one-point damage routine 21
+times. Protection reduces each call to 0.7. The separate
+15-point finish at frame 201 bypasses the reduction. The
+throw's escape path checks for a holder phase above one and
+then for phase one, so neither stable phase allows escape.
+The throw list includes the voice cue at frame 45 after its
+frame 204 sound. The voice-only slot points into that tail.
+
+Host tests check the six swings for players and guards, the
+decision thresholds, rush timing, paired clips, damage calls,
+interruption, throw impact, landing and recovery. They call
+through the recovered 32-bit event pointers. AddressSanitizer
+and UBSan pass.
