@@ -1,6 +1,6 @@
 # Evidence and tools
 
-## User-supplied files
+## Research inputs
 
 | Input | SHA-256 |
 | --- | --- |
@@ -9,6 +9,10 @@
 | Xbox default_xbe_dump.txt | `1a1e933d3ef51de472e153602e3fdc91f1428bb4560a8d9f9e8d4fd9b1101f6f` |
 | Prototype default.xbe | `17dcbb79aea4767b8f25c5d0cb21750f18945d9846dd96f27777b9c7acaf6d93` |
 | PS2 SLUS_203.97 | `c2f8a5170598037573fd33d2d7a9974568d838ffa7cbe976ed21f3d8a8c1503d` |
+
+Only the retail Xbox game partition or its standalone executable is
+needed for the full comparison. The [source check](docs/VERIFICATION.md#public-source-check)
+uses none of these files.
 
 The prototype uses a different build and library revision. Its header and
 debug strings were checked for symbols. The US PS2 executable has empty
@@ -35,11 +39,24 @@ and reconstruction preserves XONLINE unchanged.
   at `01105dba` supplies the development shell wrapper, nixpkgs-tools
   lock input, workflow and ignore conventions. See its dev.sh, flake.lock,
   README.md, AGENTS.md and docs/HUMANISATION.md.
+* The [later Tenchu 2 workflow](https://github.com/Fuuzetsu/tenchu-2-decomp/tree/3d23f71c00824fb07993d442b0ec378b4cd3e490)
+  informed the public source check, Git history audit, tests and
+  contributor guide. The Xbox source check uses the relocated COFF
+  sections and the Xbox virtual addresses.
 * The first [Tenchu project](https://github.com/Fuuzetsu/tenchu-decomp/tree/78c1d9725eb5bd7da87b974ab87a3395f36619d8)
   was inspected at `78c1d972` for layout. The earlier projects are independent
   of the Xbox build.
 * Local nixpkgs `427458ad`, pkgs/by-name/wi/wibo/package.nix, was checked
   for available wibo versions. The pinned executable in flake.nix is newer.
+
+## Continuous integration
+
+The [workflow](.github/workflows/ci.yml) pins the commits for
+[checkout](https://github.com/actions/checkout/releases/tag/v7.0.1),
+[install-nix-action](https://github.com/cachix/install-nix-action/releases/tag/v32.1.1)
+and [upload-artifact](https://github.com/actions/upload-artifact/releases/tag/v7.0.2).
+The build environment comes from [flake.lock](flake.lock) and
+[flake.nix](flake.nix).
 
 ## Compiler
 

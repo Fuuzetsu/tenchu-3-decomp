@@ -23,6 +23,18 @@ names and classifications. A byte match establishes what the pinned
 compiler emits. It cannot distinguish every equivalent source expression
 or recover the intent of unused fields.
 
+## Reading by topic
+
+| Topic | Selected notes |
+| --- | --- |
+| The frame loop | [Application update](#application-frame-update), [controller polling](#controller-polling-and-repeat), [contact detection](#frame-contact-detection-and-scheduler) |
+| Actors | [Records and directory](#actor-records-and-directory), [positioning](#actor-status-and-positioning), [animation blending](#actor-animation-blending-and-shared-motion) |
+| Combat | [Enemy profiles](#enemy-combat-profiles), [joint stealth kills](#joint-stealth-kill-choreography) |
+| Stages | [Map loading](#stage-map-loading-and-selection), [terrain and camera clearance](#terrain-sampling-and-camera-clearance) |
+| Sound and cutscenes | [PCM sample banks](#pcm-sample-banks-and-playback-queue), [speech and camera tracks](#actor-playback-speech-and-camera-tracks), [alternate scenes](#alternate-scenes-and-retained-state) |
+| Interface | [2D drawing](#2d-drawing), [title and mission selection](#title-and-mission-selection-flow), [save files](#save-file-storage) |
+| Platform interaction | [Online lobby](#online-lobby-controller), [framework and font lifetimes](#framework-calls-and-font-lifetimes) |
+
 ## 2D drawing
 
 * The first 25 functions from 0x11000 through 0x134e4 comprise the queue,
