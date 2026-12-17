@@ -2499,3 +2499,9 @@ The survey has 4,657 reviewed functions, 73 generated matches and
 Four menu functions match across 3,251 instruction bytes. The
 survey has 4,661 reviewed functions, 73 generated matches and
 1,282 unclassified entries.
+
+## Friend and recent-player lists
+
+Four functions match across 6,071 instruction bytes. The survey
+has 4,665 reviewed functions, 73 generated matches and 1,278
+unclassified entries.

@@ -192,6 +192,9 @@ case "${1:-}" in
     "${host[@]}" tools/tests/friend_menu.cpp \
         src/stage/{friend_menu_art,friend_tasks,friend_confirm,feedback_menu,online_settings,lobby_display}.cpp -o .build/test-friend_menu
     .build/test-friend_menu
+    "${host[@]}" -Dwcstombs=testConvertTitle tools/tests/player_lists.cpp \
+        src/stage/{friends,friend_labels,friend_menu_art,player_lists,lobby_display}.cpp -o .build/test-player_lists
+    .build/test-player_lists
     "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
         src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \
         src/audio/{music,names,playback,position,sample,spatial,stream,track_cache}.cpp -o .build/test-audio

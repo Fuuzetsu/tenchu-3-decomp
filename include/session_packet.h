@@ -133,6 +133,7 @@ struct VoiceService {
     void headsetStatus(unsigned port, unsigned *state);
     void setMode(unsigned port, void *mode);
     void setMask(unsigned port, VoiceMask *mask);
+    int isAudible(SessionUser user, unsigned port);
     void receive(SessionUser user, unsigned char *data, int size);
 };
 

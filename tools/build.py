@@ -43,6 +43,7 @@ UNIT_FLAGS = {
     "stage/enchant_burst.cpp": ["/GS"],
     "stage/fuse.cpp": ["/GS"],
     "stage/friend_labels.cpp": ["/GS"],
+    "stage/player_lists.cpp": ["/GS"],
     "stage/friend_feedback.cpp": ["/GS"],
     "stage/feedback_menu.cpp": ["/GS"],
     "stage/invite_account.cpp": ["/GS"],

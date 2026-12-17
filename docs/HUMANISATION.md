@@ -8530,3 +8530,23 @@ menu still runs the sprite loop on its closing frame.
 Native tests cover all eight visibility combinations, wraparound,
 cancellation, active and disabled voice, routing and mask selection.
 They pass under AddressSanitizer and UBSan with service calls stubbed.
+
+## Friend and recent-player lists
+
+Each list shows up to three rows. The friend list uses enumeration
+order. Recent players appear newest first. Both retain the drawn
+sprites behind a child action menu. The recent list contains a
+constant-false branch for a single player. In an active session
+the arrows dim but scrolling remains enabled.
+
+When a friend is the current opponent, the friend list passes its
+row directly to the recent-player voice label and icon functions.
+A distinct user can occupy that row, and the game does not check
+the row against the ten-entry array. The tests demonstrate the
+mismatch with an index valid for both arrays. The recent list
+checks audibility against the current opponent for every voice
+icon. The voice service itself remains external.
+
+Native tests exercise paging, list order, heading and voice
+selection, icon placement, child task results and retained sprites.
+They pass under AddressSanitizer and UBSan.

@@ -4,11 +4,14 @@
 #include "lobby_display.h"
 
 enum FriendArt {
+    FriendsHeading = 1, PeerHeading = 3, RecentHeading = 9,
+    PlayerStatusTitle = 11, PlayerDetailsTitle = 18,
     FeedbackHeading = 6, ConfirmFeedbackHeading = 7,
     RemovePrompt = 14, FeedbackPrompt = 15, FeedbackQuestion = 16, BlockPrompt = 17,
     VoiceModeLabel = 26, VoiceMaskLabel = 27,
     FeedbackPositive = 42, FeedbackNegative = 43, FirstFeedback = 44,
-    FirstVoiceMode = 51, FirstPresenceChoice = 55, FirstMask = 57
+    FirstVoiceMode = 51, FirstPresenceChoice = 55, FirstMask = 57,
+    ListUp = 64, ListDown = 65, FirstPlayerIcon = 66
 };
 
 extern SpriteLayout friendMenuArt[81];
@@ -44,3 +47,23 @@ LobbyPanelTask *openPresenceMenu(int *result);
 LobbyPanelTask *openVoiceMenu(int *result);
 void updatePresenceMenu(void *data);
 void updateVoiceMenu(void *data);
+
+template<int Capacity>
+struct PlayerList : Task {
+    int *result;
+    int phase, cursor, firstRow, answer;
+    SpritePacket heading, sprites[Capacity];
+    int count;
+};
+typedef PlayerList<16> FriendList;
+typedef PlayerList<20> RecentList;
+
+FriendList *openFriendList(int *result);
+RecentList *openRecentList(int *result);
+void updateFriendList(void *data);
+void updateRecentList(void *data);
+
+struct FriendActions;
+struct RecentActions;
+FriendActions *openFriendActions(int *result, int index);
+RecentActions *openRecentActions(int *result, int index);
