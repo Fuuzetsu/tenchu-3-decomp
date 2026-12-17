@@ -130,10 +130,10 @@ case "${1:-}" in
         src/items/carried.cpp src/math/{angles,orientation,vector,copy,products,distance}.cpp -o .build/test-enemy_investigation
     .build/test-enemy_investigation
     "${host[@]}" tools/tests/guard_search.cpp \
-        src/stage/{guard_search,guard_patrol,guard_input,guard_stance,guard_watch,stance_frames,boss_search,guard_movement,guard_bow,backward,enemy_focus,em06_input,em06_motion,em06_stance,em12_input,em12_motion,em12_stance}.cpp \
+        src/stage/{guard_search,guard_patrol,guard_input,guard_stance,guard_watch,stance_frames,boss_search,guard_movement,guard_bow,backward,enemy_focus,em06_input,em06_motion,em06_stance,em12_input,em12_motion,em12_stance,em12_leap}.cpp \
         src/stage/{enemy_alert,enemy_pursuit,enemy_threat,enemy_attention,enemy_proximity,enemy_command}.cpp \
         src/stage/{actor_status,actor_action,civilian_input,get_up_target,actor_attack,actor_offset,directional_input,enemy_retreat}.cpp \
-        src/math/{angles,orientation,vector,copy,products,distance,matrix,rotation,projection,transform}.cpp -o .build/test-guard_search
+        src/math/{angles,orientation,vector,copy,products,distance,matrix,rotation,projection,transform,truncate}.cpp -o .build/test-guard_search
     .build/test-guard_search
     "${host[@]}" tools/tests/guard_defeat.cpp \
         src/stage/{guard_blast,guard_defeat,em04_rush,em09_actions,actor_attack,fire_action,actor_action,actor_drop,actor_status,enemy_focus}.cpp \
@@ -240,7 +240,7 @@ case "${1:-}" in
         src/collision/{body,body_list,contact_query,overlap}.cpp src/system/empty_task.cpp \
         src/stage/{actor_action,actor_attack,actor_contact,actor_hit,actor_status,aim_turn,attack_target,nearest_actor,clash,enemy_input}.cpp \
         src/stage/{actor_animation,actor_drop,actor_pairing,clash_action,drag_body}.cpp \
-        src/stage/{ayame_grab,grab_action,rikimaru_grab,tesshu_grab,thrown_actor,bs00_events,bs00_grab,bs01_events,bs01_grab,bs02_events,bs02_grab,bs02_capture,bs03_actions,bs03_events,bs03_grab,bs04_events,bs04_grab,bs05_events,bs05_capture,bs10_actions,bs11_grab,bs16_grab,bs17_grab,bs13_grab,bs18_grab,bs21_grab,bs22_grab,duel_grab,enemy_grab,em04_capture,em05_grab,em08_grab,em09_capture,enemy_focus}.cpp \
+        src/stage/{ayame_grab,grab_action,rikimaru_grab,tesshu_grab,thrown_actor,bs00_events,bs00_grab,bs01_events,bs01_grab,bs02_events,bs02_grab,bs02_capture,bs03_actions,bs03_events,bs03_grab,bs04_events,bs04_grab,bs05_events,bs05_capture,bs10_actions,bs11_grab,bs16_grab,bs17_grab,bs13_grab,bs18_grab,bs21_grab,bs22_grab,duel_grab,enemy_grab,em04_capture,em05_grab,em08_grab,em09_capture,em12_grab,enemy_focus}.cpp \
         src/stage/{enemy_attention,enemy_knockdown,get_up_events,get_up_target,player_knockdown}.cpp \
         src/stage/{arrow_fire_hit,flinch,frame_effects,hit_animation,hit_effects,hit_setup,model_sounds,prone_hit,ukemi}.cpp \
         src/stage/{barrier_hit,guard,guard_action,timed_damage,trapped,trap_hand,hand_grip,hand_trap}.cpp \
@@ -541,7 +541,7 @@ case "${1:-}" in
         src/stage/{stage_items,stage_loadout,item_locations,stage_pickup,equipment_pickup,enemy_funds}.cpp src/items/{loadout,inventory,defaults}.cpp \
         src/stage/{aim_turn,actor_offset,actor_animation,item_use,grapple_action,grapple_pull,grapple_ground,hook_action}.cpp \
         src/stage/{item_dispatch,item_callbacks,item_release,item_throw_action}.cpp \
-        src/stage/{actor_commands,command_patterns,eat_bait,equipment_action,bow}.cpp \
+        src/stage/{actor_commands,command_patterns,eat_bait,em12_bait,equipment_action,bow}.cpp \
         src/stage/{boss,civilian,enemy,equipment,player}_profiles.cpp \
         src/stage/{aimed_throw,aimed_shot,projectile_actions,ranged_actions}.cpp \
         src/stage/{revival_action,revival_player,revival_point,revival_search}.cpp src/collision/triangle.cpp \

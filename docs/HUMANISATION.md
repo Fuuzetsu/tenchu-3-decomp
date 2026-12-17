@@ -10521,3 +10521,23 @@ alter speed along the strafe heading. Releasing the direction
 stops the action before its last rotation. The guard tests cover
 both stances, movement changes, the two gestures, running attack
 interrupts and grab priority under AddressSanitizer and UBSan.
+
+## EM12 leap, bait and escape checks
+
+The type 68 leap is a second copy with a separate jump table.
+Both use squared elapsed time and scale time at 50 Hz. Landing
+reduces forward speed by 11 percent each update and ends with
+a quarter turn. Type 79 eats bait at frames 95 and 175, while
+the other types use 20 and 214 for pickup and consumption.
+
+Types 10, 67 and 69 deliver damage via event callbacks. Type
+68 checks the holder's frames directly and cuts at joint 4.
+Both copies check for escape every second end flag and leave
+the flag set on the intervening check. The first roll uses
+row one, with thresholds 30, 50, 70 and 90 at zero, five, ten
+and twenty presses. Multiple buttons together count once. The
+original indexes the seven rows without a bounds check. The
+tests exercise the first two rolls and the column boundaries,
+both release paths, bait timing and the leap at both rates.
+The contact, item and guard suites pass under AddressSanitizer
+and UBSan.

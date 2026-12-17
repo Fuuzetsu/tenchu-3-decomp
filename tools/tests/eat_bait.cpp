@@ -1,3 +1,4 @@
+#include "em12_actions.h"
 #include "actor_movement.h"
 
 static int mouthKey;
@@ -9,6 +10,36 @@ void playModelChannel(ModelLighting *model, int channel, int key, int option)
 
 static void checkEatingBait()
 {
+    for (int character : {67, 68, 69, 70, 79}) {
+        prepareUse();
+        actor.action = 70;
+        actor.buttons = 0;
+        actor.type->character = character;
+        actor.baitOwner = &pinTarget;
+        WorldItem bait = {};
+        bait.category = ItemCodeBase + 12;
+        actor.interactionItem = &bait;
+        durationSeen = mouthKey = lastSound = 0;
+        em12EatBait(&actor);
+        assert(actor.phase == 1 && actor.animation == 52);
+        actor.lighting.frame = character == 79 ? 94 : 19;
+        em12EatBait(&actor);
+        assert(!bait.owner);
+        ++actor.lighting.frame;
+        em12EatBait(&actor);
+        assert(bait.owner == &actor && actor.phase == 2);
+        assert(lastSound == (character == 79 ? 0xc17 : 0));
+        actor.lighting.frame = character == 79 ? 174 : 213;
+        em12EatBait(&actor);
+        assert(!durationSeen && !actor.ateBait);
+        roll = character % 3;
+        ++actor.lighting.frame;
+        em12EatBait(&actor);
+        assert(actor.ateBait && durationSeen == (roll == 1 ? 4 : 15) && !actor.interactionItem);
+        actor.buttons = ButtonB;
+        em12EatBait(&actor);
+        assert(!actor.action && !actor.stateFlags && !(actor.flags & AnchorsSet));
+    }
     for (int character : {47, 48, 49, 51, 65, 110, 111}) {
         for (int chance : {0, 1, 2}) {
             prepareUse();

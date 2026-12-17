@@ -12,7 +12,7 @@ void createCutEffect(Actor *actor, ModelLighting *model, unsigned short joint, V
 {
     assert(model == &actor->lighting);
     if (holdCutActive) {
-        assert(actor == &first && joint == 10 && !flags);
+        assert(actor == &first && joint == holdJoint && !flags);
         assert(direction->z == player.position.z - first.position.z);
         ++captureCuts;
     } else if (bs02CaptureActive) {

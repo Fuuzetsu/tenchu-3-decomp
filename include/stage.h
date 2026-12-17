@@ -149,13 +149,13 @@ struct ActorImpact {
     short category, reactionDelay;
     float angle;
     unsigned char unknown6ec[8], reaction, unknown6f5;
-    short impactFrame;
+    union { short impactFrame, holdCycles; };
     unsigned char unknown6f8[4];
     int knockedDown;
     union { float drift, grabHeading; };
     union { int delay, landingPhase; };
     ActorAction landing;
-    unsigned count;
+    union { unsigned count, escapePresses; };
     float launchOffset;
     int launchAnimation;
     int fallAnimation, downAnimation, getUpAnimation;

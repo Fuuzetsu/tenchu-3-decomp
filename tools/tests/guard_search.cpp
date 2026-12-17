@@ -12,13 +12,14 @@
 #include "test_view.h"
 #include <initializer_list>
 
-unsigned gameFlags, missionFlags;
+unsigned gameFlags, missionFlags, inputCodes;
+short currentStage;
 StageActors stageActors;
 MissionStats missionStats[2];
 static Actor guard, target;
 static ActorType type;
 static ActorAnimation clips[224];
-static ActorAction actions[105], behaviors[4];
+static ActorAction actions[105], behaviors[7];
 static unsigned short voices[20];
 static ActorFrameEvent *eventLists[18], eventSlots[18], *played;
 static ActionBlend blends[70];
@@ -688,6 +689,39 @@ static void em12Movement()
     assert(tryEm12AlertInput(&guard) && guard.action == 60);
 }
 
+static void em12Leaps()
+{
+    for (ActorAction leap : {em12Leap, em12Type68Leap}) {
+        for (int pal : {0, 1}) {
+            reset(pal ? Timing50Hz : 0);
+            guard.playerIndex = 2;
+            behaviors[6] = idleActor;
+            leap(&guard);
+            assert(clip == 116 && guard.behaviorId == 6);
+            guard.flags |= AnimationEnded;
+            leap(&guard);
+            assert(clip == 117 && guard.damage == 10 && voice == 15 && sound == 65);
+            assert(guard.movement.z == -6 && (guard.flags & AttackActive));
+            for (int frame = 0; frame <= (pal ? 16 : 19); ++frame) {
+                leap(&guard);
+                bool falling = frame == (pal ? 16 : 19);
+                assert((guard.movement.y > 0) == falling && guard.phaseFrame == falling);
+                assert(!!(guard.flags & 0x40000) == falling);
+            }
+            guard.flags |= ActorLanded;
+            guard.landingPosition = {100, 50, 30, 1};
+            leap(&guard);
+            assert(clip == 118 && !(guard.flags & AttackActive) && guard.phase == 3);
+            assert(guard.lighting.position.y == 50);
+            guard.movement = {};
+            guard.flags |= AnimationEnded;
+            leap(&guard);
+            assert(guard.action == 3 && guard.movement.z == -12 * 0.89f);
+            assert(!guard.movement.y && guard.lighting.rotation.y == 1.5707964f);
+        }
+    }
+}
+
 int main()
 {
     initView();
@@ -695,6 +729,7 @@ int main()
     archery();
     em06Movement();
     em12Movement();
+    em12Leaps();
     stances();
     inputs();
     assess(0);

@@ -1,3 +1,4 @@
+#include "em12_actions.h"
 #include "em09_actions.h"
 #include "em08_actions.h"
 #include "bs05_actions.h"
@@ -22,6 +23,7 @@ static int hitVoice, vibrationMask;
 static Actor *drainSource;
 static bool bs02CaptureActive, holdCutActive;
 static int captureCuts;
+static int holdJoint = 10;
 static bool surviveGrab, bs11Pair, duelPair, captureFinish;
 void vibrate(int slot, short low, short high, int frames)
 {
@@ -1234,5 +1236,85 @@ static void em09Captures()
             }
         }
         surviveGrab = holdCutActive = false;
+    }
+}
+
+static void em12Grabs()
+{
+    ActorFrameEvent tracks[5] = {};
+    ActorFrameEvent *lists[13] = {};
+    for (int i = 8; i <= 12; ++i)
+        lists[i] = &tracks[i - 8];
+    for (bool direct : {false, true}) {
+        ActorAction grab = direct ? em12Type68Grab : em12Grab;
+        ActorAction held = direct ? em12Type68Held : em12Held;
+        for (int presses : {0, 4, 5, 9, 10, 19, 20}) {
+            grabPair(grab, held);
+            player.type->eventLists = lists;
+            held(&first);
+            assert(first.partner == &player && first.animation == 192);
+            captureCuts = sounds = 0;
+            holdCutActive = true;
+            holdJoint = direct ? 4 : 10;
+            player.lighting.frame = 29;
+            grab(&player);
+            if (!direct) {
+                assert(lastTrack == lists[8]);
+                em12GrabHit(&player);
+            } else {
+                assert(!grabDamage);
+                player.lighting.frame = 30;
+                grab(&player);
+            }
+            assert(grabDamage == 5);
+            player.flags |= AnimationEnded;
+            first.flags |= AnimationEnded;
+            grab(&player);
+            held(&first);
+            assert(first.animation == 193 && player.animation == 190);
+            player.lighting.frame = 58;
+            grab(&player);
+            assert(grabDamage == 5);
+            if (!direct) {
+                assert(lastTrack == lists[9]);
+                em12GrabHit(&player);
+            } else {
+                player.lighting.frame = 59;
+                grab(&player);
+            }
+            assert(grabDamage == 10 && captureCuts == (direct ? 2 : 0));
+            holdCutActive = false;
+            holdJoint = 10;
+            first.pressedButtons = ButtonA | ButtonX;
+            for (int i = 0; i < presses; ++i)
+                held(&first);
+            first.pressedButtons = 0;
+            assert(first.impact.escapePresses == unsigned(presses));
+            int threshold = presses < 5 ? 30 : presses < 10 ? 50 : presses < 20 ? 70 : 90;
+            scriptDraws({{100, threshold}, {100, threshold - 1}});
+            for (int attempt = 0; attempt < 2; ++attempt) {
+                first.flags |= AnimationEnded;
+                held(&first);
+                assert(first.phase == 3 && (first.flags & AnimationEnded));
+                held(&first);
+                assert(first.phase == 3 + attempt && !(first.flags & AnimationEnded));
+            }
+            assert(first.animation == 194 && first.impact.holdCycles == 4);
+            assert(sounds == (direct ? 0 : 5));
+            grab(&player);
+            assert(player.phase == 5 && player.animation == 191);
+            held(&first);
+            assert(!first.partner && !player.partner);
+            first.flags |= AnimationEnded;
+            player.flags |= AnimationEnded;
+            held(&first);
+            grab(&player);
+            assert(first.action == 3 && player.action == 3);
+        }
+        grabPair(grab, held);
+        held(&first);
+        player.action = 3;
+        held(&first);
+        assert(first.phase == 4 && first.animation == 194);
     }
 }

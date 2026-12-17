@@ -3062,3 +3062,9 @@ functions, 79 generated matches and 145 unclassified entries.
 Matched ten functions, 3,542 instruction bytes and 56 table
 bytes. The survey counts 5,808 reviewed game functions,
 79 generated matches and 135 unclassified entries.
+
+## EM12 leap, bait and escape checks
+
+Matched ten functions, 6,082 instruction bytes, 148 table bytes
+and 132 data bytes. The survey counts 5,818 reviewed game
+functions, 79 generated matches and 125 unclassified entries.

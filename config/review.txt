@@ -794,8 +794,11 @@
 001c5390 001c5390 reviewed Civilian routes, reactions and movement
 001c5420 001c5450 reviewed EM12 input and movement
 001c54c0 001c54c0 reviewed Remaining regular enemy combat responses
+001c59c0 001c5ae0 reviewed EM12 leap, bait and escape checks
 001c5e30 001c67d0 reviewed EM12 input and movement
+001c6a50 001c73c0 reviewed EM12 leap, bait and escape checks
 001c7430 001c7430 reviewed Remaining regular enemy combat responses
+001c79e0 001c8360 reviewed EM12 leap, bait and escape checks
 001c8410 001c8410 reviewed Remaining regular enemy combat responses
 001c9de0 001c9de0 reviewed Enemy combo decisions and block rates
 001ca050 001ca620 reviewed Remaining regular enemy combat responses

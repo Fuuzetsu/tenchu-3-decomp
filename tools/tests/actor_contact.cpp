@@ -409,6 +409,7 @@ int main()
     em05Grabs();
     em08Grabs();
     em09Captures();
+    em12Grabs();
     knockdown();
     hitActions();
     hitLaunch();
