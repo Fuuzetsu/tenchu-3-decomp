@@ -28,6 +28,8 @@ struct FileQueue {
     FileRequest requests[32];
     FileRequest *head, *tail;
 
+    FileQueue();
+    ~FileQueue();
     void init(BlockPool *memory);
     void shutdown();
     int enqueue(FileOperation operation, const char *path, void **buffer, unsigned size, unsigned offset);

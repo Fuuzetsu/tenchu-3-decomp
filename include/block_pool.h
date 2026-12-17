@@ -15,6 +15,26 @@ struct Allocation {
 
 class BlockPool {
 public:
+    BlockPool()
+    {
+        external = 0;
+        base = 0;
+        bitmap = 0;
+        entries = 0;
+    }
+
+    ~BlockPool()
+    {
+        if (!external) {
+            if (entries)
+                delete[] entries;
+            if (bitmap)
+                delete[] bitmap;
+            if (base)
+                delete[] base;
+        }
+    }
+
     int init(unsigned char *memory, unsigned bytes, unsigned char *bits, unsigned unit,
              Allocation *records, unsigned slots);
     void reset();

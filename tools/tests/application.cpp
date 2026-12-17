@@ -1,5 +1,5 @@
 #include "application.h"
-#include "file_queue.h"
+#include "fixture_queue.h"
 #include "input.h"
 #include "model_frame.h"
 #include "movie.h"

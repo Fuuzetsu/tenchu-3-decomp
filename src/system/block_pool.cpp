@@ -4,7 +4,7 @@
 extern "C" void *memset(void *dest, int value, unsigned size);
 extern "C" void *memcpy(void *dest, const void *src, unsigned size);
 
-DATA_SECTION BlockPool resourcePool;
+BlockPool resourcePool;
 
 void BlockPool::allocate(PoolAddress *handle, unsigned size)
 {

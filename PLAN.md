@@ -3119,3 +3119,10 @@ Matched 5,623 instruction bytes, 44 bytes of jump tables and
 ten string bytes. The survey counts 5,862 reviewed game
 functions, 79 generated matches and 81 unclassified entries.
 The disc test now runs both interpreters for every cut.
+
+## Resource pool and file queue lifetimes
+
+Matched four functions, 217 instruction bytes, four generated
+routines and two initializer slots. The survey counts 5,866
+reviewed game functions, 83 generated matches, 26 pending
+startup entries and 77 unclassified entries.

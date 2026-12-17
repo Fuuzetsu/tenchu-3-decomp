@@ -1,5 +1,5 @@
 // Load one complete stage from g.con with delayed I/O and texture lookups.
-#include "file_queue.h"
+#include "fixture_queue.h"
 #include "model_frame.h"
 #include "model_mesh.h"
 #include "resource.h"

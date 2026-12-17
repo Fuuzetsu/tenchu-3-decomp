@@ -10696,3 +10696,18 @@ model, sound and stage effects. Focused tests cover the exit
 variants, all seven equipment switch slots, lighting, speech,
 prop allocation failure and the second stop opcode. Normal,
 AddressSanitizer and UBSan runs pass.
+
+## Resource pool and file queue lifetimes
+
+The startup entries call the pool and queue constructors and
+register their destructors. The pool frees its three arrays
+only when it owns them. The file queue always calls shutdown,
+signaling the worker and waiting for exit before closing the
+thread and event handles.
+
+The file queue test steps the actual worker with simulated file
+and synchronization calls. It checks a one-sector short read,
+a successful retry from the original offset, release of pending
+memory on shutdown and reuse of the external arena. Normal,
+AddressSanitizer and UBSan runs pass. The test does not exercise
+races between live Xbox threads.

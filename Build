@@ -86,6 +86,8 @@ case "${1:-}" in
     .build/test-event_commands
     bash tools/tests/event_track.sh
     .build/test-event_track
+    "${host[@]}" tools/tests/file_queue.cpp src/system/{file_queue,block_pool}.cpp -o .build/test-file_queue
+    .build/test-file_queue
     bash tools/tests/areas.sh
     .build/test-areas
     bash tools/tests/maps.sh

@@ -1,7 +1,7 @@
 // Host checks for the two directory readers and the entry transfer paths.
 // Mock the pool and the asynchronous queue. Nothing is written to disk.
 #include "media_archive.h"
-#include "file_queue.h"
+#include "fixture_queue.h"
 #include <cassert>
 #include <cctype>
 #include <cstdio>

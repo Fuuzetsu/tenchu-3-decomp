@@ -1,8 +1,18 @@
 #include "file_queue.h"
 #include "file_api.h"
-#include "linkage.h"
 
-DATA_SECTION FileQueue fileQueue = {};
+FileQueue fileQueue;
+
+FileQueue::FileQueue()
+{
+    thread = 0;
+    failed = 0;
+}
+
+FileQueue::~FileQueue()
+{
+    shutdown();
+}
 
 extern "C" char *strcpy(char *dest, const char *src);
 

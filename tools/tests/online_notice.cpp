@@ -1,7 +1,7 @@
 #include "application.h"
 #include "debug_text.h"
 #include "draw_queue.h"
-#include "file_queue.h"
+#include "fixture_queue.h"
 #include "friends.h"
 #include "input.h"
 #include "lobby_display.h"
