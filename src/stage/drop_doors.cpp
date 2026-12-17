@@ -49,8 +49,8 @@ void updateDropDoor(void *task)
         break;
     case 1:
         door->model.position.y -= 2.0f + door->speed;
-        if (door->model.position.y <= door->travel->open.y) {
-            door->model.position.y = door->travel->open.y;
+        if (door->model.position.y <= door->travel->end.y) {
+            door->model.position.y = door->travel->end.y;
             ++door->phase;
         } else
             door->speed += 1.5f;
@@ -59,7 +59,7 @@ void updateDropDoor(void *task)
         if (currentArea == door->area)
             break;
         door->geometry->flags &= ~GroupDisabled;
-        door->model.position.y = door->travel->closed.y;
+        door->model.position.y = door->travel->start.y;
         door->phase = 0;
     }
     advanceModelAnimation(&door->model);
@@ -95,7 +95,7 @@ int handleProp2(CollisionGroup *geometry, unsigned char variant)
         current->phase = 0;
         current->index = variant + 1;
         initLegacyItem(&current->model, (int *)(stageObjectData + current->travel->offset), 0, dropDoorFiles[variant], 1);
-        copyVector(&current->model.position, &current->travel->closed);
+        copyVector(&current->model.position, &current->travel->start);
         break;
     default:
         geometry->flags |= GroupDisabled;

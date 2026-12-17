@@ -1,3 +1,5 @@
+#include "camera_control.h"
+#include "pause.h"
 #include "actor_events.h"
 #include "area_lights.h"
 #include "audio.h"
@@ -376,7 +378,7 @@ void playActorSound(unsigned short id, CollisionBody *body)
 }
 void playPositionSound(unsigned short id, const Vec4 *p)
 {
-    assert(id == 0xbfb && p == &mesh[0]->position);
+    assert((id == 0xbfb || id == 0xc73) && p == &mesh[0]->position);
     ++sounds;
 }
 int actorFacing(Actor *) { return facing; }
@@ -513,6 +515,98 @@ static void walls()
     }
 }
 
+static int shakes, checkpoints;
+void requestCheckpoint() { ++checkpoints; }
+void shakeCamera(int player, int index, int type, const Vec4 *p)
+{
+    assert(player == -1 && index == 1 && !type && p == &mesh[0]->position);
+    ++shakes;
+}
+
+static void sealGates()
+{
+    for (int layout : {0, 1, 2}) {
+        begin();
+        currentArea = 0;
+        stageLayout = layout;
+        CollisionGroup wall = {};
+        assert(!handleProp5(&wall, 9));
+        assert(handleProp5(&wall, layout == 1 ? 1 : 0));
+        runTasks(0);
+        assert((wall.flags == GroupDisabled) == (layout != 2));
+        float y = mesh[0]->position.y;
+        stageEventIndex = 2;
+        runTasks(0);
+        assert(!wall.flags && (layout == 2 ? mesh[0]->position.y == y : mesh[0]->position.y > y));
+        closeStage();
+    }
+
+    begin();
+    CollisionGroup gate = {};
+    stageEventFlags = 1;
+    gate.type = 3;
+    player.bag.size = 0;
+    sounds = shakes = checkpoints = 0;
+    assert(handleProp5(&gate, 1) && files[0] == 347);
+    runTasks(0);
+    assert(!gate.flags && !sounds);
+    player.bag.size = 1;
+    player.bag.slots[0].item = 52;
+    player.bag.slots[0].count = 1;
+    runTasks(0);
+    float closed = mesh[0]->position.y;
+    assert(gate.flags == GroupDisabled && sounds == 1);
+    runTasks(1);
+    assert(mesh[0]->position.y == closed);
+    for (int i = 0; i < 30; ++i)
+        runTasks(0);
+    assert(shakes == 1 && checkpoints == 1);
+    float open = mesh[0]->position.y;
+    currentArea = 29;
+    runTasks(0);
+    assert(!gate.flags && mesh[0]->position.y == open + 2);
+    for (int i = 0; i < 30; ++i)
+        runTasks(0);
+    assert(shakes == 2 && checkpoints == 2 && sounds == 2 && mesh[0]->position.y == closed);
+    closeStage();
+
+    begin();
+    initBodyLists();
+    stageLayout = 1;
+    gate = {};
+    gate.type = 1;
+    currentArea = 1;
+    stageEventFlags = 0x1f00;
+    sounds = shakes = checkpoints = fade = 0;
+    assert(handleProp5(&gate, 4) && files[0] == 350);
+    CollisionGroup stones[3] = {};
+    for (int i = 0; i < 3; ++i) {
+        stones[i].type = i + 1;
+        stones[i].origin.z = 100.0f * i;
+        stones[i].max.y = 40;
+        assert(handleProp5(&stones[i], 8) && files[i + 1] == 356);
+        assert(mesh[i + 1]->position.z == 100.0f * i);
+        CollisionBody *body = secondaryBodies[0];
+        assert(body->height == -80);
+        body->source = &player;
+        body->contactType = 1;
+        runTasks(0);
+        assert(!secondaryBodyCount && stones[i].flags == GroupDisabled);
+        assert(!(stageEventFlags & (0x200 << i)) && fade == 15 && fadeMode == FromWhite);
+        if (i != 2)
+            assert(!gate.flags);
+    }
+    runTasks(0);
+    assert(stageEventFlags == 0x1100 && gate.flags == GroupDisabled && sounds == 4);
+    for (int i = 0; i < 30; ++i)
+        runTasks(0);
+    currentArea = 28;
+    for (int i = 0; i < 30; ++i)
+        runTasks(0);
+    assert(!gate.flags && sounds == 5 && checkpoints == 2 && shakes == 1);
+    closeStage();
+}
+
 int main()
 {
     lamps();
@@ -522,4 +616,5 @@ int main()
     bosses();
     doors();
     walls();
+    sealGates();
 }

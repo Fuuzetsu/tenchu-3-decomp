@@ -9552,3 +9552,24 @@ The task tests cover both frame rates, rejected transitions,
 travel limits, area changes, switch contacts, damage filters and
 cleanup. Rendering, fades, player queries, sound and the transition
 request use test callbacks. AddressSanitizer and UBSan pass.
+
+## Stage 5 seals and one-way gates
+
+The file table separates the four R doors and four A doors.
+Each travel record starts at the raised position and ends at
+the blocking position. The ninth variant creates a seal stone
+on layout 1. It never indexes the eight travel records.
+
+Stone hits consume bits starting at 0x100. Gate slot 1 needs
+three bits cleared. The first layout also checks item 10052
+for slot 3. Opening begins one update after the sound. Closing
+moves on the entry update, sets the latch on arrival and
+suppresses the shake on reverse entry. Both directions request
+a checkpoint. State 100 only draws.
+
+The task tests use the recovered event and inventory queries,
+secondary bodies and model positions. They check each of the
+three seals, item denial, event walls on all layouts, forward
+and reverse entry, latching and checkpoint calls. Camera, sound,
+fade, model and checkpoint operations use test callbacks.
+AddressSanitizer and UBSan pass.

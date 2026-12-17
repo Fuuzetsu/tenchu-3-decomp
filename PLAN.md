@@ -2775,3 +2775,9 @@ figures and the Kiku scene, adding 4,859 instruction bytes and
 Recovered nine functions, 3,753 instruction bytes, 28 switch
 bytes and 195 new data bytes. There are 5,298 reviewed game
 candidates, 79 generated matches and 645 unclassified entries.
+
+## Stage 5 seals and one-way gates
+
+Matched six functions, 3,996 instruction bytes, 122 table
+bytes and 425 data bytes. The count is 5,304 reviewed game
+candidates, 79 generated matches and 639 unclassified entries.

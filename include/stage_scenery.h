@@ -87,7 +87,7 @@ struct GatePosition {
 };
 
 struct DoorTravel {
-    Vec4 closed, open;
+    Vec4 start, end;
     float unknown20, unknown24;
     int offset;
     unsigned char area, padding[3];
@@ -95,7 +95,9 @@ struct DoorTravel {
 
 struct StageMechanism : CollisionBody {
     unsigned short phase, index, timer, slot;
-    unsigned char direction, unknownA9, area, facing;
+    union { unsigned char direction, latched; };
+    unsigned char unknownA9, area;
+    union { unsigned char facing, reverseArea; };
     float speed;
     DoorTravel *travel;
     ModelLighting model;

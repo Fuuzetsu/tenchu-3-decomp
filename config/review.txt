@@ -1014,7 +1014,9 @@
 00222f20 00223330 reviewed Multi-step startup and animated scenery
 00223350 00223350 reviewed Area geometry loading and transitions
 002233c0 00223490 reviewed Mission events, scene files and captions
+002234c0 002234c0 reviewed Stage 5 seals and one-way gates
 002235d0 002235d0 reviewed Mission events, scene files and captions
+00223670 00223da0 reviewed Stage 5 seals and one-way gates
 002245a0 00224700 reviewed Multi-step startup and animated scenery
 00224720 002247a0 reviewed Stage event characters and contact triggers
 00224860 00224a20 reviewed Mission effect startup, fixed flames and moon rendering
