@@ -63,3 +63,34 @@ class ArchivePageTest(TestCase):
         first = [self.words(0x4F22F8 + 12 * i, 2) for i in range(12)]
         last = [self.words(0x4F29E8 + 12 * i, 2) for i in range(6)]
         self.assertEqual(self.extent(first + last), 0x1C3ED0)
+
+    def test_card_directory(self):
+        for i, language in enumerate("JEFGSI"):
+            address = 0x4C0DA8 + 180 * i
+            path = self.image.read(address, 32).rstrip(b"\0").decode()
+            self.assertEqual(path, rf"\TDATA\MEMCARD\MEMCARD{language}.BIN;1")
+            size = self.words(address + 32, 1)[0]
+            pages = [self.words(address + 36 + 16 * j, 2) for j in range(9)]
+            self.assertEqual((self.extent(pages) + 2047) & ~2047, size)
+        for i in range(39):
+            layout = self.words(0x4C1618 + 32 * i, 8)
+            self.assertLess(layout[5], 9)
+
+    def test_debug_menu(self):
+        from struct import unpack
+
+        address = 0x4F7DE0
+        for i, count in enumerate((15, 8, 4, 9, 23, 6, 6)):
+            self.assertEqual(self.words(0x4F8AA0 + 8 * i, 2), (address, count))
+            size = 32 * (1 + count)
+            if i == 4:
+                for j in range(1 + count):
+                    p = address + 32 * j
+                    x, y, value, caption = unpack("<3h26s", self.image.read(p, 32))
+                    self.assertEqual(
+                        unpack("<3h26s", self.image.read(p + size, 32)),
+                        (x + 270, y, value, b"2P" + caption[2:] if not j else caption),
+                    )
+                address += size
+            address += size
+        self.assertEqual(address, 0x4F8AA0)

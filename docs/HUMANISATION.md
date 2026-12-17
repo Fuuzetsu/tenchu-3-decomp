@@ -10889,3 +10889,17 @@ The camera and selection poses, frame and scene lists, pause input
 and artwork, and mission unlock table and code now have distinct
 global names. The compiler embeds types in the original symbol format,
 so a separate test checks the source identifiers.
+
+## Developer menus and memory card art
+
+The seven debug pages contain 102 rows in all, including eight
+headings. The directory counts omit each heading. The character page points at
+player one's column. Player two repeats all 23 choices 270 pixels
+to the right. Spaces before the NULs are part of the captions.
+
+The six MEMCARD directories are stored inline, each with nine entries.
+The first page in the directory need not be first in the archive.
+All 39 sprite layouts use page numbers in range. The three references
+to TENCHU3.ICO and the adjacent light settings appear to be icon data.
+These records come from the Xbox executable. Neither directory has a
+known retail caller.

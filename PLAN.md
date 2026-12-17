@@ -3193,3 +3193,9 @@ warning DDS now has a separate build rule and asset count.
 Matched 4,760 bytes of scene area groups, geometry pointers and
 bindings plus 40 BSS bytes. Tests cover directory membership, shared
 geometry, trailing area IDs, stage 3 shifts and global name uniqueness.
+
+## Developer menus and memory card art
+
+Matched 5,860 bytes including 102 debug rows, seven page pointers
+and counts, six card directories, the icon settings and 39 sprites.
+Tests follow both character columns and each archive's extent.
