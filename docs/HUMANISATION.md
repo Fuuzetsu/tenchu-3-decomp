@@ -7870,3 +7870,23 @@ chain to action 58 in the grounded frame 23 to 26 window.
 Native tests check both timing modes, release and threshold
 updates, automatic release, the learned skill check, movement
 caps, the return to idle and the airborne transition.
+
+## Combo recovery and the Upper Straight Combo
+
+The shared step starts behavior 6 and plays the chosen animation.
+Players can enter the fall action if the swing ends in midair.
+Otherwise they preserve the vertical position when unanchoring.
+Other actors wait for the end of the animation and release all
+axes. A reversed finish corrects the root position with the offset
+from animation zero before returning to idle.
+
+Tesshu uses action 58 for the learned Upper Straight Combo. Its
+two attack windows begin on frames 18 and 33. Action 59 takes its
+events from slot seven in the character profile. Its slide runs
+through frame 40 and it can chain to 58 on frames 34 through 47.
+The first update installs a different handler for attachments
+17 and 21. Swapping models during the swing leaves it in place.
+
+The native fixture checks the handler choice, the reversed exit,
+the slide and input boundaries, vertical release, a fall and the
+extra cleanup when the idle animation is zero.

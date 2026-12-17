@@ -2311,3 +2311,9 @@ unclassified entries.
 One function matches across 1,650 instruction bytes and 32 jump
 table bytes with 492 event bytes. The survey has 4,385 reviewed
 functions, 57 generated matches and 1,574 unclassified entries.
+
+## Combo recovery and the Upper Straight Combo
+
+Nine functions match across 2,154 instruction bytes and 436
+event bytes. The survey has 4,394 reviewed functions, 57
+generated matches and 1,565 unclassified entries.

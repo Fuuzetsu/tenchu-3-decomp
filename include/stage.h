@@ -38,7 +38,7 @@ struct ActorType {
     ActorAction *actions;
     ActorAction *behaviors;
     ActorAnimation *animations;
-    int unknown20;
+    ActorFrameEvent **eventLists;
     float radius, height;
     unsigned char unknown2c[4];
     float ledgeInset;
@@ -61,9 +61,11 @@ struct ActorInputHistory {
 struct AttackSequence {
     CollisionBody *target;
     float turn;
-    unsigned char unknown6d8[0x18];
+    int animation;
+    unsigned char unknown6dc[0x14];
     int blend;
-    unsigned char unknown6f4[0x10];
+    unsigned char unknown6f4[8];
+    int startBlend, unknown700;
     short timer, step;
     unsigned char unknown708[0x14];
     float impactTime;

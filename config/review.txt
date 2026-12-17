@@ -262,6 +262,7 @@
 000a7050 000a70b0 reviewed Dragging and blade clash actions
 000a7140 000a7460 reviewed Falling, landing and Wall Kick
 000a7970 000a7af0 reviewed Hanging, lateral movement and climbing
+000ab230 000ab690 reviewed Combo recovery and the Upper Straight Combo
 000acde0 000acde0 reviewed Model lighting queries
 000ace40 000ace40 reviewed Enemy updates and frame playback
 000ace70 000ad2a0 reviewed Dragging and blade clash actions
@@ -967,6 +968,8 @@
 00257430 00257580 reviewed Knockdown and recovery
 00257690 00257b10 reviewed Falling, landing and Wall Kick
 002581c0 002581c0 reviewed Knockdown and recovery
+00259980 00259980 reviewed Combo recovery and the Upper Straight Combo
+00259df0 00259df0 reviewed Combo recovery and the Upper Straight Combo
 0025a440 0025a440 reviewed Guard impact, breaks and parries
 0025b830 0025b830 reviewed Falling, landing and Wall Kick
 0025c110 0025c740 reviewed Character grab actions
@@ -974,6 +977,7 @@
 0025f5e0 0025f940 reviewed Character grab actions
 002612e0 002612e0 reviewed Player charge motes and capture fans
 00261310 00261310 reviewed Tesshu's charged strike and release timing
+002619b0 00261c80 reviewed Combo recovery and the Upper Straight Combo
 00262450 00262640 reviewed Character grab actions
 00262980 00262b50 reviewed Kumihimo, actor drops and damage credit
 00263aa0 00263aa0 reviewed Terrain sampling and camera clearance
