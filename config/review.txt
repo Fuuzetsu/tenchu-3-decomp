@@ -942,6 +942,7 @@
 0021b260 0021b380 reviewed Multi-step startup and animated scenery
 0021b3c0 0021b3c0 reviewed Area geometry loading and transitions
 0021b3f0 0021b3f0 reviewed Stage 0 mesh and height swaps
+0021b430 0021b6c0 reviewed Stage event characters and contact triggers
 0021b7c0 0021b7c0 reviewed Lighting geometry
 0021b920 0021b920 reviewed Early mission rooms and pursuing enemies
 0021bc70 0021bc70 reviewed Mission loaders, fall zones and event gates
@@ -969,6 +970,7 @@
 0021deb0 0021deb0 reviewed Early mission rooms and pursuing enemies
 0021df30 0021e140 reviewed Lamps, gears and stage fixtures
 0021e640 0021e640 reviewed Lighting geometry
+0021e690 0021e9c0 reviewed Stage event characters and contact triggers
 0021eb00 0021eb00 reviewed Sliding doors and keys
 0021eb70 0021eb70 reviewed Stage areas and item actions
 0021ebc0 0021ebc0 reviewed Stage 3 areas, view regions and binding changes
@@ -990,6 +992,7 @@
 00220720 00220720 reviewed Stage 3 areas, view regions and binding changes
 00220910 00220910 reviewed Lighting geometry
 00220bc0 00220c70 reviewed Mission effect startup, fixed flames and moon rendering
+00220d10 00220e50 reviewed Stage event characters and contact triggers
 00220f40 00220f40 reviewed Mission alignment boxes and garden areas
 00221190 00221220 reviewed Mission loaders, fall zones and event gates
 002213b0 002213b0 reviewed Mission alignment boxes and garden areas
@@ -1003,6 +1006,7 @@
 00222580 00222580 reviewed Stage areas and item actions
 002225f0 002225f0 reviewed Lighting geometry
 00222640 00222670 reviewed Stage four pause objectives
+002226a0 00222990 reviewed Stage event characters and contact triggers
 002229c0 002229c0 reviewed Mission alignment boxes and garden areas
 00222e40 00222e40 reviewed Mission loaders, fall zones and event gates
 00222f20 00223330 reviewed Multi-step startup and animated scenery
@@ -1010,6 +1014,7 @@
 002233c0 00223490 reviewed Mission events, scene files and captions
 002235d0 002235d0 reviewed Mission events, scene files and captions
 002245a0 00224700 reviewed Multi-step startup and animated scenery
+00224720 002247a0 reviewed Stage event characters and contact triggers
 00224860 00224a20 reviewed Mission effect startup, fixed flames and moon rendering
 00224b70 00224b70 reviewed Lighting geometry
 00224f70 00224f70 reviewed Stage 6 and 7 floors, area transitions and triggers
@@ -1034,6 +1039,7 @@
 00226a90 00226a90 reviewed Mission loaders, fall zones and event gates
 00226bc0 00226c10 reviewed Mission events, scene files and captions
 00226cd0 00226e90 reviewed Stage 6 and 7 floors, area transitions and triggers
+00229ba0 00229ee0 reviewed Stage event characters and contact triggers
 0022a080 0022a2d0 reviewed Lamps, gears and stage fixtures
 0022ab00 0022ab00 reviewed Area geometry loading and transitions
 0022ab50 0022ad30 reviewed Lamps, gears and stage fixtures

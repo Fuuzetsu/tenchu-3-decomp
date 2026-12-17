@@ -2762,3 +2762,10 @@ Recovered 28 functions, 5,913 instruction bytes and 1,592 new
 data bytes including placements, file IDs, constants and task
 names. The survey counts 5,272 reviewed functions, 79 generated
 matches and 671 unclassified entries.
+
+## Stage event characters and contact triggers
+
+Matched 17 functions covering BS05, BS10, the stage 3 to 5
+figures and the Kiku scene, adding 4,859 instruction bytes and
+336 data bytes. The survey counts 5,289 reviewed functions,
+79 generated matches and 654 unclassified entries.

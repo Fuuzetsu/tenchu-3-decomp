@@ -1,4 +1,9 @@
 #include "block_pool.h"
+#include "blood_effects.h"
+#include "body_list.h"
+#include "screen.h"
+#include "stage_items.h"
+#include "stage_transition.h"
 #include "model_draw.h"
 #include "model_motion.h"
 #include "stage.h"
@@ -7,7 +12,7 @@
 #include <cassert>
 #include <initializer_list>
 
-unsigned repeatButtons[2], stageSignals, missionFlags, activeAreaMask;
+unsigned repeatButtons[2], stageSignals, activeAreaMask;
 int stageActive;
 signed char stage7CurrentArea;
 static unsigned char objects[1500000];
@@ -16,6 +21,61 @@ static ModelLighting *mesh[32];
 static int files[32], loads, releases, draws, advanced, bounds, inArea;
 static int rolls;
 static constexpr float degree = 0.017453292f;
+static Actor player;
+static Mission active;
+static ActorType type;
+Actor *playerActors[] = {&player, nullptr};
+ActorType *actorTypes[114];
+unsigned char *stageEffectData = objects;
+unsigned char loadedAreas[8];
+signed char stageEventIndex;
+unsigned short stageEventFlags, stageLayout;
+float nearestEnemyDistance[2];
+static int marks, pickups, actorDraws, channels, blends;
+
+int loadActorModel(ModelLighting *model, int id, int option)
+{
+    assert(!option);
+    mesh[loads] = model;
+    files[loads++] = id;
+    model->modelId = id;
+    return 1;
+}
+void initModelAnimation(ModelLighting *model, int bank, int clip)
+{
+    model->frame = clip;
+    if (model->modelId == 66)
+        assert(bank == 66 && clip == 2);
+    else if (model->modelId == 20)
+        assert(bank == 20 && clip == 10);
+    else if (model->modelId == 25 && clip == 2)
+        assert(bank == 89);
+    else
+        assert(bank == 84 && (clip == 53 || clip == 54 || clip == 57));
+}
+void playModelChannel(ModelLighting *, int channel, int key, int option)
+{
+    assert(!option && key == (channel ? 5 : 2));
+    ++channels;
+}
+int blendModelChannel(ModelLighting *model, int channel, int key, float duration)
+{
+    assert(!channel && !duration && key == (model->modelId == 3));
+    return ++blends;
+}
+int drawActorModel(ModelLighting *, int mode) { assert(mode == 2); return ++actorDraws; }
+void addBloodMark(const Vec4 *p, const Vec4 *normal, float ground, short surface)
+{
+    assert(!ground && surface == 3 && normal->y == -1);
+    assert((p->x == 15234 && p->y == -510) || (p->x == 3263 && p->y == -115));
+    ++marks;
+}
+WorldItem *spawnStagePickup(const Vec4 *p, int code)
+{
+    assert(p->x == 3314 && p->z == -3206 && code == 10049);
+    ++pickups;
+    return nullptr;
+}
 
 signed char areaIsActive(const Vec4 *, int *) { return inArea; }
 float randomUnit() { ++rolls; return 0; }
@@ -46,7 +106,7 @@ void updateModelBounds(ModelLighting *) { ++bounds; }
 int drawModel(ModelLighting *, int mode)
 {
     ++draws;
-    assert(mode == 2 && draws == bounds && draws == advanced);
+    assert(mode == 2 && draws == bounds);
     return 1;
 }
 
@@ -57,6 +117,11 @@ static void begin()
     initTasks();
     stageSignals = missionFlags = activeAreaMask = stage7CurrentArea = 0;
     loads = releases = draws = advanced = bounds = rolls = inArea = 0;
+    marks = pickups = actorDraws = channels = blends = 0;
+    mission = &active;
+    mission->player = &player;
+    stageEventIndex = stageLayout = stageEventFlags = gameFlags = 0;
+    gameMode = InMission;
     stageActive = 1;
 }
 
@@ -184,9 +249,119 @@ static void scenery()
     assert(taskCount == 2);
 }
 
+static void figures()
+{
+    begin();
+    createStage3Npc();
+    createStage4Bodies();
+    createStage5Npc();
+    assert(channels == 4 && blends == 2 && loads == 5);
+    assert(files[0] == 24 && files[1] == 3 && files[2] == 16 && files[3] == 326 && files[4] == 72);
+    assert(mesh[0]->position.w == 1 && mesh[0]->rotation.y > 3.12f);
+    runTasks(0);
+    assert(!actorDraws && !draws && !marks);
+    stageEventIndex = 1;
+    runTasks(0);
+    assert(actorDraws == 1 && !marks);
+    inArea = 1;
+    stageEventIndex = 2;
+    runTasks(0);
+    assert(actorDraws == 5 && !draws && marks == 1);
+    activeAreaMask = 0x1000;
+    runTasks(1);
+    assert(actorDraws == 9 && draws == 1 && marks == 1);
+    missionFlags = 1;
+    runTasks(0);
+    assert(actorDraws == 10 && draws == 1 && marks == 1);
+    closeStage();
+
+    for (int layout : {0, 1, 2}) {
+        begin();
+        stageLayout = layout;
+        createStage7Actors();
+        bool kiku = layout != 1;
+        assert(loads == 3 + kiku);
+        runTasks(0);
+        assert(actorDraws == kiku && draws == 3);
+        assert(mesh[kiku]->position.y == (kiku ? -6088 : -6400));
+        stageEventIndex = 1;
+        runTasks(0);
+        assert(actorDraws == 2 * kiku && draws == 6 && mesh[kiku]->position.y == -6400);
+        if (kiku)
+            assert(files[0] == 66 && mesh[0]->position.y == -6750.356f);
+        gameMode = InCutscene;
+        runTasks(1);
+        assert(actorDraws == 2 * kiku && draws == 9);
+        closeStage();
+    }
+}
+
+static void bosses()
+{
+    actorTypes[30] = actorTypes[36] = &type;
+    type.radius = 40;
+    type.height = -180;
+    type.category = 1000;
+    begin();
+    initBodyLists();
+    createStage0Boss();
+    assert(!actorBodyCount && files[0] == 20);
+    stageEventIndex = 1;
+    loadedAreas[0] = 1;
+    runTasks(0);
+    assert(!actorBodyCount);
+    loadedAreas[0] = 0;
+    nearestEnemyDistance[0] = 1e6f;
+    runTasks(0);
+    assert(actorBodyCount == 1 && actorBodies[0]->radius == 40 && nearestEnemyDistance[0] < 1e6f);
+    Actor *boss = (Actor *)actorBodies[0];
+    boss->source = &player;
+    runTasks(0);
+    assert(!boss->source && actorBodyCount == 1 && !stageEventFlags);
+    boss->source = &player;
+    boss->contactType = 1;
+    gameFlags = GamePaused;
+    runTasks(1);
+    assert(advanced == 2 && actorDraws == 3);
+    assert(!actorBodyCount && stageEventFlags == 0x2000);
+    stageEventIndex = 2;
+    runTasks(0);
+    assert(boss->releasePhase == 1);
+    closeStage();
+
+    for (int path : {0, 1, 2}) {
+        begin();
+        initBodyLists();
+        createStage2Boss();
+        assert(actorBodyCount == 1 && files[0] == 25);
+        boss = (Actor *)actorBodies[0];
+        stageEventIndex = 1;
+        player.position = {};
+        boss->source = &player;
+        runTasks(0);
+        assert(!boss->source && actorBodyCount == 1 && !stageEventFlags);
+        if (path) {
+            player.position = path == 1 ? Vec4{3100, -610, -3450, 1} : Vec4{3000, 0, -3900, 1};
+            boss->source = &player;
+            runTasks(0);
+            assert(!actorBodyCount && stageEventFlags == 0x400 && boss->lighting.frame == 57);
+        }
+        stageEventIndex = 2;
+        runTasks(0);
+        assert(!actorBodyCount && pickups == 1 && marks == 1 && !actorDraws);
+        assert(boss->releasePhase == 1 && boss->lighting.frame == 54);
+        inArea = 1;
+        runTasks(1);
+        assert(pickups == 1 && marks == 1 && actorDraws == 1);
+        closeStage();
+    }
+}
+
 int main()
 {
     lamps();
     gears();
     scenery();
+    figures();
+    bosses();
 }

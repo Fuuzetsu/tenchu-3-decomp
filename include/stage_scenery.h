@@ -121,3 +121,11 @@ void drawGearPair(void *task);
 void updateLargeGear(void *task);
 void drawLargeGear(void *task);
 void releaseLargeGear(void *task);
+
+void createStage3Npc();
+void createStage4Bodies();
+void createStage5Npc();
+void createStage7Actors();
+
+void createStage0Boss();
+void createStage2Boss();

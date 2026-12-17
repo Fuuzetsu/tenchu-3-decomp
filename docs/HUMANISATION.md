@@ -9507,3 +9507,26 @@ model, area and random inputs supplied by the fixture. They
 exercise the lamp and gear behavior, 19 other scenery models,
 group release counts and eventual removal of all stage tasks.
 AddressSanitizer and UBSan pass.
+
+## Stage event characters and contact triggers
+
+The BS05 and BS10 tasks use character types 30 and 36. BS05
+registers on event 1 when the low seven area bits clear. It
+needs a nonzero contact type to set the event flag. BS10 starts
+registered. It responds if the player is in the room box or
+the first door zone. Event 2 changes the pose and places a
+mark and pickup once, even if the model is outside the active
+area. Only the height of the mark comes from the standing pose.
+
+Stage 3 puts the heading in the fourth position component and
+makes a single mark on the first visible update. Stage 4 uses
+the same heading convention for two figures. The oni mask has
+its own area mask. Stage 7 uses four pairs of positions for
+the platform, Kiku and the two gates. Layout 1 omits Kiku.
+Her alternate pass observes the event index and cutscene mode.
+
+The tests run the task queue, collision lists, room and door
+checks with the shipped door zones. They cover contacts inside
+and outside both volumes, direct progression to event 2, one-time
+effects, pause, visibility and three layouts. Models, marks and
+pickups use test callbacks. AddressSanitizer and UBSan pass.
