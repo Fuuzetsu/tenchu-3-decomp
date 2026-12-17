@@ -354,6 +354,7 @@ static void checkAimHelpers()
 }
 
 #include "item_dispatch.cpp"
+#include "eat_bait.cpp"
 #include "item_recovery.cpp"
 #include "aimed_items.cpp"
 #include "equipment.cpp"
@@ -367,6 +368,7 @@ static void checkItemUse()
     checkPullEnd();
     checkAimHelpers();
     checkItemDispatch();
+    checkEatingBait();
     checkItemRecovery();
     checkAimedItems();
     checkEquipmentChanges();

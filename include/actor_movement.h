@@ -15,3 +15,4 @@ int tryWallCling(Actor *actor, int checkAngle, float heading);
 int beginWallCling(Actor *actor, int checkAngle, float heading);
 int moveOnWall(Actor *actor);
 int followWall(Actor *actor);
+void alignActorToBody(Actor *actor);

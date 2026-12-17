@@ -145,7 +145,7 @@ void updateEnemy(void *task)
         actor->hoverGround = 0.0f;
         actor->unknown524 = 0.0f;
         actor->hoverOffset = 100.0f;
-        actor->unknown542 = 0;
+        actor->ateBait = 0;
         actor->knockdownTime = -1;
         actor->areaLayer = 0;
         actor->stageResponse = 0;

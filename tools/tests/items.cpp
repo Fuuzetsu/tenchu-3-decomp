@@ -379,9 +379,9 @@ static void checkNotice()
     items[5].position.z = -300;
     items[3].position.z = -301;
     assert(findNearbyObject(&point, &actor) && point.y == 149 && seenChecks == 7);
-    actor.unknown542 = 1;
+    actor.ateBait = 1;
     assert(!findNearbyObject(&point, &actor) && seenChecks == 7);
-    actor.unknown542 = 0;
+    actor.ateBait = 0;
     obstructed = nullptr;
     unregisterNoticeableItem(&items[0]);
     assert(noticeableItems[0] == &items[1] && noticeableItems[28] == &items[29]);

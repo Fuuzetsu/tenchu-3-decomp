@@ -8021,3 +8021,17 @@ Tests cover the four reactions, the timing boundaries, category
 limits, both refresh rates, equipment and empty player slots,
 vanishing, revival, session signals and a second fall after
 the body has been registered.
+
+## Enemy bait timing and body alignment
+
+Action 70 uses one animation for character types 48, 51, 65 and
+110. The other types start with 51 and then switch to 52. Both
+paths take the bait at frame 50. The single motion consumes it
+at 160, the second motion at 70. The timed effect uses the bait
+owner as source. Eating blocks further bait pickups and searches
+until the flag is reset. B abandons the action.
+
+The adjacent position helper moves the model origin, displayed
+position and stage position together to follow the body.
+Native tests check both timings, all three random outcomes, the
+single motion exceptions, cancellation and preserved offsets.

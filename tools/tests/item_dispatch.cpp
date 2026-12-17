@@ -15,6 +15,11 @@ ActorAttachment *replaceAttachment(int id, int mode, ActorAttachment *old)
 
 void applyTimedEffect(Actor *owner, short duration, short delay, unsigned char flags, Actor *source)
 {
+    if (flags == 1) {
+        assert(owner == &actor && !delay && source == actor.baitOwner);
+        durationSeen = duration;
+        return;
+    }
     assert(owner == &actor && delay == 120 && flags == 2 && !source);
     durationSeen = duration;
 }

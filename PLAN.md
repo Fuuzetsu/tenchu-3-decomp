@@ -2362,3 +2362,9 @@ Three functions match across 4,101 instruction bytes and 134
 jump table bytes with 240 event bytes. The survey has 4,429
 reviewed functions, 57 generated matches and 1,530 unclassified
 entries.
+
+## Enemy bait timing and body alignment
+
+Two functions match across 933 instruction bytes and 91 jump
+table bytes with 16 timing bytes. The survey has 4,431 reviewed
+functions, 57 generated matches and 1,528 unclassified entries.

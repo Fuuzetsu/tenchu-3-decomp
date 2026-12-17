@@ -153,6 +153,8 @@ void alertOnPickup(Actor *actor);
 void collectWorldItem(Actor *actor, WorldItem *item);
 int classifyItemContact(Actor *actor, CollisionBody *body);
 int canEatBait(Actor *actor);
+extern int baitFrames[4];
+void eatBaitAction(Actor *actor);
 int selectBundleItem(Actor *actor, WorldItem *item);
 int pickupRestriction(int character);
 int canPickUpItem(Actor *actor, WorldItem *item);

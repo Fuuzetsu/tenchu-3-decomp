@@ -21,7 +21,7 @@ int canEatBait(Actor *actor)
 {
     if (actor->combatFlags & 0x8000)
         return 0;
-    if (actor->unknown542)
+    if (actor->ateBait)
         return 0;
     return 1;
 }

@@ -86,7 +86,7 @@ int findNearbyObject(Vec4 *out, Actor *actor)
     s.object = 0;
     s.found = 0;
     s.nearest = 1000000.0f;
-    if (actor->unknown542)
+    if (actor->ateBait)
         return s.found;
     s.count = collectNoticeableItems(&s.objects, actor, 640000.0f);
     for (s.i = 0; s.i < s.count; ++s.i) {

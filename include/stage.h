@@ -289,7 +289,7 @@ struct Actor : CollisionBody {
     short blockedFrames, recoveryFrames, unknown536;
     unsigned hitFlags;
     short lostTargetFrames, unknown53e, knockdownTime;
-    signed char unknown542, removeRequested;
+    signed char ateBait, removeRequested;
     int areaLayer;
     float hoverOffset;
     short unknown54c, timer54e;
@@ -320,6 +320,7 @@ struct Actor : CollisionBody {
         AttackSequence attack;
         StealthMotion stealth;
         DefeatDrops drops;
+        int baitTiming;
         ActorRevival revival;
         ActorFall fall;
         WallKickMotion wallKick;

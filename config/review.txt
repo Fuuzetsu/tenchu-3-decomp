@@ -511,6 +511,7 @@
 001daa80 001daa80 reviewed Hit reactions and Ukemi
 001dad90 001dba50 reviewed Frame scripts, footsteps and model channels
 001dba90 001dba90 reviewed Falling, landing and Wall Kick
+001dbb60 001dbf00 reviewed Enemy bait timing and body alignment
 001dbf70 001dbf70 reviewed Enemy updates and frame playback
 001dbff0 001dbff0 reviewed Frame scripts, footsteps and model channels
 001dc0b0 001dc630 reviewed Enemy updates and frame playback
