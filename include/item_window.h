@@ -1,6 +1,6 @@
 #pragma once
 
-#include "task.h"
+#include "window_lights.h"
 
 struct ItemWindow : Task {
     short closing, unknown22;
@@ -8,11 +8,6 @@ struct ItemWindow : Task {
     int unknown2c;
 };
 
-struct WindowPoint {
-    float x, y, z;
-};
-
-extern ItemWindow *itemWindow;
 extern WindowPoint windowBeams[10][8];
 
 ItemWindow *startItemWindow();

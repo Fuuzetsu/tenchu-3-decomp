@@ -47,7 +47,7 @@ int rejectEffect(int view, ApiVector4 point)
 static void checkWindow()
 {
     ItemWindow *window = startItemWindow();
-    assert(window == itemWindow && window->group == 17 && window->priority == 23000);
+    assert(window == activeWindow && window->group == 17 && window->priority == 23000);
     for (outside = 0; outside <= 4; ++outside) {
         corners = 0;
         resetEffectQueue();
@@ -93,12 +93,12 @@ static void checkWindow()
     stopItemWindow(window);
     runTasks(0);
     runTasks(0);
-    assert(!itemWindow && taskCount == 2);
+    assert(!activeWindow && taskCount == 2);
     stageSignals = 1;
     startItemWindow();
     runTasks(0);
     runTasks(0);
-    assert(!itemWindow && taskCount == 2);
+    assert(!activeWindow && taskCount == 2);
     stageSignals = 0;
 }
 
@@ -472,7 +472,7 @@ static void checkRoom(int character, int stage, int expectedTree, bool fullExit)
     assert(menu->phase == 2);
     frame();
     assert(menu->phase == 3 && loaded == valid && !menu->archive && treeFile == expectedTree);
-    assert(itemWindow && sky == 1 && candlesCreated == 1 && torchesCreated == 1);
+    assert(activeWindow && sky == 1 && candlesCreated == 1 && torchesCreated == 1);
     assert(save.items[0].count == 99 && inventoryStorage.players[0].active);
     auto *stock = inventoryStorage.players[0].stock;
     assert(stock[3].count == 99 && stock[7].count == 2 && stock[10].count == 0);
@@ -530,7 +530,7 @@ static void checkRoom(int character, int stage, int expectedTree, bool fullExit)
     assert(!std::memcmp(&inventoryStorage.backup[0], &loadouts[0], sizeof(Loadout)));
     assert(save.funds == (character == Tesshu ? 2500 : 3210) && result == 1);
     frame();
-    assert(!itemWindow && taskCount == 2);
+    assert(!activeWindow && taskCount == 2);
 }
 
 int main(int argc, char **argv)

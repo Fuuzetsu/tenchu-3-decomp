@@ -36,6 +36,7 @@
 #include "view.h"
 #include "waterfall.h"
 #include "weapon_effects.h"
+#include "window_lights.h"
 
 extern "C" void *memcpy(void *dest, const void *source, unsigned size);
 
@@ -44,7 +45,6 @@ DATA_SECTION int missionModelCounter = 0;
 
 void startStage30Effects();
 void startStageAnimations(int stage);
-Task *startWindowLights();
 void startMiniMaps();
 int checkEffectVolumes(unsigned short left, unsigned short right, unsigned short other);
 

@@ -279,6 +279,7 @@ case "${1:-}" in
         tools/tests/cut_commands.cpp src/stage/{cut_commands,cut_moth,cut_dust,cut_aura,cut_curse,cut_sprites_draw,wind}.cpp \
         tools/tests/cut_debris.cpp src/stage/{cut_blast_draw,cut_blast_motion,cut_debris,cut_explosion,cut_rubble,cut_shimmer}.cpp \
         tools/tests/ending_effects.cpp src/stage/{ending_effects,spotlight,spotlight_draw}.cpp \
+        tools/tests/window_lights.cpp src/draw/window_beams.cpp src/stage/{window_lights,window_tables}.cpp src/title/item_window.cpp \
         tools/tests/scenery_particles.cpp src/stage/{stage3_dust,stage17_effects}.cpp \
         tools/tests/stage9_boss.cpp src/stage/{mayu_spark,mayu_draw,stage9_boss,stage9_boss_draw,stage9_foot}.cpp \
         tools/tests/gun_effect.cpp src/math/effect_distance.cpp src/stage/{gun_effect,gun_effect_draw,gun_particles,gun_hit,gun_hit_draw}.cpp \

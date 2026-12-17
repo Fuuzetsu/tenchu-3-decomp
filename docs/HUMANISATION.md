@@ -7676,3 +7676,26 @@ The scenery test counts the task across stage layouts. The effect
 test checks inactive areas, both eyes on the boundary, each eye
 alone in range, wind, alternate drawing, recycling and the texture
 coordinates of the first and last particles.
+
+## Stage window light beams, panes and spotlight placements
+
+The mission and item room share the active window task pointer.
+Stages 1 and 4 use 17 flat panes between them. Those two callbacks
+leave the pointer in place at shutdown. The next selection replaces
+it even when no stage task starts. Seven other stages have 119
+eight-point shafts. Each pair forms one edge, and the last face
+wraps around to the first. The scroll values advance, including
+when the beam is hidden, but the texture coordinates are fixed.
+
+Stage 2 offsets the first 18 shafts and changes four groups of
+brightness values during thunder. Stage 3 sorts by the transformed
+last corner instead of the average world Z. Stages 3, 6 and 26
+also place spotlights. Stage 10 draws for each view while fading
+both against the primary eye. Stage 26 reverses the vertical scroll
+and doubles the faded alpha. Stages 4 and 26 hide their windows in
+scenes, with a separate area check for stage 4.
+
+The native fixture exercises every route, the pane cutoff, both
+stage 10 views, the thunder switch, the additional spots, scrolling,
+area masks and cleanup. The item selection tests still cover its
+special colour mask and closing flag with the shared face code.

@@ -2249,3 +2249,10 @@ has 4,273 reviewed functions, 57 generated matches and 1,686
 unclassified entries. From 0xe7ca0 through the function preceding
 0x1ad320 there are 1,278 reviewed entries and a single excluded
 D3DX vector helper.
+
+## Stage window light beams, panes and spotlight placements
+
+Thirty-six functions match across 19,982 instruction bytes, 66
+jump table bytes and 12,712 placement bytes. The survey has 4,309
+reviewed functions, 57 generated matches and 1,650 unclassified
+entries.

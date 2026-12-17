@@ -492,6 +492,7 @@ void checkCutLights();
 void checkCutCommands();
 void checkCutDebris();
 void checkEndingEffects();
+void checkWindowLights();
 void checkSceneryParticles();
 void checkStage9Boss();
 void checkGunEffect();
@@ -549,6 +550,7 @@ int main()
     checkCutCommands();
     checkCutDebris();
     checkEndingEffects();
+    checkWindowLights();
     checkSceneryParticles();
     checkStage9Boss();
     checkGunEffect();
