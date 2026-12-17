@@ -175,27 +175,27 @@ case "${1:-}" in
         src/stage/{session_packet,lobby_stats,lobby_tables,session_dispatch,session_messages,session_sockets,session_open,session_close,session_transport,session_signals}.cpp -o .build/test-session_transport
     .build/test-session_transport
     "${host[@]}" -fno-strict-aliasing tools/tests/session_join.cpp \
-        tools/tests/voice_chat.cpp src/stage/{voice_start,voice_chat,voice_callbacks}.cpp \
+        tools/tests/voice_chat.cpp tools/tests/hosted_stub.cpp src/stage/{voice_start,voice_chat,voice_callbacks}.cpp \
         src/stage/{session_packet,session_join,session_reply,session_quality,session_voice,session_signals}.cpp \
         src/stage/{lobby_stats,lobby_tables,session_records,session_timers,session_update}.cpp -o .build/test-session_join
     .build/test-session_join
     "${host[@]}" tools/tests/lobby_results.cpp \
         src/stage/{lobby_stats,lobby_tables,lobby_update,lobby_results,session_packet}.cpp -o .build/test-lobby_results
     .build/test-lobby_results
-    "${host[@]}" -Dwcstombs=testConvertTitle -Dswprintf=testFormatName tools/tests/friends.cpp \
+    "${host[@]}" -Dwcstombs=testConvertTitle -Dswprintf=testFormatName tools/tests/friends.cpp tools/tests/hosted_stub.cpp \
         src/stage/{friends,friend_labels,friend_feedback,invitations,invite_account,lobby_display}.cpp -o .build/test-friends
     .build/test-friends
     "${host[@]}" tools/tests/online_notice.cpp \
         src/stage/{lobby_display,lobby_notice,disconnect}.cpp \
         src/system/{dashboard,disc_error}.cpp -o .build/test-online_notice
     .build/test-online_notice
-    "${host[@]}" tools/tests/friend_menu.cpp \
+    "${host[@]}" tools/tests/friend_menu.cpp tools/tests/hosted_stub.cpp \
         src/stage/{friend_menu,friend_menu_art,friend_tasks,friend_confirm,feedback_menu,online_settings,lobby_display}.cpp -o .build/test-friend_menu
     .build/test-friend_menu
     "${host[@]}" -Dwcstombs=testConvertTitle tools/tests/player_lists.cpp \
         src/stage/{friends,friend_labels,friend_menu_art,player_lists,lobby_display}.cpp -o .build/test-player_lists
     .build/test-player_lists
-    "${host[@]}" tools/tests/player_actions.cpp \
+    "${host[@]}" tools/tests/player_actions.cpp tools/tests/hosted_stub.cpp \
         src/stage/{friends,invitations,friend_menu_art,friend_actions,recent_actions,lobby_display}.cpp -o .build/test-player_actions
     .build/test-player_actions
     "${host[@]}" tools/tests/leaderboard.cpp \
@@ -204,6 +204,9 @@ case "${1:-}" in
     "${host[@]}" tools/tests/session_menu.cpp \
         src/stage/{session_menu,lobby_spinner}.cpp -o .build/test-session_menu
     .build/test-session_menu
+    "${host[@]}" -Dwcscpy=copyMatchName tools/tests/hosted_match.cpp \
+        src/stage/{hosted_instance,hosted_match,match_properties,match_queue}.cpp -o .build/test-hosted_match
+    .build/test-hosted_match
     "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
         src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \
         src/audio/{music,names,playback,position,sample,spatial,stream,track_cache}.cpp -o .build/test-audio

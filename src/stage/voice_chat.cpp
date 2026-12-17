@@ -1,3 +1,4 @@
+#include "hosted_match.h"
 #include "voice_chat.h"
 #include "controller.h"
 #include "linkage.h"
@@ -9,7 +10,6 @@ DATA_SECTION int headsetConnected = 0;
 DATA_SECTION int voiceMode = 0;
 DATA_SECTION int showPresence = 0;
 DATA_SECTION int signedIn = 0;
-DATA_SECTION NetworkSessionId hostedSession = {};
 DATA_SECTION NetworkSessionId joinedSession = {};
 
 DATA_SECTION VoiceMask voiceMasks[5] = {
@@ -104,7 +104,7 @@ void updateVoiceChat()
     }
     if (signedIn) {
         if (isSessionHost())
-            XOnlineNotificationSetState(onlinePort, state, hostedSession, 0, 0);
+            XOnlineNotificationSetState(onlinePort, state, hostedMatch.id, 0, 0);
         else
             XOnlineNotificationSetState(onlinePort, state, joinedSession, 0, 0);
     }

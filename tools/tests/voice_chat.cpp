@@ -1,3 +1,4 @@
+#include "hosted_match.h"
 #include "voice_chat.h"
 #include "audio_api.h"
 #include "mock_mixer_lists.h"
@@ -104,7 +105,7 @@ void testVoiceChat()
     assert(voiceState() == VoiceNoHeadset);
     assert(!startVoiceChat() && !voiceDisabled && voiceRegistered && registrations == 1);
     assert(speaker == 1 && speakerOutput == 1);
-    hostedSession = {25, 10};
+    hostedMatch.id = {25, 10};
     joinedSession = {62, 10};
     showPresence = signedIn = 1;
     voiceMode = VoiceOnSpeakers;

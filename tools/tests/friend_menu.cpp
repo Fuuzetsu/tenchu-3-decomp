@@ -1,3 +1,4 @@
+#include "hosted_match.h"
 #include "friend_menu.h"
 #include "game_state.h"
 #include "lobby_results.h"
@@ -262,7 +263,6 @@ static void feedback(int choice)
 int headsetReady, showPresence, voiceActive, voiceDisabled, voiceMode;
 VoiceService voiceService;
 VoiceMask voiceMasks[5];
-NetworkSessionId hostedSession;
 static unsigned lastFlags;
 static int notifications, rerouted, masksSet;
 
@@ -286,8 +286,8 @@ void VoiceService::setMask(unsigned port, VoiceMask *mask)
 static void settings()
 {
     menuRepeatBlocked = 1;
-    hostedSession.low = 5;
-    hostedSession.high = 12;
+    hostedMatch.id.low = 5;
+    hostedMatch.id.high = 12;
     for (int state = 0; state < 8; ++state) {
         int result = 0;
         advertisingSession = (state >> 1) & 1;

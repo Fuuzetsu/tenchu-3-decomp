@@ -233,6 +233,8 @@
 00057cf0 00057e40 reviewed Model frame and viewport passes
 00057e50 00058090 reviewed File and resource requests
 000583c0 000587e0 reviewed Save file storage
+00058b40 00059560 reviewed Hosted match properties and session retirement
+0005a420 0005a460 reviewed Hosted match properties and session retirement
 0005a610 0005ab00 reviewed Continue prompt, player recovery and contact lists
 0005ad70 0005c6e0 reviewed Pause menu, confirmation windows and checkpoint position
 0005c860 0005c9a0 reviewed Game entry and initialization

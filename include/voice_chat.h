@@ -53,7 +53,7 @@ int __stdcall XOnlineNotificationSetState(unsigned port, unsigned flags, Network
 extern unsigned onlinePort, microphonePorts, headphonePorts;
 extern int headsetReady, headsetConnected, voiceRegistered, speakerOutput;
 extern int voiceMode, showPresence, signedIn;
-extern NetworkSessionId hostedSession, joinedSession;
+extern NetworkSessionId joinedSession;
 extern void *voiceDevice, *defaultVoiceMode;
 extern unsigned char microphoneType, headphoneType;
 extern SessionVoiceCallbacks voiceCallbacks;

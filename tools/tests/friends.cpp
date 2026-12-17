@@ -1,3 +1,4 @@
+#include "hosted_match.h"
 #include <cstdarg>
 #include "friends.h"
 #include "lobby_display.h"
@@ -10,7 +11,6 @@ static_assert(sizeof(AcceptedInvite) == 100 && sizeof(NetworkSessionId) == 8);
 
 OnlineTasks onlineTasks;
 SessionUser peerUser;
-NetworkSessionId hostedSession = {22, 99};
 unsigned onlinePort = 3;
 int sessionStatus;
 char hostName[16] = "Host", guestName[16] = "Guest";
@@ -238,13 +238,13 @@ static void check(unsigned port, FriendEntry *entry)
 int XOnlineFriendsGameInvite(unsigned port, NetworkSessionId id, int count, FriendEntry *entry)
 {
     check(port, entry);
-    assert(count == 1 && sameSession(id, hostedSession));
+    assert(count == 1 && sameSession(id, hostedMatch.id));
     return 10;
 }
 int XOnlineFriendsRevokeGameInvite(unsigned port, NetworkSessionId id, int count, FriendEntry *entry)
 {
     check(port, entry);
-    assert(count == 1 && sameSession(id, hostedSession));
+    assert(count == 1 && sameSession(id, hostedMatch.id));
     return 11;
 }
 int XOnlineFriendsAnswerGameInvite(unsigned port, FriendEntry *entry, int answer)
@@ -294,6 +294,7 @@ extern "C" int XOnlineFeedbackSubmit(unsigned port, SessionUser user, int catego
 
 int main()
 {
+    hostedMatch.id = {22, 99};
     display();
     history();
     int expected[] = {5, 6, 0, 1, 3, 4, 2};
@@ -302,7 +303,7 @@ int main()
         assert(submitPlayerFeedback(9, i, &handle) == expected[i]);
         assert(handle == &host);
     }
-    friends[1].session = hostedSession;
+    friends[1].session = hostedMatch.id;
     assert(!inviteFriend(1) && !requests);
     for (int i = 0; i < 8; ++i) {
         ++friends[1].session.bytes[i];

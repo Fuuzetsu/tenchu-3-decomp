@@ -1,3 +1,4 @@
+#include "hosted_match.h"
 #include "friends.h"
 
 int sameSession(NetworkSessionId first, NetworkSessionId second)
@@ -11,14 +12,14 @@ int sameSession(NetworkSessionId first, NetworkSessionId second)
 
 int inviteFriend(int index)
 {
-    if (!sameSession(hostedSession, friends[index].session))
-        return XOnlineFriendsGameInvite(onlinePort, hostedSession, 1, &friends[index]);
+    if (!sameSession(hostedMatch.id, friends[index].session))
+        return XOnlineFriendsGameInvite(onlinePort, hostedMatch.id, 1, &friends[index]);
     return 0;
 }
 
 int cancelInvite(int index)
 {
-    return XOnlineFriendsRevokeGameInvite(onlinePort, hostedSession, 1, &friends[index]);
+    return XOnlineFriendsRevokeGameInvite(onlinePort, hostedMatch.id, 1, &friends[index]);
 }
 
 int acceptGameInvite(int index)

@@ -8629,3 +8629,24 @@ vertices are in strip order. Its four color channels pulse with
 the cosine of the same angle. Native tests cover the load wait,
 both match starts, both exits and 361 draws. They pass under
 AddressSanitizer and UBSan with the main lobby callback stubbed.
+
+## Hosted match properties and session retirement
+
+The advertised session ID is at offset 0x20 in a 192-byte object.
+The game builds five properties, with IDs 1, 0x100002, 3, 4 and 6.
+The name entry points into the host record. Each setter marks its
+own value as changed. The remaining four values are 64-bit numbers.
+The host constructor, destructor and both startup entries match.
+
+Updates requested during creation or another update coalesce into
+one pending update. On creation the game obtains the session ID
+and key. Registration error 0x2776 causes one release of the oldest
+retired entry and a second attempt. Closing an advertised match
+can defer release for 15 seconds. Expiration uses unsigned time
+differences and skips unregistering a key that is still current.
+Resuming an ID removes it from the retirement queue.
+
+Native tests cover all five properties, pending updates, early
+cancellation, timer wraparound, registration retry, ID reuse and
+error cleanup. The service calls are external and use synthetic
+responses. The tests pass under AddressSanitizer and UBSan.

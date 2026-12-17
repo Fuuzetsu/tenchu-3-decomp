@@ -1,3 +1,4 @@
+#include "hosted_match.h"
 #include "friend_menu.h"
 #include "input.h"
 #include "packet_api.h"
@@ -8,7 +9,6 @@
 unsigned onlinePort = 2, localPressedButtons, localMenuButtons;
 int menuRepeatBlocked, hostingLobby, holdFade;
 SessionUser peerUser, selectedFriend;
-NetworkSessionId hostedSession = {2, 13};
 OnlineTasks onlineTasks;
 VoiceService voiceService;
 PacketCursor *packetCursor;
@@ -332,6 +332,7 @@ static void muteChanges()
 
 int main()
 {
+    hostedMatch.id = {2, 13};
     invitations();
     friendChanges();
     historyActions();

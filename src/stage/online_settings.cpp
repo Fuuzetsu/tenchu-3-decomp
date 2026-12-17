@@ -1,3 +1,4 @@
+#include "hosted_match.h"
 #include "friend_menu.h"
 #include "input.h"
 #include "linkage.h"
@@ -72,7 +73,7 @@ void updatePresenceMenu(void *data)
             if (headsetReady)
                 flags |= VoiceAvailable;
             if (advertisingSession)
-                XOnlineNotificationSetState(onlinePort, flags, hostedSession, 0, 0);
+                XOnlineNotificationSetState(onlinePort, flags, hostedMatch.id, 0, 0);
             else
                 XOnlineNotificationSetState(onlinePort, flags, NetworkSessionId(), 0, 0);
             *current->result = 10;
@@ -225,7 +226,7 @@ void updateVoiceMenu(void *data)
                     else if (voiceMode == VoiceOnSpeakers)
                         flags |= VoiceAvailable;
                     if (advertisingSession)
-                        XOnlineNotificationSetState(onlinePort, flags, hostedSession, 0, 0);
+                        XOnlineNotificationSetState(onlinePort, flags, hostedMatch.id, 0, 0);
                     else
                         XOnlineNotificationSetState(onlinePort, flags, NetworkSessionId(), 0, 0);
                     --current->phase;

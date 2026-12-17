@@ -2530,3 +2530,10 @@ survey has 4,673 reviewed functions, 73 generated matches and
 Four functions match across 1,877 instruction bytes and 199 table
 bytes. The survey has 4,677 reviewed functions, 73 generated
 matches and 1,266 unclassified entries.
+
+## Hosted match properties and session retirement
+
+Twenty-eight functions match across 2,504 instruction bytes and
+40 table bytes. Another 43 bytes match for generated initialization
+and shutdown. The survey has 4,705 reviewed functions, 75 generated
+matches and 1,238 unclassified entries.
