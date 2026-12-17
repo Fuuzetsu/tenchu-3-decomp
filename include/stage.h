@@ -165,7 +165,7 @@ struct ActorJump {
     unsigned char unknown28[0x10];
     int blendFrames;
     unsigned flags;
-    int turnPhase;
+    union { int turnPhase, firePhase; };
     int unknown44;
     JumpProfile *profile;
 };
@@ -365,7 +365,7 @@ struct Actor : CollisionBody {
     unsigned char playerIndex;
     int animationEndFrame;
     union { Actor *effectSource, *baitOwner; };
-    union { float grappleHeight, launchHeading, chargeTime; };
+    union { float grappleHeight, launchHeading, chargeTime, thrustTime; };
     union { float jumpHeading, lastStickHeading; };
     unsigned char lockPhase, stageResponse;
     short enemyItemCode;

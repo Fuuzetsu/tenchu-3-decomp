@@ -10445,3 +10445,21 @@ travelled before advancing. This allows 27 steps of 30 at
 ground and body contacts, split screen, elevation, expiry,
 stage shutdown, the full volley and spin, both throws and
 the pickup delay. They pass under AddressSanitizer and UBSan.
+
+## EM08 grab, flight and idle
+
+The held actor starts the paired animation immediately when
+the holder has already started. Otherwise it waits an update.
+The holder applies five points on frames 80, 108 and 120.
+Both actors enter knockdown with different turns on release.
+The contact tests cover both update orders, the three cuts,
+both knockdowns and health display with local and simulated
+online players.
+
+Type 100 uses the model 43 input reader on standby and can fire
+pairs while airborne. The first use of thrust starts the 400-unit
+countdown. Thrust costs two per update and coasting costs one.
+Landing interrupts the firing sequence. The player motion tests
+exercise the turn limits, separate aim and move directions,
+countdown expiry and normal and interrupted bursts. Both suites
+pass under AddressSanitizer and UBSan.

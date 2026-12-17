@@ -3032,3 +3032,9 @@ functions, 79 generated matches and 179 unclassified entries.
 Matched 11 functions, 4,790 instruction bytes, 76 table bytes
 and 18 data bytes. The survey counts 5,775 reviewed game
 functions, 79 generated matches and 168 unclassified entries.
+
+## EM08 grab, flight and idle
+
+Matched five functions, 3,704 instruction bytes, 61 table bytes
+and four data bytes. The survey counts 5,780 reviewed game
+functions, 79 generated matches and 163 unclassified entries.

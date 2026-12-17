@@ -1,3 +1,4 @@
+#include "em08_actions.h"
 #include "player_motion.h"
 #include "stage_ripple.h"
 #include "actor_contact.h"
@@ -19,7 +20,7 @@ static Actor player, victim;
 static ActorAttachment weapon;
 static ActorType type;
 static ActorAction actions[100], behaviors[10];
-static ActorFrameEvent events[6], *lists[6], *played;
+static ActorFrameEvent events[6], *lists[12], *played;
 static ActionBlend blends[64];
 static int camera, viewFlags, grabbed, force, jump, cling, item, restored, channel;
 static constexpr float pi = 3.1415927f;
@@ -609,8 +610,90 @@ static void airAnimation()
     }
 }
 
+ActorFrameEvent landingEvents[1];
+static int shots, thrustSounds;
+int playItemSound(CollisionBody *body, unsigned short sound, short channel, short delay)
+{
+    assert(body == &player && sound == 7 && channel == 2 && delay == 18);
+    return ++thrustSounds;
+}
+
+void fireEm08Shot(Actor *actor, int joint)
+{
+    assert(actor == &player && joint == (shots % 2 ? 19 : 15));
+    ++shots;
+}
+
+static void em08Movement()
+{
+    for (int axis : {0, 1, 6, 7}) {
+        reset();
+        player.buttons = RightTrigger;
+        player.stickAxes.axis[0] = axis;
+        player.animation = 1;
+        em08Idle(&player);
+        assert(player.animation == (axis == 0 ? 3 : axis == 7 ? 4 : 1));
+        player.stickSpeed = 5;
+        player.buttons = WhiteButton;
+        em08Idle(&player);
+        assert(player.action == 0);
+        player.buttons = 0;
+        em08Idle(&player);
+        assert(player.action == 5);
+    }
+    for (int locked : {0, 1}) {
+        reset();
+        shots = thrustSounds = 0;
+        lists[11] = &events[0];
+        em08Flight(&player);
+        assert(player.thrustTime == 400 && player.lighting.rotation.x > 0.52f);
+        em08Flight(&player);
+        assert(player.thrustTime == 400 && player.movement.y == -2);
+        player.buttons = ButtonA;
+        player.pressedButtons = ButtonX;
+        em08Flight(&player);
+        assert(player.thrustTime == 398 && player.dropSpeed == 2 && thrustSounds == 1);
+        assert(player.animation == 118 && player.jump.firePhase == 1);
+        player.flags |= AnimationEnded;
+        player.pressedButtons = 0;
+        player.buttons = locked ? RightTrigger : 0;
+        em08Flight(&player);
+        assert(player.thrustTime == 397 && played == lists[11] && player.animation == 119);
+        player.stickSpeed = 5;
+        player.stickHeading = -1;
+        for (int i = 0; i <= 20; ++i) {
+            em08Flight(&player);
+            assert(shots == 2 * (1 + i / 10));
+            if (!i)
+                assert(player.lighting.rotation.y == (locked ? 0 : -0.05235988f));
+        }
+        assert(player.movement.x > 0 && player.movement.y > 0 && (player.flags & 0x40000));
+        if (!locked) {
+            player.flags |= AnimationEnded;
+            em08Flight(&player);
+            assert(player.animation == 120);
+            player.flags |= AnimationEnded;
+            em08Flight(&player);
+            assert(!player.animation && !player.jump.firePhase);
+            player.thrustTime = 1;
+            player.buttons = ButtonA;
+            em08Flight(&player);
+            em08Flight(&player);
+            assert(player.thrustTime == -1 && thrustSounds == 2);
+        }
+        player.flags |= ActorLanded;
+        em08Flight(&player);
+        assert(player.phase == 2 && player.animation == 70 && !player.lighting.rotation.x);
+        assert(!(player.flags & 0x60000) && !(player.stateFlags & 0x200));
+        player.flags |= AnimationEnded;
+        em08Flight(&player);
+        assert(player.action == 3 && played == landingEvents && shots == 6);
+    }
+}
+
 int main()
 {
+    em08Movement();
     retreat();
     runInput();
     directionalDodges();

@@ -1,3 +1,4 @@
+#include "em08_actions.h"
 #include "bs05_actions.h"
 #include "em04_actions.h"
 #include "bs01_actions.h"
@@ -18,7 +19,7 @@ static int shakes, defeatVoices;
 static float grabDamage;
 static int hitVoice, vibrationMask;
 static Actor *drainSource;
-static bool bs02CaptureActive, em05Holding;
+static bool bs02CaptureActive, holdCutActive;
 static int captureCuts;
 static bool surviveGrab, bs11Pair, duelPair, captureFinish;
 void vibrate(int slot, short low, short high, int frames)
@@ -1078,7 +1079,7 @@ static void em05Grabs()
             assert(first.action == 3 && !(first.combatFlags & 0x30040));
             continue;
         }
-        em05Holding = true;
+        holdCutActive = true;
         captureCuts = landings = 0;
         for (int pass = 0; pass < 3; ++pass) {
             player.lighting.frame = 50;
@@ -1096,7 +1097,7 @@ static void em05Grabs()
             if (pass < 2)
                 assert(player.phase == 1 && first.phase == 2);
         }
-        em05Holding = false;
+        holdCutActive = false;
         assert(captureCuts == 6 && grabDamage == 60 && lastSound == 3);
         assert(player.animation == 191 && first.animation == 194);
         first.lighting.frame = 50;
@@ -1106,5 +1107,55 @@ static void em05Grabs()
         player.flags |= AnimationEnded;
         em05Grab(&player);
         assert(!player.partner && !first.partner && player.action == 3);
+    }
+}
+
+static void em08Grabs()
+{
+    for (int path : {0, 1, 2}) {
+        reset();
+        ActorFrameEvent track[1] = {};
+        ActorFrameEvent *lists[11] = {};
+        lists[10] = track;
+        player.type->eventLists = lists;
+        actions[76] = em08Grab;
+        actions[77] = em08Held;
+        player.buttons = ButtonB;
+        assert(tryGrabActor(&player));
+        if (path == 1) {
+            em08Held(&first);
+            assert(first.phase == 1);
+        }
+        em08Grab(&player);
+        em08Held(&first);
+        assert(first.partner == &player && player.animation == 189 && first.animation == 190);
+        if (path) {
+            first.playerIndex = 1;
+            first.category = 2;
+            playerActors[1] = &first;
+            online = path == 2;
+        }
+        holdCutActive = true;
+        captureCuts = healthCalls = landings = 0;
+        grabDamage = 0;
+        first.lighting.frame = 30;
+        em08Held(&first);
+        assert(first.phase == 2 && landings == 1);
+        for (int frame = 79; frame <= 121; ++frame) {
+            player.lighting.frame = frame;
+            em08Grab(&player);
+            assert(lastTrack == track);
+            assert(captureCuts == (frame >= 80) + (frame >= 108) + (frame >= 120));
+        }
+        holdCutActive = false;
+        assert(grabDamage == 15 && healthCalls == (path == 1 ? 0 : 3));
+        player.flags |= AnimationEnded;
+        first.flags |= AnimationEnded;
+        em08Grab(&player);
+        em08Held(&first);
+        assert(!player.partner && !first.partner);
+        assert(player.animation == 41 && first.animation == 41);
+        assert(player.impact.knockedDown && first.impact.knockedDown);
+        assert(player.enemyDelay == 30 && first.enemyDelay == 30);
     }
 }
