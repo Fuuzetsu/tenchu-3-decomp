@@ -8991,3 +8991,20 @@ and collision boundaries, rank contention, stance changes, attack
 and jump priority, and model 21's two alert gestures. They pass
 AddressSanitizer and UBSan. The fixture supplies obstacle, sight
 and input events and records the animation and sound requests.
+
+## Enemy combat profiles
+
+The guard and boss handlers select from 70 combat profiles. Each
+has three distributions for choosing between movement and attack,
+three for selecting a movement and three for selecting an attack.
+The rows are contact, near and far. The handlers supply the distance
+cutoffs. The six profiles beyond the 64 distinct handlers are
+alternate sets used by BS02, BS03, BS05, BS06 and BS08.
+
+The native test enumerates every roll from 0 to 99 in all 630 rows
+and checks the number of times each slot is selected. The EM04
+variant for type 56 has a near movement row totaling 140. Entries
+9 and 11 receive no rolls. The BS22 far movement row stores a
+weight of 10 in slot 15 beyond the count of 13. Rolls 90 to 99
+return -1. These are the only two exceptions. AddressSanitizer
+and UBSan pass.

@@ -2615,3 +2615,10 @@ input, pursuit and stance functions. This adds 15,642 instruction
 bytes, 857 jump-table bytes and 904 bytes of character timing data.
 The survey counts 4,911 reviewed entries, 79 generated matches
 and 1,032 unclassified candidates.
+
+## Enemy combat profiles
+
+Matched 70 combat profiles comprising 12,600 bytes of typed
+weights, verified against the XBE and exercised across all
+63,000 table and roll combinations. There are no new function
+matches in this data batch.

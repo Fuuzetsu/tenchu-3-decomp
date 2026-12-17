@@ -135,6 +135,9 @@ case "${1:-}" in
         src/stage/{actor_status,actor_action,civilian_input,get_up_target}.cpp \
         src/math/{angles,orientation,vector,copy,products,distance,matrix,rotation,projection,transform}.cpp -o .build/test-guard_search
     .build/test-guard_search
+    "${host[@]}" tools/tests/combat_tactics.cpp \
+        src/stage/{guard_tactics,boss_tactics,enemy_tactics}.cpp -o .build/test-combat_tactics
+    .build/test-combat_tactics
     "${host[@]}" tools/tests/attachments.cpp \
         src/math/{copy,orientation,projection,transform,truncate,vector}.cpp \
         src/stage/{attachment,attachment_model,attachment_pair}.cpp \
