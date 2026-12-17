@@ -331,6 +331,7 @@ static void drag()
     assert(!second.shotSubject && third.shotTarget == &player && third.action == 45);
 }
 
+#include "attack_target.cpp"
 #include "paired_actions.cpp"
 #include "grab_actions.cpp"
 #include "knockdown.cpp"
@@ -348,6 +349,7 @@ int main()
 {
     initView();
     contacts();
+    attackTargets();
     lockOn();
     clash();
     grab();

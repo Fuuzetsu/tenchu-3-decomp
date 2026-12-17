@@ -7832,3 +7832,24 @@ rim vertex of the previous one, including its transparent colour.
 The native fixture checks the shared vertex, negative initial
 radius, online and split capture coordinates, per-player release,
 initial and sustained lighting, the action check and timeout.
+
+## Attack contact, target selection and turning
+
+The scan keeps the nearest body within 60 degrees either side of
+the heading, less than 200 units above or below and within 240
+units plus both radii. The first body wins ties. Character 10
+aborts the whole search, returning zero without erasing a prior
+choice. On stages 10 through 15 a zero return triggers a second
+scan of just the other player's entry.
+
+Contact retention is separate. It keeps an existing living target
+in preference to a new one and clears a failed pair. A player can
+acquire the enemy categories as well as players. Other actors can
+acquire only categories 1 through 4. The turning callbacks deduct
+the next increment before testing for zero, leaving the last
+partial step unapplied. Stick turning ignores requests more than
+135 degrees away.
+
+The native contact fixture checks both paths, the search limits,
+ties, character 10, the versus fallback, 50 and 60 Hz turning,
+target death, action cancellation and the stick clamp.

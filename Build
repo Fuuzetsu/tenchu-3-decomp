@@ -127,7 +127,7 @@ case "${1:-}" in
     "${host[@]}" tools/tests/actor_contact.cpp \
         src/math/{angles,copy,distance,matrix,orientation,products,projection,rotation,transform,truncate,vector}.cpp \
         src/collision/{body_list,contact_query,overlap}.cpp \
-        src/stage/{actor_action,actor_attack,actor_contact,actor_hit,actor_status,aim_turn,clash,enemy_input}.cpp \
+        src/stage/{actor_action,actor_attack,actor_contact,actor_hit,actor_status,aim_turn,attack_target,clash,enemy_input}.cpp \
         src/stage/{actor_animation,actor_drop,actor_pairing,clash_action,drag_body}.cpp \
         src/stage/{ayame_grab,grab_action,rikimaru_grab,tesshu_grab,thrown_actor}.cpp \
         src/stage/{enemy_attention,enemy_knockdown,get_up_events,get_up_target,player_knockdown}.cpp \

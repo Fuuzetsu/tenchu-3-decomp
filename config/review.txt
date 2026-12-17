@@ -611,6 +611,7 @@
 00205200 002059c0 reviewed Character contact, targeting and grab selection
 00205c00 00205c00 reviewed Actor aim, hook casts and grapple movement
 00205cd0 00205cd0 reviewed Item arcs, flash visibility and actor hit attribution
+00205d90 00205ef0 reviewed Attack contact, target selection and turning
 00206000 00206000 reviewed Hit reactions and Ukemi
 002060e0 002060e0 reviewed Enemy updates and frame playback
 002061f0 002061f0 reviewed Character contact, targeting and grab selection
@@ -1009,6 +1010,7 @@
 00272410 00272410 reviewed Enemy updates and frame playback
 00272480 00272480 reviewed Revival, placement searches and the complete item dispatcher
 00272ad0 00272ad0 reviewed Falling, landing and Wall Kick
+00272c60 00273150 reviewed Attack contact, target selection and turning
 00273210 00273210 reviewed Movement carry, cautious steps and paired actors
 00273250 00273980 reviewed World item pool, timers and shadows
 00273a00 00273d00 reviewed World item lifetime, enemy attention and visibility

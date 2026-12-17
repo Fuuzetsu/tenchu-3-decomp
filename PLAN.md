@@ -2299,3 +2299,9 @@ Eleven functions match across 5,297 instruction bytes. The survey
 has 4,375 reviewed functions, 57 generated matches and 1,584
 unclassified entries. From 0xd2840 up to 0x1ad320 there are 1,422
 reviewed game functions and two excluded D3DX helpers.
+
+## Attack contact, target selection and turning
+
+Nine functions match across 2,008 instruction bytes. The survey
+has 4,384 reviewed functions, 57 generated matches and 1,575
+unclassified entries.

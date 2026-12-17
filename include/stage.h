@@ -59,8 +59,14 @@ struct ActorInputHistory {
 };
 
 struct AttackSequence {
-    unsigned char unknown6d0[0x34];
+    CollisionBody *target;
+    float turn;
+    unsigned char unknown6d8[0x18];
+    int blend;
+    unsigned char unknown6f4[0x10];
     short timer, step;
+    unsigned char unknown708[0x14];
+    float impactTime;
 };
 
 struct BladeClash {
