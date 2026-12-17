@@ -3133,3 +3133,9 @@ Matched 18 generated functions, 396 instruction bytes, 72
 initializer table bytes and 144 BSS bytes. This leaves 101
 generated matches and eight pending startup entries. Game
 function counts are unchanged.
+
+## Local mute lists and polling
+
+Matched 13 functions, 1,483 instruction bytes, two generated
+routines and their initializer slot. The survey counts 5,879
+reviewed game functions and 64 unclassified candidates.

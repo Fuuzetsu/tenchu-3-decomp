@@ -1,3 +1,4 @@
+#include "fixture_online_tasks.h"
 #include "online_lobby.h"
 #include "audio.h"
 #include "debug_text.h"
@@ -166,9 +167,9 @@ void VoiceService::stop() {}
 void VoiceService::unregisterLocal(unsigned) {}
 void VoiceService::setMode(unsigned, void *) {}
 void VoiceService::setMuted(SessionUser, unsigned, int) {}
-void OnlineTasks::start() {}
-void OnlineTasks::startMuteList(unsigned port) { assert(port == onlinePort); }
-void OnlineTasks::stopMuteLists() {}
+int OnlineTasks::start() { return 0; }
+int OnlineTasks::startMuteList(unsigned port) { assert(port == onlinePort); return 0; }
+int OnlineTasks::stopMuteLists() { return 0; }
 void OnlineTasks::stop() {}
 int OnlineTasks::isMuted(unsigned, SessionUser) { return 0; }
 

@@ -1,3 +1,4 @@
+#include "fixture_online_tasks.h"
 #include "friend_menu.h"
 #include "input.h"
 #include "packet_api.h"

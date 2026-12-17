@@ -339,6 +339,8 @@ case "${1:-}" in
         src/stage/{online_lobby,lobby_stats,lobby_tables,lobby_art,lobby_display,friend_menu_art,friends}.cpp \
         src/stage/{hosted_instance,hosted_match,match_properties,match_queue,match_search,session_quality}.cpp -o .build/test-online_lobby
     .build/test-online_lobby
+    "${host[@]}" tools/tests/mute_list.cpp src/stage/mute_list.cpp -o .build/test-mute_list
+    .build/test-mute_list
     "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
         src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \
         src/audio/{music,names,playback,position,sample,spatial,stream,track_cache}.cpp -o .build/test-audio

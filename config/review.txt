@@ -9,6 +9,7 @@
 000163a0 00016540 library D3D texture, surface, transform and render-state forwarding inlines
 00016570 000165c0 library D3DX vector constructor and matrix identity inline
 000166d0 000169a0 reviewed Effect drawing and screen capture
+000169f0 00016f70 reviewed Local mute lists and polling
 00017010 00017010 reviewed Controller adapter and warnings
 00017040 00017050 reviewed Model frame and viewport passes
 00017060 000170d0 reviewed Stage player and session frames

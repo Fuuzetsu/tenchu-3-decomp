@@ -1,3 +1,4 @@
+#include "fixture_online_tasks.h"
 #include "hosted_match.h"
 #include "voice_chat.h"
 #include "audio_api.h"

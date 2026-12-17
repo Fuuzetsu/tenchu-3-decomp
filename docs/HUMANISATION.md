@@ -10725,3 +10725,17 @@ Only startup references three additional addresses directly.
 The identity is explicit. A matrix and a vector are inferred
 from the two adjacent extents and the folded default constructor.
 Their original names and use are unknown.
+
+## Local mute lists and polling
+
+The game tracks a separate list for each port and polls the shared
+service after those lists. A completed or failed enumeration releases
+its task. The list stays allocated until shutdown. Only shutdown with a
+pending task clears the count. The callers use the low two guest bits
+alongside the full user ID and only remove a known entry.
+
+The fixture uses simulated service results for pending, failed and
+completed tasks. It checks duplicate suppression, eviction of 25 entries
+from a full list of 250, overlapping moves, isolation between controllers
+and final shutdown. Normal, AddressSanitizer and UBSan runs pass. The
+external service names describe their inferred roles.

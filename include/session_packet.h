@@ -144,15 +144,30 @@ struct VoiceService {
     void receive(SessionUser user, unsigned char *data, int size);
 };
 
+struct MutedUser {
+    SessionUser user;
+    unsigned reserved;
+};
+
 struct OnlineTasks {
+    enum { Idle, Loading, Ready };
+    enum { Limit = 250, Discard = 25 };
+
     void *mainTask;
     int state[4];
     void *task[4];
+    MutedUser *users[4];
+    unsigned count[4];
+
+    OnlineTasks();
+    ~OnlineTasks();
     int pump();
-    void start();
-    void startMuteList(unsigned port);
-    void stopMuteLists();
+    int start();
+    int startMuteList(unsigned port);
+    int stopMuteList(unsigned port);
+    int stopMuteLists();
     void stop();
+    unsigned findMuted(unsigned port, SessionUser user);
     int isMuted(unsigned port, SessionUser user);
     int mute(unsigned port, SessionUser user);
     int unmute(unsigned port, SessionUser user);

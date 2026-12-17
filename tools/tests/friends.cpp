@@ -1,3 +1,4 @@
+#include "fixture_online_tasks.h"
 #include "hosted_match.h"
 #include <cstdarg>
 #include "friends.h"

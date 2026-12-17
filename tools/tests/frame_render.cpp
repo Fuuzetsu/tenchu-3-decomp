@@ -1,3 +1,4 @@
+#include "fixture_online_tasks.h"
 #include "application.h"
 #include "audio.h"
 #include "debug_text.h"
