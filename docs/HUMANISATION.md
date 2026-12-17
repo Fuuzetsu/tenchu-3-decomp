@@ -8874,3 +8874,39 @@ The native test exercises this case, duplicate IDs, two player
 indices, route completion, movement, gestures, alarm transitions,
 frame timing, obstacle height limits, sight loss and the effect of
 injury on escape choices. AddressSanitizer and UBSan pass.
+
+## Enemy decisions, guard conversations and action cleanup
+
+A placement's behavior ID selects one of 77 rows of six responses.
+Stance and alert level choose the column. Patrol checks pending
+investigations in priority order, then the current route or the
+fallback patrol. Three placement bits select the combinations of
+search, sighting and combat history that activate a second route.
+The separate 114-entry exit table uses the character index and has
+15 non-null entries. Two attack exits unregister an embedded
+collision body. The paired capture trail exit clears both weapons.
+
+The response names use the model families seen in stage placements.
+They describe the usual association. For example, the BS02 handler
+also serves a BS20 placement. The table verifies each pointer even
+when its function is still external. Only compiled bodies count as
+matches. The clash behavior rolls the opponent's press count once,
+then waits until three frames past the follow-up threshold to try X.
+
+Behavior 70 pairs guards of opposite variants. A shared signal starts
+their four-line exchange within 1,000 units. Each speaker converts
+the line lengths independently to 50 Hz before adding them. Both
+layouts have six records. In stage 30 layout zero, characters 56 and
+55 use the same conversation but resume behaviors 33 and 32. The
+stage's behavior switch overrides the table. Behavior 60 uses a
+scenery event and three sounds at fixed frame delays. The responder
+enters the wait before its partner sets the start flag.
+
+The original dialogue lookup assumes layouts zero and one. The
+archive placements for ID 70 use only these two layouts. Behavior
+62 selects a return ID only for characters 57, 58 and 61, leaving
+the local undefined for any other character. The native test uses
+the three supported values. It checks the 12 conversations at
+both rates, interruptions, scene timing, the idle loop, all 128
+trigger and history combinations, decision priority, clash inputs
+and every populated exit. AddressSanitizer and UBSan pass.

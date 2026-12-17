@@ -2590,3 +2590,12 @@ eight-point route and five shared input and targeting functions.
 The 36 functions account for 14,652 instruction bytes and 322
 jump-table bytes. The survey has 4,835 reviewed functions, 79
 generated matches and 1,108 unclassified entries.
+
+## Enemy decisions, guard conversations and action cleanup
+
+The 77 behavior rows, 114 exit entries and 12 conversations add
+2,544 bytes of verified data. The 25 matched functions cover 10,636
+instruction bytes and 235 jump-table bytes. The survey has 4,860
+reviewed functions, 79 generated matches and 1,083 unclassified
+entries. The supplied ISO passed the disc tests after the previous
+civilian batch, including animation indices and motion banks.

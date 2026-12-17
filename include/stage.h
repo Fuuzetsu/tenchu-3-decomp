@@ -31,7 +31,7 @@ struct ActionBlend {
 struct ActorType {
     unsigned char character, appearance;
     unsigned short category, attachmentId;
-    unsigned char unknown06[4];
+    unsigned short clashMinPresses, clashPressRange;
     short clashFollowFrame;
     unsigned short *voices;
     ActionBlend *actionBlends;
@@ -190,6 +190,17 @@ struct GrappleTarget {
     float targetHeight;
 };
 
+struct GuardConversation {
+    unsigned char unknown00[0x1a];
+    unsigned short gesture;
+    unsigned char unknown1c[12];
+    int pause;
+    unsigned char unknown2c[18];
+    short frame;
+    unsigned char unknown40[16];
+    short visibleFrames;
+};
+
 struct WalkingMotion {
     float speed, turn;
 };
@@ -245,7 +256,8 @@ struct Actor : CollisionBody {
     struct Camera **cameraSlot;
     float carryX, carryZ;
     int actorSerial;
-    unsigned char unknown3b8[0x484 - 0x3b8];
+    CollisionBody attackBody;
+    unsigned char unknown458[0x484 - 0x458];
     Actor *lockTarget;
     Actor *shotSubject;
     union { Actor *shotTarget; CollisionBody *impactSource; };
@@ -280,7 +292,7 @@ struct Actor : CollisionBody {
     union { Actor *original, *enemyTarget; };
     int unknown4f8;
     unsigned short behaviorPhase;
-    short behaviorFrame;
+    union { short behaviorFrame; unsigned short clashAttempt; };
     int behaviorTimer, unknown504;
     union { int routeStep, holdCameraHeading; };
     unsigned behaviorInput;
@@ -292,7 +304,7 @@ struct Actor : CollisionBody {
     short unknown52a, unknown52c, unknown52e, unknown530;
     short blockedFrames, recoveryFrames, unknown536;
     unsigned hitFlags;
-    short lostTargetFrames, unknown53e, knockdownTime;
+    short lostTargetFrames, alertHistory, knockdownTime;
     signed char ateBait, removeRequested;
     int areaLayer;
     float hoverOffset;
@@ -328,6 +340,7 @@ struct Actor : CollisionBody {
         ActorRevival revival;
         ActorFall fall;
         WalkingMotion walk;
+        GuardConversation conversation;
         WallKickMotion wallKick;
         WallCling wall;
         struct { int unknown6d0Word, fallState; };
@@ -444,7 +457,7 @@ struct StageActors {
     short voiceCooldowns[8];
     short count, activeEnemies;
     short defeatedEnemies;
-    unsigned char unknown2c6[4];
+    short unknown2c6, dialogueStarted;
     short playerEventFlags;
     short pairedAttackDelay, puppetActive;
     short dogTimer, unknown2d2;

@@ -119,6 +119,10 @@ case "${1:-}" in
         src/stage/{actor_action,actor_attack,actor_status,enemy_attention,enemy_command,enemy_proximity,get_up_target}.cpp \
         src/math/{angles,orientation,vector,copy,products,distance,matrix,rotation,projection,transform}.cpp -o .build/test-civilians
     .build/test-civilians
+    "${host[@]}" tools/tests/enemy_behavior.cpp \
+        src/stage/{enemy_behavior,enemy_decision,enemy_exit,enemy_switch,guard_conversation,guard_dialogue,guard_scenery,idle_guard}.cpp \
+        src/math/{angles,vector,copy}.cpp -o .build/test-enemy_behavior
+    .build/test-enemy_behavior
     "${host[@]}" tools/tests/attachments.cpp \
         src/math/{copy,orientation,projection,transform,truncate,vector}.cpp \
         src/stage/{attachment,attachment_model,attachment_pair}.cpp \

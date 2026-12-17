@@ -1,0 +1,97 @@
+#include "civilian.h"
+#include "enemy_responses.h"
+#include "linkage.h"
+
+#define BOSS(combat)  {patrolBoss, bossStartSearch, bossWatchTarget, bossSearchArea, bossAssessThreat, combat}
+#define GUARD(combat) {patrolGuard, guardStartSearch, guardWatchTarget, guardSearchArea, guardAssessThreat, combat}
+#define ALL_STATES(fn) {fn, fn, fn, fn, fn, fn}
+#define ON_ALERT(idle, stop) {idle, stop, stop, stop, stop, stop}
+
+// The placement ID chooses a row independently of the character type.
+// Alert history and stance determine which of the six handlers runs.
+DATA_SECTION EnemyResponses enemyResponses[77] = {
+    /*  0 */ {},
+    /*  1 */ ALL_STATES(followCivilianRoute),
+    /*  2 */ {wanderCivilian, startCivilianSearch, watchCivilianTarget,
+            searchCivilianArea, checkCivilianThreat, fleeCivilianTarget},
+    /*  3 */ {wanderCivilian, startCivilianSearch, watchCivilianTarget,
+            searchCivilianArea, checkCivilianThreat, fleeCivilianTarget},
+    /*  4 */ BOSS(fightBs00),
+    /*  5 */ BOSS(fightBs16),
+    /*  6 */ BOSS(fightBs17),
+    /*  7 */ BOSS(fightBs01),
+    /*  8 */ BOSS(fightBs02),
+    /*  9 */ BOSS(fightBs02),
+    /* 10 */ BOSS(fightBs02),
+    /* 11 */ BOSS(fightBs03),
+    /* 12 */ BOSS(fightBs04),
+    /* 13 */ BOSS(fightBs05),
+    /* 14 */ BOSS(fightBs05Alternate),
+    /* 15 */ BOSS(fightBs06),
+    /* 16 */ BOSS(fightBs18),
+    /* 17 */ BOSS(fightBs08),
+    /* 18 */ BOSS(fightBs08),
+    /* 19 */ BOSS(fightBs10),
+    /* 20 */ BOSS(fightBs11),
+    /* 21 */ GUARD(fightBs13),
+    /* 22 */ BOSS(fightBs19),
+    /* 23 */ GUARD(fightEm00Sentry),
+    /* 24 */ GUARD(fightEm00Type47),
+    /* 25 */ GUARD(fightEm00Type48),
+    /* 26 */ GUARD(fightEm00Type49),
+    /* 27 */ GUARD(fightEm00Type50),
+    /* 28 */ GUARD(fightEm00Type51),
+    /* 29 */ GUARD(fightEm02Type52),
+    /* 30 */ GUARD(fightEm02Type53),
+    /* 31 */ GUARD(fightEm03),
+    /* 32 */ GUARD(fightEm04Type55),
+    /* 33 */ GUARD(fightEm04Type56),
+    /* 34 */ GUARD(fightEm05Type57),
+    /* 35 */ GUARD(fightEm05Type58),
+    /* 36 */ GUARD(fightEm06),
+    /* 37 */ GUARD(fightEm07),
+    /* 38 */ GUARD(fightEm08),
+    /* 39 */ GUARD(fightEm09),
+    /* 40 */ GUARD(fightEm10),
+    /* 41 */ GUARD(fightEm11Type65),
+    /* 42 */ GUARD(fightEm11Type66),
+    /* 43 */ GUARD(fightEm12Type67),
+    /* 44 */ GUARD(fightEm12Type68),
+    /* 45 */ GUARD(fightEm15),
+    /* 46 */ GUARD(fightEm28),
+    /* 47 */ GUARD(fightEm17),
+    /* 48 */ GUARD(fightEm18Type73),
+    /* 49 */ GUARD(fightEm18Type74),
+    /* 50 */ GUARD(fightEm18Type75),
+    /* 51 */ GUARD(fightEm22),
+    /* 52 */ GUARD(fightEm23),
+    /* 53 */ GUARD(fightEm24),
+    /* 54 */ GUARD(fightEm25),
+    /* 55 */ BOSS(fightPl20),
+    /* 56 */ BOSS(fightPl01),
+    /* 57 */ BOSS(fightPl02),
+    /* 58 */ ON_ALERT(idleStageGuard, interruptIdleGuard),
+    /* 59 */ ON_ALERT(playGuardDialogue, interruptGuardDialogue),
+    /* 60 */ ON_ALERT(playSceneryDialogue, interruptSceneryDialogue),
+    /* 61 */ GUARD(fightEm00Variant),
+    /* 62 */ ALL_STATES(jumpIntoCombat),
+    /* 63 */ ALL_STATES(fightEm12Type67),
+    /* 64 */ GUARD(fightEm02Variant52),
+    /* 65 */ GUARD(fightEm02Variant53),
+    /* 66 */ GUARD(fightEm04Variant55),
+    /* 67 */ GUARD(fightEm04Variant56),
+    /* 68 */ GUARD(fightEm03Variant),
+    /* 69 */ GUARD(fightEm28Variant),
+    /* 70 */ ON_ALERT(playGuardDialogue, interruptGuardDialogue),
+    /* 71 */ BOSS(fightBs21),
+    /* 72 */ BOSS(fightBs22),
+    /* 73 */ GUARD(fightEm29),
+    /* 74 */ GUARD(fightEm00Type109),
+    /* 75 */ GUARD(fightEm00Type110),
+    /* 76 */ GUARD(fightEm30),
+};
+
+#undef BOSS
+#undef GUARD
+#undef ALL_STATES
+#undef ON_ALERT
