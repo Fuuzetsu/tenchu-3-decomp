@@ -800,6 +800,7 @@
 001c7430 001c7430 reviewed Remaining regular enemy combat responses
 001c79e0 001c8360 reviewed EM12 leap, bait and escape checks
 001c8410 001c8410 reviewed Remaining regular enemy combat responses
+001c8a50 001c9b40 reviewed EM15 lunges and EM22 grip
 001c9de0 001c9de0 reviewed Enemy combo decisions and block rates
 001ca050 001ca620 reviewed Remaining regular enemy combat responses
 001cabf0 001cae40 reviewed Guard strikes and lunge follow-ups
@@ -809,6 +810,7 @@
 001cb140 001cb140 reviewed Remaining regular enemy combat responses
 001cb760 001cb760 reviewed Sentry, ranged and melee combat decisions
 001cbdf0 001cc550 reviewed Remaining regular enemy combat responses
+001ccb00 001cd140 reviewed EM15 lunges and EM22 grip
 001cd680 001cd680 reviewed Enemy combo decisions and block rates
 001cd820 001cd820 reviewed Remaining regular enemy combat responses
 001cde20 001ce5e0 reviewed Guard strikes and lunge follow-ups

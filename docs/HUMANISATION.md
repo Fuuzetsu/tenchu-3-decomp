@@ -10541,3 +10541,21 @@ tests exercise the first two rolls and the column boundaries,
 both release paths, bait timing and the leap at both rates.
 The contact, item and guard suites pass under AddressSanitizer
 and UBSan.
+
+## EM15 lunges and EM22 grip
+
+EM15 can approach directly, retreat or step to either side.
+The sidestep turns toward the target first. The charge moves
+through 30 recovery frames and finishes a quarter turn to the
+left. The throw applies 20 damage at frame 132. Its track has
+13 sound and voice records followed by four zero bytes before
+type 70. The host build supplies a zero record for lookahead.
+
+EM22 uses the held actor's countdown and shot subject. The
+uninterrupted hold hits at remaining times 96, 64, 32 and zero.
+Four button or stick presses subtract eight extra ticks. With
+one press each update after entering the loop, only the hit at
+32 remains. The contact tests verify the lunge frame windows,
+charge, paired drop, both strikes, both countdown paths,
+interruption and launch into the common landing handler under
+AddressSanitizer and UBSan.

@@ -3068,3 +3068,9 @@ bytes. The survey counts 5,808 reviewed game functions,
 Matched ten functions, 6,082 instruction bytes, 148 table bytes
 and 132 data bytes. The survey counts 5,818 reviewed game
 functions, 79 generated matches and 125 unclassified entries.
+
+## EM15 lunges and EM22 grip
+
+Matched 12 functions, 7,425 instruction bytes, 445 table bytes
+and 468 data bytes. The survey counts 5,830 reviewed game
+functions, 79 generated matches and 113 unclassified entries.

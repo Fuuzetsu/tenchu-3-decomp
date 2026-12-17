@@ -428,7 +428,8 @@ struct Actor : CollisionBody {
     float hoverGround, unknown524;
     union { short commandCounter, emergencyItem, advanceToPoint; };
     short emergencyItemChosen, unknown52c, unknown52e, unknown530;
-    short blockedFrames, recoveryFrames, unknown536;
+    union { short blockedFrames, holdTicks; };
+    short recoveryFrames, unknown536;
     unsigned hitFlags;
     short lostTargetFrames, alertHistory, knockdownTime;
     signed char ateBait, removeRequested;

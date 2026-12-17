@@ -1,3 +1,6 @@
+#include "em15_actions.h"
+#include "em22_actions.h"
+#include "hit_action.h"
 #include "em12_actions.h"
 #include "em09_actions.h"
 #include "em08_actions.h"
@@ -1316,5 +1319,122 @@ static void em12Grabs()
         player.action = 3;
         held(&first);
         assert(first.phase == 4 && first.animation == 194);
+    }
+}
+
+static void em15Attacks()
+{
+    for (ActorAction attack : {em15Lunge, em15LeftLunge, em15RightLunge, em15BackLunge, em15Charge}) {
+        reset();
+        bool charge = attack == em15Charge;
+        attack(&player);
+        for (int frame : {8, 9, 27, 28}) {
+            player.lighting.frame = frame;
+            player.movement = {};
+            attack(&player);
+            if (frame == 8 || frame == 28 || charge || attack == em15Lunge)
+                assert(!player.movement.x && !player.movement.z);
+            else if (attack == em15BackLunge)
+                assert(player.movement.z > 0);
+            else
+                assert((attack == em15LeftLunge ? 1 : -1) * player.movement.x > 17);
+        }
+        player.flags |= AnimationEnded;
+        attack(&player);
+        assert(lastTrack[0].frame == (charge ? 1 : 8));
+        player.lighting.frame = charge ? 2 : 4;
+        attack(&player);
+        assert(!player.movement.z);
+        ++player.lighting.frame;
+        attack(&player);
+        assert(player.movement.z == (charge ? -60 : -70));
+        player.flags |= AnimationEnded;
+        attack(&player);
+        assert(player.phase == 3);
+        player.movement = {};
+        player.lighting.frame = charge ? 30 : 5;
+        player.flags |= AnimationEnded;
+        attack(&player);
+        assert(!player.movement.z && player.action == 3);
+        assert(player.lighting.rotation.y == (charge ? -1.5707964f : 0));
+    }
+
+    grabPair(em15Grab, em15Held);
+    em15Held(&first);
+    assert(first.shotId == 42 && first.animation == 190 && player.partner == &first);
+    first.lighting.frame = 131;
+    em15Held(&first);
+    assert(!grabDamage && lastTrack[12].frame == 129);
+    ++first.lighting.frame;
+    em15Held(&first);
+    assert(grabDamage == 20 && first.phase == 3);
+    first.flags |= AnimationEnded;
+    em15Held(&first);
+    assert(first.phase == 4 && first.movement.y == 10);
+    player.flags |= AnimationEnded;
+    em15Grab(&player);
+    assert(!first.partner && player.action == 3);
+    first.flags |= ActorLanded;
+    landings = 0;
+    em15Held(&first);
+    assert(first.phase == 6 && first.animation == 43 && landings == 1);
+}
+
+static void em22Attacks()
+{
+    for (ActorAction strike : {em22DoubleStrike, em22Strike}) {
+        reset();
+        strike(&first);
+        strike(&first);
+        if (strike == em22Strike)
+            assert(lastTrack[0].frame == 26 && lastTrack[3].frame == 35);
+        else
+            assert(lastTrack[0].frame == 30 && lastTrack[4].frame == 61);
+        first.flags |= AnimationEnded;
+        strike(&first);
+        assert(first.action == 3 && !(first.flags & AnchorsSet));
+    }
+    for (int path : {0, 1, 2}) {
+        grabPair(em22Grab, em22Held, false, true);
+        assert(first.shotSubject == &first && first.partner == &player);
+        first.flags |= AnimationEnded;
+        em22Held(&first);
+        assert(first.animation == 193 && first.holdTicks == 119 && lastSound == 0x3eb);
+        player.flags |= AnimationEnded;
+        em22Grab(&player);
+        assert(player.animation == 190 && player.phase == 2);
+        if (path == 1) {
+            player.action = 3;
+            em22Held(&first);
+            assert(first.phase == 50 && first.animation == 194);
+            continue;
+        }
+        if (path == 2) {
+            first.pressedButtons = ButtonA;
+            for (int i = 0; i < 4; ++i)
+                em22Held(&first);
+            assert(first.holdTicks == 107 && !first.attack.escapePresses);
+        }
+        captureCuts = landings = 0;
+        holdCutActive = true;
+        drainSource = &first;
+        // Four presses skip eight ticks. With input every update, only 32 is reached.
+        while (first.holdTicks >= 0)
+            em22Held(&first);
+        assert(first.phase == 2 && captureCuts == (path ? 1 : 4));
+        assert(grabDamage == 5 * captureCuts);
+        em22Held(&first);
+        drainSource = nullptr;
+        holdCutActive = false;
+        assert(first.phase == 51 && first.animation == 194);
+        em22Grab(&player);
+        assert(!player.partner && player.animation == 191);
+        first.lighting.frame = 65;
+        first.flags |= AnimationEnded;
+        em22Held(&first);
+        em22Held(&first);
+        em22Held(&first);
+        assert(landings == 1 && first.phase == 54 && first.postAction == moveLaunchedActor);
+        assert(first.dropSpeed == 13.5f && first.animation == 27);
     }
 }
