@@ -2211,3 +2211,9 @@ unclassified entries.
 Ten functions match across 7,943 instruction bytes. The survey
 has 4,237 reviewed functions, 57 generated matches and 1,722
 unclassified entries.
+
+## Stage 3 falling screens and transom
+
+Five functions match across 2,289 instruction bytes. The survey
+has 4,242 reviewed functions, 57 generated matches and 1,717
+unclassified entries.

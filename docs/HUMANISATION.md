@@ -7574,3 +7574,23 @@ stride. The line list checks the transformed world origin and draws
 only the oldest and newest points. Tests inspect the recording,
 light, timing, history and both views' packets. Moving one expired
 slot changes the shared depth and can cull the entire flash.
+
+## Stage 3 falling screens and transom
+
+Stage 3 creates seven screens from offsets in the object block and
+one transom at offset 0x4ce80. The original calls leave the task
+addresses in the return register. The callbacks wait for event 3
+with mission flags exactly 2. Alternate draws advance model animation
+without moving the panels or changing their timers.
+
+Each screen waits zero to nineteen ticks, shakes the camera, tips
+up to a quarter turn and settles at its initial height. Both yaw
+clamps compare against the original sign. At 80 ticks remaining the
+screen emits a wire cloud and burst. The transom bounces 200 units
+below its starting point and emits dust 450 units either side every
+ten ticks from 90 through 40. The last pair coincides with a shake.
+Below 40 ticks both kinds of panel draw on two ticks of every four.
+
+The scenery fixture follows all eight models from the stage loader
+through the event, checks the wire and dust tasks and verifies model
+release both at expiry and when the stage ends early.

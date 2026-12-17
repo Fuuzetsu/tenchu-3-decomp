@@ -49,3 +49,17 @@ struct EventDoor : Task {
 
 void updateEventDoor(void *task);
 extern int stage7ZoneState[16];
+
+struct FallingPanel : Task {
+    ModelLighting model;
+    float floorY;
+    Vec4 velocity, spin;
+    float startYaw;
+    short timer, phase;
+};
+
+FallingPanel *createSlidingScreen(const Vec4 *position, int offset);
+FallingPanel *createTransom(const Vec4 *position);
+void updateSlidingScreen(void *data);
+void updateTransom(void *data);
+void drawFallingPanel(void *data);

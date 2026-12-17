@@ -35,8 +35,6 @@ DATA_SECTION int stage7ZoneState[16] = {};
 void createStage3Lamps();
 void createStage3Props();
 void createStage3Npc();
-void createSlidingScreen(const Vec4 *position, int offset);
-void createTransom(const Vec4 *position);
 void createStage6Lamps();
 void createStage6Fire();
 void createStage7Actors();
