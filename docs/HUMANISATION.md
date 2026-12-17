@@ -2449,7 +2449,7 @@ all 31 slots against delayed test callbacks.
 The stage 9 phase used by actor checks is the shared event index. The
 event manager uses three progress bytes to choose branches. German
 and Spanish voice settings use English scene data. Setting 6 also
-forces the text to English. The 24 image parts retain their payloads
+forces the text to English. The 24 image text lines retain their data
 on reset. The music controller distinguishes stopping with a fade,
 switching tracks and closing immediately. A queued request takes over
 only when the active action clears. The duplicate step reset in the
@@ -10645,4 +10645,29 @@ Tests exercise both routes with button and stick input, sound
 and fade requests, and the real draw queue. The full-screen
 image has the same dimensions at both rates. The Xbox code
 still computes a timing value without using it. Normal,
+AddressSanitizer and UBSan runs pass.
+
+## Scene command interpreter
+
+The manager reads track zero in 32-bit words. The high byte
+chooses the command. Camera and inline caption lengths describe
+payload bytes, the light count describes eight-word records
+and the image length includes its command. The image records
+carry a directory of line offsets. All 12 image commands on
+disc use four to eleven text lines. The per-line state tracks
+alpha, color and delay.
+
+The interpreter records a branch in the character's progress
+when the mission finishes. It distinguishes Rikimaru's stage 4
+and 26 clears from Ayame's stage 26 clear. The Japanese caption
+test compares a sign-extended byte with 65535. That comparison
+cannot succeed and is preserved in the source.
+
+The disc check validates manager payload sizes and runs all
+3,768 tracks independently to their declared ends. It observes
+14,848 scheduled stops, 3,392 camera tracks and eight credits
+requests. The host suite also covers script choices through
+mission completion, props, captions, audio commands, queued
+music and alternate termination. Sound, lighting, credits
+and other external effects use test doubles. Normal,
 AddressSanitizer and UBSan runs pass.

@@ -15,7 +15,47 @@ def words(data, offset, count):
     return unpack_from(f"<{count}I", data, offset)
 
 
-def check_scene(disc, name, requested, stream):
+def scene_commands(track, frames, name):
+    """Check the manager stream independently before running the C++ reader."""
+    fixed = {0x07: 7, 0x48: 3, 0x55: 3, 0x58: 3, 0x5A: 1, 0x6C: 2, 0x6D: 2, 0x74: 1}
+    pos = frame = 0
+    while frame < frames:
+        require(pos < len(track), name)
+        word = track[pos]
+        op, size = word >> 24, word & 0xFFFFFF
+        pos += 1
+        if op == 0x98:
+            require(frame < size <= frames, name)
+            frame = size
+        elif op == 0:
+            require(pos + 2 <= len(track) and track[pos] == 0x764D4143, name)
+            require(size == 8 + 24 * track[pos + 1], name)
+            pos += size // 4
+        elif op == 5:
+            pos += 1 + size // 4
+        elif op == 0x65:
+            pos += 8 * size
+        elif op == 0x66:
+            require(size >= 16 and not size % 4, name)
+            start = pos - 1
+            require(start + size // 4 <= len(track), name)
+            lines = track[pos] >> 16
+            require(0 < lines <= 24 and 16 + 4 * lines <= size, name)
+            offsets = track[pos + 3 : pos + 3 + lines]
+            require(all(16 + 4 * lines <= offset < size for offset in offsets), name)
+            pos += size // 4 - 1
+        else:
+            # No placed props or alternate terminators occur on manager tracks.
+            require(op not in (0x45, 0x99, 0xFF), name)
+            if op in (0x46, 0x47):
+                require(word & 0xFFFF < 4, name)
+            if op == 0x64:
+                require(size >> 16 < 24, name)
+            pos += fixed.get(op, 0)
+    require(pos == len(track) or track[pos] == 0xFFFFFFFF, name)
+
+
+def check_scene(disc, name, requested, stream, commands, stage, player):
     sector, size = disc.locate("media/k2/" + name)
     require(size >= 32, name)
     if not requested:
@@ -36,6 +76,15 @@ def check_scene(disc, name, requested, stream):
     for offset, frames in zip(records[::2], records[1::2]):
         require(previous < offset < size - 32 and not offset % 16 and frames, name)
         previous = offset
+    for cut, (offset, frames) in enumerate(zip(records[::2], records[1::2])):
+        start = 32 + offset
+        end = 32 + records[2 * cut + 2] if cut + 1 < count else size
+        first, second = words(data, start, 2)
+        require(first == 64 and first < second <= end - start and not second % 4, name)
+        length = (second - first) // 4
+        scene_commands(words(data, start + first, length), frames, name)
+        commands.write(pack("<6I", stage, player, cut, count - 1, frames, length))
+        commands.write(data[start + first : start + second])
     stream.write(pack("<I", size))
     stream.write(data)
     return count
@@ -59,7 +108,9 @@ def check_captions(data, name):
 def check_events(disc):
     subprocess.run(["bash", "tools/tests/mission.sh"], check=True)
     output = subprocess.check_output([".build/test-mission", "disc"], text=True)
+    subprocess.run(["bash", "tools/tests/event_commands.sh"], check=True)
     scenes, captions = {}, set()
+    layouts = {}
     absent = set()
     for request in output.splitlines():
         *args, path = request.split()
@@ -76,6 +127,7 @@ def check_events(disc):
                 absent.add(name)
                 continue
             require(scenes.setdefault(name, size) == size, name)
+            layouts.setdefault(name, (stage, player))
         else:
             require(index == 0 and name == f"CSBIN/T{text}P{player}TD.TCD", name)
             if stage in (8, 9):
@@ -96,12 +148,20 @@ def check_events(disc):
             require(str(exc) == f"Missing {path}", name)
         else:
             raise ValueError(f"Unexpected zero-size scene on disc {name}")
-    with subprocess.Popen(
-        [".build/test-mission", "cuts"], stdin=subprocess.PIPE
-    ) as driver:
+    with (
+        subprocess.Popen(
+            [".build/test-mission", "cuts"], stdin=subprocess.PIPE
+        ) as driver,
+        subprocess.Popen(
+            [".build/test-event_commands", "disc"], stdin=subprocess.PIPE
+        ) as commands,
+    ):
         cuts = sum(
-            check_scene(disc, name, size, driver.stdin) for name, size in scenes.items()
+            check_scene(disc, name, size, driver.stdin, commands.stdin, *layouts[name])
+            for name, size in scenes.items()
         )
+        commands.stdin.close()
+        require(commands.wait() == 0, "Scene commands")
         driver.stdin.close()
         require(driver.wait() == 0, "Scene playback")
 
@@ -124,6 +184,7 @@ def check_events(disc):
         (len(captions), blocks, groups, lines, cuts) == (248, 219, 559, 7317, 3768),
         "Event coverage",
     )
+    print(f"{cuts:,} scene command tracks replayed through 14,848 scheduled stops")
     print(
         f"{len(scenes)} K2V headers ({cuts:,} cuts, {cuts * 16:,} tracks, 2 zero-size requests) and {blocks} TCD blocks "
         f"({groups} groups, {lines:,} strings) verified. Skipped {len(absent)} empty scene requests "

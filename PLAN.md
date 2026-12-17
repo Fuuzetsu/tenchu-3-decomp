@@ -3105,3 +3105,10 @@ Matched three functions, 2,059 instruction bytes and 44 BSS
 bytes. Corrected the base of the scene image records and
 rechecked their reset. The survey counts 5,860 reviewed game
 functions, 79 generated matches and 83 unclassified entries.
+
+## Scene command interpreter
+
+Matched one function, 4,732 instruction bytes, five string
+bytes and 32 BSS bytes. The survey counts 5,861 reviewed game
+functions, 79 generated matches and 82 unclassified entries.
+Added scene command replay to the disc tests.

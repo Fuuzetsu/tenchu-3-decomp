@@ -3,13 +3,13 @@
 #include "draw_packets.h"
 #include "task.h"
 
-struct EventImagePart {
+struct EventImageLine {
     int unknown00, unknown04;
     unsigned active, color;
     float alpha, delay;
 };
 
-extern EventImagePart eventImageParts[24];
+extern EventImageLine eventImageLines[24];
 extern unsigned short eventState, eventRequests, eventFlags;
 extern unsigned short eventMask;
 extern signed char eventReady, stageSwapCount;
@@ -21,7 +21,7 @@ extern unsigned char *eventScene, *eventCaptions;
 
 extern signed char eventMusicAction, eventMusicStep, eventOneShot, playingOneShot;
 extern unsigned short eventTrack, defaultStageTrack;
-void clearEventImageParts();
+void clearEventImageLines();
 void initEventMusic();
 void updateEventMusic();
 void restoreStageMusic();
@@ -77,7 +77,7 @@ struct EventManager : Task {
     unsigned flags;
     unsigned char *commands;
     short captionIndex, unknown62;
-    EventCaption top, bottom;
+    union { struct { EventCaption top, bottom; }; EventCaption captions[2]; };
     unsigned *lights;
     signed char (*trigger)();
     signed char propState[4];
@@ -88,7 +88,8 @@ struct EventManager : Task {
     unsigned char lastCut, branching, skipCut, nextCut, endA, endB;
     unsigned char choiceA, choiceB, unknown120[10];
     short unknown12a;
-    int unknown12c, ready;
+    int unknown12c;
+    unsigned ready;
 };
 
 extern unsigned short previousEventMode;
@@ -192,3 +193,9 @@ extern unsigned short eventChoice, eventImageIndex;
 extern ChoicePosition choicePositions[2];
 extern unsigned char *eventImages[4];
 void drawEventChoices(EventManager *manager);
+
+extern signed char queuedMusicAction, queuedTrack, queuedOneShot;
+extern unsigned short imageFrame, imageLineCount, imageTextX, imageTextY;
+extern unsigned short imageStagger, imageFadeOut;
+extern float imageStep, imageTime, imageDelay, imageFadeRate;
+extern unsigned *imageCommand;

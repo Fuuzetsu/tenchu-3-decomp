@@ -14,19 +14,19 @@ unsigned gameFlags, missionFlags, pressedButtons[2], stickButtons[2];
 int forceControllerCheck;
 short currentStage;
 unsigned short stageLayout;
-unsigned char eventRoute[4];
 
 static int sounds, fades;
 static unsigned short lastSound;
 int playOnChannel(unsigned short id, unsigned char channel)
 {
-    assert(channel == 17);
+    assert(channel < 24);
     lastSound = id;
     return ++sounds;
 }
 void startFade(int frames, FadeMode mode)
 {
-    assert(frames == 15 && mode == FromHalfBlack);
+    if (mode == FromHalfBlack || mode == ToHalfBlack)
+        assert(frames == 15);
     ++fades;
 }
 void selectPacketLayer(int, int enable) { assert(enable); }
@@ -50,7 +50,7 @@ static void input(EventManager &manager, unsigned pad, unsigned stick, int choic
     assert(commands[3].textured[0].y == 2 * choicePositions[choice].y + 16);
 }
 
-int main()
+void checkEventChoice()
 {
     EventManager manager = {};
     manager.choiceA = 7;
