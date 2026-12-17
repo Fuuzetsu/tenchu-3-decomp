@@ -8091,3 +8091,27 @@ real hand through checkSpecialContact and trappedAction. It follows
 72 button presses at 60 Hz through escape, checks both supporting
 positions, and exercises a missed reach at 50 Hz, area suspension
 and shutdown when the player disappears.
+
+## Hot spring and stage 3 wall hazards
+
+SPRING checks state bit 2 and five strict position limits. Until
+the first full minute it heals two points per second, clamped
+to maximum health. At the minute boundary it starts taking five
+points per second down to one. Each damaging tick resets a five
+second cooldown. Re-entry during that time immediately resumes
+damage. The spring records both sides of each health change for
+the gauge.
+
+At 0x2de522 the healing branch passes the small spring task
+to clearActorEffect. The actor fields that routine touches are
+outside the spring allocation. The native test checks the actual
+argument through a stand-in, without dereferencing it. It covers
+both timing modes, partial and full cooldown, health limits,
+the first damaging tick and shutdown.
+
+Stage 3 starts four SINOBI tasks. Two follow the player along
+the first matching strip, restricted to its endpoints. Three
+strips follow X and two follow Z. The other two tasks use fixed
+positions and area visibility. All four deliver two damage via
+category 13010. The test checks each region, exclusive boundaries,
+clamping, collision flags, visibility and both exit callbacks.

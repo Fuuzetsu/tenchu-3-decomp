@@ -2388,3 +2388,10 @@ Fifteen functions match across 4,501 instruction bytes and 16
 jump table bytes, with 32 bytes of trigger data and the HANDS
 task name. The survey has 4,471 reviewed functions, 57 generated
 matches and 1,488 unclassified entries.
+
+## Hot spring and stage 3 wall hazards
+
+Eight functions match across 1,984 instruction bytes with 272
+bytes of strip and fixed positions plus two task names. The
+survey has 4,479 reviewed functions, 57 generated matches and
+1,480 unclassified entries.

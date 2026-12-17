@@ -147,6 +147,10 @@ case "${1:-}" in
         src/stage/{actor_status,item_lifetime,nearest_actor,revival_action}.cpp src/collision/{body,body_list}.cpp \
         src/math/{angles,copy,distance,matrix,orientation,products,projection,rotation,transform,truncate,vector}.cpp -o .build/test-bees
     .build/test-bees
+    "${host[@]}" tools/tests/stage_hazards.cpp \
+        src/stage/{hot_spring,wall_hazard}.cpp \
+        src/collision/{body,body_list}.cpp src/math/copy.cpp -o .build/test-stage_hazards
+    .build/test-stage_hazards
     "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
         src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \
         src/audio/{music,names,playback,position,sample,spatial,stream,track_cache}.cpp -o .build/test-audio
