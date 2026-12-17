@@ -2916,3 +2916,9 @@ functions, 79 generated matches and 373 unclassified entries.
 Matched nine functions, 6,586 instruction bytes, 253 table bytes,
 881 data bytes and six BSS bytes. The survey counts 5,579 reviewed
 game functions, 79 generated matches and 364 unclassified entries.
+
+## BS05 two-hit chain, rush and capture
+
+Matched ten functions, 4,167 instruction bytes, 267 table bytes
+and 1,146 data bytes. The survey counts 5,589 reviewed game
+functions, 79 generated matches and 354 unclassified entries.

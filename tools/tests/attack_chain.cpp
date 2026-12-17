@@ -1,3 +1,4 @@
+#include "bs05_actions.h"
 #include "bs02_actions.h"
 #include "bs01_actions.h"
 #include "bs16_actions.h"
@@ -1413,6 +1414,59 @@ static void bs02Player()
     }
 }
 
+static void bs05Attacks()
+{
+    for (bool player : {false, true}) {
+        ActorAction combo = player ? bs05Combo : bs05GuardCombo;
+        reset(player);
+        combo(&fighter);
+        assert(played == lists[8] && fighter.animation == 116 && fighter.attack.window->lastFrame == 27);
+        fighter.lighting.frame = 16;
+        fighter.pressedButtons = ButtonX;
+        combo(&fighter);
+        assert(fighter.animation == 116 && fighter.attack.nextPhase == 2);
+        fighter.pressedButtons = 0;
+        ++fighter.lighting.frame;
+        combo(&fighter);
+        assert(fighter.animation == 117 && fighter.phase == 2);
+        combo(&fighter);
+        assert(played == lists[9] && fighter.attack.readInput == idleActor);
+    }
+
+    reset(true);
+    bs05Combo(&fighter);
+    fighter.queuedInput = 1;
+    fighter.lighting.frame = 17;
+    fighter.pressedButtons = ButtonX;
+    bs05Combo(&fighter);
+    assert(fighter.action == 58);
+
+    for (auto strike : {bs05Strike, bs05Rush, bs05AlternateAttack}) {
+        reset(false);
+        fighter.actionBlends = blends;
+        targetTurns = 0;
+        strike(&fighter);
+        if (strike == bs05Strike) {
+            assert(fighter.animation == 119 && played == lists[11] && !targetTurns);
+        } else {
+            bool rush = strike == bs05Rush;
+            assert(fighter.animation == (rush ? 191 : 120) && targetTurns == 1);
+            fighter.flags |= AnimationEnded;
+            strike(&fighter);
+            assert(played == lists[14] && fighter.animation == (rush ? 192 : 121));
+            assert(fighter.movement.z == (rush ? -25 : 0) && targetTurns == 2);
+            if (rush) {
+                fighter.flags |= AnimationEnded;
+                strike(&fighter);
+                assert(fighter.animation == 193 && fighter.movement.z == -47.5f);
+            }
+        }
+        fighter.flags |= AnimationEnded;
+        strike(&fighter);
+        assert(fighter.action == 3 && !(fighter.combatFlags & InhibitPatrolAction));
+    }
+}
+
 int main()
 {
     windows();
@@ -1434,4 +1488,5 @@ int main()
     bs01Strikes();
     bs02Decisions();
     bs02Player();
+    bs05Attacks();
 }

@@ -1,3 +1,4 @@
+#include "bs05_actions.h"
 #include "bs01_actions.h"
 #include "bs16_actions.h"
 #include "bs00_actions.h"
@@ -919,5 +920,70 @@ static void bs01Pairs()
         player.flags |= AnimationEnded;
         holder(&player);
         assert(!player.partner && player.action == 3 && !first.cameraMode);
+    }
+}
+
+static void bs05Pairs()
+{
+    for (int slot = 0; slot < 18; ++slot)
+        assert((bs05Events[slot] != bs05AlternateEvents[slot]) == (slot == 14 || slot == 15));
+    for (int path : {0, 1, 2, 3}) {
+        reset();
+        player.type->eventLists = bs05Events;
+        player.shotSubject = &first;
+        first.shotTarget = first.grabPartner = &player;
+        first.sharedAnimations = player.animations;
+        player.action = 38;
+        first.action = 39;
+        bs05Capture(&player);
+        bs05CaptureVictim(&first);
+        bs05CaptureVictim(&first);
+        assert(player.animation == 195 && first.animation == 196 && first.shotId == 46);
+        if (path == 2) {
+            actions[73] = active;
+            player.action = 3;
+            player.lighting.frame = 429;
+            bs05CaptureVictim(&first);
+            assert(first.phase == 100);
+            bs05CaptureVictim(&first);
+            assert(first.action == 73 && player.damageFlags == 0x8f0002);
+        } else if (path == 3) {
+            first.action = 3;
+            player.flags |= AnimationEnded;
+            bs05Capture(&player);
+            assert(player.phase == 100);
+            bs05Capture(&player);
+            assert(player.phase == 101 && player.animation == 194);
+            player.flags |= AnimationEnded;
+            bs05Capture(&player);
+            assert(player.action == 3);
+        } else {
+            grabDamage = 0;
+            first.statusFlags = path;
+            player.lighting.frame = 375;
+            bs05Capture(&player);
+            assert(lastTrack == bs05Events[15]);
+            for (ActorFrameEvent *event = lastTrack; event->type != FrameEnd; ++event) {
+                if (event->type != FrameParamCallback)
+                    continue;
+                auto callback = (ActorParamAction)(unsigned long)event->value;
+                assert(event->frame == 375 && callback == bs05CaptureHit);
+                callback(&player, &event->param);
+            }
+            assert(grabDamage == (path ? 17.5f : 25.0f) && healthCalls == 1);
+            player.lighting.frame = 430;
+            player.action = 3;
+            bs05CaptureVictim(&first);
+            assert(first.phase == 3);
+            landings = 0;
+            first.lighting.frame = 447;
+            first.flags |= AnimationEnded;
+            bs05CaptureVictim(&first);
+            assert(landings == 1 && first.animation == 43 && first.phase == 4);
+            player.action = 38;
+            player.flags |= AnimationEnded;
+            bs05Capture(&player);
+            assert(!player.partner && player.action == 3 && !(player.combatFlags & 0x30040));
+        }
     }
 }

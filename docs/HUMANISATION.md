@@ -10102,3 +10102,22 @@ The boss, projectile and paired-action tests exercise both
 timing modes, charge exits, both passes, shot counts and aim,
 range, impact, terrain, stage exit and the two landings.
 AddressSanitizer and UBSan pass.
+
+## BS05 two-hit chain, rush and capture
+
+The guard and player share a frame 17 to 27 window and the
+same two clips. The player checks for a different action
+before accepting the follow-up. The guard takes X directly.
+The two event tables differ only at indices 14 and 15. The
+first uses a three-clip rush and a capture. The second uses
+a stationary strike and repeats the opening track.
+
+The rush applies the current speed before multiplying it by
+0.9, including on the last frame. The capture deals 25 damage
+through a callback at frame 375. The victim checks for an
+interrupted holder until frame 430. If the victim leaves
+first the holder plays clip 194 instead of the normal turn.
+
+The chain and contact tests check early input, action priority,
+movement, the two tables, both interruption paths, protection
+and the frame 430 boundary. AddressSanitizer and UBSan pass.
