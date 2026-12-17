@@ -209,15 +209,15 @@ int main()
     progress.flags[4] = -1;
     textLanguage = Spanish;
     for (voiceLanguage = 0; voiceLanguage < 7; ++voiceLanguage) {
-        for (EventLight &light : eventLights)
-            light.active = light.color = 9;
+        for (EventImagePart &part : eventImageParts)
+            part.active = part.color = 9;
         resetMissionScript();
         assert(eventRoute[0] == 1 && eventRoute[1] == 2 && eventRoute[2] == 255 && !eventRoute[3]);
         assert(eventVoice == (voiceLanguage == German || voiceLanguage == Spanish || voiceLanguage == 6 ?
                               English : voiceLanguage));
         assert(eventText == (voiceLanguage == 6 ? English : Spanish));
-        for (const EventLight &light : eventLights)
-            assert(!light.active && light.color == 9);
+        for (const EventImagePart &part : eventImageParts)
+            assert(!part.active && part.color == 9);
     }
     checkStartup();
     checkRelease();

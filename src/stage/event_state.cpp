@@ -7,7 +7,7 @@
 #include "stage_control.h"
 #include "stage_transition.h"
 
-DATA_SECTION EventLight eventLights[24] = {};
+DATA_SECTION EventImagePart eventImageParts[24] = {};
 DATA_SECTION unsigned short eventState = 0;
 DATA_SECTION short eventCut = 0;
 DATA_SECTION unsigned short eventRequests = 0;
@@ -28,10 +28,10 @@ DATA_SECTION unsigned short captionsEnabled = 0;
 DATA_SECTION unsigned short eventVoice = 0;
 DATA_SECTION unsigned short eventText = 0;
 
-void clearEventLights()
+void clearEventImageParts()
 {
     for (int i = 0; i < 24; ++i)
-        eventLights[i].active = 0;
+        eventImageParts[i].active = 0;
 }
 
 void resetMissionScript()
@@ -65,7 +65,7 @@ void resetMissionScript()
     eventRoute[2] = progress.flags[4];
     eventRoute[3] = 0;
     captionsEnabled = 1;
-    clearEventLights();
+    clearEventImageParts();
 
     switch (voiceLanguage) {
     case 6:

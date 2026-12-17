@@ -3098,3 +3098,10 @@ data bytes. The survey counts 5,849 reviewed game functions,
 Matched eight functions, 4,332 instruction bytes and 24 BSS
 bytes. The survey counts 5,857 reviewed game functions,
 79 generated matches and 86 unclassified entries.
+
+## Branch selection and scene images
+
+Matched three functions, 2,059 instruction bytes and 44 BSS
+bytes. Corrected the base of the scene image records and
+rechecked their reset. The survey counts 5,860 reviewed game
+functions, 79 generated matches and 83 unclassified entries.

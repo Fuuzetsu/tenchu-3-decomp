@@ -2449,7 +2449,7 @@ all 31 slots against delayed test callbacks.
 The stage 9 phase used by actor checks is the shared event index. The
 event manager uses three progress bytes to choose branches. German
 and Spanish voice settings use English scene data. Setting 6 also
-forces the text to English. The 24 light slots retain their payloads
+forces the text to English. The 24 image parts retain their payloads
 on reset. The music controller distinguishes stopping with a fade,
 switching tracks and closing immediately. A queued request takes over
 only when the active action clears. The duplicate step reset in the
@@ -10625,3 +10625,24 @@ before a multiple of six can still play.
 Tests cover both camera paths, skipped speech cues, held and
 normal cuts, disguise expiry, both action resets, checkpoint
 ownership and shutdown. AddressSanitizer and UBSan pass.
+
+## Branch selection and scene images
+
+The two answers, instruction row and cursor are separate
+sprites. Up takes priority over down. The navigation sound only
+plays on a change and A accepts the new choice immediately.
+The selection updates the cut pair and one bit in the current
+character's route byte. Bits above seven are truncated.
+
+The scene image commands identify the 24 records once labeled
+as lights. Each has color, alpha and a staggered delay. Their
+first two words remain unknown. The reset targets the third
+word in every record. This accounts for the two layer selectors
+immediately following the records. The actual scene lights use
+a separate track.
+
+Tests exercise both routes with button and stick input, sound
+and fade requests, and the real draw queue. The full-screen
+image has the same dimensions at both rates. The Xbox code
+still computes a timing value without using it. Normal,
+AddressSanitizer and UBSan runs pass.

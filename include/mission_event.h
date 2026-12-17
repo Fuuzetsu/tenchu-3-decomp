@@ -3,13 +3,13 @@
 #include "draw_packets.h"
 #include "task.h"
 
-struct EventLight {
+struct EventImagePart {
+    int unknown00, unknown04;
     unsigned active, color;
-    float intensity, distance;
-    int unknown10, unknown14;
+    float alpha, delay;
 };
 
-extern EventLight eventLights[24];
+extern EventImagePart eventImageParts[24];
 extern unsigned short eventState, eventRequests, eventFlags;
 extern unsigned short eventMask;
 extern signed char eventReady, stageSwapCount;
@@ -21,7 +21,7 @@ extern unsigned char *eventScene, *eventCaptions;
 
 extern signed char eventMusicAction, eventMusicStep, eventOneShot, playingOneShot;
 extern unsigned short eventTrack, defaultStageTrack;
-void clearEventLights();
+void clearEventImageParts();
 void initEventMusic();
 void updateEventMusic();
 void restoreStageMusic();
@@ -86,7 +86,7 @@ struct EventManager : Task {
     SolidPacket blackout;
     unsigned char unknown110[8];
     unsigned char lastCut, branching, skipCut, nextCut, endA, endB;
-    unsigned char unknown11e[12];
+    unsigned char choiceA, choiceB, unknown120[10];
     short unknown12a;
     int unknown12c, ready;
 };
@@ -185,3 +185,10 @@ void processActorTrack(Actor *actor);
 void updateEventMouth(Actor *actor);
 void advanceEventCamera(EventManager *manager);
 int eventTicks(int frames);
+
+struct ChoicePosition { int x, y; };
+extern int choiceTextLayer, choiceArrowLayer;
+extern unsigned short eventChoice, eventImageIndex;
+extern ChoicePosition choicePositions[2];
+extern unsigned char *eventImages[4];
+void drawEventChoices(EventManager *manager);

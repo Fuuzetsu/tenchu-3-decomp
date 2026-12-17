@@ -533,7 +533,9 @@
 000bd580 000bd580 reviewed Flame tasks, event lights and heat shimmer
 000bd810 000bdfb0 reviewed Actor playback, speech and camera tracks
 000be010 000be800 reviewed Cutscene props and joint light
+000be960 000be960 reviewed Branch selection and scene images
 000bec40 000bec40 reviewed Scene playback and sound banks
+000bed70 000bf0f0 reviewed Branch selection and scene images
 000bf2b0 000bf2b0 reviewed Stage lifecycle and event state
 000bf2f0 000bf2f0 reviewed Boss and exit zone completion checks
 000bf360 000bf360 reviewed Actor playback, speech and camera tracks
