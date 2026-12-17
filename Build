@@ -178,7 +178,8 @@ case "${1:-}" in
         src/stage/heart.cpp src/math/{angles,copy,distance,matrix,orientation,products,projection,rotation,transform,vector}.cpp -o .build/test-heart
     .build/test-heart
     "${host[@]}" tools/tests/stage_fixtures.cpp \
-        src/stage/{drop_doors,event_triggers,seal_gates,stage4_walls}.cpp src/items/carried.cpp \
+        src/stage/{ceiling_trap,position,revolving_walls}.cpp src/math/{matrix,projection,rotation,transform}.cpp \
+        src/stage/{actor_status,drop_doors,event_triggers,guillotines,seal_gates,stage4_walls}.cpp src/items/carried.cpp \
         src/stage/{fixtures,gears,lamps,prop_task,scenery_files,scenery_tasks}.cpp \
         src/stage/{bounds,door_data,door_zone,event_bosses,scene_figures}.cpp src/collision/{body,body_list}.cpp \
         src/system/{block_pool,game_state,task}.cpp src/math/{angles,copy,distance,vector}.cpp -o .build/test-stage_fixtures
@@ -539,7 +540,7 @@ case "${1:-}" in
         src/stage/{actor_action,actor_attack,actor_status,aim_turn,grapple_ground,surfaces}.cpp \
         src/stage/{actor_footing,actor_movement,actor_pair_motion,actor_pairing,enemy_init}.cpp \
         src/stage/{wall_alignment,wall_cling,wall_follow,wall_probes,bounds,box_queries,stage0_regions,control}.cpp src/collision/grid.cpp \
-        src/stage/{actor_hit,actor_drop,wall_action,wall_jump,wall_views}.cpp src/model/cloth.cpp \
+        src/stage/{actor_hit,actor_drop,revolving_walls,wall_action,wall_jump,wall_views}.cpp src/model/cloth.cpp \
         src/stage/{actor_steps,actor_walls,terrain_walls}.cpp \
         src/stage/{actor_ground,actor_position,actor_vertical,actor_floor,terrain_contact}.cpp \
         src/stage/{fall_action,fall_motion,fall_attack,wall_kick}.cpp src/model/submit.cpp \

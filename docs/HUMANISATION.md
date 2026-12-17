@@ -9573,3 +9573,32 @@ three seals, item denial, event walls on all layouts, forward
 and reverse entry, latching and checkpoint calls. Camera, sound,
 fade, model and checkpoint operations use test callbacks.
 AddressSanitizer and UBSan pass.
+
+## Stage 7 passages, blade cycles and falling ceiling
+
+Areas 60 through 69 select inclusive passage boxes. Both the
+camera number and the wall file order vary independently of
+the area number. The player sets bit 31 after blending. The
+wall holds the player for 30 updates, rotates both transforms
+three degrees per update for 60 updates, then waits for the
+camera to release control. It preserves the separate area
+trigger bits on exit.
+
+Two guillotines start 120 updates apart. They pause for 60
+counts at the bottom and refresh the collision serial before
+rising. Movement continues away from layer 6, but the hit
+segment only follows the blade on that layer. The two event
+gates use different conditions on Ayame's layout.
+
+The ceiling warning shakes every eight ticks. The initial
+timer and the exit timer test the old count. The first of
+twelve descents skips the normal wait. A separate flag selects
+camera 11 and the final drop. The alternate callback updates
+bounds without submitting a draw.
+
+The wall action test now enters a real passage volume. Task
+tests use the game rotation and movement routines with host
+matrix arithmetic to check the half turn and retained height.
+They cover both blade cycles, the ceiling's lower stop, timer
+edges, area exit and the easy-mode fade path. Camera, rendering,
+sound and fade completion use test callbacks.

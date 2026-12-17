@@ -33,14 +33,7 @@ DATA_SECTION int stage6PropFile = 363;
 DATA_SECTION SceneryPlacement stage6Prop = {4992, {7197, -2676, -3900, 1}, 64};
 DATA_SECTION int stage7ZoneState[16] = {};
 
-void createStage3Lamps();
 void createStage3Props();
-void createStage3Npc();
-void createStage6Lamps();
-void createStage7Actors();
-void createStage7Traps();
-void createStage7Gears();
-void createStage7LargeGear();
 
 int startStage3()
 {

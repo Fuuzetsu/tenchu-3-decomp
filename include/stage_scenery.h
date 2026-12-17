@@ -153,3 +153,10 @@ int handleProp2(CollisionGroup *geometry, unsigned char variant);
 int handleProp4(CollisionGroup *geometry, unsigned char variant);
 int handleProp5(CollisionGroup *geometry, unsigned char variant);
 int handleProp7(CollisionGroup *geometry);
+
+void createStage7Traps();
+void createStage7Gate(CollisionGroup *geometry);
+extern Vec4 stage7CameraEye;
+void createRevolvingWall(CollisionGroup *geometry);
+int inCeilingTrapArea();
+void createCeilingTrap();

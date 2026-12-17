@@ -2781,3 +2781,10 @@ candidates, 79 generated matches and 645 unclassified entries.
 Matched six functions, 3,996 instruction bytes, 122 table
 bytes and 425 data bytes. The count is 5,304 reviewed game
 candidates, 79 generated matches and 639 unclassified entries.
+
+## Stage 7 passages, blade cycles and falling ceiling
+
+Recovered 16 functions, 5,527 instruction bytes, 76 table
+bytes, 607 data bytes and 16 BSS bytes. The survey counts
+5,320 reviewed functions, 79 generated matches and 623
+unclassified entries.

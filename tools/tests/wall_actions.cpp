@@ -2,6 +2,7 @@
 #include "continue.h"
 #include "item_manager.h"
 #include "model_pool.h"
+#include "stage_callbacks.h"
 
 unsigned stageEffectFlags;
 Model::Model() {}
@@ -197,8 +198,6 @@ static void checkWallJumps()
     actorBodyCount = 0;
 }
 
-static int atPassage() { return 1; }
-
 static void checkWallActions()
 {
     checkWallCloth();
@@ -223,12 +222,17 @@ static void checkWallActions()
     assert(actor.wall.state == 0 && actor.animation == 146);
 
     enterWall();
-    stageZoneCheck = atPassage;
+    Mission room = {};
+    room.player = &actor;
+    mission = &room;
+    currentArea = 60;
+    actor.position = {1250, -1750, -2000, 1};
+    stageZoneCheck = checkStage7Zone;
     actor.updateAction(&actor);
     assert(actor.flags & ActorInEvent);
     actor.flags &= ~AnimationBlending;
     actor.updateAction(&actor);
-    assert(stageEffectFlags & 0x80000000);
+    assert(stageEffectFlags == 0x80000001);
     actor.updateAction(&actor);
     assert(!cameraChanges);
     stageEffectFlags = 0;
@@ -237,6 +241,8 @@ static void checkWallActions()
     assert(cameraChanges == 1 && cameraRefreshes == 1);
     assert(!actor.wall.state && !(actor.flags & ActorInEvent));
     stageZoneCheck = nullptr;
+    currentArea = 0;
+    mission = nullptr;
 
     for (int side : {-1, 1}) {
         enterWall();

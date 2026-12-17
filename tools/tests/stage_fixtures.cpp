@@ -1,3 +1,7 @@
+#include "continue.h"
+#include "save.h"
+#include "stage_callbacks.h"
+#include "test_view.h"
 #include "camera_control.h"
 #include "pause.h"
 #include "actor_events.h"
@@ -34,7 +38,6 @@ Actor *playerActors[] = {&player, nullptr};
 ActorType *actorTypes[114];
 unsigned char *stageEffectData = objects;
 unsigned char loadedAreas[8];
-signed char stageEventIndex;
 unsigned short stageEventFlags, stageLayout;
 float nearestEnemyDistance[2];
 static int marks, pickups, actorDraws, channels, blends;
@@ -112,7 +115,7 @@ void updateModelBounds(ModelLighting *) { ++bounds; }
 int drawModel(ModelLighting *, int mode)
 {
     ++draws;
-    assert(mode == 2 && draws == bounds);
+    assert((mode == 2 || mode == 0x802) && draws == bounds);
     return 1;
 }
 
@@ -367,7 +370,7 @@ signed char currentArea;
 Stage4Group stage4Groups[2];
 LightVolume lightVolumes[VolumeCount];
 unsigned activeEnemyVolumes;
-static int facing, busy, allowTransition, transition, sounds, fade;
+static int allowTransition, transition, sounds, fade;
 static FadeMode fadeMode;
 
 void startFade(int frames, FadeMode mode) { fade = frames; fadeMode = mode; }
@@ -378,11 +381,12 @@ void playActorSound(unsigned short id, CollisionBody *body)
 }
 void playPositionSound(unsigned short id, const Vec4 *p)
 {
-    assert((id == 0xbfb || id == 0xc73) && p == &mesh[0]->position);
+    if (id == 0xcb8)
+        assert(p == &mesh[0]->position || p == &mesh[1]->position);
+    else
+        assert((id == 0xbfb || id == 0xc73) && p == &mesh[0]->position);
     ++sounds;
 }
-int actorFacing(Actor *) { return facing; }
-int actorBusy(Actor *) { return busy; }
 int beginAreaTransition(int frames, unsigned short index, unsigned short flags)
 {
     assert(frames == ((gameFlags & Timing50Hz) ? 25 : 30) && !flags);
@@ -401,17 +405,17 @@ static void doors()
         assert(handleProp2(&group, i) && loads == 1 && files[0] == 231 + i);
         float y = mesh[0]->position.y;
         sounds = transition = allowTransition = 0;
-        facing = 3;
-        busy = 1;
+        player.rotation.y = -1.5f;
+        player.stateFlags = 4;
         runTasks(0);
         assert(!draws);
         inArea = 1;
         runTasks(0);
-        busy = 0;
-        facing = 1;
+        player.stateFlags = 0;
+        player.rotation.y = 1.5f;
         runTasks(0);
         assert(!transition && draws == 2);
-        facing = 3;
+        player.rotation.y = -1.5f;
         runTasks(0);
         assert(transition == i + 1 && !sounds && !group.flags);
         allowTransition = 1;
@@ -515,11 +519,142 @@ static void walls()
     }
 }
 
+SaveBuffer gameSave;
+unsigned stageEffectFlags;
+static int cameraId, effects, faded, ceilingHits, ceilingShakes;
+static unsigned char *cameraDone;
+void startCameraEvent(int player, int id, unsigned char *finished, Vec4 *eye, unsigned char skip)
+{
+    assert(!player && !skip && !*finished && eye == &stage7CameraEye);
+    cameraDone = finished;
+    cameraId = id;
+}
+void endCameraEvent(int player)
+{
+    assert(!player && cameraId && *cameraDone);
+    cameraId = 0;
+}
+int playEffect(unsigned short id, unsigned char source)
+{
+    assert(!source);
+    if (id == 0xca3)
+        ++ceilingHits;
+    else
+        assert(id == 0xca2 || id == 0xc9e || id == 0x3f4);
+    return ++effects;
+}
+int fadeComplete() { return faded; }
+
+static void passage()
+{
+    begin();
+    initView();
+    stageEffectFlags = 0;
+    currentArea = 59;
+    assert(!checkStage7Zone());
+    currentArea = 70;
+    assert(!checkStage7Zone());
+    currentArea = 60;
+    player.position = {1209, -1750, -2000, 1};
+    assert(!checkStage7Zone());
+    player.position.x = 1210;
+    assert(checkStage7Zone() && stageEffectFlags == 1);
+    player.position = player.stagePosition = player.lighting.position = {1250, -1750, -2000, 1};
+    CollisionGroup group = {};
+    group.index = 16;
+    sounds = 0;
+    createRevolvingWall(&group);
+    runTasks(0);
+    assert(!cameraId && files[0] == 402);
+    stageEffectFlags |= 0x80000400;
+    runTasks(0);
+    assert(cameraId == 1 && !sounds);
+    for (int i = 0; i < 30; ++i)
+        runTasks(0);
+    assert(!sounds && mesh[0]->rotation.y == 0);
+    for (int i = 0; i < 60; ++i)
+        runTasks(0);
+    assert(sounds == 2 && loads == 1 && player.position.y == -1750);
+    assert(absoluteValue(player.position.x - 1450.0f) < 0.01f);
+    assert(absoluteValue(player.position.z + 2000.0f) < 0.01f);
+    runTasks(0);
+    assert(stageEffectFlags == 0x80000401);
+    *cameraDone = 1;
+    runTasks(0);
+    assert(!cameraId && stageEffectFlags == 0x400);
+    closeStage();
+}
+
+static void ceiling()
+{
+    begin();
+    gameSave.data.difficulty = 1;
+    currentArea = 68;
+    stageEffectFlags = 0x20000000;
+    createCeilingTrap();
+    assert(files[0] == 419 && mesh[0]->position.y == -5450);
+    inArea = 1;
+    runTasks(1);
+    assert(!draws && bounds == 1);
+    inArea = 0;
+    for (int i = 0; i < 122; ++i)
+        runTasks(0);
+    assert(effects == 1 && ceilingShakes == 16);
+    runTasks(0);
+    assert(effects == 2 && ceilingShakes == 17);
+    for (int i = 0; i < 1800 && !cameraId; ++i)
+        runTasks(0);
+    assert(cameraId == 11 && stageEffectFlags == 0x60000000 && ceilingShakes == 41);
+    for (int i = 0; i < 100; ++i)
+        runTasks(0);
+    assert(ceilingHits == 1 && mesh[0]->position.y == -3750);
+    *cameraDone = 1;
+    runTasks(0);
+    assert(!cameraId);
+    closeStage();
+
+    begin();
+    effects = 0;
+    currentArea = 67;
+    createCeilingTrap();
+    inArea = 1;
+    for (int i = 0; i < 62; ++i)
+        runTasks(0);
+    assert(draws == 62 && !effects);
+    runTasks(0);
+    assert(draws == 62 && !releases);
+    runTasks(0);
+    assert(releases == 1);
+
+    begin();
+    currentArea = 77;
+    gameSave.data.difficulty = 0;
+    player.health = 0;
+    createCeilingTrap();
+    inArea = 1;
+    runTasks(0);
+    assert(!effects && draws == 1);
+    stageSignals = 16;
+    runTasks(0);
+    assert(draws == 2);
+    faded = 1;
+    runTasks(0);
+    runTasks(0);
+    runTasks(0);
+    assert(draws == 3 && releases == 1 && !effects);
+}
+
 static int shakes, checkpoints;
 void requestCheckpoint() { ++checkpoints; }
 void shakeCamera(int player, int index, int type, const Vec4 *p)
 {
-    assert(player == -1 && index == 1 && !type && p == &mesh[0]->position);
+    assert(player == -1 && !type && p == &mesh[0]->position);
+    if (files[0] == 419) {
+        assert(index >= 0 && index <= 2);
+        ++ceilingShakes;
+        return;
+    }
+    assert(index == 1);
     ++shakes;
 }
 
@@ -607,6 +742,89 @@ static void sealGates()
     closeStage();
 }
 
+static void guillotines()
+{
+    begin();
+    initBodyLists();
+    createStage7Traps();
+    assert(actorBodyCount == 2 && loads == 2 && files[0] == 418);
+    StageMechanism *first = (StageMechanism *)actorBodies[0];
+    StageMechanism *second = (StageMechanism *)actorBodies[1];
+    if (first->slot) {
+        StageMechanism *tmp = second;
+        second = first;
+        first = tmp;
+    }
+    assert(!first->timer && second->timer == 120);
+    assert(first->shape == 3 && first->damage == 10 && first->segmentRadius == 200);
+    int serial = first->serial;
+    sounds = 0;
+    stageLayout = 1;
+    player.areaLayer = 6;
+    stage7CurrentArea = 10;
+    runTasks(0);
+    assert(!sounds && !draws && second->timer == 120);
+    stageEventIndex = 2;
+    runTasks(0);
+    assert(sounds == 1 && draws == 2 && second->timer == 119);
+    assert(first->segmentStart.x == 2400 && first->segmentEnd.x == 2800);
+    assert(first->segmentStart.y == -5345.5f && first->segmentEnd.y == -5545.5f);
+    player.areaLayer = 5;
+    runTasks(0);
+    assert(first->model.position.y == -5642.5f && first->position.y == -5645.5f);
+    assert(first->segmentStart.y == -5345.5f && draws == 2);
+    player.areaLayer = 6;
+    stage7CurrentArea = 0;
+    for (int i = 0; i < 50 && first->phase == 1; ++i)
+        runTasks(0);
+    assert(first->position.y == -4725 && first->timer == 60 && draws == 2);
+    for (int i = 0; i < 60; ++i)
+        runTasks(0);
+    assert(first->serial == serial && !first->timer);
+    runTasks(0);
+    assert(first->serial != serial && first->phase == 3 && sounds == 1);
+    for (int i = 0; i < 231; ++i)
+        runTasks(0);
+    assert(first->timer == 120 && !first->phase && first->position.y == -5645.5f);
+    assert(sounds == 2 && second->phase == 3);
+    inArea = 1;
+    player.position.y = -5501;
+    runTasks(1);
+    assert(draws == 2);
+    player.position.y = -5500;
+    runTasks(1);
+    assert(draws == 4 && first->timer == 120);
+    closeStage();
+    assert(!actorBodyCount);
+
+    for (int layout : {0, 1}) {
+        begin();
+        CollisionGroup a = {}, b = {};
+        a.index = 26;
+        b.index = 27;
+        stageLayout = layout;
+        createStage7Gate(&a);
+        createStage7Gate(&b);
+        assert(files[0] == 422 && files[1] == 423);
+        inArea = 1;
+        runTasks(0);
+        assert(draws == 1 - layout && b.flags == GroupDisabled);
+        stageEventIndex = 1;
+        runTasks(1);
+        assert(!b.flags && !!a.flags == !!layout);
+        missionFlags = 1;
+        runTasks(0);
+        assert(!!b.flags == !layout);
+        stageEventIndex = 3;
+        runTasks(0);
+        assert(!a.flags && b.flags == GroupDisabled);
+        missionFlags = 2;
+        runTasks(0);
+        assert(!a.flags && !b.flags);
+        closeStage();
+    }
+}
+
 int main()
 {
     lamps();
@@ -617,4 +835,7 @@ int main()
     doors();
     walls();
     sealGates();
+    guillotines();
+    passage();
+    ceiling();
 }
