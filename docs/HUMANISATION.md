@@ -8437,3 +8437,32 @@ The service calls stay external. Fifteen stack forwarding inlines
 call the voice engine cluster at 0x31698a through 0x316cd7.
 The separate Present inline calls the D3D section at 0x340b30.
 These sixteen platform entries are excluded from game totals.
+
+## Friends, recent players and invitation notices
+
+The online menu stores up to 100 packed 86-byte friend records.
+It keeps a separate ten-player history. Replaying the same peer
+moves the entry to the end, while adding an eleventh removes
+the oldest. The ID check includes both 32-bit halves and the
+bottom two flag bits. A recent player missing from the friends
+list returns index -1. The invitation search falls back to the
+last friend index. The title uses that index directly and caches
+the last nonempty result. Two matching session IDs suppress a
+new invitation.
+
+Startup checks for an accepted invitation. During save loading
+the game can then wait for device enumeration, scan up to sixteen
+local accounts and draw the recipient's name. The service calls
+are external. Native tests use synthetic users and capture calls
+to the invite, friend request, block and removal interfaces.
+
+The icon and label routines differ in priority. For example the
+recent-player voice icon checks mute first, while the label can
+overwrite its mute text with the current peer's headset or speaker
+status. The original labels include duplicate strings and trailing
+spaces. The number routines cap at 999999 and work right to left.
+The small version uses a second set of glyphs at color 0x80808080.
+Tests exercise all eight session ID bytes, account matching, stale
+title reuse, history ordering, voice states, dialogs and number
+layouts. The friends and voice tests pass under AddressSanitizer
+and UBSan.

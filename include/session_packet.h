@@ -49,7 +49,11 @@ int sendSessionPacket(SessionPacket *packet, SessionAddress *to);
 
 #pragma pack(push, 1)
 struct SessionUser {
-    unsigned low, high, flags;
+    union {
+        struct { unsigned low, high; };
+        unsigned long long id;
+    };
+    unsigned flags;
 };
 #pragma pack(pop)
 #pragma pack(push, 2)

@@ -82,12 +82,15 @@
 0002b070 0002b080 reviewed Mission timer and session controls
 0002b090 0002b0a0 reviewed Title and mission selection flow
 0002b0b0 0002b100 reviewed Multiplayer menu setup and panel animation
+0002b110 0002b110 reviewed Friends, recent players and invitation notices
 0003cfa0 0003d2c0 reviewed Session sockets, routing and extra guests
 0003d2f0 0003d890 reviewed Lobby records, joining a game and outgoing voice
+0003d940 0003daa0 reviewed Friends, recent players and invitation notices
 0003dba0 0003e070 reviewed Voice chat, routing and online presence
 0003e0d0 0003e170 reviewed Lobby records, joining a game and outgoing voice
 0003e1f0 0003e1f0 reviewed Stage player and session frames
 0003e2a0 0003e2f0 reviewed Session sockets, routing and extra guests
+0003e360 0003f190 reviewed Friends, recent players and invitation notices
 0003fe40 0003fe40 library D3D Present forwarding inline
 0003fe90 0003feb0 reviewed Lobby records, joining a game and outgoing voice
 0003ff90 00040030 reviewed Lobby records, joining a game and outgoing voice

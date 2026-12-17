@@ -3,7 +3,7 @@
 #include "save_storage.h"
 
 int accountNoticePending();
-int accountNoticeFlag();
+unsigned acceptedInviteFlags();
 void findAccountName();
 void drawAccountName(int x, int y);
 
@@ -28,7 +28,7 @@ void beginLoadWarning()
         if (autoLoadResult == 0)
             autoLoadResult = -1;
         if (accountNoticePending()) {
-            if (accountNoticeFlag())
+            if (acceptedInviteFlags())
                 work->message = AccountNotice;
             else
                 work->message = ProfileNotice;

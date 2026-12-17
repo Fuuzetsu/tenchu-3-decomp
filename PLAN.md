@@ -2472,3 +2472,10 @@ table, its startup code and five voice masks also match. Excluding
 sixteen platform forwarding inlines brings the survey to 4,602
 reviewed functions, 353 library entries, 73 generated matches
 and 1,341 unclassified entries.
+
+## Friends, recent players and invitation notices
+
+Thirty-five functions match across 4,072 instruction bytes.
+The ten dialog layouts, twenty digit layouts and friend labels
+also match. The survey has 4,637 reviewed functions, 73 generated
+matches and 1,306 unclassified entries.

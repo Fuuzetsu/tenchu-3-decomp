@@ -29,7 +29,12 @@ struct VoiceConfig {
 struct VoiceMask {
     float parameters[4];
 };
-struct NetworkSessionId { unsigned low, high; };
+struct NetworkSessionId {
+    union {
+        struct { unsigned low, high; };
+        unsigned char bytes[8];
+    };
+};
 
 enum VoiceMode { VoiceOff, VoiceOnSpeakers, VoiceOnHeadset };
 enum VoiceState { VoiceNoAccount, VoiceRestricted, VoiceNoHeadset, VoiceHasHeadset };
