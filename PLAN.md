@@ -3206,3 +3206,10 @@ Matched another 1,756 bytes including a 31-joint pose, jump profiles,
 attack windows, mode labels, artwork directories and presets. The
 tests check parent chains, duplicate jumps, archive ranges and list
 pointers.
+
+## Additional effect and stage data
+
+Matched 3,263 bytes, including warp storage, the ring and glyph edges,
+stage and cloth placements, geometry records and the two retained K2V
+paths. Tests cover the empty warp groups, UV and ring geometry, and
+the layouts and stage 30 model selection.

@@ -194,9 +194,11 @@ DATA_SECTION HeightBlock stage29HeightBlocks[1] = {
     {0, 923648, 923648},
 };
 
-DATA_SECTION AreaBlock stage29AreaBlocks[2] = {
+// The directory exposes two blocks. A third follows in storage.
+DATA_SECTION AreaBlock stage29AreaBlocks[3] = {
     {0, 18048},
     {18048, 18048},
+    {36096, 18048},
 };
 
 DATA_SECTION HeightBlock stage30HeightBlocks[1] = {

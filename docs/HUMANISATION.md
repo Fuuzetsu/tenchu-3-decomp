@@ -10922,3 +10922,22 @@ table fixes the stride. The option meanings, the role of the adjacent
 shorts and tile positions, and the association of the unreferenced
 art with specific screens are provisional. The three compressed pages
 form one contiguous group in the order 0, 2, 1.
+
+## Additional effect and stage data
+
+The two fixed warp tables each have room for three groups of eight
+points when including the zero tails. Group selection in fixed_warp.inl
+only uses the first group for BS00 and the first two for BS06. The
+effect ring has 32 distinct points and a closing vertex. The nine V
+coordinates following symbolV are the lower edges computed by the
+draw code. Placement names for the other unreferenced vectors, cloth
+parameters and effect sites follow adjacent objects and are tentative.
+
+Several unused tables have equivalents in code. The transom offset,
+the fence file numbers, and the 22 choices of hanging models agree
+with the corresponding stage callbacks. The stage 1 raised areas
+repeat five stage 0 records. The layout between stages 17 and 26
+has three pointers to one mesh and one slot with no known stage
+index. Stage 29 stores the same three area blocks as stage 30 but
+counts only two. The stage 30 shifts retain the sizes of the first
+two meshes and one of the two remaining meshes, in opposite order.

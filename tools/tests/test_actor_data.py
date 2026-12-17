@@ -156,3 +156,43 @@ class ActorDataTest(unittest.TestCase):
 
     def test_tesshu_jumps(self):
         self.assertEqual(self.image.read(0x4CF580, 96), self.image.read(0x4D3FA8, 96))
+
+    def test_warp_groups(self):
+        for address, groups in ((0x472C70, 1), (0x473710, 2)):
+            for i in range(3 * 8):
+                point = unpack("<4f", self.image.read(address + 16 * i, 16))
+                if i < groups * 8:
+                    self.assertEqual(point[3], 1)
+                else:
+                    self.assertEqual(point, (0,) * 4)
+
+    def test_effect_tables(self):
+        ring = [
+            unpack("<4f", self.image.read(0x481968 + 16 * i, 16)) for i in range(33)
+        ]
+        self.assertEqual(ring[-1], ring[0])
+        self.assertEqual(len(set(ring)), 32)
+        for x, y, z, w in ring:
+            self.assertAlmostEqual(x * x + y * y, 1, places=5)
+            self.assertEqual((z, w), (0, 1))
+        top = unpack("<9f", self.image.read(0x482B84, 36))
+        bottom = unpack("<9f", self.image.read(0x482BA8, 36))
+        self.assertEqual(bottom, tuple(t + 0.25 for t in top))
+
+    def test_extra_scenery(self):
+        self.assertEqual(self.image.read(0x4B5FC0, 100), self.image.read(0x4B6628, 100))
+        for i in range(3):
+            self.assertEqual(
+                self.pointers(0x4BF5BC + 16 * i, 4), (1, 0, 0x4BF5AC, 0x4BF5A0)
+            )
+        # createHangingProps uses a special paper doll in the first group
+        # of bells and switches to wind chimes for the last eight slots.
+        models = tuple(476 if i == 7 else 475 if i < 14 else 474 for i in range(22))
+        self.assertEqual(self.pointers(0x4C0200, 22), models)
+        self.assertEqual(self.image.read(0x4BFC1C, 24), self.image.read(0x4C01C0, 24))
+        mesh_sizes = self.pointers(0x4C0148, 16)[2::4]
+        for i in range(2):
+            shift = self.pointers(0x4C0100 + i * 36, 9)
+            self.assertEqual(shift[:2], (3, 0))
+            self.assertEqual(shift[2:5], (*mesh_sizes[:2], mesh_sizes[3 - i]))
+            self.assertEqual(shift[5:], (0,) * 4)

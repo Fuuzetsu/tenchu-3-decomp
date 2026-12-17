@@ -44,7 +44,7 @@ void readBs06Guard(Actor *actor)
     }
 }
 
-DATA_SECTION Vec4 bs06WarpPoints[][8] = {
+DATA_SECTION Vec4 bs06WarpPoints[3][8] = {
     { // Stage 6
         {3600, -4600, -950, 1}, {4140, -4600, -960, 1},
         {3890, -4600, -1320, 1}, {4300, -4600, -1860, 1},

@@ -537,8 +537,11 @@ DATA_SECTION AreaGeometry stage30Geometry[] = {
     {0, 11840384, 1093632, 3},
 };
 
+// Each layout below requests only the first of these three slots.
 DATA_SECTION AreaSlotSpec stage30Slots0[] = {
     {0, 7456768, 0x2},
+    {1, 0x7df000, 0x4},
+    {2, 0x4c9000, 0x4},
 };
 
 DATA_SECTION StageAreaLayout stage30Layouts[] = {

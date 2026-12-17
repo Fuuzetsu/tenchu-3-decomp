@@ -6,7 +6,7 @@
 #include "magic_spark.h"
 #include "screen.h"
 
-DATA_SECTION Vec4 bs00WarpPoints[][8] = {
+DATA_SECTION Vec4 bs00WarpPoints[3][8] = {
     {
         {1500, -1000, -2080, 1}, {1033, -1000, -1818, 1},
         {920, -1016, -1331, 1}, {1199, -1030, -818, 1},
