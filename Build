@@ -298,7 +298,7 @@ case "${1:-}" in
         tools/tests/light_glow.cpp src/stage/{area,effect_camera,light_glow}.cpp \
         tools/tests/lava.cpp src/stage/{lava,lava_draw,lava_vents,steam,lava_doors}.cpp \
         tools/tests/crystal.cpp src/stage/{crystal,crystal_draw,crystal_wind,glisten,stage_drips,water_drops}.cpp \
-        tools/tests/foliage.cpp src/stage/{cherry,maple,foliage_draw,stage_wind,stage6_wind}.cpp \
+        tools/tests/foliage.cpp src/stage/{cherry,maple,foliage_draw,stage_wind,stage6_wind,stage_mist,stage_mist_draw}.cpp \
         tools/tests/portal.cpp src/stage/{portal,portal_cues,portal_draw,portal_rings,portal_trails}.cpp \
         tools/tests/waterfall.cpp src/stage/{effect_mask,fall_rings,fall_ring_draw,fall_stream,fall_stream_draw,pool_particles,pool_particle_draw,cascade,cascade_stream,cascade_face}.cpp \
         tools/tests/water_pillar.cpp src/stage/{waterfall_spray,water_pillar,water_pillar_draw,stage26_spray,stage26_foot_splash,river_flash}.cpp \

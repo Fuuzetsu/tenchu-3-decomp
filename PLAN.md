@@ -2223,3 +2223,9 @@ unclassified entries.
 Eight functions match across 3,929 instruction bytes. The survey
 has 4,250 reviewed functions, 57 generated matches and 1,709
 unclassified entries.
+
+## Camera-relative ground mist
+
+Four functions match across 3,024 instruction bytes. The survey
+has 4,254 reviewed functions, 57 generated matches and 1,705
+unclassified entries.

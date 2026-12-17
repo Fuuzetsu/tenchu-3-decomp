@@ -1,6 +1,7 @@
 #include "effect_render.h"
 #include "cut_actions.h"
 #include "foliage.h"
+#include "stage_rain.h"
 #include "stage_ripple.h"
 #include "stage_resources.h"
 #include "screen.h"
@@ -129,6 +130,56 @@ static void checkWindSites()
     stop();
 }
 
+static void checkStageMist()
+{
+    currentStage = 5;
+    primaryCamera->eye = {5000, -900, -4000, 1};
+    primaryCamera->target = {5000, -900, -3980, 1};
+    auto *mist = createStageMist();
+    tick();
+    assert(mist->center.z == -3800 && mist->position[47].y == -15);
+    assert(mist->life[47] == 900 && mist->radius[0] == 135 && !effectCount[0]);
+    Wind wind = {};
+    wind.velocity = {1, 0, 2, 0};
+    stageWind = &wind;
+    tick();
+    tick();
+    assert(mist->position[0].x == 5002 && mist->position[0].z == -3796);
+    assert(effectCount[0] == 24 && !effectCount[1] && packet(23)[25].bits == 0x0132281e);
+    assert(packet(0)[1].bits == EFFECT_ADDRESS(drawTextureQuad<BlendOne>));
+    mist->center = {6000, -900, -13000, 1};
+    tick(1);
+    assert(effectCount[0] == 24 && mist->life[0] == 898);
+    mist->center = {0, 0, 0, 1};
+    tick(1);
+    assert(effectCount[0] == 48);
+    stageWind = nullptr;
+    mist->life[0] = 4;
+    mist->position[1].x += 1200;
+    tick();
+    assert(mist->alpha[0] == 1 && !mist->phase[1]);
+    tick();
+    assert(!mist->alpha[0] && mist->phase[1] && mist->life[1] == 900);
+    stop();
+
+    currentStage = 7;
+    primaryCamera->eye = {-500, -1000, -700, 1};
+    primaryCamera->target = {-500, -1000, -500, 1};
+    roll = 0.25f;
+    mist = createStageMist();
+    tick();
+    assert(mist->position[0].y == 0.5f && mist->velocity[0].x == -0.175f);
+    tick();
+    tick();
+    assert(mist->life[0] == 898 && !effectCount[0]);
+    mist->center.x = 500;
+    tick(1);
+    assert(mist->alpha[0] == 1 && effectCount[0] == 48 && packet(0)[25].bits == 0x005a5046);
+    assert(packet(0)[1].bits == EFFECT_ADDRESS(drawTextureQuad<InverseSourceAlpha>));
+    assert(packet(0)[27].scalar == 192.5f / 256 && packet(0)[22].scalar < -112);
+    stop();
+}
+
 void checkFoliage()
 {
     auto *savedCamera = primaryCamera;
@@ -153,6 +204,7 @@ void checkFoliage()
     checkCherry();
     checkMaple();
     checkWindSites();
+    checkStageMist();
     setTestPositionActive(active);
     currentStage = stage;
     stageLayout = layout;

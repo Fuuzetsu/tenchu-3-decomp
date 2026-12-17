@@ -63,3 +63,16 @@ void drawRainSpray(StageRain *rain, RainSpray *spray, int frame);
 
 int weatherRegion(int stage, const Vec4 *point);
 void limitRainCount(int *count, const Vec4 *point);
+
+struct StageMist : Task {
+    Vec4 center, position[48], velocity[48];
+    short tile[48];
+    float radius[48];
+    unsigned char alpha[48];
+    short life[48], phase[48];
+};
+
+StageMist *createStageMist();
+void updateStageMist(void *data);
+void drawStageMist(void *data);
+void renderStageMist(StageMist *mist);

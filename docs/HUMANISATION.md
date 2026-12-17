@@ -7613,3 +7613,18 @@ A cloud retires when its flag is cleared or its 50 ticks expire.
 The six quads draw only in the first view, including on split screens.
 Tests cover inactive swings, both strict thresholds, history and
 flag wraparound, water variants, dust movement, drawing and expiry.
+
+## Camera-relative ground mist
+
+The mist is centered 200 units from the primary eye toward its
+target. All 48 particles start within a 1200-unit square. Stage 7
+uses the floor height and a slower horizontal drift. The other path
+uses the clearance query. Both add stage wind. Full distance sets
+the desired alpha, remaining life can cap it and horizontal distance
+alone can trigger replacement.
+
+Stage 5 weather regions 2 and 4 halve the draw count. Stage 7 hides
+the bank in the central box and uses a different tint and blend.
+These checks leave motion running. The first view receives a quad
+even for alpha 1, which becomes zero in the submitted colour. Tests
+cover all three restrictions, both height paths, drift and replacement.
