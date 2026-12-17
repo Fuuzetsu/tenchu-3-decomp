@@ -730,7 +730,9 @@
 001ad320 001ad460 reviewed Enemy investigations, combat choices and retreat
 001ad510 001ad510 reviewed Enemy decisions, guard conversations and action cleanup
 001ad620 001ae8c0 reviewed Sentry, ranged and melee combat decisions
+001aee30 001af740 reviewed Guard turns, movement and aimed arrows
 001af990 001afa50 reviewed Attack chains and three-hit timing
+001afb90 001afb90 reviewed Guard turns, movement and aimed arrows
 001b0280 001b0280 reviewed BS03 strikes, throw and capture
 001b0340 001b0410 reviewed BS18 volleys, grabs and wire throw
 001b0bf0 001b1910 reviewed Sentry, ranged and melee combat decisions

@@ -2,11 +2,13 @@
 #include "actor_fall.h"
 #include "enemy_responses.h"
 #include "guard_stance.h"
+#include "weapon_effects.h"
 #include "item_manager.h"
 #include "results.h"
 #include "screen.h"
 #include "test_vectors.h"
 #include "test_view.h"
+#include <initializer_list>
 
 unsigned gameFlags, missionFlags;
 StageActors stageActors;
@@ -16,8 +18,9 @@ static ActorType type;
 static ActorAnimation clips[224];
 static ActorAction actions[105], behaviors[4];
 static unsigned short voices[20];
-static ActorFrameEvent *eventLists[17];
-static int samples[8], draws, sound, voice, clip, attachment, events, noises;
+static ActorFrameEvent *eventLists[18], eventSlots[18], *played;
+static ActionBlend blends[70];
+static int samples[8], draws, sound, voice, clip, events, noises;
 static int itemAlert, interrupt, blocked, zone, sight, sightChecks, jump, grab;
 static float ground, probeDistance;
 
@@ -34,11 +37,9 @@ int randomBelow(int limit)
     return n;
 }
 
-void setAttachmentVisibility(ModelLighting *, int visible, int alternate)
-{
-    assert(!alternate);
-    attachment = visible;
-}
+void idleActor(Actor *) {}
+
+static unsigned attachmentFlags() { return guard.lighting.renderFlags & 0x300000; }
 
 void playActorAnimation(Actor *actor, int animation, int)
 {
@@ -51,8 +52,21 @@ void playModelChannel(ModelLighting *, int, int, int) {}
 void playActorVoice(Actor *, int value) { voice = value; }
 void playActorSound(unsigned short value, CollisionBody *) { sound = value; }
 void resetActionState(Actor *) {}
-void jointPosition(Vec4 *, ModelLighting *, int) { assert(false); }
-int playFrameEvents(Actor *, ActorFrameEvent *) { ++events; return 0; }
+static WeaponEffect arrow;
+static int arrows;
+WeaponEffect *allocateWeaponEffect(int preset, unsigned short joint, ModelLighting *parent, Actor *owner)
+{
+    assert(preset == 23 && joint == 7 && parent == &guard.lighting && owner == &guard);
+    ++arrows;
+    arrow = {};
+    return &arrow;
+}
+void jointPosition(Vec4 *point, ModelLighting *model, int joint)
+{
+    assert(model == &target.lighting && joint == 1);
+    point->y = -64;
+}
+int playFrameEvents(Actor *, ActorFrameEvent *list) { played = list; ++events; return 0; }
 int tryGrabActor(Actor *) { return grab; }
 int tryJumpAttack(Actor *) { return jump; }
 int useEnemyItem(Actor *) { return 1; }
@@ -82,6 +96,10 @@ static void reset(unsigned timing)
     type.attachmentId = 1;
     type.eventLists = eventLists;
     guard.type = &type;
+    guard.actionBlends = blends;
+    for (int i = 0; i < 18; ++i)
+        eventLists[i] = &eventSlots[i];
+    played = nullptr;
     guard.animations = clips;
     guard.enemyTarget = &target;
     guard.category = 1000;
@@ -97,7 +115,8 @@ static void reset(unsigned timing)
     draws = events = noises = sightChecks = sight = jump = grab = 0;
     itemAlert = interrupt = zone = blocked = 0;
     ground = probeDistance = 0;
-    sound = voice = clip = attachment = -1;
+    sound = voice = clip = -1;
+    guard.lighting.renderFlags = 0x300000;
 }
 
 static void assess(unsigned timing)
@@ -124,7 +143,7 @@ static void assess(unsigned timing)
     guard.behaviorPhase = 1;
     assert(!guardAssessThreat(&guard) && guard.alertState == 2);
     assert(guardStartSearch(&guard) == LeftThumb && noises == 1);
-    assert(!bossStartSearch(&guard) && attachment == 1 && guard.combatFlags & AlertStance);
+    assert(!bossStartSearch(&guard) && !attachmentFlags() && guard.combatFlags & AlertStance);
     guard.combatFlags = TurnOnLoss;
     assert(!bossWatchTarget(&guard) && voice == 0 && guard.combatFlags == AlertStance);
     guard.combatFlags = PlayerContact;
@@ -287,14 +306,14 @@ static void stances()
     assert(!(guard.combatFlags & AlertStance));
     guard.lighting.frame = 10;
     guardAlertStance(&guard);
-    assert((guard.combatFlags & AlertStance) && attachment == -1);
+    assert((guard.combatFlags & AlertStance) && attachmentFlags() == 0x300000);
     guard.lighting.frame = 17;
     guard.flags |= AnimationBlending;
     guardAlertStance(&guard);
-    assert(attachment == -1);
+    assert(attachmentFlags() == 0x300000);
     guard.flags &= ~AnimationBlending;
     guardAlertStance(&guard);
-    assert(guard.phase == 51 && sound == 41 && attachment == 1);
+    assert(guard.phase == 51 && sound == 41 && !attachmentFlags());
     guard.flags |= AnimationEnded;
     guardAlertStance(&guard);
     assert(guard.phase == 2 && !(guard.flags & AnchorsSet));
@@ -318,19 +337,19 @@ static void stances()
     assert(guard.phase == 50 && clip == 10);
     guard.lighting.frame = 39;
     guardIdleStance(&guard);
-    assert(attachment == 1 && guard.phase == 50);
+    assert(!attachmentFlags() && guard.phase == 50);
     ++guard.lighting.frame;
     guardIdleStance(&guard);
-    assert(attachment == 0 && sound == 45 && guard.phase == 51);
+    assert(attachmentFlags() == 0x100000 && sound == 45 && guard.phase == 51);
     guard.flags |= AnimationEnded;
     guardIdleStance(&guard);
     guardIdleStance(&guard);
     assert(clip == 12 && guard.phase == 3 && !guard.combatFlags);
     type.attachmentId = 17;
     guard.phase = 50;
-    attachment = -1;
+    guard.lighting.renderFlags = 0x300000;
     guardAlertStance(&guard);
-    assert(guard.phase == 51 && attachment == -1);
+    assert(guard.phase == 51 && attachmentFlags() == 0x300000);
     guard.phase = 2;
     guard.combatFlags = AlertStance | 1;
     guard.playerDistance[0] = 99;
@@ -369,9 +388,139 @@ static void inputs()
     assert(tryAlertGesture(&guard) && clip == 11 && sound == 333 && guard.phase == 4);
 }
 
+static void guardMovement()
+{
+    for (int alert : {0, 1}) {
+        for (int side : {Left, Right}) {
+            reset(0);
+            ActorAction turn = side == Left ? guardTurnLeft : guardTurnRight;
+            type.turnRate = 0.125f;
+            guard.buttons = side;
+            guard.combatFlags = alert ? AlertStance : 0;
+            turn(&guard);
+            assert(guard.phase == (alert ? 1 : 2));
+            assert(clip == (alert ? 20 : 14) + (side == Right));
+            assert(guard.lighting.rotation.y == (side == Left ? -1.66f : 1.66f) * type.turnRate);
+            guard.recentButtons = ButtonA;
+            turn(&guard);
+            assert(guard.action == (side == Left ? 33 : 34) && (guard.combatFlags & MovementChanging));
+
+            reset(0);
+            guard.combatFlags = AlertStance;
+            type.walkSpeed = 3;
+            type.strafeSpeed = 5;
+            guard.buttons = side | BlackButton | Up;
+            turn(&guard);
+            assert(clip == (side == Left ? 3 : 4));
+            assert(played == eventLists[side == Left ? 5 : 4]);
+            assert((side == Left ? guard.movement.x : -guard.movement.x) > 7.9f);
+        }
+
+        reset(0);
+        type.lockedForwardSpeed = 4;
+        type.walkSpeed = 2;
+        guard.combatFlags = alert ? AlertStance : 0;
+        guard.buttons = alert ? Up | BlackButton : Up;
+        guard.action = 4;
+        guardWalk(&guard);
+        assert(guard.movement.z == (alert ? -4 : -2) && played == eventLists[0]);
+        guard.buttons = 0;
+        guardWalk(&guard);
+        assert(guard.action == (alert ? 5 : 3));
+
+        for (int retreat : {0, 1}) {
+            reset(0);
+            type.runSpeed = 8;
+            type.strideOffset = 5;
+            guard.buttons = Up;
+            guard.combatFlags = alert ? AlertStance : 0;
+            guard.retreatState = retreat;
+            guardRun(&guard);
+            assert(clip == (!alert ? 7 : retreat ? 199 : 6));
+            guard.postAction(&guard);
+            guardRun(&guard);
+            assert(played == eventLists[alert ? 1 : 17] && guard.movement.z == -8);
+            guard.buttons = 0;
+            guardRun(&guard);
+            assert(guard.movement.z == -10 && !(guard.flags & 0x40));
+        }
+    }
+    for (int id = 45; id < 50; ++id) {
+        reset(0);
+        type.character = id;
+        guard.action = 4;
+        guard.buttons = Up | BlackButton;
+        guardWalk(&guard);
+        assert(guard.action == (id >= 46 && id <= 48 ? 5 : 4));
+    }
+    reset(0);
+    guardForwardStrike(&guard);
+    assert((guard.flags & AnchorsSet) && clip == 115 && (guard.combatFlags & InhibitPatrolAction));
+    guard.flags |= AnimationEnded;
+    guardForwardStrike(&guard);
+    assert(played == eventLists[7] && !attachmentFlags() && !(guard.flags & AnchorsSet));
+    assert(!(guard.combatFlags & InhibitPatrolAction) && guard.action == 3);
+}
+
+static void archery()
+{
+    for (int height : {-201, -200, -199, 199, 200, 201}) {
+        reset(0);
+        arrows = 0;
+        target.position.y = height;
+        guardBow(&guard);
+        bool high = height <= -200 || height >= 200;
+        assert(guard.phase == (high ? 50 : 1));
+        guardBow(&guard);
+        if (high) {
+            assert(clip == (height > 200 ? 118 : height < 0 ? 117 : 116));
+            guard.lighting.frame = 12;
+            guardBow(&guard);
+            assert(!arrows && guard.phase == 51);
+            guard.lighting.frame = 13;
+            guardBow(&guard);
+            assert(arrows == 1 && (arrow.flags & 2) && arrow.target.y == height - 80);
+            guard.lighting.frame = 44;
+            guardBow(&guard);
+            assert(sound == 3003 && guard.phase == 53);
+            guard.lighting.frame = 84;
+            guardBow(&guard);
+            assert((guard.lighting.renderFlags & 0x20000000) && guard.phase == 1000);
+            guard.flags |= AnimationEnded;
+            guardBow(&guard);
+        } else {
+            assert(arrows == 1 && clip == 120 && (arrow.flags & 2) && arrow.target.y == -64);
+            for (int shot = 0; shot < 4; ++shot) {
+                guard.flags |= AnimationEnded;
+                guardBow(&guard);
+                assert(guard.phase == 4 && clip == 121 && sound == 3003);
+                if (shot)
+                    assert(arrow.target.y == height - 80);
+                guard.lighting.frame = 30;
+                guardBow(&guard);
+                assert(guard.phase == 5 && (guard.lighting.renderFlags & 0x20000000));
+                guard.flags |= AnimationEnded;
+                guardBow(&guard);
+            }
+            assert(draws == 3 && arrows == 4);
+        }
+        assert(guard.action == 3 && !(guard.combatFlags & InhibitPatrolAction));
+    }
+    reset(0);
+    guard.attackVariant = 100;
+    guardBow(&guard);
+    guardBow(&guard);
+    assert(clip == 119 && (guard.flags & AnchorsSet));
+    guard.flags |= AnimationEnded;
+    guardBow(&guard);
+    assert(played == eventLists[8] && guard.action == 3 && !(guard.flags & AnchorsSet));
+}
+
 int main()
 {
     initView();
+    guardMovement();
+    archery();
     stances();
     inputs();
     assess(0);

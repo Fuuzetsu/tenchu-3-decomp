@@ -19,3 +19,10 @@ int hasWeaponSound(Actor *actor);
 int spottingSoundFrame(Actor *actor);
 void guardIdleStance(Actor *actor);
 void guardAlertStance(Actor *actor);
+
+void guardForwardStrike(Actor *actor);
+void guardTurnLeft(Actor *actor);
+void guardTurnRight(Actor *actor);
+void guardWalk(Actor *actor);
+void guardRun(Actor *actor);
+void guardBow(Actor *actor);

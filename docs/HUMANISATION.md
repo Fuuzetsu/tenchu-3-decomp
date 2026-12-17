@@ -10319,3 +10319,20 @@ through frame 24. Forward and backward also accept different
 queued follow-ups. The movement test checks these boundaries,
 the sign of each step, conflicting inputs, the two run exits
 and both turn tables. It passes under AddressSanitizer and UBSan.
+
+## Guard turns, movement and aimed arrows
+
+The patrol and alert states use separate clips, step events and
+speed fields. Walking moves on its first frame. Characters 46
+through 48 have an extra transition to a run while on patrol.
+An alert guard can strafe at an 85 degree offset and modify that
+speed with either forward or backward input. The forward strike
+anchors the model and restores attachment visibility on recovery.
+
+The bow action measurably changes at an absolute height difference
+of 200. At smaller differences it targets joint 1 for the initial
+shot and aims 80 units above the target origin for up to three
+repeat shots. The other branch chooses between three clips and
+fires once. The guard test checks both sides of the cutoff, the
+repeat limit, the separate variant 100, retreat, strafe, turn and
+walk transitions. It passes under AddressSanitizer and UBSan.

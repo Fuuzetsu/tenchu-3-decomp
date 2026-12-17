@@ -130,9 +130,9 @@ case "${1:-}" in
         src/items/carried.cpp src/math/{angles,orientation,vector,copy,products,distance}.cpp -o .build/test-enemy_investigation
     .build/test-enemy_investigation
     "${host[@]}" tools/tests/guard_search.cpp \
-        src/stage/{guard_search,guard_patrol,guard_input,guard_stance,guard_watch,stance_frames,boss_search}.cpp \
+        src/stage/{guard_search,guard_patrol,guard_input,guard_stance,guard_watch,stance_frames,boss_search,guard_movement,guard_bow}.cpp \
         src/stage/{enemy_alert,enemy_pursuit,enemy_threat,enemy_attention,enemy_proximity,enemy_command}.cpp \
-        src/stage/{actor_status,actor_action,civilian_input,get_up_target}.cpp \
+        src/stage/{actor_status,actor_action,civilian_input,get_up_target,actor_attack,actor_offset,directional_input,enemy_retreat}.cpp \
         src/math/{angles,orientation,vector,copy,products,distance,matrix,rotation,projection,transform}.cpp -o .build/test-guard_search
     .build/test-guard_search
     "${host[@]}" tools/tests/combat_tactics.cpp \

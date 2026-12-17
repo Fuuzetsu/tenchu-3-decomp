@@ -2990,3 +2990,9 @@ counts 5,667 reviewed game functions, 79 generated matches and
 Matched 13 functions, 3,858 instruction bytes and 68 data bytes.
 The survey counts 5,680 reviewed game functions, 79 generated
 matches and 263 unclassified entries.
+
+## Guard turns, movement and aimed arrows
+
+Matched six functions, 4,646 instruction bytes, 28 table bytes
+and four data bytes. The survey counts 5,686 reviewed game
+functions, 79 generated matches and 257 unclassified entries.
