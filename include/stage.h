@@ -291,11 +291,11 @@ struct AttackBody : CollisionBody {
 };
 
 struct AttackPulse : AttackBody {
-    union { struct WaveRibbon *ribbon; struct FlyingOfuda *effect; };
+    union { struct WaveRibbon *ribbon; struct FlyingOfuda *effect; struct Enchantment *enchantment; };
     union { short hit, stopped; };
     short triggered;
     float speed, distance;
-    unsigned unknownC4;
+    float hadouParameter;
     short phase, timer;
 };
 

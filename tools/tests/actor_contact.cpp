@@ -393,6 +393,7 @@ int main()
     bossGrabs();
     bs11Grabs();
     duelGrabs();
+    sharedGrabs();
     knockdown();
     hitActions();
     hitLaunch();

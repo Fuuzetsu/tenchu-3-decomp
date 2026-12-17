@@ -1,3 +1,4 @@
+#include "bs13_actions.h"
 #include "duel.h"
 #include "gunshot.h"
 #include "enemy_behavior.h"
@@ -531,7 +532,8 @@ void playActorVoice(Actor *actor, int sound)
     assert(actor == &fighter);
     voice = sound;
 }
-void turnTowardTarget(Actor *actor) { assert(actor == &fighter); }
+static int targetTurns;
+void turnTowardTarget(Actor *actor) { assert(actor == &fighter); ++targetTurns; }
 Task *createKWarp(ModelLighting *model)
 {
     assert(model == &fighter.lighting);
@@ -894,6 +896,75 @@ static void duelChains()
     }
 }
 
+static void pairedStrikes()
+{
+    for (auto combo : {bs13Combo, bs19Attack59}) {
+        for (bool player : {true, false}) {
+            reset(player);
+            fighter.actionBlends = blends;
+            fighter.lighting.rotation.y = 1;
+            target.position = {0, 0, -100, 1};
+            combo(&fighter);
+            assert(fighter.animation == 117 && fighter.slideSpeed == 8);
+            combo(&fighter);
+            fighter.flags |= AnimationEnded;
+            combo(&fighter);
+            assert(fighter.animation == 118 && played == lists[9]);
+            assert(fighter.lighting.rotation.y == (combo == bs19Attack59 && player ? 1 : 0));
+            fighter.lighting.frame = 10;
+            combo(&fighter);
+            assert(played == lists[10] && fighter.slideSpeed == 7.8f);
+            fighter.lighting.frame = 11;
+            fighter.flags |= AnimationEnded;
+            combo(&fighter);
+            assert(fighter.slideSpeed == 7.8f && fighter.action == 3);
+        }
+    }
+    for (auto slide : {bs13Special, bs19Slide}) {
+        reset(false);
+        fighter.actionBlends = blends;
+        slide(&fighter);
+        for (int frame = 1; frame <= 38; ++frame) {
+            fighter.lighting.frame = frame;
+            float before = fighter.movement.z;
+            slide(&fighter);
+            bool moving = (slide == bs19Slide && frame <= 14) || (frame >= 26 && frame <= 37);
+            assert((fighter.movement.z < before) == moving && played == lists[8]);
+        }
+        fighter.flags |= AnimationEnded;
+        slide(&fighter);
+        assert(fighter.action == 3);
+    }
+
+    reset(true);
+    fighter.actionBlends = blends;
+    targetTurns = 0;
+    bs19Attack58(&fighter);
+    assert(aim == 1 && played == lists[14]);
+    for (int frame : {38, 39}) {
+        fighter.lighting.frame = frame;
+        bs19Attack58(&fighter);
+        assert(targetTurns == 2);
+    }
+    reset(true);
+    bs19Combo(&fighter);
+    assert(fighter.attack.window->firstFrame == 68 && fighter.attack.window->lastFrame == 78);
+    for (int frame : {40, 41, 51, 52}) {
+        float before = fighter.movement.z;
+        fighter.lighting.frame = frame;
+        bs19Combo(&fighter);
+        assert((fighter.movement.z < before) == (frame == 41 || frame == 51));
+    }
+
+    reset(false);
+    fighter.combatFlags = AlertStance;
+    readBs19Guard(&fighter);
+    assert(fighter.buttons == ButtonB);
+    fighter.combatFlags = 0;
+    readBs19Guard(&fighter);
+    assert(!fighter.buttons);
+}
+
 int main()
 {
     windows();
@@ -907,4 +978,5 @@ int main()
     gunAttacks();
     duelDecisions();
     duelChains();
+    pairedStrikes();
 }

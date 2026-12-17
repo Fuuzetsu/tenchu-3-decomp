@@ -356,11 +356,17 @@
 0008bfb0 0008d4a0 reviewed Duel decisions, combos and PL20 throw
 0008d8c0 0008da00 reviewed Boss and duel attack commands
 0008da50 0008da50 reviewed Boss and duel combat decisions
+0008e120 0008e800 reviewed BS13 and BS19 strikes, throws and Hadou
 0008ed30 0008eda0 reviewed Boss and duel attack commands
+0008ee00 0008ee00 reviewed BS13 and BS19 strikes, throws and Hadou
 0008ee40 0008ee40 reviewed Boss and duel combat decisions
+0008f450 0008f670 reviewed BS13 and BS19 strikes, throws and Hadou
 0008f8e0 0008f8e0 reviewed Equipment and direction attack selectors
+0008f940 00090150 reviewed BS13 and BS19 strikes, throws and Hadou
 00090300 00090300 reviewed Equipment and direction attack selectors
+00090360 00090760 reviewed BS13 and BS19 strikes, throws and Hadou
 00090900 00090900 reviewed Equipment and direction attack selectors
+00090960 00090ec0 reviewed BS13 and BS19 strikes, throws and Hadou
 00091180 00091180 reviewed Enemy decisions, guard conversations and action cleanup
 000911d0 000912e0 reviewed Boss and duel attack commands
 00091c40 00091c40 reviewed Boss and duel combat decisions

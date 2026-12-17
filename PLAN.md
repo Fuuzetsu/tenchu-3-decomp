@@ -2850,3 +2850,9 @@ functions, 79 generated matches and 541 unclassified entries.
 Recovered 19 functions, 8,012 instruction bytes, 688 table
 bytes and 258 data bytes. The survey counts 5,421 reviewed game
 functions, 79 generated matches and 522 unclassified entries.
+
+## BS13 and BS19 strikes, throws and Hadou
+
+Recovered 17 functions, 9,854 instruction bytes, 386 table
+bytes and 312 data bytes. The survey counts 5,438 reviewed
+game functions, 79 generated matches and 505 unclassified entries.

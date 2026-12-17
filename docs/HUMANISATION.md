@@ -9834,3 +9834,30 @@ code with controlled contact, random rolls, input, animation
 and audiovisual callbacks. They check all three duel routes,
 the Down branches, delayed finisher, throw and release paths.
 AddressSanitizer and UBSan pass.
+
+## BS13 and BS19 strikes, throws and Hadou
+
+The two sets of callbacks share the timing of the swings and
+throw. The enemy turns for the second swing. A player controlling
+BS19 keeps the current heading. During the throw, BS19 keeps
+the victim at the holder's position until frame 70. Landing
+costs 20 health and can show a second player's health online.
+BS13 does 15 damage and emits the landing material effect.
+The separate arm capture creates its spark on frame 75. It
+checks for a change of victim action up to and including frame
+320, then waits for the holder's animation to end.
+
+The HADOU task registers a body at joint 6 and starts the
+enchantment before launch. It checks the owner's action during
+the delay. Release on update 47 (39 at 50 Hz) also advances
+the flight timer, leaving at most 22 (18) movement steps.
+Interruption schedules removal from collision for the next
+update. Both interruption and timeout pass through two fade
+requests. An impact produces an effect and sound and skips
+straight to the last fade request.
+
+Host tests cover heading, movement, paired release, landing,
+arm capture, both timing modes, interruption, actor and terrain
+impacts, range and stage shutdown. They use the game task and
+body lists with controlled inputs, session state, traces and
+audiovisual callbacks. AddressSanitizer and UBSan pass.

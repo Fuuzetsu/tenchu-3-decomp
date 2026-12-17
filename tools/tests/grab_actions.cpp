@@ -1,3 +1,4 @@
+#include "bs13_actions.h"
 #include "duel.h"
 #include "attack_selection.h"
 #include "bs11_actions.h"
@@ -443,4 +444,78 @@ static void duelGrabs()
         assert(ended ? player.phase == 101 : player.action == 3);
     }
     duelPair = false;
+}
+
+static int armSparks;
+Task *createArmSpark(ModelLighting *source, ModelLighting *target)
+{
+    assert(source == &player.lighting && target == &first.lighting);
+    ++armSparks;
+    return nullptr;
+}
+
+static void sharedGrabs()
+{
+    for (bool bs19 : {false, true}) {
+        for (int mode : {0, 1, 2}) {
+            grabPair(bs19 ? bs19Grab : bs13Grab, bs19 ? bs19Held : bs13Held, false, mode != 0);
+            online = mode == 2;
+            first.updateAction(&first);
+            assert(first.partner == &player && first.animation == 190);
+            for (int frame : {56, 57}) {
+                player.lighting.frame = frame;
+                player.updateAction(&player);
+                assert(player.phase == (frame == 57 ? 2 : 1));
+            }
+            player.lighting.position.x += 30;
+            first.lighting.frame = 69;
+            first.updateAction(&first);
+            assert(first.phase == 2 && (first.lighting.position.x == player.lighting.position.x) == bs19);
+            first.lighting.frame = 70;
+            first.updateAction(&first);
+            assert(first.phase == 3 && !player.partner && !first.partner);
+            landings = healthCalls = 0;
+            first.flags |= ActorLanded | AnimationEnded;
+            first.updateAction(&first);
+            assert(first.phase == 4 && first.animation == 199 && grabDamage == (bs19 ? 20 : 15));
+            assert(healthCalls == (!mode || (bs19 && online)) && landings == !bs19);
+            first.flags |= ActorLanded | AnimationEnded;
+            first.updateAction(&first);
+            assert(first.phase == 5 && first.animation == 43 && first.impact.getUpAnimation == 44);
+            player.flags |= AnimationEnded;
+            player.updateAction(&player);
+            assert(player.action == 3 && !(player.combatFlags & 0x30040));
+        }
+    }
+
+    ActorFrameEvent event = {0, FrameVoice};
+    ActorFrameEvent *lists[16] = {};
+    lists[15] = &event;
+    for (int frame : {320, 321}) {
+        armSparks = 0;
+        reset();
+        player.type->eventLists = lists;
+        player.shotSubject = &first;
+        first.shotTarget = &player;
+        first.sharedAnimations = player.animations;
+        player.action = 38;
+        first.action = 39;
+        bs19ArmCapture(&player);
+        bs19ArmVictim(&first);
+        bs19ArmVictim(&first);
+        assert(first.animation == 192 && first.cameraMode == 49 && first.shotId == 44);
+        player.lighting.frame = 75;
+        bs19ArmCapture(&player);
+        assert(armSparks == 1);
+        first.actorSerial = 7;
+        first.flags |= AnimationEnded;
+        bs19ArmVictim(&first);
+        assert(first.action == 85 && first.impact.reaction == 1 && !first.actorSerial);
+        player.lighting.frame = frame;
+        bs19ArmCapture(&player);
+        assert(player.phase == (frame == 320 ? 100 : 1));
+        player.flags |= AnimationEnded;
+        bs19ArmCapture(&player);
+        assert(player.action == 3 && !player.partner);
+    }
 }

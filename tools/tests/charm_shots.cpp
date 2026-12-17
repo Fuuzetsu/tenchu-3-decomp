@@ -1,3 +1,6 @@
+#include "attack_target.h"
+#include "bs13_actions.h"
+#include "enchantment.h"
 #include "test_view.h"
 #include "test_vectors.h"
 #include "controller.h"
@@ -42,13 +45,13 @@ void jointPosition(Vec4 *out, ModelLighting *model, int joint)
         *out = {30, -100, 40, 1};
         return;
     }
-    assert(model == &owner.lighting && (joint == 4 || joint == 12));
+    assert(model == &owner.lighting && (joint == 4 || joint == 6 || joint == 12));
     *out = {0, -100, 0, 1};
 }
 void playActorSound(unsigned short id, CollisionBody *body)
 {
     if (body == &owner) {
-        assert(id == 0xd5c || id == 0xd5d || id == 0xd33);
+        assert(id == 0xd5c || id == 0xd5d || id == 0xd33 || id == 0xf28);
         ++counterSounds;
         return;
     }
@@ -186,7 +189,7 @@ void playActorAnimation(Actor *actor, int clip, int)
 }
 void playActorVoice(Actor *actor, int voice)
 {
-    assert(actor == &owner && voice == 4);
+    assert(actor == &owner && (voice == 4 || voice == 16));
 }
 Task *createKWarp(ModelLighting *model)
 {
@@ -373,6 +376,99 @@ static void gunshots()
     }
 }
 
+static Enchantment glow;
+static int faded, ended, aimed;
+void aimPlayerAttack(Actor *actor) { assert(actor == &owner); ++aimed; }
+Task *createEnchant(Vec4 *position)
+{
+    glow.source = position;
+    return &glow;
+}
+void changeEnchant(Enchantment *effect, short mode)
+{
+    assert(effect == &glow && mode == EnchantFading);
+    ++faded;
+}
+Task *endEnchant(Vec4 *position)
+{
+    assert(position->w == 1);
+    ++ended;
+    return nullptr;
+}
+
+static void enchantAttack()
+{
+    static ActionBlend blends[80];
+    enum Path { Range, Interrupt, Contact, Trace, Ground, Shutdown };
+    for (int timing : {0, 1}) {
+        for (Path path : {Range, Interrupt, Contact, Trace, Ground, Shutdown}) {
+            gameFlags = timing ? Timing50Hz : 0;
+            stageSignals = contacts = sounds = aimed = faded = ended = impact = 0;
+            ground = 0;
+            owner = {};
+            owner.type = &type;
+            owner.actionBlends = blends;
+            owner.action = 57;
+            owner.enemyTarget = &target;
+            owner.playerIndex = path == Range ? 0 : 2;
+            target.position.z = -100;
+            bs19Hadou(&owner);
+            assert(aimed == (path == Range) && owner.animation == 202 && owner.phase == 1);
+            owner.lighting.frame = 5;
+            bs19Hadou(&owner);
+            assert(owner.flags & ActorInEvent);
+            owner.lighting.frame = 6;
+            bs19Hadou(&owner);
+            assert(!(owner.flags & ActorInEvent) && owner.phase == 2 && !actorBodyCount);
+            owner.flags |= AnimationEnded;
+            bs19Hadou(&owner);
+            assert(actorBodyCount == 1 && owner.phase == 3 && owner.attack.holdTime == 1);
+            AttackPulse *body = (AttackPulse *)actorBodies[0];
+            assert(glow.source == &body->position && body->damage == 10 && body->hadouParameter == 30);
+            assert(body->flags9a == (path != Range));
+            if (path == Interrupt) {
+                owner.action = 3;
+                runTasks(0);
+                assert(body->phase == 2 && actorBodyCount == 1 && !faded);
+            } else if (path == Shutdown) {
+                stageSignals = EndStage;
+            } else {
+                int launch = timing ? 39 : 47;
+                for (int i = 1; i < launch; ++i) {
+                    runTasks(0);
+                    bs19Hadou(&owner);
+                }
+                assert(!contacts && !body->phase && owner.phase == 3);
+                body->hit = path == Contact;
+                impact = path == Trace;
+                if (path == Ground)
+                    ground = -100;
+                runTasks(0);
+                bs19Hadou(&owner);
+                assert(owner.phase == 4 && owner.animation == 203);
+                if (path == Range) {
+                    assert(body->timer == launch + 1 && body->distance == (timing ? 38.4f : 32.0f));
+                    for (int i = 1; i < (timing ? 18 : 22); ++i)
+                        runTasks(0);
+                    assert(actorBodyCount && !faded && contacts == (timing ? 18 : 22));
+                    runTasks(0);
+                    assert(!actorBodyCount && faded == 1 && !ended);
+                } else {
+                    assert(contacts == (path != Contact) && sounds == 1 && ended == 1);
+                    assert(!actorBodyCount && body->phase == 3 && !faded);
+                }
+                owner.flags |= AnimationEnded;
+                bs19Hadou(&owner);
+                assert(owner.action == 3 && !(owner.combatFlags & InhibitPatrolAction));
+            }
+            for (int i = 0; i < 5; ++i)
+                runTasks(0);
+            assert(!actorBodyCount && taskCount == 2);
+            assert(faded == (path == Shutdown ? 0 : path == Range || path == Interrupt ? 2 : 1));
+        }
+    }
+}
+
 int main()
 {
     delayed();
@@ -380,4 +476,5 @@ int main()
     dive();
     counterAttack();
     gunshots();
+    enchantAttack();
 }
