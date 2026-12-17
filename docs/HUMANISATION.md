@@ -9889,3 +9889,29 @@ The host fixtures exercise every initial roll on all 11 routes,
 directional input sequences, the 80 and 95 percent hit thresholds,
 queued attacks, both trail configurations, release and interruption
 of the two captures. AddressSanitizer and UBSan pass.
+
+## BS22 chains, windup and throw
+
+The guard and player paths traverse the same eight routes. Guard
+callbacks use Down, while the player opener checks the trigger
+and stick direction. Later player swings accept a queued action
+before checking X. The animation selects the input window. The
+repeated swing can advance through phase 4, then a neutral press
+selects the finisher. Its window starts at 255 and ends at zero.
+
+The followup to action 59 accepts a queued action 58 during
+frames 24 through 35. Its windup turns until frame 54, when it
+normally starts the 40-damage strike. B takes priority on that
+frame. Cancellation waits for the windup animation to finish
+and clears the trail without releasing the motion anchors.
+
+The throw separates the actors at frame 72. The victim takes 15
+damage and recovers using the same drop logic as Ayame's victim,
+with different camera, clips and pose. Both the caller and the
+timer setter adjust the knockdown delay at 50 Hz. This yields
+41 updates for a player and 83 for an enemy.
+
+Host tests cover both controls for all eight routes, each clip's
+event selection, queued actions, cancellation, trail and anchor
+state, early escape, damage and recovery under both timing modes.
+Session state is simulated. AddressSanitizer and UBSan pass.

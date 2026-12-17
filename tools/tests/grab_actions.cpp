@@ -1,3 +1,4 @@
+#include "bs22_actions.h"
 #include "bs21_actions.h"
 #include "bs13_actions.h"
 #include "duel.h"
@@ -616,5 +617,49 @@ static void bs21Captures()
         assert(player.action == 3 && !(player.combatFlags & 0x30040));
         if (!interrupted)
             assert(!player.partner);
+    }
+}
+
+static void bs22Throws()
+{
+    for (bool pal : {false, true}) {
+        for (int mode : {0, 1, 2}) {
+            grabPair(bs22Grab, bs22Held, pal, mode != 0);
+            online = mode == 2;
+            bs22Grab(&player);
+            assert(first.partner == &player && first.animation == 190 && first.shotId == 54);
+            for (int frame : {71, 72, 73}) {
+                first.lighting.frame = player.lighting.frame = frame;
+                bs22Grab(&player);
+                bs22Held(&first);
+                assert(bool(first.partner) == (frame < 72));
+                assert(grabDamage == (frame < 72 ? 0 : 15));
+                assert(healthCalls == (frame >= 72 && (!mode || online)));
+            }
+            first.flags |= AnimationEnded;
+            bs22Held(&first);
+            assert(shakes == 1 && first.phase == 3 && first.animation == 41);
+            assert(first.knockdownTime == (mode ? (pal ? 41 : 60) : (pal ? 83 : 120)));
+            player.flags |= AnimationEnded;
+            bs22Grab(&player);
+            assert(player.action == 3 && !(player.combatFlags & 64));
+        }
+    }
+    for (bool released : {false, true}) {
+        grabPair(bs22Grab, bs22Held);
+        bs22Grab(&player);
+        if (released) {
+            player.action = 3;
+            bs22Held(&first);
+            assert(first.phase == 13);
+            bs22Held(&first);
+            assert(first.action == 3 && !grabDamage);
+        } else {
+            first.action = 3;
+            bs22Grab(&player);
+            assert(player.phase == 4);
+            bs22Grab(&player);
+            assert(player.action == 3 && !grabDamage);
+        }
     }
 }

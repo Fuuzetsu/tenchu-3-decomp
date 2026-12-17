@@ -1,3 +1,4 @@
+#include "bs22_actions.h"
 #include "bs21_actions.h"
 #include "bs13_actions.h"
 #include "duel.h"
@@ -1120,6 +1121,94 @@ static void bs21Strikes()
     }
 }
 
+static void bs22Strikes()
+{
+    const struct Route {
+        const char *buttons;
+        int clips[5];
+    } routes[] = {
+        {"XXX", {116, 119, 120}},
+        {"XDD", {116, 118, 118}},
+        {"XDXX", {116, 118, 119, 120}},
+        {"DXXD", {117, 119, 118, 120}},
+        {"DXXXX", {117, 119, 118, 119, 120}},
+        {"DDX", {117, 118, 120}},
+        {"DDDX", {117, 118, 118, 120}},
+        {"DDDDX", {117, 118, 118, 118, 120}}
+    };
+    const int openings[] = {26, 29, 30, 33, 255};
+    const int starts[] = {8, 21, 9, 4, 28};
+    for (ActorAction combo : {bs22GuardCombo, bs22Combo}) {
+        bool guard = combo == bs22GuardCombo;
+        for (auto &r : routes) {
+            reset(!guard);
+            fighter.lighting.rotation.y = 3.1415927f;
+            fighter.cameraSlot = &view;
+            for (int index = 0; r.buttons[index]; ++index) {
+                bool back = r.buttons[index] == 'D';
+                fighter.buttons = guard ? (back ? Down : 0) : RightTrigger;
+                fighter.stickSpeed = !guard && back ? 2 : 0;
+                fighter.pressedButtons = index ? ButtonX : 0;
+                if (index)
+                    fighter.lighting.frame = fighter.attack.window->firstFrame;
+                combo(&fighter);
+                int clip = r.clips[index];
+                assert(fighter.phase == index + 1 && fighter.animation == clip);
+                assert(fighter.attack.window->firstFrame == openings[clip - 116]);
+                fighter.lighting.frame = 1;
+                fighter.pressedButtons = 0;
+                combo(&fighter);
+                assert(played[0].frame == starts[clip - 116]);
+                assert(hitFlags() == (clip == 120 ? 0x100002u : 0x100000u));
+            }
+        }
+    }
+
+    startPlayer(bs22Combo);
+    fighter.lighting.frame = 26;
+    fighter.queuedInput = 2;
+    fighter.pressedButtons = ButtonX;
+    bs22Combo(&fighter);
+    assert(fighter.action == 58 && restored == 1);
+
+    type.character = 107;
+    actions[58] = bs22Attack58;
+    for (int frame : {23, 24, 35, 36}) {
+        reset(false);
+        fighter.action = 59;
+        bs22Attack59(&fighter);
+        assert(fighter.animation == 115 && fighter.events == lists[7]);
+        fighter.lighting.frame = frame;
+        fighter.queuedInput = 2;
+        bs22Attack59(&fighter);
+        assert((fighter.action == 58) == (frame == 24 || frame == 35));
+    }
+    for (bool cancel : {false, true}) {
+        reset(true);
+        fighter.actionBlends = blends;
+        fighter.attachment = &attachment;
+        targetTurns = 0;
+        bs22Attack58(&fighter);
+        assert(fighter.animation == 114 && attachment.captureTrail && targetTurns == 1);
+        fighter.lighting.frame = 53;
+        bs22Attack58(&fighter);
+        assert(fighter.animation == 114 && targetTurns == 2);
+        fighter.pressedButtons = cancel ? ButtonB : 0;
+        fighter.lighting.frame = 54;
+        bs22Attack58(&fighter);
+        assert(fighter.phase == (cancel ? 100 : 2) && targetTurns == (cancel ? 2 : 3));
+        assert(fighter.animation == (cancel ? 114 : 121));
+        if (!cancel) {
+            assert(hitFlags() == 0x1081);
+            assert(played[2].frame == 18 && played[2].type == FrameDamage && played[2].value == 40);
+        }
+        fighter.flags |= AnimationEnded;
+        bs22Attack58(&fighter);
+        assert(fighter.action == 3 && !attachment.captureTrail);
+        assert(bool(fighter.flags & AnchorsSet) == cancel);
+    }
+}
+
 int main()
 {
     windows();
@@ -1136,4 +1225,5 @@ int main()
     pairedStrikes();
     bossChainChoices();
     bs21Strikes();
+    bs22Strikes();
 }

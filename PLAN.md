@@ -2862,3 +2862,9 @@ game functions, 79 generated matches and 505 unclassified entries.
 Recovered 10 functions, 11,697 instruction bytes, 860 table
 bytes and 96 data bytes. The survey counts 5,448 reviewed
 game functions, 79 generated matches and 495 unclassified entries.
+
+## BS22 chains, windup and throw
+
+Matched 23 functions, 6,792 instruction bytes, 219 table bytes
+and 922 data bytes. The survey counts 5,471 reviewed game
+functions, 79 generated matches and 472 unclassified entries.

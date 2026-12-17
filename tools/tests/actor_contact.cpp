@@ -395,6 +395,7 @@ int main()
     duelGrabs();
     sharedGrabs();
     bs21Captures();
+    bs22Throws();
     knockdown();
     hitActions();
     hitLaunch();

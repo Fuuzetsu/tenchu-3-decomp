@@ -71,7 +71,7 @@ struct AttackSequence {
     union { ActorAction readInput; int followFrame; };
     ActorAction nextInput;
     unsigned short delay;
-    short nextPhase;
+    unsigned short nextPhase;
     unsigned short autoAim, unknown6ee;
     int blend;
     unsigned char unknown6f4[8];

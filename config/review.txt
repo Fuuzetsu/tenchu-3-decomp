@@ -386,9 +386,13 @@
 00093a80 00093b20 reviewed Boss and duel attack commands
 00093c00 00093c00 reviewed BS21 attacks and combo decisions for BS21 and BS22
 00095370 00095370 reviewed Boss and duel combat decisions
+00095a80 00096260 reviewed BS22 chains, windup and throw
 000964d0 000964d0 reviewed Equipment and direction attack selectors
+00096530 000970a0 reviewed BS22 chains, windup and throw
 000972b0 000972b0 reviewed Equipment and direction attack selectors
+00097310 00097310 reviewed BS22 chains, windup and throw
 00097420 00097420 reviewed Equipment and direction attack selectors
+00097480 00097480 reviewed BS22 chains, windup and throw
 00097780 00097780 reviewed Equipment and direction attack selectors
 000977e0 00097d00 reviewed Matrix inversion
 00097dc0 00097dc0 reviewed Projected lines and cylinders
