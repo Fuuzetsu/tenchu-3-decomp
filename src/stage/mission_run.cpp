@@ -15,6 +15,7 @@
 #include "flying_effects.h"
 #include "foliage.h"
 #include "item_manager.h"
+#include "mini_map.h"
 #include "joint_flames.h"
 #include "lava.h"
 #include "linkage.h"
@@ -45,7 +46,6 @@ DATA_SECTION int missionModelCounter = 0;
 
 void startStage30Effects();
 void startStageAnimations(int stage);
-void startMiniMaps();
 int checkEffectVolumes(unsigned short left, unsigned short right, unsigned short other);
 
 enum MissionSignal {

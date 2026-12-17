@@ -375,6 +375,7 @@
 000c7620 000ccf60 reviewed Flame tasks, event lights and heat shimmer
 000cd4f0 000cd4f0 reviewed Camera playback
 000cd540 000cd540 reviewed Stage rain and weather regions
+000cd890 000d21d0 reviewed Minimap layout, projection and markers
 000d2820 000d2820 reviewed Matrices and projection
 000d2840 000d7150 reviewed Stage window light beams, panes and spotlight placements
 000d7790 000d7980 reviewed Light through the item room window

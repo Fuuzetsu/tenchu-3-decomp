@@ -2568,3 +2568,10 @@ matches and 1,193 unclassified entries.
 Fourteen functions match across 13,282 instruction bytes and 28
 table bytes. The survey has 4,764 reviewed functions, 79 generated
 matches and 1,179 unclassified entries.
+
+## Minimap layout, projection and markers
+
+Fifteen functions match across 19,938 instruction bytes and 309
+table bytes. Another 11,708 bytes match for the projection, tile
+and objective tables. The survey has 4,779 reviewed functions,
+79 generated matches and 1,164 unclassified entries.

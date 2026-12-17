@@ -106,6 +106,10 @@ case "${1:-}" in
         src/stage/{item_display,item_controls,item_icons,item_tiles,item_cursor,pickup_notice,hud_frames,health_digits}.cpp \
         src/items/{defaults,selection,carried,loadout}.cpp src/math/{matrix,copy,vector,rotation,transform,projection,truncate}.cpp -o .build/test-item_display
     .build/test-item_display
+    "${host[@]}" -ftrivial-auto-var-init=zero tools/tests/mini_map.cpp \
+        src/stage/{mini_map,map_area,map_bounds,map_coordinates,map_draw,map_markers,map_objectives,map_tiles}.cpp \
+        src/stage/{actor_status,item_attachment,snowfall,weather_region}.cpp src/math/{angles,projection,truncate}.cpp -o .build/test-mini_map
+    .build/test-mini_map
     "${host[@]}" tools/tests/attachments.cpp \
         src/math/{copy,orientation,projection,transform,truncate,vector}.cpp \
         src/stage/{attachment,attachment_model,attachment_pair}.cpp \

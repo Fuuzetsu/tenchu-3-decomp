@@ -8788,3 +8788,33 @@ cursor and one selection sound without using the guest's directional
 input. These tests pass AddressSanitizer and UBSan with automatic
 storage zeroed for untouched packet fields. Network transport and
 the Xbox graphics device are outside the fixture.
+
+## Minimap layout, projection and markers
+
+The map opens and closes over ten frames on Back. A second counter
+pulses every 60 frames. Area selection reuses the weather regions
+in stages 0, 1 and 5. Several stage 2, 3 and 17 boundaries test
+player one's render flags and camouflage even when locating an
+item. Changing area requests a checkpoint except in stage 3.
+
+Map tiles use a 256-pixel grid. The full-screen map expands to 320
+pixels and local split-screen maps expand to 256. Floor and room
+tables translate world X and Z to map pixels. A separate tile list
+defines the texture pages and dim underlays. Most objectives use
+one of two stored points per character. Stage 28 projects three
+world targets through the stage 16 bounds as the event advances.
+The arrow reads the actor's view heading locally and model rotation
+online. Its shadow is drawn first.
+
+Each task can track 30 active items. The host writes the second
+player's visible coordinates into the six-point session record
+without a capacity check. This code preserves that assumption.
+No mission-wide maximum has been established. The guest uses the
+recorded coordinates and one generic icon for all such items.
+
+The native tests use the real item iterator, weather and visibility
+checks. They cover exact room and floor thresholds, stage remapping,
+slide timing, switches between objectives, dim layers, hidden players,
+colour and position of item markers, checkpoint requests and passing
+two marker positions from host to guest. AddressSanitizer and UBSan
+pass with automatic storage zeroed for untouched packet fields.
