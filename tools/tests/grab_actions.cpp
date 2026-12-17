@@ -1,3 +1,4 @@
+#include "bs00_actions.h"
 #include "bs22_actions.h"
 #include "bs21_actions.h"
 #include "bs13_actions.h"
@@ -662,4 +663,27 @@ static void bs22Throws()
             assert(player.action == 3 && !grabDamage);
         }
     }
+}
+
+static void bs00Throw()
+{
+    ActorFrameEvent event = {0, FrameVoice};
+    ActorFrameEvent *lists[9] = {};
+    lists[8] = &event;
+    grabPair(bs00Grab, bs00Held);
+    player.type->eventLists = lists;
+    bs00Grab(&player);
+    bs00Held(&first);
+    assert(first.animation == 190 && first.partner == &player);
+    for (int frame : {67, 68, 69, 222, 223, 224}) {
+        first.lighting.frame = frame;
+        bs00Held(&first);
+        assert(grabDamage == (frame < 68 ? 0 : frame < 223 ? 10 : 20));
+    }
+    first.flags |= AnimationEnded;
+    bs00Held(&first);
+    assert(first.phase == 4 && first.animation == 43 && first.enemyDelay == 19);
+    player.flags |= AnimationEnded;
+    bs00Grab(&player);
+    assert(!player.partner && player.action == 3 && !(player.combatFlags & 0x30040));
 }

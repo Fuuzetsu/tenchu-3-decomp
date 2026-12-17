@@ -283,7 +283,10 @@ struct WarpMotion {
     float speed, unknown04, heading, offset;
     Vec4 destination, displacement;
     float facing;
-    unsigned short lock;
+    union {
+        unsigned short lock;
+        struct { short point, group; };
+    };
 };
 
 struct AttackBody : CollisionBody {
@@ -292,9 +295,14 @@ struct AttackBody : CollisionBody {
 };
 
 struct AttackPulse : AttackBody {
-    union { struct WaveRibbon *ribbon; struct FlyingOfuda *effect; struct Enchantment *enchantment; };
+    union {
+        struct WaveRibbon *ribbon;
+        struct FlyingOfuda *effect;
+        struct Enchantment *enchantment;
+        struct IceEffect *ice;
+    };
     union { short hit, stopped; };
-    short triggered;
+    union { short triggered, ringIndex; };
     float speed, distance;
     float hadouParameter;
     short phase, timer;

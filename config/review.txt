@@ -280,6 +280,7 @@
 0006a3a0 0006a3c0 reviewed Enemy decisions, guard conversations and action cleanup
 0006a3e0 0006a3e0 reviewed Duel decisions, combos and PL20 throw
 0006a640 0006b1e0 reviewed Boss and duel combat decisions
+0006b7e0 0006d4f0 reviewed BS00 warp, ice, earth, thunder and grab
 000703c0 00070480 reviewed Boss and duel attack commands
 00070a20 00070a20 reviewed Boss and duel combat decisions
 00071360 00071360 reviewed Attack chains and three-hit timing

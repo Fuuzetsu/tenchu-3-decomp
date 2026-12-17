@@ -396,6 +396,7 @@ int main()
     sharedGrabs();
     bs21Captures();
     bs22Throws();
+    bs00Throw();
     knockdown();
     hitActions();
     hitLaunch();

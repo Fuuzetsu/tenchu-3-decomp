@@ -9929,3 +9929,30 @@ It checks radius, height, seam closure, color,
 matrix, stride, primitive type and state at the draw boundary,
 then checks restoration by the enclosing pass. AddressSanitizer
 and UBSan pass with a simulated graphics device.
+
+## BS00 warp, ice, earth, thunder and grab
+
+On stage 9 the warp draws one of eight points, then selects the
+first entry strictly farther from the current position in the
+horizontal plane. It keeps the original draw if no point beats
+it. The other stages skip the move. The grab deals 10 damage on
+each of frames 68 and 223, then leads into clips 43 and 44.
+
+The five ice shots span 90 degrees. The effect copies the
+direction while the newly allocated body is still zeroed. Only
+then does the shot receive its heading. Impact calls the shatter
+routine once at contact and again when the task retires. Range
+expiry calls it only on retirement.
+
+The earth emitter advances 10 units per update, or 12 at 50 Hz.
+It spawns a rock every 12 updates before checking the 2,000-unit
+limit. At 50 Hz the fourteenth rock appears at distance 2,004.
+At normal speed the sixteenth and last rock appears at 1,910.
+Thunder registers a central strike and marks eight positions
+around a radius of 500. It strikes those positions in order,
+with eight updates between strikes or six at 50 Hz.
+
+Tests use the task scheduler, allocator, collision registrations,
+movement and recovery code with controlled draws, animation,
+contact, terrain and effect callbacks. Both timing modes pass
+with AddressSanitizer and UBSan.

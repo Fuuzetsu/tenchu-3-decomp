@@ -5,6 +5,7 @@
 int grabTargetReleased(Actor *actor, Actor *target);
 int grabHolderReleased(Actor *actor, Actor *holder);
 void setKnockdownTime(Actor *actor, int frames);
+void damageHeldActor(Actor *actor, float damage);
 void rikimaruGrabAction(Actor *actor);
 void rikimaruHeldAction(Actor *actor);
 void ayameGrabAction(Actor *actor);

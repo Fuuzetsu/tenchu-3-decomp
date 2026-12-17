@@ -2874,3 +2874,9 @@ functions, 79 generated matches and 472 unclassified entries.
 Recovered two functions and 465 instruction bytes. The survey
 counts 5,473 reviewed game functions, 79 generated matches
 and 470 unclassified entries.
+
+## BS00 warp, ice, earth, thunder and grab
+
+Matched 14 functions, 7,801 instruction bytes, 241 table bytes
+and 166 data bytes. The survey counts 5,487 reviewed game
+functions, 79 generated matches and 456 unclassified entries.

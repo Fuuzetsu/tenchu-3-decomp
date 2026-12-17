@@ -1,3 +1,4 @@
+#include "bs00_actions.h"
 #include "attack_target.h"
 #include "bs13_actions.h"
 #include "enchantment.h"
@@ -45,11 +46,21 @@ void jointPosition(Vec4 *out, ModelLighting *model, int joint)
         *out = {30, -100, 40, 1};
         return;
     }
-    assert(model == &owner.lighting && (joint == 4 || joint == 6 || joint == 12));
+    assert(model == &owner.lighting && (joint == 1 || joint == 4 || joint == 6 || joint == 12));
     *out = {0, -100, 0, 1};
 }
+static bool casting;
 void playActorSound(unsigned short id, CollisionBody *body)
 {
+    if (casting) {
+        if (body == &owner) {
+            assert((id >= 0xd5c && id <= 0xd6a) || id == 0xd88 || id == 33 || id == 67 || id == 48 || id == 75);
+        } else {
+            assert(body->category == 13000 && id == (body->update == updateIceShot ? 0xd84 : 0xd85));
+        }
+        ++sounds;
+        return;
+    }
     if (body == &owner) {
         assert(id == 0xd5c || id == 0xd5d || id == 0xd33 || id == 0xf28);
         ++counterSounds;
@@ -469,6 +480,8 @@ static void enchantAttack()
     }
 }
 
+#include "bs00_magic.cpp"
+
 int main()
 {
     delayed();
@@ -477,4 +490,5 @@ int main()
     counterAttack();
     gunshots();
     enchantAttack();
+    bs00Spells();
 }
