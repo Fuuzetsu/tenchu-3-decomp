@@ -26,7 +26,10 @@ Task *createTask(TaskCallback callback, short priority, unsigned size, const cha
         task = &confirmation;
     if (callback == updateFeedbackRequest)
         task = &request;
-    assert(priority == (task == &panel ? 30005 : 30006));
+    if (callback == updatePresenceMenu || callback == updateVoiceMenu)
+        assert(priority == 30003);
+    else
+        assert(priority == (task == &panel ? 30005 : 30006));
     assert(!task->update);
     *task = {};
     task->update = callback;
@@ -44,13 +47,14 @@ void openDialog(DialogBox *box, const SpriteLayout *layout, unsigned depth, int 
 }
 int drawDialog(DialogBox *box)
 {
-    assert(box == lobbyDialogs + 4 || box == lobbyDialogs + 5);
+    assert(box == lobbyDialogs + 2 || box == lobbyDialogs + 4 || box == lobbyDialogs + 5);
     return 1;
 }
 void buildSprite(SpritePacket *out, const SpriteLayout *layout)
 {
     assert(built < 20);
     layouts[built++] = layout;
+    *out = {};
     out->width = layout->width * 16;
     out->height = layout->height * 16;
     out->rgba = layout->rgba;
@@ -226,6 +230,99 @@ static void feedback(int choice)
     request = {};
 }
 
+int headsetReady, showPresence, voiceActive, voiceDisabled, voiceMode;
+VoiceService voiceService;
+VoiceMask voiceMasks[5];
+NetworkSessionId hostedSession;
+static unsigned lastFlags;
+static int notifications, rerouted, masksSet;
+
+extern "C" int XOnlineNotificationSetState(unsigned port, unsigned flags, NetworkSessionId id,
+                                            unsigned size, void *data)
+{
+    assert(port == 2 && size == 0 && !data);
+    assert(id.low == (advertisingSession ? 5u : 0u));
+    assert(id.high == (advertisingSession ? 12u : 0u));
+    ++notifications;
+    lastFlags = flags;
+    return 0;
+}
+void updateVoiceChat() { ++rerouted; }
+void VoiceService::setMask(unsigned port, VoiceMask *mask)
+{
+    assert(this == &voiceService && port == 2 && mask == voiceMasks + voiceMaskIndex);
+    ++masksSet;
+}
+
+static void settings()
+{
+    menuRepeatBlocked = 1;
+    hostedSession.low = 5;
+    hostedSession.high = 12;
+    for (int state = 0; state < 8; ++state) {
+        int result = 0;
+        advertisingSession = (state >> 1) & 1;
+        headsetReady = (state >> 2) & 1;
+        showPresence = !(state & 1);
+        openPresenceMenu(&result);
+        frame(panel);
+        frame(panel);
+        assert(layoutIndex[2] == 6);
+        frame(panel, Down);
+        frame(panel, Down);
+        assert(panel.cursor == 1 && sent == 4 && layouts[0] == friendMenuArt + FirstPresenceChoice);
+        frame(panel, (state & 1) ? Up : 0, ButtonA);
+        assert(result == 10 && showPresence == (state & 1));
+        assert(lastFlags == unsigned((state & 3) | (headsetReady ? VoiceAvailable : 0)));
+        frame(panel);
+        assert(!panel.update && notifications == state + 1);
+    }
+
+    int result = 0;
+    openVoiceMenu(&result);
+    frame(panel);
+    frame(panel);
+    frame(panel, 0, ButtonA);
+    assert(panel.phase == 11 && sent == 6);
+    frame(panel, Left);
+    assert(voiceMode == VoiceOnHeadset && sent == 8);
+    assert(layouts[3] == lobbyDialogLayouts + 28 && layouts[4] == lobbyDialogLayouts + 29);
+    assert(panel.sprites[3].corners[0].y == 90 * 16);
+    frame(panel, 0, ButtonB);
+    assert(panel.phase == 10 && voiceMode == VoiceOff && notifications == 8);
+    headsetReady = 0;
+    for (int i = 1; i <= 3; ++i) {
+        frame(panel, 0, ButtonA);
+        frame(panel, Right, ButtonA);
+        assert(voiceMode == i % 3 && panel.phase == 10 && notifications == 8 + i);
+        assert(lastFlags == (voiceMode ? 11u : 3u));
+    }
+    voiceDisabled = 1;
+    frame(panel, 0, ButtonA);
+    frame(panel, Right, ButtonA);
+    assert(voiceMode == VoiceOff && notifications == 11 && !rerouted);
+    voiceDisabled = 0;
+    voiceActive = 1;
+    frame(panel, 0, ButtonA);
+    frame(panel, Right, ButtonA);
+    assert(voiceMode == VoiceOnSpeakers && rerouted == 1);
+    frame(panel, Down, ButtonA);
+    frame(panel, Left);
+    assert(voiceMaskIndex == 4 && sent == 8);
+    assert(panel.sprites[4].corners[0].y == 102 * 16);
+    frame(panel, 0, ButtonB);
+    assert(!voiceMaskIndex && !masksSet);
+    for (int i = 1; i <= 5; ++i) {
+        frame(panel, 0, ButtonA);
+        frame(panel, Right, ButtonA);
+        assert(masksSet == i && voiceMaskIndex == i % 5);
+    }
+    assert(notifications == 11 && !result);
+    frame(panel, 0, ButtonB | ButtonA);
+    frame(panel);
+    assert(result == 10 && !panel.update);
+}
+
 int main()
 {
     assert(startFriendEnumeration() == 12);
@@ -233,6 +330,7 @@ int main()
     stopFriendEnumeration();
     assert(!friendEnumeration && finished == 1 && closed == 1);
     friendChanges();
+    settings();
     for (int choice = 0; choice < 7; ++choice)
         feedback(choice);
 

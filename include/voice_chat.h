@@ -36,6 +36,10 @@ struct NetworkSessionId {
     };
 };
 
+enum PresenceFlag {
+    Online = 1, Playing = 2, VoiceAvailable = 8, Joinable = 16
+};
+
 enum VoiceMode { VoiceOff, VoiceOnSpeakers, VoiceOnHeadset };
 enum VoiceState { VoiceNoAccount, VoiceRestricted, VoiceNoHeadset, VoiceHasHeadset };
 enum { AccountVoiceBlocked = 0x10000 };

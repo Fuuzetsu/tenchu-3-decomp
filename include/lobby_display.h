@@ -40,7 +40,7 @@ struct LobbyPanelTask : Task {
     union { int broadcast, linkLost; };
     SessionUser user;
     void *handle;
-    int answer;
+    union { int answer, previousValue; };
     SpritePacket heading, sprites[20];
     int count;
 };

@@ -8511,3 +8511,22 @@ Native tests exercise all seven categories, both results of the
 extra confirmation, list changes and handle cleanup. Time, packet
 submission and online services use test doubles. The tests pass
 under AddressSanitizer and UBSan.
+
+## Visibility and voice settings
+
+The visibility menu offers two choices. It combines the selected
+visibility bit with the session advertising and headset bits.
+The game sends the hosted ID when advertising and an empty ID
+otherwise. The voice menu distinguishes row selection from
+editing. Left and right wrap through three output modes or
+five voice masks. B restores the value saved on entry to editing.
+
+When voice is active the game applies the routing or mask to the
+voice service. With voice inactive it reports availability for
+both nonzero output modes, unless voice is disabled. Disabled
+voice resets the mode to off. Unlike the voice menu, the visibility
+menu still runs the sprite loop on its closing frame.
+
+Native tests cover all eight visibility combinations, wraparound,
+cancellation, active and disabled voice, routing and mask selection.
+They pass under AddressSanitizer and UBSan with service calls stubbed.

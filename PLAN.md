@@ -2493,3 +2493,9 @@ Twelve functions match across 4,622 instruction bytes. The 81
 friend menu layouts match another 2,592 bytes of initial data.
 The survey has 4,657 reviewed functions, 73 generated matches and
 1,286 unclassified entries.
+
+## Visibility and voice settings
+
+Four menu functions match across 3,251 instruction bytes. The
+survey has 4,661 reviewed functions, 73 generated matches and
+1,282 unclassified entries.

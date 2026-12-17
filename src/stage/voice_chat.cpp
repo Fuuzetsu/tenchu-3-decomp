@@ -20,10 +20,6 @@ DATA_SECTION VoiceMask voiceMasks[5] = {
     {{0.95f, 0.01f, -1, 0.01f}}
 };
 
-enum PresenceFlag {
-    Online = 1, Playing = 2, VoiceAvailable = 8, Joinable = 16
-};
-
 void beginVoiceSession()
 {
     *(unsigned short *)sessionRecords.data() = 0;
