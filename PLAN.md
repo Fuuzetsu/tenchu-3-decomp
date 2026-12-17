@@ -2349,3 +2349,9 @@ survey has 4,413 reviewed functions, 57 generated matches and
 Nine functions match across 3,740 instruction bytes and 40 jump
 table bytes with 3,732 event bytes. The survey has 4,422 reviewed
 functions, 57 generated matches and 1,537 unclassified entries.
+
+## Stage removal and defeated inventory
+
+Four functions match across 1,218 instruction bytes and 16
+jump table bytes. The survey has 4,426 reviewed functions,
+57 generated matches and 1,533 unclassified entries.

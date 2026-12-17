@@ -342,6 +342,7 @@ static void drag()
 #include "stealth_step.cpp"
 #include "stealth_attacks.cpp"
 #include "hit_launch.cpp"
+#include "defeat.cpp"
 #include "knockback.cpp"
 #include "wall_impact.cpp"
 #include "status_hits.cpp"
@@ -373,6 +374,8 @@ int main()
     knockdown();
     hitActions();
     hitLaunch();
+    defeatDrops();
+    stageDefeat();
     knockback();
     hookAndWallImpact();
     statusHits();

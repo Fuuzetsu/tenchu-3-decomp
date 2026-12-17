@@ -7981,3 +7981,22 @@ The native tests check the frame boundaries, following a moving
 victim, both interruptions and landing. They run all eighteen
 victim cases through a fall, action 24 and clearing the highlight
 on the attachment and its second child.
+
+## Stage removal and defeated inventory
+
+Stage response two enters action 80, detaches the actor and
+zeros health. It leaves model 15's visibility alone. A live
+actor becomes its own shot subject, target and last attacker.
+
+Defeated players skip inventory scattering. Enemies drop the
+two money balances first. Both model selections read collected
+funds, which normally leaves the second pile using the smaller
+model even for 100 or more. Its actual value comes from the
+second balance. Item codes 10002 through 10053 follow, one
+copy per update. Ordinary drops turn 40 degrees each time.
+Caltrops release as a group without advancing the heading.
+The equipment check only tests whether a player slot is empty.
+
+Native tests cover both actor types, the visibility exception,
+99 and 100, a second balance of 500, repeated items, caltrops,
+both random direction values and the limits of the scan.

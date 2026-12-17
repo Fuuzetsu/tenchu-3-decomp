@@ -71,6 +71,12 @@ struct AttackSequence {
     float impactTime;
 };
 
+struct DefeatDrops {
+    int code;
+    float heading, direction;
+    int phase;
+};
+
 struct StealthMotion {
     unsigned char unknown6d0[0x10];
     Actor *other;
@@ -313,6 +319,7 @@ struct Actor : CollisionBody {
         BladeClash clash;
         AttackSequence attack;
         StealthMotion stealth;
+        DefeatDrops drops;
         ActorRevival revival;
         ActorFall fall;
         WallKickMotion wallKick;

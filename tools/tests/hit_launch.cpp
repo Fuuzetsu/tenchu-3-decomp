@@ -1,20 +1,21 @@
 #include "item_actions.h"
 #include "stealth.h"
 
-static WorldItem dropped[4];
+static WorldItem dropped[8];
 static CaltropGroup scattered;
 static int spawned;
 
 float randomUnit() { return 0.75f; }
 WorldItem *spawnItem(Actor *owner, int id, int mode)
 {
-    assert(owner == &player && mode == 7 && spawned < 4);
+    assert((owner == &player && mode == 7) || (owner == &first && mode == 5));
+    assert(spawned < 8);
     dropped[spawned].category = ItemCodeBase + id;
     return &dropped[spawned++];
 }
 CaltropGroup *createCaltropGroup(Actor *owner, ModelLighting *model, int mode)
 {
-    assert(owner == &player && model == &player.lighting && mode == 7);
+    assert((owner == &player || owner == &first) && model == &owner->lighting && mode == 7);
     return &scattered;
 }
 

@@ -10,3 +10,5 @@ struct LostItems : Task {
 
 int tryLoseItems(Actor *actor);
 void dropLostItems(void *data);
+int dropDefeatedInventory(Actor *actor);
+int skipEquipmentDrop(Actor *actor, int code);
