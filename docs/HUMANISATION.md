@@ -9069,3 +9069,27 @@ The host checks cover 25,800 mode and attack rolls for the 43 profiles,
 plus both variant distributions, distance boundaries, contact loss,
 counter timing and the effect-slot fallback. AddressSanitizer and
 UBSan pass.
+
+## Boss and duel attack commands
+
+The combat switch passes both the actor and a pointer to the current
+buttons. A decision can write those buttons, change the input retained
+for another frame or queue a character action. The three effects are
+independent. The 49 routines in boss_attacks.cpp retain the separate
+writes. Action numbers refer to the dispatch in applyEnemyInput.
+
+At exactly 300 units BS16 still holds the special attack, BS17 skips
+the setup move and BS06 presses X. BS01 allows its special at or below
+40 percent health. BS02 scales two randomly drawn timers at 50 Hz.
+BS21 and BS22 have different cutoffs for the same three X variants.
+BS22 also selects a backward X variant in two stages. Out of 10,000
+ordered draw pairs, variants 40 through 80 occur 3,600, 2,400, 800,
+1,800 and 1,400 times.
+
+BS08 finishes action 69 before giving itself item 10011. PL02 adds
+10026, tries to use it and enters phase 35 even if the item manager
+has already handled six uses on that frame. In that case the item
+remains in the bag. The host test exercises every command, all roll
+pairs and both timing modes. It uses the game inventory and enemy
+item code with the animation and item-start calls supplied by the
+fixture. AddressSanitizer and UBSan pass.

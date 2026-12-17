@@ -2638,3 +2638,10 @@ bytes and 2,927 jump-table bytes. The survey counts 4,954 reviewed
 functions, 79 generated matches and 989 unclassified entries. The
 guard fixture now checks all 43 profiles. The BS and PL combat
 entries still need their attack and movement handlers.
+
+## Boss and duel attack commands
+
+Verified 49 attack commands comprising 3,829 instruction bytes.
+The survey counts 5,003 reviewed functions, 79 generated matches
+and 940 unclassified entries. The boss combat switches call these
+commands with a pointer to the current frame's input.
