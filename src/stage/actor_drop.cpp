@@ -81,3 +81,34 @@ int stepJumpDrop(Actor *actor, float speed, float gravity)
 waiting:
     return 0;
 }
+
+// This action can advance to another animation before the feet land.
+int stepAirAnimation(Actor *actor, float speed, float gravity)
+{
+    int done = 0;
+    float delta;
+    switch (actor->releasePhase) {
+    case 0:
+        actor->dropSpeed = speed;
+        actor->dropAcceleration = gravity;
+        actor->releasePhase = 1;
+    }
+    if (actor->flags & AnimationEnded)
+        done = 1;
+    if (actor->stateFlags & 0x200) {
+        if (actor->flags & ActorLanded) {
+            delta = actor->landingPosition.y - actor->stagePosition.y;
+            actor->lighting.position.y += delta;
+            actor->stagePosition.y = actor->landingPosition.y;
+            actor->flags &= ~ActorLanded;
+            actor->stateFlags &= ~0x200;
+            actor->dropSpeed = speed;
+        } else {
+            if (-(gameFlags & Timing50Hz ? 35.0f : 45.0f) > actor->dropSpeed)
+                actor->dropSpeed = -(gameFlags & Timing50Hz ? 35.0f : 45.0f);
+            actor->movement.y += actor->dropSpeed;
+            actor->dropSpeed += gameFlags & Timing50Hz ? gravity * 6.0f / 5.0f : gravity;
+        }
+    }
+    return done;
+}

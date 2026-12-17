@@ -1,4 +1,5 @@
 #include "player_motion.h"
+#include "stage_ripple.h"
 #include "actor_contact.h"
 #include "actor_fall.h"
 #include "actor_movement.h"
@@ -27,7 +28,6 @@ int cameraState(int) { return camera; }
 unsigned short playerCameraFlags(short) { return viewFlags; }
 void addPlayerCameraFlags(short, unsigned short flags) { viewFlags |= flags; }
 void idleActor(Actor *) {}
-void standByAction(Actor *) {}
 static void specialGrab(Actor *) {}
 static void specialVictim(Actor *) {}
 int tryRunningGrab(Actor *actor, int command)
@@ -45,7 +45,6 @@ int tryWallCling(Actor *, int, float) { return cling; }
 int useActorItem(Actor *) { return item; }
 Actor *tryAirStealthAttack(Actor *) { return jump ? &victim : nullptr; }
 void updateFallAttachment(Actor *) { ++restored; }
-void jointPosition(Vec4 *, ModelLighting *, int) { assert(false); }
 void playModelChannel(ModelLighting *, int id, int clip, int count)
 {
     assert(id == 1 && count == 1);
@@ -393,8 +392,109 @@ static void flip()
     }
 }
 
+static int rolls, lastRoll, joint24, joint29;
+int randomBelow(int limit)
+{
+    assert(limit == 30);
+    return rolls++ ? lastRoll : 0;
+}
+void jointPosition(Vec4 *position, ModelLighting *model, int joint)
+{
+    assert(model == &player.lighting && (joint == 24 || joint == 29));
+    position->x = (float)joint;
+}
+StageRipple *createStageRipple(const Vec4 *position)
+{
+    if (position->x == 24)
+        ++joint24;
+    else
+        ++joint29;
+    return nullptr;
+}
+int tryGrabActor(Actor *) { return grabbed; }
+
+static void standby(int rate)
+{
+    reset();
+    gameFlags = rate == 50 ? Timing50Hz : 0;
+    rolls = joint24 = joint29 = 0;
+    lastRoll = 29;
+    player.stateFlags = 1;
+    standByAction(&player);
+    assert(!player.stateFlags && player.phase == 1);
+    standByAction(&player);
+    assert(player.ripples.time24 == 80 && player.ripples.time29 == 109);
+    for (int i = 0; i < 81; ++i)
+        standByAction(&player);
+    assert(!joint24 && !joint29);
+    standByAction(&player);
+    assert(joint24 == 1 && !joint29);
+    for (int i = 0; i < 29; ++i)
+        standByAction(&player);
+    assert(joint24 == 1 && joint29 == 1);
+    player.viewType = 1;
+    player.ripples.time24 = -1;
+    standByAction(&player);
+    assert(!player.ripples.active24 && joint24 == 1);
+    player.phaseFrame = 360;
+    standByAction(&player);
+    assert(player.phase == 1);
+    standByAction(&player);
+    assert(player.phase == 2 && player.animation == 1);
+    player.flags |= AnimationEnded;
+    standByAction(&player);
+    assert(played == idleShiftEvents && player.phase == 1 && !player.phaseFrame);
+    for (int side : {Left, Right}) {
+        for (int id : {0, 2}) {
+            reset();
+            player.playerIndex = id;
+            player.buttons = side | ButtonB;
+            player.flags = AnimationBlending;
+            player.recentButtons = ButtonX;
+            standByAction(&player);
+            assert(player.action == (id ? 9 : 6) + (side == Right));
+        }
+    }
+    reset();
+    player.buttons = Up;
+    player.recentButtons = ButtonX | ButtonA;
+    assert(tryStandInput(&player) && player.action == 60);
+    player.recentButtons = ButtonA;
+    assert(tryStandInput(&player) && player.action == 30);
+    player.recentButtons = 0;
+    assert(tryStandInput(&player) && player.action == 5);
+    player.buttons = Down;
+    assert(tryStandInput(&player) && player.action == 1);
+    player.buttons = LeftTrigger;
+    assert(tryStandInput(&player) && player.action == 16 && player.animation == 135);
+}
+
+static void airAnimation()
+{
+    for (int rate : {50, 60}) {
+        reset();
+        gameFlags = rate == 50 ? Timing50Hz : 0;
+        player.flags = AnimationEnded;
+        player.stateFlags = 0x200;
+        assert(stepAirAnimation(&player, -50, 5));
+        float limit = rate == 50 ? -35 : -45;
+        assert(player.movement.y == limit && player.dropSpeed == limit + (rate == 50 ? 6 : 5));
+        assert(player.releasePhase == 1 && player.dropAcceleration == 5);
+        player.flags = ActorLanded;
+        player.stagePosition.y = 15;
+        player.landingPosition.y = 12;
+        player.lighting.position.y = 2;
+        assert(!stepAirAnimation(&player, 7, 1));
+        assert(player.dropSpeed == 7 && !player.stateFlags && !player.flags);
+        assert(player.lighting.position.y == -1 && player.stagePosition.y == 12);
+    }
+}
+
 int main()
 {
+    standby(50);
+    standby(60);
+    airAnimation();
     skills();
     idling();
     gait();

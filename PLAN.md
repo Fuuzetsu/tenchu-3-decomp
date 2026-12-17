@@ -2978,3 +2978,9 @@ Matched five functions, 3,251 instruction bytes, 314 table
 bytes, 40 data bytes and 8 BSS bytes. The survey counts 5,661
 reviewed game functions, 79 generated matches and 282 unclassified
 entries.
+
+## Standby controls, foot ripples and airborne animation
+
+Matched six functions and 2,031 instruction bytes. The survey
+counts 5,667 reviewed game functions, 79 generated matches and
+276 unclassified entries.

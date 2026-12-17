@@ -10285,3 +10285,19 @@ and new health, enemy removal, control locks, delayed pair loads,
 playback, time-up, acknowledgements and result choices. The
 session and streaming calls were simulated locally. The host
 test passes under AddressSanitizer and UBSan.
+
+## Standby controls, foot ripples and airborne animation
+
+The standby action checks side input even during blending.
+Other movement goes through the attack and directional jump
+checks. Only players holding B turn the side input into a step.
+The independent ripple timers refer to joints 24 and 29 and
+test the old frame count. The long idle shares the existing
+shift events with playerIdle.
+
+The airborne helper reports animation completion even before
+landing. Its caller can therefore switch clips during a fall.
+The host test covers speed clamping and acceleration at both
+rates, the landing correction, both ripple intervals, suppressed
+ripples and conflicting movement and attack inputs. It passes
+under AddressSanitizer and UBSan.

@@ -479,6 +479,7 @@
 000a6160 000a6160 reviewed Revival, placement searches and the complete item dispatcher
 000a6260 000a6260 reviewed Kumihimo, actor drops and damage credit
 000a6480 000a6480 reviewed Wall actions, camouflage and directional jumps
+000a66c0 000a66c0 reviewed Standby controls, foot ripples and airborne animation
 000a68e0 000a6940 reviewed Kumihimo, actor drops and damage credit
 000a6990 000a6990 reviewed Equipment changes and timed particles
 000a6ae0 000a6b70 reviewed Actor status and positioning
@@ -492,6 +493,7 @@
 000ab230 000ab690 reviewed Combo recovery and the Upper Straight Combo
 000ac640 000ac640 reviewed Guard and boss searches, pursuit and stance changes
 000ac6d0 000ac6d0 reviewed Civilian routes, reactions and movement
+000ac7d0 000acb60 reviewed Standby controls, foot ripples and airborne animation
 000acde0 000acde0 reviewed Model lighting queries
 000ace40 000ace40 reviewed Enemy updates and frame playback
 000ace70 000ad2a0 reviewed Dragging and blade clash actions

@@ -31,3 +31,9 @@ void crouchRight(Actor *actor);
 
 void feignDeath(Actor *actor);
 void ceilingCling(Actor *actor);
+
+extern ActorFrameEvent idleShiftEvents[];
+int tryStandMovement(Actor *actor);
+int tryStandInput(Actor *actor);
+void idleRipple24(Actor *actor);
+void idleRipple29(Actor *actor);

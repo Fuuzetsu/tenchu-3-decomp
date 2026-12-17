@@ -275,6 +275,10 @@ struct EvasionMotion {
     float speed, unknown04, heading, relative;
 };
 
+struct IdleRipples {
+    int time24, time29, active24, active29;
+};
+
 struct WalkingMotion {
     float speed, turn;
 };
@@ -454,6 +458,7 @@ struct Actor : CollisionBody {
             short warningStrength, warningPhase;
         };
         WalkingMotion walk;
+        IdleRipples ripples;
         PlayerStride stride;
         EvasionMotion dodge;
         GuardConversation conversation;
@@ -668,6 +673,7 @@ void requestAlternateEffect(ModelLighting *model, int enable);
 
 int stepActorDrop(Actor *actor, float speed, float gravity);
 int stepJumpDrop(Actor *actor, float speed, float gravity);
+int stepAirAnimation(Actor *actor, float speed, float gravity);
 void startActorDrop(Actor *actor);
 void finishActorDrop(Actor *actor);
 int applyActorDamage(Actor *actor, float damage, CollisionBody *source, unsigned flags);
