@@ -10174,3 +10174,21 @@ sequence when its value is one. The host test covers the two
 endings, fade timing, both stage 0 searches, stage 2's six
 removal slots and sixteen spawns, the stage 3 masks and stage 4
 target change. AddressSanitizer and UBSan pass.
+
+## Timed missions and stage 5 reinforcements
+
+Stage 7 draws before testing the old frame count. Its twenty
+minutes use the active refresh rate. The host test covers the
+pause gates, minute boundary, digit formatting, failure on zero,
+difficulty-dependent action and both targets. Stage 26 waits
+for the time-up banner before requesting action 0x82.
+
+Stage 5 uses the timer storage as a wave index. Each light task
+tracks a single enemy and holds a pointer to the shared count.
+Two initial slots and nine reinforcements share a limit of four.
+The random mask is 5. A repeated positive point uses its predecessor
+without updating the saved index. A repeated zero wraps to five
+and retries. Checked the roster and coordinates against the table
+and tested repeated choices, the ready flag, brightness ramp,
+defeat and stage shutdown at both rates. AddressSanitizer and
+UBSan pass.

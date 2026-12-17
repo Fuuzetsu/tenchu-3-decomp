@@ -13,8 +13,14 @@ struct ClearEvent : Task {
     struct Actor *actor;
     Actor *second, *third;
     unsigned char unknown34[8];
-    int messageDone, timeLeft;
-    short phase, firstCount, enabled, secondCount, flashTime, unknown4e;
+    int messageDone;
+    union { int timeLeft, waveIndex; };
+    short phase;
+    union { short firstCount, spawnStep; };
+    short enabled;
+    union { short secondCount, activeEnemies; };
+    union { short flashTime, lastSpawn; };
+    short unknown4e;
 };
 
 extern ClearEvent *clearEvent;

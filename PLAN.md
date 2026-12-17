@@ -2940,3 +2940,9 @@ generated matches and 333 unclassified entries.
 Matched ten functions, 5,370 instruction bytes and 168 switch
 table bytes. The survey counts 5,620 reviewed game functions,
 79 generated matches and 323 unclassified entries.
+
+## Timed missions and stage 5 reinforcements
+
+Matched six functions, 2,479 instruction bytes, 133 table bytes
+and 145 new data bytes. The survey counts 5,626 reviewed game
+functions, 79 generated matches and 317 unclassified entries.

@@ -186,7 +186,8 @@ case "${1:-}" in
         src/system/{block_pool,game_state,task}.cpp src/math/{angles,copy,distance,vector}.cpp -o .build/test-stage_fixtures
     .build/test-stage_fixtures
     "${host[@]}" tools/tests/clear_conditions.cpp \
-        src/stage/{clear_conditions,clear_sequences,clear_event,actor_action,actor_status,event_transition,disguise}.cpp \
+        src/stage/{clear_conditions,clear_sequences,clear_timer,clear_waves,clear_event}.cpp \
+        src/stage/{actor_action,actor_status,event_transition,disguise}.cpp \
         src/items/carried.cpp -o .build/test-clear_conditions
     .build/test-clear_conditions
     "${host[@]}" tools/tests/charm_shots.cpp \

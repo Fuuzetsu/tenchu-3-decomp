@@ -27,7 +27,6 @@ unsigned gameFlags, missionFlags;
 unsigned short eventRequests, stageEventFlags;
 
 void updateEventPlayer(void *) {}
-void destroyTask(Task *) { assert(false); }
 void recordMissionTime(int index)
 {
     assert(index == 1);
@@ -114,10 +113,13 @@ static void checkTransition(int phase)
 }
 
 #include "clear_sequences.cpp"
+#include "clear_waves.cpp"
 
 int main()
 {
     checkClearSequences();
+    checkClearTimer();
+    checkClearWaves();
     for (auto test : {clearStage8Layout1, clearStage8Layout0, clearStage4Layout1, clearStage6Layout1,
                       clearStage2Layout2}) {
         int model = test == clearStage8Layout1 ? 15 : test == clearStage8Layout0 ? 17 :

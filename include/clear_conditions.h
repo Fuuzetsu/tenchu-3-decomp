@@ -34,3 +34,17 @@ void clearStage4Layout0(ClearEvent *event);
 void clearStage6Layout0(ClearEvent *event);
 void clearStage9Layout0(ClearEvent *event);
 void clearStage9Layout1(ClearEvent *event);
+
+void drawClearTime(int frames);
+void drawStage7Timer(void *data);
+void clearStage7Layout1(ClearEvent *event);
+void clearStage26(ClearEvent *event);
+
+struct WaveLight : Task {
+    Actor *actor;
+    short elapsed;
+    short *active;
+};
+
+void updateWaveLight(void *data);
+void clearStage5Layout0(ClearEvent *event);
