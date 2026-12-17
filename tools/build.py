@@ -249,7 +249,7 @@ def place(unit: str, part: Contribution, entries: dict[str, Placement]) -> Place
     return found[0]
 
 
-def handler_sections(entry, parts, entries, sections, addresses, image):
+def handler_sections(entry, parts, entries, sections, addresses, image=None):
     """A shared exception handler points at the first of two identical maps."""
     owner = next(
         e
@@ -266,12 +266,33 @@ def handler_sections(entry, parts, entries, sections, addresses, image):
     # link still emits and compares each map at its own address.
     table = next(p for p in parts if any(s.name == name for s in p.symbols))
     linked = table.link(owner_map.address, addresses, sections)
-    if linked != image.read(owner_map.address, owner_map.size):
+    if image is None:
+        # In the disc-free build both maps are emitted in the same unit.
+        first = next(
+            p for p in parts if any(s.name == owner_map.symbol for s in p.symbols)
+        )
+        expected = first.link(owner_map.address, addresses, sections)
+    else:
+        expected = image.read(owner_map.address, owner_map.size)
+    if linked != expected:
         raise ValueError(f"{name}: different exception maps for a shared handler")
     return {**sections, table.index: owner_map.address}
 
 
+def source_units():
+    return sorted(
+        p.relative_to("src").as_posix()
+        for p in Path("src").rglob("*")
+        if p.suffix in (".cpp", ".c")
+    )
+
+
 def check(selected: str | None = None) -> None:
+    if not ORIGINAL.exists():
+        raise ValueError(
+            "Missing discs/xbox/default.xbe. Import your copy with tools/extract.py "
+            "or run ./Build check-sources without game files."
+        )
     image = Image(ORIGINAL.read_bytes())
     entries = read_map(ROOT / "config/symbols.txt")
     spans, states = audit(image, entries.values())
@@ -288,11 +309,7 @@ def check(selected: str | None = None) -> None:
         refs = References(layout)
         verify_library(image, spans, FLAGS, BUILD)
     addresses = {s: p.address for s, p in entries.items()}
-    units = sorted(
-        p.relative_to("src").as_posix()
-        for p in Path("src").rglob("*")
-        if p.suffix in (".cpp", ".c")
-    )
+    units = source_units()
     if selected:
         selected = selected.removeprefix("src/")
         if selected not in units:

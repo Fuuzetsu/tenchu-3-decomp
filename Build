@@ -2,7 +2,12 @@
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 case "${1:-}" in
-  check|check-all) shift; exec python3 tools/build.py "$@" ;;
+  check) shift; exec python3 tools/build.py "$@" ;;
+  check-all|check-sources)
+    [[ $# == 1 ]] || { echo "Usage: ./Build $1" >&2; exit 2; }
+    if [[ $1 == check-sources ]]; then exec python3 tools/check_sources.py; fi
+    exec python3 tools/build.py
+    ;;
   survey) shift; exec python3 tools/survey.py "$@" ;;
   test-disc) shift; exec python3 tools/check_disc.py "$@" ;;
   test)
@@ -608,5 +613,5 @@ case "${1:-}" in
     ruff check tools
     ruff format --check tools
     ;;
-  *) echo "Usage: ./Build {check [unit]|check-all|survey|test|test-disc ISO}" >&2; exit 2 ;;
+  *) echo "Usage: ./Build {check [unit]|check-all|check-sources|survey|test|test-disc ISO}" >&2; exit 2 ;;
 esac
