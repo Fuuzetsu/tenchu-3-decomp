@@ -23,6 +23,7 @@
 #include "results.h"
 #include "save.h"
 #include "screen_capture.h"
+#include "seals.h"
 #include "sky.h"
 #include "stage_collision.h"
 #include "stage_control.h"
@@ -41,7 +42,6 @@ extern "C" void *memcpy(void *dest, const void *source, unsigned size);
 DATA_SECTION VersusRecord versusRecord = {};
 DATA_SECTION int missionModelCounter = 0;
 
-void startSeals();
 void startStage30Effects();
 void startStageAnimations(int stage);
 Task *startWindowLights();

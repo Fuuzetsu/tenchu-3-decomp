@@ -365,6 +365,7 @@
 00112000 001125f0 reviewed Stage 3 falling screens and transom
 00112910 001133b0 reviewed Weapon trails hitting water and ground
 001138a0 00113ee0 reviewed Camera-relative ground mist
+00114480 00115450 reviewed Seal sites, smoke and orbiting lights
 00117090 00118020 reviewed Wind presets, cherry petals and maple leaves
 001185b0 00118a70 reviewed Ground dust, sparks and recorded effects
 00119050 0011b860 reviewed Steam vents, lava spray, smoke and doors

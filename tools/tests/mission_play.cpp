@@ -25,6 +25,7 @@
 #include "results.h"
 #include "save.h"
 #include "screen_capture.h"
+#include "seals.h"
 #include "sky.h"
 #include "stage_collision.h"
 #include "stage_control.h"
@@ -93,7 +94,7 @@ void giveStartingItems(int index) { assert(!index); effects |= 1; }
 StageLights *startStageLights() { effects |= 2; return nullptr; }
 void startStage4Waterfalls() { effects |= 4; }
 void startFireBreathManager() { effects |= 8; }
-void startSeals() { effects |= 16; }
+Seals *startSeals() { effects |= 16; return nullptr; }
 void startStage6Waterfalls() { effects |= 32; }
 void startLavaEffects() { effects |= 64; }
 Task *startGroundCircle() { effects |= 128; return 0; }

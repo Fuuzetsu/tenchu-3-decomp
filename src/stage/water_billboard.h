@@ -1,5 +1,7 @@
 #pragma once
 
+#include "billboard.h"
+
 #define FALL_BILLBOARD(pool) \
     world.rows[3].x = FLOAT_COMPONENT(pool->position[i].x); \
     world.rows[3].y = -pool->position[i].y; \
@@ -7,15 +9,7 @@
 
 #define FALL_SQUARE(pool) WATER_SQUARE(pool->size[i])
 
-#define WATER_SQUARE(radius) \
-    v[0].x = -radius; \
-    v[0].y = -radius; \
-    v[1].x = FLOAT_COMPONENT(radius); \
-    v[1].y = -radius; \
-    v[2].x = -radius; \
-    v[2].y = FLOAT_COMPONENT(radius); \
-    v[3].x = FLOAT_COMPONENT(radius); \
-    v[3].y = FLOAT_COMPONENT(radius)
+#define WATER_SQUARE(radius) BILLBOARD_SQUARE(radius)
 
 #define WATER_SURFACE(radius) \
     v[0].x = -radius; \

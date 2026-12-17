@@ -7628,3 +7628,20 @@ the bank in the central box and uses a different tint and blend.
 These checks leave motion running. The first view receives a quad
 even for alpha 1, which becomes zero in the submitted colour. Tests
 cover all three restrictions, both height paths, drift and replacement.
+
+## Seal sites, smoke and orbiting lights
+
+The mission loop requests seals on stages 5 and 11. Only layout 1
+starts the task. Each of the five fixed sites has a sphere, six
+smoke particles and six orbiting lights. The camera target controls
+both particle simulation and submission. Moving beyond 3,000 units
+freezes the two groups until the target comes back into range.
+
+The initial orbit step sets only W on each light position. The
+allocator clears the other components, so this first draw can submit
+lights at the origin. The following step raises the initial orbit
+radius from 20 to at least 50 and sets XYZ. The height stays between
+0 and 50 units above the site. The frame cycles through ten opacity
+levels. Tests verify the first two draws, clipping at and beyond
+the boundary, alternate drawing, both clamps, a pause and restart,
+and propagation of the stop flag to all five spheres.

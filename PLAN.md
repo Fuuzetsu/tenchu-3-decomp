@@ -2229,3 +2229,9 @@ unclassified entries.
 Four functions match across 3,024 instruction bytes. The survey
 has 4,254 reviewed functions, 57 generated matches and 1,705
 unclassified entries.
+
+## Seal sites, smoke and orbiting lights
+
+Nine functions match across 5,257 instruction bytes and the five
+positions match 80 data bytes. The survey has 4,263 reviewed
+functions, 57 generated matches and 1,696 unclassified entries.

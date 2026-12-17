@@ -1,3 +1,5 @@
+#include "seals.h"
+#include "stage_resources.h"
 #include "sphere_glow.h"
 #include "cut_actions.h"
 #include "bleed.h"
@@ -107,6 +109,7 @@ static void primaryAura();
 static void skullAura();
 static void headAura();
 static void fixedSphere();
+static void sealSitesTest();
 
 void checkAuras()
 {
@@ -126,6 +129,7 @@ void checkAuras()
     skullAura();
     headAura();
     fixedSphere();
+    sealSitesTest();
 }
 
 static void auraTick(unsigned first, unsigned second, int alternate = 0)
@@ -435,4 +439,67 @@ static void fixedSphere()
     eventCut = savedCut;
     roll = savedRoll;
     effectRoll = savedEffectRoll;
+}
+
+static void sealSitesTest()
+{
+    auto *savedCamera = primaryCamera;
+    auto savedView = firstViewMatrix, savedProjection = firstProjection;
+    auto savedLayout = stageLayout;
+    float savedRoll = roll;
+    int savedRandom = effectRoll;
+    Camera camera = {};
+    primaryCamera = &camera;
+    firstViewMatrix = firstProjection = identity;
+    firstViewMatrix.rows[3].z = 15000;
+    firstProjection.rows[0].x = firstProjection.rows[1].y = firstProjection.rows[2].z = 0.00005f;
+    roll = 0.5f;
+    effectRoll = -1;
+    stageLayout = 0;
+    assert(!startSeals());
+    stageLayout = 2;
+    assert(!startSeals());
+    stageLayout = 1;
+    auto *seals = startSeals();
+    assert(taskCount == 8 && seals->glow[4]->radius == 80 && seals->glow[4]->center.x == 3140);
+    auraTick(0, 0);
+    camera.target = sealSites[0];
+    camera.target.z += 3000;
+    auraTick(12, 0);
+    auto &smoke = seals->smoke[0];
+    auto &lights = seals->lights[0];
+    assert(smoke.life[5] == 10 && lights.phase && !seals->lights[1].phase);
+    assert(lights.distance[5] == 20 && lights.frame[5] == 5);
+    assert(packet(0, 6)[25].bits == 0x45780f00 && !packet(0, 6)[18].scalar);
+    auraTick(12, 0);
+    assert(smoke.life[5] == 9 && smoke.tile[5] == 3 && lights.distance[5] == 50);
+    assert(lights.position[0].y == sealSites[0].y - 20 && lights.speed[0] == 0.01f);
+    assert(packet(0, 0)[25].bits == 0x02780f00 && packet(0, 0)[26].scalar == 96.5f / 256);
+    assert(packet(0, 6)[25].bits == 0x46780f00 && packet(0, 6)[27].scalar == 128.5f / 256);
+    camera.target.z += 1;
+    auraTick(0, 0);
+    assert(smoke.life[5] == 9 && lights.frame[5] == 6);
+    camera.target.z -= 1;
+    auraTick(12, 0, 1);
+    assert(smoke.life[5] == 9 && lights.frame[5] == 6);
+    lights.height[1] = 1;
+    lights.height[2] = -51;
+    lights.distance[1] = 121;
+    lights.frame[1] = 9;
+    auraTick(12, 0);
+    assert(smoke.life[5] == 8 && lights.frame[5] == 7);
+    assert(!lights.height[1] && lights.height[2] == -50 && lights.distance[1] == 120 && !lights.frame[1]);
+    stageSignals = EndStage;
+    auraTick(0, 0);
+    for (auto *glow : seals->glow)
+        assert(glow->stop);
+    auraTick(0, 0);
+    assert(taskCount == 2);
+    stageSignals = 0;
+    primaryCamera = savedCamera;
+    firstViewMatrix = savedView;
+    firstProjection = savedProjection;
+    stageLayout = savedLayout;
+    roll = savedRoll;
+    effectRoll = savedRandom;
 }
