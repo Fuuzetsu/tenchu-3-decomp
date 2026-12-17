@@ -1772,5 +1772,16 @@
 00301cb0 00301d70 library DirectSound stream and device forwarding inlines
 00301d90 00301d90 reviewed PCM sample banks and playback queue
 00301dd0 00301dd0 reviewed Listener tracking and sound mixing
+00301df0 00301ee0 library Xbox framework endpoint constructors and address accessors
 00301f00 00301f00 reviewed Lobby records, joining a game and outgoing voice
+00301f10 00302030 library Xbox framework application defaults and platform creation
+00302100 00302100 library D3D device creation forwarding inline
+00302130 00302130 library Xbox framework input, clock and virtual frame loop
 00302720 00302860 reviewed Connection warnings and dashboard requests
+00302ce0 00302e30 library Xbox framework font construction and cleanup
+00302f00 00303290 library Xbox framework pad discovery, hotplug and polling
+00303740 003037b0 library Xbox framework packed resource construction and release
+00303830 00303e00 library Xbox framework socket adapters
+00303e30 00303ff0 library Xbox framework elapsed time helpers
+00304010 00304090 library Xbox framework material and light defaults
+00304180 00304180 library D3DX three-vector scalar division inline

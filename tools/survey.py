@@ -7,6 +7,7 @@ import sys
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
 from build import read_map
+from platform_audit import external_calls, platform_dependencies
 from regions import Candidate, audit
 from xbe import Image, ORIGINAL, ROOT
 
@@ -30,7 +31,7 @@ def calls(image: Image, spans: dict[int, Candidate]):
                 yield c.address, address, int(args, 16)
 
 
-def audit_calls(image: Image, spans: dict[int, Candidate]):
+def audit_calls(image: Image, spans: dict[int, Candidate], state, entries):
     # A prologue match alone could split a function, miss a frameless routine
     # or mistake an instruction operand for a function. Cross-check direct
     # targets and require the body before each table to decode in full.
@@ -39,18 +40,26 @@ def audit_calls(image: Image, spans: dict[int, Candidate]):
         group = [c for c in spans.values() if c.startup == startup]
         ranges.append((group[0].address, group[-1].address + group[-1].size))
     inbound = Counter()
-    count = external = 0
+    count = 0
+    external = Counter()
     for _, site, target in calls(image, spans):
         if target in spans:
             inbound[target] += 1
         elif any(lo <= target < hi for lo, hi in ranges):
             raise ValueError(f"{site:#x} calls unclassified entry {target:#x}")
         else:
-            external += 1
+            external[target] += 1
         count += 1
+    totals = external_calls(image, entries, external)
+    checked = platform_dependencies(image, spans, state, entries)
     print(
-        f"{count} direct calls, {len(inbound)} distinct candidate targets, {external} calls outside surveyed ranges"
+        f"{count} direct calls, {len(inbound)} distinct candidate targets, {external.total()} calls outside surveyed ranges"
     )
+    print(
+        f"{len(external)} distinct external targets, {checked} platform exclusions checked for game dependencies"
+    )
+    for family, n in sorted(totals.items()):
+        print(f"{family:20s} {n:5d}")
 
 
 def summary(spans: dict[int, Candidate], states: dict[int, str]):
@@ -67,7 +76,9 @@ def summary(spans: dict[int, Candidate], states: dict[int, str]):
         body = sum(c.body for c in group)
         tables = sum(c.size for c in group) - body
         print(f"{name:16} {len(group):7,}     {body:20,}     {tables:14,}")
-    print("Provisional regions only. Unclassified candidates may contain library code.")
+    print(
+        "Counts cover surveyed regions only. Library ownership includes inferred framework boundaries."
+    )
 
 
 def hex_va(arg):
@@ -115,7 +126,7 @@ def main():
             if target == args.callers:
                 print(f"{site:08x} in {caller:08x} {names.get(caller, '')}")
     elif args.audit_calls:
-        audit_calls(image, spans)
+        audit_calls(image, spans, state, entries)
     else:
         summary(spans, state)
 

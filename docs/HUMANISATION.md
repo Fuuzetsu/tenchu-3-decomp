@@ -10758,3 +10758,39 @@ external. Names for those calls describe their observed use.
 Normal, AddressSanitizer and UBSan tests run with a simulated engine.
 They cover creation failure, guest identity, duplicates, registration
 errors, mute and headset changes, speaker priority and teardown.
+
+## Framework calls and font lifetimes
+
+The last 43 candidates have the structure of common Xbox framework
+helpers. Their code sits together between the sound module and the
+first XTL entry. The endpoint methods use network byte order. The
+socket methods forward to XNET, including three calls to select.
+Timers use the same performance counter as the base application.
+Device enumeration, hotplug and polling use XPP and share four
+22-byte pad states and four 220-byte controller records. The graphics
+helpers set general material and light defaults. The adjacent vector
+division and device creation functions behave like the other library
+inlines.
+
+The base application creates devices and drives the virtual initialize,
+update and render callbacks. Its data consists of a four-slot default
+vtable, frame-rate format and counters, application and device pointers
+and pad state. The derived game callbacks, the dashboard and error
+handlers, and the global pointer used by the error handler have source.
+The common loop, input handling and utility classes remain external.
+These boundaries are inferred from behavior and linkage. No SDK
+objects were available for an independent signature comparison.
+Changes local to Microsoft's framework code could therefore be missed.
+
+Only initialization and finalization refer to the two font objects.
+Their 156-byte extent follows from the last field at offset 152.
+The member at offset 124 calls the packed resource helpers. The
+font and resource implementations stay external. The name and
+purpose of each unused instance are unknown.
+
+The call audit checks all 153 platform exclusions for direct calls
+into game functions, virtual callbacks and static dependencies.
+The two vector and matrix helpers calling the shared return-this
+body at 0x301f00 are the only direct references to a game-owned
+function. That body also serves as several empty constructors.
+The 244 compiler library exclusions have separate VC7.1 probes.

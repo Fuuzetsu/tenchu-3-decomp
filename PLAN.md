@@ -3147,3 +3147,13 @@ routines and one initializer slot. The frame pump's final forwarding
 inline calls XVOICE directly and remains external. The survey counts
 5,899 reviewed game functions, 105 generated matches, 43 unclassified
 candidates and four pending startup entries.
+
+## Framework calls and font lifetimes
+
+The function survey accounts for 5,899 reviewed game functions,
+109 generated contributions and 397 excluded library entries.
+The last four generated routines and two startup slots belong to
+two font objects. The direct-call check places 2,718 calls to 320
+targets outside the two survey regions. The framework boundary
+uses call and data evidence, without a matching SDK object set.
+Initialized data, BSS gaps and the final source review remain open.

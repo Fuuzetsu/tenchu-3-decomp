@@ -63,3 +63,30 @@ class RegionTest(unittest.TestCase):
         self.assertEqual(sum(c.size > c.body for c in spans.values()), 788)
         self.assertEqual(spans[0x33B460].size, 27)
         self.assertEqual(spans[0x302130].size, 0x5ED)
+
+    @unittest.skipUnless(ORIGINAL.exists(), "requires imported retail image")
+    def test_call_boundaries(self):
+        from collections import Counter
+        from build import read_map
+        from platform_audit import external_calls, platform_dependencies
+        from regions import audit
+        from survey import calls
+        from xbe import ROOT
+
+        image = Image(ORIGINAL.read_bytes())
+        entries = read_map(ROOT / "config/symbols.txt")
+        spans, state = audit(image, entries.values())
+        self.assertEqual(platform_dependencies(image, spans, state, entries), 153)
+        targets = Counter(t for _, _, t in calls(image, spans) if t not in spans)
+        self.assertEqual(len(targets), 320)
+        self.assertEqual(external_calls(image, entries, targets).total(), 2718)
+        for invalid in (0x11001, 0x33ABA1, 0x400F60):
+            with self.assertRaises(ValueError):
+                external_calls(image, entries, Counter({invalid: 1}))
+
+        # A dependency on a recovered game routine must be reported even
+        # when the original address is a legitimate function start.
+        with self.assertRaisesRegex(ValueError, "calls game code"):
+            platform_dependencies(
+                image, spans, {**state, 0x303290: "reviewed"}, entries
+            )

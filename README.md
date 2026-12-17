@@ -77,8 +77,12 @@ The main survey covers aligned EBP and EBX frames up to the first
 finalizers. The tool checks epilogues, strips alignment padding and
 separates embedded tables from instructions. Each owned function must
 cover an entire candidate. The direct-call audit checks that calls inside
-these two regions land on known starts. Indirect calls, data references
-and code in other regions require separate investigation.
+these two regions land on known starts and groups the outside calls
+by library and runtime. It also checks the platform exclusions for
+direct calls into game code, unexpected callbacks and static references.
+Framework ownership is inferred from the calls, data layout and
+adjacent code. The audit cannot prove that the developers left every
+framework helper unchanged.
 
 [config/review.txt](config/review.txt) records inclusive ranges of
 function starts. A reviewed range must already have source coverage.
