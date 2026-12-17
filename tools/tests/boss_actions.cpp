@@ -1,3 +1,6 @@
+#include "bo_blood.h"
+#include "bs11_actions.h"
+#include "model_motion.h"
 #include "actor_profiles.h"
 #include "attack_target.h"
 #include "block_pool.h"
@@ -119,7 +122,7 @@ WorldItem *spawnItem(Actor *owner, int code, int mode)
 }
 void jointPosition(Vec4 *out, ModelLighting *model, int joint)
 {
-    assert(model == &actor.lighting && (joint == 4 || joint == 7 || joint == 29));
+    assert(model == &actor.lighting && (joint == 1 || joint == 4 || joint == 7 || joint == 29));
     *out = {3, -75, 8, 1};
 }
 void placeWorldItem(WorldItem *world, const Vec4 *position)
@@ -441,6 +444,90 @@ static void bowAttack()
     }
 }
 
+static int sprays, splashes;
+void playActorSound(unsigned short id, CollisionBody *owner)
+{
+    assert(owner == &actor && (id == 0xd0b || id == 1));
+    if (id == 1)
+        ++splashes;
+}
+BoBlood *createBoBlood(ModelLighting *model)
+{
+    assert(model == &actor.lighting);
+    ++sprays;
+    return nullptr;
+}
+void attachmentMatrix(Matrix4 *out, ModelLighting *parent, int joint, int mode)
+{
+    assert(parent == &actor.lighting && joint == 9 && mode == 1);
+    *out = identity;
+    out->rows[3] = {100, 200, 300, 1};
+}
+
+static void bs11Attacks()
+{
+    for (auto attack : {bs11Combo, bs11DirectionalAttack, bs11Attack58}) {
+        reset();
+        int list = attack == bs11Combo ? 8 : attack == bs11DirectionalAttack ? 10 : 12;
+        attack(&actor);
+        assert(played == lists[list] && (actor.flags & AnchorsSet));
+        if (list < 12) {
+            int first = actor.animation;
+            actor.flags |= AnimationEnded;
+            attack(&actor);
+            assert(actor.animation == first + 1 && actor.phase == 2);
+            played = nullptr;
+            attack(&actor);
+            assert(!played);
+            actor.flags |= AnimationEnded;
+            attack(&actor);
+            assert(actor.animation == first + 2 && played == lists[list + 1]);
+        }
+        actor.flags |= AnimationEnded;
+        attack(&actor);
+        assert(actor.action == 3 && !(actor.flags & AnchorsSet));
+    }
+
+    for (int timing : {0, 1}) {
+        reset();
+        if (timing)
+            gameFlags |= Timing50Hz;
+        actor.flags |= AnimationBlending;
+        sprays = splashes = 0;
+        bs11BloodAttack(&actor);
+        assert(actor.animation == 122 && !sprays && !actorBodyCount);
+        actor.flags &= ~AnimationBlending;
+        for (int frame = 1; frame <= 24; ++frame) {
+            actor.lighting.frame = frame;
+            bs11BloodAttack(&actor);
+            assert(sprays == frame / 16 && splashes == sprays);
+            assert(actorBodyCount == (frame == 24));
+        }
+        AttackPulse *body = (AttackPulse *)actorBodies[0];
+        assert(body->owner == &actor && body->damage == 5 && body->radius == 100);
+        assert(body->position.x == -297 && body->position.y == -75);
+        int life = timing ? 8 : 10;
+        for (int i = 0; i < life; ++i)
+            runTasks(0);
+        assert(actorBodyCount == 1 && body->timer == life);
+        runTasks(0);
+        assert(!actorBodyCount && body->phase == 3);
+        for (int i = 0; i < 3; ++i)
+            runTasks(0);
+        assert(taskCount == 2);
+        actor.lighting.frame = 32;
+        bs11BloodAttack(&actor);
+        assert(sprays == 2 && actorBodyCount == 1);
+        ((AttackPulse *)actorBodies[0])->hit = 1;
+        runTasks(0);
+        assert(!actorBodyCount);
+        stageSignals = EndStage;
+        runTasks(0);
+        runTasks(0);
+        assert(taskCount == 2);
+    }
+}
+
 int main()
 {
     initView();
@@ -453,4 +540,5 @@ int main()
     initBodyLists();
     chargeAttack();
     bowAttack();
+    bs11Attacks();
 }

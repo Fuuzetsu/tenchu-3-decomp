@@ -1,4 +1,5 @@
 #include "attack_selection.h"
+#include "bs11_actions.h"
 #include "replay_effects.h"
 #include "grab_action.h"
 #include "camera_control.h"
@@ -7,15 +8,27 @@ unsigned inputCodes;
 static int shakes, defeatVoices;
 static float grabDamage;
 static int hitVoice, vibrationMask;
-static bool surviveGrab;
+static bool surviveGrab, bs11Pair;
 void vibrate(int slot, short low, short high, int frames)
 {
-    assert((slot == 0 || slot == 1) && high == 100);
-    assert((low == 0 && frames == 18) || (low == 1 && frames == 30));
+    if (bs11Pair) {
+        assert(slot == 1 && low == 1);
+        assert((high == 60 && frames == 5) || (high == 110 && frames == 15));
+    } else {
+        assert((slot == 0 || slot == 1) && high == 100);
+        assert((low == 0 && frames == 18) || (low == 1 && frames == 30));
+    }
     vibrationMask |= 1 << slot;
 }
 void shakeCamera(int player, int index, int type, const Vec4 *point)
 {
+    if (bs11Pair) {
+        assert(player == -1 && type == 0);
+        assert(point == &::player.stagePosition || point == &first.stagePosition);
+        assert(index == (point == &first.stagePosition || shakes ? 2 : 0));
+        ++shakes;
+        return;
+    }
     assert(player == -1 && index == 1 && type == 0);
     assert(point == &first.lighting.position || point == &first.stagePosition || point == &::player.lighting.position);
     ++shakes;
@@ -293,4 +306,82 @@ static void bossGrabs()
     bs18WireVictim(&first);
     assert(first.phase == 5 && first.animation == 43 && first.enemyDelay == 120);
     assert(first.impact.getUpAnimation == 44 && landings == 1);
+}
+
+static void bs11Grabs()
+{
+    ActorFrameEvent event = {0, FrameVoice};
+    ActorFrameEvent *lists[15] = {};
+    lists[13] = lists[14] = &event;
+    bs11Pair = true;
+    for (bool escaped : {true, false}) {
+        reset();
+        player.type->eventLists = lists;
+        player.grabPartner = player.shotSubject = &first;
+        player.action = 76;
+        first.playerIndex = 1;
+        first.knockdownTime = -1;
+        actions[73] = active;
+        actions[77] = bs11Held;
+        beginGrabbedAction(&first, &player);
+        grabDamage = landings = shakes = vibrationMask = 0;
+        bs11Grab(&player);
+        bs11Held(&first);
+        bs11Held(&first);
+        assert(first.partner == &player && player.shotTarget == &first && player.shotSubject == &player);
+        assert(first.animation == 190 && player.animation == 189);
+        if (escaped) {
+            player.action = 3;
+            bs11Held(&first);
+            assert(first.phase == 13);
+            bs11Held(&first);
+            assert(first.action == 73 && player.damageFlags == 0x8f0002 && !grabDamage);
+            continue;
+        }
+        for (int frame : {45, 46, 47, 151, 152, 153}) {
+            player.lighting.frame = first.lighting.frame = frame;
+            bs11Grab(&player);
+            bs11Held(&first);
+            assert(grabDamage == (frame < 46 ? 0 : frame < 152 ? 10 : 30));
+            assert(landings == (frame == 153 ? 2 : 1));
+        }
+        assert(shakes == 2 && vibrationMask == 2 && player.phase == 2);
+        player.flags |= AnimationEnded;
+        first.flags |= AnimationEnded;
+        bs11Held(&first);
+        assert(!first.partner && first.phase == 3);
+        bs11Grab(&player);
+        assert(player.action == 3 && !(player.combatFlags & 0x30040));
+        bs11Held(&first);
+        bs11Held(&first);
+        assert(first.phase == 7 && first.animation == 41 && first.impact.getUpAnimation == 42);
+    }
+
+    reset();
+    player.shotSubject = &first;
+    first.shotTarget = &player;
+    player.type->eventLists = lists;
+    first.sharedAnimations = player.animations;
+    shakes = 0;
+    grabDamage = 0;
+    bs11Throw(&player);
+    bs11Thrown(&first);
+    bs11Thrown(&first);
+    assert(first.partner == &player && first.shotId == 33 && first.animation == 86);
+    player.flags |= AnimationEnded;
+    bs11Throw(&player);
+    assert(!player.partner && player.action == 3);
+    first.flags |= AnimationEnded;
+    bs11Thrown(&first);
+    assert(first.phase == 3 && !first.cameraMode && first.animation == 87);
+    first.flags |= ActorLanded | AnimationEnded;
+    first.landingPosition.y = 26;
+    bs11Thrown(&first);
+    assert(first.animation == 88 && first.lighting.position.y == 26 && grabDamage == 30 && shakes == 1);
+    first.flags |= AnimationEnded;
+    bs11Thrown(&first);
+    assert(first.animation == 41 && first.knockdownTime == 120);
+    bs11Thrown(&first);
+    assert(first.phaseFrame == 1 && first.enemyDelay == 119);
+    bs11Pair = false;
 }

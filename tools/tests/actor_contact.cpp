@@ -391,6 +391,7 @@ int main()
     clashActions();
     grabActions();
     bossGrabs();
+    bs11Grabs();
     knockdown();
     hitActions();
     hitLaunch();

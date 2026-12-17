@@ -197,7 +197,7 @@ case "${1:-}" in
     .build/test-boss_attacks
     "${host[@]}" tools/tests/boss_actions.cpp \
         src/stage/{actor_action,actor_attack,actor_drop,actor_status,combo_step,enemy_grab}.cpp \
-        src/stage/{bs08_actions,bs10_actions,combo_behavior}.cpp src/collision/{body,body_list}.cpp \
+        src/stage/{bs08_actions,bs10_actions,bs11_actions,combo_behavior,fire_action}.cpp src/collision/{body,body_list}.cpp \
         src/system/{block_pool,game_state,task}.cpp \
         src/math/{angles,copy,distance,matrix,orientation,products,projection,rotation,transform,vector}.cpp -o .build/test-boss_actions
     .build/test-boss_actions
@@ -228,7 +228,7 @@ case "${1:-}" in
         src/collision/{body,body_list,contact_query,overlap}.cpp src/system/empty_task.cpp \
         src/stage/{actor_action,actor_attack,actor_contact,actor_hit,actor_status,aim_turn,attack_target,nearest_actor,clash,enemy_input}.cpp \
         src/stage/{actor_animation,actor_drop,actor_pairing,clash_action,drag_body}.cpp \
-        src/stage/{ayame_grab,grab_action,rikimaru_grab,tesshu_grab,thrown_actor,bs18_grab,enemy_grab}.cpp \
+        src/stage/{ayame_grab,grab_action,rikimaru_grab,tesshu_grab,thrown_actor,bs11_grab,bs18_grab,enemy_grab}.cpp \
         src/stage/{enemy_attention,enemy_knockdown,get_up_events,get_up_target,player_knockdown}.cpp \
         src/stage/{arrow_fire_hit,flinch,frame_effects,hit_animation,hit_effects,hit_setup,model_sounds,prone_hit,ukemi}.cpp \
         src/stage/{barrier_hit,guard,guard_action,timed_damage,trapped,trap_hand,hand_grip,hand_trap}.cpp \

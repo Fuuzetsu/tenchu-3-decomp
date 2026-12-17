@@ -346,6 +346,7 @@
 000880a0 000880a0 reviewed Boss and duel attack commands
 000880e0 000880e0 reviewed BS10 charged strike, slide and bow
 00088100 00088100 reviewed Boss and duel combat decisions
+000886a0 00089d10 reviewed BS11 attacks, blood pulses and paired actions
 00089e80 00089f20 reviewed Boss and duel attack commands
 00089f80 00089f80 reviewed Boss and duel combat decisions
 00089fd0 0008a050 reviewed Boss and duel attack commands

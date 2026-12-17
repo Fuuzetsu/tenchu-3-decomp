@@ -2838,3 +2838,9 @@ table bytes. The survey counts 5,384 reviewed game functions,
 Matched seven functions, 3,758 instruction bytes, 40 table bytes
 and 168 data bytes. The survey counts 5,391 reviewed functions,
 79 generated matches and 552 unclassified entries.
+
+## BS11 attacks, blood pulses and paired actions
+
+Matched 11 functions, 5,786 instruction bytes, 249 table bytes
+and five data bytes. The survey counts 5,402 reviewed game
+functions, 79 generated matches and 541 unclassified entries.

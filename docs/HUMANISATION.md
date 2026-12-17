@@ -9787,3 +9787,25 @@ the input reset shared by BS11 and another behavior table.
 They use the real scheduler and body lists with simulated
 animation, equipment and effects. AddressSanitizer and UBSan
 pass.
+
+## BS11 attacks, blood pulses and paired actions
+
+The two three-clip attacks run frame events on the first and
+last clips. The blood spray plays every 16 frames after blending.
+The damaging pulses start on frame 24 and repeat every eight.
+Each pulse takes the orientation of joint 9 and the position
+of joint 1. It stays still and unregisters on contact or after
+ten updates, eight in 50 Hz mode.
+
+The grab reverses the pairing order. This puts the victim in
+the attacker's shotTarget slot for the two damage checks. The
+victim plays surface effects at frames 45 and 153, while the
+attacker hits on frames 46 and 152. An early release applies
+a different reaction. The separate throw keeps the usual pair
+order and deals damage upon landing.
+
+Host tests cover the combos, pulse spacing and lifetime,
+the two damage checks, interrupted grab, landing and recovery.
+They use simulated audiovisual calls, joint transforms, frame
+progress and damage results with the game scheduler, body lists,
+pairing and knockdown code. AddressSanitizer and UBSan pass.
