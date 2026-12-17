@@ -1,3 +1,4 @@
+#include "bs02_actions.h"
 #include "bs01_actions.h"
 #include "bs16_actions.h"
 #include "bs22_actions.h"
@@ -1303,6 +1304,115 @@ static void bs01Strikes()
     }
 }
 
+static void bs02Decisions()
+{
+    struct Route {
+        int variant, entry;
+        int clips[4], limits[3];
+    };
+    const Route routes[] = {
+        { 1, 0,    {117, 117, 116},      {70, 30}},
+        {10, 0,    {117, 116, 121, 119}, {70, 65, 50}},
+        {20, Up,   {116, 117, 116},      {80, 30}},
+        {30, Up,   {116, 121, 121, 119}, {80, 40, 70}},
+        {40, Down, {121, 121, 119},      {80, 65}}
+    };
+    for (const Route &route : routes) {
+        reset(false);
+        fighter.attackVariant = route.variant;
+        fighter.buttons = route.entry;
+        bs02GuardCombo(&fighter);
+        assert(fighter.animation == route.clips[0]);
+        for (int i = 0; i < 3 && route.limits[i]; ++i) {
+            fighter.buttons = 0;
+            fighter.lighting.frame = fighter.attack.window->firstFrame - 1;
+            chooseBs02Chain(&fighter);
+            assert(!fighter.buttons && fighter.behaviorPhase == route.variant + i);
+            ++fighter.lighting.frame;
+            roll = route.limits[i] + 1;
+            chooseBs02Chain(&fighter);
+            assert(!fighter.buttons && fighter.behaviorPhase == 100);
+            fighter.behaviorPhase = route.variant + i;
+            --roll;
+            chooseBs02Chain(&fighter);
+            bool up = (route.variant == 10 && !i) || (route.variant == 30 && i < 2);
+            assert(fighter.buttons == unsigned(up ? Up | ButtonX : ButtonX));
+            fighter.pressedButtons = ButtonX;
+            bs02GuardCombo(&fighter);
+            assert(fighter.animation == route.clips[i + 1]);
+        }
+        if (fighter.animation == 119)
+            assert(fighter.phase == 5 && fighter.attack.window->firstFrame == 20);
+        fighter.phase = 5;
+        fighter.combatFlags = InhibitPatrolAction;
+        chooseBs02Chain(&fighter);
+        assert(fighter.behaviorPhase == 100);
+        chooseBs02Chain(&fighter);
+        assert(!(fighter.combatFlags & InhibitPatrolAction));
+    }
+    reset(false);
+    readBs02Guard(&fighter);
+    assert(!fighter.buttons);
+    fighter.combatFlags = AlertStance;
+    readBs02Guard(&fighter);
+    assert(fighter.buttons == ButtonB);
+}
+
+static void bs02Player()
+{
+    for (bool forward : {false, true}) {
+        for (bool slide : {false, true}) {
+            startPlayer(bs02Combo, forward);
+            assert(played == (forward ? bs02Forward : bs02Opening));
+            pressX(bs02Combo, slide, forward ? 17 : 15, 2, slide ? (forward ? 121 : 116) : 117);
+            if (slide) {
+                pressX(bs02Combo, false, forward ? 20 : 17, 3, 121);
+                for (int frame = 16; frame <= 17; ++frame) {
+                    float speed = fighter.slideSpeed;
+                    fighter.lighting.frame = frame;
+                    bs02Combo(&fighter);
+                    assert(played == bs02Slide && fighter.slideSpeed == (frame == 16 ? speed * 0.94f : speed));
+                }
+                pressX(bs02Combo, false, 20, 4, 119);
+                bs02Combo(&fighter);
+                assert(played == bs02Finish && fighter.attack.window->firstFrame == 60);
+            } else {
+                pressX(bs02Combo, false, 15, forward ? 3 : 2, 116);
+                assert(played == bs02Opening);
+            }
+        }
+    }
+    for (int cancel : {0, 1, 2}) {
+        startPlayer(bs02Attack58);
+        if (cancel != 1)
+            pressX(bs02Attack58, false, 20, 2, 121);
+        fighter.lighting.frame = 20;
+        fighter.buttons = cancel ? RightTrigger | ButtonA : 0;
+        fighter.stickSpeed = 2;
+        fighter.pressedButtons = ButtonX;
+        bs02Attack58(&fighter);
+        if (cancel)
+            assert(fighter.action == 19);
+        else
+            assert(fighter.animation == 119 && fighter.phase == 4);
+    }
+    for (bool player : {false, true}) {
+        reset(player);
+        type.character = 87;
+        bs02Special(&fighter);
+        assert(fighter.animation == 118 && blend == 8 && aim == 1);
+        fighter.queuedInput = 2;
+        fighter.stateFlags |= 2;
+        fighter.lighting.lastFrame = 100;
+        fighter.lighting.motionFrame = fighter.lighting.lastFrame * 0.6f;
+        bs02Special(&fighter);
+        assert(played == bs02SpecialEvents && fighter.action == 60);
+        ++fighter.lighting.motionFrame;
+        bs02Special(&fighter);
+        assert(fighter.action == (player ? 58 : 60));
+    }
+}
+
 int main()
 {
     windows();
@@ -1322,4 +1432,6 @@ int main()
     bs22Strikes();
     slidingChains();
     bs01Strikes();
+    bs02Decisions();
+    bs02Player();
 }

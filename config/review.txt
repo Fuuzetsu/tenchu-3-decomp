@@ -290,9 +290,13 @@
 000730c0 00073160 reviewed Equipment and direction attack selectors
 000731b0 000731b0 reviewed Enemy decisions, guard conversations and action cleanup
 000731d0 00073410 reviewed Boss and duel attack commands
+000734a0 00073bb0 reviewed BS02 attack routes and input windows
 00073be0 00073be0 reviewed Boss and duel combat decisions
+00074600 00074600 reviewed BS02 attack routes and input windows
 000746f0 000746f0 reviewed Equipment and direction attack selectors
+00074750 000750d0 reviewed BS02 attack routes and input windows
 00075320 00075320 reviewed Equipment and direction attack selectors
+00075380 00075530 reviewed BS02 attack routes and input windows
 00075700 00075700 reviewed Equipment and direction attack selectors
 00077890 000778c0 reviewed Boss and duel attack commands
 00077930 00077930 reviewed Boss and duel combat decisions

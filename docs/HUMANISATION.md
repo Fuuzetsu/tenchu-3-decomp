@@ -10007,3 +10007,23 @@ decision thresholds, rush timing, paired clips, damage calls,
 interruption, throw impact, landing and recovery. They call
 through the recovered 32-bit event pointers. AddressSanitizer
 and UBSan pass.
+
+## BS02 attack routes and input windows
+
+The guard takes one of five routes from the opener selected
+by the combat behavior. Each roll waits for the next window.
+Later decisions also wait for the corresponding attack phase.
+The guard can enter phase four directly from phase one or two.
+Its final clip reuses the slide window at frames 20 to 40.
+The player has a separate window at frame 60. The neutral
+player route can return to phase two on the third swing.
+
+Types 25, 26, 27 and 87 share an 18-slot event table. The
+ordinary attacks take their events directly from the tracks
+in the table. The special can switch to action 58 after
+60 percent of its motion, only for a player.
+
+The chain fixture runs each route, both edges of every roll
+threshold, the two directional choices, slide speed, both
+cancels and the special's input cutoff. AddressSanitizer and
+UBSan pass.

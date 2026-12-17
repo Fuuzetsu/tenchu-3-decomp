@@ -2892,3 +2892,9 @@ functions, 79 generated matches and 432 unclassified entries.
 Matched 21 functions, 8,116 instruction bytes, 564 table bytes
 and 2,154 data bytes. The survey counts 5,532 reviewed game
 functions, 79 generated matches and 411 unclassified entries.
+
+## BS02 attack routes and input windows
+
+Recovered 18 functions, 5,676 instruction bytes, 248 table bytes
+and 1,792 data bytes. The survey counts 5,550 reviewed game
+functions, 79 generated matches and 393 unclassified entries.
