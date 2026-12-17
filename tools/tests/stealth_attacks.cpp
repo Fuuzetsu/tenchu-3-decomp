@@ -22,6 +22,12 @@ void initBaseMotion(ModelLighting *model, unsigned offset)
 
 int advanceModelAnimation(ModelLighting *model)
 {
+    for (TrapHand &hand : hands.hands) {
+        if (model == &hand.lighting) {
+            ++handFrames;
+            return 1;
+        }
+    }
     assert(model == &needle.model && needleDraws == needleFrames);
     return ++needleFrames;
 }

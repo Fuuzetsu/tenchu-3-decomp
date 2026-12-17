@@ -1,3 +1,4 @@
+#include "trap_hands.h"
 #include "actor_animation.h"
 #include "actor_events.h"
 #include "model.h"
@@ -9,6 +10,8 @@
 AnimationChange actorAnimationChanges[12];
 unsigned stageSignals;
 int jointPlayback;
+static HandTrap hands;
+static int handFrames;
 static ClashWatch watch;
 static StealthNeedle needle;
 static bool rejectNeedle;
@@ -53,6 +56,12 @@ TimedFlash *startTimedFlash(short hold, short fade)
 }
 Task *createTask(TaskCallback callback, short priority, unsigned size, const char *name)
 {
+    if (callback == updateHandTrap) {
+        assert(priority == 9150 && size == sizeof(hands) && !std::strcmp(name, "HANDS"));
+        hands = {};
+        hands.update = callback;
+        return &hands;
+    }
     if (callback == updateStealthNeedle) {
         assert(priority == 20000 && size == sizeof(needle) && !std::strcmp(name, "Hari"));
         if (rejectNeedle)
@@ -80,7 +89,7 @@ void destroyTask(Task *task)
         ++needlesDestroyed;
         return;
     }
-    assert(task == &watch || task == &lost);
+    assert(task == &watch || task == &lost || task == &hands);
     ++destroyed;
 }
 

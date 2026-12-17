@@ -1243,6 +1243,7 @@
 002d4a20 002d5c80 reviewed Japanese title menu
 002d6430 002d7f20 reviewed Title setup and animated layers
 002d80b0 002d80b0 reviewed Localized title and shared menu flow
+002dead0 002dfbd0 reviewed Three-hand trap and player escape
 002dfce0 002e1ef0 reviewed Hive sites, bee flight and swarm attacks
 002e1f50 002e2ff0 reviewed Tutorial selection and movie playback
 002e3210 002e5930 reviewed Water grid, ripples and falling drops

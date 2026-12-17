@@ -2381,3 +2381,10 @@ Twenty-three functions match across 8,549 instruction bytes and
 59 jump table bytes, plus 48 bytes of site positions and the task
 name. The survey has 4,456 reviewed functions, 57 generated matches
 and 1,503 unclassified entries.
+
+## Three-hand trap and player escape
+
+Fifteen functions match across 4,501 instruction bytes and 16
+jump table bytes, with 32 bytes of trigger data and the HANDS
+task name. The survey has 4,471 reviewed functions, 57 generated
+matches and 1,488 unclassified entries.

@@ -8073,3 +8073,21 @@ hive itself to unregisterBee five times. Leaving the area normally
 uses the five distinct bee addresses. The tests exercise all three
 paths, both refresh rates, target height, the full hit filter,
 serial assignment, sound cadence, redraw and phased teardown.
+
+## Three-hand trap and player escape
+
+HANDS loads model 63 three times. Its two trigger circles use
+horizontal distance and an exclusive radius. One free hand at a
+time rises 60 units from the player. A miss unregisters the hand
+after its reach timer. Contact category 13004 sets action 89 and
+the caught bit on the same hand. The remaining hands form a grip
+at offsets of plus and minus 60 degrees. Leaving action 89 starts
+the reverse animation and a 120 tick cooldown. The task sleeps on
+an inactive area only after all three hands have finished.
+
+The contact fixture runs a failed load and retry, redraws all
+three hands, checks boundary and state exclusions, then feeds a
+real hand through checkSpecialContact and trappedAction. It follows
+72 button presses at 60 Hz through escape, checks both supporting
+positions, and exercises a missed reach at 50 Hz, area suspension
+and shutdown when the player disappears.

@@ -126,13 +126,13 @@ case "${1:-}" in
     .build/test-session
     "${host[@]}" tools/tests/actor_contact.cpp \
         src/math/{angles,copy,distance,matrix,orientation,products,projection,rotation,transform,truncate,vector}.cpp \
-        src/collision/{body_list,contact_query,overlap}.cpp \
+        src/collision/{body,body_list,contact_query,overlap}.cpp src/system/empty_task.cpp \
         src/stage/{actor_action,actor_attack,actor_contact,actor_hit,actor_status,aim_turn,attack_target,nearest_actor,clash,enemy_input}.cpp \
         src/stage/{actor_animation,actor_drop,actor_pairing,clash_action,drag_body}.cpp \
         src/stage/{ayame_grab,grab_action,rikimaru_grab,tesshu_grab,thrown_actor}.cpp \
         src/stage/{enemy_attention,enemy_knockdown,get_up_events,get_up_target,player_knockdown}.cpp \
         src/stage/{arrow_fire_hit,flinch,frame_effects,hit_animation,hit_effects,hit_setup,model_sounds,prone_hit,ukemi}.cpp \
-        src/stage/{barrier_hit,guard,guard_action,timed_damage,trapped}.cpp \
+        src/stage/{barrier_hit,guard,guard_action,timed_damage,trapped,trap_hand,hand_grip,hand_trap}.cpp \
         src/stage/{item_lifetime,item_placement,item_resistance,special_contact}.cpp \
         src/stage/{damage_dispatch,damage_reaction,enemy_damage,guard_damage,model_damage,player_damage}.cpp \
         src/items/carried.cpp src/stage/{hit_landing,hit_launch,item_loss,stealth}.cpp \
