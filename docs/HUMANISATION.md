@@ -8466,3 +8466,28 @@ Tests exercise all eight session ID bytes, account matching, stale
 title reuse, history ordering, voice states, dialogs and number
 layouts. The friends and voice tests pass under AddressSanitizer
 and UBSan.
+
+## Connection warnings and dashboard requests
+
+The normal notice task builds a title panel and up to three
+prompts once. It handles nineteen codes, including three that
+draw an invitation title. B and A are independent tests, so A can
+replace an answer in the same frame. A separate task runs the
+disconnect dialog until a button closes it or requests the Xbox
+dashboard. With a lost link B closes the dialog and A requests
+the dashboard. Otherwise A closes it. A normal close reverses
+a pending defeat before requesting a ranking update.
+
+The dashboard helper shuts down startup resources, movie playback
+and the file queue. For launch types zero, two, three and four
+it clears a 3072-byte record and submits it to the platform.
+Reason two also sets the target to U and the parameter to three.
+The helper returns the failure code if execution continues.
+
+The game's disc-error loop merges the four controllers each frame
+with a 7864 dead zone, draws the warning and presents the queue.
+Platform controller polling and display calls remain external.
+Native tests intercept all launch requests and stop the display
+after three synthetic warning frames. The notice tests and the
+seven feedback menu choices pass under AddressSanitizer and UBSan.
+No network requests or dashboard launches occur in the tests.

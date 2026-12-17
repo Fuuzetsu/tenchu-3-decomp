@@ -32,7 +32,7 @@ int saveExists();
 int availableSaveBlocks(unsigned required);
 int writeGameSave(SaveData *data);
 int readGameSave(SaveData *data);
-void launchDashboard(int reason);
+int launchDashboard(int reason);
 void beginAutoLoad();
 void updateAutoLoad(void *data);
 void beginLoadWarning();

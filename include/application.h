@@ -27,6 +27,7 @@ public:
     PlatformApplication();
     int create();
     void run();
+    void warningLoop(int error);
     virtual int initialize();
     virtual int update();
     virtual int render();
@@ -47,6 +48,7 @@ public:
 };
 
 void queryOnlineState();
+extern PlatformApplication *activeApplication;
 
 extern signed char storyMovie;
 extern short storyMoviePlaying;

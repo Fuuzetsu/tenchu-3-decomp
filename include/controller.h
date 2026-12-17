@@ -27,6 +27,7 @@ struct ControllerPort {
 enum { UnassignedPort = -2 };
 
 extern ControllerPort controllerPorts[4];
+void pollControllerPorts(ControllerPort *ports);
 extern int playerPort[2];
 extern float leftMotor[2], rightMotor[2];
 extern int forceControllerCheck, checkBothPads;

@@ -2479,3 +2479,10 @@ Thirty-five functions match across 4,072 instruction bytes.
 The ten dialog layouts, twenty digit layouts and friend labels
 also match. The survey has 4,637 reviewed functions, 73 generated
 matches and 1,306 unclassified entries.
+
+## Connection warnings and dashboard requests
+
+Eight functions match across 4,551 instruction bytes and 64
+jump table bytes. Another 95 sprite layouts match 3,040 data
+bytes. The survey has 4,645 reviewed functions, 73 generated
+matches and 1,298 unclassified entries.

@@ -1,3 +1,4 @@
+#include <cstdarg>
 #include "friends.h"
 #include "lobby_display.h"
 #include "debug_text.h"
@@ -268,10 +269,39 @@ int XOnlineFriendsRequest(unsigned port, SessionUser user)
     return 18;
 }
 
+extern "C" int testFormatName(wchar_t *out, const wchar_t *format, ...)
+{
+    assert(format[0] == '%' && format[1] == 'S' && !format[2]);
+    va_list args;
+    va_start(args, format);
+    const char *name = va_arg(args, char *);
+    assert(!std::strcmp(name, "Host"));
+    int n = 0;
+    while (*name)
+        out[n++] = *name++;
+    out[n] = 0;
+    va_end(args);
+    return n;
+}
+extern "C" int XOnlineFeedbackSubmit(unsigned port, SessionUser user, int category,
+                                     wchar_t **name, void *event, void **handle)
+{
+    assert(port == 3 && !std::memcmp(&user, &peerUser, sizeof(user)));
+    assert(!event && (*name)[0] == L'H' && (*name)[3] == L't' && !(*name)[4]);
+    *handle = &host;
+    return category;
+}
+
 int main()
 {
     display();
     history();
+    int expected[] = {5, 6, 0, 1, 3, 4, 2};
+    for (int i = 0; i < 7; ++i) {
+        void *handle = nullptr;
+        assert(submitPlayerFeedback(9, i, &handle) == expected[i]);
+        assert(handle == &host);
+    }
     friends[1].session = hostedSession;
     assert(!inviteFriend(1) && !requests);
     for (int i = 0; i < 8; ++i) {

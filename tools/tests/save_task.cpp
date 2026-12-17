@@ -51,7 +51,7 @@ extern "C" unsigned XDeleteSaveGame(const char *root, const unsigned short *name
     ++deleted;
     return 0;
 }
-void launchDashboard(int reason) { assert(reason == 2); ++dashboard; }
+int launchDashboard(int reason) { assert(reason == 2); ++dashboard; return (int)0x80004005; }
 int accountNoticePending() { return account; }
 unsigned acceptedInviteFlags() { return 1; }
 void findAccountName() { ++found; }

@@ -91,6 +91,7 @@
 0003e1f0 0003e1f0 reviewed Stage player and session frames
 0003e2a0 0003e2f0 reviewed Session sockets, routing and extra guests
 0003e360 0003f190 reviewed Friends, recent players and invitation notices
+0003f1b0 0003fb30 reviewed Connection warnings and dashboard requests
 0003fe40 0003fe40 library D3D Present forwarding inline
 0003fe90 0003feb0 reviewed Lobby records, joining a game and outgoing voice
 0003ff90 00040030 reviewed Lobby records, joining a game and outgoing voice
@@ -1358,3 +1359,4 @@
 00301d90 00301d90 reviewed PCM sample banks and playback queue
 00301dd0 00301dd0 reviewed Listener tracking and sound mixing
 00301f00 00301f00 reviewed Lobby records, joining a game and outgoing voice
+00302720 00302860 reviewed Connection warnings and dashboard requests

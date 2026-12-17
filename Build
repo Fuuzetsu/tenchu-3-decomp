@@ -182,9 +182,13 @@ case "${1:-}" in
     "${host[@]}" tools/tests/lobby_results.cpp \
         src/stage/{lobby_stats,lobby_tables,lobby_update,lobby_results,session_packet}.cpp -o .build/test-lobby_results
     .build/test-lobby_results
-    "${host[@]}" -Dwcstombs=testConvertTitle tools/tests/friends.cpp \
-        src/stage/{friends,friend_labels,invitations,invite_account,lobby_display}.cpp -o .build/test-friends
+    "${host[@]}" -Dwcstombs=testConvertTitle -Dswprintf=testFormatName tools/tests/friends.cpp \
+        src/stage/{friends,friend_labels,friend_feedback,invitations,invite_account,lobby_display}.cpp -o .build/test-friends
     .build/test-friends
+    "${host[@]}" tools/tests/online_notice.cpp \
+        src/stage/{lobby_display,lobby_notice,disconnect}.cpp \
+        src/system/{dashboard,disc_error}.cpp -o .build/test-online_notice
+    .build/test-online_notice
     "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
         src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \
         src/audio/{music,names,playback,position,sample,spatial,stream,track_cache}.cpp -o .build/test-audio

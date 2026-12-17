@@ -97,3 +97,5 @@ int __stdcall XGetDeviceEnumerationStatus();
 int __stdcall XOnlineGetTitleName(unsigned title, int language, int size, unsigned short *out);
 }
 extern unsigned char storageDeviceType;
+
+int submitPlayerFeedback(int index, int category, void **handle);
