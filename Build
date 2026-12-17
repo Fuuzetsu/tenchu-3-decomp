@@ -190,7 +190,7 @@ case "${1:-}" in
         src/system/{dashboard,disc_error}.cpp -o .build/test-online_notice
     .build/test-online_notice
     "${host[@]}" tools/tests/friend_menu.cpp \
-        src/stage/{friend_menu_art,friend_tasks,friend_confirm,feedback_menu,online_settings,lobby_display}.cpp -o .build/test-friend_menu
+        src/stage/{friend_menu,friend_menu_art,friend_tasks,friend_confirm,feedback_menu,online_settings,lobby_display}.cpp -o .build/test-friend_menu
     .build/test-friend_menu
     "${host[@]}" -Dwcstombs=testConvertTitle tools/tests/player_lists.cpp \
         src/stage/{friends,friend_labels,friend_menu_art,player_lists,lobby_display}.cpp -o .build/test-player_lists

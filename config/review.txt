@@ -84,6 +84,7 @@
 0002b0b0 0002b100 reviewed Multiplayer menu setup and panel animation
 0002b110 0002b110 reviewed Friends, recent players and invitation notices
 00035780 000357b0 reviewed Friend confirmations and player feedback
+00036e00 00036e50 reviewed Friends menu and online exit confirmation
 00037b20 000386c0 reviewed Friend and recent-player lists
 000392f0 00039730 reviewed Visibility and voice settings
 00039fc0 0003af90 reviewed Friend and recent-player actions

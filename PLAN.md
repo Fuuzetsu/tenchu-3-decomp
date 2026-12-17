@@ -2511,3 +2511,9 @@ unclassified entries.
 Four functions match across 7,491 instruction bytes and 122 table
 bytes. The survey has 4,669 reviewed functions, 73 generated
 matches and 1,274 unclassified entries.
+
+## Friends menu and online exit confirmation
+
+Two functions match across 3,248 instruction bytes and 97 table
+bytes. The survey has 4,671 reviewed functions, 73 generated
+matches and 1,272 unclassified entries.

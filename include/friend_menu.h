@@ -99,3 +99,14 @@ struct RecentActions : Task {
 extern int choosingInvite, inviteCancelled, joiningFriend, byInvitation;
 void updateFriendActions(void *data);
 void updateRecentActions(void *data);
+
+struct FriendMenu : Task {
+    int *result;
+    int phase, cursor, timer, answer;
+    SpritePacket heading, indicator, sprites[20];
+    int count;
+};
+
+extern int friendMenuExit, confirmedExit;
+FriendMenu *openFriendMenu(int *result);
+void updateFriendMenu(void *data);

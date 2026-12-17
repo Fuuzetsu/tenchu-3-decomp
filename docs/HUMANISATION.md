@@ -8574,3 +8574,18 @@ separate handling for an active voice channel to the current peer.
 Native tests cover invitations, changes of row, incoming and
 outgoing requests, feedback and voice restrictions. They pass
 under AddressSanitizer and UBSan with online services stubbed.
+
+## Friends menu and online exit confirmation
+
+The menu keeps five rows, with separate artwork for an active
+session. It holds input during a fade or the game's input lock.
+The first four choices open the two player lists and the two
+settings dialogs. A pending invitation takes priority over a
+friend request unless an invitation is already being joined.
+The parent retains its option sprites while the child is open.
+
+The fifth option opens the exit confirmation. Its timer compares
+the previous value against ten, so the game sets the exit flags
+and returns 100 on the twelfth tick after confirmation. Native
+tests cover each route, notification precedence, blocked input,
+both exit prompts and the timer under AddressSanitizer and UBSan.

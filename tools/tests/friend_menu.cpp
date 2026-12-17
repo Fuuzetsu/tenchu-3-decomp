@@ -1,4 +1,5 @@
 #include "friend_menu.h"
+#include "game_state.h"
 #include "lobby_results.h"
 #include "input.h"
 #include "debug_text.h"
@@ -12,6 +13,27 @@ unsigned onlinePort = 2, localPressedButtons;
 int friendCount, menuRepeatBlocked;
 PacketCursor *packetCursor;
 
+unsigned gameFlags;
+int holdFade, joiningInvite;
+static FriendMenu menu;
+static int opened;
+static bool connected, invitation, incoming;
+int onlineSessionActive() { return connected; }
+int hasIncomingInvite() { return invitation; }
+int hasFriendRequest() { return incoming; }
+FriendList *openFriendList(int *answer)
+{
+    assert(answer == &menu.answer && !*answer);
+    opened = 1;
+    return nullptr;
+}
+RecentList *openRecentList(int *answer)
+{
+    assert(answer == &menu.answer && !*answer);
+    opened = 2;
+    return nullptr;
+}
+
 static LobbyPanelTask panel, confirmation, request;
 static const SpriteLayout *layouts[20];
 static int built, sent, dates, names, layoutIndex[6];
@@ -20,6 +42,12 @@ static int enumerationToken, feedbackToken;
 
 Task *createTask(TaskCallback callback, short priority, unsigned size, const char *name)
 {
+    if (callback == updateFriendMenu) {
+        assert(!menu.update && size == sizeof(menu) && priority == 30002);
+        menu = {};
+        menu.update = callback;
+        return &menu;
+    }
     assert(size == sizeof(panel) && !std::strcmp(name, "LMain"));
     LobbyPanelTask *task = &panel;
     if (callback == updateFeedbackConfirmation)
@@ -47,7 +75,8 @@ void openDialog(DialogBox *box, const SpriteLayout *layout, unsigned depth, int 
 }
 int drawDialog(DialogBox *box)
 {
-    assert(box == lobbyDialogs + 2 || box == lobbyDialogs + 4 || box == lobbyDialogs + 5);
+    assert(box == lobbyDialogs + 1 || box == lobbyDialogs + 2 ||
+           box == lobbyDialogs + 4 || box == lobbyDialogs + 5);
     return 1;
 }
 void buildSprite(SpritePacket *out, const SpriteLayout *layout)
@@ -323,6 +352,86 @@ static void settings()
     assert(result == 10 && !panel.update);
 }
 
+static void menuFrame(unsigned move = 0, unsigned press = 0)
+{
+    built = sent = 0;
+    localMenuButtons = move;
+    localPressedButtons = press;
+    assert(menu.update);
+    menu.update(&menu);
+}
+
+static void mainMenu()
+{
+    int result = 0;
+    menuRepeatBlocked = 0;
+    assert(openFriendMenu(&result) == &menu && menuRepeatBlocked);
+    menuFrame();
+    menuFrame();
+    assert(layoutIndex[1] == 1 && menu.phase == 10);
+    invitation = incoming = true;
+    menuFrame();
+    assert(sent == 11 && built == 11 && layouts[0] == friendMenuArt + 8);
+    assert(layouts[10] == friendMenuArt + FirstPlayerIcon + IncomingInvite);
+    joiningInvite = 1;
+    connected = true;
+    holdFade = 1;
+    menuFrame(Down, ButtonA);
+    assert(!menu.cursor && menu.phase == 10 && layouts[0] == friendMenuArt);
+    assert(layouts[10] == friendMenuArt + FirstPlayerIcon + IncomingRequest);
+    holdFade = 0;
+    gameFlags = 0x01000000;
+    menuFrame(Down, ButtonB);
+    assert(!menu.cursor && !result);
+    gameFlags = 0;
+    for (int choice = 0; choice < 4; ++choice) {
+        menuFrame(choice ? Down : 0, ButtonA);
+        assert(menu.cursor == choice && menu.phase == 20 + choice * 10);
+        assert(menu.count == 9);
+        menuFrame();
+        assert(!built && sent == 10 && menu.phase == 21 + choice * 10);
+        if (choice < 2) {
+            assert(opened == choice + 1);
+            menu.answer = 10;
+        } else {
+            assert(panel.update == (choice == 2 ? updatePresenceMenu : updateVoiceMenu));
+            frame(panel);
+            frame(panel);
+            frame(panel, 0, ButtonB);
+            frame(panel);
+            assert(!panel.update && menu.answer == 10);
+        }
+        menuFrame();
+        assert(menu.phase == 10 && !menu.count && !result);
+    }
+    menuFrame(Down, ButtonA);
+    assert(menu.phase == 60 && !menu.count && layoutIndex[2] == 0);
+    menuFrame();
+    menuFrame(0, ButtonB);
+    assert(menu.phase == 10 && layouts[0] == lobbyDialogLayouts + 51);
+    connected = false;
+    menuFrame(Down, ButtonA);
+    menuFrame();
+    menuFrame(0, ButtonA);
+    assert(layouts[0] == lobbyDialogLayouts + 17 && menu.phase == 71);
+    for (int i = 0; i < 11; ++i) {
+        menuFrame();
+        assert(!friendMenuExit && !result);
+    }
+    menuFrame();
+    assert(friendMenuExit && confirmedExit && result == 100);
+    menuFrame();
+    assert(!menu.update && !sent && result == 100);
+
+    result = 0;
+    openFriendMenu(&result);
+    menuFrame();
+    menuFrame();
+    menuFrame(0, ButtonA | ButtonB);
+    menuFrame();
+    assert(!menu.update && !friendMenuExit && result == 10);
+}
+
 int main()
 {
     assert(startFriendEnumeration() == 12);
@@ -331,6 +440,7 @@ int main()
     assert(!friendEnumeration && finished == 1 && closed == 1);
     friendChanges();
     settings();
+    mainMenu();
     for (int choice = 0; choice < 7; ++choice)
         feedback(choice);
 
