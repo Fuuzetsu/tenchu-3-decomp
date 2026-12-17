@@ -7853,3 +7853,20 @@ partial step unapplied. Stick turning ignores requests more than
 The native contact fixture checks both paths, the search limits,
 ties, character 10, the versus fallback, 50 and 60 Hz turning,
 target death, action cancellation and the stick clamp.
+
+## Tesshu's charged strike and release timing
+
+Character 2 maps action 57 to the charge. The first animation
+starts the joint effect. After it ends the attack accumulates
+time while X is held. Crossing 15 or 60 enters the next tier on
+the same update, so both damage increments apply at 60. Crossing
+180 adds a final bonus and forces release on the next pass.
+
+The short strike opens its attack on frame 17. Both longer strikes
+open on frame 11. The latter two event lists match one another
+byte for byte at separate addresses. Only the quick strike can
+chain to action 58 in the grounded frame 23 to 26 window.
+
+Native tests check both timing modes, release and threshold
+updates, automatic release, the learned skill check, movement
+caps, the return to idle and the airborne transition.

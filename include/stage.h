@@ -219,7 +219,7 @@ struct Actor : CollisionBody {
     unsigned char playerIndex;
     int animationEndFrame;
     union { Actor *effectSource, *baitOwner; };
-    union { float grappleHeight, launchHeading; };
+    union { float grappleHeight, launchHeading, chargeTime; };
     union { float jumpHeading, lastStickHeading; };
     unsigned char lockPhase, stageResponse, unknown3a6[2];
     struct Camera **cameraSlot;

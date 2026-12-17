@@ -2305,3 +2305,9 @@ reviewed game functions and two excluded D3DX helpers.
 Nine functions match across 2,008 instruction bytes. The survey
 has 4,384 reviewed functions, 57 generated matches and 1,575
 unclassified entries.
+
+## Tesshu's charged strike and release timing
+
+One function matches across 1,650 instruction bytes and 32 jump
+table bytes with 492 event bytes. The survey has 4,385 reviewed
+functions, 57 generated matches and 1,574 unclassified entries.

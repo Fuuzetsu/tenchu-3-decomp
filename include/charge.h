@@ -36,3 +36,6 @@ void drawChargeMotes(Charge *charge, ChargeMotes *motes);
 void drawChargeRings(Charge *charge, ChargeRings *rings);
 void renderChargeMotes(Charge *charge, ChargeMotes *motes, int screen);
 void renderChargeRings(Charge *charge, ChargeRings *rings, int screen);
+
+extern ActorFrameEvent tesshuQuickStrike[], tesshuChargedStrike[], tesshuFullStrike[];
+void tesshuChargeAction(Actor *actor);
