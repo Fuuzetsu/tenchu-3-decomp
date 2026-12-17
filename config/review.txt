@@ -324,13 +324,19 @@
 00084570 00084570 reviewed BS18 volleys, grabs and wire throw
 000846f0 000846f0 reviewed Equipment and direction attack selectors
 00084750 000847e0 reviewed Boss and duel attack commands
+00084850 00084850 reviewed BS08 stance, item placement and combo timing
 00084980 00084980 reviewed Enemy decisions, guard conversations and action cleanup
+000849b0 00084b00 reviewed BS08 stance, item placement and combo timing
 00084da0 00084da0 reviewed Equipment and direction attack selectors
+00084e00 00084e00 reviewed BS08 stance, item placement and combo timing
 000854a0 000854a0 reviewed Boss and duel combat decisions
 000860c0 00086180 reviewed Attack chains and three-hit timing
+000862c0 00086460 reviewed BS08 stance, item placement and combo timing
 00086480 00086480 reviewed Equipment and direction attack selectors
+00086520 00086520 reviewed BS08 stance, item placement and combo timing
 00086700 00086700 reviewed Equipment and direction attack selectors
 00086760 00086760 reviewed Enemy decisions, guard conversations and action cleanup
+00086790 00086790 reviewed BS08 stance, item placement and combo timing
 000868c0 000868c0 reviewed Boss and duel combat decisions
 00087630 00087730 reviewed Attack chains and three-hit timing
 00087ac0 00087ac0 reviewed Equipment and direction attack selectors
@@ -668,6 +674,7 @@
 001bc7c0 001bcda0 reviewed Remaining regular enemy combat responses
 001bd320 001bd4d0 reviewed Attack chains and three-hit timing
 001bd530 001bda10 reviewed Fire breath and moving contacts
+001bdb60 001bdb60 reviewed BS08 stance, item placement and combo timing
 001be6f0 001be6f0 reviewed Remaining regular enemy combat responses
 001c02e0 001c02e0 reviewed Player movement and evasion
 001c05a0 001c05a0 reviewed Enemy decisions, guard conversations and action cleanup

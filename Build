@@ -195,6 +195,11 @@ case "${1:-}" in
         src/stage/{boss_attacks,enemy_notice}.cpp src/items/carried.cpp \
         src/math/{angles,vector,copy,products,distance}.cpp -o .build/test-boss_attacks
     .build/test-boss_attacks
+    "${host[@]}" tools/tests/boss_actions.cpp \
+        src/stage/{actor_action,actor_attack,actor_drop,actor_status,combo_step,enemy_grab}.cpp \
+        src/stage/{bs08_actions,combo_behavior}.cpp \
+        src/math/{angles,copy,distance,matrix,orientation,products,projection,rotation,transform,vector}.cpp -o .build/test-boss_actions
+    .build/test-boss_actions
     "${host[@]}" tools/tests/attachments.cpp \
         src/math/{copy,orientation,projection,transform,truncate,vector}.cpp \
         src/stage/{attachment,attachment_model,attachment_pair}.cpp \

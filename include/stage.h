@@ -97,7 +97,8 @@ struct AttackSequence {
         };
     };
     float exitTurn, impactTime;
-    short hitPlayer, attackPhase;
+    union { short hitPlayer, musicLimited; };
+    short attackPhase;
 };
 
 struct DefeatDrops {
@@ -354,7 +355,7 @@ struct Actor : CollisionBody {
     short guardTime, guardFrame;
     float stickCameraHeading;
     float recoilPhase;
-    union { short shotsLeft, wrathTimer, blastDelay, ceilingCost, dashCount, defeatDelay, stealthFlash, unpairFrame, enemyDelay, grabTimer, pullFrames, alignTime, fallDelay, slideTime, scrollDelay, trapTime, repeatHit; };
+    union { short stanceTime, shotsLeft, wrathTimer, blastDelay, ceilingCost, dashCount, defeatDelay, stealthFlash, unpairFrame, enemyDelay, grabTimer, pullFrames, alignTime, fallDelay, slideTime, scrollDelay, trapTime, repeatHit; };
     short eventIndex;
     union { ActorFrameEvent *events; struct ProjectileAction *projectile; };
     unsigned short actorIndex;

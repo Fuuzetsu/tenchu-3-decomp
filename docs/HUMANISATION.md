@@ -9735,3 +9735,27 @@ protected damage, camera release and two-stage landing. The
 tests run action, pairing, drop and contact logic with simulated
 input, animation timing, damage results and audiovisual calls.
 AddressSanitizer and UBSan pass.
+
+## BS08 stance, item placement and combo timing
+
+BS08, BS10 and EM08 decide whether to press X at the halfway
+point of a swing. The second decision waits for clip 117 on
+the two bosses and clip 118 on EM08. BS10 multiplies by 0.5
+where the other two divide by 2.
+
+The playable BS08 can switch to the stance with A+B during
+frames 89 through 97. X attacks from the stance, taking
+priority over B and the timeout. The enemy instead checks
+for a target strictly inside 250 units. Outside that range,
+the first cycle prepares an item after frame 158, calls the
+voice after 180 and places the item after 195. Joint 7 sets
+the horizontal coordinates and the body position supplies Y
+minus five. Split-screen skips the camera calls. A close hit
+restores music early and the shared exit handles other cases.
+
+The boss action tests check the halfway point, every clip
+to event-list mapping, entry and exit timing, fire on a miss,
+the item roll boundaries, placement and the camera, volume
+and control transitions in both layouts. Animation, item,
+camera, hit detection and audio calls use test callbacks.
+AddressSanitizer and UBSan pass.
