@@ -90,7 +90,7 @@ ClearEvent *createClearEvent()
         clear->third = 0;
         clear->second = 0;
         clear->zone = 0;
-        clear->unknown4e = 0;
+        clear->lastTotal = 0;
         clear->flashTime = 0;
         clear->secondCount = 0;
         clear->timeLeft = 0;

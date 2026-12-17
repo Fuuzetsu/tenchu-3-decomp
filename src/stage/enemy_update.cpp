@@ -150,7 +150,7 @@ void updateEnemy(void *task)
         actor->areaLayer = 0;
         actor->stageResponse = 0;
         actor->flags9c = 0;
-        actor->unknown552 = 0;
+        actor->puppetTimer = 0;
         actor->effectFlags = 0;
         actor->ceilingHeight = 0.0f;
         clearCollectedFunds(actor);

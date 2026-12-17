@@ -2965,3 +2965,9 @@ data bytes. The survey counts 5,637 reviewed game functions,
 Matched five functions, 5,489 instruction bytes, 376 table bytes
 and 281 new data bytes. The survey counts 5,642 reviewed game
 functions, 79 generated matches and 301 unclassified entries.
+
+## Cooperative objectives and status displays
+
+Matched 14 functions, 7,828 instruction bytes, 40 table bytes
+and 6 new data bytes. The survey counts 5,656 reviewed game
+functions, 79 generated matches and 287 unclassified entries.

@@ -187,12 +187,12 @@ void updateEnemyMaster(void *task)
         if (s.actor && (s.actor->flags & ActorReady)) {
             if (s.actor->flags9c) {
                 if (s.actor->lighting.modelId != 71) {
-                    ++s.actor->unknown552;
-                    if (s.actor->unknown552 > (gameFlags & Timing50Hz ? 400 : 480) ||
+                    ++s.actor->puppetTimer;
+                    if (s.actor->puppetTimer > (gameFlags & Timing50Hz ? 400 : 480) ||
                         s.actor->playerDistance[0] >= 1000.0f || (s.actor->stateFlags & 0x80) ||
                         (s.actor->stateFlags & 0x8000)) {
                         s.actor->flags9c = 0;
-                        s.actor->unknown552 = stageActors.puppetActive = 0;
+                        s.actor->puppetTimer = stageActors.puppetActive = 0;
                     }
                 } else {
                     --stageActors.dogTimer;

@@ -19,7 +19,7 @@ struct ClearEvent : Task {
     short enabled;
     union { short secondCount, activeEnemies; };
     union { short flashTime, lastSpawn; };
-    short unknown4e;
+    union { short lastTotal, lastPenaltyCount; };
 };
 
 extern ClearEvent *clearEvent;

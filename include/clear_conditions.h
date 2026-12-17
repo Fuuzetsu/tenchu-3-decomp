@@ -80,3 +80,5 @@ void drawStage22Status(void *data);
 void drawStage23Status(void *data);
 void clearGuest(ClearEvent *event);
 void clearStage21Guest(ClearEvent *event);
+int coopDefeatMask(ClearEvent *event);
+int allStageActorsDown();

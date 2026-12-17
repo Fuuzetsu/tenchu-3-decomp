@@ -415,7 +415,7 @@ struct Actor : CollisionBody {
     float hoverOffset;
     short unknown54c, ceilingStamina;
     unsigned short actionItemCode;
-    short unknown552;
+    short puppetTimer;
     unsigned char unknown554[2];
     unsigned char effectFlags, behaviorId, previousBehavior;
     signed char foot;

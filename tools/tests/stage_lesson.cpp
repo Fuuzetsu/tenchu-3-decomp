@@ -16,6 +16,10 @@ void idleTask(void *) {}
 void setGameplaySuspension(short value) { suspended = value; }
 void prepareSprite(SpritePacket *packet, int corners)
 {
+    if (packet != &lesson.image) {
+        assert(corners == 2 && packet->corners[1].x - packet->corners[0].x == 32 * 16);
+        return;
+    }
     assert(packet == &lesson.image && corners == 2);
 }
 DrawQueue::DrawQueue() {}
@@ -38,13 +42,20 @@ PacketCursor *setPacketTexture(PacketCursor *cursor, int slot)
 }
 PacketCursor *submitSprite(PacketCursor *cursor, const SpritePacket *image)
 {
+    if (image != &lesson.image) {
+        assert(selectedTexture == 3 && image->texture == 3 && image->rgba == 0x80808080);
+        assert(image->uv[0].u == 128 * 16 && image->uv[1].u == 159 * 16);
+        assert(image->corners[1].y - image->corners[0].y == 16 * 16);
+        ++icons;
+        return cursor;
+    }
     assert(image == &lesson.image && image->width == (640 << 4) && image->height == (224 << 4));
     assert(selectedTexture == image->texture);
     return cursor;
 }
 PacketCursor *packetState(PacketCursor *cursor, unsigned state)
 {
-    assert(!state);
+    assert(state <= 1);
     return cursor;
 }
 void resetCameraController(CameraController *, const Vec4 *pos, float heading, int option)

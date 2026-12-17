@@ -10244,3 +10244,25 @@ already set. Both stages honor the time-up banner. The host
 test uses real sprite construction and position and angle math
 with simulated drawing, sound and camera output. It passes
 under AddressSanitizer and UBSan.
+
+## Cooperative objectives and status displays
+
+Reviewed five stage callbacks and their status displays. The
+stealth check handles player defeat first, then victory, then
+alert level 8. The escort checks the last point of civilianRoute
+with a strict horizontal radius of 45. Enemies targeting the
+civilian set the same timer cleared by the enemy master.
+
+Stage 20 adds time once per changed kill counter. Its spotted
+penalty subtracts 600 and then increments during the upper
+limit check. Stage 22 awards 15 points for both stealthKills
+and the field named penaltyCount in the single-player results.
+It subtracts ten for regular kills. The displayed score is
+clamped at zero but the verdict uses the original total.
+Stage 23 combines both players' counts of item 10051 and tests
+for six after handling timeout.
+
+The tests exercise local verdicts and simulated host signals,
+including the shared frame recorder, time-up and acknowledgement
+paths. They check icon coordinates, colors, scoring thresholds
+and the escort boundary. AddressSanitizer and UBSan pass.

@@ -10,6 +10,7 @@ unsigned stageSignals, timeLimitFlags;
 char debugText[256];
 static unsigned short mode;
 static int drawn, banners;
+static int objectiveClock, icons;
 static char minute[4], second[4];
 static unsigned timerColor;
 
@@ -21,6 +22,11 @@ int setTextMode(unsigned short page)
 }
 int drawColoredText(int x, int y, const char *text, int size, unsigned color)
 {
+    if (objectiveClock) {
+        assert((y == 15 || y == 120) && !size && color == (drawn ? timerColor : color));
+        timerColor = color;
+        return ++drawn;
+    }
     assert((y == 15 || y == 120) && !size && std::strlen(text) < 4);
     if (drawn % 3 == 0) {
         assert(x == (y == 15 ? 500 : 276));

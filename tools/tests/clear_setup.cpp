@@ -8,15 +8,7 @@ int onlineSessionActive() { return online; }
 int isSessionHost() { return host; }
 
 // The selector does not run these callbacks. Check which ones it installs.
-void clearStage20(ClearEvent *) { assert(false); }
 void clearStage21(ClearEvent *) { assert(false); }
-void clearStage22(ClearEvent *) { assert(false); }
-void clearStage23(ClearEvent *) { assert(false); }
-void clearStage24(ClearEvent *) { assert(false); }
-void clearStage25(ClearEvent *) { assert(false); }
-void drawStage20Status(void *) { assert(false); }
-void drawStage22Status(void *) { assert(false); }
-void drawStage23Status(void *) { assert(false); }
 void clearGuest(ClearEvent *) { assert(false); }
 void clearStage21Guest(ClearEvent *) { assert(false); }
 
