@@ -130,7 +130,7 @@ case "${1:-}" in
         src/items/carried.cpp src/math/{angles,orientation,vector,copy,products,distance}.cpp -o .build/test-enemy_investigation
     .build/test-enemy_investigation
     "${host[@]}" tools/tests/guard_search.cpp \
-        src/stage/{guard_search,guard_patrol,guard_input,guard_stance,guard_watch,stance_frames,boss_search,guard_movement,guard_bow,backward,enemy_focus,em06_input,em06_motion,em06_stance}.cpp \
+        src/stage/{guard_search,guard_patrol,guard_input,guard_stance,guard_watch,stance_frames,boss_search,guard_movement,guard_bow,backward,enemy_focus,em06_input,em06_motion,em06_stance,em12_input,em12_motion,em12_stance}.cpp \
         src/stage/{enemy_alert,enemy_pursuit,enemy_threat,enemy_attention,enemy_proximity,enemy_command}.cpp \
         src/stage/{actor_status,actor_action,civilian_input,get_up_target,actor_attack,actor_offset,directional_input,enemy_retreat}.cpp \
         src/math/{angles,orientation,vector,copy,products,distance,matrix,rotation,projection,transform}.cpp -o .build/test-guard_search
@@ -199,7 +199,7 @@ case "${1:-}" in
     .build/test-clear_conditions
     "${host[@]}" tools/tests/charm_shots.cpp \
         src/stage/{actor_attack,bs00_actions,bs00_magic,bs04_shot,bs16_actions,bs16_magic,bs19_hadou,eat_bait,enemy_init,fire_action,gunshot}.cpp src/math/{orientation,products}.cpp \
-        src/stage/{actor_action,actor_drop,charm_counter,em08_actions,em08_shot,em10_actions,em10_hadou,enemy_focus}.cpp src/math/{matrix,projection,rotation,transform}.cpp \
+        src/stage/{actor_action,actor_drop,charm_counter,em08_actions,em08_shot,em10_actions,em10_hadou,em11_actions,em11_shot,bs03_actions,enemy_focus}.cpp src/math/{matrix,projection,rotation,transform}.cpp \
         src/stage/{actor_status,actor_vertical,charm_shots}.cpp src/collision/{body,body_list}.cpp \
         src/system/{block_pool,game_state,task}.cpp src/math/{angles,copy,distance,vector}.cpp -o .build/test-charm_shots
     .build/test-charm_shots

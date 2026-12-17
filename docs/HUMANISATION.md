@@ -10497,3 +10497,27 @@ successive updates, while impact calls it once. Stage shutdown
 skips that call. The shot tests cover these paths, movement
 boundaries and timing at both rates. They pass under
 AddressSanitizer and UBSan.
+
+## EM11 melee and aimed shots
+
+Types 48, 51, 65, 75 and 110 share the melee action. A zero
+variant picks between one and two attacks. The other variants
+enter the shared frame event mapping at clips 117 through 119.
+Type 66 fires on frame 30 from joint 10. The normalized target
+vector supplies the vertical component only. The shot takes
+its horizontal direction from the shooter without normalizing
+again. A separate seven-record track controls the close strike.
+
+The shot tests cover the four variants, the optional follow-up,
+single and repeating fire, aim at a displaced joint, and impact
+at both timing rates. They pass under AddressSanitizer and UBSan.
+
+## EM12 input and movement
+
+Types 10, 67, 68, 69, 70 and 79 share six movement actions.
+Patrol walking uses 80 percent of the alert speed and turn rate.
+Holding Black converts either turn into a strafe. Up and Down
+alter speed along the strafe heading. Releasing the direction
+stops the action before its last rotation. The guard tests cover
+both stances, movement changes, the two gestures, running attack
+interrupts and grab priority under AddressSanitizer and UBSan.

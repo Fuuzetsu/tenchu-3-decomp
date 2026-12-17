@@ -1,3 +1,4 @@
+#include "em12_actions.h"
 #include "actor_events.h"
 #include "actor_fall.h"
 #include "enemy_responses.h"
@@ -611,12 +612,89 @@ static void em06Movement()
     assert(guard.action == 3 && !(guard.stateFlags & 0x300));
 }
 
+static void em12Movement()
+{
+    for (int state : {0, AlertStance + 0}) {
+        reset(0);
+        guard.combatFlags = state;
+        type.walkSpeed = 10;
+        guard.buttons = Up | Right;
+        em12Walk(&guard);
+        assert(played == eventLists[0] && guard.movement.z == (state ? -10 : -8));
+        assert(guard.lighting.rotation.y == (state ? 0.02617994f : 0.020943953f));
+        guard.buttons = LeftThumb;
+        em12Walk(&guard);
+        assert(guard.action == (state ? 3 : 0));
+
+        for (int side : {Left, Right}) {
+            ActorAction turn = side == Left ? em12TurnLeft : em12TurnRight;
+            reset(0);
+            guard.combatFlags = state;
+            type.strafeSpeed = 6;
+            type.walkSpeed = 2;
+            type.turnRate = 1;
+            guard.buttons = side | Up | BlackButton;
+            turn(&guard);
+            assert(played == eventLists[side == Left ? 5 : 4]);
+            assert((side == Left ? 1 : -1) * guard.movement.x > 7.9f);
+            guard.buttons = side;
+            turn(&guard);
+            assert(guard.lighting.rotation.y == (side == Left ? -1.66f : 1.66f));
+            guard.buttons = 0;
+            turn(&guard);
+            assert(guard.action == (state ? 0 : 3) && (guard.combatFlags & MovementChanging));
+        }
+    }
+
+    reset(0);
+    guard.buttons = Up;
+    type.runSpeed = 7;
+    em12Run(&guard);
+    em12Run(&guard);
+    assert(guard.movement.z == -7 && played == eventLists[1]);
+    guard.flags |= 64;
+    guard.recentButtons = ButtonX;
+    em12Run(&guard);
+    assert(guard.action == 60 && !(guard.flags & 64));
+
+    reset(0);
+    em12AlertStance(&guard);
+    assert(guard.phase == 5 && clip == 9 && (guard.combatFlags & AlertStance));
+    guard.flags |= AnimationEnded;
+    em12AlertStance(&guard);
+    assert(guard.phase == 2 && !clip);
+    guard.buttons = 0x40000000;
+    em12AlertStance(&guard);
+    assert(guard.phase == 4 && clip == 11 && voice == 4 && (guard.flags & AnchorsSet));
+    guard.buttons = LeftThumb;
+    em12AlertStance(&guard);
+    assert(!(guard.flags & AnchorsSet) && guard.action == 3);
+    guard.buttons = 0;
+    em12PatrolStance(&guard);
+    assert(clip == 10 && !(guard.combatFlags & AlertStance));
+    guard.flags |= AnimationEnded;
+    em12PatrolStance(&guard);
+    assert(clip == 12 && guard.phase == 2);
+    guard.buttons = 0x8000000;
+    em12PatrolStance(&guard);
+    assert(clip == 11 && guard.phase == 4);
+    guard.buttons = Up;
+    assert(tryEm12PatrolInput(&guard) && guard.action == 4);
+    assert(tryEm12AlertInput(&guard) && guard.action == 5);
+    guard.recentButtons = ButtonB;
+    grab = 1;
+    assert(tryEm12AlertInput(&guard));
+    guard.recentButtons |= ButtonX;
+    assert(tryEm12AlertInput(&guard) && guard.action == 60);
+}
+
 int main()
 {
     initView();
     guardMovement();
     archery();
     em06Movement();
+    em12Movement();
     stances();
     inputs();
     assess(0);

@@ -3050,3 +3050,15 @@ table bytes. The survey counts 5,787 reviewed game functions,
 Matched five functions, 3,391 instruction bytes, 48 table bytes
 and four data bytes. The survey counts 5,792 reviewed game
 functions, 79 generated matches and 151 unclassified entries.
+
+## EM11 melee and aimed shots
+
+Matched six functions, 2,836 instruction bytes, 52 table bytes
+and 90 data bytes. The survey counts 5,798 reviewed game
+functions, 79 generated matches and 145 unclassified entries.
+
+## EM12 input and movement
+
+Matched ten functions, 3,542 instruction bytes and 56 table
+bytes. The survey counts 5,808 reviewed game functions,
+79 generated matches and 135 unclassified entries.

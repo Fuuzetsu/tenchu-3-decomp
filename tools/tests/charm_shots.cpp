@@ -1,3 +1,4 @@
+#include "em11_actions.h"
 #include "em10_actions.h"
 #include "hadou.h"
 #include "item_use.h"
@@ -47,11 +48,12 @@ int traceBodyFiltered(CollisionBody *body, const Vec4 *motion, CollisionResult *
     return impact;
 }
 float terrainHeight(const Vec4 *) { return ground; }
+static bool em11Firing;
 void jointPosition(Vec4 *out, ModelLighting *model, int joint)
 {
     if (model == &target.lighting) {
         assert(joint == 29 || joint == 1 || joint == 9);
-        *out = {30, -100, 40, 1};
+        *out = {30, em11Firing ? -62.5f : -100.0f, 40, 1};
         return;
     }
     assert(model == &owner.lighting && (joint == 1 || joint == 4 || joint == 6 || joint == 10 || joint == 12 || joint == 15 || joint == 19));
@@ -86,7 +88,7 @@ void playActorSound(unsigned short id, CollisionBody *body)
         ++sounds;
         return;
     }
-    assert(id == (body->update == updateGunShot ? 0xc36 : 0xc38) && body->category == 13000);
+    assert(id == ((body->update == updateGunShot || body->update == updateEm11Shot) ? 0xc36 : 0xc38) && body->category == 13000);
     ++sounds;
 }
 Task *createOfuda(Vec4 *position, Vec4 *direction, short mode)
@@ -847,6 +849,95 @@ static void em10Shots()
     }
 }
 
+static int itemLights;
+
+void createItemLight(Vec4 *point)
+{
+    assert(point->w == 1);
+    ++itemLights;
+}
+
+static void em11Attacks()
+{
+    for (int variant : {0, 50, 100, 150}) {
+        for (chosenPoint = 0; chosenPoint < 2; ++chosenPoint) {
+            resetCaster(false);
+            ActorFrameEvent track[4] = {};
+            ActorFrameEvent *lists[12] = {};
+            for (int i = 0; i < 4; ++i)
+                lists[i + 8] = &track[i];
+            owner.type->eventLists = lists;
+            owner.attackVariant = variant;
+            em11Melee(&owner);
+            em11Melee(&owner);
+            assert(owner.animation == 116 + variant / 50);
+            owner.flags |= AnimationEnded;
+            em11Melee(&owner);
+            assert(selectedEvents == &track[variant / 50]);
+            if (!variant && chosenPoint) {
+                assert(owner.animation == 117 && owner.phase == 500);
+                owner.flags |= AnimationEnded;
+                em11Melee(&owner);
+                assert(selectedEvents == track + 1);
+            }
+            assert(owner.action == 3 && !(owner.combatFlags & InhibitPatrolAction));
+            owner.type->eventLists = nullptr;
+        }
+    }
+    resetCaster(false);
+    em11Strike(&owner);
+    owner.flags |= AnimationEnded;
+    em11Strike(&owner);
+    assert(owner.action == 3 && selectedEvents[2].frame == 16 && selectedEvents[4].frame == 21);
+
+    em11Firing = true;
+    for (bool pal : {false, true}) {
+        for (auto fire : {em11SingleShot, em11Volley}) {
+            resetCaster(pal);
+            itemLights = 0;
+            owner.lighting.lastFrame = 40;
+            fire(&owner);
+            owner.flags |= AnimationEnded;
+            fire(&owner);
+            owner.lighting.frame = 29;
+            fire(&owner);
+            assert(owner.phase == 2 && !actorBodyCount);
+            owner.lighting.frame = 30;
+            fire(&owner);
+            assert(actorBodyCount == 1);
+            auto *shot = static_cast<AttackPulse *>(actorBodies[0]);
+            assert(!shot->direction.x && shot->direction.z == -1);
+            assert(absoluteValue(shot->direction.y - 0.6f) < 0.00001f);
+            assert(shot->damage == 10 && shot->damageFlags == 0x800100);
+            runTasks(0);
+            assert(step.z == (pal ? -36 : -30) && absoluteValue(step.y + 0.6f * step.z) < 0.00001f);
+            impact = 1;
+            runTasks(0);
+            assert(itemLights == 1 && sounds == 1 && !actorBodyCount);
+            for (int i = 0; i < 3; ++i)
+                runTasks(0);
+            owner.lighting.frame = 39;
+            if (fire == em11Volley) {
+                chosenPoint = 0;
+                fire(&owner);
+                assert(owner.phase == 2);
+                chosenPoint = 1;
+                fire(&owner);
+                assert(owner.phase == 3 && turns == 5);
+            } else {
+                assert(!turns);
+                owner.flags |= AnimationEnded;
+            }
+            fire(&owner);
+            assert(owner.animation == 118);
+            owner.flags |= AnimationEnded;
+            fire(&owner);
+            assert(owner.action == 3 && taskCount == 2);
+        }
+    }
+    em11Firing = false;
+}
+
 int main()
 {
     delayed();
@@ -859,4 +950,5 @@ int main()
     bs04Shots();
     em08Shots();
     em10Shots();
+    em11Attacks();
 }

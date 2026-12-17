@@ -789,8 +789,12 @@
 001c2bf0 001c31f0 reviewed EM10 slide, rush and homing shot
 001c37e0 001c37e0 reviewed Enemy combo decisions and block rates
 001c3870 001c3fb0 reviewed Remaining regular enemy combat responses
+001c4680 001c4fe0 reviewed EM11 melee and aimed shots
+001c5200 001c52b0 reviewed EM12 input and movement
 001c5390 001c5390 reviewed Civilian routes, reactions and movement
+001c5420 001c5450 reviewed EM12 input and movement
 001c54c0 001c54c0 reviewed Remaining regular enemy combat responses
+001c5e30 001c67d0 reviewed EM12 input and movement
 001c7430 001c7430 reviewed Remaining regular enemy combat responses
 001c8410 001c8410 reviewed Remaining regular enemy combat responses
 001c9de0 001c9de0 reviewed Enemy combo decisions and block rates
