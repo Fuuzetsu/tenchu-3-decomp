@@ -3026,3 +3026,9 @@ functions, 79 generated matches and 198 unclassified entries.
 Matched 19 functions, 8,130 instruction bytes, 133 table bytes
 and 96 data bytes. The survey counts 5,764 reviewed game
 functions, 79 generated matches and 179 unclassified entries.
+
+## EM08 attacks and paired shots
+
+Matched 11 functions, 4,790 instruction bytes, 76 table bytes
+and 18 data bytes. The survey counts 5,775 reviewed game
+functions, 79 generated matches and 168 unclassified entries.

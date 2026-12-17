@@ -10428,3 +10428,20 @@ The pair and guard tests cover both cancellation paths, each
 pass, knockdown, interrupted braking, draw and hide frames,
 the special attachment and attack contact. They pass under
 AddressSanitizer and UBSan.
+
+## EM08 attacks and paired shots
+
+EM08 repeats the same clip for three swings. The first two
+input windows open at frame 21 and close at 27. The spinning
+attack refreshes its hit every eight updates. Each refresh
+feeds the previous impact time back through the 16-bit field.
+The shift in beginAttack uses unsigned arithmetic so the
+negative intermediate value wraps as it does on Xbox.
+
+Each volley consists of three bursts of five pairs from
+joints 15 and 19. A shot checks the distance it has already
+travelled before advancing. This allows 27 steps of 30 at
+60 Hz or 23 of 36 at 50 Hz. The task tests cover both rates,
+ground and body contacts, split screen, elevation, expiry,
+stage shutdown, the full volley and spin, both throws and
+the pickup delay. They pass under AddressSanitizer and UBSan.

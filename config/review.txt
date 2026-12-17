@@ -770,7 +770,10 @@
 001bd320 001bd4d0 reviewed Attack chains and three-hit timing
 001bd530 001bda10 reviewed Fire breath and moving contacts
 001bdb60 001bdb60 reviewed BS08 stance, item placement and combo timing
+001bdc90 001be420 reviewed EM08 attacks and paired shots
 001be6f0 001be6f0 reviewed Remaining regular enemy combat responses
+001bec80 001bf3c0 reviewed EM08 attacks and paired shots
+001bfcb0 001bfcb0 reviewed EM08 attacks and paired shots
 001c02e0 001c02e0 reviewed Player movement and evasion
 001c05a0 001c05a0 reviewed Enemy decisions, guard conversations and action cleanup
 001c0f70 001c0f70 reviewed Remaining regular enemy combat responses

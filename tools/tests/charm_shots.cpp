@@ -1,3 +1,8 @@
+#include "item_use.h"
+#include "item_actions.h"
+#include "em08_actions.h"
+#include "vanish.h"
+#include "results.h"
 #include "bs04_actions.h"
 #include "bs00_actions.h"
 #include "attack_target.h"
@@ -51,8 +56,14 @@ void jointPosition(Vec4 *out, ModelLighting *model, int joint)
     *out = {0, -100, 0, 1};
 }
 static bool casting;
+static bool em08Firing;
 void playActorSound(unsigned short id, CollisionBody *body)
 {
+    if (em08Firing) {
+        assert(body == &owner ? (id == 0xc84 || id == 3203 || id == 3205 || id == 21 || id == 62) : id == 0xc36);
+        ++sounds;
+        return;
+    }
     if (casting) {
         if (body == &owner) {
             assert((id >= 0xd5c && id <= 0xd6a) || id == 0xd88 || id == 0xd79 || id == 0xd7b ||
@@ -554,6 +565,172 @@ static void bs04Shots()
 
 #include "bs00_magic.cpp"
 
+void createJointFlash(ModelLighting *model, int joint, Vec4 *axis, int option)
+{
+    assert(model == &owner.lighting && (joint == 15 || joint == 19));
+    auto *shot = static_cast<AttackPulse *>(actorBodies[actorBodyCount - 1]);
+    assert(axis == &shot->direction && option == (int)(long)&shot->hit);
+    ++flashes;
+}
+
+void turnTowardStick(Actor *actor, float limit)
+{
+    assert(actor == &owner && limit == 0.02792527f);
+    ++turns;
+}
+
+MissionStats missionStats[2];
+unsigned inputCodes;
+static WorldItem thrown;
+static int throws, pickups;
+WorldItem *spawnItem(Actor *actor, int item, int mode)
+{
+    assert(actor == &owner && item == 9 && !mode);
+    return &thrown;
+}
+void releaseHeldItem(void *item)
+{
+    assert(item == &thrown && thrown.joint == 10);
+    ++throws;
+}
+void collectWorldItem(Actor *actor, WorldItem *item)
+{
+    assert(actor == &owner && item == &thrown);
+    ++pickups;
+}
+void retireHeldItem(Actor *actor)
+{
+    assert(actor == &owner && actor->interactionItem == &thrown);
+    actor->interactionItem = nullptr;
+}
+
+static void em08Timed(bool pal)
+{
+    resetCaster(pal);
+    throws = pickups = 0;
+    em08Throw(&owner);
+    for (int i = 0; i < 2; ++i) {
+        if (i)
+            em08Throw(&owner);
+        owner.lighting.frame = 35;
+        em08Throw(&owner);
+        assert(owner.interactionItem == &thrown && throws == i);
+        owner.lighting.frame = 36;
+        em08Throw(&owner);
+        assert(!owner.interactionItem && throws == i + 1);
+        owner.flags |= AnimationEnded;
+        for (int j = 0; j < 41; ++j)
+            em08Throw(&owner);
+    }
+    assert(owner.animation == 123);
+    owner.flags |= AnimationEnded;
+    em08Throw(&owner);
+    assert(owner.action == 3 && !(owner.lighting.motionFlags & 1));
+    resetCaster(pal);
+    owner.interactionItem = &thrown;
+    owner.buttons = pal ? LeftTrigger : 0;
+    em08Pickup(&owner);
+    assert(pickups == 1 && !owner.interactionItem && owner.phase == 2);
+    for (int i = 0; i <= (pal ? 16 : 20); ++i)
+        em08Pickup(&owner);
+    assert(owner.phase == 2);
+    em08Pickup(&owner);
+    assert(owner.action == (pal ? 16 : 3));
+    resetCaster(pal);
+    em08Whirl(&owner);
+    owner.flags |= AnimationEnded;
+    for (int i = 0; i < 120; ++i) {
+        em08Whirl(&owner);
+        assert(owner.phase == 2 && (owner.flags & AttackActive));
+        const short impactTicks[] = {40, 320, 2560, 20480, -32768};
+        assert(owner.impactTime == (i < 40 ? impactTicks[i / 8] : 0));
+    }
+    assert(owner.slideSpeed == (pal ? 4.8f : 4.0f));
+    em08Whirl(&owner);
+    assert(owner.animation == 126 && !(owner.flags & AttackActive));
+    owner.flags |= AnimationEnded;
+    em08Whirl(&owner);
+    assert(owner.action == 3);
+}
+
+static void em08Shots()
+{
+    em08Firing = true;
+    em08Timed(false);
+    em08Timed(true);
+    for (bool pal : {false, true}) {
+        for (int path : {0, 1, 2, 3, 4}) {
+            resetCaster(pal);
+            if (path == 3)
+                gameFlags |= SplitScreen;
+            ground = path == 2 ? -101 : 0;
+            impact = path == 1;
+            hits = flashes = 0;
+            if (path == 4) {
+                owner.stateFlags = 0x200;
+                owner.lighting.rotation.x = 1.5707964f;
+            }
+            fireEm08Shot(&owner, 15);
+            assert(flashes == 1 && sounds == 1 && actorBodyCount == 1);
+            auto *shot = static_cast<AttackPulse *>(actorBodies[0]);
+            assert(shot->damage == 10 && shot->height == -10 && shot->flags9a == (path != 3));
+            assert(shot->speed == (pal ? 36 : 30));
+            if (path == 3)
+                shot->hit = 1;
+            if (path == 4) {
+                assert(absoluteValue(shot->direction.y) > 0.99f);
+                stageSignals = EndStage;
+            }
+            runTasks(0);
+            if (!path) {
+                int frames = pal ? 23 : 27;
+                for (int i = 1; i < frames; ++i)
+                    runTasks(0);
+                assert(shot->distance >= 800 && contacts == frames && actorBodyCount == 1);
+                runTasks(0);
+                assert(!hits && !actorBodyCount);
+            } else if (path != 4) {
+                assert(shot->phase == 3 && shot->hit == (path == 3));
+                assert(sounds == 2 && hits == 1 && hitPosition.w == 1);
+            }
+            for (int i = 0; i < 3; ++i)
+                runTasks(0);
+            assert(taskCount == 2 && !actorBodyCount);
+        }
+        resetCaster(pal);
+        ActorFrameEvent track[1] = {};
+        ActorFrameEvent *lists[12] = {};
+        lists[11] = track;
+        owner.type->eventLists = lists;
+        owner.playerIndex = pal ? 0 : 2;
+        flashes = 0;
+        em08Volley(&owner);
+        assert(selectedEvents == track && owner.phase == 1);
+        for (int burst = 1; burst <= 3; ++burst) {
+            owner.flags |= AnimationEnded;
+            for (int i = 0; i < 46; ++i) {
+                em08Volley(&owner);
+                runTasks(0);
+            }
+            assert(owner.phase == 4 && flashes == 10 * burst);
+            for (int i = 0; i < 20; ++i) {
+                em08Volley(&owner);
+                runTasks(0);
+            }
+            assert(owner.phase == (burst == 3 ? 5 : 1));
+        }
+        assert(turns == (pal ? 138 : 0));
+        owner.flags |= AnimationEnded;
+        em08Volley(&owner);
+        assert(owner.action == 3);
+        stageSignals = EndStage;
+        runTasks(0);
+        runTasks(0);
+        owner.type->eventLists = nullptr;
+    }
+    em08Firing = false;
+}
+
 int main()
 {
     delayed();
@@ -564,4 +741,5 @@ int main()
     enchantAttack();
     bs00Spells();
     bs04Shots();
+    em08Shots();
 }

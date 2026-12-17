@@ -58,7 +58,8 @@ void beginAttack(Actor *actor, float damage, unsigned flags, unsigned mask, shor
     actor->stateFlags |= 0x100;
     actor->flags |= AttackActive;
     actor->collisionFlags |= 4;
-    actor->impactTime = impact << 3;
+    // Repeated attacks can feed the previous 16-bit result back in.
+    actor->impactTime = (unsigned)impact << 3;
     assignActorSerial(actor);
 }
 
