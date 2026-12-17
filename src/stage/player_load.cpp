@@ -164,7 +164,7 @@ void loadPlayer(void *task)
         player->holdCameraHeading = 0;
         player->unknown54c = 0;
         player->stageResponse = 0;
-        player->timer54e = 6000;
+        player->ceilingStamina = 6000;
         player->effectFlags = 0;
         player->effectSource = 0;
         player->cord = 0;

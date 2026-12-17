@@ -27,8 +27,8 @@ void rechargeActor(Actor *actor)
             actor->guardTime = actor->type->guardDuration * 8;
     }
     if (!(actor->stateFlags & 0x8000000)) {
-        if (actor->timer54e < 6000)
-            actor->timer54e += (gameFlags & Timing50Hz ? 6 : 5) * 6;
+        if (actor->ceilingStamina < 6000)
+            actor->ceilingStamina += (gameFlags & Timing50Hz ? 6 : 5) * 6;
     }
 }
 

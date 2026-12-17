@@ -2748,3 +2748,10 @@ Matched three task functions with 1,603 instruction bytes, 142
 switch-table bytes and 14 new data bytes. The survey counts 5,242
 reviewed functions, 79 generated matches and 701 unclassified
 entries.
+
+## Feign Death and Cling to Ceiling
+
+Matched two skill handlers and four event tracks, adding 4,217
+instruction bytes, 171 jump-table bytes and 548 data bytes.
+The survey counts 5,244 reviewed functions, 79 generated matches
+and 699 unclassified entries.

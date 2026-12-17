@@ -7,8 +7,11 @@
 #include "enemy.h"
 #include "item_use.h"
 #include "player_motion.h"
+#include "save.h"
+#include "item_manager.h"
 #include "results.h"
 #include "screen.h"
+#include "test_view.h"
 #include <cassert>
 #include <initializer_list>
 
@@ -19,8 +22,8 @@ unsigned short activeSkills[2];
 static Actor actor;
 static ActorType type;
 static ActorAttachment weapon;
-static ActorAnimation animations[150];
-static ActionBlend blends[10];
+static ActorAnimation animations[240];
+static ActionBlend blends[80];
 static ActorAction actions[90], behaviors[10];
 static ActorFrameEvent tracks[17], *lists[17], *played;
 static int sound, shake, ceiling, correct, kick, stealth, effect;
@@ -338,10 +341,183 @@ static void strike()
     assert(effect == 1);
 }
 
+SaveBuffer gameSave;
+float healthBeforeChange[2], healthAfterChange[2];
+static int calls, items, cuts, recovery, warnings, strength, duration, noise;
+static float charge;
+
+int applyActorDamage(Actor *target, float damage, CollisionBody *source, unsigned flags)
+{
+    assert(&actor == target && source == &actor && !flags);
+    charge = damage;
+    target->health -= damage;
+    return target->health < 1;
+}
+void createCutEffect(Actor *target, ModelLighting *model, unsigned short joint, Vec4 *v, short mode)
+{
+    assert(target == &actor && model == &actor.lighting && joint == 9 && mode == 2);
+    assert(!v->x && !v->y && v->z == -1 && !v->w);
+    ++cuts;
+}
+void playerKnockdown(Actor *) { recovery = 1; }
+void enemyKnockdown(Actor *) { recovery = 2; }
+void advanceFall(Actor *) {}
+int playItemAlert(CollisionBody *source, short index) { assert(source == &actor && !index); return ++calls; }
+int useActorItem(Actor *a)
+{
+    assert(a->itemMotion.animation == 169 && a->itemMotion.resumeAnimation == 168);
+    assert(a->itemMotion.resumeState == 2 && a->itemMotion.side == 8);
+    return ++items;
+}
+void vibrate(int player, short small, short large, int time)
+{
+    assert(!player);
+    if (small)
+        assert(small == 1 && large == 100 && time == 30);
+    else if (large)
+        ++warnings;
+    strength = large;
+    duration = time;
+}
+void recordNoise(const Vec4 *at, float range)
+{
+    assert(at == &actor.lighting.position && range == 4000000);
+    ++noise;
+}
+
+static void feigning()
+{
+    for (int bank : {5, 6, 9}) {
+        for (int protect : {0, 1}) {
+            reset(21);
+            cuts = recovery = 0;
+            charge = 0;
+            gameFlags = protect ? Timing50Hz : 0;
+            animations[164].bank = animations[165].bank = bank;
+            actor.statusFlags = protect;
+            actor.health = 100;
+            feignDeath(&actor);
+            assert(actor.phase == 1 && actor.animation == 164 && actor.cameraMode == 49);
+            actor.lighting.frame = 41;
+            feignDeath(&actor);
+            assert(!cuts && !charge);
+            actor.lighting.frame = 42;
+            feignDeath(&actor);
+            assert(cuts == 1 && charge == (protect ? 10.5f : 15.0f) && sound == 1);
+            assert(actor.lastAttacker == &actor && actor.phase == 2);
+            actor.lighting.frame = 151;
+            feignDeath(&actor);
+            assert(actor.phase == 3 && actor.stateFlags == 0x80000000 && cuts == 1);
+            actor.flags |= AnimationEnded;
+            feignDeath(&actor);
+            assert(actor.phase == 4 && actor.animation == 41 && actor.cameraMode == 0);
+            float initial = actor.health;
+            feignDeath(&actor);
+            assert(near(actor.health, initial - (protect ? 0.04f : 0.033333335f)));
+            assert(healthBeforeChange[0] == initial && healthAfterChange[0] == actor.health);
+            actor.health = 1.01f;
+            feignDeath(&actor);
+            assert(actor.health == 1 && actor.phase == 4);
+            actor.recentButtons = protect ? ButtonB | ButtonX : ButtonX;
+            feignDeath(&actor);
+            if (protect) {
+                assert(actor.phase == 6 && actor.impact.downAnimation == 41 && actor.impact.getUpAnimation == 42);
+                feignDeath(&actor);
+                assert(recovery == 1);
+                actor.playerIndex = 2;
+                feignDeath(&actor);
+                assert(recovery == 2);
+            } else {
+                assert(actor.phase == 5 && actor.animation == 165);
+                actor.flags |= AnimationEnded;
+                feignDeath(&actor);
+                assert(actor.action == 3 && !actor.stateFlags);
+                assert(near(actor.lighting.rotation.y, bank == 9 ? 0.0f : 2.2299898f - 2.268928f));
+            }
+        }
+    }
+}
+
+static void hanging()
+{
+    for (int pal : {0, 1}) {
+        int rate = pal ? 50 : 60;
+        int cost = pal ? 6 : 5;
+        reset(22);
+        gameFlags = pal ? Timing50Hz : 0;
+        actor.buttons = LeftTrigger;
+        actor.ceilingStamina = 6000;
+        actor.stickAxes.all = 0x04040404;
+        warnings = noise = 0;
+        ceilingCling(&actor);
+        assert(actor.animation == 166 && actor.phase == 1 && actor.warningDelay == 14 * rate);
+        actor.flags |= AnimationEnded;
+        for (int frame = 1; frame <= 20 * rate; ++frame) {
+            rechargeActor(&actor);
+            ceilingCling(&actor);
+            assert(actor.phase == 2 && actor.ceilingStamina == 6000 - frame * cost);
+            int pulses = frame <= rate * 14 ? 0 : 1 + (frame - rate * 14 - 1) / (rate + 1);
+            assert(warnings == pulses);
+            if (warnings)
+                assert(duration == rate && strength == 50 + 15 * (warnings - 1));
+        }
+        ceilingCling(&actor);
+        assert(actor.phase == 20 && actor.animation == 167 && sound == 67 && !strength && duration == 1);
+        actor.flags |= AnimationEnded;
+        ceilingCling(&actor);
+        assert(actor.phase == 21 && actor.postAction == advanceFall);
+        rechargeActor(&actor);
+        assert(actor.ceilingStamina == 5 * cost);
+        gameSave.data.difficulty = 2;
+        actor.buttons = pal ? LeftTrigger : 0;
+        actor.flags |= ActorLanded;
+        actor.stagePosition.y = 350;
+        actor.landingPosition.y = 701;
+        ceilingCling(&actor);
+        assert(actor.phase == 22 && actor.events == longFallEvents && actor.animation == (pal ? 70 : 84));
+        assert(noise == !pal);
+        actor.flags |= AnimationEnded;
+        ceilingCling(&actor);
+        assert(actor.action == (pal ? 16 : 3));
+    }
+
+    reset(22);
+    actor.buttons = LeftTrigger;
+    actor.ceilingStamina = 6000;
+    ceilingCling(&actor);
+    actor.flags |= AnimationEnded;
+    actor.recentButtons = ButtonB;
+    activeSkills[0] = MimicAnimals;
+    ceilingCling(&actor);
+    assert(actor.phase == 100);
+    actor.recentButtons = 0;
+    ceilingCling(&actor);
+    assert(actor.phase == 101 && actor.animation == 171);
+    actor.lighting.frame = 32;
+    ceilingCling(&actor);
+    assert(!calls);
+    ++actor.lighting.frame;
+    ceilingCling(&actor);
+    assert(calls == 1 && actor.phase == 102);
+    actor.flags |= AnimationEnded;
+    ceilingCling(&actor);
+    assert(actor.phase == 2 && actor.animation == 168);
+    actor.recentButtons = ButtonY;
+    actor.stickSpeed = 1;
+    actor.lastStickHeading = 1.5707964f;
+    ceilingCling(&actor);
+    assert(items == 1 && actor.lighting.rotation.y > 0);
+    actor.buttons = 0;
+    ceilingCling(&actor);
+    assert(actor.phase == 20 && actor.ceilingStamina > 0);
+}
+
 int main()
 {
     takeoff();
     flight();
     landing();
     strike();
+    feigning();
+    hanging();
 }

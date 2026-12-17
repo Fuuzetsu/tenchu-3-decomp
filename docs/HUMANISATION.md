@@ -9449,3 +9449,31 @@ allocation failure, repeated pulses, the cut interval and the
 three termination paths. They use the game's transform code
 with a fixed camera, scripted random draws and model callbacks.
 AddressSanitizer and UBSan pass.
+
+## Feign Death and Cling to Ceiling
+
+Feign Death uses animation bank 6 for the alternate event lists
+and bank 9 for the opposite recovery rotation. On frame 42 the
+actor supplies both sides of the damage calculation. The base
+hit is 15 before protection and difficulty. Once prone, health
+drains at roughly two per second with a floor of one. B takes
+priority over X. It hands off to the normal knockdown handler,
+while X starts a rising strike.
+
+The ceiling stamina field at +0x54e starts at 6,000. Each update
+consumes five units at 60 Hz or six at 50 Hz. The actor still
+holds at exactly zero. Away from the ceiling, the same field
+recovers at six times that rate while below 6,000. The recharge
+can overshoot. The warning delay counts down to a negative value
+and each new pulse raises the strength by 15. Releasing the
+trigger can start a drop as soon as the grab animation ends.
+The long fall effects compare the height after releasing the
+anchors. The hard landing check uses the contact height and
+also requires a released trigger.
+
+Tests cover three animation banks, protection, both recovery
+choices, the full stamina countdown in both timing modes, warning
+intervals, early release, Mimic Animals, item use and the two
+landing animations. They capture the opening hit before difficulty
+adjustment and stop at the knockdown handoff. AddressSanitizer
+and UBSan pass with a 240-entry animation fixture.

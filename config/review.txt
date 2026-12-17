@@ -1215,6 +1215,7 @@
 0025b830 0025b830 reviewed Falling, landing and Wall Kick
 0025b890 0025bbf0 reviewed Player movement and evasion
 0025c110 0025c740 reviewed Character grab actions
+0025d1a0 0025d860 reviewed Feign Death and Cling to Ceiling
 0025e2d0 0025e2d0 reviewed Aerial and step attacks and all six stealth reactions
 0025e8a0 0025eb90 reviewed Hit reactions and Ukemi
 0025ef00 0025f270 reviewed Player combo paths

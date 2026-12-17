@@ -28,3 +28,6 @@ void crouchForward(Actor *actor);
 void crouchBack(Actor *actor);
 void crouchLeft(Actor *actor);
 void crouchRight(Actor *actor);
+
+void feignDeath(Actor *actor);
+void ceilingCling(Actor *actor);

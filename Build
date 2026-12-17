@@ -170,8 +170,9 @@ case "${1:-}" in
     .build/test-player_motion
     "${host[@]}" tools/tests/actor_jump.cpp \
         src/stage/{actor_jump,jump_action,air_attack,player_motion,actor_offset,aim_turn}.cpp \
-        src/stage/{actor_action,actor_attack,actor_status,fall_action,wall_kick}.cpp \
-        src/math/{angles,copy,matrix,vector}.cpp -o .build/test-actor_jump
+        src/stage/{actor_action,actor_attack,actor_status,fall_action,wall_kick,wall_views,enemy_input}.cpp \
+        src/stage/{actor_drop,actor_damage,feign_death,ceiling_cling,damage_reaction}.cpp \
+        src/math/{angles,copy,matrix,projection,rotation,transform,vector}.cpp -o .build/test-actor_jump
     .build/test-actor_jump
     "${host[@]}" tools/tests/heart.cpp \
         src/stage/heart.cpp src/math/{angles,copy,distance,matrix,orientation,products,projection,rotation,transform,vector}.cpp -o .build/test-heart

@@ -292,7 +292,8 @@ struct Actor : CollisionBody {
     unsigned short requests;
     short phase, phaseFrame;
     union { short releasePhase, attackVariant; };
-    int cameraMode, shotId;
+    int cameraMode;
+    union { int shotId, warningDelay; };
     ActorAction preAction;
     ActorAction updateAction;
     ActorAction postAction;
@@ -346,7 +347,7 @@ struct Actor : CollisionBody {
     short guardTime, guardFrame;
     float stickCameraHeading;
     float recoilPhase;
-    union { short wrathTimer, blastDelay, dashCount, defeatDelay, stealthFlash, unpairFrame, enemyDelay, grabTimer, pullFrames, alignTime, fallDelay, slideTime, scrollDelay, trapTime, repeatHit; };
+    union { short wrathTimer, blastDelay, ceilingCost, dashCount, defeatDelay, stealthFlash, unpairFrame, enemyDelay, grabTimer, pullFrames, alignTime, fallDelay, slideTime, scrollDelay, trapTime, repeatHit; };
     short eventIndex;
     union { ActorFrameEvent *events; struct ProjectileAction *projectile; };
     unsigned short actorIndex;
@@ -382,7 +383,7 @@ struct Actor : CollisionBody {
     signed char ateBait, removeRequested;
     int areaLayer;
     float hoverOffset;
-    short unknown54c, timer54e;
+    short unknown54c, ceilingStamina;
     unsigned short actionItemCode;
     short unknown552;
     unsigned char unknown554[2];
@@ -416,6 +417,11 @@ struct Actor : CollisionBody {
         ActorFall fall;
         ActorJump jump;
         PassageMotion passage;
+        struct {
+            unsigned char unknown6d0To708[0x38];
+            float ceilingDropHeight;
+            short warningStrength, warningPhase;
+        };
         WalkingMotion walk;
         PlayerStride stride;
         EvasionMotion dodge;
