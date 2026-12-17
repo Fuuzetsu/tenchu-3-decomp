@@ -2199,3 +2199,9 @@ Three functions match across 2,253 bytes. The group counts and
 36 positions account for 582 bytes of data. The survey has 4,223
 reviewed functions, 57 generated matches and 1,736 unclassified
 entries.
+
+## Puppet control hand effect
+
+Four functions match across 2,422 instruction bytes. The survey
+has 4,227 reviewed functions, 57 generated matches and 1,732
+unclassified entries.

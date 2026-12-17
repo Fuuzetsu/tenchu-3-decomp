@@ -9,6 +9,47 @@
 
 extern int online, effectRoll;
 
+static void checkHandle()
+{
+    Vec4 position = {13.75f, -8.75f, 200, 1};
+    online = 1;
+    gameFlags = SplitScreen;
+    auto *handle = static_cast<PuppetHandle *>(createHandle(&position));
+    assert(handle->alternate == drawHandle && handle->group == 17);
+    assert(shortEffectCount == 1 && shortEffects[0].type == 33);
+    auto &saved = shortEffects[0];
+    assert(saved.value[0] == 13 && saved.value[1] == -8 && saved.value[2] == 200);
+    position.x = 99;
+    assert(handle->position.x == 13.75f);
+    for (int i = 0; i < 21; ++i) {
+        resetEffectQueue();
+        runTasks(0);
+        assert(!effectCount[0] && !effectCount[1] && !handle->phase);
+    }
+    assert(handle->life == 9 && handle->size == 40);
+    runTasks(1);
+    assert(!effectCount[0] && handle->life == 9);
+    for (unsigned i = 9; i; --i) {
+        resetEffectQueue();
+        runTasks(0);
+        assert(effectCount[0] == 2 && effectCount[1] == 2);
+        assert(handle->phase == 1 && handle->life == i - 1);
+        const auto *a = EFFECT_WORDS(0);
+        const auto *b = a + EFFECT_OFFSETS(0)[1];
+        assert(a[3].bits == 8 && a[25].bits == ((i * 3 << 24) | 0x808080));
+        assert(a[22].scalar == -b[28].scalar && a[29].scalar == b[23].scalar);
+        if (i == 9) {
+            assert(a[22].scalar == -32 && a[23].scalar == -36);
+            assert(b[22].scalar == -40 && b[23].scalar == -44);
+        }
+    }
+    runTasks(0);
+    runTasks(0);
+    assert(taskCount == 2);
+    clearRecordedEffects();
+    gameFlags = 0;
+}
+
 void checkPuppets()
 {
     assert(taskCount == 2);
@@ -82,6 +123,7 @@ void checkPuppets()
     clearRecordedEffects();
     stageSignals = gameFlags = 0;
     online = 1;
+    checkHandle();
     effectRoll = savedRoll;
     playerActors[0] = previous;
 }

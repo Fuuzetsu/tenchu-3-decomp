@@ -25,3 +25,14 @@ PuppetEffect *attachPuppet(ModelLighting *model, float *health, short *duration)
 void updatePuppet(void *data);
 void drawPuppet(void *data);
 void drawPuppetView(PuppetEffect *effect, int screen);
+
+struct PuppetHandle : Task {
+    Vec4 position;
+    float size;
+    unsigned char alpha;
+    short phase, life;
+};
+
+void updateHandle(void *data);
+void drawHandle(void *data);
+void drawHandleView(PuppetHandle *effect, int screen);

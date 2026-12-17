@@ -333,6 +333,7 @@
 000ee210 000ee560 reviewed Fixed spheres and cutscene discharge
 000eef00 000ef280 reviewed Head aura and spherical glow
 000efc20 000f0730 reviewed Equipment changes and timed particles
+000f07b0 000f09c0 reviewed Puppet control hand effect
 000f1040 000f2070 reviewed Cutscene light commands and attachments
 000f27a0 000f27a0 reviewed LifeC and Mystic particles
 000f2800 000f2800 reviewed Spotlights and ending effects

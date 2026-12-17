@@ -7542,3 +7542,17 @@ the player is inside the Y and Z limits. The two views share the
 primary camera checks but place each glow 60 units toward their
 own eye. Tests use a one-cell area map, inspect both packet streams
 and check the thresholds and the texture coordinates actually sent.
+
+## Puppet control hand effect
+
+The caster supplies a single point from joint 19. Handle copies it at
+creation and stays there as the caster moves. The host records effect
+33 with signed integer coordinates, dropping fractions that the local
+effect keeps. Tests compare the recording with the local task.
+
+Of the 30 updates, the first 21 keep the sprites hidden. The next
+update reveals both at size 40. The last eight shrink them by 0.3
+each. Each view gets a pair of quads with opposite corner offsets
+and alpha based on the remaining life before the decrement. Tests
+cover both views, alternate drawing, the last visible tick and
+cleanup on expiry or stage shutdown.

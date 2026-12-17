@@ -84,3 +84,55 @@ void drawPuppet(void *data)
     for (i = 0; i < count; ++i)
         drawPuppetView(current, i);
 }
+
+// The caster's joint 19 supplies a fixed point, independent of the
+// longer-lived effect attached to the controlled actor.
+Task *createHandle(Vec4 *position)
+{
+    PuppetHandle *current;
+    RECORD_POINT_EFFECT(33, position);
+    current = (PuppetHandle *)createTask(updateHandle, 23000, sizeof(PuppetHandle), "Handle");
+    if (current) {
+        current->alternate = drawHandle;
+        current->group = 17;
+        copyVector(&current->position, position);
+        current->phase = 0;
+        current->life = 30;
+    }
+    return current;
+}
+
+void updateHandle(void *data)
+{
+    PuppetHandle *current = (PuppetHandle *)data;
+    if ((stageSignals & EndStage) || !current->life) {
+        destroyTask((Task *)data);
+        return;
+    }
+    switch (current->phase) {
+    case 0:
+        current->size = 40;
+        current->alpha = (unsigned char)(current->life * 3);
+        if (current->life < 10)
+            ++current->phase;
+        break;
+    case 1:
+        current->size -= 0.3f;
+        current->alpha = (unsigned char)(current->life * 3);
+    }
+    if (current->life)
+        --current->life;
+    drawHandle(data);
+}
+
+void drawHandle(void *data)
+{
+    PuppetHandle *current = (PuppetHandle *)data;
+    int views = 1;
+    if (!current->phase)
+        return;
+    if (gameFlags & SplitScreen)
+        views = 2;
+    for (int screen = 0; screen < views; ++screen)
+        drawHandleView(current, screen);
+}
