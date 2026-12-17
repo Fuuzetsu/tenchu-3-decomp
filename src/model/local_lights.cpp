@@ -2,7 +2,7 @@
 #include "linkage.h"
 #include "model_render.h"
 
-DATA_SECTION Vec4 shadowDirection = {};
+ApiVector4 shadowDirection;
 DATA_SECTION AreaLights areaLights = {};
 
 void setShadowDirection(const ModelLights *settings, const ApiMatrix *world)

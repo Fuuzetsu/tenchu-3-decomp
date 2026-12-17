@@ -125,7 +125,6 @@ SampleQueue::~SampleQueue() {}
 SampleList::SampleList() {}
 SampleList::~SampleList() {}
 ApiVector3::ApiVector3() {}
-ApiMatrix::ApiMatrix() {}
 
 struct Output : SoundStream {
     unsigned retain() { return 1; }

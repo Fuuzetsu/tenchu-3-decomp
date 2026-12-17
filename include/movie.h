@@ -29,6 +29,9 @@ struct MovieRead {
 };
 
 struct MovieRect {
+#ifdef _MSC_VER
+    MovieRect();
+#endif
     float left, top, right, bottom;
     operator float *();
 };

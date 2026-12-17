@@ -1,13 +1,13 @@
 #pragma once
 
-#include "game_math.h"
+#include "math_api.h"
 
 struct ProjectedPoint {
     int x, y, z;
     float w;
 };
 
-extern Matrix4 projection;
+extern ApiMatrix projection;
 
 void setProjection(const Matrix4 *source);
 void projectHomogeneous(ProjectedPoint *out, const Vec4 *point);

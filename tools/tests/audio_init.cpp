@@ -22,7 +22,6 @@ MediaArchive::MediaArchive() {}
 MediaArchive::~MediaArchive() {}
 ApiVector3::ApiVector3() {}
 ApiVector3::ApiVector3(float x, float y, float z) : x(x), y(y), z(z) {}
-ApiMatrix::ApiMatrix() {}
 SoundBank::SoundBank(AudioMixer *audio) : mixer(audio) {}
 AudioScene::AudioScene(AudioMixer *audio) : mixer(audio) {}
 AudioService::~AudioService() {}

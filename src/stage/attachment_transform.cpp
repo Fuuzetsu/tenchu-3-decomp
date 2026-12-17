@@ -2,7 +2,7 @@
 #include "math_api.h"
 #include "projection.h"
 
-extern Matrix4 boundsTransform;
+extern ApiMatrix boundsTransform;
 
 void highlightModel(ModelLighting *model)
 {

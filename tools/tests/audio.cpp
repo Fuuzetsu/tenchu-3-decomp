@@ -107,7 +107,6 @@ extern "C" int stopSoundStream(SoundStream *, long long time, unsigned flags)
 }
 
 ApiVector3::ApiVector3() {}
-ApiMatrix::ApiMatrix() {}
 ApiVector3::ApiVector3(float x, float y, float z) : x(x), y(y), z(z) {}
 ApiVector3::operator const float *() const { return &x; }
 int ApiVector3::operator!=(const ApiVector3 &v) const

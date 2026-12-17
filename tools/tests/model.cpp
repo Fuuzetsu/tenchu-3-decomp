@@ -26,7 +26,6 @@ short screenFadeAlpha;
 unsigned renderFrame;
 void drawDebugBounds(const Vec4 *, const Vec4 *, unsigned, int) { assert(false); }
 
-ApiVector4::ApiVector4() {}
 ApiVector4 *apiTransform4(ApiVector4 *out, const ApiVector4 *in, const Matrix4 *matrix)
 {
     const float source[] = {in->x, in->y, in->z, in->w};
@@ -39,7 +38,6 @@ ApiVector4 *apiTransform4(ApiVector4 *out, const ApiVector4 *in, const Matrix4 *
 }
 
 ApiVector3::ApiVector3() {}
-ApiMatrix::ApiMatrix() {}
 ApiQuaternion::ApiQuaternion() {}
 
 void *graphicsDevice;

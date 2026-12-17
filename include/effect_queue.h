@@ -33,9 +33,9 @@ void appendEffectUV(float u, float v);
 void endEffect();
 void drawEffects(int view);
 
-extern Matrix4 firstViewMatrix, secondViewMatrix;
-extern Matrix4 firstProjection, secondProjection;
-extern Matrix4 firstOrtho, secondOrtho;
+extern ApiMatrix firstViewMatrix, secondViewMatrix;
+extern ApiMatrix firstProjection, secondProjection;
+extern ApiMatrix firstOrtho, secondOrtho;
 void effectView(int view, Matrix4 *matrix);
 void effectProjection(int view, Matrix4 *matrix);
 void effectOrtho(int view, Matrix4 *matrix);

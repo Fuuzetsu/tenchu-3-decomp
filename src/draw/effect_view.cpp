@@ -2,12 +2,12 @@
 #include "linkage.h"
 #include "screen.h"
 
-DATA_SECTION Matrix4 firstViewMatrix = {};
-DATA_SECTION Matrix4 secondViewMatrix = {};
-DATA_SECTION Matrix4 firstProjection = {};
-DATA_SECTION Matrix4 secondProjection = {};
-DATA_SECTION Matrix4 firstOrtho = {};
-DATA_SECTION Matrix4 secondOrtho = {};
+DATA_SECTION ApiMatrix firstViewMatrix;
+DATA_SECTION ApiMatrix secondViewMatrix;
+DATA_SECTION ApiMatrix firstProjection;
+DATA_SECTION ApiMatrix secondProjection;
+DATA_SECTION ApiMatrix firstOrtho;
+DATA_SECTION ApiMatrix secondOrtho;
 
 void effectView(int view, Matrix4 *matrix)
 {

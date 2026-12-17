@@ -30,7 +30,6 @@ static const Matrix4 *projectionSlot, *viewSlot;
 static unsigned states[160], stages[32];
 static bool split;
 
-ApiMatrix::ApiMatrix() {}
 ApiVector3::ApiVector3(float x, float y, float z) : x(x), y(y), z(z) {}
 void Model::drawJointAxes() { assert(false); }
 void applyBufferScale() {}
@@ -86,7 +85,6 @@ int dynamicLightCount;
 ApiMatrix modelViewTransform;
 ApiQuaternion::ApiQuaternion() {}
 ApiVector3::ApiVector3() {}
-ApiVector4::ApiVector4() {}
 ApiVector3 &ApiVector3::operator+=(const ApiVector3 &other)
 {
     x += other.x;

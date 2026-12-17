@@ -10711,3 +10711,17 @@ a successful retry from the original offset, release of pending
 memory on shutdown and reuse of the external arena. Normal,
 AddressSanitizer and UBSan runs pass. The test does not exercise
 races between live Xbox threads.
+
+## Lobby and graphics initialization
+
+Value initialization of two session users emits the local
+zeroed copy and three global stores in each startup function.
+The graphics startup calls shared math constructors through
+declarations. Only game storage, startup helpers and their
+table slots are recovered. The sky uses two arrays of three
+matrices, and the effect view uses six individual matrices.
+
+Only startup references three additional addresses directly.
+The identity is explicit. A matrix and a vector are inferred
+from the two adjacent extents and the folded default constructor.
+Their original names and use are unknown.

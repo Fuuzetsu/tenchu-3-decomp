@@ -1,6 +1,6 @@
 #include "projection.h"
 
-__declspec(align(16)) Matrix4 projection;
+ApiMatrix projection;
 
 int fixedCoordinate(float value)
 {

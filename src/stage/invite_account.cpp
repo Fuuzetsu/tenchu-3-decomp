@@ -6,7 +6,7 @@ extern "C" char *strcpy(char *dest, const char *src);
 extern "C" int sprintf(char *dest, const char *format, ...);
 extern "C" unsigned wcstombs(char *out, const unsigned short *in, unsigned size);
 
-DATA_SECTION SessionUser selectedFriend = {};
+SessionUser selectedFriend = SessionUser();
 DATA_SECTION int invitePending = 0;
 DATA_SECTION char inviteAccountName[16] = {};
 DATA_SECTION char lastInviteTitle[1000] = {};

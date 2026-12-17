@@ -7,7 +7,7 @@
 #include "view.h"
 
 DATA_SECTION Matrix4 modelProjection[2] = {};
-DATA_SECTION Matrix4 boundsTransform = {};
+ApiMatrix boundsTransform;
 DATA_SECTION unsigned boundsColors[8][2] = {
     {0x20101010, 0xff101010}, {0x20000080, 0xff0000ff},
     {0x20008000, 0xff00ff00}, {0x20008080, 0xff00ffff},

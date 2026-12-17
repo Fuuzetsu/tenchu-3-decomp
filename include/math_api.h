@@ -21,14 +21,23 @@ struct ApiVector3 {
 };
 
 struct ApiVector4 : Vec4 {
+#ifdef __GNUC__
+    ApiVector4() = default;
+#else
     ApiVector4();
+#endif
     operator float *();
     ApiVector4(float x, float y, float z, float w);
     ApiVector4 &operator/=(float divisor);
 };
 
 struct __declspec(align(16)) ApiMatrix : Matrix4 {
+#ifdef __GNUC__
+    ApiMatrix() = default;
+    using Matrix4::operator=;
+#else
     ApiMatrix();
+#endif
     ApiMatrix(float m11, float m12, float m13, float m14,
               float m21, float m22, float m23, float m24,
               float m31, float m32, float m33, float m34,

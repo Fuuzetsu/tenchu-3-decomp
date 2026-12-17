@@ -51,7 +51,7 @@ static void checkLifeEffects()
     stageSignals = 0;
     missionFlags = 1;
     stageWind = nullptr;
-    firstViewMatrix = firstProjection = {};
+    firstViewMatrix = firstProjection = ApiMatrix{};
     firstViewMatrix.rows[3].w = firstProjection.rows[3].w = 1;
     firstViewMatrix.rows[0].x = firstViewMatrix.rows[1].y = firstViewMatrix.rows[2].z = 1;
     firstProjection.rows[0].x = firstProjection.rows[1].y = firstProjection.rows[2].z = 0.001f;

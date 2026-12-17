@@ -9,8 +9,8 @@
 #include "stage_resources.h"
 
 DATA_SECTION int skyTextures[3] = {};
-DATA_SECTION Matrix4 skyProjection[3] = {};
-DATA_SECTION Matrix4 skyWorld[3] = {};
+DATA_SECTION ApiMatrix skyProjection[3];
+DATA_SECTION ApiMatrix skyWorld[3];
 DATA_SECTION Camera *skyCamera = 0;
 
 #define BEGIN_SKY_MESH() \

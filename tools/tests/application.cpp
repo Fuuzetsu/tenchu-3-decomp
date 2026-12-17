@@ -109,7 +109,7 @@ void initResourceReads(int, int, int) { ++requests; }
 
 ControllerPort controllerPorts[4];
 int onlineEnabled, sessionConnected, sessionHost;
-Matrix4 firstViewMatrix, secondViewMatrix, firstProjection, secondProjection, firstOrtho, secondOrtho;
+ApiMatrix firstViewMatrix, secondViewMatrix, firstProjection, secondProjection, firstOrtho, secondOrtho;
 ProjectionSettings viewports[3];
 static Camera first, second;
 Camera *primaryCamera = &first, *secondaryCamera = &second;

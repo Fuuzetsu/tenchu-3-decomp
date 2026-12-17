@@ -44,10 +44,8 @@ static int itemCount, equipmentCount, textures;
 static const char *motionPath[32];
 static unsigned char motion[32];
 
-ApiMatrix::ApiMatrix() {}
 ApiQuaternion::ApiQuaternion() {}
 ApiVector3::ApiVector3() {}
-ApiVector4::ApiVector4() {}
 Model::Model() {}
 Model::~Model() {}
 LegacyModel::LegacyModel() {}

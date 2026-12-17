@@ -1,8 +1,8 @@
 #include "enemy.h"
 #include "fade.h"
-#include "linkage.h"
+#include "math_api.h"
 
-DATA_SECTION Vec4 sightOrigin = {};
+ApiVector4 sightOrigin;
 
 // These traces temporarily use the collision body's position as
 // the observer's eye. The saved point is shared across all actors.

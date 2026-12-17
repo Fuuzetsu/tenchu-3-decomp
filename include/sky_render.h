@@ -6,7 +6,7 @@
 extern int skyTextures[3];
 extern Vec4 skyStars[32];
 extern int effectViewIndex;
-extern Matrix4 skyProjection[3], skyWorld[3];
+extern ApiMatrix skyProjection[3], skyWorld[3];
 extern Camera *skyCamera;
 void drawSkyGrid(int viewport, float offset);
 void drawSkyRings(int viewport, float offset);

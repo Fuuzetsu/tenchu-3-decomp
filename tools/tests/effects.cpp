@@ -16,7 +16,6 @@ static const void *expectedVertices;
 static int projectionChanges;
 static bool checkHistory, checkCylinder;
 
-ApiMatrix::ApiMatrix() {}
 ApiMatrix::ApiMatrix(float a, float b, float c, float d, float e, float f, float g, float h,
                      float i, float j, float k, float l, float m, float n, float o, float p)
 {
@@ -24,7 +23,6 @@ ApiMatrix::ApiMatrix(float a, float b, float c, float d, float e, float f, float
     for (int index = 0; index < 16; ++index)
         elements[index / 4][index % 4] = values[index];
 }
-ApiVector4::ApiVector4() {}
 ApiMatrix *apiIdentity(ApiMatrix *out)
 {
     *static_cast<Matrix4 *>(out) = {};

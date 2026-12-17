@@ -24,7 +24,7 @@ DATA_SECTION unsigned movieResult = 0;
 DATA_SECTION MovieRead movieRead = {};
 DATA_SECTION MovieInfo movieInfo = {};
 DATA_SECTION int overlayActive = 0;
-DATA_SECTION MovieRect movieRect = {};
+MovieRect movieRect;
 DATA_SECTION signed char movieStopRequested = 0;
 
 enum { ReadIncomplete = 996 };

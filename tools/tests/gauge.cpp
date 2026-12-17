@@ -88,7 +88,6 @@ void updatePlayerCamera(int index, Vec4 *subject, float, int)
 void prepareSprite(SpritePacket *, int corners) { assert(corners == 4); }
 
 // Exercise command generation with the stand-in centered in an unclipped view.
-ApiMatrix::ApiMatrix() {}
 ApiVector3::ApiVector3() {}
 ApiVector3 *apiNormalize3(ApiVector3 *out, const ApiVector3 *in)
 {

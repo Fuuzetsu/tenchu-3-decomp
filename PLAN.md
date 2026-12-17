@@ -3126,3 +3126,10 @@ Matched four functions, 217 instruction bytes, four generated
 routines and two initializer slots. The survey counts 5,866
 reviewed game functions, 83 generated matches, 26 pending
 startup entries and 77 unclassified entries.
+
+## Lobby and graphics initialization
+
+Matched 18 generated functions, 396 instruction bytes, 72
+initializer table bytes and 144 BSS bytes. This leaves 101
+generated matches and eight pending startup entries. Game
+function counts are unchanged.

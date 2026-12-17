@@ -17,7 +17,6 @@ static_assert(sizeof(MeshVertex) == 32 && sizeof(SkinVertex) == 20 && sizeof(Mes
 static_assert(sizeof(ModelMaterial) == 76 && sizeof(AttachmentVertex) == 64);
 
 ApiVector3::ApiVector3() {}
-ApiMatrix::ApiMatrix() {}
 ApiQuaternion::ApiQuaternion() {}
 
 struct Buffer : GraphicsBuffer {
