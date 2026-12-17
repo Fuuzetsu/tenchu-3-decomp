@@ -47,6 +47,7 @@ UNIT_FLAGS = {
     "stage/guard_cancel.cpp": ["/GS"],
     "stage/item_light.cpp": ["/GS"],
     "stage/blow_effect.cpp": ["/GS"],
+    "stage/charge.cpp": ["/GS"],
     "stage/hadou.cpp": ["/GS"],
     "stage/hit_spark.cpp": ["/GS"],
     "stage/hook_draw.cpp": ["/GS"],

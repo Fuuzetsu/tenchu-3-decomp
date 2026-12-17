@@ -3,6 +3,7 @@
 #include "gun_effect.h"
 #include "attachment.h"
 #include "guard_cancel.h"
+#include "charge.h"
 #include "blow_effect.h"
 #include "item_light.h"
 #include "block_pool.h"
@@ -172,6 +173,78 @@ static void checkGuardCancel()
     guard = static_cast<GuardCancel *>(createGuardCancel(nullptr, &actor.lighting, 5, 0));
     assert(guard->center.x == 10 && guard->center.y == 20 && guard->center.z == 200);
     finish();
+}
+
+template <> void drawCaptureMesh<TriangleFan, BlendOne>(int, unsigned) { assert(false); }
+
+static void checkCharge()
+{
+    Actor second = {};
+    Actor *saved = playerActors[1];
+    playerActors[1] = &second;
+    second.lighting.joints = joints;
+    joints[4].world = identity;
+    joints[4].world.rows[3] = {10, -20, 200, 1};
+    actor.action = second.action = 57;
+    gameFlags = SplitScreen;
+    clearDynamicLights();
+    auto *charge = static_cast<Charge *>(createCharge(0));
+    assert(shortEffectCount == 1 && shortEffects[0].type == 8 && !shortEffects[0].option);
+    assert(dynamicLightCount == 1 && lights[FirstDynamicLight].position.z == 0);
+    assert(!charge->age && charge->remaining == 20 && !chargeReleased[0]);
+    tick();
+    assert(charge->center.z == 200 && charge->motes.distance[19] == 45);
+    assert(charge->rings.radius == -3.2f && charge->rings.spin[0] == -1 && charge->rings.spin[7] == 1);
+    assert(dynamicLightCount == 2 && lights[FirstDynamicLight + 1].position.z == 200);
+    for (int view = 0; view < 2; ++view) {
+        assert(effectCount[view] == 28);
+        assert(packet(view, 0)[25].bits == 0x404080);
+        auto *fan = packet(view, 20);
+        assert(fan[1].bits == EFFECT_ADDRESS((drawCaptureMesh<TriangleFan, BlendOne>)));
+        assert(fan[2].scalar == 15200 && fan[24].bits == 0xffc0c0c0 && fan[129].bits == 18);
+        auto *next = packet(view, 21);
+        assert(next[24].bits == 0xc0c0c0 && next[21].scalar != 0);
+        for (int i = 0; i < 6; ++i)
+            assert(next[21 + i].bits == fan[123 + i].bits);
+    }
+    assert(packet(0, 20)[25].scalar == packet(1, 20)[25].scalar);
+    online = 0;
+    tick(1);
+    assert(charge->age == 1 && charge->motes.distance[0] == 45);
+    assert(std::fabs(packet(1, 20)[25].scalar - packet(0, 20)[25].scalar - 320) < 0.001f);
+    gameFlags = 0;
+    online = 1;
+    auto *other = static_cast<Charge *>(createCharge(1));
+    assert(shortEffects[1].type == 8 && shortEffects[1].option == 1);
+    releaseCharge(1);
+    tick();
+    assert(other->remaining == 19 && charge->remaining == 20 && charge->motes.distance[0] == 43);
+    actor.action = 3;
+    tick();
+    assert(other->motes.distance[19] == 3 && !leftChargeAction(nullptr));
+    assert(chargeReleased[0] && charge->remaining == 20 && charge->motes.distance[0] == 41);
+    for (int i = 1; i <= 20; ++i) {
+        clearDynamicLights();
+        tick();
+        assert(charge->remaining == 20 - i && charge->motes.distance[0] == 3);
+        assert(dynamicLightCount == (i < 10) + (i < 8));
+    }
+    tick();
+    tick();
+    assert(taskCount == 2);
+    actor.action = 57;
+    charge = static_cast<Charge *>(createCharge(0));
+    assert(!chargeReleased[0]);
+    charge->age = 299;
+    tick();
+    assert(charge->age == 300 && charge->remaining == 20);
+    tick();
+    tick();
+    assert(taskCount == 2 && !effectCount[0]);
+    clearDynamicLights();
+    clearRecordedEffects();
+    actor.action = 0;
+    playerActors[1] = saved;
 }
 
 static void checkBlow()
@@ -454,6 +527,7 @@ void checkGunEffect()
     checkItemImpact();
     checkBlow();
     checkGuardCancel();
+    checkCharge();
     checkLayers();
     checkTiming(Timing50Hz, {62, 73, 84, 95, 114}, 115);
     checkTiming(0, {75, 88, 101, 114, 137}, 137);

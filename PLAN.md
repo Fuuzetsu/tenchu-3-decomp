@@ -2292,3 +2292,10 @@ unclassified entries.
 Twelve functions match across 6,147 instruction bytes. The survey
 has 4,364 reviewed functions, 57 generated matches and 1,595
 unclassified entries.
+
+## Player charge motes and capture fans
+
+Eleven functions match across 5,297 instruction bytes. The survey
+has 4,375 reviewed functions, 57 generated matches and 1,584
+unclassified entries. From 0xd2840 up to 0x1ad320 there are 1,422
+reviewed game functions and two excluded D3DX helpers.

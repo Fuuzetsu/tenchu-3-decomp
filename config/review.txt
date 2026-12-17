@@ -334,6 +334,7 @@
 000e3740 000e3740 library D3DX four-vector scalar division inline
 000e37c0 000e3b20 reviewed Muramasa blade flames and heat haze
 000e42a0 000e5660 reviewed Guard cancel flash, sparks and expanding waves
+000e5af0 000e6950 reviewed Player charge motes and capture fans
 000e6fd0 000e7560 reviewed Death aura, vanish and spout particles
 000e7ca0 000e81d0 reviewed Multiplayer menu smoke
 000e8460 000ea5c0 reviewed McGun replay layers
@@ -970,6 +971,7 @@
 0025c110 0025c740 reviewed Character grab actions
 0025e8a0 0025eb90 reviewed Hit reactions and Ukemi
 0025f5e0 0025f940 reviewed Character grab actions
+002612e0 002612e0 reviewed Player charge motes and capture fans
 00262450 00262640 reviewed Character grab actions
 00262980 00262b50 reviewed Kumihimo, actor drops and damage credit
 00263aa0 00263aa0 reviewed Terrain sampling and camera clearance

@@ -7815,3 +7815,20 @@ update and stop drawing once their alpha reaches zero.
 The native fixture checks both origins, recording, vertex
 coordinates, light duration, packet counts through the final
 update, redraw without motion and stage termination.
+
+## Player charge motes and capture fans
+
+Event 8 selects the player. A charge begins with a light at the
+cleared task centre. On the first update it follows joint 4. The
+twenty motes contract, respawning at a random distance until the
+player releases the charge. During release the radius holds at
+three. Leaving action 57 sets the same flag at the end of an
+update, so the 20-tick countdown starts one update later. A hard
+limit at age 300 also retires a held charge.
+
+The eight triangle fans rotate in opposing directions. The centre
+vertex is initialised once. Each subsequent fan reuses the last
+rim vertex of the previous one, including its transparent colour.
+The native fixture checks the shared vertex, negative initial
+radius, online and split capture coordinates, per-player release,
+initial and sustained lighting, the action check and timeout.
