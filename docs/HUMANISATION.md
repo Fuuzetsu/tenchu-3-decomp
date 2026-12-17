@@ -8115,3 +8115,24 @@ strips follow X and two follow Z. The other two tasks use fixed
 positions and area visibility. All four deliver two damage via
 category 13010. The test checks each region, exclusive boundaries,
 clamping, collision flags, visibility and both exit callbacks.
+
+## Gas vent, magma paths and trap cannons
+
+Stage 7 uses separate tasks for the gas vent, a moving magma
+collision body and the cannons. The vent registers on effect bit
+0x4000. It renews its serial when it emits smoke, stays active for
+five seconds, then waits two seconds and an extra tick. The magma
+body advances one diameter at a time and cycles through path pairs
+1, 2, 0. Leaving the box removes the body without resetting the
+phase. On return, a suspended sweep continues without collision
+until the next path begins.
+
+Two cannons use effect bits and a third checks a volume. All
+three launch weapon preset 25 toward a fixed point. The other
+launchers spawn an item by code. Single shots wait for the item
+to be triggered, fallen or retired before destroying their task.
+The assignment of phase 100 on spawn failure is overwritten by
+the next phase assignment. A single shot then expects a valid
+item in phase 99. The native fixture checks activation, the
+position boundary, both gas timings, path order and suspension,
+projectile targets, successful item lifetime and stage exit.

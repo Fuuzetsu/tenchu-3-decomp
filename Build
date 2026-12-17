@@ -151,6 +151,11 @@ case "${1:-}" in
         src/stage/{hot_spring,wall_hazard}.cpp \
         src/collision/{body,body_list}.cpp src/math/copy.cpp -o .build/test-stage_hazards
     .build/test-stage_hazards
+    "${host[@]}" tools/tests/traps.cpp \
+        src/stage/{gas_trap,magma_trap,trap_cannon,actor_status}.cpp \
+        src/system/empty_task.cpp src/collision/{body,body_list}.cpp \
+        src/math/{angles,copy,distance,orientation,products,vector}.cpp -o .build/test-traps
+    .build/test-traps
     "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
         src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \
         src/audio/{music,names,playback,position,sample,spatial,stream,track_cache}.cpp -o .build/test-audio

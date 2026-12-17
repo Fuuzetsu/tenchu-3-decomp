@@ -2395,3 +2395,10 @@ Eight functions match across 1,984 instruction bytes with 272
 bytes of strip and fixed positions plus two task names. The
 survey has 4,479 reviewed functions, 57 generated matches and
 1,480 unclassified entries.
+
+## Gas vent, magma paths and trap cannons
+
+Seven functions match across 3,343 instruction bytes and 395
+jump table bytes with 320 bytes of positions, paths and bounds
+plus three names. The survey has 4,486 reviewed functions, 57
+generated matches and 1,473 unclassified entries.
