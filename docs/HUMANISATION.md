@@ -7661,3 +7661,18 @@ range for the next segment. Alternate draws also consume random
 values and advance those ranges. The native test follows the whole
 bolt, inspecting the projected endpoints, colours, glow texture,
 alternate draw, four flash packets and expiry.
+
+## Stage 6 campfire
+
+The stage loader creates one CmpFr at (3418, -4893, -1963). Motion
+and drawing require an active area and either eye strictly within
+3,000 units. This check includes the secondary eye even though all
+64 particles are submitted to view zero. Wind affects existing
+particles, which spin, shrink, rise and advance tiles with every
+sixth remaining tick. A slot with zero life stops drawing and returns
+to the initial phase on the next update.
+
+The scenery test counts the task across stage layouts. The effect
+test checks inactive areas, both eyes on the boundary, each eye
+alone in range, wind, alternate drawing, recycling and the texture
+coordinates of the first and last particles.

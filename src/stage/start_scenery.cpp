@@ -1,6 +1,7 @@
 #include "camera_data.h"
 #include "cut_effects.h"
 #include "fixed_flames.h"
+#include "flame_effects.h"
 #include "flying_effects.h"
 #include "legacy_files.h"
 #include "linkage.h"
@@ -36,7 +37,6 @@ void createStage3Lamps();
 void createStage3Props();
 void createStage3Npc();
 void createStage6Lamps();
-void createStage6Fire();
 void createStage7Actors();
 void createStage7Traps();
 void createStage7Gears();

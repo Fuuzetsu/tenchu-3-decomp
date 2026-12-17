@@ -1,3 +1,4 @@
+#include "flame_effects.h"
 // Use the real stage dispatcher, scheduler and effect lists. Capture
 // model loading, light assignments, frame submissions and background hooks.
 #include "area_lights.h"
@@ -46,7 +47,6 @@ void createStage4Locks() {}
 void createStage4Bodies() {}
 void createStage5Npc() {}
 void createStage6Lamps() {}
-void createStage6Fire() {}
 void createStage7Actors() {}
 void createStage7Traps() {}
 void createStage7Gears() {}
@@ -261,11 +261,14 @@ void checkScenery()
             }
             assert(events == 1 && stageBlockCount == (unsigned)background);
             stageActive = 1;
-            int splash = 0;
+            int splash = 0, campfires = 0;
             for (auto *job = taskHead; job; job = job->next)
                 if (job->update == updateStage0Splash || job->update == updateStage1Splash ||
                     job->update == updateStage3Splash || job->update == updateStage4Splash)
                     ++splash;
+                else if (job->update == updateCampfire)
+                    ++campfires;
+            assert(campfires == (slot == 6));
             switch (slot) {
             case 0: case 16: case 28:
                 assert(ambience == (slot != 0 || stageLayout != 0));

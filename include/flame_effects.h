@@ -110,3 +110,18 @@ void renderTorchGlow(TorchTask *task, FlameGlow *effect, int index, int view);
 void renderTorchSmoke(TorchTask *task, SmokeParticles *effect, int view);
 void renderLanternGlow(LanternTask *task, FlameGlow *effect, int index, int view);
 void renderLanternParticles(LanternTask *task, LanternParticles *effect, int view);
+
+struct Campfire : Task {
+    Vec4 center, position[64], velocity[64];
+    float angle[64], spin[64];
+    short tile[64];
+    float size[64];
+    unsigned char alpha[64];
+    short life[64], phase[64];
+};
+
+void createStage6Fire();
+Campfire *createCampfire(const Vec4 *position);
+void updateCampfire(void *data);
+void drawCampfire(void *data);
+void renderCampfire(Campfire *fire);

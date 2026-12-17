@@ -367,6 +367,7 @@
 001138a0 00113ee0 reviewed Camera-relative ground mist
 00114480 00115450 reviewed Seal sites, smoke and orbiting lights
 00115940 00116140 reviewed Izu cutscene lightning
+00116560 00116b50 reviewed Stage 6 campfire
 00117090 00118020 reviewed Wind presets, cherry petals and maple leaves
 001185b0 00118a70 reviewed Ground dust, sparks and recorded effects
 00119050 0011b860 reviewed Steam vents, lava spray, smoke and doors

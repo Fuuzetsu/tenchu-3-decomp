@@ -1,3 +1,4 @@
+#include "flame_effects.h"
 #include "effect_render.h"
 #include "cut_actions.h"
 #include "foliage.h"
@@ -130,6 +131,53 @@ static void checkWindSites()
     stop();
 }
 
+static void checkCampfire()
+{
+    auto *savedOther = secondaryCamera;
+    auto flags = gameFlags;
+    gameFlags = SplitScreen;
+    Camera other = {};
+    secondaryCamera = &other;
+    currentStage = 6;
+    setTestPositionActive(false);
+    createStage6Fire();
+    auto *fire = static_cast<Campfire *>(taskHead->next);
+    assert(fire->center.x == 3418 && fire->center.y == -4893 && fire->center.z == -1963);
+    primaryCamera->eye = other.eye = fire->center;
+    tick();
+    assert(!fire->phase[0] && !effectCount[0]);
+    setTestPositionActive(true);
+    primaryCamera->eye.x += 3000;
+    other.eye.x -= 3000;
+    tick();
+    assert(!fire->phase[0] && !effectCount[0]);
+    other.eye.x += 1;
+    tick();
+    assert(effectCount[0] == 64 && !effectCount[1] && fire->life[63] == 15);
+    assert(packet(0)[25].bits == 0x78803010 && packet(63)[22].scalar == -30);
+    assert(packet(0)[26].scalar == 64.5f / 256 && packet(0)[27].scalar == 160.5f / 256);
+    other.eye.x -= 1;
+    tick();
+    assert(!effectCount[0] && fire->life[0] == 15);
+    primaryCamera->eye.x -= 1;
+    Wind wind = {};
+    wind.velocity = {1, 0, 0, 0};
+    stageWind = &wind;
+    fire->life[1] = 0;
+    tick();
+    assert(fire->position[0].x == 3419 && fire->life[0] == 14 && fire->alpha[0] == 112);
+    assert(!fire->phase[1] && effectCount[0] == 63);
+    tick(1);
+    assert(fire->position[0].x == 3419 && effectCount[0] == 63);
+    tick();
+    tick();
+    assert(fire->phase[1] && fire->tile[0] == 3 && fire->life[0] == 12);
+    stop();
+    stageWind = nullptr;
+    secondaryCamera = savedOther;
+    gameFlags = flags;
+}
+
 static void checkStageMist()
 {
     currentStage = 5;
@@ -204,6 +252,7 @@ void checkFoliage()
     checkCherry();
     checkMaple();
     checkWindSites();
+    checkCampfire();
     checkStageMist();
     setTestPositionActive(active);
     currentStage = stage;
