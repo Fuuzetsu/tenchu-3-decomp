@@ -20,6 +20,13 @@ struct AreaGeometry {
     int slot, offset, bytes, mesh;
 };
 
+struct BindingShift {
+    int count;
+    int bytes[8];
+};
+
+extern BindingShift stage3BindingShifts[];
+
 struct AreaBinding {
     int value;
     unsigned char slot, mesh;

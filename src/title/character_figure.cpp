@@ -5,20 +5,20 @@
 
 DATA_SECTION short selectionModels[3] = {2, 6, 9};
 
-DATA_SECTION SelectionMotion rikimaruPoses[5] = {
+DATA_SECTION SelectionMotion rikimaruSelectionPoses[5] = {
     {3, 1, -1, 1}, {4, 1, -1, 1}, {5, 0, FocusPose, 8}, {6, 0, RestPose, 20}, {2, 0, -1, 1}
 };
-DATA_SECTION SelectionMotion ayamePoses[5] = {
+DATA_SECTION SelectionMotion ayameSelectionPoses[5] = {
     {8, 1, -1, 1}, {9, 1, -1, 1}, {10, 0, FocusPose, 5}, {11, 0, RestPose, 1}, {7, 0, -1, 1}
 };
-DATA_SECTION SelectionMotion tesshuPoses[5] = {
+DATA_SECTION SelectionMotion tesshuSelectionPoses[5] = {
     {13, 1, -1, 1}, {14, 1, -1, 1}, {15, 0, FocusPose, 1}, {16, 0, RestPose, 1}, {12, 0, -1, 1}
 };
 DATA_SECTION SelectionMotion japaneseTesshuPoses[5] = {
     {13, 1, -1, 1}, {14, 1, -1, 1}, {15, 0, FocusPose, 1}, {16, 0, RestPose, 1}, {17, 0, -1, 1}
 };
 DATA_SECTION SelectionMotion *selectionMotions[4] = {
-    rikimaruPoses, ayamePoses, tesshuPoses, japaneseTesshuPoses
+    rikimaruSelectionPoses, ayameSelectionPoses, tesshuSelectionPoses, japaneseTesshuPoses
 };
 
 CharacterFigure *startCharacterFigure(CharacterMenu *menu, int index)

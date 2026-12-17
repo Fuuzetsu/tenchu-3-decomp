@@ -10874,3 +10874,18 @@ warning texture from dimensions, format and block geometry. Its
 131,072 compressed image bytes come from the original executable.
 The linker checks their hash and compares the whole texture.
 These bytes are reported separately from source data.
+
+## Scene geometry and shared names
+
+Three directories after the event tables contain six scene pointers
+and a stage geometry pointer per slot. Their order is inferred from
+stage and scene counts. The structures that follow refer to the
+stage 3 binding shifts. Two zero-count groups are in BSS. Two more
+groups contain area 12 and have no directory reference. Ayame's
+stage 7 group and Tesshu's stage 4 group retain nonzero entries past
+the count. No live consumer of the directories has been identified.
+
+The camera and selection poses, frame and scene lists, pause input
+and artwork, and mission unlock table and code now have distinct
+global names. The compiler embeds types in the original symbol format,
+so a separate test checks the source identifiers.

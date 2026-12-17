@@ -2023,7 +2023,7 @@ DATA_SECTION ActorFrameEvent *npc06Type9Events[] = {
 };
 
 // Actor types 0, 97, 103
-DATA_SECTION ActorFrameEvent *rikimaruEvents[] = {
+DATA_SECTION ActorFrameEvent *rikimaruFrameEvents[] = {
     rikimaruWalk, rikimaruRunCues, rikimaruWalk, rikimaruBack, rikimaruStrafePositive,
     rikimaruStrafeNegative, rikimaruRunCues, bs10SlideEvents, rikimaruFirst, rikimaruSecond,
     rikimaruThird, rikimaruAltFinish, rikimaruAltLunge, rikimaruStrike13, rikimaruStrike14,
@@ -2031,14 +2031,14 @@ DATA_SECTION ActorFrameEvent *rikimaruEvents[] = {
 };
 
 // Actor types 1, 95
-DATA_SECTION ActorFrameEvent *ayameEvents[] = {
+DATA_SECTION ActorFrameEvent *ayameFrameEvents[] = {
     ayameWalk, ayameRun, ayameWalk, ayameBack, ayameStrafePositive, ayameStrafeNegative,
     ayameRun, ayameStrike7, ayameFirst, ayameSecond, ayameThird, ayameFirst, ayameFirst,
     ayameFirst, ayameFirst, ayameFirst, ayameFirst, 0
 };
 
 // Actor type 2
-DATA_SECTION ActorFrameEvent *tesshuEvents[] = {
+DATA_SECTION ActorFrameEvent *tesshuFrameEvents[] = {
     rikimaruWalk, tesshuRun, rikimaruWalk, rikimaruBack, rikimaruWalk, rikimaruWalk,
     rikimaruRunCues, tesshuStrike7, rikimaruRunCues, rikimaruRunCues, rikimaruRunCues, rikimaruRunCues,
     rikimaruRunCues, rikimaruRunCues, rikimaruRunCues, rikimaruRunCues, rikimaruRunCues, 0

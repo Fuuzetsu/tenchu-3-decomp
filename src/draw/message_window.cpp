@@ -11,7 +11,7 @@ DATA_SECTION SpriteLayout pauseQuestions[2] = {
     {64, 350, 0x04ffffff, 0, 192, 512, 32, 14, 0x80808080, EnableBlend},
     {64, 350, 0x04ffffff, 0, 224, 512, 32, 14, 0x80808080, EnableBlend}
 };
-DATA_SECTION SpriteLayout pauseButtons =
+DATA_SECTION SpriteLayout pauseButtonArt =
     {192, 382, 0x04ffffff, 256, 64, 256, 32, 14, 0x80808080, EnableBlend};
 DATA_SECTION SpriteLayout stage28Question =
     {64, 350, 0x04ffffff, 0, 32, 512, 32, 49, 0x80808080, EnableBlend};
@@ -235,7 +235,7 @@ void drawMessageWindow<PausePrompt>(void *task)
         else
             buildSprite(&second, &pauseQuestions[pauseSelection]);
         SUBMIT_CAPTION();
-        buildSprite(&second, &pauseButtons);
+        buildSprite(&second, &pauseButtonArt);
         SUBMIT_CAPTION();
     }
     packetCursor = packetState(packetCursor, 0);

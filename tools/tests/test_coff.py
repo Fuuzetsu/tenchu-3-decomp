@@ -1,5 +1,6 @@
 from contextlib import redirect_stdout
 from io import StringIO
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -11,6 +12,16 @@ from coff import Contribution, Symbol
 
 
 class LinkTest(unittest.TestCase):
+    def test_unique_global_names(self):
+        # MSVC encodes the type in the COFF symbol. Two different globals
+        # can therefore pass the linker while sharing a C++ identifier.
+        names = {}
+        for symbol in read_map(Path("config/symbols.txt")):
+            match = re.match(r"^\?(\w+)@@3", symbol)
+            if match:
+                self.assertNotIn(match[1], names, symbol)
+                names[match[1]] = symbol
+
     def test_relocations(self):
         refs = [
             (0, Symbol("call", 0, 0), 0x14),

@@ -106,3 +106,38 @@ class ActorDataTest(unittest.TestCase):
                 ),
             ):
                 self.assertIn(kind, mapped[target].symbol, hex(address))
+
+    def test_scene_areas(self):
+        areas = self.addresses("stage/event_areas.cpp", 20)
+        geometry = self.addresses("stage/event_areas.cpp", 31 * 28)
+        bindings = self.addresses("stage/event_areas.cpp", 31 * 12)
+        self.assertEqual(len(geometry), 3)
+        self.assertEqual(len(bindings), 3)
+        seen = set()
+        meshes = {
+            p.address
+            for p in self.entries.values()
+            if p.unit == "stage/area_tables.cpp" and "PAUAreaGeometry" in p.symbol
+        }
+        for table in geometry:
+            for stage in range(31):
+                *scenes, mesh = self.pointers(table + stage * 28, 7)
+                if any(scenes):
+                    self.assertIn(mesh, meshes)
+                for group in scenes:
+                    if group:
+                        self.assertIn(group, areas)
+                        seen.add(group)
+        self.assertEqual(areas - seen, {0x477588, 0x47759C})
+        trailing = set()
+        for group in areas:
+            if group < 0x500EF8:
+                count, *ids = self.pointers(group, 5)
+                self.assertLessEqual(count, 4)
+                if any(ids[count:]):
+                    trailing.add(group)
+        self.assertEqual(trailing, {0x477020, 0x477574})
+        for table in bindings:
+            shifts = self.pointers(table, 31 * 3)[::3]
+            self.assertEqual([i for i, v in enumerate(shifts) if v], [3])
+            self.assertEqual(shifts[3], 0x4B8548)

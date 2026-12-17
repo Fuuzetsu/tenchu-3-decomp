@@ -22,7 +22,7 @@
 DATA_SECTION ActorType rikimaruProfile = {
     0, 2, 2, 1, 0, 0, 25,
     rikimaruVoices, rikimaruBlends, rikimaruActions,
-    rikimaruBehaviors, rikimaruAnimations, rikimaruEvents,
+    rikimaruBehaviors, rikimaruAnimations, rikimaruFrameEvents,
     50, -170, 25, 30, 100,
     3.5f, 3.5f, 5.5f, 3.5f, RADIANS(30), 3.5f,
     1500, RADIANS(10), RADIANS(60),
@@ -32,7 +32,7 @@ DATA_SECTION ActorType rikimaruProfile = {
 DATA_SECTION ActorType ayameProfile = {
     1, 6, 3, 20, 0, 0, 25,
     rikimaruVoices, ayameBlends, ayameActions,
-    ayameBehaviors, ayameAnimations, ayameEvents,
+    ayameBehaviors, ayameAnimations, ayameFrameEvents,
     50, -165, 25, 30, 100,
     3.5f, 3.5f, 6, 3.5f, RADIANS(20), 3.5f,
     1500, RADIANS(10), RADIANS(60),
@@ -42,7 +42,7 @@ DATA_SECTION ActorType ayameProfile = {
 DATA_SECTION ActorType tesshuProfile = {
     2, 9, 4, 3, 0, 0, 25,
     rikimaruVoices, tesshuBlends, tesshuActions,
-    tesshuBehaviors, tesshuAnimations, tesshuEvents,
+    tesshuBehaviors, tesshuAnimations, tesshuFrameEvents,
     50, -170, 25, 30, 100,
     3.5f, 3.5f, 5.5f, 3.5f, RADIANS(20), 3.5f,
     1500, RADIANS(10), RADIANS(60),
@@ -911,7 +911,7 @@ DATA_SECTION ActorType bs10Type94Profile = {
 DATA_SECTION ActorType em14Type95Profile = {
     95, 49, 1, 20, 0, 0, 0,
     rikimaruVoices, ayameBlends, ayameActions,
-    ayameBehaviors, ayameAnimations, ayameEvents,
+    ayameBehaviors, ayameAnimations, ayameFrameEvents,
     45, -120, 25, 30, 100,
     3.5f, 3.5f, 6, 3.5f, RADIANS(20), 3.5f,
     1700, RADIANS(15), RADIANS(65),
@@ -981,7 +981,7 @@ DATA_SECTION ActorType em23Type102Profile = {
 DATA_SECTION ActorType npc07Type103Profile = {
     103, 71, 1, 1, 0, 0, 25,
     rikimaruVoices, rikimaruBlends, rikimaruActions,
-    rikimaruBehaviors, rikimaruAnimations, rikimaruEvents,
+    rikimaruBehaviors, rikimaruAnimations, rikimaruFrameEvents,
     50, -120, 25, 30, 100,
     3.5f, 3.5f, 5.5f, 3.5f, RADIANS(20), 3.5f,
     1500, RADIANS(10), RADIANS(60),

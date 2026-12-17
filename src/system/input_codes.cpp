@@ -149,7 +149,7 @@ DATA_SECTION CodeStep unlockCharacters[] = {
     {Title | EndOfCode, RightTrigger, 0, 0},
 };
 
-DATA_SECTION CodeStep unlockMissions[] = {
+DATA_SECTION CodeStep unlockMissionsCode[] = {
     {MissionSelection, WhiteButton, 0, 0},
     {MissionSelection, WhiteButton, 0, 0},
     {MissionSelection, LeftTrigger, 0, 0},
@@ -298,7 +298,7 @@ DATA_SECTION CodeStep *codeSequences[CodeCount] = {
     healPlayerOne, healPlayerTwo, disabledCode2, disabledCode3,
     addGauge, fillGauge, playerOneMenu, playerTwoMenu,
     showScore, addScoreBonus, enableItems, addItemsAndFunds,
-    itemMenuCode, unlockCharacters, unlockMissions, unlockLayouts,
+    itemMenuCode, unlockCharacters, unlockMissionsCode, unlockLayouts,
     disabledCode16, toggleMode, disabledCode18, disabledCode19,
     playerOneMultiplier, playerTwoMultiplier, disabledCode22, toggleSaveOption,
     unlockEverything, disabledCode25, disabledCode26, disabledCode27,

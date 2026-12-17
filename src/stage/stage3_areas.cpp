@@ -13,11 +13,6 @@
 
 extern "C" void *memcpy(void *dest, const void *source, unsigned size);
 
-struct BindingShift {
-    int count;
-    int bytes[8];
-};
-
 struct RaisedAreas {
     int count;
     RaisedArea *boxes;

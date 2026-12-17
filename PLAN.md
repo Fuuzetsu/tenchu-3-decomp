@@ -3187,3 +3187,9 @@ are interior references to existing contributions.
 Matched 9,528 bytes of directory entries and archive paths. Tests
 check the load, mission, narration and split page ranges. The embedded
 warning DDS now has a separate build rule and asset count.
+
+## Scene geometry and shared names
+
+Matched 4,760 bytes of scene area groups, geometry pointers and
+bindings plus 40 BSS bytes. Tests cover directory membership, shared
+geometry, trailing area IDs, stage 3 shifts and global name uniqueness.
