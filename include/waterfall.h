@@ -76,7 +76,7 @@ struct FallRipples : Task {
     short tile[3];
     unsigned char alpha[3];
     short phase[3], frame;
-    unsigned unused140;
+    unsigned areaMask;
 };
 
 unsigned stage4EffectMask(const Vec4 *position);
@@ -87,6 +87,10 @@ void drawPoolRings(void *data);
 void updateFallRings(void *data);
 void drawFallRings(void *data);
 void renderFallRings(FallRings *effect);
+FallRipples *createPoolRipples(const Vec4 *center);
+void updatePoolRipples(void *data);
+void drawPoolRipples(void *data);
+void renderPoolRipples(FallRipples *effect);
 void updateFallRipples(void *data);
 void drawFallRipples(void *data);
 void renderFallRipples(FallRipples *effect);
@@ -115,3 +119,25 @@ void renderFallStream(FallStream *fall, int layer);
 void updateStreamSpray(FallStream *fall, StreamSpray *spray);
 void drawStreamSpray(FallStream *fall, StreamSpray *spray);
 void renderStreamSpray(FallStream *fall, StreamSpray *spray, int screen);
+
+template<int Count>
+struct PoolParticles : Task {
+    Vec4 center, position[Count], velocity[Count];
+    float size[Count];
+    short tile[Count];
+    unsigned char alpha[Count];
+    short life[Count], phase[Count];
+    unsigned areaMask;
+};
+
+typedef PoolParticles<15> PoolSpray;
+typedef PoolParticles<10> PoolMist;
+
+PoolSpray *createPoolSpray(const Vec4 *center);
+void updatePoolSpray(void *data);
+void drawPoolSpray(void *data);
+void renderPoolSpray(PoolSpray *effect);
+PoolMist *createPoolMist(const Vec4 *center);
+void updatePoolMist(void *data);
+void drawPoolMist(void *data);
+void renderPoolMist(PoolMist *effect);

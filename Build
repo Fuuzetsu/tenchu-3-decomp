@@ -299,7 +299,7 @@ case "${1:-}" in
         tools/tests/crystal.cpp src/stage/{crystal,crystal_draw,crystal_wind,glisten,stage_drips,water_drops}.cpp \
         tools/tests/foliage.cpp src/stage/{cherry,maple,foliage_draw,stage_wind,stage6_wind}.cpp \
         tools/tests/portal.cpp src/stage/{portal,portal_cues,portal_draw,portal_rings,portal_trails}.cpp \
-        tools/tests/waterfall.cpp src/stage/{effect_mask,fall_rings,fall_ring_draw,fall_stream,fall_stream_draw}.cpp \
+        tools/tests/waterfall.cpp src/stage/{effect_mask,fall_rings,fall_ring_draw,fall_stream,fall_stream_draw,pool_particles,pool_particle_draw}.cpp \
         tools/tests/water_pillar.cpp src/stage/{waterfall_spray,water_pillar,water_pillar_draw,stage26_spray,stage26_foot_splash,river_flash}.cpp \
         tools/tests/stage26_river.cpp src/stage/{stage26_river,river_grid,river_draw,river_particles,river_particle_draw}.cpp \
         tools/tests/smoke.cpp src/stage/{smoke,smoke_draw,smoke_wind,stage0_regions}.cpp \

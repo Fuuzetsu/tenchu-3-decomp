@@ -39,6 +39,53 @@ static int allocations()
     return count;
 }
 
+template <> void drawTextureMesh<TriangleFan, InverseSourceAlpha>(int, unsigned) { assert(false); }
+
+static void checkPoolLayers()
+{
+    Vec4 center = {6000, 0, 500, 1};
+    currentStage = 4;
+    primaryCamera->eye = center;
+    activeAreaMask = 0;
+    auto *ripple = createPoolRipples(&center);
+    auto *mist = createPoolMist(&center);
+    auto *spray = createPoolSpray(&center);
+    assert(ripple->areaMask == 2 && mist->areaMask == 2 && spray->areaMask == 2);
+    tick();
+    assert(!effectCount[0] && !ripple->phase[0] && !mist->phase[0] && !spray->phase[0]);
+    activeAreaMask = 2;
+    tick();
+    assert(ripple->size[2] == 300 && ripple->corners[2][0].x == 5700);
+    assert(mist->size[9] == 250 && mist->life[9] == 300 && mist->alpha[9] == 15);
+    assert(spray->size[14] == 135 && spray->life[14] == 20 && spray->alpha[14] == 40);
+    assert(effectCount[0] == 3 + 5 + 7);
+    tick();
+    assert(ripple->frame == 3 && mist->life[9] == 299 && mist->position[9].y == -1);
+    assert(spray->life[14] == 19 && spray->size[14] == 139 && spray->alpha[14] == 38);
+    assert(effectCount[0] == 3 + 5 + 8);
+    tick(1);
+    assert(mist->life[9] == 299 && effectCount[0] == 16);
+    resetEffectQueue();
+    renderPoolMist(mist);
+    assert(effectCount[0] == 5 && packet(0)[25].bits == 0x03666678);
+    renderPoolSpray(spray);
+    assert(effectCount[0] == 13 && packet(5)[25].bits == 0x09666678);
+    assert(packet(5)[22].scalar == 139 && packet(5)[26].scalar == 64.5f / 256);
+    mist->size[0] = 513;
+    spray->size[1] = 513;
+    tick(1);
+    assert(effectCount[0] == 15);
+    primaryCamera->eye.x += 2500;
+    tick();
+    assert(effectCount[0] == 3 && mist->life[9] == 299 && ripple->frame == 6);
+    primaryCamera->eye = center;
+    mist->life[2] = 21;
+    spray->life[2] = 1;
+    tick();
+    assert(mist->tile[2] == 3 && mist->alpha[2] == 14 && !spray->phase[2]);
+    stop();
+}
+
 static void checkPool()
 {
     currentStage = 4;
@@ -151,6 +198,7 @@ void checkWaterfall()
     effectRoll = -1;
     gameFlags = 0;
     checkPool();
+    checkPoolLayers();
     checkFall();
     assert(allocations() == allocated);
     primaryCamera = savedCamera;

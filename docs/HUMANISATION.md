@@ -7479,3 +7479,25 @@ and fading, while only the first 100 can enter the render queue.
 Native tests cover both joint positions on the terrain fixture,
 stationary marks, both draw passes, all three character scales, the
 steam trigger bounds, random draws, alternate callbacks and teardown.
+
+## Waterfall pool ripples, spray and mist
+
+The fallGr task shares its name and diamond-shaped ripple animation
+with the stage 26 waterfall. The smaller pool version has radius 300,
+checks the active area and draws each active slot without a cutscene
+check. The three slots advance one frame counter between them.
+
+The two particle sources begin at the same impact point. The spray
+uses 15 slots, accelerates downwards and grows by four per update.
+The mist uses 10 slots and rises with constant velocity. On stage 4
+a pool can span multiple areas. A nonzero mask takes priority over
+the ordinary position check. Both particle sources stop at 2,500
+units from the eye. Rings and ripples continue to 3,000 units.
+
+The renderers skip particles whose remaining lifetime has the same
+parity as their slot. The Xbox code keeps an unreachable triangle
+fan path in each renderer. A constant false test reproduces the
+branch, including the different alpha divisors in the unused paths.
+The active path draws a diamond with a quarter of the stored alpha.
+Tests check both parity groups, the mask and distance boundaries,
+frame changes, size culling and the actual colour and UV words.

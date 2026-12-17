@@ -2179,3 +2179,10 @@ Ten functions match across 5,060 bytes. The effects suite passes
 with address and undefined behaviour sanitizers. The survey has
 4,198 reviewed functions, 57 generated matches and 1,761
 unclassified entries.
+
+## Waterfall pool ripples, spray and mist
+
+Twelve functions match across 9,405 instruction bytes, including
+both particle renderers. The shared ripple code also matches the
+existing stage 26 functions. The survey has 4,210 reviewed functions,
+57 generated matches and 1,749 unclassified entries.
