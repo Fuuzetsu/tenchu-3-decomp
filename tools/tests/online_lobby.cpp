@@ -1,3 +1,4 @@
+#include "fixture_voice_service.h"
 #include "fixture_online_tasks.h"
 #include "online_lobby.h"
 #include "audio.h"
@@ -157,16 +158,17 @@ int startVoiceChat() { ++voices; voiceActive = 1; return 1; }
 int voiceState() { return VoiceHasHeadset; }
 void beginVoiceSession() {}
 unsigned presenceFlags() { return onlineEnabled && sessionConnected ? Playing : Online; }
-void VoiceService::registerRemote(SessionUser who) { assert(who.id == peerUser.id); }
-void VoiceService::setPriority(SessionUser who, unsigned port, int priority)
+int VoiceService::registerRemote(SessionUser who) { assert(who.id == peerUser.id); return 0; }
+int VoiceService::setPriority(SessionUser who, unsigned port, int priority)
 {
     assert(who.id == peerUser.id && port == onlinePort && priority >= 0 && priority < 10);
+    return 0;
 }
-void VoiceService::stopRecording() {}
-void VoiceService::stop() {}
-void VoiceService::unregisterLocal(unsigned) {}
-void VoiceService::setMode(unsigned, void *) {}
-void VoiceService::setMuted(SessionUser, unsigned, int) {}
+int VoiceService::unregisterRemotes() { return 0; }
+int VoiceService::stop() { return 0; }
+int VoiceService::unregisterLocal(unsigned) { return 0; }
+int VoiceService::setMode(unsigned, void *) { return 0; }
+int VoiceService::setMuted(SessionUser, unsigned, int) { return 0; }
 int OnlineTasks::start() { return 0; }
 int OnlineTasks::startMuteList(unsigned port) { assert(port == onlinePort); return 0; }
 int OnlineTasks::stopMuteLists() { return 0; }

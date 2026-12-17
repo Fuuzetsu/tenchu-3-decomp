@@ -1,3 +1,4 @@
+#include "fixture_voice_service.h"
 #include "session_transport.h"
 #include "world_packet.h"
 #include <cassert>
@@ -155,11 +156,12 @@ void destroyTask(Task *task)
     --taskCountLocal;
 }
 
-void VoiceService::receive(SessionUser user, unsigned char *data, int size)
+int VoiceService::receive(SessionUser user, unsigned char *data, int size)
 {
     assert(this == &voiceService && size == 10);
     assert(user.low == 90u + voiceCount && data[9] == 120 + voiceCount);
     ++voiceCount;
+    return 0;
 }
 void receivePlayerFrames(WorldUpdate world) { assert(!order && world.sequence == 321); ++order; }
 void receiveEnemyFrames(WorldUpdate world) { assert(order == 1 && world.sequence == 321); ++order; }

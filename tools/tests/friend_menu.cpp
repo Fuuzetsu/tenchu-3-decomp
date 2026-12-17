@@ -1,3 +1,4 @@
+#include "fixture_voice_service.h"
 #include "hosted_match.h"
 #include "friend_menu.h"
 #include "game_state.h"
@@ -277,10 +278,11 @@ extern "C" int XOnlineNotificationSetState(unsigned port, unsigned flags, Networ
     return 0;
 }
 void updateVoiceChat() { ++rerouted; }
-void VoiceService::setMask(unsigned port, VoiceMask *mask)
+int VoiceService::setMask(unsigned port, VoiceMask *mask)
 {
     assert(this == &voiceService && port == 2 && mask == voiceMasks + voiceMaskIndex);
     ++masksSet;
+    return 0;
 }
 
 static void settings()

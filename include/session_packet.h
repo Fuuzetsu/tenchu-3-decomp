@@ -124,24 +124,39 @@ int updateMenuSession();
 struct VoiceConfig;
 struct VoiceMask;
 struct VoiceCallbacks;
+struct RemoteTalker {
+    SessionUser user;
+    unsigned priority[4];
+    int muted[4], blocked[4];
+};
+
 struct VoiceService {
-    void *unknown00, *engine;
-    void pump();
-    int start(void *device, VoiceConfig *config, VoiceCallbacks *callbacks);
-    void enable(int value);
-    void stop();
-    void stopRecording();
-    void registerLocal(unsigned port);
-    void registerRemote(SessionUser user);
-    void setPriority(SessionUser user, unsigned port, int priority);
-    void unregisterLocal(unsigned port);
-    void routeToSpeakers(unsigned port, int enabled);
-    void headsetStatus(unsigned port, unsigned *state);
-    void setMode(unsigned port, void *mode);
-    void setMask(unsigned port, VoiceMask *mask);
+    enum { SpeakerPort = 4, Silent = -1 };
+    void *device, *engine;
+    unsigned capacity, used;
+    RemoteTalker *talkers;
+    int registered[4], speakers[4];
+
+    VoiceService();
+    ~VoiceService();
+    int pump();
+    int start(void *soundDevice, VoiceConfig *config, VoiceCallbacks *callbacks);
+    int enable(int value);
+    int stop();
+    int unregisterRemotes();
+    int registerLocal(unsigned port);
+    int registerRemote(SessionUser user);
+    int findRemote(SessionUser user, unsigned *index);
+    int updateRouting(RemoteTalker *talker);
+    int setPriority(SessionUser user, unsigned port, int priority);
+    int unregisterLocal(unsigned port);
+    int routeToSpeakers(unsigned port, int enabled);
+    int headsetStatus(unsigned port, unsigned *state);
+    int setMode(unsigned port, void *mode);
+    int setMask(unsigned port, VoiceMask *mask);
     int isAudible(SessionUser user, unsigned port);
-    void setMuted(SessionUser user, unsigned port, int muted);
-    void receive(SessionUser user, unsigned char *data, int size);
+    int setMuted(SessionUser user, unsigned port, int muted);
+    int receive(SessionUser user, unsigned char *data, int size);
 };
 
 struct MutedUser {

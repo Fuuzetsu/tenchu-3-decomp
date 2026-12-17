@@ -40,8 +40,8 @@ int startVoiceChat()
 {
     voiceDevice = gameAudio->soundDevice();
     VoiceConfig config = {0};
-    config.remoteTalkers = 1;
     config.localTalkers = 1;
+    config.remoteTalkers = 1;
     config.routes = 4;
     config.flags = 0;
     config.effects = gameAudio->getMixer()->effectImage();

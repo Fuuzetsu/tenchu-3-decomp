@@ -10739,3 +10739,22 @@ completed tasks. It checks duplicate suppression, eviction of 25 entries
 from a full list of 250, overlapping moves, isolation between controllers
 and final shutdown. Normal, AddressSanitizer and UBSan runs pass. The
 external service names describe their inferred roles.
+
+## Voice registration and routing
+
+Registration allocates 60 bytes per remote talker using the first
+configuration count. Both counts are one in the lobby. The fixture
+uses different counts to check the distinction. The call on leaving
+a lobby walks the remote users and unregisters each one, which
+corrects the earlier recording-related name.
+
+A speaker route silences that port's headset and competes for one
+shared output, where a smaller unsigned priority wins. The two
+per-port suppression flags are distinct. Only the first has an
+identified setter. The second is named for its effect on playback.
+The mode pointers, engine calls and SDK forwarding inlines stay
+external. Names for those calls describe their observed use.
+
+Normal, AddressSanitizer and UBSan tests run with a simulated engine.
+They cover creation failure, guest identity, duplicates, registration
+errors, mute and headset changes, speaker priority and teardown.

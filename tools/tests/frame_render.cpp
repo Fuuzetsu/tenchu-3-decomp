@@ -1,3 +1,4 @@
+#include "fixture_voice_service.h"
 #include "fixture_online_tasks.h"
 #include "application.h"
 #include "audio.h"
@@ -59,7 +60,7 @@ void saveModelProjection() {}
 void beginInputFrame() {}
 int updateGameSession() { return ready; }
 int updateMenuSession() { return ready; }
-void VoiceService::pump() { ++service; }
+int VoiceService::pump() { ++service; return 0; }
 int OnlineTasks::pump() { ++service; return 0; }
 int updateInput() { ++polls; return 0; }
 void updateSharedInput() {}

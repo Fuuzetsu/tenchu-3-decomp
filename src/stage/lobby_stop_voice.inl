@@ -1,5 +1,5 @@
 if (voiceActive) {
-    voiceService.stopRecording();
+    voiceService.unregisterRemotes();
     recordTimer.stop();
     speakerOutput = 0;
     if (voiceState() > VoiceRestricted)

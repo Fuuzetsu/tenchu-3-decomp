@@ -22,7 +22,7 @@ struct SessionVoiceCallbacks : VoiceCallbacks {
 };
 
 struct VoiceConfig {
-    unsigned localTalkers, remoteTalkers, routes, flags;
+    unsigned remoteTalkers, localTalkers, routes, flags;
     void *effects;
     unsigned effectIndex, reserved[3];
 };

@@ -79,6 +79,7 @@
 0002a4c0 0002a540 reviewed Listener tracking and sound mixing
 0002a560 0002a590 reviewed Sound bank languages and music cache
 0002a5b0 0002a640 reviewed Settings and game audio
+0002a660 0002ae30 reviewed Voice registration and routing
 0002aed0 0002b040 library XVOICE forwarding inlines
 0002b070 0002b080 reviewed Mission timer and session controls
 0002b090 0002b0a0 reviewed Title and mission selection flow
@@ -120,9 +121,13 @@
 00041670 00041670 reviewed Lobby loading and multiplayer transitions
 000419e0 00041a00 reviewed Voice chat, routing and online presence
 00041a20 00041a20 reviewed PCM sample banks and playback queue
+00041a30 00041a30 reviewed Voice registration and routing
 00041a60 00041a60 library XVOICE mask forwarding inline
+00041a80 00041ab0 reviewed Voice registration and routing
 00041ad0 00041ad0 library XVOICE enable forwarding inline
+00041af0 00041af0 reviewed Voice registration and routing
 00041b30 00041b30 library XVOICE incoming data forwarding inline
+00041b60 00041b60 reviewed Voice registration and routing
 00041b90 00041b90 library XVOICE mode forwarding inline
 00041bb0 00041bf0 reviewed Voice chat, routing and online presence
 00041c00 00041c00 reviewed Stage geometry and batched uploads
@@ -257,6 +262,8 @@
 0005f120 0005f120 reviewed Texture cache
 0005f150 0005f2f0 reviewed Media containers
 0005f320 0005f320 reviewed Model frame and viewport passes
+0005f340 0005f340 reviewed Voice registration and routing
+0005f360 0005f360 library XVOICE processing forwarding inline
 0005f370 0005f370 reviewed Texture cache
 0005f3c0 0005f3c0 reviewed Media containers
 0005f400 0005f400 reviewed Texture cache

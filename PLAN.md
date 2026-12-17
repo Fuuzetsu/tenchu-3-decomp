@@ -3139,3 +3139,11 @@ function counts are unchanged.
 Matched 13 functions, 1,483 instruction bytes, two generated
 routines and their initializer slot. The survey counts 5,879
 reviewed game functions and 64 unclassified candidates.
+
+## Voice registration and routing
+
+Matched 20 game functions, 2,227 instruction bytes, two generated
+routines and one initializer slot. The frame pump's final forwarding
+inline calls XVOICE directly and remains external. The survey counts
+5,899 reviewed game functions, 105 generated matches, 43 unclassified
+candidates and four pending startup entries.

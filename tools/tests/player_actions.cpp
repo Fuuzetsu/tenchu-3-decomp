@@ -1,3 +1,4 @@
+#include "fixture_voice_service.h"
 #include "fixture_online_tasks.h"
 #include "hosted_match.h"
 #include "friend_menu.h"
@@ -37,10 +38,11 @@ int OnlineTasks::unmute(unsigned port, SessionUser user)
     muted = false;
     return 0;
 }
-void VoiceService::setMuted(SessionUser user, unsigned port, int value)
+int VoiceService::setMuted(SessionUser user, unsigned port, int value)
 {
     assert(port == onlinePort && user.id == peerUser.id && value == muted);
     serviceMute = value;
+    return 0;
 }
 static int record(int action, FriendEntry *entry)
 {

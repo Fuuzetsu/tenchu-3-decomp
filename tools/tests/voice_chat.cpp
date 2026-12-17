@@ -1,3 +1,4 @@
+#include "fixture_voice_service.h"
 #include "fixture_online_tasks.h"
 #include "hosted_match.h"
 #include "voice_chat.h"
@@ -38,28 +39,32 @@ int VoiceService::start(void *device, VoiceConfig *config, VoiceCallbacks *callb
     assert(!config->flags && config->effects == gameAudio && config->effectIndex == 8);
     return status;
 }
-void VoiceService::enable(int value) { assert(value == 1); }
-void VoiceService::registerLocal(unsigned port) { assert(port == 2 && !registrations++); }
-void VoiceService::unregisterLocal(unsigned port) { assert(port == 2 && registrations-- == 1); }
-void VoiceService::routeToSpeakers(unsigned port, int enabled)
+int VoiceService::enable(int value) { assert(value == 1); return 0; }
+int VoiceService::registerLocal(unsigned port) { assert(port == 2 && !registrations++); return 0; }
+int VoiceService::unregisterLocal(unsigned port) { assert(port == 2 && registrations-- == 1); return 0; }
+int VoiceService::routeToSpeakers(unsigned port, int enabled)
 {
     assert(port == 2);
     speaker = enabled;
+    return 0;
 }
-void VoiceService::headsetStatus(unsigned port, unsigned *state)
+int VoiceService::headsetStatus(unsigned port, unsigned *state)
 {
     assert(port == 2);
     state[0] = !connected;
+    return 0;
 }
-void VoiceService::setMode(unsigned port, void *mode)
+int VoiceService::setMode(unsigned port, void *mode)
 {
     assert(port == 2 && mode == defaultVoiceMode);
     ++modes;
+    return 0;
 }
-void VoiceService::setMask(unsigned port, VoiceMask *mask)
+int VoiceService::setMask(unsigned port, VoiceMask *mask)
 {
     assert(port == 2 && mask == voiceMasks && mask->parameters[0] == -1);
     ++masks;
+    return 0;
 }
 int OnlineTasks::isMuted(unsigned port, SessionUser user)
 {
