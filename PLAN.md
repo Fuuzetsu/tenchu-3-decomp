@@ -3163,3 +3163,10 @@ Initialized data, BSS gaps and the final source review remain open.
 Matched 35,280 bytes across 78 action tables and 63 behavior tables,
 including one unreferenced copy. A separate directory walk checks the
 referenced sets, table lengths and all 456 distinct callback targets.
+
+## Actor voice variants and frame cues
+
+Matched 11,144 voice bytes and 27,536 frame-event and pointer bytes.
+The actor directory tests check the voice extents and walk all 49
+event tables to 366 distinct sequence addresses. They verify the
+three interior references and the terminal record of each sequence.

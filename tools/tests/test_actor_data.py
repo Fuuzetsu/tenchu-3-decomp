@@ -52,3 +52,34 @@ class ActorDataTest(unittest.TestCase):
                     self.assertEqual(states.get(target), "reviewed", hex(target))
                     callbacks.add(target)
         self.assertEqual(len(callbacks), 456)
+
+    def test_voice_variants(self):
+        reached = {self.pointers(a + 12, 1)[0] for a in self.actors[:-1]}
+        base = self.addresses("stage/voice_cues.cpp", 21 * 4 * 2)
+        extended = self.addresses("stage/voice_cues.cpp", 28 * 4 * 2)
+        self.assertEqual((len(base), len(extended)), (37, 22))
+        self.assertEqual(reached, base | extended)
+
+    def test_event_lists(self):
+        directories = {self.pointers(a + 32, 1)[0] for a in self.actors[:-1]}
+        mapped = {
+            p.address: p for p in self.entries.values() if p.size and not p.folded
+        }
+        self.assertEqual(len(directories), 49)
+        starts = set()
+        for address in directories:
+            entry = mapped[address]
+            self.assertIn("PAPAUActorFrameEvent", entry.symbol)
+            self.assertIn(entry.size, (8 * 4, 18 * 4, 19 * 4))
+            starts.update(t for t in self.pointers(address, entry.size // 4) if t)
+        self.assertEqual(len(starts), 366)
+        # Three moves enter partway through another sequence.
+        interior = {0x45D5F0: 3, 0x45F2F0: 16, 0x46AF38: 10}
+        self.assertEqual(starts - mapped.keys(), interior.keys())
+        for address in starts:
+            base = address - 12 * interior.get(address, 0)
+            entry = mapped[base]
+            self.assertIn("PAUActorFrameEvent", entry.symbol)
+            self.assertEqual(entry.size % 12, 0)
+            self.assertLess(address, base + entry.size)
+            self.assertEqual(self.image.read(base + entry.size - 12, 12), b"\xff" * 12)

@@ -10810,3 +10810,20 @@ emptyTask. The three player tables reference the joint-action
 template instantiations directly. A separate ten-slot table follows
 the BS02 actions and repeats the BS20 behavior pointers. Its use is
 unknown and no directory entry selects it.
+
+## Actor voice variants and frame cues
+
+playActorVoice indexes consecutive groups of four sound IDs.
+The 37 short lists have 21 groups and the 22 extended lists have 28.
+The silent value is 0xffff. The directory, including the three leads,
+uses 49 different tables of event pointers. Most have 18 slots. The
+civilian tables have eight usable slots and BS08 reads slot 18 for
+animation 189.
+
+All 366 distinct non-null sequence addresses resolve to named data.
+Three are interior pointers, including BS11 slot 16, which starts ten
+records into slot 14. The frame drops from 157 to 70 there. The order
+is preserved. The directory's Rikimaru run cues are separate from
+the directly selected sequence in player_motion.cpp. The names of
+19 additional complete sequences outside the directory describe their
+contents or placement. Their intended use is unknown.
