@@ -282,7 +282,7 @@ case "${1:-}" in
         tools/tests/window_lights.cpp src/draw/window_beams.cpp src/stage/{window_lights,window_tables}.cpp src/title/item_window.cpp \
         tools/tests/scenery_particles.cpp src/stage/{stage3_dust,stage17_effects}.cpp \
         tools/tests/stage9_boss.cpp src/stage/{mayu_spark,mayu_draw,stage9_boss,stage9_boss_draw,stage9_foot}.cpp \
-        tools/tests/gun_effect.cpp src/math/effect_distance.cpp src/stage/{gun_effect,gun_effect_draw,gun_particles,gun_hit,gun_hit_draw,item_light,item_light_draw}.cpp \
+        tools/tests/gun_effect.cpp src/math/effect_distance.cpp src/stage/{gun_effect,gun_effect_draw,gun_particles,gun_hit,gun_hit_draw,item_light,item_light_draw,blow_effect,blow_draw}.cpp \
         tools/tests/oni.cpp src/stage/{oni_aura,oni_effect,oni_draw,oni_fire}.cpp \
         tools/tests/kim_to.cpp src/stage/{kim_to,kim_layers,kim_draw,tornado}.cpp \
         tools/tests/bo_blood.cpp src/stage/{bo_blood,bo_draw,bo_ground}.cpp \

@@ -2262,3 +2262,9 @@ entries.
 Thirteen functions match across 8,205 instruction bytes, along
 with four task labels. The survey has 4,322 reviewed functions,
 57 generated matches and 1,637 unclassified entries.
+
+## Heavy hit chips, streaks and sphere
+
+Nine functions match across 5,848 instruction bytes with 176
+bytes of geometry and speed data. The survey has 4,331 reviewed
+functions, 57 generated matches and 1,628 unclassified entries.

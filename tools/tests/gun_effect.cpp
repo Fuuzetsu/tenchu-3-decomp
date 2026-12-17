@@ -1,6 +1,7 @@
 #include "effect_playback.h"
 #include "effect_render.h"
 #include "gun_effect.h"
+#include "blow_effect.h"
 #include "item_light.h"
 #include "block_pool.h"
 #include "lighting.h"
@@ -105,6 +106,60 @@ static void checkItemImpact()
     }
     clearRecordedEffects();
     createItemLight(&hit);
+    finish();
+}
+
+static void checkBlow()
+{
+    extern unsigned unitDraws;
+    Vec4 hit = {10, -20, 200, 1};
+    gameFlags = SplitScreen;
+    auto *blow = static_cast<BlowEffect *>(createBlowEffect(&hit, &actor.lighting));
+    auto *sphere = blow->sphere;
+    assert(taskCount == 4 && shortEffectCount == 1 && shortEffects[0].type == 4);
+    assert(shortEffects[0].option == 0 && shortEffects[0].value[2] == 200);
+    assert(sphere && sphere->radius == 30 && sphere->alpha == 32 && blow->timer == 60);
+    resetEffectQueue();
+    drawBlowEffect(blow);
+    assert(!effectCount[0] && !effectCount[1]);
+    updateBlowEffect(blow);
+    assert(sphere->radius == 50 && sphere->alpha == 10 && blow->timer == 59);
+    assert(blow->chips.life[19] == 45 && blow->chips.velocity[19].z == -15);
+    assert(blow->streaks.phase[9] == 1 && blow->streaks.timer[9] == 5);
+    assert(blow->streaks.points[9][0].x == -6 && blow->streaks.points[9][0].y == 60);
+    for (unsigned view = 0; view < 2; ++view) {
+        assert(effectCount[view] == 21);
+        auto *chip = packet(view, 0);
+        assert(chip[1].bits == EFFECT_ADDRESS((drawSolidFace<TriangleList, BlendOne>)));
+        assert(chip[23].scalar == 201.5f && chip[24].bits == 0xff808080);
+        assert(chip[28].bits == 0xff404040 && packet(view, 20)[22].bits == 0);
+    }
+    blow->chips.rotation[1].y = 1;
+    unsigned before = unitDraws;
+    resetEffectQueue();
+    drawBlowEffect(blow);
+    assert(unitDraws - before == 2 * 20 * 3 * 3 && blow->timer == 59);
+    assert(packet(0, 1)[23].scalar == packet(0, 0)[23].scalar);
+    gameFlags = 0;
+    for (int i = 1; i <= 7; ++i) {
+        resetEffectQueue();
+        updateBlowEffect(blow);
+        if (i == 1) {
+            assert(blow->chips.life[0] == 44 && blow->chips.alpha[0] == 180);
+            assert(blow->chips.position[0].z == 185.45f && blow->chips.position[0].w == 0);
+        }
+        if (i == 5)
+            assert(!blow->sphere && sphere->stop && sphere->radius == 150);
+    }
+    assert(!effectCount[1] && blow->streaks.timer[9] == 4 && blow->streaks.alpha[9] == 50);
+    auto *streaks = packet(0, 20);
+    assert(streaks[262].bits == 10 && streaks[25].bits == 0x32505050);
+    assert(streaks[26].scalar == 48.5f / 256 && streaks[27].scalar == 64.5f / 256);
+    for (int i = 8; i < 62; ++i)
+        tick();
+    assert(taskCount == 2 && !effectCount[0]);
+    clearRecordedEffects();
+    createBlowEffect(&hit, &actor.lighting);
     finish();
 }
 
@@ -332,6 +387,7 @@ void checkGunEffect()
     smokePass = true;
     checkImpact();
     checkItemImpact();
+    checkBlow();
     checkLayers();
     checkTiming(Timing50Hz, {62, 73, 84, 95, 114}, 115);
     checkTiming(0, {75, 88, 101, 114, 137}, 137);

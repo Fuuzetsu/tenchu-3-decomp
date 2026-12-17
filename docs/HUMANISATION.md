@@ -7720,3 +7720,22 @@ skips them before indexing the ten-element arrays.
 The native fixture checks replay packing, both views, depth and
 colour choices, the cleared flags, culling, deceleration, redraw,
 one-shot lighting, staggered expiry and stage shutdown.
+
+## Heavy hit chips, streaks and sphere
+
+Damage flag 0x200000 creates the Blow task at the struck joint.
+The task copies the source model's angles once and records the
+model ID and hit position in event 4. It expands a fixed sphere
+by 20 per tick until the sixth update, when it sets the stop flag.
+
+Each of the twenty chips has its own spin. Drawing uses the rotation of chip
+zero for every chip and jitters all nine triangle coordinates again
+for every view. The colour constants force opaque alpha despite
+the calculated fade. The ten textured streaks translate and then
+transform the same corner, doubling each offset at zero rotation.
+Their individual delays give way to five-tick fade counters. A
+counter reaching zero suppresses drawing on that same update.
+
+The fixture checks the source ID, repeated draws, sample count,
+triangle colours, coordinate doubling, sphere lifetime, streak
+packets and cleanup at both natural expiry and stage shutdown.

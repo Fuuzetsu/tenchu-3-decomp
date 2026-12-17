@@ -321,6 +321,7 @@
 000d7ff0 000d8220 reviewed Disguises, Karyu and camouflage scrolls
 000d82b0 000d8e60 reviewed Burning manager and joint flames
 000d9430 000d9bf0 reviewed Equipment ribbons and droplets
+000d9e60 000dadd0 reviewed Heavy hit chips, streaks and sphere
 000dd590 000dd590 reviewed SINM bursts, power auras and change clouds
 000dd620 000ddf90 reviewed Wire impact clouds
 000de6e0 000deb50 reviewed Ground dust, sparks and recorded effects
