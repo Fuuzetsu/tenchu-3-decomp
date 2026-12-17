@@ -8292,3 +8292,31 @@ mixed events, equal distances, exact fits and the prefix behavior.
 They use the game pool and capture packets locally. The tests pass
 under AddressSanitizer and UBSan. The constructors for messages
 7 and 8 have matching startup code and initializer table entries.
+
+## World packet decoding and missing frames
+
+The three receivers take copies of the same 1,248-byte message.
+Only the player pass resets the record offset. A missing mask bit
+repeats the previous frame, wrapping from zero to 199. Movement
+uses thirds of the difference between the first and last pose,
+truncating the offset before adding it to the start. Item slot zero
+is reconstructed as item 0 with count 1. The last HUD record
+determines the paired scene and overlay state for the batch.
+
+For a gap the client repeats the last group of four frames. It
+suppresses animation changes and one-shot sounds and effects,
+keeps item models and clears health display requests. The camera
+interpolates every absent frame using the gap length plus two as
+divisor. The actor loops use the same divisor but compute the
+destination with the actor index on each iteration. Only the
+last calculated pose survives in that slot. In the enemy pass
+the health clear uses the player cursor and reads use the enemy
+cursor. Sound clearing and playback also have distinct cursors.
+
+A late group saves four write positions and fills the earlier
+slots. The final pass restores those positions and leaves the
+sequence and queue length alone. Tests round-trip a full packet,
+a group with no actor changes, mixed effects and sounds, and a
+gap across frame 199 followed by a late delivery. They check the
+shared record offset against the transmitted length and pass
+under AddressSanitizer and UBSan.

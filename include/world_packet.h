@@ -74,3 +74,12 @@ struct WorldSound {
     unsigned short id;
     short x, y, z;
 };
+
+void receivePlayerFrames(WorldUpdate world);
+void receiveEnemyFrames(WorldUpdate world);
+void receiveWorldEvents(WorldUpdate world);
+
+struct EventCounts {
+    union { int rotated[4], sounds[4]; };
+    int full[4], items[4], brief[4];
+};

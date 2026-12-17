@@ -2436,3 +2436,9 @@ Seven functions match across 13,133 instruction bytes and a
 20-byte jump table. Two startup initializers, two table entries
 and 2,516 BSS bytes also match. The survey has 4,533 reviewed
 functions, 59 generated matches and 1,426 unclassified entries.
+
+## World packet decoding and missing frames
+
+The three receivers match 12,928 instruction bytes. The survey
+has 4,536 reviewed functions, 59 generated matches and 1,423
+unclassified entries.

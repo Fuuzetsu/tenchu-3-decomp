@@ -29,6 +29,11 @@ SessionMarkers sessionMarkers;
 StageActors stageActors;
 Actor *playerActors[2];
 
+int recordingFrame, enemyWriteFrame, effectWriteFrame, eventWriteFrame;
+int playerFramesReady, remotePlayback, playbackPaused;
+unsigned char hideOverlay;
+SavedWriteFrames savedWriteFrames;
+
 static Actor victim, guest, *target, *scenePlayer;
 static WorldUpdate packet;
 static int sent, payload;
@@ -112,6 +117,64 @@ template <class T> static T read(int pos)
     T entry;
     std::memcpy(&entry, packet.records + pos, sizeof(T));
     return entry;
+}
+
+static void receive()
+{
+    worldRecordBytes = -1;
+    playbackPaused = 1;
+    receivePlayerFrames(packet);
+    receiveEnemyFrames(packet);
+    receiveWorldEvents(packet);
+    assert(worldRecordBytes == payload - 216);
+    assert(remotePlayback && !playbackPaused);
+}
+
+static void roundTrip()
+{
+    recordingFrame = enemyWriteFrame = eventWriteFrame = effectWriteFrame = 196;
+    worldSequence = 0;
+    jointLeader = jointPlayback = 0;
+    for (int t = 196; t < 200; ++t) {
+        for (auto &slot : playerFrames)
+            slot[t] = {};
+        for (auto &slot : enemyFrames)
+            slot[t] = {};
+        alertFrames[t] = {};
+        recordedViews[t] = {};
+        loadoutFrames[t] = {};
+        objectiveFrames[t] = {};
+        healthFrames[t] = {};
+    }
+    receive();
+    assert(!recordingFrame && !enemyWriteFrame && !effectWriteFrame && !eventWriteFrame);
+    assert(worldSequence == 4 && playerFramesReady == 4);
+    assert(jointLeader && jointPlayback && hideOverlay);
+    assert(sessionMarkers.count == 6 && sessionMarkers.points[5].x == 250);
+    assert(healthFrames[199].count == 2 && healthFrames[199].actors[1] == 31);
+    for (int i = 0; i < 14; ++i) {
+        for (int f = 0; f < 4; ++f) {
+            ActorFrame &a = i < 2 ? playerFrames[i][196 + f] : enemyFrames[i - 2][196 + f];
+            assert(a.x == -110 * i + f && a.y == 2 * i + f && a.z == -100 * i + f);
+            assert(a.pitch == i - f && a.heading == 1000 * i + f);
+            assert(a.health == 10 * i + f && a.previousHealth == 10 * i + 5);
+            assert(a.attachment == 3000 + 10 * i + f);
+            assert(a.change.source == f && a.change.actorIndex == 64 + i);
+            assert(a.change.alternate == (i < 2) && a.change.blendFrames == -1 - f);
+            assert(a.change.animation == 20 + i && a.change.unknownByte == 201);
+        }
+    }
+    for (int f = 0; f < 4; ++f) {
+        RecordedView &v = recordedViews[196 + f];
+        assert(v.focalLength == 430 + f && v.startTarget[0] == 12 + f && v.endEye[1] == -38 + f);
+        LoadoutFrame &bag = loadoutFrames[196 + f];
+        assert(!bag.items[0] && bag.counts[0] == 1 && bag.extra == -4);
+        assert(bag.items[1] == 2 && bag.counts[6] == 14 && bag.size == 7);
+        assert(bag.previous == (f < 2 ? 5 : -1) && bag.selected == (f % 2 ? -1 : f));
+        assert(alertFrames[196 + f].alert == f && alertFrames[196 + f].distance == (f < 2 ? 1998 + f : 2000));
+        assert(objectiveFrames[196 + f].total == 1 && objectiveFrames[196 + f].value == 0x345678);
+    }
+    sessionMarkers = {};
 }
 
 static void fullPacket()
@@ -207,16 +270,25 @@ static void fullPacket()
            packet.gauges.third == 2 && packet.gauges.fourth == 2);
     assert(read<WorldGauge>(808).actor == 10 && read<WorldGauge>(816).actor == 31);
     assert(read<WorldGauge>(816).flags == 129 && read<WorldGauge>(818).actor == 255);
+    roundTrip();
     jointPlayback = jointLeader = 0;
     viewPlaybackFrame = 4;
     assert(packPlayerFrames() && packEnemyFrames() && !worldRecordBytes);
     send();
     assert(payload == 216 && packet.sequence == 4 && !packet.attachments && !packet.poses);
+    worldSequence = 4;
+    receive();
+    assert(!jointPlayback && !hideOverlay && playerFramesReady == 8);
+    for (int f = 0; f < 4; ++f) {
+        assert(playerFrames[0][f].x == 3 && playerFrames[0][f].change.alternate == 1);
+        assert(enemyFrames[11][f].x == -1427 && enemyFrames[11][f].change.animation == 33);
+    }
 }
 
 static void mixedEvents()
 {
     eventReadFrame = 196;
+    viewPlaybackFrame = 12;
     sessionHost = 0;
     playerActors[1] = &guest;
     guest.stagePosition.x = 100;
@@ -256,6 +328,15 @@ static void mixedEvents()
     assert(read<ShortEffect>(64).type == 19 && read<PackedItem>(72).model == 42);
     assert(read<WorldSound>(80).id == 101 && read<WorldSound>(88).id == 102);
     assert(read<WorldSound>(96).id == 100);
+    worldSequence = packet.sequence;
+    receive();
+    auto &received = effectFrames[4];
+    assert(received.rotatedCount == 2 && received.longStart == 2 && received.itemStart == 6);
+    assert(received.shortStart == 8 && received.shortCount == 1 && received.longCount == 1);
+    assert(received.rotated[0].model == 22 && received.full[2].type == 17);
+    assert(received.items[6].model == 72 && received.brief[8].type == 19);
+    assert(effectFrames[6].items[0].model == 42 && soundFrames[7].count == 3);
+    assert(soundFrames[7].id[0] == 101 && soundFrames[7].x[1] == 110);
     jointPlayback = 1;
     scenePlayer = &guest;
     guest.lighting.position.x = -50;
@@ -308,6 +389,81 @@ static void budget()
     assert(packet.items.first == 8 && packet.items.second == 7 && worldRecordBytes == 120);
 }
 
+static void droppedBatch()
+{
+    stageActors.count = 3;
+    viewPlaybackFrame = 40;
+    eventReadFrame = 40;
+    worldSequence = 24;
+    jointPlayback = 0;
+    for (int f = 0; f < 4; ++f) {
+        for (int a = 0; a < 5; ++a) {
+            ActorFrame *frames = a < 2 ? playerFrames[a] : enemyFrames[a - 2];
+            frames[192 + f] = {};
+            frames[192 + f].x = 97 + f;
+            frames[192 + f].change.animation = 11;
+            frames[40 + f] = {};
+            frames[40 + f].x = 160 + 10 * f;
+            frames[40 + f].pitch = 20 - 7 * f;
+            frames[40 + f].attachment = a + 1;
+            frames[40 + f].health = 88;
+            frames[40 + f].change.animation = 25;
+        }
+        recordedViews[192 + f].focalLength = 30;
+        recordedViews[40 + f].focalLength = 90 - 3 * f;
+        effectFrames[192 + f].itemCount = 1;
+        effectFrames[192 + f].shortCount = 1;
+        effectFrames[192 + f].longCount = 1;
+        loadoutFrames[192 + f].size = f + 1;
+        objectiveFrames[192 + f].value = 44 + f;
+        alertFrames[192 + f].distance = 800 + f;
+        healthFrames[196 + f].count = 2;
+        soundFrames[196 + f].count = 2;
+    }
+    assert(packPlayerFrames() && packEnemyFrames());
+    send();
+    assert(payload == 216 + 5 * 56 && packet.sequence == 24);
+
+    recordingFrame = enemyWriteFrame = eventWriteFrame = effectWriteFrame = 196;
+    worldSequence = 20;
+    playerFramesReady = 0;
+    receive();
+    assert(worldSequence == 28 && playerFramesReady == 8);
+    assert(recordingFrame == 4 && enemyWriteFrame == 4 && eventWriteFrame == 4 && effectWriteFrame == 4);
+    for (int f = 0; f < 4; ++f) {
+        int time = 196 + f;
+        for (int a = 0; a < 5; ++a) {
+            ActorFrame *frames = a < 2 ? playerFrames[a] : enemyFrames[a - 2];
+            // All four interpolated writes target the actor's slot.
+            assert(frames[time].x == (f == (a < 2 ? a : a - 2) ? 140 : 97 + f));
+            assert(frames[time].change.animation == 255 && frames[time].change.source == 4);
+            assert(frames[f].x == 160 + 10 * f && frames[f].pitch == 20 - 7 * f);
+            assert(frames[f].health == 88 && frames[f].change.animation == 25);
+        }
+        assert(recordedViews[time].focalLength == 40 + 10 * f);
+        assert(recordedViews[f].focalLength == 90 - 3 * f);
+        assert(effectFrames[time].itemCount == 1 && !effectFrames[time].shortCount);
+        assert(!effectFrames[time].longCount && !soundFrames[time].count);
+        assert(!healthFrames[time].count && loadoutFrames[time].size == f + 1);
+        assert(alertFrames[time].distance == 800 + f && objectiveFrames[time].value == 44 + f);
+    }
+
+    // The late packet is applied to the hole. The live write cursors
+    // are restored after event playback, even when they were different.
+    enemyWriteFrame = 8;
+    eventWriteFrame = 12;
+    effectWriteFrame = 16;
+    packet.sequence = 20;
+    receive();
+    assert(worldSequence == 28 && playerFramesReady == 8);
+    assert(recordingFrame == 4 && enemyWriteFrame == 8 && eventWriteFrame == 12 && effectWriteFrame == 16);
+    for (int f = 0; f < 4; ++f) {
+        assert(playerFrames[1][196 + f].x == 160 + 10 * f);
+        assert(enemyFrames[2][196 + f].change.animation == 25);
+        assert(recordedViews[196 + f].focalLength == 90 - 3 * f);
+    }
+}
+
 int main()
 {
     assert(resourcePool.init(memory, sizeof(memory), bits, 128, allocations, 4));
@@ -315,4 +471,5 @@ int main()
     fullPacket();
     mixedEvents();
     budget();
+    droppedBatch();
 }

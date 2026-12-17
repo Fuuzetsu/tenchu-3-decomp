@@ -17,9 +17,6 @@ struct EventPosition {
     float x, y, z;
 };
 
-struct EventCounts {
-    int rotated[4], full[4], items[4], brief[4];
-};
 struct EventLimits {
     int rotated, full, items, brief, sounds;
 };
@@ -166,7 +163,7 @@ int sendWorldFrames()
     SET_COUNTS(body->items, items);
     SET_COUNTS(body->brief, brief);
     for (step = 0; step < InputBatchSize; ++step) {
-        counts.rotated[step] = 0;
+        counts.sounds[step] = 0;
         for (j = 0; j < limit; ++j) {
             if (queue[j].type == Sound && queue[j].frame == step) {
                 voice = (WorldSound *)&body->records[worldRecordBytes];
@@ -176,12 +173,12 @@ int sendWorldFrames()
                 voice->y = SOUNDS.y[queue[j].index];
                 voice->z = SOUNDS.z[queue[j].index];
 #undef SOUNDS
-                ++counts.rotated[step];
+                ++counts.sounds[step];
                 worldRecordBytes += sizeof(WorldSound);
             }
         }
     }
-    SET_COUNTS(body->sounds, rotated);
+    SET_COUNTS(body->sounds, sounds);
     resourcePool.release((void **)&queue);
     worldPacket.setPayloadLength(worldRecordBytes + sizeof(*body) - sizeof(body->records));
     if (sessionHost) {

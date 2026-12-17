@@ -29,8 +29,11 @@
 0001ac10 0001ac10 reviewed Ground dust, sparks and recorded effects
 0001ad20 0001ad20 reviewed Recording and replaying item and effect frames
 0001ae60 0001b780 reviewed World packet assembly and event selection
+0001c440 0001c440 reviewed World packet decoding and missing frames
 0001e760 0001e760 reviewed World packet assembly and event selection
+0001eff0 0001eff0 reviewed World packet decoding and missing frames
 0001fb00 0001fb00 reviewed World packet assembly and event selection
+00021020 00021020 reviewed World packet decoding and missing frames
 00021490 00022540 reviewed Stage player and session frames
 00022560 000227e0 reviewed Resource memory
 00022850 00023330 reviewed Controller adapter and warnings
