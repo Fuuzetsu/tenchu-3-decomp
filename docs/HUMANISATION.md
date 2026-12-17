@@ -10794,3 +10794,19 @@ The two vector and matrix helpers calling the shared return-this
 body at 0x301f00 are the only direct references to a game-owned
 function. That body also serves as several empty constructors.
 The 244 compiler library exclusions have separate VC7.1 probes.
+
+## Actor action and behavior tables
+
+The 113 populated directory entries refer to 78 action tables and
+62 behavior tables. Each holds 105 or ten function pointers respectively.
+Repeated spans have slot comments so the numeric indices used by
+setActorAction and setActorBehavior can be looked up directly.
+Names identify the first directory slot using the table and its
+appearance folder where known. Multiple slots can reuse a table.
+
+All 456 distinct callback targets lead to reviewed functions. The
+idle slots use the Actor signature at the same folded address as
+emptyTask. The three player tables reference the joint-action
+template instantiations directly. A separate ten-slot table follows
+the BS02 actions and repeats the BS20 behavior pointers. Its use is
+unknown and no directory entry selects it.

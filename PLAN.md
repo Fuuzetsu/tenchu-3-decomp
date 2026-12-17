@@ -3157,3 +3157,9 @@ two font objects. The direct-call check places 2,718 calls to 320
 targets outside the two survey regions. The framework boundary
 uses call and data evidence, without a matching SDK object set.
 Initialized data, BSS gaps and the final source review remain open.
+
+## Actor action and behavior tables
+
+Matched 35,280 bytes across 78 action tables and 63 behavior tables,
+including one unreferenced copy. A separate directory walk checks the
+referenced sets, table lengths and all 456 distinct callback targets.
