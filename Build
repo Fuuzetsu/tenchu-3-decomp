@@ -189,6 +189,9 @@ case "${1:-}" in
         src/stage/{lobby_display,lobby_notice,disconnect}.cpp \
         src/system/{dashboard,disc_error}.cpp -o .build/test-online_notice
     .build/test-online_notice
+    "${host[@]}" tools/tests/friend_menu.cpp \
+        src/stage/{friend_menu_art,friend_tasks,friend_confirm,feedback_menu,lobby_display}.cpp -o .build/test-friend_menu
+    .build/test-friend_menu
     "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
         src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \
         src/audio/{music,names,playback,position,sample,spatial,stream,track_cache}.cpp -o .build/test-audio

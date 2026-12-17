@@ -1,0 +1,248 @@
+#include "friend_menu.h"
+#include "lobby_results.h"
+#include "input.h"
+#include "debug_text.h"
+#include "packet_api.h"
+#include <cassert>
+#include <cstring>
+
+FriendEntry friends[100];
+RecentPlayer recentPlayers[10];
+unsigned onlinePort = 2, localPressedButtons;
+int friendCount, menuRepeatBlocked;
+PacketCursor *packetCursor;
+
+static LobbyPanelTask panel, confirmation, request;
+static const SpriteLayout *layouts[20];
+static int built, sent, dates, names, layoutIndex[6];
+static int closed, finished, submitting, categorySent, status;
+static int enumerationToken, feedbackToken;
+
+Task *createTask(TaskCallback callback, short priority, unsigned size, const char *name)
+{
+    assert(size == sizeof(panel) && !std::strcmp(name, "LMain"));
+    LobbyPanelTask *task = &panel;
+    if (callback == updateFeedbackConfirmation)
+        task = &confirmation;
+    if (callback == updateFeedbackRequest)
+        task = &request;
+    assert(priority == (task == &panel ? 30005 : 30006));
+    assert(!task->update);
+    *task = {};
+    task->update = callback;
+    return task;
+}
+void destroyTask(Task *task)
+{
+    assert(task->update && task != &request);
+    task->update = nullptr;
+}
+void openDialog(DialogBox *box, const SpriteLayout *layout, unsigned depth, int frames)
+{
+    assert(depth == 0xffffff && frames == 10);
+    layoutIndex[box - lobbyDialogs] = layout - lobbyDialogLayouts;
+}
+int drawDialog(DialogBox *box)
+{
+    assert(box == lobbyDialogs + 4 || box == lobbyDialogs + 5);
+    return 1;
+}
+void buildSprite(SpritePacket *out, const SpriteLayout *layout)
+{
+    assert(built < 20);
+    layouts[built++] = layout;
+    out->width = layout->width * 16;
+    out->height = layout->height * 16;
+    out->rgba = layout->rgba;
+    out->texture = layout->texture;
+}
+PacketCursor *setPacketTexture(PacketCursor *cursor, int slot) { return cursor; }
+PacketCursor *setPacketBlend(PacketCursor *cursor, unsigned alpha)
+{
+    assert(alpha == 68);
+    return cursor;
+}
+PacketCursor *submitSprite(PacketCursor *cursor, const SpritePacket *sprite)
+{
+    ++sent;
+    return cursor;
+}
+extern "C" void GetLocalTime(CalendarTime *time)
+{
+    time->year = 2004;
+    time->month = 3;
+    time->day = 8;
+}
+int drawColoredText(int x, int y, const char *text, int size, unsigned color)
+{
+    assert(size == 7 && color == 0x80326480);
+    if (x == 366) {
+        assert((y == 76 || y == 93) && !std::strcmp(text, "Date: 3/ 8/2004"));
+        ++dates;
+    } else {
+        assert(x == 160 && !std::strcmp(text, y == 80 ? "Friend" : "Peer"));
+        ++names;
+    }
+    return 0;
+}
+extern "C" int XOnlineFriendsEnumerate(unsigned port, void *event, void **handle)
+{
+    assert(port == 2 && !event && handle == &friendEnumeration);
+    *handle = &enumerationToken;
+    return 12;
+}
+extern "C" int XOnlineFriendsEnumerateFinish(void *handle)
+{
+    assert(handle == &enumerationToken && !closed);
+    ++finished;
+    return 0;
+}
+extern "C" int XOnlineTaskClose(void *handle)
+{
+    assert(finished == 1);
+    assert(handle == (closed ? &feedbackToken : &enumerationToken));
+    ++closed;
+    return 0;
+}
+int submitPlayerFeedback(int index, int category, void **handle)
+{
+    assert(index == 4 && handle == &request.handle);
+    *handle = &feedbackToken;
+    categorySent = category;
+    ++submitting;
+    return -1;
+}
+extern "C" int XOnlineTaskContinue(void *handle)
+{
+    assert(handle == &feedbackToken);
+    return status;
+}
+
+static void frame(LobbyPanelTask &task, unsigned move = 0, unsigned press = 0)
+{
+    assert(task.update);
+    built = sent = names = dates = 0;
+    localMenuButtons = move;
+    localPressedButtons = press;
+    task.update(&task);
+    assert(!task.count);
+}
+
+static void friendChanges()
+{
+    int result = 0;
+    menuRepeatBlocked = 1;
+    friendCount = 3;
+    friends[0].user.id = 0x100000003ULL;
+    friends[0].user.flags = 5;
+    std::strcpy(friends[0].name, "Friend");
+    assert(confirmRemoveFriend(&result, 0) == &panel);
+    frame(panel);
+    assert(layoutIndex[4] == 5);
+    friends[2] = friends[1] = friends[0];
+    friends[0].user.high = 2;
+    friends[1].user.flags = 6;
+    friends[2].user.flags = 9;
+    frame(panel, 0, ButtonA | ButtonB);
+    assert(panel.player == 2 && names == 1 && sent == 3 && result == 1);
+    assert(layouts[0] == friendMenuArt + RemovePrompt);
+    frame(panel);
+    assert(!panel.update && result == 1);
+
+    result = 0;
+    confirmBlockFriend(&result, 2);
+    menuRepeatBlocked = 0;
+    frame(panel);
+    frame(panel, 0, ButtonA);
+    assert(layouts[0] == friendMenuArt + BlockPrompt && result == 2);
+    frame(panel);
+    assert(!panel.update && result == 2);
+
+    result = 0;
+    confirmRemoveFriend(&result, 2);
+    frame(panel);
+    assert(!panel.update && result == 10);
+    result = 0;
+    menuRepeatBlocked = 1;
+    confirmBlockFriend(&result, 2);
+    frame(panel);
+    --friendCount;
+    frame(panel);
+    assert(!panel.update && result == 10 && !sent);
+}
+
+static void feedback(int choice)
+{
+    int result = 0;
+    std::strcpy(recentPlayers[4].name, "Peer");
+    assert(openFeedback(&result, 4) == &panel);
+    frame(panel);
+    assert(sent == 1 && !built);
+    frame(panel);
+    assert(layoutIndex[4] == 4 && sent == 1);
+    frame(panel, Up);
+    assert(!panel.cursor && dates == 1 && names == 1 && built == 12 && sent == 12);
+    for (int i = 0; i < choice; ++i)
+        frame(panel, Down);
+    if (choice == 6)
+        frame(panel, Down);
+    frame(panel, 0, ButtonA);
+    assert(panel.cursor == choice && panel.phase == 11);
+    assert(layouts[choice + 3] == friendMenuArt + FirstFeedback + choice);
+    assert(panel.sprites[choice + 2].rgba == 0x80808080);
+    if (choice >= 2) {
+        assert(!panel.answer && confirmation.update);
+        frame(confirmation);
+        assert(layoutIndex[5] == 3);
+        frame(confirmation, 0, ButtonB | ButtonA);
+        assert(panel.answer == 1 && dates == 1 && names == 1 && sent == 6);
+        assert(layouts[2] == friendMenuArt + FirstFeedback + choice);
+        assert(confirmation.sprites[1].corners[0].x == 0x7740);
+        assert(confirmation.sprites[1].corners[0].y == 0x8080);
+        frame(confirmation);
+        frame(panel);
+        assert(panel.phase == 10 && !result && !request.update);
+        frame(panel, 0, ButtonA);
+        frame(confirmation);
+        frame(confirmation, 0, ButtonA);
+        frame(confirmation);
+    }
+    assert(!confirmation.update && panel.answer == 2);
+    frame(panel);
+    assert(result == 10 && request.update && !request.phase);
+    frame(panel);
+    assert(!panel.update);
+    frame(request);
+    assert(categorySent == choice && submitting == choice + 1);
+    status = 0;
+    frame(request);
+    assert(request.phase == 1);
+    status = choice % 2 ? -1 : 1;
+    frame(request);
+    assert(request.phase == 2 && request.handle);
+    frame(request);
+    frame(request);
+    assert(!request.handle && closed == choice + 2);
+    request = {};
+}
+
+int main()
+{
+    assert(startFriendEnumeration() == 12);
+    stopFriendEnumeration();
+    stopFriendEnumeration();
+    assert(!friendEnumeration && finished == 1 && closed == 1);
+    friendChanges();
+    for (int choice = 0; choice < 7; ++choice)
+        feedback(choice);
+
+    int result = 0;
+    openFeedback(&result, 4);
+    frame(panel);
+    frame(panel);
+    frame(panel, 0, ButtonB | ButtonA);
+    assert(result == 10 && panel.phase == 1001 && !request.update);
+    menuRepeatBlocked = 0;
+    frame(panel);
+    assert(!panel.update);
+}

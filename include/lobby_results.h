@@ -1,6 +1,7 @@
 #pragma once
 
 #include "session_join.h"
+#include "lobby_display.h"
 
 enum VersusWinner { MatchDraw, HostWin, GuestWin };
 
@@ -17,12 +18,7 @@ struct StatRequest {
     LobbyAttribute *fields;
 };
 
-struct LobbyUpdateTask : Task {
-    int unknown20, phase, unknown28, retries, unknown30, broadcast;
-    int unknown38[3];
-    void *handle;
-    unsigned char reserved[0x548];
-};
+typedef LobbyPanelTask LobbyUpdateTask;
 
 extern StatRequest statRequests[2];
 extern LobbyAttribute rankingFields[2], rankingScore;

@@ -8491,3 +8491,23 @@ Native tests intercept all launch requests and stop the display
 after three synthetic warning frames. The notice tests and the
 seven feedback menu choices pass under AddressSanitizer and UBSan.
 No network requests or dashboard launches occur in the tests.
+
+## Friend confirmations and player feedback
+
+Removal and blocking save the selected user's 64-bit ID and flags.
+Both dialogs scan the current list each frame, comparing the ID and
+the low two flag bits. The selected row can move. A missing user
+closes either dialog. Only removal also checks the menu input gate.
+B wins when both buttons arrive together in a confirmation.
+
+The feedback selector draws the recent player's name and local date.
+The first two categories go straight to submission. The remaining
+five ask for confirmation, with B returning to the same category.
+The selector checks B and A independently, so pressing both together
+can leave it in phase 1001. The request task polls until a nonzero
+status and closes the handle once. It remains in its last phase.
+
+Native tests exercise all seven categories, both results of the
+extra confirmation, list changes and handle cleanup. Time, packet
+submission and online services use test doubles. The tests pass
+under AddressSanitizer and UBSan.

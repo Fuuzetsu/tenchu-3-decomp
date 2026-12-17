@@ -2,6 +2,7 @@
 
 #include "dialog.h"
 #include "task.h"
+#include "session_packet.h"
 
 extern DialogBox lobbyDialogs[6];
 extern SpriteLayout lobbyDialogLayouts[64], lobbyDigits[20];
@@ -28,13 +29,22 @@ struct LobbyNoticeTask : Task {
     SpritePacket sprites[8];
     int count;
 };
-struct DisconnectTask : Task {
+// The smaller lobby dialogs and their asynchronous work use the same
+// allocation. Each task only reads the fields belonging to its own phase.
+struct LobbyPanelTask : Task {
     int *result;
-    int phase, unknown28[3], linkLost;
-    unsigned char reserved[0x54];
-    SpritePacket sprites[20];
+    int phase;
+    union { int cursor, category; };
+    union { int player, retries; };
+    int unknown30;
+    union { int broadcast, linkLost; };
+    SessionUser user;
+    void *handle;
+    int answer;
+    SpritePacket heading, sprites[20];
     int count;
 };
+typedef LobbyPanelTask DisconnectTask;
 
 LobbyNoticeTask *openLobbyNotice(int *result, LobbyNotice notice);
 void updateLobbyNotice(void *data);

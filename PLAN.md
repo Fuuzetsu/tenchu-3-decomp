@@ -2486,3 +2486,10 @@ Eight functions match across 4,551 instruction bytes and 64
 jump table bytes. Another 95 sprite layouts match 3,040 data
 bytes. The survey has 4,645 reviewed functions, 73 generated
 matches and 1,298 unclassified entries.
+
+## Friend confirmations and player feedback
+
+Twelve functions match across 4,622 instruction bytes. The 81
+friend menu layouts match another 2,592 bytes of initial data.
+The survey has 4,657 reviewed functions, 73 generated matches and
+1,286 unclassified entries.

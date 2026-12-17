@@ -44,6 +44,7 @@ UNIT_FLAGS = {
     "stage/fuse.cpp": ["/GS"],
     "stage/friend_labels.cpp": ["/GS"],
     "stage/friend_feedback.cpp": ["/GS"],
+    "stage/feedback_menu.cpp": ["/GS"],
     "stage/invite_account.cpp": ["/GS"],
     "stage/lobby_notice.cpp": ["/GS"],
     "stage/gun_effect.cpp": ["/GS"],
