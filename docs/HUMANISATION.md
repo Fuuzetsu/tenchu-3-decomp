@@ -8044,3 +8044,32 @@ comparison excludes the boundary and keeps the earlier actor
 on ties. Missing bodies, non-actor categories, character 10 and
 health below one are skipped. The native test checks each filter,
 ties between players and actors, vertical distance and empty slots.
+
+## Hive sites, bee flight and swarm attacks
+
+One task carries five bees and moves between two sites in stage 3.
+Stage 6 has one site. The first player must be in an active area
+within 2,800 units. Re-entry copies the new site into each model,
+flight center and collision body. The hive body sits 80 units below
+the model in the game's downward Y coordinates.
+
+A hit from another bee is ignored. Six projectile categories are
+retired before the swarm selects a living actor within 1,000 units
+of the hive. The timer starts at 360 and ticks by one at 60 Hz.
+At 50 Hz it starts at 300 and ticks by 1.2. One bee at a time gets
+shape 3 while chasing. The first carries the sound, which is
+retriggered on the update after the 90 tick delay reaches zero.
+
+Steering weaves across a moving center. Circling moves the center
+with the model. The looping pattern moves only the model around a
+fixed center. The steering offset leaves w unwritten before the
+draw path supplies 1. The native fixture initializes local storage
+for that read and checks only defined coordinates during flight.
+
+Two early exits matter for collision registration. A returning
+bee within the hive radius switches to idle flight before removal.
+On stage exit the loop computes each bee address but passes the
+hive itself to unregisterBee five times. Leaving the area normally
+uses the five distinct bee addresses. The tests exercise all three
+paths, both refresh rates, target height, the full hit filter,
+serial assignment, sound cadence, redraw and phased teardown.

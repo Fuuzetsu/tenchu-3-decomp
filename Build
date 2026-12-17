@@ -142,6 +142,11 @@ case "${1:-}" in
         src/stage/{actor_fall,defeat,defeat_drops,fall_action,lethal_hit,stage_defeat}.cpp \
         src/stage/{stealth_attacks,stealth_drop,stealth_needle,stealth_skip,stealth_step,stealth_victim,tesshu_air}.cpp -o .build/test-actor_contact
     .build/test-actor_contact
+    "${host[@]}" -ftrivial-auto-var-init=zero -fno-strict-aliasing tools/tests/bees.cpp \
+        src/stage/{bee_behavior,bee_flight,bee_target,hive,hive_draw,hive_load,hive_sites}.cpp \
+        src/stage/{actor_status,item_lifetime,nearest_actor,revival_action}.cpp src/collision/{body,body_list}.cpp \
+        src/math/{angles,copy,distance,matrix,orientation,products,projection,rotation,transform,truncate,vector}.cpp -o .build/test-bees
+    .build/test-bees
     "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
         src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \
         src/audio/{music,names,playback,position,sample,spatial,stream,track_cache}.cpp -o .build/test-audio

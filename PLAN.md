@@ -2374,3 +2374,10 @@ functions, 57 generated matches and 1,528 unclassified entries.
 Two functions match across 333 instruction bytes. The survey has
 4,433 reviewed functions, 57 generated matches and 1,526
 unclassified entries.
+
+## Hive sites, bee flight and swarm attacks
+
+Twenty-three functions match across 8,549 instruction bytes and
+59 jump table bytes, plus 48 bytes of site positions and the task
+name. The survey has 4,456 reviewed functions, 57 generated matches
+and 1,503 unclassified entries.
