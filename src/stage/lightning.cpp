@@ -1,6 +1,6 @@
 #include "draw_queue.h"
-#include "effect_render.h"
-#include "effect_vertices.h"
+#include "billboard.h"
+#include "cut_quad.h"
 #include "stage.h"
 #include "thunder.h"
 
@@ -59,6 +59,79 @@ void drawThunderSegment(Thunder *bolt, int segment)
     APPEND_LINE_POINT(vertices[1]);
     appendEffectWord(1);
     endEffect();
+}
+
+void drawIzuSegment(IzuThunder *bolt, int segment)
+{
+    ApiMatrix clip, camera, base;
+    ApiVector4 p;
+    ColorVertex ends[2];
+    int i, drawn;
+    ColorVertex stroke[2];
+    effectProjection(0, &clip);
+    effectView(0, &camera);
+    apiIdentity(&base);
+    ends[0].rhw = ends[1].rhw = 1;
+    ends[0].color = ends[1].color = 0xaaaaaa60;
+    for (i = 0; i < 2; ++i) {
+        p.x = FLOAT_COMPONENT(bolt->points[segment + i].x);
+        p.y = -bolt->points[segment + i].y;
+        p.z = FLOAT_COMPONENT(bolt->points[segment + i].z);
+        p.w = 1;
+        apiTransform4(&p, &p, &base);
+        apiTransform4(&p, &p, &camera);
+        apiTransform4(&p, &p, &clip);
+        if (p.w != 0) {
+            p.x /= p.w;
+            p.y /= p.w;
+        }
+        ends[i].x = p.x * 320 + 320;
+        ends[i].y = p.y * -240 + 240;
+        ends[i].z = 0;
+    }
+    beginEffect(0);
+    appendEffectWord(EFFECT_ADDRESS((drawSolidList<LineList, BlendOne>)));
+    appendEffectFloat(0);
+    appendEffectWord(ColorFormat);
+    appendEffectWord(sizeof(ColorVertex));
+    appendEffectMatrix(&base);
+    for (i = 0, drawn = 0; i < 20; ++i) {
+        stroke[0] = ends[0];
+        stroke[1] = ends[1];
+        stroke[0].x += randomBelow(bolt->startJitter);
+        stroke[1].x += randomBelow(bolt->endJitter);
+        stroke[0].y += randomBelow(bolt->startJitter);
+        stroke[1].y += randomBelow(bolt->endJitter);
+        APPEND_LINE_POINT(stroke[0]);
+        APPEND_LINE_POINT(stroke[1]);
+        ++drawn;
+    }
+    bolt->startJitter = bolt->endJitter;
+    bolt->endJitter = (short)(randomBelow(10) + 1);
+    appendEffectWord(drawn);
+    endEffect();
+}
+
+void drawIzuGlow(IzuThunder *bolt, int segment)
+{
+    ApiMatrix view, world;
+    ApiVector4 point;
+    TexturedPoint v[4];
+    effectView(0, &view);
+    apiInverse(&world, 0, &view);
+    world.rows[3].w = 1;
+    world.rows[3].x = FLOAT_COMPONENT(bolt->points[segment].x);
+    world.rows[3].y = -bolt->points[segment].y;
+    world.rows[3].z = FLOAT_COMPONENT(bolt->points[segment].z);
+    BILLBOARD_SQUARE(80.0f);
+    v[0].z = v[1].z = v[2].z = v[3].z = 0;
+    v[0].u = v[2].u = 224.5f / 256;
+    v[1].u = v[3].u = 255.5f / 256;
+    v[0].v = v[1].v = 64.5f / 256;
+    v[2].v = v[3].v = 95.5f / 256;
+    v[0].color = v[1].color = v[2].color = v[3].color = 0x0c6e80b2;
+    point = ApiVector4(0, 0, 0, 1);
+    EMIT_CUT_QUAD(world, view, point, v, BlendOne, 6, return);
 }
 
 #undef APPEND_LINE_POINT

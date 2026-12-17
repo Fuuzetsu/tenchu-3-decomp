@@ -7645,3 +7645,19 @@ radius from 20 to at least 50 and sets XYZ. The height stays between
 levels. Tests verify the first two draws, clipping at and beyond
 the boundary, alternate drawing, both clamps, a pause and restart,
 and propagation of the stop flag to all five spheres.
+
+## Izu cutscene lightning
+
+The stage 4 cues at cut 38 frame 160 and cut 39 frame 2 create a
+bolt with its upper end fixed 900 units above the cue point. Each
+update rebuilds points 1 through 28, reversing both horizontal signs
+at point 15. The spread shrinks by 40 percent until it reaches 4 or
+less. The timer counts down before drawing, leaving 25 visible updates
+and a white screen flash at remaining times 13 through 10.
+
+Each of the 29 segments gets 20 screen-space lines plus a world-space
+glow at the first point. The end jitter range becomes the starting
+range for the next segment. Alternate draws also consume random
+values and advance those ranges. The native test follows the whole
+bolt, inspecting the projected endpoints, colours, glow texture,
+alternate draw, four flash packets and expiry.

@@ -5,6 +5,7 @@
 #include "portal.h"
 #include "stage.h"
 #include "stage26_river.h"
+#include "thunder.h"
 #include "water_pillar.h"
 
 extern Task *lastLifeEffect;
@@ -21,7 +22,6 @@ void startCutSphere();
 Task *createPulse();
 int stage16CutAction();
 
-Task *createIzuThunder(const Vec4 *position);
 Task *createCutWind(const Vec4 *direction, short cut);
 Task *createRingDust(const Vec4 *position, float height, int mode);
 

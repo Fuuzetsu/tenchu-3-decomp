@@ -214,6 +214,55 @@ void drawThunderBackdrop(Thunder *bolt)
     ++backdrops;
 }
 
+template <> void drawOrthoColor<BlendOne>(int, unsigned) { assert(false); }
+
+static void izuThunder()
+{
+    auto view = firstViewMatrix, projection = firstProjection;
+    stageSignals = 0;
+    firstViewMatrix = firstProjection = identity;
+    firstProjection.rows[0].x = firstProjection.rows[1].y = firstProjection.rows[2].z = 1.0f / 4096;
+    Vec4 base = {0, 0, 1024, 1};
+    auto *bolt = static_cast<IzuThunder *>(createIzuThunder(&base));
+    assert(bolt->startJitter == 1 && bolt->endJitter == 6 && bolt->life == 26);
+    for (int life = 25; life >= 0; --life) {
+        resetEffectQueue();
+        runTasks(0);
+        bool flash = life < 14 && life >= 10;
+        assert(bolt->life == life && !effectCount[1]);
+        assert(effectCount[0] == (life ? 58u + flash : 0u));
+        if (flash) {
+            auto *screen = packet(0, 0, 41, drawOrthoColor<BlendOne>);
+            assert(screen[25].bits == 0x80ffffff && screen[23].scalar == 0);
+            assert(screen[36].scalar == 640 && screen[37].scalar == 480);
+        }
+        if (life != 25)
+            continue;
+        assert(bolt->points[14].x == 210 && bolt->points[15].x == 195);
+        assert(bolt->points[28].x == 0 && bolt->points[28].y == -560 && bolt->points[29].y == -900);
+        assert(bolt->spread == 18 && bolt->startJitter == 6);
+        auto *line = packet(0, 0, 222, drawSolidList<LineList, BlendOne>);
+        assert(line[221].bits == 20 && line[25].bits == 0xaaaaaa60);
+        assert(line[21].scalar == 320 && line[22].scalar == 240);
+        auto *next = packet(0, 2, 222, drawSolidList<LineList, BlendOne>);
+        assert(next[21].scalar == line[26].scalar && next[22].scalar == line[27].scalar);
+        auto *glow = packet(0, 1, 46, drawTextureQuad<BlendOne>);
+        assert(glow[22].scalar == -80 && glow[25].bits == 0x0c6e80b2);
+        assert(glow[26].scalar == 224.5f / 256 && glow[27].scalar == 64.5f / 256);
+        resetEffectQueue();
+        runTasks(1);
+        assert(effectCount[0] == 58 && bolt->life == life && bolt->spread == 18);
+        assert(packet(0, 0, 222, drawSolidList<LineList, BlendOne>)[21].scalar == 323);
+    }
+    assert(bolt->spread <= 4 && bolt->spread > 2);
+    runTasks(0);
+    runTasks(0);
+    assert(taskCount == 2);
+    stageSignals = EndStage;
+    firstViewMatrix = view;
+    firstProjection = projection;
+}
+
 static void storm()
 {
     initTasks();
@@ -485,6 +534,7 @@ int main()
     checkStageLights();
     checkStageEffects();
     storm();
+    izuThunder();
     checkSky();
     checkSkyDraws();
     weatherRegions();
