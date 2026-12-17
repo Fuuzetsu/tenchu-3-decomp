@@ -32,7 +32,7 @@ void updatePoolSpray(void *data)
         destroyTask((Task *)data);
         return;
     }
-    CHECK_POOL_AREA();
+    CHECK_POOL_AREA(current);
     if (distanceXYZ(&current->center, &primaryCamera->eye) < 2500) {
         for (i = 0; i < 15; ++i) {
             switch (current->phase[i]) {
@@ -74,7 +74,7 @@ void updatePoolSpray(void *data)
 void drawPoolSpray(void *data)
 {
     PoolSpray *current = (PoolSpray *)data;
-    CHECK_POOL_AREA();
+    CHECK_POOL_AREA(current);
     if (distanceXYZ(&current->center, &primaryCamera->eye) < 2500)
         renderPoolSpray(current);
 }
@@ -92,7 +92,7 @@ void updatePoolMist(void *data)
         destroyTask((Task *)data);
         return;
     }
-    CHECK_POOL_AREA();
+    CHECK_POOL_AREA(current);
     if (distanceXYZ(&current->center, &primaryCamera->eye) < 2500) {
         for (i = 0; i < 10; ++i) {
             switch (current->phase[i]) {
@@ -132,7 +132,7 @@ void updatePoolMist(void *data)
 void drawPoolMist(void *data)
 {
     PoolMist *current = (PoolMist *)data;
-    CHECK_POOL_AREA();
+    CHECK_POOL_AREA(current);
     if (distanceXYZ(&current->center, &primaryCamera->eye) < 2500)
         renderPoolMist(current);
 }

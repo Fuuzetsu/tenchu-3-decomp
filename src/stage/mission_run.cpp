@@ -32,6 +32,7 @@
 #include "stage_transition.h"
 #include "stealth_gauge.h"
 #include "view.h"
+#include "waterfall.h"
 #include "weapon_effects.h"
 
 extern "C" void *memcpy(void *dest, const void *source, unsigned size);
@@ -40,8 +41,6 @@ DATA_SECTION VersusRecord versusRecord = {};
 DATA_SECTION int missionModelCounter = 0;
 
 void startStageLights();
-void startStage4Waterfalls();
-void startStage6Waterfalls();
 void startSeals();
 void startStage30Effects();
 void startStageAnimations(int stage);

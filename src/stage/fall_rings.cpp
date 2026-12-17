@@ -40,7 +40,7 @@ void updatePoolRings(void *data)
         destroyTask((Task *)data);
         return;
     }
-    CHECK_POOL_AREA();
+    CHECK_POOL_AREA(current);
     if (distanceXYZ(&current->center, &primaryCamera->eye) < 3000) {
         enum { brightness = 2, fade = 2, radius = 500, growth = 12 };
 #include "fall_rings.inl"
@@ -51,7 +51,7 @@ void updatePoolRings(void *data)
 void drawPoolRings(void *data)
 {
     FallRings *current = (FallRings *)data;
-    CHECK_POOL_AREA();
+    CHECK_POOL_AREA(current);
     if (distanceXYZ(&current->center, &primaryCamera->eye) < 3000)
         renderFallRings(current);
 }
@@ -125,7 +125,7 @@ void updatePoolRipples(void *data)
         destroyTask((Task *)data);
         return;
     }
-    CHECK_POOL_AREA();
+    CHECK_POOL_AREA(current);
     if (distanceXYZ(&current->center, &primaryCamera->eye) < 3000) {
         enum { radius = 300 };
 #include "fall_ripple_step.inl"
@@ -136,7 +136,7 @@ void updatePoolRipples(void *data)
 void drawPoolRipples(void *data)
 {
     FallRipples *current = (FallRipples *)data;
-    CHECK_POOL_AREA();
+    CHECK_POOL_AREA(current);
     if (distanceXYZ(&current->center, &primaryCamera->eye) < 3000)
         renderPoolRipples(current);
 }

@@ -141,3 +141,32 @@ PoolMist *createPoolMist(const Vec4 *center);
 void updatePoolMist(void *data);
 void drawPoolMist(void *data);
 void renderPoolMist(PoolMist *effect);
+
+struct Cascade : Task {
+    Vec4 center, flow;
+    Vec4 position[15], velocity[15];
+    float size[15], spread, drop;
+    short delay[15], phase[15];
+    unsigned areaMask;
+};
+
+struct CascadeStream : Task {
+    Vec4 center, flow;
+    short rows, unknown42;
+    float spread;
+    Vec4 *points;
+    float scroll;
+    short phase, unknown52;
+    unsigned areaMask;
+};
+
+void startStage4Waterfalls();
+void startStage6Waterfalls();
+Cascade *createCascade(const Vec4 *source, const Vec4 *velocity, float spread, float height);
+void updateCascade(void *data);
+void drawCascade(void *data);
+void renderCascade(Cascade *effect);
+CascadeStream *createCascadeStream(const Vec4 *source, const Vec4 *velocity, float spread, float height);
+void updateCascadeStream(void *data);
+void drawCascadeStream(void *data);
+void drawCascadeFace(CascadeStream *water, Vec4 *left, Vec4 *right, int index, int side);

@@ -4,6 +4,7 @@
 #include "mission_event.h"
 #include "screen.h"
 #include "stage.h"
+#include "stage_resources.h"
 #include "view.h"
 #include <cassert>
 
@@ -108,6 +109,106 @@ static void checkPool()
     stop();
 }
 
+static void checkFace()
+{
+    CascadeStream stream = {};
+    Vec4 rows[6] = {{0, 0, 20, 1}, {10, 0, 20, 1}, {},
+                    {20, 40, 80, 1}, {30, 40, 80, 1}, {}};
+    stream.scroll = 124;
+    resetEffectQueue();
+    drawCascadeFace(&stream, &rows[0], &rows[1], 0, 0);
+    assert(effectCount[0] == 2);
+    const auto *first = packet(0), *second = packet(1);
+    assert(first[25].bits == 0x50666678 && first[27].scalar == 124.0f / 256);
+    assert(first[39].scalar == 0.495f && second[27].scalar == 0.005f);
+    assert(first[34].scalar > 6.24f && first[34].scalar < 6.26f);
+    for (int j = 0; j < 3; ++j) {
+        assert(first[34 + j].scalar == second[22 + j].scalar);
+        assert(first[40 + j].scalar == second[28 + j].scalar);
+    }
+    assert(second[40].scalar == 30 && second[41].scalar == -40 && second[42].scalar == 80);
+    stream.scroll = 160;
+    resetEffectQueue();
+    drawCascadeFace(&stream, rows, rows + 1, 0, 2);
+    assert(effectCount[0] == 1 && packet(0)[27].scalar == 0.125f);
+    assert(packet(0)[25].bits == 0x00666678 && packet(0)[31].bits == 0x78666678);
+    for (auto &p : rows)
+        p.z = -15000;
+    resetEffectQueue();
+    drawCascadeFace(&stream, rows, rows + 1, 3, 0);
+    assert(!effectCount[0]);
+}
+
+static void checkCascades()
+{
+    checkFace();
+    currentStage = 4;
+    for (stageLayout = 0; stageLayout < 3; ++stageLayout) {
+        startStage4Waterfalls();
+        int extra = 0, regular = 0;
+        for (Task *task = taskHead; task; task = task->next) {
+            if (task->update == updateCascade) {
+                auto *fall = static_cast<Cascade *>(task);
+                if (fall->areaMask == 0x1000) {
+                    assert(fall->center.x == 12052 && fall->drop == 3169);
+                    ++extra;
+                } else {
+                    assert(fall->areaMask == 2 && fall->center.y + fall->drop == -5330);
+                    ++regular;
+                }
+            }
+        }
+        assert(extra == (stageLayout == 1) && regular == 4 && taskCount == 2 + 6 * (regular + extra));
+        stop();
+    }
+    currentStage = 6;
+    startStage6Waterfalls();
+    int count = 0;
+    for (Task *task = taskHead; task; task = task->next) {
+        if (task->update == updateCascade) {
+            auto *fall = static_cast<Cascade *>(task);
+            assert(!fall->areaMask && fall->drop == 2155 && fall->flow.z == 20);
+            assert(fall->center.x == 7397 || fall->center.x == 8142);
+            ++count;
+        }
+    }
+    assert(count == 2 && taskCount == 14);
+    stop();
+
+    currentStage = 4;
+    activeAreaMask = 2;
+    Vec4 source = {0, 0, 500, 1}, flow = {4, 10, 10, 0};
+    auto *fall = createCascade(&source, &flow, 10, 20);
+    CascadeStream *stream = nullptr;
+    PoolSpray *spray = nullptr;
+    for (Task *task = taskHead; task; task = task->next) {
+        if (task->update == updateCascadeStream)
+            stream = static_cast<CascadeStream *>(task);
+        if (task->update == updatePoolSpray)
+            spray = static_cast<PoolSpray *>(task);
+    }
+    assert(spray && spray->center.y == 19 && spray->center.x == 7.8f && spray->center.z == 519.5f);
+    assert(stream && stream->rows == 2 && stream->points);
+    primaryCamera->eye = source;
+    primaryCamera->eye.x += 5500;
+    tick();
+    assert(!effectCount[0] && !fall->phase[0] && !stream->phase);
+    primaryCamera->eye.x -= 1;
+    tick();
+    assert(stream->phase && stream->scroll == 64 && stream->points[0].x == -2);
+    assert(stream->points[3].y > 94 && stream->points[3].y < 95);
+    assert(fall->phase[14] && fall->position[14].x == 5 && fall->size[14] == 50);
+    assert(effectCount[0] == 18);
+    tick(1);
+    assert(stream->scroll == 64 && effectCount[0] == 18);
+    tick();
+    assert(stream->scroll == 190.55f && fall->size[0] == 52);
+    assert(fall->velocity[0].x == 3.8f && fall->velocity[0].y == 10.1f);
+    tick();
+    assert(!fall->phase[0]);
+    stop();
+}
+
 static void checkStream(FallStream *stream)
 {
     assert(stream->rows == 136 && stream->width[0] == 150 && stream->width[135] == 402);
@@ -182,6 +283,7 @@ void checkWaterfall()
 {
     auto *savedCamera = primaryCamera;
     auto stage = currentStage;
+    auto layout = stageLayout;
     auto mask = activeAreaMask;
     auto cut = eventCut;
     auto flags = gameFlags;
@@ -199,6 +301,8 @@ void checkWaterfall()
     gameFlags = 0;
     checkPool();
     checkPoolLayers();
+    checkCascades();
+    stageLayout = layout;
     checkFall();
     assert(allocations() == allocated);
     primaryCamera = savedCamera;

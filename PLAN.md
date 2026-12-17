@@ -2186,3 +2186,9 @@ Twelve functions match across 9,405 instruction bytes, including
 both particle renderers. The shared ripple code also matches the
 existing stage 26 functions. The survey has 4,210 reviewed functions,
 57 generated matches and 1,749 unclassified entries.
+
+## Cascade sources and flowing water
+
+Ten stage 4 and 6 functions match across 9,392 instruction bytes.
+The survey has 4,220 reviewed functions, 57 generated matches
+and 1,739 unclassified entries.

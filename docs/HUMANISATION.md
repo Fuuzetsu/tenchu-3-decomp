@@ -7501,3 +7501,25 @@ branch, including the different alpha divisors in the unused paths.
 The active path draws a diamond with a quarter of the stored alpha.
 Tests check both parity groups, the mask and distance boundaries,
 frame changes, size culling and the actual colour and UV words.
+
+## Cascade sources and flowing water
+
+Stage 4 starts four cascades, three of which leave the same lip at
+different velocities. Ayame's layout adds a fifth. Stage 6 starts two
+parallel cascades. Each source starts six tasks covering the falling
+particles, the stream and four pool layers. The impact estimate uses
+the current velocity and then damps it. The rendered path applies
+gravity and drag before moving. The pool is one unit above the
+calculated bottom.
+
+The stream stores three points per row in a separate allocation.
+Every fifth step contributes a row. The final step overwrites the
+last regular sample. After the first update the shape stays fixed
+and the texture scrolls. Each pair of rows forms three faces. When
+a face spans a half-texture boundary the renderer interpolates the
+intersection and emits a second quad. The edges meet at the same
+positions, with V ending at 0.495 and resuming at 0.005.
+
+Tests cover all source counts, an impact after two steps, the
+5,500-unit boundary, clipping, both sets of colours, the geometry
+and UV join, alternate draws and release of the row allocations.
