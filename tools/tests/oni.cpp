@@ -5,6 +5,7 @@
 #include "model_draw.h"
 #include "model_motion.h"
 #include "oni_effect.h"
+#include "muramasa.h"
 #include "screen.h"
 #include "screen_capture.h"
 #include "stage_resources.h"
@@ -37,6 +38,70 @@ static void finish()
     tick();
     assert(taskCount == 2);
     stageSignals = 0;
+}
+
+static void checkMuramasa()
+{
+    EquipmentAttachment weapon = {}, child = {};
+    ModelLighting owner = {};
+    weapon.parentModel = &owner;
+    weapon.children[1] = &child;
+    weapon.trailIndex = 0;
+    child.trailIndex = 4;
+    weapon.trail[7][0] = {10, -10, 200, 1};
+    weapon.trail[7][1] = {110, -10, 200, 1};
+    child.trail[7][0] = {20, -10, 200, 1};
+    child.trail[3][1] = {220, -10, 200, 1};
+    owner.submittedFrame = renderFrame;
+    auto *blade = createMuramasa(&weapon);
+    weapon.id = 5;
+    tick();
+    assert(!blade->fire.phase[0] && !effectCount[0]);
+    weapon.id = 7;
+    owner.renderFlags = 0x80000000;
+    tick();
+    owner.renderFlags = 0;
+    owner.submittedFrame = renderFrame - 1;
+    tick();
+    assert(!blade->fire.phase[0] && !blade->haze.phase[0] && !effectCount[0]);
+    owner.submittedFrame = renderFrame;
+    gameFlags = SplitScreen;
+    tick();
+    assert(blade->secondBase.x == 20 && blade->secondReach.x == 200);
+    assert(blade->fire.position[15].x == 80 && blade->fire.position[16].x == 160);
+    assert(blade->haze.position[7].x == 80 && blade->haze.position[8].x == 160);
+    for (int view = 0; view < 2; ++view) {
+        assert(effectCount[view] == 48 && packet(view, 0)[25].bits == 0x0c4e9450);
+        assert(packet(view, 31)[26].scalar == 64.5f / 256);
+        assert(packet(view, 32)[1].bits == EFFECT_ADDRESS(drawCaptureQuad));
+        assert(packet(view, 47)[24].bits == 0x80ffffff);
+    }
+    weapon.id = 6;
+    blade->fire.alpha[0] = 0;
+    tick(1);
+    assert(blade->fire.life[0] == 10 && packet(0, 0)[25].bits == 0x067280ff);
+    owner.submittedFrame = renderFrame - 1;
+    tick(1);
+    assert(!effectCount[0] && !effectCount[1]);
+    owner.submittedFrame = renderFrame;
+    auto *savedWind = stageWind;
+    Wind breeze = {};
+    breeze.velocity = {3, 0, 0, 0};
+    stageWind = &breeze;
+    weapon.id = 4;
+    weapon.children[1] = nullptr;
+    gameFlags = 0;
+    tick();
+    assert(blade->secondBase.x == 10 && blade->secondReach.x == 100);
+    assert(blade->fire.position[15].x == 83 && blade->haze.position[8].x == 163);
+    assert(blade->fire.alpha[15] == 72 && blade->fire.life[15] == 9);
+    blade->fire.life[31] = blade->haze.life[15] = 0;
+    tick();
+    assert(!blade->fire.phase[31] && !blade->haze.phase[15] && effectCount[0] == 46);
+    tick();
+    assert(blade->fire.position[31].x == 80 && blade->haze.position[15].x == 80);
+    stageWind = savedWind;
+    finish();
 }
 
 static void checkEyeGlow()
@@ -236,6 +301,7 @@ void checkOni()
     online = gameFlags = 0;
     effectRoll = -1;
     roll = 0.5f;
+    checkMuramasa();
     checkEyeGlow();
     checkVisibility();
     checkRibbons();

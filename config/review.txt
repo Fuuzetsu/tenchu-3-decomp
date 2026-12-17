@@ -330,7 +330,9 @@
 000de6e0 000deb50 reviewed Ground dust, sparks and recorded effects
 000deed0 000e0c10 reviewed Item impacts, spark trails and falling fragments
 000e0f50 000e21e0 reviewed Fire arrow hit and attached effects
+000e2960 000e3170 reviewed Muramasa blade flames and heat haze
 000e3740 000e3740 library D3DX four-vector scalar division inline
+000e37c0 000e3b20 reviewed Muramasa blade flames and heat haze
 000e6fd0 000e7560 reviewed Death aura, vanish and spout particles
 000e7ca0 000e81d0 reviewed Multiplayer menu smoke
 000e8460 000ea5c0 reviewed McGun replay layers

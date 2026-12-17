@@ -2280,3 +2280,9 @@ matches and 1,621 unclassified entries.
 Five functions match across 5,415 instruction bytes, 56 jump table
 bytes and 160 eye offset bytes. The survey has 4,343 reviewed
 functions, 57 generated matches and 1,616 unclassified entries.
+
+## Muramasa blade flames and heat haze
+
+Nine functions match across 6,271 instruction bytes. The survey
+has 4,352 reviewed functions, 57 generated matches and 1,607
+unclassified entries.

@@ -7777,3 +7777,22 @@ the camera. Those quads reuse the base UVs and colour. The base
 packet is emitted even if both eyes are clipped. The native tests
 exercise all five pairs, joint motion, pulse reversal, health,
 split-screen clipping, the stop flag and model retirement.
+
+## Muramasa blade flames and heat haze
+
+The Muramasa task follows a weapon while its parent model is
+visible and submitted for the current frame. Attachment 4 uses
+the same segment twice. Attachments 6 and 7 read a second segment
+from child slot one. They index its base with the main weapon's
+trail cursor and its tip with the child's own cursor.
+
+Half of each particle array starts along each segment. The 32
+flames and 16 patches of haze drift with the wind. The simulation
+fades flame alpha, but the draw code picks a fixed colour for
+attachment 7 and a second colour for the other two. The Oni fire
+and mirror effects use the same quad construction.
+
+Tests offset the cursors, change the weapon and visibility flags,
+switch between both view modes, apply wind and force particles
+to expire and respawn on the remaining blade. The D3DX division
+helper between the two layers remains excluded.

@@ -92,67 +92,14 @@ void renderOniBand(OniBand *band)
 
 void renderOniFire(OniFire *fire, int view)
 {
-    ApiMatrix world, camera;
-    ApiVector4 test;
-    TexturedPoint face[4];
-    effectView(view, &camera);
-    apiInverse(&world, 0, &camera);
-    world.rows[3].w = 1;
-    face[0].z = face[1].z = face[2].z = face[3].z = 0;
-    face[0].v = face[1].v = 160.5f / 256;
-    face[2].v = face[3].v = 191.5f / 256;
-    for (int i = 0; i < 20; ++i) {
-        if (!fire->phase[i])
-            continue;
-        if (!fire->life[i])
-            continue;
-        test = ApiVector4(0, 0, 0, 1);
-        world.rows[3].x = FLOAT_COMPONENT(fire->position[i].x);
-        world.rows[3].y = -fire->position[i].y;
-        world.rows[3].z = FLOAT_COMPONENT(fire->position[i].z);
-        face[0].x = -cosine(fire->angle[i]) * fire->radius[i];
-        face[0].y = -sine(fire->angle[i]) * fire->radius[i];
-        face[1].x = sine(fire->angle[i]) * fire->radius[i];
-        face[1].y = -cosine(fire->angle[i]) * fire->radius[i];
-        face[2].x = -sine(fire->angle[i]) * fire->radius[i];
-        face[2].y = cosine(fire->angle[i]) * fire->radius[i];
-        face[3].x = cosine(fire->angle[i]) * fire->radius[i];
-        face[3].y = sine(fire->angle[i]) * fire->radius[i];
-        face[0].u = face[2].u = (fire->tile[i] * 32.0f + 0.5f) / 256;
-        face[1].u = face[3].u = face[0].u + 31.0f / 256;
-        face[0].color = face[1].color = face[2].color = face[3].color =
-            (unsigned(fire->alpha[i] / 10) << 24) | 0x8358a5;
-        QUEUE_EFFECT_QUAD(view, world, camera, test, face, drawTextureQuad<BlendOne>, 6, continue);
-    }
+#define FIRE_COUNT 20
+#include "spinning_fire.inl"
 }
 
 void renderOniMirror(OniMirror *mist, int viewIndex)
 {
-    ApiMatrix world, view, projection;
-    ApiVector4 point;
-    TexturedPoint v[4];
-    effectProjection(viewIndex, &projection);
-    effectView(viewIndex, &view);
-    apiInverse(&world, 0, &view);
-    world.rows[3].w = 1;
-    v[0].z = v[1].z = v[2].z = v[3].z = 0;
-    v[0].color = v[1].color = v[2].color = v[3].color = 0x80ffffff;
-    for (int i = 0; i < 10; ++i) {
-        if (!mist->phase[i])
-            continue;
-        world.rows[3].x = FLOAT_COMPONENT(mist->position[i].x);
-        world.rows[3].y = -mist->position[i].y;
-        world.rows[3].z = FLOAT_COMPONENT(mist->position[i].z);
-        v[0].x = -mist->radius[i];
-        v[1].x = 0;
-        v[2].x = 0;
-        v[3].x = FLOAT_COMPONENT(mist->radius[i]);
-        v[0].y = 0;
-        v[1].y = -mist->radius[i];
-        v[2].y = FLOAT_COMPONENT(mist->radius[i]);
-        v[3].y = 0;
-#include "capture_quad.inl"
-    }
+#define HAZE_COUNT 10
+#include "mirror_haze.inl"
 }
 
 #define SAMPLE_EDGE(edge, first, last) \
