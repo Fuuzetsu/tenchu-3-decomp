@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-and-tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+
+      - name: Check current and historical files
+        run: |
+          ./dev.sh python3 tools/check_publication.py --history
+          ./dev.sh gitleaks git . --log-opts=--all --redact --no-banner
+          ./dev.sh actionlint
+
+      - name: Run tool and host tests
+        run: ./dev.sh ./Build test
+
+      - name: Check every compiled source contribution without retail files
+        run: ./dev.sh ./Build check-sources
+
+      - name: Generate the progress report
+        run: |
+          ./dev.sh python3 tools/progress.py --out "$RUNNER_TEMP/xbox_report/report.json" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload only the objdiff report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: xbox_report
+          path: ${{ runner.temp }}/xbox_report/report.json
+          if-no-files-found: error
