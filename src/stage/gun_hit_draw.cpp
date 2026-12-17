@@ -42,7 +42,7 @@ void renderGunHitFlash(GunHitFlash *cloud, int screen)
 #define TOP 96.5f
 #define BLEND BlendOne
 #define TINT 0x606060
-#include "gun_hit_quad.inl"
+#include "impact_quad.inl"
 }
 
 void renderGunHitSmoke(GunHitSmoke *cloud, int screen)
@@ -51,7 +51,7 @@ void renderGunHitSmoke(GunHitSmoke *cloud, int screen)
 #define TOP 32.5f
 #define BLEND InverseSourceAlpha
 #define TINT 0x101010
-#include "gun_hit_quad.inl"
+#include "impact_quad.inl"
 }
 
 void renderGunHitSparks(GunHitSparks *sparks)

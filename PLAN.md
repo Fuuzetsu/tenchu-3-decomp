@@ -2256,3 +2256,9 @@ Thirty-six functions match across 19,982 instruction bytes, 66
 jump table bytes and 12,712 placement bytes. The survey has 4,309
 reviewed functions, 57 generated matches and 1,650 unclassified
 entries.
+
+## Item impacts, spark trails and falling fragments
+
+Thirteen functions match across 8,205 instruction bytes, along
+with four task labels. The survey has 4,322 reviewed functions,
+57 generated matches and 1,637 unclassified entries.

@@ -7699,3 +7699,24 @@ The native fixture exercises every route, the pane cutoff, both
 stage 10 views, the thunder switch, the additional spots, scrolling,
 area masks and cleanup. The item selection tests still cover its
 special colour mask and closing flag with the shared face code.
+
+## Item impacts, spark trails and falling fragments
+
+The arrow and item aim code call createItemLight. Replay event 6
+starts the same four layers. A four-tick flash lights the scene
+once. Five smoke puffs, twenty spark trails and ten falling
+fragments run on independent timers. Gun impacts share the smoke
+and trail updates, with different speeds, lifetimes and lighting.
+
+The smoke test transforms the centre through a matrix that already
+contains the centre translation. The flash tests the camera alone.
+Both line lists write a depth before assigning the first midpoint
+and then cull each segment separately. Only the midpoint tests
+have a defined input. The fragment task requests 0x244 bytes and
+initialises ten flags. Its renderer checks twenty. The extra ten
+shorts fall inside the zero-filled third block, so the draw loop
+skips them before indexing the ten-element arrays.
+
+The native fixture checks replay packing, both views, depth and
+colour choices, the cleared flags, culling, deceleration, redraw,
+one-shot lighting, staggered expiry and stage shutdown.

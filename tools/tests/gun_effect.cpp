@@ -1,6 +1,8 @@
 #include "effect_playback.h"
 #include "effect_render.h"
 #include "gun_effect.h"
+#include "item_light.h"
+#include "block_pool.h"
 #include "lighting.h"
 #include "mc_gun.h"
 #include "model_motion.h"
@@ -38,6 +40,72 @@ static const EffectWord *packet(unsigned view, unsigned index)
 {
     assert(index < effectCount[view]);
     return EFFECT_WORDS(view) + EFFECT_OFFSETS(view)[index];
+}
+
+static void checkItemImpact()
+{
+    Vec4 hit = {10, -20, 200, 1};
+    clearDynamicLights();
+    gameFlags = SplitScreen;
+    createItemLight(&hit);
+    assert(taskCount == 6 && shortEffectCount == 1 && shortEffects[0].type == 6);
+    assert(shortEffects[0].value[1] == -20 && shortEffects[0].value[2] == 200);
+    auto *chips = static_cast<ItemFragments *>(taskHead->next);
+    auto *sparks = static_cast<ItemSparks *>(chips->next);
+    auto *smoke = static_cast<ItemSmoke *>(sparks->next);
+    auto *flash = static_cast<ItemFlash *>(smoke->next);
+    assert(chips->timer == 34 && sparks->timer == 17 && smoke->timer == 25 && flash->timer == 4);
+    assert(chips->size == sizeof(ItemFragments) - 10 * sizeof(short));
+    assert((chips->size + ResourceBlockSize - 1) / ResourceBlockSize == 3);
+    assert(sizeof(ItemFragments) <= 3 * ResourceBlockSize);
+    for (int i = 10; i < 20; ++i)
+        assert(!chips->phase[i]);
+    tick(1);
+    assert(!flash->phase && !dynamicLightCount && effectCount[0] == 3);
+    tick();
+    assert(dynamicLightCount == 1 && lights[FirstDynamicLight].radius == 100);
+    assert(flash->phase && flash->alpha == 200 && flash->radius == 16);
+    assert(smoke->radius[4] == 20 && smoke->life[4] == 7);
+    assert(chips->phase[9] && chips->life[9] == 14 && chips->point[9][1].z == 200);
+    assert(sparks->life[19] == 7 && sparks->point[19][3].x == 10);
+    for (unsigned view = 0; view < 2; ++view) {
+        assert(effectCount[view] == 4);
+        auto *bits = packet(view, 0);
+        auto *lines = packet(view, 1);
+        auto *puffs = packet(view, 2);
+        auto *glow = packet(view, 3);
+        assert(bits[1].bits == EFFECT_ADDRESS((drawSolidList<LineList, BlendOne>)));
+        assert(bits[101].bits == 10 && bits[24].bits == 0xf7605850 && bits[28].bits == 0xf7807880);
+        assert(lines[181].bits == 20 && lines[24].bits == 0xffe890 && lines[28].bits == 0xf7ff8850);
+        assert(puffs[1].bits == EFFECT_ADDRESS(drawTextureQuads<InverseSourceAlpha>));
+        assert(puffs[142].bits == 5 && puffs[25].bits == 0x26606060);
+        assert(puffs[26].scalar == 64.0f / 256 && puffs[2].scalar == 15400);
+        assert(glow[1].bits == EFFECT_ADDRESS(drawTextureQuad<BlendOne>));
+        assert(glow[2].scalar == 15000 && glow[20].scalar == 200);
+        assert(glow[22].scalar == -16 && glow[25].bits == 0xc8908070);
+    }
+    chips->point[1][1].z += 200000;
+    sparks->life[0] = 0;
+    tick(1);
+    assert(packet(0, 0)[93].bits == 9 && packet(1, 1)[173].bits == 19);
+    assert(flash->timer == 3 && chips->timer == 33);
+    clearDynamicLights();
+    gameFlags = 0;
+    chips->velocity[0].y = -2.1f;
+    chips->velocity[0].x = 2;
+    tick();
+    assert(!dynamicLightCount && !effectCount[1] && !sparks->phase[0]);
+    assert(chips->alpha[0] == 242 && std::fabs(chips->velocity[0].x - 1.8f) < 0.001f);
+    assert(chips->point[0][1].x == 11.8f && chips->life[0] == 13);
+    assert(flash->alpha == 150 && flash->radius == 14 && smoke->radius[4] == 21);
+    for (int i = 2; i < 36; ++i) {
+        tick();
+        // The task manager unlinks inactive layers on the following pass.
+        assert(taskCount == 2 + (i <= 4) + (i <= 17) + (i <= 25) + (i <= 34));
+    }
+    clearRecordedEffects();
+    createItemLight(&hit);
+    finish();
 }
 
 static void checkImpact()
@@ -263,6 +331,7 @@ void checkGunEffect()
     clearRecordedEffects();
     smokePass = true;
     checkImpact();
+    checkItemImpact();
     checkLayers();
     checkTiming(Timing50Hz, {62, 73, 84, 95, 114}, 115);
     checkTiming(0, {75, 88, 101, 114, 137}, 137);

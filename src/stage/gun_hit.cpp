@@ -92,45 +92,11 @@ void updateGunHitFlash(void *data)
 void updateGunHitSmoke(void *data)
 {
     GunHitSmoke *current = (GunHitSmoke *)data;
-    int i;
-    Vec4 offset;
-    if ((stageSignals & EndStage) || !current->timer) {
-        destroyTask((Task *)data);
-        return;
-    }
-    for (i = 0; i < 5; ++i) {
-        switch (current->phase[i]) {
-        case 0:
-            copyVector(&current->position[i], &current->origin);
-            offset.x = (randomUnit() + -0.5f) * 6;
-            offset.y = (randomUnit() + -0.9f) * 4;
-            offset.z = (randomUnit() + -0.5f) * 6;
-            offset.w = 0;
-            addVector(&current->position[i], &current->position[i], &offset);
-            scaleXYZ(&current->velocity[i], &offset, 1);
-            current->life[i] = randomBelow(30);
-            current->tile[i] = randomBelow(4);
-            current->alpha[i] = (unsigned char)(current->life[i] * 4 + 20);
-            current->radius[i] = randomUnit() * 60;
-            ++current->phase[i];
-            break;
-        case 1:
-            scaleXYZ(&current->velocity[i], &current->velocity[i], 0.95f);
-            current->velocity[i].y -= 0.02f;
-            addVector(&current->position[i], &current->position[i], &current->velocity[i]);
-            if (current->life[i])
-                --current->life[i];
-            else if (current->timer > 30)
-                current->phase[i] = 0;
-            if (!(current->life[i] % 5))
-                ++current->tile[i];
-            if (current->tile[i] > 3)
-                current->tile[i] = 0;
-            if (current->alpha[i] >= 4)
-                current->alpha[i] -= 4;
-            current->radius[i] += 1;
-        }
-    }
+#define RISE_BIAS -0.9f
+#define PUFF_LIFE 30
+#define MIN_ALPHA 20
+#define PUFF_RADIUS randomUnit() * 60
+#include "impact_smoke.inl"
     drawGunHitSmoke(data);
     if (current->timer)
         --current->timer;
@@ -140,50 +106,10 @@ void updateGunHitSparks(void *data)
 {
     GunHitSparks *current = (GunHitSparks *)data;
     Vec4 color;
-    int i;
-    if ((stageSignals & EndStage) || !current->timer) {
-        destroyTask((Task *)data);
-        return;
-    }
-    for (i = 0; i < 20; ++i) {
-        switch (current->phase[i]) {
-        case 0:
-            if (i == 0) {
-                color.x = 4;
-                color.y = 2.4f;
-                color.z = 1.5f;
-                color.w = 3;
-                addDynamicLight(&current->origin, &color, 100, 1, 0);
-            }
-            current->velocity[i].x = (randomUnit() + -0.5f) * 8;
-            current->velocity[i].y = (randomUnit() + -0.5f) * 8;
-            current->velocity[i].z = (randomUnit() + -0.5f) * 8;
-            current->velocity[i].w = 0;
-            copyVector(&current->point[i][0], &current->origin);
-            copyVector(&current->point[i][1], &current->point[i][0]);
-            copyVector(&current->point[i][2], &current->point[i][0]);
-            addVector(&current->point[i][3], &current->point[i][0], &current->velocity[i]);
-            current->alpha[i] = (unsigned char)(randomBelow(16) + 239);
-            current->life[i] = randomBelow(10);
-            ++current->phase[i];
-            break;
-        case 1:
-            // VC7.1 drops this test but keeps its register choices for the trail update.
-            if (current->velocity[i].y) {}
-            copyVector(&current->point[i][0], &current->point[i][1]);
-            copyVector(&current->point[i][1], &current->point[i][2]);
-            copyVector(&current->point[i][2], &current->point[i][3]);
-            addVector(&current->point[i][3], &current->point[i][3], &current->velocity[i]);
-            if (current->life[i])
-                --current->life[i];
-            else if (current->timer > 10)
-                current->phase[i] = 0;
-            if (current->alpha[i] >= 16)
-                current->alpha[i] -= 16;
-            else
-                current->alpha[i] = 0;
-        }
-    }
+#define LIGHT_FIRST_SPARK
+#define SPARK_SPEED 8
+#define SPARK_LIFE 10
+#include "impact_sparks.inl"
     drawGunHitSparks(data);
     if (current->timer)
         --current->timer;

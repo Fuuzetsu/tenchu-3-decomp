@@ -1,6 +1,6 @@
 #pragma once
 
-#include "replay_effects.h"
+#include "impact_particles.h"
 
 struct GunFlash : Task {
     Vec4 origin, position[10], velocity[10];
@@ -10,24 +10,12 @@ struct GunFlash : Task {
     short life[10], timer, phase[10];
 };
 
-template <int Count> struct GunCloud : Task {
-    Vec4 origin, position[Count], velocity[Count];
-    float radius[Count];
-    short tile[Count];
-    unsigned char alpha[Count];
-    short life[Count], timer, phase[Count];
-};
+struct GunSmoke : ImpactCloud<10> {};
+struct GunFireTrail : ImpactCloud<5> {};
+struct GunHitFlash : ImpactCloud<10> {};
+struct GunHitSmoke : ImpactCloud<5> {};
 
-struct GunSmoke : GunCloud<10> {};
-struct GunFireTrail : GunCloud<5> {};
-struct GunHitFlash : GunCloud<10> {};
-struct GunHitSmoke : GunCloud<5> {};
-
-struct GunHitSparks : Task {
-    Vec4 origin, point[20][4], velocity[20];
-    unsigned char alpha[20];
-    short life[20], timer, phase[20];
-};
+struct GunHitSparks : ImpactSparks {};
 
 struct GunSmokeTrail : Task {
     Vec4 origin, position[20], direction[20], velocity[20];

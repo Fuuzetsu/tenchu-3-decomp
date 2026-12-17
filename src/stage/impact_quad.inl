@@ -4,7 +4,11 @@
     TexturedPoint fog[4];
 
     // Inactive slots contribute to the shared depth and visibility test.
+#ifdef ITEM_SMOKE
+    center = ApiVector4(0, 0, 0, 1);
+#else
     point = center = ApiVector4(0, 0, 0, 1);
+#endif
     for (i = 0; i < SLOTS; ++i) {
         center.x += cloud->position[i].x;
         center.y += -cloud->position[i].y;
@@ -22,7 +26,12 @@
     modelMatrix.rows[3].w = 1;
     fog[0].v = fog[1].v = TOP / 256;
     fog[2].v = fog[3].v = (TOP + 31) / 256;
+#ifdef ITEM_SMOKE
+    // The item variant transforms the average again through the translated matrix.
+    apiTransform4(&point, &center, &modelMatrix);
+#else
     apiTransform4(&point, &point, &modelMatrix);
+#endif
     apiTransform4(&point, &point, &camera);
     if (rejectEffect(screen, point))
         return;
@@ -50,7 +59,11 @@
         fog[3].x = cloud->position[i].x + cloud->radius[i] - center.x;
         fog[3].y = -cloud->position[i].y - center.y;
         fog[3].z = cloud->position[i].z - center.z;
+#ifdef ITEM_SMOKE
+        fog[0].u = fog[2].u = cloud->tile[i] * 32.0f / 256;
+#else
         fog[0].u = fog[2].u = cloud->tile[i] * 32.5f / 256;
+#endif
         fog[1].u = fog[3].u = fog[0].u + 31.0f / 256;
         fog[0].color = fog[1].color = fog[2].color = fog[3].color =
             (unsigned(cloud->alpha[i]) << 24) | TINT;
@@ -66,3 +79,4 @@
 #undef TOP
 #undef BLEND
 #undef TINT
+#undef ITEM_SMOKE

@@ -44,6 +44,7 @@ UNIT_FLAGS = {
     "stage/fuse.cpp": ["/GS"],
     "stage/gun_effect.cpp": ["/GS"],
     "stage/gun_hit.cpp": ["/GS"],
+    "stage/item_light.cpp": ["/GS"],
     "stage/hadou.cpp": ["/GS"],
     "stage/hit_spark.cpp": ["/GS"],
     "stage/hook_draw.cpp": ["/GS"],
