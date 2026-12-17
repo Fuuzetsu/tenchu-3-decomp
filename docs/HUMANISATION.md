@@ -9432,3 +9432,20 @@ exit headings, the alignment limits, alert and range boundaries,
 competing guards, blast spacing, health history and final requests
 in both play modes. Box queries, random draws, sound and explosion
 outputs are scripted. AddressSanitizer and UBSan pass.
+
+## Heart animation effect
+
+The Heart task attaches item model 70 to the requested joint.
+The pulse scales the basis by 1.20, 1.18 and 1.16 on consecutive
+updates, then waits for the countdown to pass below zero. The
+cut effect uses joint 5 independently of the attachment joint.
+Regional effect mode 4 bypasses task creation. Modes 2 and 3
+keep the timer and pose updates and suppress the cut and draw.
+Action changes, expiry and the end of a stage all disable the
+alternate callback before model release and task destruction.
+
+Tests cover both timing modes, all five regional settings, an
+allocation failure, repeated pulses, the cut interval and the
+three termination paths. They use the game's transform code
+with a fixed camera, scripted random draws and model callbacks.
+AddressSanitizer and UBSan pass.

@@ -2741,3 +2741,10 @@ including the passage callbacks and guard search. Added 4,865
 instruction bytes, 211 jump-table bytes and eight data bytes.
 The survey counts 5,239 reviewed functions, 79 generated matches
 and 704 unclassified entries.
+
+## Heart animation effect
+
+Matched three task functions with 1,603 instruction bytes, 142
+switch-table bytes and 14 new data bytes. The survey counts 5,242
+reviewed functions, 79 generated matches and 701 unclassified
+entries.

@@ -58,3 +58,17 @@ void leftStealthVictim(Actor *actor);
 void rightStealthVictim(Actor *actor);
 void airStealthVictim(Actor *actor);
 void acrossStepVictim(Actor *actor);
+
+struct HeartEffect : Task {
+    ModelLighting model;
+    Actor *actor;
+    int action;
+    short joint, beatDelay;
+    float remaining;
+    short phase, beat;
+    float unknown1cc, unknown1d0;
+    short cutDelay, unknown1d6;
+};
+
+void updateHeart(void *data);
+void redrawHeart(void *data);

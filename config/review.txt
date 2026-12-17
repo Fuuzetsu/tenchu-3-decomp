@@ -1233,6 +1233,7 @@
 00262020 00262020 reviewed Stealth kill playback and early exits
 00262450 00262640 reviewed Character grab actions
 00262980 00262b50 reviewed Kumihimo, actor drops and damage credit
+002630d0 002636e0 reviewed Heart animation effect
 002637c0 00263a30 reviewed Stealth approaches and Tesshu’s needle
 00263aa0 00263aa0 reviewed Terrain sampling and camera clearance
 00263be0 00263be0 reviewed Wall probing, alignment and attachment
