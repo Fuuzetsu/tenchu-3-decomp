@@ -168,6 +168,16 @@ struct ActorJump {
     JumpProfile *profile;
 };
 
+struct PassageMotion {
+    Vec4 explosion;
+    float viewX, viewZ, viewDistance;
+    int delay;
+    float heading, distance, speed;
+    short soundIndex, blasts;
+    Actor *guard;
+    float elapsed;
+};
+
 struct ActorFall {
     unsigned char unknown00[0x24];
     float startHeight;
@@ -336,7 +346,7 @@ struct Actor : CollisionBody {
     short guardTime, guardFrame;
     float stickCameraHeading;
     float recoilPhase;
-    union { short wrathTimer, dashCount, defeatDelay, stealthFlash, unpairFrame, enemyDelay, grabTimer, pullFrames, alignTime, fallDelay, slideTime, scrollDelay, trapTime, repeatHit; };
+    union { short wrathTimer, blastDelay, dashCount, defeatDelay, stealthFlash, unpairFrame, enemyDelay, grabTimer, pullFrames, alignTime, fallDelay, slideTime, scrollDelay, trapTime, repeatHit; };
     short eventIndex;
     union { ActorFrameEvent *events; struct ProjectileAction *projectile; };
     unsigned short actorIndex;
@@ -405,6 +415,7 @@ struct Actor : CollisionBody {
         ActorRevival revival;
         ActorFall fall;
         ActorJump jump;
+        PassageMotion passage;
         WalkingMotion walk;
         PlayerStride stride;
         EvasionMotion dodge;
@@ -417,8 +428,7 @@ struct Actor : CollisionBody {
         LedgeGrab ledge;
         struct {
             unsigned char unknown6d0[0x10];
-            union { float viewX; Actor *grabPartner; };
-            float viewZ, viewDistance;
+            Actor *grabPartner;
         };
     };
     Loadout bag;

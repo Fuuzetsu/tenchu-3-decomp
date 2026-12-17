@@ -172,10 +172,10 @@ void updatePlayerView(void *task)
             if (binding->subject->flags & 0x2000000)
                 start.y = binding->subject->viewHeight;
             if (binding->subject->stateFlags & 0x20000000) {
-                start.x -= sine(binding->subject->lighting.rotation.y) * binding->subject->viewDistance;
-                start.z -= cosine(binding->subject->lighting.rotation.y) * binding->subject->viewDistance;
-                binding->subject->viewX = start.x;
-                binding->subject->viewZ = start.z;
+                start.x -= sine(binding->subject->lighting.rotation.y) * binding->subject->passage.viewDistance;
+                start.z -= cosine(binding->subject->lighting.rotation.y) * binding->subject->passage.viewDistance;
+                binding->subject->passage.viewX = start.x;
+                binding->subject->passage.viewZ = start.z;
             }
             if (binding->mode != next)
                 changeCameraMode(binding->owner->playerIndex, next, binding->subject->shotId,

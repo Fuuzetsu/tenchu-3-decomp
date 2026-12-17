@@ -192,8 +192,8 @@ case "${1:-}" in
         src/collision/{body,body_list}.cpp src/system/block_pool.cpp -o .build/test-arrows
     .build/test-arrows
     "${host[@]}" tools/tests/player_frame.cpp \
-        src/math/{angles,copy,matrix,orientation,vector}.cpp src/system/{controller,game_state,input_state}.cpp \
-        src/stage/{actor_commands,player_frame,player_input,player_input_frames,revival_player}.cpp -o .build/test-player_frame
+        src/collision/body.cpp src/math/{angles,copy,distance,matrix,orientation,vector}.cpp src/system/{controller,game_state,input_state}.cpp \
+        src/stage/{actor_commands,actor_attack,actor_drop,passage,player_frame,player_input,player_input_frames,revival_player}.cpp -o .build/test-player_frame
     .build/test-player_frame
     "${host[@]}" tools/tests/session.cpp \
         src/system/{game_state,input_state}.cpp \

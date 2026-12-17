@@ -11,23 +11,8 @@
 #include "scene_actor.h"
 #include "screen.h"
 #include "stage_control.h"
+#include "player_pad.inl"
 
-
-#define READ_PLAYER_PAD()                                                                         \
-    actor->buttons = remapButtons(stickButtons[actor->playerIndex], actor->playerIndex);             \
-    actor->recentButtons = remapButtons(recentStickButtons[actor->playerIndex], actor->playerIndex); \
-    actor->pressedButtons = remapButtons(stickPressed[actor->playerIndex], actor->playerIndex);      \
-    actor->stickSpeed = stickSpeed[actor->playerIndex];                                             \
-    actor->stickAxes.all = sticks[actor->playerIndex].all
-
-#define CLEAR_PLAYER_PAD()                \
-    actor->pressedButtons = 0;            \
-    actor->recentButtons = 0;             \
-    actor->buttons = 0;                   \
-    actor->stickSpeed = 0;                \
-    actor->stickAxes.all = 0x04040404
-
-#define NEUTRAL_STICK 6.2831855f
 #define STICK_HEADING() (stickHeading[actor->playerIndex] == NEUTRAL_STICK ? actor->lighting.rotation.y \
                           : wrapAngle(actor->stickCameraHeading - stickHeading[actor->playerIndex]))
 

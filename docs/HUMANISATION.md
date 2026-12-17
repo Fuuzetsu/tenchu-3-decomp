@@ -9401,3 +9401,34 @@ landing, drag and call priority and all four enemy movement
 callbacks. Stage alignment, body availability, wall checks and
 the animation offset are supplied by the test. AddressSanitizer
 and UBSan pass.
+
+## Crawl passages and guard response
+
+Action 8 uses the alignment offset computed while crouching. The
+entry clip spreads up to 80 units of correction on each axis over
+its duration. The camera stores a point ahead of the player, which
+becomes the new X and Z position when the passage takes over.
+Camera and action share one passage record. This keeps all three
+view floats together on hosts with wider pointers, where the grab
+partner occupies eight bytes in another action.
+
+The new task callbacks skip the regular draw and fall checks.
+Only player zero updates the stage. Box 1 keeps the player in the
+passage on supported stages. Boxes 2 through 5 select an exit
+direction. Other results start the exit animation in place. The
+regular callbacks resume and the actor returns to a crouch.
+
+If the stage is on full alert, the search accepts living alerted
+guards in selected collision categories within 500 horizontal
+units and 400 vertical units. The distance comparison never
+updates the limit. The last eligible body wins. That guard
+triggers a sequence of four explosions, with a separate health
+check before each damage roll. Sound cues use the timing mode
+while the first explosion uses a 40-tick countdown that must
+pass below zero.
+
+The frame tests cover both slots, camera and control locks, four
+exit headings, the alignment limits, alert and range boundaries,
+competing guards, blast spacing, health history and final requests
+in both play modes. Box queries, random draws, sound and explosion
+outputs are scripted. AddressSanitizer and UBSan pass.

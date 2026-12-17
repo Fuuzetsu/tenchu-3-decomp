@@ -2733,3 +2733,11 @@ Matched nine actions and helpers with 5,353 instruction bytes,
 signature of the previously matched body drag check. The survey
 counts 5,233 reviewed functions, 79 generated matches and 710
 unclassified entries.
+
+## Crawl passages and guard response
+
+Matched the six remaining functions in the 0x29xxxx range,
+including the passage callbacks and guard search. Added 4,865
+instruction bytes, 211 jump-table bytes and eight data bytes.
+The survey counts 5,239 reviewed functions, 79 generated matches
+and 704 unclassified entries.

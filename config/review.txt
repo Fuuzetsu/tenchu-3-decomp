@@ -1389,7 +1389,9 @@
 0029d6e0 0029d6e0 reviewed Equipment changes and timed particles
 0029d830 0029e590 reviewed Stage player and session frames
 0029e6c0 0029e6c0 reviewed Aimed throws, spread shots, darts and fire arrows
+0029e700 0029ea30 reviewed Crawl passages and guard response
 0029eb40 0029eb40 reviewed Player loading, starting positions and stage effects
+0029eb70 0029fb00 reviewed Crawl passages and guard response
 0029fb30 0029fc80 reviewed Revival, placement searches and the complete item dispatcher
 0029fcf0 0029fcf0 reviewed Scene smoke and storm wind
 0029fd30 0029fd30 reviewed Player loading, starting positions and stage effects

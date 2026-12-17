@@ -47,3 +47,10 @@ extern ActorFrame playerFrames[2][PlaybackFrames];
 extern int playersPlayed;
 void recordPlayerFrames();
 void playPlayerFrame(int index);
+
+int choosePassageExit(Actor *actor);
+Actor *passageGuard(Actor *actor);
+void playPassageSounds(Actor *actor);
+void crawlPassage(Actor *actor);
+void updatePassagePlayer(void *data);
+void redrawPassagePlayer(void *data);
