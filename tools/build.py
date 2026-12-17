@@ -11,7 +11,7 @@ from assets import WARNING_SYMBOL, place_warning
 from boundaries import References, account, template, totals
 from coff import Contribution, read_object
 from library_probe import verify_library
-from regions import audit
+from regions import audit, inventory
 from vertex_shader import build_shaders
 from xbe import Image, ORIGINAL, ROOT, verify
 
@@ -278,6 +278,10 @@ def check(selected: str | None = None) -> None:
     if selected:
         rebuilt = bytearray(image.data)
     else:
+        if inventory() != spans:
+            raise ValueError(
+                "config/functions.txt differs from the Xbox function survey"
+            )
         layout = account(image, entries, spans, states)
         rebuilt = template(image, layout)
         counts = totals(layout)

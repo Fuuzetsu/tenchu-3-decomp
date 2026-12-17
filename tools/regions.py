@@ -125,3 +125,37 @@ def audit(image: Image, entries: Iterable["Placement"]):
         and not (p.symbol.startswith("__unwind$") and 0x33A470 <= p.address < 0x33ABA0)
     )
     return spans, classify(spans, owned)
+
+
+INVENTORY = ROOT / "config/functions.txt"
+
+
+def inventory_text(spans):
+    """Store only function boundaries, without executable bytes or symbols."""
+    rows = ["# Xbox VA, instruction bytes, embedded table bytes (hex)"]
+    for c in spans.values():
+        rows.append(f"{c.address:08x} {c.body:04x} {c.size - c.body:04x}")
+    return "\n".join(rows) + "\n"
+
+
+def inventory(path=INVENTORY):
+    """Load the same two surveyed intervals on a machine without the disc."""
+    result = {}
+    last = 0x11000
+    for line in path.read_text().splitlines():
+        fields = line.partition("#")[0].split()
+        if not fields:
+            continue
+        va, body, table = (int(value, 16) for value in fields)
+        end = va + body + table
+        startup = 0x33ABA0 <= va < end <= 0x33B47B
+        if not (startup or 0x11000 <= va < end <= 0x3041E4):
+            raise ValueError(f"outside Xbox function regions at {va:#x}")
+        expected = 0x33ABA0 if last == 0x3041E4 else (last + 15) & ~15
+        if va != expected or body <= 0 or table < 0:
+            raise ValueError(f"bad function extent at {va:#x}")
+        result[va] = Candidate(va, body + table, body, startup)
+        last = end
+    if last != 0x33B47B:
+        raise ValueError("incomplete Xbox function inventory")
+    return result

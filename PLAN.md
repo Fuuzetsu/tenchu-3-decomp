@@ -3227,3 +3227,10 @@ It generates the alignment, checks the unreferenced BSS extents against
 their neighbors, and checks absolute references into gaps. See
 [the file and storage breakdown](docs/BOUNDARIES.md) for the inferred
 boundaries. Tests reject missing objects and unexpected gap references.
+
+## Offline progress report
+
+Added a disc-free objdiff v2 report using the function extents, review
+ranges and link map. The full build independently recomputes the 6,405
+extents from the imported file. The report lists 5,899 game functions
+in 1,371 translation units, with switch data separate from instructions.

@@ -8,7 +8,7 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
 from build import read_map
 from platform_audit import external_calls, platform_dependencies
-from regions import Candidate, audit
+from regions import Candidate, audit, inventory_text
 from xbe import Image, ORIGINAL, ROOT
 
 
@@ -104,12 +104,19 @@ def main():
         action="store_true",
         help="decode all bodies and check direct targets",
     )
+    action.add_argument(
+        "--inventory",
+        action="store_true",
+        help="print function sizes for the disc-free report",
+    )
     args = parser.parse_args()
     image = Image(ORIGINAL.read_bytes())
     entries = read_map(ROOT / "config/symbols.txt")
     spans, state = audit(image, entries.values())
     names = {p.address: p.symbol for p in entries.values() if p.size and not p.folded}
-    if args.list:
+    if args.inventory:
+        print(inventory_text(spans), end="")
+    elif args.list:
         for va, c in spans.items():
             if args.list[0] <= va < args.list[1]:
                 print(f"{va:08x} {c.size:05x} {state[va]:14} {names.get(va, '')}")
