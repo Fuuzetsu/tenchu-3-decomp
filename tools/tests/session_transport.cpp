@@ -10,8 +10,7 @@ static_assert(sizeof(SessionRecord) == 22 && sizeof(VoiceMessage) <= 1248);
 int sessionHost, playerFramesReady;
 unsigned lastMessageTime, hostAddress = 81;
 SessionTimer acceptTimer;
-SessionUser localUser;
-LobbyAttributes remoteLobby;
+SessionUser peerUser;
 VoiceService voiceService;
 
 static int startup, failAt, failOpen, opened, controls, bound, options, reads, datagrams;
@@ -38,6 +37,7 @@ int XOnlineStartup(void *args) { assert(!args && startup == 2); return init(); }
 int WSAGetLastError() { return error; }
 unsigned short htons(unsigned short value) { return (value >> 8) | (value << 8); }
 unsigned sessionMilliseconds() { return ++tick; }
+SessionTimer::SessionTimer() {}
 void SessionTimer::restart() { assert(this == &acceptTimer); ++restarts; }
 SessionAddress::SessionAddress(unsigned short kind, unsigned short number)
 {
@@ -223,18 +223,18 @@ static void messages()
     assert(remoteSelection == 0x509 && sessionSignals() == 25);
     dispatch(MenuCursor, short(-41));
     assert(remoteSelection == -41);
-    localUser = {13, 24, 5};
+    peerUser = {13, 24, 5};
     StatusMessage status = {6, {13, 24, 9}, {}};
     dispatch(SessionStatus, status);
     assert(sessionStatus == 6);
     for (int i = 0; i < 3; ++i) {
-        status = {1, localUser, {}};
+        status = {1, peerUser, {}};
         if (!i)
-            ++status.recipient.low;
+            ++status.sender.low;
         if (i == 1)
-            ++status.recipient.high;
+            ++status.sender.high;
         if (i == 2)
-            ++status.recipient.flags;
+            ++status.sender.flags;
         dispatch(SessionStatus, status);
         assert(sessionStatus == 6);
     }
@@ -247,10 +247,12 @@ static void messages()
     dispatch(SessionRecordList, voice);
     assert(voiceCount == 5);
     LobbyMessage lobby = {};
-    for (int i = 0; i < 9; ++i)
-        lobby.fields[i] = {(unsigned short)i, 0, 1, 50u + i, 100u + i};
+    for (int i = 0; i < 9; ++i) {
+        lobby.fields[i] = {(unsigned short)i, 0, 1, {}};
+        lobby.fields[i].points = (100LL + i) << 32 | (50 + i);
+    }
     dispatch(LobbyUpdate, lobby);
-    assert(!std::memcmp(&lobby, remoteLobby.fields, sizeof(lobby)));
+    assert(!std::memcmp(&lobby, lobbyStats[RemotePlayerStats].fields, sizeof(lobby)));
     udp = SessionPacket(SessionBusy);
     waiting = true;
     assert(!receiveSessionPacket() && lastMessageTime == tick && !streamReads);

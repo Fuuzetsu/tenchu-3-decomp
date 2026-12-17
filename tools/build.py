@@ -76,6 +76,7 @@ UNIT_FLAGS = {
     "stage/session_open.cpp": ["/GS"],
     "stage/session_transport.cpp": ["/GS"],
     "stage/session_dispatch.cpp": ["/GS"],
+    "stage/session_join.cpp": ["/GS"],
     "stage/session_update.cpp": ["/GS"],
     "stage/sinm.cpp": ["/GS"],
     "stage/spout.cpp": ["/GS"],

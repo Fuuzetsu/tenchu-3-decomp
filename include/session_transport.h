@@ -51,28 +51,55 @@ void acceptAdditionalPeer(int socket, SessionEndpoint peer);
 
 struct StatusMessage {
     int status;
-    SessionUser recipient, other;
+    SessionUser sender, other;
 };
 struct VoiceMessage {
     unsigned short count;
     SessionRecord records[(1248 - sizeof(unsigned short)) / sizeof(SessionRecord)];
 };
+#pragma pack(push, 4)
 struct LobbyAttribute {
     unsigned short id, reserved;
     unsigned type;
-    unsigned value, high;
+    union {
+        int value;
+        long long points;
+    };
 };
+#pragma pack(pop)
 struct LobbyMessage {
     LobbyAttribute fields[9];
 };
 struct LobbyAttributes {
     LobbyAttribute fields[9];
+    LobbyAttributes();
+    void reset();
+    int wins();
+    int losses();
+    int rank();
+    long long points();
+    int winStreak();
+    int lossStreak();
+    int longestWinStreak();
+    int longestLossStreak();
+    void setWins(int count);
+    void setLosses(int count);
+    void setRank(int level);
+    void setPoints(long long score);
+    void setWinStreak(int count);
+    void setLossStreak(int count);
+    void setLongestWinStreak(int count);
+    void setLongestLossStreak(int count);
+    void clearLossRecord(int count);
+    LobbyAttribute *data();
     void copy(LobbyMessage *message);
+    int complete();
 };
 
 extern int sessionStatus;
-extern SessionUser localUser;
-extern LobbyAttributes remoteLobby;
+extern SessionUser peerUser;
+enum { LocalPlayerStats, RemotePlayerStats };
+extern LobbyAttributes lobbyStats[2];
 void receiveStatus(StatusMessage *message);
 void receiveVoice(VoiceMessage *message);
 int receiveLobbyUpdate(LobbyMessage message);

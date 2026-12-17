@@ -24,7 +24,7 @@ struct SessionPacket {
 enum SessionMessage {
     SessionStatus = 6, SessionRecordList = 7, WorldFrames = 8, PlayerInputs = 11,
     SessionSignals, MenuChoice, MenuPreview, MenuConfirmation, MenuCursor,
-    Heartbeat, SessionBusy = 22, LobbyUpdate = 23
+    Heartbeat, JoinRequest, CancelJoin, JoinAccepted, JoinDeclined, SessionBusy, LobbyUpdate
 };
 
 struct SessionEndpoint {
@@ -33,7 +33,11 @@ struct SessionEndpoint {
     unsigned char padding[8];
 };
 
+struct SessionIP { unsigned value; };
+
 struct SessionAddress : SessionEndpoint {
+    explicit SessionAddress(const SessionEndpoint &source);
+    SessionIP ip();
     SessionAddress(unsigned short family, unsigned short port);
     SessionAddress(const unsigned &ip, unsigned short port);
     SessionAddress *get();
@@ -43,10 +47,12 @@ extern int sessionHost;
 extern unsigned hostAddress, guestAddress;
 int sendSessionPacket(SessionPacket *packet, SessionAddress *to);
 
-#pragma pack(push, 2)
+#pragma pack(push, 1)
 struct SessionUser {
     unsigned low, high, flags;
 };
+#pragma pack(pop)
+#pragma pack(push, 2)
 struct SessionRecord {
     SessionUser user;
     unsigned char data[10];
@@ -92,6 +98,7 @@ struct SessionTimer {
     unsigned unused;
     long long start, accumulated;
     int running;
+    SessionTimer();
     int isRunning();
     float seconds();
     void restart();

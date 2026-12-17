@@ -2450,3 +2450,10 @@ jump table bytes. Seven startup and exit functions, four table
 entries and 1,316 BSS bytes also match. The survey has 4,552
 reviewed functions, 66 generated matches and 1,407 unclassified
 entries.
+
+## Lobby records, joining a game and outgoing voice
+
+Thirty-one functions match across 2,986 instruction bytes and a
+44-byte dispatch table. Six startup functions also match. The
+survey has 4,583 reviewed functions, 72 generated matches and
+1,376 unclassified entries.

@@ -8352,3 +8352,33 @@ They cover setup errors, partial headers and bodies, all handled
 messages, unknown types, extra guests and shutdown. The tests
 pass under AddressSanitizer and UBSan. Platform socket methods,
 voice processing and network imports stay external.
+
+## Lobby records, joining a game and outgoing voice
+
+The two nine-field records store wins, losses, level, current and
+longest streaks, 64-bit points and a final service field. Reset
+writes the longest losing streak twice and sets the final ID and
+type without clearing its value. The record array and five timers
+also reproduce their startup entries.
+
+A join request carries the guest name, user ID, level, low word
+of the point total, connection rating and eight controls from
+the first player's port. Failed address translation leaves the
+guest state alone. The dispatcher still returns the request type.
+Connection rating uses median delay scaled by lost probes, with
+penalties for low bandwidth. The two breaks are 120 and 250.
+
+The 49-byte acceptance payload puts a single mode byte before
+the host ID. It transfers character unlocks, ranks, two skill
+masks and the stealth-kill setting. Both sides use the low 32
+bits of the host counter as the session seed. The guest keeps
+its previous setting for later restoration. Cancellation and
+busy are separate flags. The decline callback just returns one.
+
+Voice capture stamps each record with the local account ID
+and flushes five at a time. The status sender supplies this same
+ID, so the receive check compares it to the peer. Tests use an
+in-memory transport, synthetic accounts and fixed clock samples.
+They cover both join outcomes, address failure, quality limits,
+settings transfer, disabled capture and five-record flushes.
+They pass under AddressSanitizer and UBSan.

@@ -42,10 +42,10 @@ int SessionPacket::fixedLength()
     case MenuCursor: return 4;
     case SessionStatus: return 30;
     case SessionRecordList: return 2;
-    case 18: return 50;
-    case 19: return 2;
-    case 20: return 51;
-    case 21: return 2;
+    case JoinRequest: return 50;
+    case CancelJoin: return 2;
+    case JoinAccepted: return 51;
+    case JoinDeclined: return 2;
     case SessionBusy: return 2;
     case LobbyUpdate: return 146;
     }
@@ -75,10 +75,10 @@ int SessionPacket::extraLength()
     case MenuCursor: return 0;
     case SessionStatus: return 0;
     case SessionRecordList: return recordCount * sizeof(SessionRecord) + 2;
-    case 18: return 0;
-    case 19: return 0;
-    case 20: return 0;
-    case 21: return 0;
+    case JoinRequest: return 0;
+    case CancelJoin: return 0;
+    case JoinAccepted: return 0;
+    case JoinDeclined: return 0;
     case SessionBusy: return 0;
     case LobbyUpdate: return 0;
     }

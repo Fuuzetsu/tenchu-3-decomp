@@ -16,8 +16,8 @@ void receiveCursorPacket(short cursor)
 void receiveStatus(StatusMessage *message)
 {
     StatusMessage *record = message;
-    if (localUser.low != record->recipient.low || localUser.high != record->recipient.high ||
-        (localUser.flags & 3) != (message->recipient.flags & 3))
+    if (peerUser.low != record->sender.low || peerUser.high != record->sender.high ||
+        (peerUser.flags & 3) != (message->sender.flags & 3))
         return;
     sessionStatus = message->status;
 }
@@ -38,6 +38,6 @@ void LobbyAttributes::copy(LobbyMessage *message)
 
 int receiveLobbyUpdate(LobbyMessage message)
 {
-    remoteLobby.copy(&message);
+    lobbyStats[RemotePlayerStats].copy(&message);
     return 1;
 }

@@ -27,6 +27,7 @@ SessionAddress::SessionAddress(const unsigned &ip, unsigned short portNumber)
 SessionAddress *SessionAddress::get() { return this; }
 int SessionTimer::isRunning() { return running; }
 float SessionTimer::seconds() { return accumulated / 1000.0f; }
+SessionTimer::SessionTimer() {}
 void SessionTimer::restart() { running = 1; accumulated = 0; }
 
 unsigned readLinkFlags() { return link; }
