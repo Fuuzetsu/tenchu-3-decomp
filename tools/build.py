@@ -8,6 +8,7 @@ import subprocess
 import sys
 
 from assets import WARNING_SYMBOL, place_warning
+from boundaries import References, account, template, totals
 from coff import Contribution, read_object
 from library_probe import verify_library
 from regions import audit
@@ -272,10 +273,15 @@ def handler_sections(entry, parts, entries, sections, addresses, image):
 
 def check(selected: str | None = None) -> None:
     image = Image(ORIGINAL.read_bytes())
-    rebuilt = bytearray(image.data)
     entries = read_map(ROOT / "config/symbols.txt")
-    spans, _ = audit(image, entries.values())
-    if not selected:
+    spans, states = audit(image, entries.values())
+    if selected:
+        rebuilt = bytearray(image.data)
+    else:
+        layout = account(image, entries, spans, states)
+        rebuilt = template(image, layout)
+        counts = totals(layout)
+        refs = References(layout)
         verify_library(image, spans, FLAGS, BUILD)
     addresses = {s: p.address for s, p in entries.items()}
     units = sorted(
@@ -334,6 +340,8 @@ def check(selected: str | None = None) -> None:
                     ):
                         errors += 1
                         continue
+                    if not selected:
+                        refs.check(part, linked)
                     if duplicate or entry.folded:
                         continue
                     start = image.offset(va, entry.size)
@@ -359,6 +367,16 @@ def check(selected: str | None = None) -> None:
         raise ValueError(
             f"Verification failed ({errors} errors, {functions} functions matched)"
         )
+    if not selected:
+        refs.finish()
+        if (code, data, bss, unwind, asset_size) != (
+            counts["reviewed"] + counts["generated"],
+            counts["data"],
+            counts["BSS"],
+            counts["unwind"],
+            counts["asset"],
+        ):
+            raise ValueError("compiled sizes differ from the coverage report")
     verify(rebuilt)
     if not selected:
         (BUILD / "default.xbe").write_bytes(rebuilt)
@@ -373,7 +391,12 @@ def check(selected: str | None = None) -> None:
         print(
             f"{asset_size} embedded DDS bytes verified separately using original image blocks"
         )
-        print("default.xbe matches exactly with remaining spans preserved")
+        print(f"{counts['padding']} alignment and zero-fill bytes rebuilt")
+        print(
+            f"{counts['reserved']} anonymous BSS bytes and {counts['BSS gap']} small gap bytes excluded"
+        )
+        print(f"{refs.count} absolute relocations checked against gaps")
+        print("default.xbe matches exactly with platform and container spans preserved")
 
 
 def main():

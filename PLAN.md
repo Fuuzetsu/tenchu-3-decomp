@@ -3219,3 +3219,11 @@ the layouts and stage 30 model selection.
 Accounted for three more unwind maps with 116 bytes of separately
 relocated metadata. The build checks 2,732 exception bytes in total.
 All four folded handlers now have tests for the two surviving tables.
+
+## Source and preservation boundaries
+
+The full build now empties all compiled and asset slots before linking.
+It generates the alignment, checks the unreferenced BSS extents against
+their neighbors, and checks absolute references into gaps. See
+[the file and storage breakdown](docs/BOUNDARIES.md) for the inferred
+boundaries. Tests reject missing objects and unexpected gap references.
