@@ -64,8 +64,8 @@ void updateEnemy(void *task)
             copyVector(&actor->anchorB, &actor->stagePosition);
 #define INITIAL_PLACEMENT
 #include "enemy_setup.inl"
-            actor->enemyUpdate = runEnemy;
-            actor->enemyAlternate = drawEnemy;
+            actor->normalUpdate = runEnemy;
+            actor->normalAlternate = drawEnemy;
         }
         ++actor->phase;
     case 1:

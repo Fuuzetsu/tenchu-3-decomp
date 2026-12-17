@@ -340,7 +340,7 @@ struct Actor : CollisionBody {
     short enemyGroup;
     short eventPhase;
     unsigned char unknown772[0xe];
-    TaskCallback enemyUpdate, enemyAlternate;
+    TaskCallback normalUpdate, normalAlternate;
     unsigned char unknown788[0x50];
 };
 

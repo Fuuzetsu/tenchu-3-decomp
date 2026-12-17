@@ -90,6 +90,7 @@ struct SessionTimer {
 };
 
 extern SessionTimer linkTimer, heartbeatTimer, recordTimer;
+extern int cableConnected;
 extern int onlineEnabled, sessionSuspended, ignoreSessionTimeout, sessionClosing;
 extern unsigned lastMessageTime;
 extern SessionPacket sessionRecords;

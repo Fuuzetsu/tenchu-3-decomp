@@ -591,7 +591,7 @@ static void checkRoster()
         assert(spawnPlacedEnemy(i));
         Actor *actor = stageActors.actors[i];
         auto &placement = stage21Enemies[i];
-        assert(actor->enemyUpdate == runEnemy && actor->enemyAlternate == drawEnemy);
+        assert(actor->normalUpdate == runEnemy && actor->normalAlternate == drawEnemy);
         assert(actor->enemyId == placement.id && actor->enemyScripts == placement.scripts);
         assert(actor->homePosition.x == placement.homeX * 10 && actor->stagePosition.z == placement.position.z);
     }

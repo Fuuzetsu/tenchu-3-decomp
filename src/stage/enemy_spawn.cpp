@@ -14,8 +14,8 @@ extern "C" int sprintf(char *out, const char *format, ...);
     actor->combatFlags = 0
 
 #define REGISTER_ENEMY()                                                              \
-    actor->enemyUpdate = runEnemy;                                                    \
-    actor->enemyAlternate = drawEnemy;                                                \
+    actor->normalUpdate = runEnemy;                                                    \
+    actor->normalAlternate = drawEnemy;                                                \
     stageActors.actors[stageActors.count] = actor;                                    \
     ++stageActors.count;                                                              \
     ++stageActors.activeEnemies

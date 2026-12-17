@@ -8164,3 +8164,30 @@ blast radii, model positions, decaying motion, camera shakes,
 trails, alternate draws and shadow packets. The shadow pass uses
 the primary view and four corners of the model bounds flattened
 to the floor height. All four projection tests must return true.
+
+## Player loading, starting positions and stage effects
+
+The player task runs through a 16-way switch. Missing models leave
+it at phase 2, so the checkpoint, skills and removal of item 21
+happen only once. Phase 14 finishes the collision body and input
+history, then sets ActorReady. The network and cable checks guard
+fallthrough to phase 15. On a later call that case is entered
+directly and waits for ActorActive. Clients select separate update
+and redraw callbacks. Both clients and hosts keep the normal
+callbacks in the same fields used by enemies.
+
+Each starting vector holds yaw in w. Solo stages 0 through 10
+use the character columns, with stages 29 and 30 using rows 10
+and 11. Stage 26 gives the non-Rikimaru characters the following
+entry in the first player's table. Tesshu in stage 2 uses camera
+mode 9 and action 8. The helper sets phase 10 and the loader
+immediately resets it to zero. Stage 4 scatters Tesshu's items
+before copying his bag. Solo stage effects are selected here,
+including the hive on stages 3 and 6 and the hand trap for the
+first two characters on stage 5.
+
+Native tests exercise model retries, activation, each story row
+and character, the stage 26 branches, both split-screen start
+tables for stages 10 through 27, offline and simulated host and
+client roles, camera ownership, initial health, recorded stats,
+weapon changes, stage effects and both Tesshu phase writes.

@@ -1140,8 +1140,10 @@
 0029d6e0 0029d6e0 reviewed Equipment changes and timed particles
 0029d830 0029e590 reviewed Stage player and session frames
 0029e6c0 0029e6c0 reviewed Aimed throws, spread shots, darts and fire arrows
+0029eb40 0029eb40 reviewed Player loading, starting positions and stage effects
 0029fb30 0029fc80 reviewed Revival, placement searches and the complete item dispatcher
 0029fcf0 0029fcf0 reviewed Scene smoke and storm wind
+0029fd30 0029fd30 reviewed Player loading, starting positions and stage effects
 002a0db0 002a1130 reviewed Player and scene actor lifetimes
 002a1160 002a1930 reviewed Player camera subjects
 002a19a0 002a1e40 reviewed Player and scene actor lifetimes

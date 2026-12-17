@@ -2409,3 +2409,10 @@ Twenty-three functions match across 14,848 instruction bytes
 and 296 jump table bytes with 784 bytes of row and blast data
 plus two task names. The survey has 4,509 reviewed functions,
 57 generated matches and 1,450 unclassified entries.
+
+## Player loading, starting positions and stage effects
+
+Two functions match across 4,120 instruction bytes and 143 jump
+table bytes with 73 starting vectors, a debug string and 520 BSS
+bytes. The survey has 4,511 reviewed functions, 57 generated
+matches and 1,448 unclassified entries.
