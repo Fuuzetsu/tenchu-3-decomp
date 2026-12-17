@@ -3213,3 +3213,9 @@ Matched 3,263 bytes, including warp storage, the ring and glyph edges,
 stage and cloth placements, geometry records and the two retained K2V
 paths. Tests cover the empty warp groups, UV and ring geometry, and
 the layouts and stage 30 model selection.
+
+## Exception table boundaries
+
+Accounted for three more unwind maps with 116 bytes of separately
+relocated metadata. The build checks 2,732 exception bytes in total.
+All four folded handlers now have tests for the two surviving tables.

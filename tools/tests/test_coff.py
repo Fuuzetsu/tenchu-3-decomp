@@ -103,19 +103,35 @@ class LinkTest(unittest.TestCase):
 
     def test_folded_unwind(self):
         entries = read_map(Path("config/symbols.txt"))
-        unit = "model/pool_init.cpp"
-        parts = compile_unit(unit)
         addresses = {s: p.address for s, p in entries.items()}
-        sections = {p.index: place(unit, p, entries).address for p in parts}
-        for kind in (".text$x", ".xdata$x"):
-            left, right = [p for p in parts if p.name == kind]
-            owner, alias = [place(unit, p, entries) for p in (left, right)]
-            self.assertFalse(owner.folded)
-            self.assertTrue(alias.folded)
-            self.assertEqual(owner.address, alias.address)
+        pairs = [
+            p for p in entries.values() if p.folded and p.symbol.startswith("__unwind$")
+        ]
+        self.assertEqual(len(pairs), 4)
+        for alias in pairs:
+            parts = compile_unit(alias.unit)
+            sections = {p.index: place(alias.unit, p, entries).address for p in parts}
+            owner = next(
+                p
+                for p in entries.values()
+                if p.address == alias.address and not p.folded
+            )
+            maps = []
+            for h in (owner, alias):
+                entry = entries[h.symbol.replace("__unwind$", "__unwindmap$")]
+                self.assertFalse(entry.folded)
+                part = next(p for p in parts if sections[p.index] == entry.address)
+                maps.append((entry, part))
+            (first, left), (second, right) = maps
+            self.assertNotEqual(first.address, second.address)
+            # Handlers share an address. Both tables retain absolute self-pointers.
             self.assertEqual(
-                left.link(owner.address, addresses, sections),
-                right.link(alias.address, addresses, sections),
+                left.link(first.address, addresses, sections),
+                right.link(first.address, addresses, sections),
+            )
+            self.assertNotEqual(
+                left.link(first.address, addresses, sections),
+                right.link(second.address, addresses, sections),
             )
 
     def test_charm_event_alias(self):

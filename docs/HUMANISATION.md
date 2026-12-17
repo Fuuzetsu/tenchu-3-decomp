@@ -1306,8 +1306,8 @@ follows from the allocator strides and the constructor calls. The
 second matrix in each bone description supplies the bind position.
 Release clears only the first element of a skeleton or group set.
 A model borrows geometry but gets a separate copy of every attachment.
-The pool constructor and destructor share their entire unwind path.
-The map marks the second pair as folded and the linker checks both.
+The pool constructor and destructor share their cleanup code. The
+linker retains separate unwind tables with distinct self-pointers.
 Member-only constructors, array helpers, empty destructors, startup
 routines and the scalar deleting destructor are counted as generated.
 
@@ -10941,3 +10941,12 @@ has three pointers to one mesh and one slot with no known stage
 index. Stage 29 stores the same three area blocks as stage 30 but
 counts only two. The stage 30 shifts retain the sizes of the first
 two meshes and one of the two remaining meshes, in opposite order.
+
+## Exception table boundaries
+
+The cleanup handlers for ModelPool, AudioMixer bank and scene creation,
+the two SoundEffect constructors and MixerThread each have two
+associated tables. Only one table in each pair is referenced from the
+folded handler. Each pair emits identical bytes when linked at the
+same base. At the two retail addresses the pointer to the table itself
+changes. The link map now assigns both addresses for all four pairs.
