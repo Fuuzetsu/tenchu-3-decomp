@@ -130,7 +130,7 @@ void loadItemSelection(void *data)
         for (index = 0; index < MaxCarriedTypes; ++index) {
             carried[index].item = -1;
             carried[index].count = 0;
-            carried[index].flags = 16;
+            carried[index].radius = 16;
         }
         setupLoadout(0, 1);
         if (character == Tesshu) {

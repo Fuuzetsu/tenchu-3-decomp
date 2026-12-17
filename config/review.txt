@@ -1266,7 +1266,9 @@
 002c03e0 002c03e0 reviewed Listener tracking and sound mixing
 002c0400 002c0400 reviewed Actor sound range and room selection
 002c0420 002c0e20 reviewed Inventory and carried items
+002c0ef0 002c2f70 reviewed Item selection, icons and playback
 002c3060 002c3620 reviewed Inventory and carried items
+002c3720 002c4890 reviewed Item selection, icons and playback
 002c4a10 002c5160 reviewed Character portrait flames
 002c56f0 002c57b0 reviewed Single-player character selection
 002c5d00 002c63b0 reviewed Character selection scenery and shadows

@@ -33,7 +33,7 @@ void recordLoadout(void *task)
     saved->extra &= ~0x80;
     if (extraItems[display->player].size)
         saved->extra |= 0x80;
-    if ((signed char)extraItems[display->player].slots[0].flags % 2 == 0) {
+    if (extraItems[display->player].slots[0].blink % 2 == 0) {
         // Even values keep the extra item visible.
     } else {
         saved->extra &= ~0x80;

@@ -147,7 +147,7 @@ static void displays()
                 for (int j = 0; j < n; ++j)
                     bag.slots[j] = {short(j - 1), (unsigned char)(j + 11), 0};
                 extra.size = 1;
-                extra.slots[0].flags = start;
+                extra.slots[0].blink = start;
                 recordLoadout(&display);
                 Loadout dest = {};
                 display.bag = &dest;

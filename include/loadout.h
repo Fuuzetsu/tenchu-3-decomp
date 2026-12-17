@@ -18,7 +18,7 @@ enum ItemFlags {
 struct ItemSlot {
     short item;
     unsigned char count;
-    unsigned char flags;
+    union { unsigned char radius; signed char blink; };
 };
 
 struct Loadout {
@@ -29,7 +29,7 @@ struct Loadout {
     signed char previous;
     signed char pending;
     short pendingItem;
-    int unknown08, unknown0c;
+    int unknown08, quickItem;
     int equipped;
     int (*stageAction)(int item);
     union {

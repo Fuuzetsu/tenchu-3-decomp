@@ -58,7 +58,7 @@ int useSelectedItem(int state, Loadout *bag)
             for (item = bag->selected; item < bag->size; ++item) {
                 bag->slots[item].item = bag->slots[item + 1].item;
                 bag->slots[item].count = bag->slots[item + 1].count;
-                bag->slots[item].flags = bag->slots[item + 1].flags;
+                bag->slots[item].radius = bag->slots[item + 1].radius;
             }
             if (bag->cursor >= bag->size)
                 bag->cursor = 0;
@@ -87,7 +87,7 @@ int consumeItem(int code, Loadout *bag)
             for (; i < bag->size; ++i) {
                 bag->slots[i].item = bag->slots[i + 1].item;
                 bag->slots[i].count = bag->slots[i + 1].count;
-                bag->slots[i].flags = bag->slots[i + 1].flags;
+                bag->slots[i].radius = bag->slots[i + 1].radius;
             }
             bag->previous = bag->selected;
             bag->selected = -1;
@@ -116,7 +116,7 @@ void discardItem(int code, Loadout *bag)
     for (; i < bag->size; ++i) {
         bag->slots[i].item = bag->slots[i + 1].item;
         bag->slots[i].count = bag->slots[i + 1].count;
-        bag->slots[i].flags = bag->slots[i + 1].flags;
+        bag->slots[i].radius = bag->slots[i + 1].radius;
     }
 }
 
@@ -144,7 +144,7 @@ int addItem(int code, Loadout *bag, int count)
         bag->slots[i].count = 3;
     else
         bag->slots[i].count = count;
-    bag->slots[i].flags = 0x10;
+    bag->slots[i].radius = 0x10;
     ++bag->size;
     return 1;
 }
@@ -166,7 +166,7 @@ int takeItem(int code, Loadout *bag)
         for (; i < bag->size; ++i) {
             bag->slots[i].item = bag->slots[i + 1].item;
             bag->slots[i].count = bag->slots[i + 1].count;
-            bag->slots[i].flags = bag->slots[i + 1].flags;
+            bag->slots[i].radius = bag->slots[i + 1].radius;
         }
         if (bag->selected != -1 && bag->selected >= bag->size) {
             if (bag->slots[bag->selected - 1].item != bag->slots[bag->selected].item) {
@@ -230,12 +230,12 @@ void restoreItem(int code, Loadout *bag)
     for (i = bag->size; i > bag->previous; --i) {
         bag->slots[i].item = bag->slots[i - 1].item;
         bag->slots[i].count = bag->slots[i - 1].count;
-        bag->slots[i].flags = bag->slots[i - 1].flags;
+        bag->slots[i].radius = bag->slots[i - 1].radius;
     }
     ++bag->size;
     bag->slots[bag->previous].item = code;
     bag->slots[bag->previous].count = 1;
-    bag->slots[bag->previous].flags = 0x10;
+    bag->slots[bag->previous].radius = 0x10;
     bag->lastCursor = bag->previous;
     bag->selected = bag->lastCursor;
     bag->previous = 0x7f;

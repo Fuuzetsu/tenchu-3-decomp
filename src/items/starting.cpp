@@ -32,7 +32,7 @@ void giveStartingItems(int player)
     for (index = 0; index < size; ++index) {
         loadouts[player].slots[loadouts[player].size].count = preset[index].count;
         loadouts[player].slots[loadouts[player].size].item = preset[index].item;
-        loadouts[player].slots[loadouts[player].size].flags = 0x10;
+        loadouts[player].slots[loadouts[player].size].radius = 0x10;
         ++loadouts[player].size;
     }
 }

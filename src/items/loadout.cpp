@@ -30,7 +30,7 @@ void resetLoadout(int player)
     loadouts[player].pending = 0;
     loadouts[player].slots[0].count = 1;
     loadouts[player].slots[0].item = 0;
-    loadouts[player].slots[0].flags = 0x10;
+    loadouts[player].slots[0].radius = 0x10;
     extraItems[player].size = 0;
 }
 
@@ -57,6 +57,6 @@ void setupLoadout(int player, int reset)
     if (reset == 1) {
         resetLoadout(player);
         loadouts[player].unknown08 = 0;
-        loadouts[player].unknown0c = 3;
+        loadouts[player].quickItem = 3;
     }
 }

@@ -8756,3 +8756,35 @@ The packet test checks both languages, the half-scale symbol,
 the pulse, vibration, spark velocity, atlas coordinates and
 colour, suppression for remote players and shutdown. It also
 passes AddressSanitizer and UBSan.
+
+## Item selection, icons and playback
+
+The HUD points at the loadout inside the player actor. Down searches
+that bag for the quick item from the separate player loadout, initially
+item 3. Up returns to the first slot. The Black button moves left and
+a held button cannot immediately repeat during a cursor slide. The
+cursor takes five frames to move 40 pixels, snaps on longer jumps
+and rotates 12 degrees per frame at 50 Hz or 10 otherwise.
+
+The last byte of each carried slot is the icon radius. A selected icon
+grows to 24 pixels. Pending bit 6 starts a shrink, then bit 7 holds
+the request until drawing has reduced the radius to zero. The next
+update consumes the item. Extra items use that same byte as a signed
+blink counter and their count as a three-frame divider.
+
+The 66 atlas regions include the funds icon at index 57. Item 34
+uses its own icon for Rikimaru and indexes a second table relative
+to character 86 otherwise. Both drawing paths assume that a nonzero
+character using that item is in the versus range. The original also
+advances extra icons using the previous icon's already scaled X
+coordinates. The pickup banner assumes local ownership when online.
+The textured explosives label prepares the task sprite and submits
+a separate local sprite, leaving some fields untouched.
+
+Native tests exercise held and fresh input, scrolling, item removal,
+both screen layouts, character tiles, extra items and pickup notices.
+A host frame played on the guest restores the slot order, pickup,
+cursor and one selection sound without using the guest's directional
+input. These tests pass AddressSanitizer and UBSan with automatic
+storage zeroed for untouched packet fields. Network transport and
+the Xbox graphics device are outside the fixture.

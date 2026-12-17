@@ -49,10 +49,10 @@ void updateFundsDisplay(void *task)
     display->sprite.corners[0].y = 0x84c0;
     display->sprite.corners[1].y = 0x8640;
     prepareSprite(&display->sprite, 2);
-    display->sprite.uv[0].u = (short)fundsIcon.left;
-    display->sprite.uv[0].v = (short)fundsIcon.top;
-    display->sprite.uv[1].u = (short)fundsIcon.right;
-    display->sprite.uv[1].v = (short)fundsIcon.bottom;
+    display->sprite.uv[0].u = (short)itemRegions[FundsTile].left;
+    display->sprite.uv[0].v = (short)itemRegions[FundsTile].top;
+    display->sprite.uv[1].u = (short)itemRegions[FundsTile].right;
+    display->sprite.uv[1].v = (short)itemRegions[FundsTile].bottom;
     if (!(gameFlags & GamePaused)) {
         if (display->amount < (short)playerActors[0]->collectedFunds)
             display->amount += 5;

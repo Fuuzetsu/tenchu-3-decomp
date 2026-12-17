@@ -7,10 +7,10 @@ struct StageHud : Task {
     unsigned short phase, unknown22;
     unsigned char unknown24[5];
     signed char closing;
-    unsigned short unknown2a, alert, unknown2e, unknown30, player;
+    unsigned short cursorMoving, alert, unknown2e, unknown30, player;
     float alertScale, proximity;
     unsigned unknown3c;
-    void *itemState;
+    Loadout *bag;
 };
 
 struct HealthDisplay : Task {
@@ -33,7 +33,8 @@ struct HudRegion {
     int left, top, right, bottom;
 };
 
-extern HudRegion healthDigits[10], fundsDigits[10], fundsIcon;
+extern HudRegion healthDigits[10], fundsDigits[10], itemRegions[66];
+enum { FundsTile = 57 };
 void drawHealthNumber(SpritePacket *sprite, int x, int y, int value, int style);
 void drawFundsNumber(SpritePacket *sprite, int x, int y, int value);
 void updateFundsDisplay(void *task);

@@ -2562,3 +2562,9 @@ matches and 1,201 unclassified entries.
 Eight functions match across 6,902 instruction bytes and 64 table
 bytes. The survey has 4,750 reviewed functions, 79 generated
 matches and 1,193 unclassified entries.
+
+## Item selection, icons and playback
+
+Fourteen functions match across 13,282 instruction bytes and 28
+table bytes. The survey has 4,764 reviewed functions, 79 generated
+matches and 1,179 unclassified entries.

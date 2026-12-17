@@ -32,7 +32,7 @@ int removePlayerItem(int player, int code)
     for (; i < loadouts[player].size; ++i) {
         loadouts[player].slots[i].item = loadouts[player].slots[i + 1].item;
         loadouts[player].slots[i].count = loadouts[player].slots[i + 1].count;
-        loadouts[player].slots[i].flags = loadouts[player].slots[i + 1].flags;
+        loadouts[player].slots[i].radius = loadouts[player].slots[i + 1].radius;
     }
     --loadouts[player].size;
     return 1;
@@ -51,5 +51,5 @@ void setExtraItem(int player, int item)
         ++extraItems[player].size;
     extraItems[player].slots[i].item = item;
     extraItems[player].slots[i].count = 2;
-    extraItems[player].slots[i].flags = 10;
+    extraItems[player].slots[i].blink = 10;
 }

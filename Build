@@ -100,8 +100,12 @@ case "${1:-}" in
         src/system/{block_pool,game_state,task}.cpp src/results/score.cpp -o .build/test-gauge
     .build/test-gauge
     "${host[@]}" -ftrivial-auto-var-init=zero tools/tests/health.cpp src/math/{truncate,projection}.cpp \
-        src/stage/{health_bars,health_digits,health_hud,health_queue,player_hud,player_gauge,alert_display,alert_symbol,alert_sparks}.cpp -o .build/test-health
+        src/stage/{health_bars,health_digits,item_tiles,health_hud,health_queue,player_hud,player_gauge,alert_display,alert_symbol,alert_sparks}.cpp -o .build/test-health
     .build/test-health
+    "${host[@]}" -ftrivial-auto-var-init=zero tools/tests/item_display.cpp \
+        src/stage/{item_display,item_controls,item_icons,item_tiles,item_cursor,pickup_notice,hud_frames,health_digits}.cpp \
+        src/items/{defaults,selection,carried,loadout}.cpp src/math/{matrix,copy,vector,rotation,transform,projection,truncate}.cpp -o .build/test-item_display
+    .build/test-item_display
     "${host[@]}" tools/tests/attachments.cpp \
         src/math/{copy,orientation,projection,transform,truncate,vector}.cpp \
         src/stage/{attachment,attachment_model,attachment_pair}.cpp \
