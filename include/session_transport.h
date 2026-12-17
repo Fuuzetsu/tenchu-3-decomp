@@ -11,6 +11,9 @@ struct SessionSocket {
     ~SessionSocket();
     int open(int type);
     int bind(SessionAddress *address);
+    int connect(SessionEndpoint *address);
+    int listen(int backlog);
+    void select(int *readable, int *writable, int *exception);
     int control(unsigned command, unsigned *value);
     int option(int level, int option, const void *value, int bytes);
     void setNonblocking(int enabled);
@@ -27,6 +30,8 @@ struct SessionSocket {
 struct SocketStartupData { unsigned char data[400]; };
 extern "C" {
 int __stdcall XNetStartup(void *parameters);
+int __stdcall XNetCleanup();
+int __stdcall WSACleanup();
 int __stdcall WSAStartup(unsigned short version, SocketStartupData *data);
 int __stdcall XOnlineStartup(void *parameters);
 int __stdcall closesocket(int socket);

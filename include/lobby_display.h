@@ -18,6 +18,12 @@ extern SpriteLayout lobbyPrompts[41];
 extern int holdFade;
 extern unsigned localPressedButtons;
 
+enum NoticeAction {
+    DismissNotice = 10, ConfirmNotice = 11,
+    CancelLogin = 110, ResetLogin = 111, RetryLogin = 112,
+    SkipMessage = 115, AccountOptions = 200, ReturnToLobby = 300
+};
+
 struct LobbyNotice {
     unsigned code;
     int layout, firstPrompt, secondPrompt, thirdPrompt;

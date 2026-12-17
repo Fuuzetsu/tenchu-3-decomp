@@ -8680,3 +8680,40 @@ Its last field at 0x5aa364 supplies the quality pointer used by
 the join request. The other path uses the 130-byte public result.
 The sign-in code also identifies the four passcode bytes at offset
 32 and the per-user result at offset 108 in each account record.
+
+## Online lobby controller
+
+One callback at 0x2b5f0 covers 113 phases. The source keeps a single
+switch with separate includes for sign-in, menu controls, searches,
+joining, invitations, hosting, the two player summaries and exit.
+The task has space for 16 accounts, four sign-in slots, a four-byte
+passcode and 50 sprites. It displays five accounts or hosts per page.
+Incoming invitations take priority over requests for three seconds.
+
+The default versus search spans one level on either side of the
+local rank with a lower limit of zero. The other choices use that
+rank as one bound. Co-op leaves both ends unrestricted. When there
+are no results the quick path offers to host, while the custom path
+waits up to 60 seconds before retrying. The host and guest repeat
+signal 2 until the peer acknowledges. Only versus requests both stat
+records and applies a provisional loss. Each summary lasts 240 frames.
+
+Several unusual details are intentional. The custom list reads its
+row count inside the draw condition and uses it in the Down path
+outside that condition. If the dialog is still opening, the count
+can be uninitialized. The host decrements the unsigned public vacancy
+count even for private matches, where it wraps from zero. Following a
+compatible invitation calls the friend request acceptance helper.
+The music restart path writes the next phase twice. Disconnect and
+invitation interruptions have separate recovery paths.
+
+The native fixture runs the game search, advertising, friend list,
+ranking fields and dialog code with synthetic service responses. It
+covers passcode retry, storage changes, alert priority, rank bounds,
+delayed and empty searches, connection cancellation, both sides of
+the handshake, invitation lookup, guest rejection, private slot
+wraparound, the summaries, a link interruption and sign-out. It
+passes AddressSanitizer and UBSan on those paths. The fixture uses
+open dialogs. It does not exercise an uninitialized row count or
+contact a live service. External service and voice wrapper names
+describe their apparent roles at the call sites.

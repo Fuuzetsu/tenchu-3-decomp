@@ -47,7 +47,7 @@ extern unsigned onlinePort, microphonePorts, headphonePorts;
 extern int headsetReady, headsetConnected, voiceRegistered, speakerOutput;
 extern int voiceMode, showPresence, signedIn;
 extern NetworkSessionId joinedSession;
-extern void *voiceDevice, *defaultVoiceMode;
+extern void *voiceDevice, *defaultVoiceMode, *idleVoiceMode;
 extern unsigned char microphoneType, headphoneType;
 extern SessionVoiceCallbacks voiceCallbacks;
 extern VoiceMask voiceMasks[5];

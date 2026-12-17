@@ -140,13 +140,13 @@ void loadLobby(void *data)
         ++current->phase;
         break;
     case 2:
-        current->unknown990 = 0;
+        current->unusedNotification = 0;
         current->notification = 0;
         current->title = -1;
         current->friendMenuOpen = 0;
         current->leaving = 0;
         holdFade = 0;
-        current->unknown34 = 0;
+        current->ready = 0;
         current->notificationTimer.reset();
     case 3:
         startFade(15, FromBlack);

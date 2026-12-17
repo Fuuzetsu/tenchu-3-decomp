@@ -107,6 +107,7 @@ struct SessionTimer {
     int isRunning();
     float seconds();
     void restart();
+    void stop();
 };
 
 extern SessionTimer linkTimer, heartbeatTimer, recordTimer;
@@ -128,7 +129,11 @@ struct VoiceService {
     void pump();
     int start(void *device, VoiceConfig *config, VoiceCallbacks *callbacks);
     void enable(int value);
+    void stop();
+    void stopRecording();
     void registerLocal(unsigned port);
+    void registerRemote(SessionUser user);
+    void setPriority(SessionUser user, unsigned port, int priority);
     void unregisterLocal(unsigned port);
     void routeToSpeakers(unsigned port, int enabled);
     void headsetStatus(unsigned port, unsigned *state);
@@ -144,6 +149,10 @@ struct OnlineTasks {
     int state[4];
     void *task[4];
     int pump();
+    void start();
+    void startMuteList(unsigned port);
+    void stopMuteLists();
+    void stop();
     int isMuted(unsigned port, SessionUser user);
     int mute(unsigned port, SessionUser user);
     int unmute(unsigned port, SessionUser user);

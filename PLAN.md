@@ -2544,3 +2544,9 @@ Twenty-eight functions match across 4,047 instruction bytes.
 Four generated functions match another 86 bytes. The survey
 has 4,733 reviewed functions, 79 generated matches and 1,210
 unclassified entries.
+
+## Online lobby controller
+
+One function matches across 40,911 instruction bytes and 448
+jump table bytes. The survey has 4,734 reviewed functions,
+79 generated matches and 1,209 unclassified entries.

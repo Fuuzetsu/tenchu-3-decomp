@@ -12,12 +12,6 @@ extern "C" int __stdcall requestTitleUpdate(unsigned reason);
 
 DATA_SECTION unsigned localPressedButtons = 0;
 
-enum NoticeAction {
-    DismissNotice = 10, ConfirmNotice = 11,
-    CancelLogin = 110, RetryLogin = 111, ContinueLogin = 112,
-    SkipMessage = 115, ReturnToLobby = 300
-};
-
 LobbyNoticeTask *openLobbyNotice(int *result, LobbyNotice notice)
 {
     LobbyNoticeTask *task = (LobbyNoticeTask *)createTask(updateLobbyNotice, 30010,
@@ -87,17 +81,17 @@ void updateLobbyNotice(void *data)
             break;
         case 0x80151005:
             if (controls & ButtonA)
-                FINISH_NOTICE(RetryLogin)
+                FINISH_NOTICE(ResetLogin)
             break;
         case 0x80151003:
             if (controls & ButtonB)
                 FINISH_NOTICE(CancelLogin)
             if (controls & ButtonA)
-                FINISH_NOTICE(ContinueLogin)
+                FINISH_NOTICE(RetryLogin)
             break;
         case 0x80151002:
             if (controls & ButtonB)
-                FINISH_NOTICE(RetryLogin)
+                FINISH_NOTICE(ResetLogin)
             if (controls & ButtonA) {
                 XGetLaunchInfo(&launchType, &launchInfo);
                 requestTitleUpdate(launchInfo.reason);
