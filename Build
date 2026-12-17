@@ -143,6 +143,13 @@ case "${1:-}" in
         src/stage/{actor_status,enemy_attention,enemy_proximity,get_up_target}.cpp \
         src/math/{angles,orientation,vector,copy,products,distance}.cpp -o .build/test-guard_combat
     .build/test-guard_combat
+    "${host[@]}" tools/tests/boss_combat.cpp \
+        src/stage/{fight_bs00,fight_bs01,fight_bs02,fight_bs03,fight_bs04,fight_bs05,fight_bs05alternate,fight_bs06}.cpp \
+        src/stage/{fight_bs08,fight_bs10,fight_bs11,fight_bs13,fight_bs18,fight_bs19,fight_bs21,fight_bs22,fight_duel}.cpp \
+        src/stage/{boss_attacks,boss_tactics,enemy_tactics,enemy_aim,enemy_pursuit,enemy_focus,enemy_notice}.cpp \
+        src/stage/{actor_status,enemy_attention,enemy_proximity,get_up_target}.cpp src/items/carried.cpp \
+        src/math/{angles,orientation,vector,copy,products,distance}.cpp -o .build/test-boss_combat
+    .build/test-boss_combat
     "${host[@]}" tools/tests/boss_attacks.cpp \
         src/stage/{boss_attacks,enemy_notice}.cpp src/items/carried.cpp \
         src/math/{angles,vector,copy,products,distance}.cpp -o .build/test-boss_attacks

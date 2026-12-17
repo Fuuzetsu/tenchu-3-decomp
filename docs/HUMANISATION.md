@@ -9093,3 +9093,47 @@ remains in the bag. The host test exercises every command, all roll
 pairs and both timing modes. It uses the game inventory and enemy
 item code with the animation and item-start calls supplied by the
 fixture. AddressSanitizer and UBSan pass.
+
+## Boss and duel combat decisions
+
+The 18 BS and three PL combat responses use 27 tactic profiles.
+BS02 checks for opponents 26 and 27. BS03 and BS06 group opponents
+1 and 2 together and give 0 its own profile. Their switches leave
+the pointers empty for other character IDs. The alternate BS05
+response checks split-screen mode. BS08 selects by enemy ID. BS21
+and BS22 still read the target's character but use the same profile
+for every value. Names follow the placement and response tables.
+
+Most of these handlers store the pending defeat source even before
+checking the player event flags. Several can counter a visible attack
+before rolling a tactic. Some restart pursuit beyond the outer range
+in phases 10 through 40 and others exclude 40. BS10 skips the slot
+check and uses a fixed aim timeout of 60. Its follow-up takes two
+calls even when the actor is already free to attack. BS13 and BS19
+decrement the step timer before testing it in phases 41 and 42.
+
+BS02 can set aside item 10003 once per encounter. For positive max
+health the test below 30 percent covers the entire 20 percent branch
+that follows. Even at 10 percent a failed roll consumes only one draw.
+PL20 uses the same short at actor offset 0x528 to remember whether it
+has tried that item. PL01 has a separate helper for 10023. BS02 and
+BS18 have an empty attack slot which folds into the existing empty
+callback at 0x13c50. It adds no unique instructions.
+
+BS08 and BS18 use two pairs of points in stage 3. They select the
+point farther from the target in the XZ plane, preferring point zero
+on equality. A raw angular difference below a quarter turn selects
+forward movement. The reverse route uses Down for BS08 and action 20
+for BS18. The turning correction on subsequent frames wraps to a
+half turn in either direction. Retreat ends within 100 units or when
+the countdown crosses zero. The field at 0x528 stores the direction
+choice for these bosses.
+
+The host test checks all 24,300 combinations of profile, distance band,
+decision phase and random roll. BS08 contact preempts the table choice.
+The fixture also checks item and health thresholds, the BS22 override,
+step timing, target selection, retreat direction and timeout, and BS02
+timing at both refresh rates. It uses the recovered tactic, attack,
+inventory, heading and pursuit code with fixtures for engagement, sight,
+ground probes, retreat input, voice and action boundaries. AddressSanitizer
+and UBSan pass.

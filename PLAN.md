@@ -2645,3 +2645,13 @@ Verified 49 attack commands comprising 3,829 instruction bytes.
 The survey counts 5,003 reviewed functions, 79 generated matches
 and 940 unclassified entries. The boss combat switches call these
 commands with a pointer to the current frame's input.
+
+## Boss and duel combat decisions
+
+Matched 21 boss and duel handlers and a PL01 item helper. They
+add 37,178 instruction bytes and 3,376 jump-table bytes. The host
+fixture checks 24,300 decisions and multi-frame combat sequences.
+All 64 distinct combat handlers in the enemy response table now
+match. The survey counts 5,025 reviewed functions, 79 generated
+matches and 918 unclassified entries. Individual attacks, animation
+callbacks and other actor behavior remain.

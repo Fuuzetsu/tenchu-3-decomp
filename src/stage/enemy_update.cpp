@@ -136,7 +136,7 @@ void updateEnemy(void *task)
         actor->scriptFlags = 0;
         actor->unknown52e = 0;
         actor->unknown52c = 0;
-        actor->unknown52a = 0;
+        actor->emergencyItemChosen = 0;
         actor->commandCounter = 0;
         actor->buttonBDelay = 0;
         actor->buttonBWindow = 0;

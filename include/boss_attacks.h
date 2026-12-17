@@ -53,3 +53,4 @@ void startBossAction59(Actor *actor, unsigned *cmd);
 void queueBs21Action57(Actor *actor, unsigned *cmd);
 void rollBs22Attack(Actor *actor, unsigned *cmd);
 void rollBs22BackAttack(Actor *actor, unsigned *cmd);
+void skipBossAttack(Actor *actor, unsigned *cmd);

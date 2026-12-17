@@ -302,8 +302,8 @@ struct Actor : CollisionBody {
     unsigned short enemyVariant, enemyMode;
     float playerDistance[2];
     float hoverGround, unknown524;
-    short commandCounter;
-    short unknown52a, unknown52c, unknown52e, unknown530;
+    union { short commandCounter, emergencyItem, advanceToPoint; };
+    short emergencyItemChosen, unknown52c, unknown52e, unknown530;
     short blockedFrames, recoveryFrames, unknown536;
     unsigned hitFlags;
     short lostTargetFrames, alertHistory, knockdownTime;
