@@ -2457,3 +2457,10 @@ Thirty-one functions match across 2,986 instruction bytes and a
 44-byte dispatch table. Six startup functions also match. The
 survey has 4,583 reviewed functions, 72 generated matches and
 1,376 unclassified entries.
+
+## Versus rankings and provisional losses
+
+Seven functions match across 3,734 instruction bytes and 157
+dispatch table bytes. Two ranking records and one score record
+match 48 bytes of initial data. The survey has 4,590 reviewed
+functions, 72 generated matches and 1,369 unclassified entries.

@@ -6,6 +6,7 @@
 #include "environment.h"
 #include "fade.h"
 #include "mission.h"
+#include "lobby_results.h"
 #include "movie.h"
 #include "packet_api.h"
 #include "save_task.h"
@@ -73,7 +74,7 @@ void setSessionInterruption(int flag) { sessionInterrupted = flag; }
 void setLocalPlayers(int count) { assert(count == 2); }
 void setupLoadout(int, int) {}
 void giveStartingItems(int) { ++items; }
-int beginLobbyUpdate(int mode) { return mode; }
+LobbyUpdateTask *beginLobbyUpdate(int broadcast) { return nullptr; }
 
 TextureCache::TextureCache() {}
 TextureCache::~TextureCache() {}

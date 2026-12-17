@@ -8382,3 +8382,33 @@ in-memory transport, synthetic accounts and fixed clock samples.
 They cover both join outcomes, address failure, quality limits,
 settings transfer, disabled capture and five-record flushes.
 They pass under AddressSanitizer and UBSan.
+
+## Versus rankings and provisional losses
+
+The winner byte uses player one for the host. Both peers update
+their local record first. A draw resets only the local streaks.
+The points formula rewards a win over a higher level more heavily
+and charges no points for losing to a higher level. Arithmetic
+on the score uses signed 32-bit totals even though the service
+field holds 64 bits.
+
+In mode zero the game records a provisional defeat and deducts
+`5 × (level + 1)²` points. If that would leave a negative balance it clears
+both the balance and the deduction. A later reversal subtracts
+the provisional defeat but cannot restore those points.
+
+The upload task uses thresholds of 501, 2001 and 4001. At the top
+threshold it writes a separate ranking board and reads two service
+fields. A position below 30 percent of the population, or at least
+5000 points with a win rate of at least 60 percent, promotes the
+player to level four. It writes eight ordinary fields and can send
+all nine to the peer before taking a new provisional loss. Failed
+polls restart at the ranking write, even on an ordinary upload.
+The fourth failure ends the task.
+
+Native tests cover both player roles and all 25 level pairings,
+score limits, promotion, demotion, pending requests, retries and
+the transmitted score before the deduction. They pass under
+AddressSanitizer and UBSan. The names on the external ranking
+service calls describe their observed use. No live service is
+needed for these checks.

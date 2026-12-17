@@ -91,6 +91,7 @@
 00040070 00040210 reviewed Lobby records, joining a game and outgoing voice
 00040230 00040230 reviewed Session sockets, routing and extra guests
 00040290 00040290 reviewed Lobby records, joining a game and outgoing voice
+000402d0 000411d0 reviewed Versus rankings and provisional losses
 00041230 00041230 reviewed Session sockets, routing and extra guests
 00041330 00041330 reviewed Lobby records, joining a game and outgoing voice
 00041500 00041560 reviewed Session sockets, routing and extra guests

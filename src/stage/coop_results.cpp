@@ -4,11 +4,11 @@
 #include "linkage.h"
 #include "mission.h"
 #include "session_packet.h"
+#include "lobby_results.h"
 
 DATA_SECTION int resumeLobby = 0;
 void prepareMissionMenu();
 void setLocalPlayers(int count);
-int beginLobbyUpdate(int mode);
 
 void showCoopResults(void *data)
 {

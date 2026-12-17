@@ -178,6 +178,9 @@ case "${1:-}" in
         src/stage/{session_packet,session_join,session_reply,session_quality,session_voice,session_signals}.cpp \
         src/stage/{lobby_stats,lobby_tables,session_records,session_timers,session_update}.cpp -o .build/test-session_join
     .build/test-session_join
+    "${host[@]}" tools/tests/lobby_results.cpp \
+        src/stage/{lobby_stats,lobby_tables,lobby_update,lobby_results,session_packet}.cpp -o .build/test-lobby_results
+    .build/test-lobby_results
     "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
         src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \
         src/audio/{music,names,playback,position,sample,spatial,stream,track_cache}.cpp -o .build/test-audio
