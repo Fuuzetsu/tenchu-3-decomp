@@ -571,14 +571,30 @@
 001b45c0 001b4bb0 reviewed Sentry, ranged and melee combat decisions
 001b5b30 001b6ec0 reviewed Sentry, ranged and melee combat decisions
 001b90b0 001b9620 reviewed Sentry, ranged and melee combat decisions
+001bba70 001bba70 reviewed Remaining regular enemy combat responses
 001bc1a0 001bc580 reviewed Gero spray, trails and ground marks
 001bc670 001bc670 reviewed Fire breath and moving contacts
+001bc7c0 001bcda0 reviewed Remaining regular enemy combat responses
 001bd530 001bda10 reviewed Fire breath and moving contacts
+001be6f0 001be6f0 reviewed Remaining regular enemy combat responses
 001c05a0 001c05a0 reviewed Enemy decisions, guard conversations and action cleanup
+001c0f70 001c0f70 reviewed Remaining regular enemy combat responses
+001c1eb0 001c1eb0 reviewed Remaining regular enemy combat responses
+001c3870 001c3fb0 reviewed Remaining regular enemy combat responses
 001c5390 001c5390 reviewed Civilian routes, reactions and movement
+001c54c0 001c54c0 reviewed Remaining regular enemy combat responses
+001c7430 001c7430 reviewed Remaining regular enemy combat responses
+001c8410 001c8410 reviewed Remaining regular enemy combat responses
+001ca050 001ca620 reviewed Remaining regular enemy combat responses
 001cb090 001cb090 reviewed Enemy decisions, guard conversations and action cleanup
+001cb140 001cb140 reviewed Remaining regular enemy combat responses
 001cb760 001cb760 reviewed Sentry, ranged and melee combat decisions
+001cbdf0 001cc550 reviewed Remaining regular enemy combat responses
+001cd820 001cd820 reviewed Remaining regular enemy combat responses
+001cf840 001cfe20 reviewed Remaining regular enemy combat responses
+001d1020 001d1020 reviewed Remaining regular enemy combat responses
 001d1650 001d1d50 reviewed Sentry, ranged and melee combat decisions
+001d2720 001d2720 reviewed Remaining regular enemy combat responses
 001d2f80 001d4d80 reviewed Enemy decisions, guard conversations and action cleanup
 001d4ea0 001d51f0 reviewed Enemy archive and route search
 001d52c0 001d6030 reviewed Enemy placement and patrol commands

@@ -5,6 +5,8 @@
 #include "test_vectors.h"
 
 unsigned gameFlags, heldButtons[2];
+StageActors stageActors;
+static ActorType type;
 static Actor enemy, target;
 static int samples[5], draws, voice, engaged;
 static unsigned retreat;
@@ -30,7 +32,10 @@ int holdEnemyPosition(Actor *) { return 0; }
 float floorHeightAhead(Actor *, float) { return 0; }
 int canSeeActor(float *, Actor *, Actor *, unsigned) { return 1; }
 
-enum Style { Sentry, Ranged, Combo, Melee, ShortMelee };
+enum Style {
+    Sentry, Ranged, Combo, Melee, ShortMelee,
+    ContactAttack, Em06, Counter, Em08, Em09, Em10, Em15, Em23, Em25, Em11Type66
+};
 
 struct Profile {
     EnemyResponse respond;
@@ -61,12 +66,36 @@ static Profile profiles[] = {
     {fightEm05Type58, &em05Type58Tactics, Ranged, 1500, 400, 1500},
     {fightEm18Type74, &em18Type74Tactics, Ranged, 1500, 400, 1500},
     {fightEm00Type109, &em00Type109Tactics, Ranged, 1500, 400, 1500},
-    {fightEm00Type110, &em00Type110Tactics, Combo, 330, 400, 500}
+    {fightEm00Type110, &em00Type110Tactics, Combo, 330, 400, 500},
+    {fightEm11Type65, &em11Type65Tactics, Combo, 330, 400, 500},
+    {fightEm18Type75, &em18Type75Tactics, Combo, 400, 400, 500},
+    {fightEm28, &em28Tactics, Melee, 340, 360, 500},
+    {fightEm28Variant, &em28VariantTactics, Melee, 340, 360, 500},
+    {fightEm18Type73, &em18Type73Tactics, Sentry, 400, 250, 550},
+    {fightEm24, &em24Tactics, Sentry, 180, 300, 450},
+    {fightEm29, &em29Tactics, Sentry, 180, 300, 400},
+    {fightEm30, &em30Tactics, Sentry, 250, 320, 550},
+    {fightEm12Type67, &em12Type67Tactics, ContactAttack, 400, 350, 450},
+    {fightEm12Type68, &em12Type68Tactics, ContactAttack, 400, 350, 450},
+    {fightEm22, &em22Tactics, ContactAttack, 400, 350, 450},
+    {fightEm06, &em06Tactics, Em06, 340, 360, 450},
+    {fightEm07, &em07Tactics, Counter, 400, 380, 600},
+    {fightEm17, &em17Tactics, Counter, 400, 380, 600},
+    {fightEm08, &em08Tactics, Em08, 600, 400, 700},
+    {fightEm09, &em09Tactics, Em09, 500, 400, 800},
+    {fightEm10, &em10Tactics, Em10, 500, 400, 700},
+    {fightEm23, &em23Tactics, Em23, 400, 350, 450},
+    {fightEm25, &em25Tactics, Em25, 1500, 400, 1500},
+    {fightEm15, &em15Tactics, Em15, 300, 400, 800},
+    {fightEm11Type66, &em11Type66Tactics, Em11Type66, 1500, 400, 1500}
 };
 
 static void reset(int phase, float distance)
 {
+    stageActors = {};
+    type = {};
     enemy = {};
+    enemy.type = &type;
     target = {};
     enemy.enemyTarget = &target;
     target.position.z = -distance;
@@ -95,7 +124,9 @@ static void checkAttack(Style style, int index, unsigned buttons)
     }
     switch (style) {
     case Sentry:
-        if (index == 2 || index == 3) {
+        if (index == 5) {
+            assert(!buttons && enemy.behaviorPhase == 40);
+        } else if (index == 2 || index == 3) {
             assert(!buttons && enemy.behaviorPhase == 41);
             assert(enemy.queuedInput == (index == 3 ? 0x20000u : 0u));
         } else {
@@ -139,6 +170,37 @@ static void checkAttack(Style style, int index, unsigned buttons)
             assert(index == 5 && !buttons && !enemy.queuedInput && enemy.behaviorPhase == 40);
         }
         break;
+    default:
+        // Each entry gives the buttons, following phase and queued input.
+        // An omitted slot is unreachable. EM23 slot 5 actually rolls,
+        // but has no handler and leaves the phase unchanged.
+        struct Outcome {
+            unsigned buttons;
+            int phase;
+            unsigned queued;
+        };
+        static const unsigned special = LeftTrigger | ButtonX;
+        static const Outcome outcomes[][6] = {
+            {{ButtonX, 35, 0}, {}, {}, {}, {ButtonB, 34, 0}},                    // Contact
+            {{ButtonX, 12, 0}, {0, 41, 0}, {0, 45, 0}, {special, 12, 0}},        // EM06
+            {{ButtonX, 35, 0}, {0, 42, 0}, {0, 41, 0}},                         // EM07, EM17
+            {{ButtonX, 35, 0}, {0, 41, 0}, {special, 35, 0},
+             {0, 20, 2}, {0, 20, 1}, {ButtonB, 35, 0}},                         // EM08
+            {{ButtonX, 35, 0}, {special, 36, 0}, {0, 10, 1}},                   // EM09
+            {{ButtonX, 35, 0}, {ButtonX | Up, 35, 0}, {special, 35, 0},
+             {0, 41, 0}, {0, 35, 2}, {ButtonB, 35, 0}},                         // EM10
+            {{0, 41, 0}, {0, 40, 2}, {0, 40, 0x40000}, {ButtonX, 35, 0},
+             {}, {ButtonB, 35, 0}},                                             // EM15
+            {{ButtonX, 35, 0}, {ButtonX | Up, 35, 0}, {special, 35, 0},
+             {0, 41, 0}, {ButtonB, 35, 0}, {0, 40, 0}},                         // EM23
+            {{special, 35, 0}, {0, 35, 2}, {0, 41, 0x20000}, {ButtonB, 35, 0}},  // EM25
+            {{ButtonX, 35, 0}, {0, 35, 2}, {special, 35, 0},
+             {ButtonX, 35, 0}, {0, 41, 0}}                                      // EM11 type 66
+        };
+        assert(index >= 0 && index < 6);
+        const Outcome &expected = outcomes[style - ContactAttack][index];
+        assert(buttons == expected.buttons && enemy.behaviorPhase == expected.phase);
+        assert(enemy.queuedInput == expected.queued);
     }
 }
 
@@ -179,6 +241,7 @@ static void checkProfile(const Profile &profile)
     reset(10, profile.farRange);
     assert(!profile.respond(&enemy) && !draws && enemy.behaviorPhase == 40);
     assert(!profile.respond(&enemy) && !draws && enemy.behaviorPhase == 40);
+    enemy.combatFlags &= ~InhibitPatrolAction;
     ++enemy.targetDistance;
     assert(profile.respond(&enemy) == Up && enemy.behaviorPhase == 1);
 }
@@ -239,9 +302,118 @@ static void transitions()
     assert(fightEm04Variant56(&enemy) == Up && !enemy.queuedInput);
 }
 
+static void checkVariants()
+{
+    for (int roll = 0; roll < 100; ++roll) {
+        reset(40, 250);
+        samples[1] = roll;
+        assert(fightEm29(&enemy) == ButtonX && draws == 2);
+        assert(enemy.attackVariant == (roll < 50 ? 1 : roll < 70 ? 2 : 0));
+        reset(40, 250);
+        samples[1] = roll;
+        assert(fightEm30(&enemy) == ButtonX && draws == 2);
+        assert(enemy.attackVariant == (roll < 20 ? 1 : roll < 50 ? 2 : 0));
+    }
+}
+
+static void checkCounters()
+{
+    const EnemyResponse counters[] = {fightEm07, fightEm17};
+    for (EnemyResponse counter : counters) {
+        reset(40, 300);
+        target.stateFlags = 0x400;
+        assert(!counter(&enemy) && draws == 1 && enemy.behaviorPhase == 12);
+        reset(40, 300);
+        target.stateFlags = 0x401;
+        assert(counter(&enemy) == ButtonX && draws == 1);
+        reset(41, 300);
+        enemy.behaviorTimer = 60;
+        assert(!counter(&enemy) && enemy.behaviorPhase == 42 && enemy.behaviorTimer == 59);
+        reset(41, 300);
+        assert(counter(&enemy) == Up && enemy.behaviorPhase == 41 && enemy.behaviorTimer == -1);
+    }
+    reset(41, 300);
+    for (int i = 0; i < 60; ++i)
+        assert(fightEm06(&enemy) == Up && enemy.behaviorPhase == 41);
+    assert(!fightEm06(&enemy) && enemy.behaviorPhase == 45);
+    assert(fightEm06(&enemy) == ButtonX && enemy.behaviorPhase == 35);
+
+    reset(10, 300);
+    stageActors.playerEventFlags = 4;
+    target.lighting.renderFlags = 0x410000;
+    assert(!fightEm15(&enemy) && !draws);
+    stageActors.playerEventFlags = 0;
+    assert(fightEm15(&enemy) == ButtonB && !draws);
+    target.stateFlags = 0x80;
+    assert(!fightEm15(&enemy) && enemy.behaviorPhase == 0);
+    reset(41, 300);
+    assert(!fightEm15(&enemy) && enemy.queuedInput == 4 && enemy.behaviorPhase == 10);
+}
+
+static void checkContact()
+{
+    reset(40, 300);
+    samples[0] = 60;
+    type.character = 10;
+    assert(fightEm12Type67(&enemy) == ButtonX && enemy.behaviorPhase == 35);
+    const EnemyResponse handlers[] = {fightEm12Type68, fightEm22};
+    for (EnemyResponse handler : handlers) {
+        for (int phase = 20; phase <= 30; phase += 10) {
+            int cutoff = phase == 20 ? 75 : 60;
+            reset(phase, 139);
+            enemy.behaviorTimer = 2;
+            samples[0] = cutoff + 1;
+            samples[1] = cutoff;
+            samples[2] = 55;
+            assert(handler(&enemy) == Down && draws == 1);
+            assert(handler(&enemy) == ButtonB && draws == 3);
+            assert(enemy.behaviorPhase == 34 && enemy.behaviorTimer == 10);
+            enemy.stateFlags = 0x100;
+            enemy.contact = &target;
+            target.category = 4;
+            assert(!handler(&enemy) && enemy.behaviorPhase == 34);
+            target.category = 5;
+            assert(handler(&enemy) == ButtonX && enemy.behaviorPhase == 35);
+
+            reset(phase, 140);
+            enemy.behaviorInput = Right;
+            enemy.behaviorTimer = 1;
+            assert(handler(&enemy) == (phase == 20 ? 0u : unsigned(Right)) && !draws);
+        }
+    }
+}
+
+static void checkEm09()
+{
+    Task effect = {};
+    reset(40, 300);
+    enemy.enemyEffects[3] = &effect;
+    samples[0] = 30;
+    assert(fightEm09(&enemy) == ButtonX && enemy.behaviorPhase == 35);
+    assert((enemy.combatFlags & InhibitPatrolAction) && !fightEm09(&enemy) && draws == 1);
+    reset(35, 501);
+    samples[0] = 81;
+    assert(!fightEm09(&enemy) && enemy.behaviorPhase == 10);
+    reset(35, 500);
+    samples[0] = 80;
+    assert(!fightEm09(&enemy) && enemy.behaviorPhase == 10);
+    reset(35, 500);
+    samples[0] = samples[1] = 81;
+    assert(fightEm09(&enemy) == (LeftTrigger | ButtonX) && enemy.behaviorPhase == 36);
+    for (int i = 11; i <= 29; ++i) {
+        assert(fightEm09(&enemy) == Down && enemy.blockedFrames == i);
+        assert(enemy.behaviorPhase == 37 && !enemy.queuedInput);
+    }
+    assert(fightEm09(&enemy) == Down && enemy.behaviorPhase == 10 && enemy.queuedInput == 1);
+}
+
 int main()
 {
     for (const Profile &profile : profiles)
         checkProfile(profile);
     transitions();
+    checkVariants();
+    checkCounters();
+    checkContact();
+    checkEm09();
 }

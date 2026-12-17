@@ -92,3 +92,42 @@
     } else {                                                   \
         actor->behaviorPhase = 10;                             \
     }
+
+#define RESTART_OUT_OF_RANGE(distance)                                                     \
+    if (actor->behaviorPhase != 20 && actor->behaviorPhase != 30 &&                         \
+        actor->behaviorPhase > 5 && actor->targetDistance > distance && actor->behaviorPhase != 41) \
+        actor->behaviorPhase = 0
+
+#define PURSUE_AND_CHOOSE(profile, range, close, far)         \
+    case 0:                                                  \
+        actor->behaviorFrame = 0;                            \
+        ++actor->behaviorPhase;                              \
+    case 1:                                                  \
+        cmd = pursueAsGuard(actor, 1, range);                \
+        break;                                               \
+    case 10:                                                 \
+        WAIT_FOR_FACING()                                    \
+        SELECT_MODE(profile, close, far);                     \
+        break;                                               \
+    case 12:                                                 \
+        SELECT_MOVEMENT(profile, close, far, 30);             \
+        break
+
+#define TURN_OR_BACKSTEP()                               \
+    case 20:                                             \
+        TRACK_DURING_MOVEMENT()                          \
+        break;                                           \
+    case 30:                                             \
+        if (actor->behaviorTimer-- > 0) {                 \
+            BACKSTEP_IF_CLOSE();                         \
+            if (actor->combatFlags & TargetVisible)       \
+                turnTowardTarget(actor);                 \
+        } else {                                         \
+            actor->behaviorPhase = 10;                   \
+        }                                                \
+        break
+
+#define ATTACK_ALTERNATIVES()                           \
+    case 15: cmd = 0x40000000; break;                   \
+    case 16: actor->behaviorPhase = 12; break;          \
+    case 17: actor->behaviorPhase = 10

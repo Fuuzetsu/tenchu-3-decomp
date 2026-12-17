@@ -2630,3 +2630,11 @@ and 3,195 jump-table bytes. The host fixture checks 13,200 mode
 and attack selections plus phase transitions and exceptions. The
 survey counts 4,933 reviewed functions, 79 generated matches and
 1,010 unclassified entries.
+
+## Remaining regular enemy combat responses
+
+Matched the other 21 EM combat handlers, adding 29,483 instruction
+bytes and 2,927 jump-table bytes. The survey counts 4,954 reviewed
+functions, 79 generated matches and 989 unclassified entries. The
+guard fixture now checks all 43 profiles. The BS and PL combat
+entries still need their attack and movement handlers.

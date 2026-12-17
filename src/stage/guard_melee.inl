@@ -7,7 +7,7 @@
 #else
 #define PURSUIT_RANGE 340.0f
 #define NEAR_RANGE 360.0f
-#ifdef EM03
+#if defined(EM03) || defined(EM28)
 #define FAR_RANGE 500.0f
 #else
 #define FAR_RANGE 450.0f
@@ -56,7 +56,7 @@
             break;
         case 12:
             SELECT_MOVEMENT(PROFILE, NEAR_RANGE, FAR_RANGE, 30);
-#ifndef EM03
+#if !defined(EM03) && !defined(EM28)
             if (action == 8) {
                 if (actor->targetDistance > 200.0f)
                     actor->queuedInput = 0x100;

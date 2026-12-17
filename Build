@@ -139,7 +139,7 @@ case "${1:-}" in
         src/stage/{guard_tactics,boss_tactics,enemy_tactics}.cpp -o .build/test-combat_tactics
     .build/test-combat_tactics
     "${host[@]}" tools/tests/guard_combat.cpp \
-        src/stage/{fight_em00,fight_em02,fight_ranged,guard_tactics,enemy_tactics,enemy_aim,enemy_pursuit}.cpp \
+        src/stage/{fight_em00,fight_em02,fight_ranged,fight_contact,fight_counter,fight_em09,fight_special,fight_variants,enemy_focus,guard_tactics,enemy_tactics,enemy_aim,enemy_pursuit}.cpp \
         src/stage/{actor_status,enemy_attention,enemy_proximity,get_up_target}.cpp \
         src/math/{angles,orientation,vector,copy,products,distance}.cpp -o .build/test-guard_combat
     .build/test-guard_combat

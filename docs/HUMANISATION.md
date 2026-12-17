@@ -9040,3 +9040,32 @@ contact priority, queued and immediate commands, attack variants,
 the two-step follow-up, slot denial and target loss. Engagement,
 retreat, sight, floor and sound calls are supplied by the fixture.
 AddressSanitizer and UBSan pass.
+
+## Remaining regular enemy combat responses
+
+The other 21 handlers complete the EM combat entries in the response
+table. EM11 type 66 shares the ranged pursuit distance but can queue
+a second action as it backs away. EM29 and EM30 draw an extra roll
+for a regular X attack. EM29 chooses variants 1, 2 and 0 in the
+proportions 50/20/30. EM30 uses 20/30/50.
+
+EM07 and EM17 consume the attack roll before checking for target
+state exactly 0x400. A single extra bit changes the result. Their
+phase 41 retreats when the timer starts the frame at zero and advances
+immediately on a positive timer. EM06 instead retreats for 60 frames
+and takes one more frame to advance. EM09 sets the patrol inhibition
+bit even on an empty selection. An occupied effect slot 3 changes
+its special attack to X. In its backstep sequence the first frame
+increments the counter from 10 to 11 and the twentieth queues input 1.
+
+EM12 type 68 and EM22 can try to grab from below 140 units. They
+draw a timer even though they immediately replace it with 10. The
+follow-up waits while the contact flag and a player body are both
+present. Type 67 checks the character ID before committing to B.
+EM15 checks for player events and incoming attacks and uses boss
+pursuit. EM23 can roll slot 5 with no matching case.
+
+The host checks cover 25,800 mode and attack rolls for the 43 profiles,
+plus both variant distributions, distance boundaries, contact loss,
+counter timing and the effect-slot fallback. AddressSanitizer and
+UBSan pass.

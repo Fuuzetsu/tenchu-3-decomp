@@ -9,7 +9,7 @@
         return cmd;
     SAVE_VISIBLE_TARGET()
     if (!(actor->combatFlags & InhibitPatrolAction)) {
-#ifdef EM00_TYPE48
+#if defined(EM00_TYPE48) || defined(EM11_TYPE65)
         CHECK_AIM(1500.0f, 3);
 #else
         CHECK_AIM(500.0f, 3);
@@ -17,7 +17,7 @@
         if (actor->behaviorPhase != 20 && actor->behaviorPhase != 30 &&
             actor->behaviorPhase > 5 && actor->targetDistance > 500.0f)
             actor->behaviorPhase = 0;
-#ifdef EM00_TYPE48
+#if defined(EM00_TYPE48) || defined(EM18_TYPE75)
         CHECK_RETREAT();
 #endif
         switch (actor->behaviorPhase) {
@@ -124,7 +124,7 @@
         default:
             actor->lighting.lightScale.y = FLOAT_COMPONENT(0.0f);
         }
-#ifndef EM00_TYPE48
+#if !defined(EM00_TYPE48) && !defined(EM11_TYPE65) && !defined(EM18_TYPE75)
     } else {
         REPEAT_ATTACK_WHILE_BUSY()
 #endif
