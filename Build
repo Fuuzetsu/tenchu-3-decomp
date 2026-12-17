@@ -199,7 +199,7 @@ case "${1:-}" in
     .build/test-clear_conditions
     "${host[@]}" tools/tests/charm_shots.cpp \
         src/stage/{actor_attack,bs00_actions,bs00_magic,bs04_shot,bs16_actions,bs16_magic,bs19_hadou,eat_bait,enemy_init,fire_action,gunshot}.cpp src/math/{orientation,products}.cpp \
-        src/stage/{actor_action,actor_drop,charm_counter,em08_actions,em08_shot,enemy_focus}.cpp src/math/{matrix,projection,rotation,transform}.cpp \
+        src/stage/{actor_action,actor_drop,charm_counter,em08_actions,em08_shot,em10_actions,em10_hadou,enemy_focus}.cpp src/math/{matrix,projection,rotation,transform}.cpp \
         src/stage/{actor_status,actor_vertical,charm_shots}.cpp src/collision/{body,body_list}.cpp \
         src/system/{block_pool,game_state,task}.cpp src/math/{angles,copy,distance,vector}.cpp -o .build/test-charm_shots
     .build/test-charm_shots

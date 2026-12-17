@@ -3044,3 +3044,9 @@ functions, 79 generated matches and 163 unclassified entries.
 Matched seven functions, 3,921 instruction bytes and 199
 table bytes. The survey counts 5,787 reviewed game functions,
 79 generated matches and 156 unclassified entries.
+
+## EM10 slide, rush and homing shot
+
+Matched five functions, 3,391 instruction bytes, 48 table bytes
+and four data bytes. The survey counts 5,792 reviewed game
+functions, 79 generated matches and 151 unclassified entries.

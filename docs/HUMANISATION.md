@@ -10480,3 +10480,20 @@ every update while active. Its visual effect lasts 20 ticks
 longer than the collision window. The task tests check both
 timing modes, trail retraction, normal expiry and shutdown.
 Both suites pass under AddressSanitizer and UBSan.
+
+## EM10 slide, rush and homing shot
+
+EM10 and EM23 share the slide for action 59. It moves on
+frames 5 through 56, then multiplies the speed by 0.95 after
+each movement. EM10's rush starts braking on the same update
+as its final full-speed step.
+
+The homing shot takes its position from joint 6. Its launch
+delay still permits impacts and accumulates distance with zero
+displacement. The transition to steering advances the timer
+twice. Pitch and yaw adjustments are capped at 0.08 and 0.05
+radians respectively. Natural expiry calls releaseHadou on two
+successive updates, while impact calls it once. Stage shutdown
+skips that call. The shot tests cover these paths, movement
+boundaries and timing at both rates. They pass under
+AddressSanitizer and UBSan.

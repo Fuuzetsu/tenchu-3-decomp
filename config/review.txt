@@ -784,7 +784,9 @@
 001c15e0 001c1b60 reviewed EM09 capture, cloud and trail
 001c1cc0 001c1e60 reviewed Enemy combo decisions and block rates
 001c1eb0 001c1eb0 reviewed Remaining regular enemy combat responses
+001c24f0 001c24f0 reviewed EM10 slide, rush and homing shot
 001c2690 001c2810 reviewed Guard strikes and lunge follow-ups
+001c2bf0 001c31f0 reviewed EM10 slide, rush and homing shot
 001c37e0 001c37e0 reviewed Enemy combo decisions and block rates
 001c3870 001c3fb0 reviewed Remaining regular enemy combat responses
 001c5390 001c5390 reviewed Civilian routes, reactions and movement

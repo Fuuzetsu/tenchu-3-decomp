@@ -319,6 +319,7 @@ struct AttackPulse : AttackBody {
         struct WaveRibbon *ribbon;
         struct FlyingOfuda *effect;
         struct Enchantment *enchantment;
+        struct Hadou *hadou;
         struct IceEffect *ice;
     };
     union { short hit, stopped; };

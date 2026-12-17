@@ -1,3 +1,5 @@
+#include "em10_actions.h"
+#include "hadou.h"
 #include "item_use.h"
 #include "item_actions.h"
 #include "em08_actions.h"
@@ -731,6 +733,120 @@ static void em08Shots()
     em08Firing = false;
 }
 
+ApiMatrix *apiRotateX(ApiMatrix *out, float angle)
+{
+    applyRotationX(out, &identity, angle);
+    return out;
+}
+
+ApiMatrix *apiRotateY(ApiMatrix *out, float angle)
+{
+    applyRotationY(out, &identity, angle);
+    return out;
+}
+
+static Hadou homing;
+static int homingReleases;
+
+Task *createHadou(Vec4 *position)
+{
+    homing.source = position;
+    return &homing;
+}
+
+void releaseHadou(Hadou *effect)
+{
+    assert(effect == &homing);
+    ++homingReleases;
+}
+
+static void em10Shots()
+{
+    for (bool pal : {false, true}) {
+        for (int path : {0, 1, 2, 3, 4}) {
+            resetCaster(pal);
+            homingReleases = hits = counterSounds = 0;
+            em10Hadou(&owner);
+            assert(owner.animation == 125 && !actorBodyCount);
+            owner.flags |= AnimationEnded;
+            em10Hadou(&owner);
+            assert(owner.animation == 123 && counterSounds == 1 && actorBodyCount == 1);
+            auto *shot = static_cast<AttackPulse *>(actorBodies[0]);
+            assert(homing.source == &shot->position && shot->damage == 8 && shot->radius == 20);
+            assert(shot->speed == (pal ? 6.6f : 5.5f));
+            for (int i = 1; i < (pal ? 20 : 24); ++i)
+                em10Hadou(&owner);
+            assert(owner.animation == 124);
+            owner.flags |= AnimationEnded;
+            em10Hadou(&owner);
+            assert(owner.action == 3);
+            if (path == 1)
+                impact = 1;
+            if (path == 2)
+                ground = -101;
+            if (path == 3)
+                shot->hit = 1;
+            if (path == 4)
+                stageSignals = EndStage;
+            runTasks(0);
+            if (!path) {
+                int wait = pal ? 25 : 30;
+                int life = pal ? 200 : 240;
+                for (int i = 1; i < wait - 1; ++i)
+                    runTasks(0);
+                assert(shot->timer == wait - 1 && !shot->phase && contacts == wait - 1);
+                assert(!step.z && !shot->position.z && shot->distance > 100);
+                runTasks(0);
+                assert(shot->timer == wait + 1 && shot->phase == 1 && step.z < 0);
+                assert(shot->rotation.y == -0.05f);
+                for (int i = wait + 1; i < life - 1; ++i)
+                    runTasks(0);
+                assert(actorBodyCount == 1 && shot->timer == life - 1);
+                runTasks(0);
+                assert(!hits && !actorBodyCount && homingReleases == 1);
+            } else if (path != 4) {
+                assert(shot->phase == 3 && shot->hit && sounds == 1 && hits == 1);
+                assert(!actorBodyCount && !homingReleases);
+            }
+            for (int i = 0; i < 3; ++i)
+                runTasks(0);
+            assert(taskCount == 2 && !actorBodyCount && homingReleases == (!path ? 2 : path != 4));
+        }
+
+        resetCaster(pal);
+        ActorFrameEvent track[2] = {};
+        ActorFrameEvent *lists[14] = {};
+        lists[7] = track;
+        lists[13] = track + 1;
+        owner.type->eventLists = lists;
+        em10Slide(&owner);
+        for (int frame : {4, 5, 56, 57}) {
+            owner.movement.z = 0;
+            float speed = owner.slideSpeed;
+            owner.lighting.frame = frame;
+            em10Slide(&owner);
+            assert(selectedEvents == track && owner.movement.z == (frame == 5 || frame == 56 ? -speed : 0));
+        }
+        owner.flags |= AnimationEnded;
+        em10Slide(&owner);
+        assert(owner.action == 3);
+        em10Rush(&owner);
+        owner.flags |= AnimationEnded;
+        for (int i = 0; i < (pal ? 50 : 60); ++i)
+            em10Rush(&owner);
+        assert(owner.animation == 128 && selectedEvents == track + 1 && owner.slideSpeed == 5.6f);
+        for (int i = 1; i <= 18; ++i) {
+            owner.lighting.frame = i;
+            em10Rush(&owner);
+        }
+        assert(!owner.slideSpeed);
+        owner.flags |= AnimationEnded;
+        em10Rush(&owner);
+        assert(owner.action == 3);
+        owner.type->eventLists = nullptr;
+    }
+}
+
 int main()
 {
     delayed();
@@ -742,4 +858,5 @@ int main()
     bs00Spells();
     bs04Shots();
     em08Shots();
+    em10Shots();
 }
