@@ -10388,3 +10388,24 @@ guard finishing clip 118 plays clip 119 first on rolls above
 both branches, directional changes, the two slide limits and
 the event lists before and after clip transitions. It passes
 under AddressSanitizer and UBSan.
+
+## Wall jump, timed charges and EM04 capture
+
+The guard wall jump reuses the forward wall events but exits
+to action 18 after its own speed decay. EM02, EM04 and EM23
+share clip 141 and have different hit events. EM23 can follow
+a confirmed contact after frame 50. Its other slide accepts
+action 58 from frames 39 through 50. The charge lasts one second
+and applies both movement steps on the transition to clip 128.
+
+EM04 can trigger the large blast on contact, an accumulated
+count of blocked frames or a two-second timeout. The timeout
+advances one phase further on the same update. The paired grab
+halves the protected damage when controlled by a player. A
+victim with health at or below one continues the shared clip
+even when the holder switches actions.
+
+The chain, blast and paired actor tests cover these cases, both
+refresh rates, the cutoffs at frames 153 and 180, item cleanup,
+camera reset and knockdown. All three pass under AddressSanitizer
+and UBSan.

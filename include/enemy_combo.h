@@ -29,3 +29,7 @@ void chooseEm00Block(Actor *actor);
 void em03Combo(Actor *actor);
 void em10Combo(Actor *actor);
 void em23GuardCombo(Actor *actor);
+
+void advanceGuardWallJump(Actor *actor, int animation);
+void guardWallJump(Actor *actor);
+void em02Special(Actor *actor);

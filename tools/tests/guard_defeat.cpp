@@ -1,8 +1,12 @@
 #include "block_pool.h"
 #include "body_list.h"
 #include "enemy.h"
+#include "em04_actions.h"
+#include "attack_target.h"
+#include "screen.h"
 #include "explosion.h"
 #include "guard_defeat.h"
+#include "test_view.h"
 #include "item_actions.h"
 #include "item_manager.h"
 #include "replay_effects.h"
@@ -33,12 +37,14 @@ static void reset()
 
 void playActorAnimation(Actor *actor, int clip, int blend)
 {
-    assert(clip == 224 && blend == 8);
+    assert((clip == 224 && blend == 8) || (clip >= 121 && clip <= 123) ||
+           clip == 12 || clip == 191 || clip == 192);
+    actor->flags &= ~AnimationEnded;
     actor->animation = clip;
 }
 int playFrameEvents(Actor *actor, ActorFrameEvent *list)
 {
-    assert(list && list == actor->events);
+    assert(list && list == (actor->animation == 122 ? actor->type->eventLists[14] : actor->events));
     return 0;
 }
 void playActorSound(unsigned short sound, CollisionBody *body)
@@ -174,8 +180,82 @@ static void blasts()
     }
 }
 
+static int turns;
+void turnTowardStick(Actor *actor, float limit)
+{
+    assert(actor == &guard && limit == 0.05235988f);
+    ++turns;
+}
+void turnTowardTarget(Actor *actor)
+{
+    assert(actor == &guard);
+    ++turns;
+}
+
+static void rushes()
+{
+    reset();
+    ActorFrameEvent events[1] = {};
+    ActorFrameEvent *lists[15] = {};
+    ActionBlend blends[53] = {};
+    lists[14] = events;
+    type.eventLists = lists;
+    guard.actionBlends = blends;
+    em04Rush(&guard);
+    assert(guard.phase == 1 && turns == 1);
+    guard.flags |= AnimationEnded;
+    em04Rush(&guard);
+    assert(guard.phase == 2 && guard.movement.z == -25 && guard.slideSpeed == 22.5f);
+    guard.flags |= AnimationEnded;
+    em04Rush(&guard);
+    assert(guard.phase == 3 && guard.movement.z == -47.5f);
+    guard.flags |= AnimationEnded;
+    em04Rush(&guard);
+    assert(guard.action == 3 && !(guard.flags & AnchorsSet));
+    type.eventLists = nullptr;
+
+    for (int hz : {50, 60}) {
+        for (int path : {0, 1, 2, 3}) {
+            reset();
+            resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
+                              resourceEntries, ResourceSlots);
+            initTasks();
+            initBodyLists();
+            turns = 0;
+            gameFlags = hz == 50 ? Timing50Hz : 0;
+            guard.playerIndex = path == 3 ? 0 : 2;
+            em04BlastRush(&guard);
+            assert(spawned == 2 && guard.animation == 191);
+            guard.flags |= AnimationEnded;
+            int ticks = path == 0 ? hz * 2 : path == 1 ? (hz == 50 ? 9 : 11) : 1;
+            if (path == 1)
+                guard.flags |= MovementBlocked;
+            if (path == 2)
+                guard.combatFlags |= 0x1000000;
+            if (path == 0 || path == 3)
+                guard.combatFlags |= 0x2000000;
+            for (int i = 0; i < ticks; ++i) {
+                assert(!retired && !bursts);
+                em04BlastRush(&guard);
+            }
+            assert(turns == ticks && guard.animation == 192 && guard.movement.z == -7 * ticks);
+            assert(bursts == 1 && retired == 2 && !guard.actionItem && !guard.interactionItem);
+            assert(guard.phase == (path ? 3 : 4) && actorBodyCount == 1);
+            if (path) {
+                em04BlastRush(&guard);
+                assert(guard.phase == 4 && bursts == 1);
+            }
+            stageSignals = EndStage;
+            runTasks(0);
+            runTasks(0);
+            assert(!actorBodyCount && taskCount == 2);
+        }
+    }
+}
+
 int main()
 {
     timedHits();
     blasts();
+    rushes();
 }

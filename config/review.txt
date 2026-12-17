@@ -738,13 +738,16 @@
 001b0860 001b0860 reviewed Action 94 and guard blast damage
 001b0bf0 001b1910 reviewed Sentry, ranged and melee combat decisions
 001b20b0 001b23f0 reviewed Enemy combo decisions and block rates
+001b2440 001b2620 reviewed Wall jump, timed charges and EM04 capture
 001b2660 001b3880 reviewed Sentry, ranged and melee combat decisions
+001b3ea0 001b3ea0 reviewed Wall jump, timed charges and EM04 capture
 001b3f30 001b42e0 reviewed Attack chains and three-hit timing
 001b4350 001b4350 reviewed Enemy combo decisions and block rates
 001b45c0 001b4bb0 reviewed Sentry, ranged and melee combat decisions
 001b51a0 001b5280 reviewed Guard strikes and lunge follow-ups
 001b5440 001b56b0 reviewed Action 94 and guard blast damage
 001b5700 001b58a0 reviewed Enemy combo decisions and block rates
+001b5a40 001b5a40 reviewed Wall jump, timed charges and EM04 capture
 001b5ad0 001b5ad0 reviewed Equipment and direction attack selectors
 001b5b30 001b6ec0 reviewed Sentry, ranged and melee combat decisions
 001b74e0 001b74e0 reviewed Attack chains and three-hit timing
@@ -752,6 +755,7 @@
 001b7670 001b7670 reviewed Attack chains and three-hit timing
 001b77a0 001b77a0 reviewed Equipment and direction attack selectors
 001b7800 001b79b0 reviewed Attack chains and three-hit timing
+001b7a30 001b8340 reviewed Wall jump, timed charges and EM04 capture
 001b8660 001b8e90 reviewed Action 94 and guard blast damage
 001b8eb0 001b8eb0 reviewed Enemy combo decisions and block rates
 001b90b0 001b9620 reviewed Sentry, ranged and melee combat decisions
@@ -789,8 +793,11 @@
 001cd820 001cd820 reviewed Remaining regular enemy combat responses
 001cde20 001ce5e0 reviewed Guard strikes and lunge follow-ups
 001ce9e0 001ce9e0 reviewed Equipment and direction attack selectors
+001cea40 001cea40 reviewed Wall jump, timed charges and EM04 capture
 001ced10 001ced10 reviewed Equipment and direction attack selectors
+001ced70 001ced70 reviewed Wall jump, timed charges and EM04 capture
 001cef00 001cef00 reviewed Equipment and direction attack selectors
+001cef60 001cef60 reviewed Wall jump, timed charges and EM04 capture
 001cf0d0 001cf0d0 reviewed Equipment and direction attack selectors
 001cf7f0 001cf7f0 reviewed Enemy combo decisions and block rates
 001cf840 001cfe20 reviewed Remaining regular enemy combat responses

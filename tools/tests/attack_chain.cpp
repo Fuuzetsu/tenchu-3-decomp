@@ -1723,6 +1723,73 @@ static void lunges()
     }
 }
 
+static void guardSpecials()
+{
+    reset(false);
+    fighter.flags = 0x100;
+    fighter.viewHeading = 0.0f;
+    fighter.lighting.rotation.y = 1.0f;
+    guardWallJump(&fighter);
+    assert(fighter.animation == 142 && fighter.wall.jumpSpeed == 7 && !fighter.lighting.rotation.y);
+    fighter.flags |= AnimationEnded;
+    guardWallJump(&fighter);
+    assert(played == wallJumpEvents && fighter.movement.z == -7);
+    assert(fighter.action == 18 && fighter.animation == 135 && !(fighter.flags & AnchorsSet));
+
+    reset(false);
+    em02Special(&fighter);
+    assert(fighter.animation == 141 && blend == 8 && fighter.events[4].value == 12);
+    reset(false);
+    em04Special(&fighter);
+    assert(fighter.animation == 141 && blend == 8 && fighter.events[4].value == 14);
+    for (int hz : {50, 60}) {
+        resetStrike();
+        gameFlags = hz == 50 ? Timing50Hz : 0;
+        em23Attack58(&fighter);
+        assert(fighter.animation == 126 && (fighter.combatFlags & InhibitPatrolAction));
+        fighter.flags |= AnimationEnded;
+        for (int i = 0; i < hz - 1; ++i)
+            em23Attack58(&fighter);
+        assert(fighter.animation == 127 && fighter.movement.z == -6 * (hz - 1));
+        em23Attack58(&fighter);
+        assert(fighter.animation == 128 && fighter.attack.holdTime == hz);
+        assert(fighter.slideSpeed == 5.6f && fighter.movement.z == -6 * hz - 5.6f);
+        for (int i = 1; i < 18; ++i) {
+            fighter.lighting.frame = i;
+            em23Attack58(&fighter);
+        }
+        assert(!fighter.slideSpeed);
+        fighter.flags |= AnimationEnded;
+        em23Attack58(&fighter);
+        assert(fighter.action == 3 && !(fighter.combatFlags & InhibitPatrolAction));
+    }
+    gameFlags = 0;
+    for (bool chord : {false, true}) {
+        resetStrike();
+        target.category = 100;
+        em23Special(&fighter);
+        fighter.contact = &target;
+        fighter.lighting.frame = 50;
+        fighter.recentButtons = ButtonX | (chord ? ButtonA | ButtonB : 0);
+        em23Special(&fighter);
+        assert(fighter.phaseFrame == 1 && fighter.attack.specialTarget == &target && fighter.events[4].value == 10);
+        fighter.contact = nullptr;
+        fighter.lighting.frame = 51;
+        em23Special(&fighter);
+        assert(fighter.action == (chord ? 57 : 60) && !fighter.phase);
+    }
+    for (int frame : {4, 5, 38, 39, 50, 51, 56, 57}) {
+        resetStrike();
+        type.character = 80;
+        em23Attack59(&fighter);
+        fighter.lighting.frame = frame;
+        fighter.queuedInput = 1;
+        em23Attack59(&fighter);
+        assert(fighter.movement.z == (frame > 4 && frame <= 56 ? -13 : 0));
+        assert(fighter.action == (frame >= 39 && frame <= 50 ? 58 : 60));
+    }
+}
+
 int main()
 {
     windows();
@@ -1750,4 +1817,5 @@ int main()
     blockDecisions();
     guardStrikes();
     lunges();
+    guardSpecials();
 }

@@ -405,6 +405,7 @@ int main()
     bs03Pairs();
     bs04Pairs();
     bs05Pairs();
+    em04Pairs();
     knockdown();
     hitActions();
     hitLaunch();

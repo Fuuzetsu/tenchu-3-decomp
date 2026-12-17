@@ -1,4 +1,5 @@
 #include "bs05_actions.h"
+#include "em04_actions.h"
 #include "bs01_actions.h"
 #include "bs16_actions.h"
 #include "bs00_actions.h"
@@ -984,6 +985,61 @@ static void bs05Pairs()
             player.flags |= AnimationEnded;
             bs05Capture(&player);
             assert(!player.partner && player.action == 3 && !(player.combatFlags & 0x30040));
+        }
+    }
+}
+
+static void em04Pairs()
+{
+    ActorFrameEvent track[1] = {};
+    ActorFrameEvent *lists[16] = {};
+    lists[15] = track;
+    for (int path : {0, 1, 2, 3}) {
+        reset();
+        player.type->eventLists = lists;
+        player.shotSubject = &first;
+        first.shotTarget = first.grabPartner = &player;
+        first.sharedAnimations = player.animations;
+        player.action = 38;
+        first.action = 39;
+        em04Capture(&player);
+        em04CaptureVictim(&first);
+        em04CaptureVictim(&first);
+        assert(player.animation == 87 && first.animation == 88 && first.shotId == 45);
+        if (path == 2) {
+            player.action = 3;
+            em04CaptureVictim(&first);
+            assert(first.phase == 100);
+            em04CaptureVictim(&first);
+            assert(first.action == 3 && !(first.flags & AnchorsSet));
+        } else if (path == 3) {
+            first.action = 3;
+            player.lighting.frame = 179;
+            em04Capture(&player);
+            assert(player.phase == 100);
+            em04Capture(&player);
+            assert(player.action == 3 && !player.partner && !first.cameraMode);
+        } else {
+            unsigned damage = 20;
+            player.playerIndex = path ? 2 : 0;
+            grabDamage = 0;
+            em04CaptureHit(&player, &damage);
+            assert(grabDamage == (path ? 20 : 10) && healthCalls == 1);
+            first.health = 1;
+            player.action = 3;
+            landings = 0;
+            first.lighting.frame = 153;
+            first.flags |= AnimationEnded;
+            em04CaptureVictim(&first);
+            assert(landings == 1 && first.animation == 43 && first.phase == 3);
+            player.action = 38;
+            first.action = 3;
+            player.lighting.frame = 180;
+            em04Capture(&player);
+            assert(lastTrack == track && player.phase == 1);
+            player.flags |= AnimationEnded;
+            em04Capture(&player);
+            assert(player.action == 3 && !player.partner && !first.cameraMode);
         }
     }
 }

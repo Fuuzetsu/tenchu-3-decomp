@@ -3014,3 +3014,9 @@ functions, 79 generated matches and 230 unclassified entries.
 Matched 20 functions, 5,911 instruction bytes, 116 table bytes
 and 18 data bytes. The survey counts 5,733 reviewed game
 functions, 79 generated matches and 210 unclassified entries.
+
+## Wall jump, timed charges and EM04 capture
+
+Matched 12 functions, 5,149 instruction bytes, 173 table bytes
+and 396 data bytes. The survey counts 5,745 reviewed game
+functions, 79 generated matches and 198 unclassified entries.
