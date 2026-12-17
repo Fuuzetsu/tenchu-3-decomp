@@ -10266,3 +10266,22 @@ The tests exercise local verdicts and simulated host signals,
 including the shared frame recorder, time-up and acknowledgement
 paths. They check icon coordinates, colors, scoring thresholds
 and the escort boundary. AddressSanitizer and UBSan pass.
+
+## Cooperative guests and paired rounds
+
+The common guest replays recorded totals and acknowledges
+the verdict. A time-up signal waits for the banner. Stage 21
+runs five rounds, each with a separate character pair. The
+host handles placement, restores up to twenty health per player
+and resolves both opponents by character. The guest advances
+on objective signals. Both fetch the next pair during the fade.
+The earlier resource table holds model slots. This table holds
+character IDs. Both callers pass the round number as an integer
+and the banner saves its low byte.
+
+Ran full local, simulated host and simulated guest victories
+and a first-round loss for each. Checked player healing, previous
+and new health, enemy removal, control locks, delayed pair loads,
+playback, time-up, acknowledgements and result choices. The
+session and streaming calls were simulated locally. The host
+test passes under AddressSanitizer and UBSan.

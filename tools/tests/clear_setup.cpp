@@ -7,10 +7,6 @@ static int online, host;
 int onlineSessionActive() { return online; }
 int isSessionHost() { return host; }
 
-// The selector does not run these callbacks. Check which ones it installs.
-void clearStage21(ClearEvent *) { assert(false); }
-void clearGuest(ClearEvent *) { assert(false); }
-void clearStage21Guest(ClearEvent *) { assert(false); }
 
 static void checkClearSetup()
 {

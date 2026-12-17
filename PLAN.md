@@ -2971,3 +2971,10 @@ functions, 79 generated matches and 301 unclassified entries.
 Matched 14 functions, 7,828 instruction bytes, 40 table bytes
 and 6 new data bytes. The survey counts 5,656 reviewed game
 functions, 79 generated matches and 287 unclassified entries.
+
+## Cooperative guests and paired rounds
+
+Matched five functions, 3,251 instruction bytes, 314 table
+bytes, 40 data bytes and 8 BSS bytes. The survey counts 5,661
+reviewed game functions, 79 generated matches and 282 unclassified
+entries.

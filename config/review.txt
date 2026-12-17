@@ -446,6 +446,7 @@
 0009d830 0009d830 reviewed Extra missions and bonus transitions
 0009d850 0009d850 reviewed Late mission entrances and stage 9 scene swap
 0009d920 0009e9c0 reviewed Cooperative objectives and status displays
+0009ede0 0009ee60 reviewed Cooperative guests and paired rounds
 0009f470 0009fbe0 reviewed Cooperative objectives and status displays
 0009fc60 0009fdf0 reviewed Training lessons and special stage completion
 000a07a0 000a07a0 reviewed Sequential targets and alternate endings
@@ -472,6 +473,7 @@
 000a3a90 000a3e50 reviewed Training lessons and special stage completion
 000a4660 000a4830 reviewed Versus clock and result flow
 000a4d10 000a5640 reviewed Mission dispatch and extra stage conditions
+000a58c0 000a5bf0 reviewed Cooperative guests and paired rounds
 000a6030 000a6090 reviewed Actor suspension and stage tasks
 000a60a0 000a6120 reviewed Actor status and positioning
 000a6160 000a6160 reviewed Revival, placement searches and the complete item dispatcher

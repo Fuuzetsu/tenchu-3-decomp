@@ -187,7 +187,7 @@ case "${1:-}" in
     .build/test-stage_fixtures
     "${host[@]}" tools/tests/clear_conditions.cpp \
         src/stage/{clear_conditions,clear_sequences,clear_timer,clear_waves,clear_event,clear_setup,clear_extra,clear_versus}.cpp \
-        src/stage/{clear_special,stage_lesson,scenery_tasks,clear_coop,coop_status,hud_frames,civilian_route}.cpp \
+        src/stage/{clear_special,stage_lesson,scenery_tasks,clear_coop,coop_rounds,coop_status,hud_frames,civilian_route}.cpp \
         src/math/{copy,angles,distance}.cpp src/draw/sprite.cpp \
         src/stage/{actor_action,actor_status,event_transition,disguise}.cpp \
         src/items/carried.cpp -o .build/test-clear_conditions

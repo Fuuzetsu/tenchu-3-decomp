@@ -29,8 +29,12 @@ void playActorAnimation(Actor *actor, int index, int rate)
     }
     assert(actor == &partner && index == 0 && rate == 0 && revivals);
 }
+static int spawnRoundActor(int index);
+static bool inRounds;
 int spawnPlacedEnemy(int index)
 {
+    if (inRounds)
+        return spawnRoundActor(index);
     assert(index == 14 + spawns);
     return ++spawns;
 }

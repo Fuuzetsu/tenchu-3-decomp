@@ -33,7 +33,7 @@ MatchBanner *startVersusVerdict(int *done);
 MatchPanel *startVersusResults(int *result);
 MatchBanner *startMissionIntro(int *done);
 MatchPanel *startMissionVerdict(int *result, int verdict);
-MatchBanner *startRoundIntro(int *done, signed char round);
+MatchBanner *startRoundIntro(int *done, int round);
 MatchBanner *startTimeUp(int *done);
 
 void updateVersusIntro(void *data);

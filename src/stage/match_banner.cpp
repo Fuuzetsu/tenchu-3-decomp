@@ -118,7 +118,7 @@ MatchPanel *startMissionVerdict(int *result, int verdict)
     return task;
 }
 
-MatchBanner *startRoundIntro(int *done, signed char round)
+MatchBanner *startRoundIntro(int *done, int round)
 {
     MatchBanner *task = (MatchBanner *)createTask(updateRoundIntro, 23000, sizeof(MatchBanner), "MMBtle");
     task->phase = 0;

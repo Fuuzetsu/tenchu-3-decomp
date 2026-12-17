@@ -18,7 +18,8 @@ int drawText(int x, int y, const char *text, int size)
 }
 MatchBanner *startMissionIntro(int *done)
 {
-    assert(done == &event.messageDone && !*done);
+    assert(done == &event.messageDone);
+    *done = 0;
     ++intro;
     return nullptr;
 }
@@ -27,6 +28,7 @@ MatchPanel *startMissionVerdict(int *done, int result)
     assert(done == &event.messageDone);
     assert(result == -1 || result == 1);
     outcome = result;
+    *done = 0;
     ++verdict;
     return nullptr;
 }
@@ -34,7 +36,8 @@ MatchPanel *startMissionVerdict(int *done, int result)
 static void beginCoop(int stage, int network = 0)
 {
     reset(nullptr, 0);
-    online = host = network;
+    online = network != 0;
+    host = network == 1;
     gameFlags = SplitScreen;
     currentStage = stage;
     stageLayout = 0;

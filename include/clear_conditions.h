@@ -63,6 +63,8 @@ struct ClearCondition {
     ClearZone *zone;
 };
 
+extern ClearCondition guestConditions[6];
+
 void clearStage0Layout0(ClearEvent *event);
 void clearVersus(ClearEvent *event);
 void drawVersusTimer(void *data);
