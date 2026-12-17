@@ -214,6 +214,7 @@
 00067910 00067910 reviewed Cut spray, streams and surface marks
 00067a20 0006a190 reviewed Breakable objects, debris and bamboo
 0006a1e0 0006a1e0 reviewed Vectors, angles and random numbers
+0007cad0 0007ce90 reviewed Weapon wave attack and projected ribbon
 0007ddb0 0007ddb0 reviewed Enemy paired scenes
 000977e0 00097d00 reviewed Matrix inversion
 00097dc0 00097dc0 reviewed Projected lines and cylinders
@@ -322,6 +323,7 @@
 000d82b0 000d8e60 reviewed Burning manager and joint flames
 000d9430 000d9bf0 reviewed Equipment ribbons and droplets
 000d9e60 000dadd0 reviewed Heavy hit chips, streaks and sphere
+000db580 000db8c0 reviewed Weapon wave attack and projected ribbon
 000dd590 000dd590 reviewed SINM bursts, power auras and change clouds
 000dd620 000ddf90 reviewed Wire impact clouds
 000de6e0 000deb50 reviewed Ground dust, sparks and recorded effects

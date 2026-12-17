@@ -127,6 +127,10 @@ int traceBodyFiltered(CollisionBody *body, const Vec4 *delta, CollisionResult *h
 {
     if (mask == 0xffffff && flags == 16 && !strict)
         return traceSunRay(body, delta, hit);
+    if (mask == 0xffffff && flags == 0x800000 && !strict) {
+        assert(body->radius == 30 && delta->z < 0);
+        return hitWall;
+    }
     assert(body->radius == 40 && mask == 0x40000 && flags == 0x200050 && !strict);
     if (hitWall) {
         hit->point = {1, 2, 200, 1};

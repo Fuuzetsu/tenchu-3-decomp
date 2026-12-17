@@ -330,6 +330,7 @@ void checkSkillEffects();
 void checkWrath();
 void checkBloodEffects();
 
+void checkWeaponWave();
 void checkGero();
 void checkFireBreath(Actor &actor, int &sound);
 
@@ -358,6 +359,7 @@ void checkFrameEffects()
     checkBloodEffects();
     online = host = 0;
     checkFireBreath(actor, positional);
+    checkWeaponWave();
     checkGero();
     actor.lighting.joints = nullptr;
 }

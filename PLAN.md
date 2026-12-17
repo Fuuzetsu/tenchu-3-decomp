@@ -2268,3 +2268,9 @@ with four task labels. The survey has 4,322 reviewed functions,
 Nine functions match across 5,848 instruction bytes with 176
 bytes of geometry and speed data. The survey has 4,331 reviewed
 functions, 57 generated matches and 1,628 unclassified entries.
+
+## Weapon wave attack and projected ribbon
+
+Seven functions match across 4,099 instruction bytes and 16 jump
+table bytes. The survey has 4,338 reviewed functions, 57 generated
+matches and 1,621 unclassified entries.

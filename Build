@@ -273,6 +273,7 @@ case "${1:-}" in
         tools/tests/wrath.cpp src/stage/{wrath,wrath_arcs,wrath_draw,wrath_lightning,wrath_motion,wrath_smoke,wrath_sprites}.cpp \
         tools/tests/blood.cpp src/stage/{bleed,bleed_draw,bleed_motion,death,death_draw}.cpp \
         tools/tests/fire_breath.cpp src/math/transform.cpp src/stage/{fire_action,fire_breath,fire_breath_draw,actor_action,actor_animation,enemy_attention}.cpp \
+        tools/tests/weapon_wave.cpp src/stage/{weapon_wave,wave_ribbon}.cpp \
         tools/tests/gero.cpp src/stage/{gero,gero_action,gero_draw,gero_ground,gero_marks,oni_mist,item_contact}.cpp \
         tools/tests/auras.cpp src/stage/{aura_breath,aura_smoke,second_aura,second_aura_draw,skull,skull_draw,head_aura,head_draw,sphere_draw,sphere_glow,seals,seal_draw}.cpp \
         tools/tests/cut_lights.cpp src/model/lighting.cpp src/stage/{cut_fade,cut_fuse,cut_light_commands,cut_lights,fuse,fuse_draw}.cpp \

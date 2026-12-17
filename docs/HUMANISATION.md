@@ -7739,3 +7739,24 @@ counter reaching zero suppresses drawing on that same update.
 The fixture checks the source ID, repeated draws, sample count,
 triangle colours, coordinate doubling, sphere lifetime, streak
 packets and cleanup at both natural expiry and stage shutdown.
+
+## Weapon wave attack and projected ribbon
+
+The WAVE attack switches from animation 121 to 122 and launches
+on frame 7. Its category 13000 collision pulse shares the owner
+and hit fields with fire breath. It moves 30 units per update at
+60 Hz or 36 at 50 Hz. The range check precedes movement, so the
+last step can pass 800. Actor contact and wall traces unregister
+the pulse before phase 3 stops its ribbon on the next pass.
+
+The inpuls task copies eight samples backwards from the weapon's
+trail ring. One edge follows the tip and the other sits a fifth
+of the way from the base to the tip. It emits 28 vertices from
+seven spline spans. The doubled fade is doubled again at packing,
+so the high byte wraps. Every second update it creates a dim
+spout at floor height below the oldest inner point.
+
+The native tests follow both timing modes from the first animation,
+check attachment changes, collision responses, range overshoot,
+vertex positions, alpha wrap, split and online capture coordinates,
+ground effects and task cleanup.

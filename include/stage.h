@@ -58,6 +58,11 @@ struct ActorInputHistory {
     union { float headings[16]; unsigned char bytes[64]; };
 };
 
+struct AttackSequence {
+    unsigned char unknown6d0[0x34];
+    short timer, step;
+};
+
 struct BladeClash {
     Actor *opponent;
     int presses, frames, unknown0c;
@@ -290,6 +295,7 @@ struct Actor : CollisionBody {
     union {
         ActorImpact impact;
         BladeClash clash;
+        AttackSequence attack;
         ActorRevival revival;
         ActorFall fall;
         WallKickMotion wallKick;

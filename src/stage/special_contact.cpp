@@ -1,6 +1,6 @@
 #include "damage_contact.h"
 #include "enemy.h"
-#include "fire_breath.h"
+#include "attack_body.h"
 #include "gero.h"
 #include "item_hook.h"
 #include "revival.h"
@@ -228,7 +228,7 @@ int checkSpecialContact(Actor *actor, CollisionBody *source)
         RECORD_SOURCE();
         if (((AttackBody *)source)->owner == actor)
             return IgnoreContact;
-        ((FirePulse *)source)->hit = 1;
+        ((AttackPulse *)source)->hit = 1;
         return NormalDamage;
 
     case 13001:

@@ -8,10 +8,12 @@
                     s.divisor = 1.0f;
                     RIBBON_HALF = 0;
                 }
+#ifndef POINT_ASSIGNED
                 point.x = s.vertex.x = FLOAT_COMPONENT(s.point.x);
                 point.y = s.vertex.y = -s.point.y;
                 point.z = s.vertex.z = FLOAT_COMPONENT(s.point.z);
                 point.w = 1;
+#endif
                 apiTransform4(&point, &point, &world);
                 apiTransform4(&point, &point, &view);
                 apiTransform4(&point, &point, &projection);

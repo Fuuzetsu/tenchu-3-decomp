@@ -1,6 +1,6 @@
 #pragma once
 
-#include "stage.h"
+#include "attack_body.h"
 
 struct FireBreath {
     ModelLighting *model;
@@ -26,21 +26,8 @@ void stepFireBreath(FireBreath *flame);
 void drawFireBreath(FireBreath *flame);
 void renderFireBreath(FireBreath *flame);
 
-struct AttackBody : CollisionBody {
-    Vec4 direction;
-    Actor *owner;
-};
+struct FirePulse : AttackPulse {};
 
-struct FirePulse : AttackBody {
-    unsigned char unknownB4[4];
-    short hit, unknownBA;
-    float speed, distance;
-    unsigned unknownC4;
-    short phase;
-};
-
-void initAttackBody(AttackBody *body, Actor *owner, float damage, float radius,
-                    float height, unsigned flags, signed char shape);
 void cancelFireBreath(Actor *actor);
 void fireBreathAction(Actor *actor);
 void emitFirePulse(Actor *actor);
