@@ -10121,3 +10121,19 @@ first the holder plays clip 194 instead of the normal turn.
 The chain and contact tests check early input, action priority,
 movement, the two tables, both interruption paths, protection
 and the frame 430 boundary. AddressSanitizer and UBSan pass.
+
+## BS06 enemy warp and follow-up odds
+
+The enemy warp uses the same search as BS00. The random
+point supplies the distance to beat. The first strictly
+farther destination wins. When none qualifies the original
+choice stands. Only stages 4 and 6 move the actor, using
+different groups of eight points. The player warp remains
+a separate stick-controlled motion.
+
+The guard accepts rolls below 80. A hit before the input
+window latches a follow-up threshold of 95 instead of 50.
+Both thresholds are inclusive. The chain tests check the
+boundary rolls, all eight random choices on both stages and
+a stage with no displacement, including placement of the
+actor and model. AddressSanitizer and UBSan pass.

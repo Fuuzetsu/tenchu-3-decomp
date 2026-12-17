@@ -2922,3 +2922,9 @@ game functions, 79 generated matches and 364 unclassified entries.
 Matched ten functions, 4,167 instruction bytes, 267 table bytes
 and 1,146 data bytes. The survey counts 5,589 reviewed game
 functions, 79 generated matches and 354 unclassified entries.
+
+## BS06 enemy warp and follow-up odds
+
+Matched three functions, 1,067 instruction bytes, 121 table bytes
+and 256 data bytes. The survey counts 5,592 reviewed game
+functions, 79 generated matches and 351 unclassified entries.

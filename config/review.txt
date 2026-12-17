@@ -320,6 +320,7 @@
 0007ddb0 0007ddb0 reviewed Enemy paired scenes
 0007de20 0007de20 reviewed BS05 two-hit chain, rush and capture
 0007dfe0 0007e070 reviewed Boss and duel attack commands
+0007e0c0 0007e2a0 reviewed BS06 enemy warp and follow-up odds
 0007e580 0007e580 reviewed Boss and duel combat decisions
 0007ec30 0007eed0 reviewed BS06 combo, warp and charm attacks
 0007f0e0 0007fc20 reviewed Charm projectiles and warp aiming

@@ -16,6 +16,10 @@ void readBs06Chain(Actor *actor);
 void readBs06GuardChain(Actor *actor);
 void bs06Combo(Actor *actor);
 void bs06DelayedShot(Actor *actor);
+void chooseBs06Chain(Actor *actor);
+void readBs06Guard(Actor *actor);
+void bs06EnemyWarp(Actor *actor);
+extern Vec4 bs06WarpPoints[][8];
 void bs06Warp(Actor *actor);
 void selectBs06Combo(Actor *actor);
 

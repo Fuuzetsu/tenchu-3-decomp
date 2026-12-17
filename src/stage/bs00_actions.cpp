@@ -15,58 +15,9 @@ DATA_SECTION Vec4 bs00WarpPoints[][8] = {
     }
 };
 
-void bs00Warp(Actor *actor)
-{
-    WarpMotion *action = &actor->warp;
-    float chosenDistance, candidate;
-    int index;
-    switch (actor->phase) {
-    case 0:
-        actor->stateFlags |= 0x100;
-        actor->flags |= 0x2820;
-        actor->combatFlags |= 0x10040;
-        action->point = randomInt() & 7;
-        action->group = 0;
-        playActorAnimation(actor, 125, 8);
-        playActorSound(0xd6a, actor);
-        playActorSound(0xd5c, actor);
-        startMagicWarp(&actor->lighting);
-        ++actor->phase;
-    case 1:
-        if (!(actor->flags & AnimationEnded))
-            break;
-        if (currentStage == 9) {
-            // The random point supplies a lower bound. Take the first
-            // strictly farther point if one exists.
-            chosenDistance = horizontalDistanceSquared(&actor->position, &bs00WarpPoints[action->group][action->point]);
-            index = 0;
-            do {
-                candidate = horizontalDistanceSquared(&actor->position, &bs00WarpPoints[action->group][index]);
-                if (candidate > chosenDistance)
-                    goto found;
-                ++index;
-            } while (index < 8);
-            index = action->point;
-found:
-            if (index >= 8)
-                index = 0;
-            copyVector(&actor->position, &bs00WarpPoints[action->group][index]);
-            alignActorToBody(actor);
-        }
-        playActorAnimation(actor, 126, 8);
-        playActorSound(0xd5d, actor);
-        actor->lighting.rotation.y = headingTo(&actor->enemyTarget->position, &actor->position);
-        ++actor->phase;
-    case 2:
-        if (!(actor->flags & AnimationEnded))
-            break;
-        actor->stateFlags &= ~0x100;
-        actor->flags &= ~0x2820;
-        actor->combatFlags &= ~0x10040;
-        releaseActorAnchors(actor);
-        finishActorAction(actor, 70);
-    }
-}
+#define WARP_POINTS bs00WarpPoints
+#include "fixed_warp.inl"
+#undef WARP_POINTS
 
 #define BEGIN_SPELL(clip, flagsToSet)                  \
     actor->stateFlags |= 0x100;                        \

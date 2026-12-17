@@ -379,7 +379,7 @@ WorldItem *spawnItem(Actor *actor, int id, int mode)
 
 void playActorSound(unsigned short id, CollisionBody *actor)
 {
-    if (id == 52 || id == 0xd5c || id == 0xd5d) {
+    if (id == 52 || id == 0xd33 || id == 0xd5c || id == 0xd5d) {
         assert(actor == &fighter);
         ++sounds;
         return;
@@ -1467,6 +1467,65 @@ static void bs05Attacks()
     }
 }
 
+short currentStage;
+int randomInt() { return roll; }
+
+static void bs06Decisions()
+{
+    for (int hit : {0, 1}) {
+        int threshold = hit ? 95 : 50;
+        for (roll = threshold; roll <= threshold + 1; ++roll) {
+            reset(false);
+            fighter.phase = 1;
+            fighter.lighting.frame = first.firstFrame - 1;
+            duelHit = hit;
+            chooseBs06Chain(&fighter);
+            assert(!fighter.buttons && fighter.behaviorPhase == hit);
+            duelHit = 0;
+            ++fighter.lighting.frame;
+            chooseBs06Chain(&fighter);
+            assert(fighter.buttons == (roll == threshold ? ButtonX : 0));
+            assert(fighter.behaviorPhase == (roll == threshold ? 2 : 100));
+        }
+    }
+    reset(false);
+    roll = 79;
+    enemyMode = 0;
+    readBs06Guard(&fighter);
+    assert(fighter.buttons == ButtonB);
+    ++roll;
+    readBs06Guard(&fighter);
+    assert(!fighter.buttons);
+
+    // Expected indices for a starting position at the origin. Both
+    // stages must keep point seven when no strictly farther point exists.
+    const int selected[][8] = {{1, 3, 1, 5, 3, 7, 3, 7}, {1, 2, 3, 4, 7, 3, 2, 7}};
+    for (int stage : {4, 6, 7}) {
+        currentStage = stage;
+        int group = stage == 4;
+        for (int i = 0; i < 8; ++i) {
+            reset(false);
+            fighter.actionBlends = blends;
+            sounds = 0;
+            roll = 16 + i;
+            bs06EnemyWarp(&fighter);
+            assert(fighter.warp.point == i && fighter.warp.group == group);
+            assert(fighter.animation == 123 && sounds == 1 && voice == 24);
+            fighter.flags |= AnimationEnded;
+            bs06EnemyWarp(&fighter);
+            assert(fighter.animation == 120 && sounds == 3);
+            Vec4 point = stage == 7 ? Vec4{} : bs06WarpPoints[group][selected[group][i]];
+            assert(fighter.position.x == point.x && fighter.position.y == point.y);
+            assert(fighter.position.z == point.z && fighter.lighting.position.z == point.z);
+            assert(fighter.stagePosition.x == point.x && fighter.stagePosition.y == point.y);
+            fighter.flags |= AnimationEnded;
+            bs06EnemyWarp(&fighter);
+            assert(fighter.action == 3 && !(fighter.combatFlags & 0x10040));
+        }
+    }
+    currentStage = 0;
+}
+
 int main()
 {
     windows();
@@ -1489,4 +1548,5 @@ int main()
     bs02Decisions();
     bs02Player();
     bs05Attacks();
+    bs06Decisions();
 }
