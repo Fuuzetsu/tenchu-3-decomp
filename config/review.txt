@@ -298,6 +298,7 @@
 00075320 00075320 reviewed Equipment and direction attack selectors
 00075380 00075530 reviewed BS02 attack routes and input windows
 00075700 00075700 reviewed Equipment and direction attack selectors
+00075760 000777f0 reviewed BS02 drain, capture and landing
 00077890 000778c0 reviewed Boss and duel attack commands
 00077930 00077930 reviewed Boss and duel combat decisions
 00079330 00079330 reviewed Enemy decisions, guard conversations and action cleanup

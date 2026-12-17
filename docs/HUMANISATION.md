@@ -10027,3 +10027,31 @@ The chain fixture runs each route, both edges of every roll
 threshold, the two directional choices, slide speed, both
 cancels and the special's input cutoff. AddressSanitizer and
 UBSan pass.
+
+## BS02 drain, capture and landing
+
+The grab using clips 193 and 194 deals 3, 3 and 10 damage.
+A fatal hit ends the sequence immediately. The other throw
+uses clips 189 through 192. It checks three five-point hits
+and then one point every third frame from 345 until phase
+advance at 374. The last ten points come on animation end.
+With consecutive frames the total before protection is 35.
+Only the second and third hits and the short pulses restore
+the holder's health, up to maximum health. The damage source
+can be the victim itself, while the display uses the paired
+actors saved by pairActors.
+
+The capture needs a height difference in the range from
+−250 inclusive to −30 exclusive. The probe starts ten units
+above the target's ground level and moves down fifteen. A
+contact supplies the landing height directly. The terrain
+fallback must be less than ten units from the target. A
+rejected capture skips both clips and the victim applies
+40 damage. The full sequence produces two cuts at frame 95
+and applies 50 damage on release at frame 264.
+
+The contact fixture covers each early defeat, health recovery
+and clamping, interruption, drop and landing, the boundary
+heights, terrain fallback, contact and the airborne rejection.
+The camera, sounds, terrain and damage calls are controlled.
+AddressSanitizer and UBSan pass.

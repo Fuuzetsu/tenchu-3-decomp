@@ -228,7 +228,7 @@ case "${1:-}" in
         src/collision/{body,body_list,contact_query,overlap}.cpp src/system/empty_task.cpp \
         src/stage/{actor_action,actor_attack,actor_contact,actor_hit,actor_status,aim_turn,attack_target,nearest_actor,clash,enemy_input}.cpp \
         src/stage/{actor_animation,actor_drop,actor_pairing,clash_action,drag_body}.cpp \
-        src/stage/{ayame_grab,grab_action,rikimaru_grab,tesshu_grab,thrown_actor,bs00_events,bs00_grab,bs01_events,bs01_grab,bs11_grab,bs16_grab,bs17_grab,bs13_grab,bs18_grab,bs21_grab,bs22_grab,duel_grab,enemy_grab}.cpp \
+        src/stage/{ayame_grab,grab_action,rikimaru_grab,tesshu_grab,thrown_actor,bs00_events,bs00_grab,bs01_events,bs01_grab,bs02_events,bs02_grab,bs02_capture,bs11_grab,bs16_grab,bs17_grab,bs13_grab,bs18_grab,bs21_grab,bs22_grab,duel_grab,enemy_grab}.cpp \
         src/stage/{enemy_attention,enemy_knockdown,get_up_events,get_up_target,player_knockdown}.cpp \
         src/stage/{arrow_fire_hit,flinch,frame_effects,hit_animation,hit_effects,hit_setup,model_sounds,prone_hit,ukemi}.cpp \
         src/stage/{barrier_hit,guard,guard_action,timed_damage,trapped,trap_hand,hand_grip,hand_trap}.cpp \

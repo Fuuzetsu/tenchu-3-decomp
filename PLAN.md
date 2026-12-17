@@ -2898,3 +2898,9 @@ functions, 79 generated matches and 411 unclassified entries.
 Recovered 18 functions, 5,676 instruction bytes, 248 table bytes
 and 1,792 data bytes. The survey counts 5,550 reviewed game
 functions, 79 generated matches and 393 unclassified entries.
+
+## BS02 drain, capture and landing
+
+Matched nine functions, 8,209 instruction bytes, 211 table bytes
+and 12 new data bytes. The survey counts 5,559 reviewed game
+functions, 79 generated matches and 384 unclassified entries.

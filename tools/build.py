@@ -30,6 +30,7 @@ UNIT_FLAGS = {
     "stage/area_meshes.cpp": ["/EHsc"],
     "stage/arm_spark.cpp": ["/GS"],
     "stage/bo_blood.cpp": ["/GS"],
+    "stage/bs02_capture.cpp": ["/GS"],
     "stage/burning.cpp": ["/GS"],
     "stage/cut_spray.cpp": ["/GS"],
     "stage/death.cpp": ["/GS"],

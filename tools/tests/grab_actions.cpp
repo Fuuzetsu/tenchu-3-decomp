@@ -15,10 +15,15 @@ unsigned inputCodes;
 static int shakes, defeatVoices;
 static float grabDamage;
 static int hitVoice, vibrationMask;
+static Actor *drainSource;
+static bool bs02CaptureActive;
+static int captureCuts;
 static bool surviveGrab, bs11Pair, duelPair, captureFinish;
 void vibrate(int slot, short low, short high, int frames)
 {
-    if (bs11Pair) {
+    if (drainSource) {
+        assert(slot == first.playerIndex && low == 1 && high == 100 && frames == 5);
+    } else if (bs11Pair) {
         assert(slot == 1 && low == 1);
         assert((high == 60 && frames == 5) || (high == 110 && frames == 15));
     } else {
@@ -29,6 +34,11 @@ void vibrate(int slot, short low, short high, int frames)
 }
 void shakeCamera(int player, int index, int type, const Vec4 *point)
 {
+    if (bs02CaptureActive) {
+        assert(player == -1 && !index && !type && point == &::player.stagePosition);
+        ++shakes;
+        return;
+    }
     if (duelPair || captureFinish) {
         assert(player == -1 && index == 2 && type == 0);
         assert(point == (captureFinish ? &::player.stagePosition : &first.stagePosition));
@@ -48,7 +58,10 @@ void shakeCamera(int player, int index, int type, const Vec4 *point)
 }
 void playActorVoice(Actor *actor, int voice)
 {
-    if (voice == 12)
+    if (bs02CaptureActive) {
+        assert(actor == &player && (voice == 21 || voice == 24));
+        hitVoice = voice;
+    } else if (voice == 12)
         ++defeatVoices;
     else if (voice == 8 || voice == 9 || (actor == &player && (voice == 10 || voice == 11 || voice == 19)))
         hitVoice = voice;
@@ -57,7 +70,7 @@ void playActorVoice(Actor *actor, int voice)
 }
 int damageActor(Actor *target, float amount, CollisionBody *source)
 {
-    assert(target == &first && source == &player);
+    assert(target == &first && source == (drainSource ? drainSource : &player));
     grabDamage += amount;
     return !surviveGrab;
 }
