@@ -10,20 +10,23 @@ struct GunFlash : Task {
     short life[10], timer, phase[10];
 };
 
-struct GunSmoke : Task {
-    Vec4 origin, position[10], velocity[10];
-    float radius[10];
-    short tile[10];
-    unsigned char alpha[10];
-    short life[10], timer, phase[10];
+template <int Count> struct GunCloud : Task {
+    Vec4 origin, position[Count], velocity[Count];
+    float radius[Count];
+    short tile[Count];
+    unsigned char alpha[Count];
+    short life[Count], timer, phase[Count];
 };
 
-struct GunFireTrail : Task {
-    Vec4 origin, position[5], velocity[5];
-    float radius[5];
-    short tile[5];
-    unsigned char alpha[5];
-    short life[5], timer, phase[5];
+struct GunSmoke : GunCloud<10> {};
+struct GunFireTrail : GunCloud<5> {};
+struct GunHitFlash : GunCloud<10> {};
+struct GunHitSmoke : GunCloud<5> {};
+
+struct GunHitSparks : Task {
+    Vec4 origin, point[20][4], velocity[20];
+    unsigned char alpha[20];
+    short life[20], timer, phase[20];
 };
 
 struct GunSmokeTrail : Task {
@@ -64,3 +67,13 @@ void renderGunSmoke(GunSmoke *smoke, int view);
 void renderGunFireTrail(GunFireTrail *trail, int view);
 void renderGunSmokeTrail(GunSmokeTrail *trail, int view);
 void renderGunSparks(GunSparks *sparks);
+
+void updateGunHitFlash(void *data);
+void updateGunHitSmoke(void *data);
+void updateGunHitSparks(void *data);
+void drawGunHitFlash(void *data);
+void drawGunHitSmoke(void *data);
+void drawGunHitSparks(void *data);
+void renderGunHitFlash(GunHitFlash *cloud, int view);
+void renderGunHitSmoke(GunHitSmoke *cloud, int view);
+void renderGunHitSparks(GunHitSparks *sparks);

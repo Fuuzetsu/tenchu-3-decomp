@@ -7556,3 +7556,21 @@ each. Each view gets a pair of quads with opposite corner offsets
 and alpha based on the remaining life before the decrement. Tests
 cover both views, alternate drawing, the last visible tick and
 cleanup on expiry or stage shutdown.
+
+## Bullet impact smoke, flash and spark trails
+
+The host records one point with effect 82. Each machine starts three
+independent tasks. The 45-tick smoke grows as its velocity decays,
+the 30-tick flash shrinks and the 12-tick sparks keep four positions
+per line. Each slot can restart early in its task. Spark slot zero
+also requests a light on initialization. The empty velocity check in
+the trail update reproduces VC7.1 register selection and emits no
+instructions. Its original expression is unknown.
+
+Smoke and flash reuse the five- and ten-slot layouts of the firing
+effects. The average includes expired slots even though the renderer
+skips those quads. The horizontal texture coordinate uses a 32.5-pixel
+stride. The line list checks the transformed world origin and draws
+only the oldest and newest points. Tests inspect the recording,
+light, timing, history and both views' packets. Moving one expired
+slot changes the shared depth and can cull the entire flash.

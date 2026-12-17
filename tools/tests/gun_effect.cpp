@@ -1,6 +1,7 @@
 #include "effect_playback.h"
 #include "effect_render.h"
 #include "gun_effect.h"
+#include "lighting.h"
 #include "mc_gun.h"
 #include "model_motion.h"
 #include "screen.h"
@@ -37,6 +38,65 @@ static const EffectWord *packet(unsigned view, unsigned index)
 {
     assert(index < effectCount[view]);
     return EFFECT_WORDS(view) + EFFECT_OFFSETS(view)[index];
+}
+
+static void checkImpact()
+{
+    Vec4 hit = {10, -20, 200, 1};
+    clearDynamicLights();
+    gameFlags = SplitScreen;
+    createGunHit(&hit);
+    assert(taskCount == 5 && shortEffectCount == 1 && shortEffects[0].type == 82);
+    assert(shortEffects[0].value[1] == -20 && shortEffects[0].value[2] == 200);
+    auto *flash = static_cast<GunHitFlash *>(taskHead->next);
+    auto *sparks = static_cast<GunHitSparks *>(flash->next);
+    auto *smoke = static_cast<GunHitSmoke *>(sparks->next);
+    assert(flash->timer == 30 && sparks->timer == 12 && smoke->timer == 45);
+    tick();
+    assert(dynamicLightCount == 1 && lights[FirstDynamicLight].radius == 100);
+    assert(sparks->point[19][3].z == 200 && sparks->alpha[19] == 247);
+    assert(flash->radius[9] == 20 && flash->life[9] == 10);
+    assert(smoke->radius[4] == 30 && smoke->life[4] == 15);
+    for (unsigned view = 0; view < 2; ++view) {
+        assert(effectCount[view] == 3);
+        auto *glow = packet(view, 0);
+        auto *lines = packet(view, 1);
+        auto *puffs = packet(view, 2);
+        assert(glow[1].bits == EFFECT_ADDRESS(drawTextureQuads<BlendOne>));
+        assert(glow[262].bits == 10 && glow[25].bits == 0x8c606060);
+        assert(glow[22].scalar == -20 && glow[29].scalar == 20);
+        assert(glow[26].scalar == 65.0f / 256 && glow[27].scalar == 96.5f / 256);
+        assert(lines[1].bits == EFFECT_ADDRESS((drawSolidList<LineList, BlendOne>)));
+        assert(lines[181].bits == 20 && lines[24].bits == 0xffe890 && lines[28].bits == 0xf7ff8850);
+        assert(puffs[1].bits == EFFECT_ADDRESS(drawTextureQuads<InverseSourceAlpha>));
+        assert(puffs[142].bits == 5 && puffs[25].bits == 0x50101010);
+        assert(puffs[27].scalar == 32.5f / 256);
+    }
+    clearDynamicLights();
+    flash->life[0] = 0;
+    flash->position[0].z += 1000;
+    tick(1);
+    for (unsigned view = 0; view < 2; ++view) {
+        auto *glow = packet(view, 0);
+        assert(glow[238].bits == 9 && glow[2].scalar == 15300);
+    }
+    flash->position[0].z += 200000;
+    tick(1);
+    assert(effectCount[0] == 2 && effectCount[1] == 2 && flash->timer == 29);
+    gameFlags = 0;
+    sparks->velocity[0].x = 3;
+    tick();
+    assert(!flash->phase[0] && flash->radius[1] == 19 && flash->alpha[1] == 130);
+    assert(smoke->radius[0] == 31 && smoke->alpha[0] == 76 && !effectCount[1]);
+    assert(sparks->point[0][3].x == 13 && sparks->alpha[0] == 231);
+    tick();
+    assert(flash->phase[0] && flash->radius[0] == 19 && flash->position[0].z == hit.z);
+    assert(sparks->point[0][2].x == 13 && sparks->point[0][3].x == 16);
+    assert(!dynamicLightCount);
+    for (int i = 3; i < 47; ++i)
+        tick();
+    assert(taskCount == 2 && !effectCount[0]);
+    clearRecordedEffects();
 }
 
 static void checkLayers()
@@ -202,6 +262,7 @@ void checkGunEffect()
     setTestSessionHost(true);
     clearRecordedEffects();
     smokePass = true;
+    checkImpact();
     checkLayers();
     checkTiming(Timing50Hz, {62, 73, 84, 95, 114}, 115);
     checkTiming(0, {75, 88, 101, 114, 137}, 137);

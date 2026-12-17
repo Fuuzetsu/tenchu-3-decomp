@@ -2205,3 +2205,9 @@ entries.
 Four functions match across 2,422 instruction bytes. The survey
 has 4,227 reviewed functions, 57 generated matches and 1,732
 unclassified entries.
+
+## Bullet impact smoke, flash and spark trails
+
+Ten functions match across 7,943 instruction bytes. The survey
+has 4,237 reviewed functions, 57 generated matches and 1,722
+unclassified entries.
