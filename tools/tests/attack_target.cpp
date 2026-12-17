@@ -84,3 +84,31 @@ static void attackTargets()
     turnTowardStick(&player, 0.5f);
     assert(player.lighting.rotation.y == -0.25f);
 }
+
+static void nearestActors()
+{
+    reset();
+    Vec4 point = {0, 0, 0, 1};
+    player.position.z = 12;
+    peer.position.z = 1;
+    first.position = {3, 4, 0, 1};
+    second.position = {0, 0, 5, 1};
+    third.position.z = 2;
+    third.type->character = 10;
+    assert(!nearestLivingActor(&point, 25));
+    assert(nearestLivingActor(&point, 26) == &first);
+    first.health = 0.5f;
+    assert(nearestLivingActor(&point, 26) == &second);
+    second.category = ItemCodeBase;
+    assert(nearestLivingActor(&point, 150) == &player);
+    gameFlags = SplitScreen;
+    assert(nearestLivingActor(&point, 150) == &peer);
+    player.position.z = -1;
+    assert(nearestLivingActor(&point, 150) == &player);
+    unregisterPlayer(0);
+    assert(nearestLivingActor(&point, 150) == &peer);
+    list[0] = nullptr;
+    third.type->character = 9;
+    third.position.z = 0;
+    assert(nearestLivingActor(&point, 1) == &third);
+}

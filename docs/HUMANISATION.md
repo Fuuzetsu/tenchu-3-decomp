@@ -8035,3 +8035,12 @@ The adjacent position helper moves the model origin, displayed
 position and stage position together to follow the body.
 Native tests check both timings, all three random outcomes, the
 single motion exceptions, cancellation and preserved offsets.
+
+## Nearest living actor search
+
+The hive searches the first player, a second player in split
+screen, then the actor collision list. A strict squared distance
+comparison excludes the boundary and keeps the earlier actor
+on ties. Missing bodies, non-actor categories, character 10 and
+health below one are skipped. The native test checks each filter,
+ties between players and actors, vertical distance and empty slots.

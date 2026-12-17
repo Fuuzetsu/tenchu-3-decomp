@@ -1029,6 +1029,7 @@
 00272410 00272410 reviewed Enemy updates and frame playback
 00272480 00272480 reviewed Revival, placement searches and the complete item dispatcher
 00272ad0 00272ad0 reviewed Falling, landing and Wall Kick
+00272b00 00272ba0 reviewed Nearest living actor search
 00272c60 00273150 reviewed Attack contact, target selection and turning
 00273210 00273210 reviewed Movement carry, cautious steps and paired actors
 00273250 00273980 reviewed World item pool, timers and shadows

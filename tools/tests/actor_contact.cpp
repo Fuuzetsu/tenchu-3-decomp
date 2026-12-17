@@ -364,6 +364,7 @@ int main()
     stageFallZone = contactFallZone;
     contacts();
     attackTargets();
+    nearestActors();
     tesshuCharge();
     combos();
     skillActions();

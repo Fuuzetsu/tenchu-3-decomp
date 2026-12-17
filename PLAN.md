@@ -2368,3 +2368,9 @@ entries.
 Two functions match across 933 instruction bytes and 91 jump
 table bytes with 16 timing bytes. The survey has 4,431 reviewed
 functions, 57 generated matches and 1,528 unclassified entries.
+
+## Nearest living actor search
+
+Two functions match across 333 instruction bytes. The survey has
+4,433 reviewed functions, 57 generated matches and 1,526
+unclassified entries.

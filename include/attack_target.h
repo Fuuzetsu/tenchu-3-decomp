@@ -12,3 +12,6 @@ void turnAttackPositive(Actor *actor);
 void turnAttackNegative(Actor *actor);
 void aimPlayerAttack(Actor *actor);
 void turnTowardStick(Actor *actor, float limit);
+
+Actor *closerLivingActor(CollisionBody *body, const Vec4 *point, float *bestSquared);
+Actor *nearestLivingActor(const Vec4 *point, float limitSquared);
