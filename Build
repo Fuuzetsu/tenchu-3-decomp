@@ -164,7 +164,7 @@ case "${1:-}" in
         src/stage/{session_packet,session_signals,send_menu}.cpp src/draw/sprite.cpp -o .build/test-match_banner
     .build/test-match_banner
     "${host[@]}" tools/tests/player_motion.cpp \
-        src/stage/{player_motion,actor_offset,item_use,aim_turn,actor_action,actor_attack,actor_status,enemy_input}.cpp \
+        src/stage/{player_motion,crouch,actor_drop,wall_views,actor_offset,item_use,aim_turn,actor_action,actor_attack,actor_status,enemy_input}.cpp \
         src/stage/{revival_action,lock_target,attack_target}.cpp \
         src/math/{angles,orientation,vector,copy,products,distance,matrix,rotation,projection,transform}.cpp -o .build/test-player_motion
     .build/test-player_motion

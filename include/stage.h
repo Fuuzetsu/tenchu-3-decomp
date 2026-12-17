@@ -174,12 +174,14 @@ struct ActorFall {
 };
 
 struct WallCling {
-    short box, alignmentTime, alignmentPhase, direction;
+    short box, alignmentTime;
+    union { short alignmentPhase, flipFrame; };
+    short direction;
     float heading, turn;
     float entryHeading, unknown14;
     int animation;
     signed char edgeDelay, unknown1d;
-    short state;
+    union { short state, reverseViewFrame; };
     float targetHeading;
     float jumpSpeed, jumpDirection;
     unsigned char unknown2c[8];

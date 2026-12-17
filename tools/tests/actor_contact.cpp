@@ -325,12 +325,12 @@ static void drag()
     }
     third.lighting.renderFlags = 0x800;
     floorSlope = 0.98f;
-    assert(!tryDragBody(&player));
+    assert(!tryDragBody(&player, 0));
     floorSlope = 0.99f;
     blocked = 1;
-    assert(!tryDragBody(&player));
+    assert(!tryDragBody(&player, 0));
     blocked = 0;
-    assert(tryDragBody(&player));
+    assert(tryDragBody(&player, 0));
     assert(player.action == 100 && player.grabPartner == &second);
     assert(second.action == 101 && second.previousAction == 45 && second.grabPartner == &player);
     assert(second.sharedAnimations == animations && second.lastAttacker == &player);

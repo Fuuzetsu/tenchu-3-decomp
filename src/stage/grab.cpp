@@ -111,7 +111,7 @@ int tryRunningGrab(Actor *actor, int force)
     return grab;
 }
 
-int tryDragBody(Actor *actor)
+int tryDragBody(Actor *actor, int unused)
 {
     int count;
     float *squared;

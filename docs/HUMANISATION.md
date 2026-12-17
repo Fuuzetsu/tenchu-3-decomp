@@ -9377,3 +9377,27 @@ A sweep of 113 appearance values with two attachment IDs checks
 the landing attack and recovery. The test uses the actual attack
 and movement code with scripted animation, contact, sound and
 camera boundaries. AddressSanitizer and UBSan pass.
+
+## Crouching and directional jumps
+
+Crouch walking measures the last stick heading against pi to
+choose a forward, sideways, turning or backward step. The right
+trigger redirects the turn into a sidestep. The sideways speed
+uses the animation frame and stops at frame 50. An A press uses
+the current world heading relative to the actor instead. The
+forward sector includes both 45 degree boundaries and the side
+sectors include 135 degrees. Both body drag callers push an
+unused zero argument. A successful drag takes priority over
+Mimic Animals.
+
+The crouch flip reverses the view on frame 23 for model 6 and
+frame 30 otherwise. The actual flip flags change earlier, at 15
+or 23 respectively. On completion the actor releases the anchors
+and subtracts the reversed crouch offset. Ending the animation
+while airborne transfers control to action 28.
+
+Tests cover the input boundaries, the two flip timings, a missed
+landing, drag and call priority and all four enemy movement
+callbacks. Stage alignment, body availability, wall checks and
+the animation offset are supplied by the test. AddressSanitizer
+and UBSan pass.

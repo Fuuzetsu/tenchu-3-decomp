@@ -18,3 +18,13 @@ void freeMovement(Actor *actor);
 void movePlayerAction(Actor *actor);
 void playerIdle(Actor *actor);
 void versusIdle(Actor *actor);
+
+void crouchWalk(Actor *actor);
+void crouchIdle(Actor *actor);
+void crouchFlip(Actor *actor);
+void enemyCrouchIdle(Actor *actor);
+void stepCrouch(Actor *actor, int animation, unsigned direction);
+void crouchForward(Actor *actor);
+void crouchBack(Actor *actor);
+void crouchLeft(Actor *actor);
+void crouchRight(Actor *actor);

@@ -104,7 +104,7 @@ static void dragActions()
         first.phaseFrame = 100;
         first.areaLayer = 4;
         registerFallenActor(&first);
-        assert(tryDragBody(&player));
+        assert(tryDragBody(&player, 0));
         player.buttons = ButtonB | LeftTrigger;
         dragBodyAction(&player);
         assert(player.animation == 225 && player.phase == 1);

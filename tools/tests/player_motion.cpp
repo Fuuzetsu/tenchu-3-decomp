@@ -8,6 +8,7 @@
 #include "item_use.h"
 #include "screen.h"
 #include "test_view.h"
+#include "wall_cling.h"
 #include "test_vectors.h"
 #include <initializer_list>
 
@@ -258,10 +259,146 @@ static void directions()
     assert(player.action == 3);
 }
 
+static int alignment, canDrag;
+int checkStageAlignment(Actor *) { return alignment; }
+int tryDragBody(Actor *, int unused)
+{
+    assert(!unused);
+    return canDrag;
+}
+void oppositeMotionOffset(Actor *, int clip, float *x, float *z)
+{
+    assert(clip == 135);
+    *x = 3;
+    *z = -7;
+}
+
+static void sneak()
+{
+    struct Direction { float heading; int action; };
+    Direction directions[] = {
+        {-pi, 65}, {-2.3561945f, 66}, {-0.7853982f, 64}, {0, 64},
+        {0.7853982f, 64}, {2.3561945f, 67}, {pi, 65}
+    };
+    for (auto d : directions) {
+        reset();
+        player.stickAxes.axis[0] = 4;
+        player.lastStickHeading = pi;
+        player.stickHeading = d.heading;
+        player.buttons = LeftTrigger;
+        player.recentButtons = ButtonA;
+        player.stickSpeed = 2;
+        crouchWalk(&player);
+        assert(player.action == d.action && player.movement.z == -2.2f);
+        assert(played && player.cameraMode == 7 && player.animation == 136);
+    }
+
+    reset();
+    player.buttons = LeftTrigger;
+    player.stickAxes.axis[0] = 4;
+    crouchWalk(&player);
+    assert(player.animation == 135 && player.action == 16);
+    player.recentButtons = ButtonB;
+    activeSkills[0] = MimicAnimals;
+    canDrag = 1;
+    crouchIdle(&player);
+    assert(player.action == 16);
+    canDrag = 0;
+    crouchIdle(&player);
+    assert(player.action == 55);
+    player.recentButtons = ButtonA;
+    player.stickSpeed = 2;
+    player.buttons |= RightTrigger;
+    crouchIdle(&player);
+    assert(player.action == 12);
+    player.lastStickHeading = pi;
+    alignment = 2;
+    crouchWalk(&player);
+    assert(player.action == 8);
+    alignment = 0;
+    player.recentButtons = 0;
+    player.lastStickHeading = 1;
+    crouchWalk(&player);
+    assert(player.cameraMode == 7 && player.animation == 139);
+    player.buttons &= ~RightTrigger;
+    crouchWalk(&player);
+    assert(player.cameraMode == 8 && player.animation == 137);
+    player.lastStickHeading = -1.57f;
+    crouchWalk(&player);
+    assert(player.animation == 138);
+    player.lighting.frame = 49;
+    player.movement = {};
+    crouchWalk(&player);
+    assert(player.movement.x > 2.56f);
+    player.lighting.frame = 50;
+    player.movement = {};
+    crouchWalk(&player);
+    assert(!player.movement.x && !player.movement.z);
+
+    ActorAction move[] = {crouchForward, crouchBack, crouchLeft, crouchRight};
+    for (int i = 0; i < 4; ++i) {
+        reset();
+        player.playerIndex = 2;
+        player.buttons = LeftTrigger | (1 << i);
+        move[i](&player);
+        assert(player.animation == 136 + i && player.phase == 1);
+        player.flags &= ~AnimationBlending;
+        move[i](&player);
+        assert(player.phase == 2 && played);
+        player.recentButtons = ButtonA;
+        move[i](&player);
+        assert(player.action == 64 + i);
+    }
+    reset();
+    player.buttons = LeftTrigger;
+    player.recentButtons = ButtonX;
+    enemyCrouchIdle(&player);
+    assert(player.action == 18 && player.cameraMode == 6);
+    player.buttons = 0;
+    enemyCrouchIdle(&player);
+    assert(player.action == 3);
+}
+
+static void flip()
+{
+    static ActorAnimation animation[141];
+    for (int model : {5, 6}) {
+        for (int airborne : {0, 1}) {
+            reset();
+            player.animations = animation;
+            animation[140].modelId = model;
+            setActorAction(&player, 17);
+            crouchFlip(&player);
+            assert(player.animation == 140 && (player.flags & AnchorsSet));
+            player.lighting.frame = model == 6 ? 14 : 22;
+            crouchFlip(&player);
+            assert(player.phase == 1);
+            ++player.lighting.frame;
+            crouchFlip(&player);
+            assert(player.phase == 2 && (player.flags & 0x400000));
+            player.lighting.frame = model == 6 ? 23 : 30;
+            crouchFlip(&player);
+            assert(player.phase == 3 && player.cameraMode == 10 && (player.flags & 0x100));
+            player.flags |= AnimationEnded;
+            if (airborne)
+                player.stateFlags |= 0x200;
+            crouchFlip(&player);
+            if (airborne) {
+                assert(player.action == 28);
+            } else {
+                assert(player.action == 16 && player.animation == 135 && !(player.flags & AnchorsSet));
+                assert(player.lighting.position.x == -3 && player.lighting.position.z == 7);
+            }
+        }
+    }
+}
+
 int main()
 {
     skills();
     idling();
     gait();
     directions();
+    sneak();
+    flip();
 }

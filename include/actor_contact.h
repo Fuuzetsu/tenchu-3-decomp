@@ -23,7 +23,7 @@ int grabStandingActor(Actor *actor, CollisionBody **bodies, int count);
 int grabFallenActor(Actor *actor, Actor **bodies, int count, float *squared);
 int tryGrabActor(Actor *actor);
 int tryRunningGrab(Actor *actor, int force);
-int tryDragBody(Actor *actor);
+int tryDragBody(Actor *actor, int unused);
 void oppositeMotionOffset(Actor *actor, int animation, float *x, float *z);
 void setDamageGrace(Actor *actor, short frames);
 void setActorTimer(Actor *actor, short frames);

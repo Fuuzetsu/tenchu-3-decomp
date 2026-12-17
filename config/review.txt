@@ -1376,7 +1376,9 @@
 00297ac0 00298600 reviewed Stealth kill playback and early exits
 00298620 00298dd0 reviewed Stealth approaches and Tesshu’s needle
 00298f50 0029b290 reviewed Wall actions, camouflage and directional jumps
+0029b360 0029c3a0 reviewed Crouching and directional jumps
 0029c7a0 0029c7a0 reviewed Wall probing, alignment and attachment
+0029cb10 0029cb10 reviewed Crouching and directional jumps
 0029cc20 0029cc20 reviewed Player movement and evasion
 0029cdc0 0029d0f0 reviewed Actor command histories
 0029d340 0029d340 reviewed Enemy updates and frame playback

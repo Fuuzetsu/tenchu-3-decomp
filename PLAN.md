@@ -2725,3 +2725,11 @@ of switch tables. Two sets of jump profiles, ten event tracks
 and two new float constants add 728 data bytes. The survey counts
 5,224 reviewed functions, 79 generated matches and 719
 unclassified entries.
+
+## Crouching and directional jumps
+
+Matched nine actions and helpers with 5,353 instruction bytes,
+16 switch-table bytes and 272 new data bytes. Corrected the
+signature of the previously matched body drag check. The survey
+counts 5,233 reviewed functions, 79 generated matches and 710
+unclassified entries.
