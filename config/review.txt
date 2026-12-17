@@ -277,6 +277,7 @@
 0006a2d0 0006a2d0 reviewed Enemy decisions, guard conversations and action cleanup
 0006a300 0006a330 reviewed Boss and duel attack commands
 0006a3a0 0006a3c0 reviewed Enemy decisions, guard conversations and action cleanup
+0006a3e0 0006a3e0 reviewed Duel decisions, combos and PL20 throw
 0006a640 0006b1e0 reviewed Boss and duel combat decisions
 000703c0 00070480 reviewed Boss and duel attack commands
 00070a20 00070a20 reviewed Boss and duel combat decisions
@@ -350,7 +351,9 @@
 00089e80 00089f20 reviewed Boss and duel attack commands
 00089f80 00089f80 reviewed Boss and duel combat decisions
 00089fd0 0008a050 reviewed Boss and duel attack commands
+0008a0a0 0008a440 reviewed Duel decisions, combos and PL20 throw
 0008a790 0008b8c0 reviewed Boss and duel combat decisions
+0008bfb0 0008d4a0 reviewed Duel decisions, combos and PL20 throw
 0008d8c0 0008da00 reviewed Boss and duel attack commands
 0008da50 0008da50 reviewed Boss and duel combat decisions
 0008ed30 0008eda0 reviewed Boss and duel attack commands

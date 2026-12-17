@@ -1,3 +1,4 @@
+#include "duel.h"
 #include "gunshot.h"
 #include "enemy_behavior.h"
 #include "charm_shots.h"
@@ -766,6 +767,133 @@ static void gunAttacks()
     }
 }
 
+static int duelHit;
+int hitPlayerBody(Actor *actor)
+{
+    assert(actor == &fighter);
+    return duelHit;
+}
+
+static void duelDecisions()
+{
+    for (auto decide : {choosePl20Chain, choosePl01Chain, chooseThreeHitChain}) {
+        bool shortChain = decide == chooseThreeHitChain;
+        int miss = decide == choosePl01Chain ? 30 : 50;
+        int down = decide == choosePl20Chain ? 70 : 50;
+        for (int i = 0; i < (shortChain ? 2 : 3); ++i) {
+            for (duelHit = 0; duelHit < 2; ++duelHit) {
+                int limit = duelHit ? 95 : i == 0 ? miss : 30;
+                for (roll = limit; roll <= limit + 1; ++roll) {
+                    reset(false);
+                    fighter.phase = i + 1;
+                    fighter.behaviorPhase = 2 * i;
+                    fighter.lighting.frame = first.firstFrame - 1;
+                    fighter.combatFlags = InhibitPatrolAction;
+                    decide(&fighter);
+                    assert(!fighter.buttons && fighter.behaviorPhase == 2 * i + duelHit);
+                    fighter.lighting.frame = first.firstFrame;
+                    int hit = duelHit;
+                    duelHit = 0;
+                    decide(&fighter);
+                    duelHit = hit;
+                    if (roll > limit) {
+                        assert(fighter.behaviorPhase == 100 && !fighter.buttons);
+                        decide(&fighter);
+                        assert(!(fighter.combatFlags & InhibitPatrolAction));
+                    } else {
+                        assert(fighter.behaviorPhase == 2 * i + 2 && (fighter.buttons & ButtonX));
+                        assert(!!(fighter.buttons & Down) == (!i && !shortChain && roll > down));
+                    }
+                }
+            }
+        }
+    }
+    reset(false);
+    fighter.attackVariant = 1;
+    fighter.lighting.frame = 27;
+    readDuelFollowup(&fighter);
+    assert(!fighter.buttons);
+    fighter.alertState = 8;
+    fighter.lighting.frame = 26;
+    readDuelFollowup(&fighter);
+    assert(!fighter.buttons);
+    fighter.lighting.frame = 27;
+    readDuelFollowup(&fighter);
+    assert(fighter.buttons == ButtonX && !fighter.attackVariant);
+}
+
+static void advanceDuel(ActorAction combo, ActorAction decide, int clip)
+{
+    fighter.lighting.frame = fighter.attack.window->firstFrame;
+    decide(&fighter);
+    fighter.pressedButtons = fighter.buttons;
+    assert(fighter.pressedButtons & ButtonX);
+    combo(&fighter);
+    assert(!fighter.phaseFrame && fighter.animation == clip);
+    fighter.buttons = fighter.pressedButtons = 0;
+}
+
+static void duelChains()
+{
+    duelHit = 1;
+    for (auto combo : {pl20DuelCombo, pl01DuelCombo}) {
+        bool pl20 = combo == pl20DuelCombo;
+        auto decide = pl20 ? choosePl20Chain : choosePl01Chain;
+        for (bool down : {false, true}) {
+            reset(false);
+            combo(&fighter);
+            assert(fighter.animation == 116 && fighter.phase == 1 && played == lists[8]);
+            roll = (pl20 ? 70 : 50) + int(down);
+            advanceDuel(combo, decide, 118);
+            assert(fighter.attack.window->firstFrame == (pl20 ? 24 : down ? 18 : 13));
+            advanceDuel(combo, decide, down ? pl20 ? 124 : 119 : 120);
+            assert(played == lists[9]);
+            if (!down) {
+                advanceDuel(combo, decide, pl20 ? 126 : 122);
+                assert(played == lists[10]);
+            }
+            fighter.lighting.frame = 16;
+            combo(&fighter);
+            if (down && pl20)
+                assert(played[3].type == FrameDamage && played[3].value == 20);
+            else
+                assert(played == lists[down ? 12 : 11]);
+            if (down || pl20)
+                assert(fighter.movement.z < 0);
+        }
+    }
+
+    for (int choice : {70, 71}) {
+        reset(false);
+        pl02DuelCombo(&fighter);
+        roll = 0;
+        advanceDuel(pl02DuelCombo, chooseThreeHitChain, 117);
+        fighter.lighting.frame = fighter.attack.window->firstFrame;
+        chooseThreeHitChain(&fighter);
+        fighter.pressedButtons = fighter.buttons;
+        roll = choice;
+        pl02DuelCombo(&fighter);
+        assert(fighter.animation == 118);
+        fighter.buttons = fighter.pressedButtons = 0;
+        fighter.flags |= AnimationEnded;
+        pl02DuelCombo(&fighter);
+        assert(fighter.animation == 119);
+        if (choice == 71) {
+            played = nullptr;
+            for (int i = 1; i < 30; ++i)
+                pl02DuelCombo(&fighter);
+            assert(!played && fighter.animation == 119 && fighter.attack.delay == 29);
+        }
+        pl02DuelCombo(&fighter);
+        assert(fighter.animation == (choice == 71 ? 121 : 120));
+        fighter.lighting.frame = 4;
+        fighter.movement.z = 0;
+        pl02DuelCombo(&fighter);
+        assert(fighter.damage == (choice == 71 ? 50 : 20) && fighter.damage == fighter.impactTime);
+        assert(fighter.movement.z == (choice == 71 ? -50 : -7));
+    }
+}
+
 int main()
 {
     windows();
@@ -777,4 +905,6 @@ int main()
     charmAttacks();
     warpAction();
     gunAttacks();
+    duelDecisions();
+    duelChains();
 }

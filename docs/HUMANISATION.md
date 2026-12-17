@@ -9809,3 +9809,28 @@ the two damage checks, interrupted grab, landing and recovery.
 They use simulated audiovisual calls, joint transforms, frame
 progress and damage results with the game scheduler, body lists,
 pairing and knockdown code. AddressSanitizer and UBSan pass.
+
+## Duel decisions, combos and PL20 throw
+
+Types 83 and 84 allow a fourth strike. The first input can
+include Down, selecting a shorter finish. Both readers check
+contact before the window opens and carry a hit forward. They
+accept rolls through 95 after contact. On a miss the first
+threshold is 50 for PL20 and 30 for PL01. BS16, BS17 and PL02
+share a shorter reader. PL02's final choice sets both the
+animation and delay. Clip 121 waits 30 updates before a fast
+50-damage strike, while clip 120 starts on the next update.
+
+The PL20 throw synchronizes the first three clips with the
+victim, then applies gravity until landing. The victim takes
+10 damage on impact. If the target gets free in phase 1,
+the holder selects phase 100. When the animation ends on that
+same update, the subsequent increment takes it to 101. This
+callback has no case for 101. The test exercises that state
+directly without assuming it occurs during normal play.
+
+Host tests use the game chain, pairing, movement and recovery
+code with controlled contact, random rolls, input, animation
+and audiovisual callbacks. They check all three duel routes,
+the Down branches, delayed finisher, throw and release paths.
+AddressSanitizer and UBSan pass.

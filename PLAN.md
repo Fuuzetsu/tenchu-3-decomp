@@ -2844,3 +2844,9 @@ and 168 data bytes. The survey counts 5,391 reviewed functions,
 Matched 11 functions, 5,786 instruction bytes, 249 table bytes
 and five data bytes. The survey counts 5,402 reviewed game
 functions, 79 generated matches and 541 unclassified entries.
+
+## Duel decisions, combos and PL20 throw
+
+Recovered 19 functions, 8,012 instruction bytes, 688 table
+bytes and 258 data bytes. The survey counts 5,421 reviewed game
+functions, 79 generated matches and 522 unclassified entries.

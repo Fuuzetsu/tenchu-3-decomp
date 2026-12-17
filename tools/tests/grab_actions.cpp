@@ -1,3 +1,4 @@
+#include "duel.h"
 #include "attack_selection.h"
 #include "bs11_actions.h"
 #include "replay_effects.h"
@@ -8,7 +9,7 @@ unsigned inputCodes;
 static int shakes, defeatVoices;
 static float grabDamage;
 static int hitVoice, vibrationMask;
-static bool surviveGrab, bs11Pair;
+static bool surviveGrab, bs11Pair, duelPair;
 void vibrate(int slot, short low, short high, int frames)
 {
     if (bs11Pair) {
@@ -22,6 +23,11 @@ void vibrate(int slot, short low, short high, int frames)
 }
 void shakeCamera(int player, int index, int type, const Vec4 *point)
 {
+    if (duelPair) {
+        assert(player == -1 && index == 2 && type == 0 && point == &first.stagePosition);
+        ++shakes;
+        return;
+    }
     if (bs11Pair) {
         assert(player == -1 && type == 0);
         assert(point == &::player.stagePosition || point == &first.stagePosition);
@@ -384,4 +390,57 @@ static void bs11Grabs()
     bs11Thrown(&first);
     assert(first.phaseFrame == 1 && first.enemyDelay == 119);
     bs11Pair = false;
+}
+
+static void duelGrabs()
+{
+    duelPair = true;
+    animations[195].bank = 3;
+    animations[195].offset = 7;
+    grabPair(pl20Grab, pl20Held);
+    assert(first.partner == &player && first.animation == 192);
+    player.flags |= AnimationEnded;
+    player.updateAction(&player);
+    first.updateAction(&first);
+    assert(first.animation == 193 && player.animation == 190);
+    player.updateAction(&player);
+    first.updateAction(&first);
+    assert(!first.partner && first.animation == 194 && player.animation == 191);
+    first.updateAction(&first);
+    first.flags |= AnimationEnded;
+    first.updateAction(&first);
+    assert(first.phase == 5 && first.postAction == stepThrownActor);
+    first.postAction(&first);
+    assert(std::fabs(first.dropSpeed - 7.9f) < 0.0001f);
+    first.flags |= ActorLanded;
+    first.landingPosition = {7, 11, 13, 1};
+    first.updateAction(&first);
+    assert(first.phase == 6 && first.animation == 195 && grabDamage == 10);
+    assert(first.stagePosition.x == 7 && first.lighting.position.y == 11 && first.stagePosition.z == 13);
+    assert(shakes == 1 && healthCalls == 1 && first.postAction == idleActor);
+    first.flags |= AnimationEnded;
+    first.updateAction(&first);
+    assert(first.phase == 7 && first.animation == 41);
+    player.flags |= AnimationEnded;
+    player.updateAction(&player);
+    assert(player.action == 3 && !(player.combatFlags & 0x30040));
+
+    grabPair(pl20Grab, pl20Held);
+    player.action = 3;
+    first.updateAction(&first);
+    assert(first.phase == 13);
+    first.updateAction(&first);
+    assert(first.action == 73 && player.damageFlags == 0x8f0002);
+
+    for (bool ended : {true, false}) {
+        grabPair(pl20Grab, pl20Held);
+        first.action = 3;
+        if (ended)
+            player.flags |= AnimationEnded;
+        player.updateAction(&player);
+        assert(player.phase == (ended ? 101 : 100));
+        player.updateAction(&player);
+        assert(ended ? player.phase == 101 : player.action == 3);
+    }
+    duelPair = false;
 }
