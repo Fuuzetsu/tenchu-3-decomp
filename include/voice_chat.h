@@ -29,13 +29,6 @@ struct VoiceConfig {
 struct VoiceMask {
     float parameters[4];
 };
-struct NetworkSessionId {
-    union {
-        struct { unsigned low, high; };
-        unsigned char bytes[8];
-    };
-};
-
 enum PresenceFlag {
     Online = 1, Playing = 2, VoiceAvailable = 8, Joinable = 16
 };

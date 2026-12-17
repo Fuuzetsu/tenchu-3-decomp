@@ -2,14 +2,11 @@
 
 #include "voice_chat.h"
 
-struct MatchKey {
-    unsigned char bytes[16];
-};
-
 struct MatchProperty {
     unsigned id, changed;
     union {
         long long number;
+        NetworkSessionId session;
         unsigned short *text;
     };
 };

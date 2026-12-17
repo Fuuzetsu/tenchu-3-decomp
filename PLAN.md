@@ -2537,3 +2537,10 @@ Twenty-eight functions match across 2,504 instruction bytes and
 40 table bytes. Another 43 bytes match for generated initialization
 and shutdown. The survey has 4,705 reviewed functions, 75 generated
 matches and 1,238 unclassified entries.
+
+## Invitation lookup and public match search
+
+Twenty-eight functions match across 4,047 instruction bytes.
+Four generated functions match another 86 bytes. The survey
+has 4,733 reviewed functions, 79 generated matches and 1,210
+unclassified entries.

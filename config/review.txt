@@ -101,8 +101,11 @@
 0003e360 0003f190 reviewed Friends, recent players and invitation notices
 0003f1b0 0003fb30 reviewed Connection warnings and dashboard requests
 0003fe40 0003fe40 library D3D Present forwarding inline
+0003fe50 0003fe70 reviewed Invitation lookup and public match search
 0003fe90 0003feb0 reviewed Lobby records, joining a game and outgoing voice
+0003ff30 0003ff70 reviewed Invitation lookup and public match search
 0003ff90 00040030 reviewed Lobby records, joining a game and outgoing voice
+00040050 00040050 reviewed Invitation lookup and public match search
 00040070 00040210 reviewed Lobby records, joining a game and outgoing voice
 00040230 00040230 reviewed Session sockets, routing and extra guests
 00040290 00040290 reviewed Lobby records, joining a game and outgoing voice
@@ -234,7 +237,9 @@
 00057e50 00058090 reviewed File and resource requests
 000583c0 000587e0 reviewed Save file storage
 00058b40 00059560 reviewed Hosted match properties and session retirement
+000595b0 00059fe0 reviewed Invitation lookup and public match search
 0005a420 0005a460 reviewed Hosted match properties and session retirement
+0005a480 0005a5f0 reviewed Invitation lookup and public match search
 0005a610 0005ab00 reviewed Continue prompt, player recovery and contact lists
 0005ad70 0005c6e0 reviewed Pause menu, confirmation windows and checkpoint position
 0005c860 0005c9a0 reviewed Game entry and initialization

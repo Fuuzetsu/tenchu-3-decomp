@@ -35,6 +35,17 @@ struct JoinReply {
 };
 #pragma pack(pop)
 
+struct NetworkSessionId {
+    union {
+        struct { unsigned low, high; };
+        unsigned char bytes[8];
+    };
+};
+
+struct MatchKey {
+    unsigned char bytes[16];
+};
+
 struct ConnectionInfo {
     unsigned char flags, reserved;
     unsigned short sent, received, size;
@@ -45,7 +56,13 @@ struct ConnectionInfo {
 
 #pragma pack(push, 1)
 struct LobbyResult {
-    unsigned char details[126];
+    long long mode;
+    unsigned short name[17];
+    long long rank;
+    NetworkSessionId id;
+    MatchKey key;
+    NetworkAddress address;
+    unsigned publicUsed, publicFree, privateUsed, privateFree;
     ConnectionInfo *quality;
 };
 #pragma pack(pop)

@@ -8650,3 +8650,27 @@ Native tests cover all five properties, pending updates, early
 cancellation, timer wraparound, registration retry, ID reuse and
 error cleanup. The service calls are external and use synthetic
 responses. The tests pass under AddressSanitizer and UBSan.
+
+## Invitation lookup and public match search
+
+The invitation query accepts a single session ID. The public
+query accepts five parameters and returns up to 25 records.
+An unrestricted bound uses the maximum signed 64-bit value and
+type 0xf00000. Public results add two 64-bit fields and a
+17-character wide name to the address, session key, slots and
+quality pointer. The names of the two numerical fields are
+inferred from the game's advertised attributes.
+
+The first connection check filters results. A second pass requests
+eight probes per remaining result and updates each quality pointer
+as replies arrive. The games and their probe replies can have
+different indices after filtering. The original erase operation
+uses memcpy even when more than one record follows the removed
+row and the ranges could overlap. The native tests remove the
+penultimate entry to exercise compaction without overlapping ranges.
+
+Both sets of template instantiations, the search globals and their
+startup and shutdown code match. Native tests use simulated search
+and probe replies. They cover the single-entry lookup, all 25 slots,
+missing and late replies, cancellation and request errors under
+AddressSanitizer and UBSan.

@@ -207,6 +207,9 @@ case "${1:-}" in
     "${host[@]}" -Dwcscpy=copyMatchName tools/tests/hosted_match.cpp \
         src/stage/{hosted_instance,hosted_match,match_properties,match_queue}.cpp -o .build/test-hosted_match
     .build/test-hosted_match
+    "${host[@]}" tools/tests/match_search.cpp \
+        src/stage/{match_search,session_quality}.cpp -o .build/test-match_search
+    .build/test-match_search
     "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
         src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \
         src/audio/{music,names,playback,position,sample,spatial,stream,track_cache}.cpp -o .build/test-audio
