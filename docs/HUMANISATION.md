@@ -9602,3 +9602,27 @@ matrix arithmetic to check the half turn and retained height.
 They cover both blade cycles, the ceiling's lower stop, timer
 edges, area exit and the easy-mode fade path. Camera, rendering,
 sound and fade completion use test callbacks.
+
+## Stage 7 trapdoors, lift and crushing gears
+
+The actor response reads two inclusive boxes per area. The
+first matching lid wins on shared edges. Player indices zero
+and one request the warning. Other actors still trigger the
+drop. The timing branch retains five vibration frames in both
+modes. Once the delay expires, the sound, collision change and
+first downward step happen together.
+
+Group 28 owns the lift and group 31 supplies the other collision
+surface. Camera 12 holds the input lock until the lift reaches
+its lower stop and the camera finishes. The pair and trio of
+moving gears share signals within each trap, but only the first
+task has a collision group. Contact forces action 80 during the
+crush window. The stage dispatcher also returns success for
+unrecognized groups.
+
+The tests use single-cell area maps with the shipped boxes, the
+recovered floor lookup and control locks, and real stage tasks.
+They check shared edges, both warning paths, lift reversal,
+gear stops, crush timing, reset and the ceiling response. Camera,
+sound, vibration and rendering use test callbacks. AddressSanitizer
+and UBSan pass.

@@ -2788,3 +2788,10 @@ Recovered 16 functions, 5,527 instruction bytes, 76 table
 bytes, 607 data bytes and 16 BSS bytes. The survey counts
 5,320 reviewed functions, 79 generated matches and 623
 unclassified entries.
+
+## Stage 7 trapdoors, lift and crushing gears
+
+Matched 11 functions, 7,087 instruction bytes, 116 table
+bytes, 1,200 data bytes and four BSS bytes. The count is
+5,331 reviewed game candidates, 79 generated matches and 612
+unclassified entries.

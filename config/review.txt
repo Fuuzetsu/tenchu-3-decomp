@@ -1044,7 +1044,9 @@
 00226bc0 00226c10 reviewed Mission events, scene files and captions
 00226cd0 00226e90 reviewed Stage 6 and 7 floors, area transitions and triggers
 00226f50 002273e0 reviewed Stage 7 passages, blade cycles and falling ceiling
+002274f0 002282e0 reviewed Stage 7 trapdoors, lift and crushing gears
 002283c0 00228c40 reviewed Stage 7 passages, blade cycles and falling ceiling
+00228df0 00229aa0 reviewed Stage 7 trapdoors, lift and crushing gears
 00229ba0 00229ee0 reviewed Stage event characters and contact triggers
 0022a080 0022a2d0 reviewed Lamps, gears and stage fixtures
 0022a460 0022aa70 reviewed Stage 7 passages, blade cycles and falling ceiling

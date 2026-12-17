@@ -95,10 +95,10 @@ struct DoorTravel {
 
 struct StageMechanism : CollisionBody {
     unsigned short phase, index, timer, slot;
-    union { unsigned char direction, latched; };
+    union { unsigned char direction, latched, cameraFinished; };
     unsigned char unknownA9, area;
     union { unsigned char facing, reverseArea; };
-    float speed;
+    union { float speed, brightness; };
     DoorTravel *travel;
     ModelLighting model;
     int event;
@@ -160,3 +160,4 @@ extern Vec4 stage7CameraEye;
 void createRevolvingWall(CollisionGroup *geometry);
 int inCeilingTrapArea();
 void createCeilingTrap();
+void createTrapdoor(CollisionGroup *geometry);
