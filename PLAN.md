@@ -2422,3 +2422,10 @@ matches and 1,448 unclassified entries.
 Four functions match across 3,460 instruction bytes with 8,804
 BSS bytes. The survey has 4,515 reviewed functions, 57 generated
 matches and 1,444 unclassified entries.
+
+## Session timing, sound and display playback
+
+Eleven functions match across 4,503 instruction bytes. The new
+buffers and expanded write cursor storage account for 21,484 more
+BSS bytes. The survey has 4,526 reviewed functions, 57 generated
+matches and 1,433 unclassified entries.

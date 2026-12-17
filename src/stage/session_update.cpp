@@ -8,9 +8,6 @@ DATA_SECTION int ignoreSessionTimeout = 0;
 DATA_SECTION unsigned lastMessageTime = 0;
 
 unsigned readLinkFlags();
-unsigned sessionMilliseconds();
-int receiveSessionPacket();
-void closeSession();
 
 void pollLinkStatus()
 {

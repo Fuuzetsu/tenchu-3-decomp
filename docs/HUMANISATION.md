@@ -8215,3 +8215,43 @@ Native tests cover both slots at every ring position, missing
 actors and attachments, paired actions, alternate motion banks,
 aim and pose flags, control locks, signals, stage ownership and
 redraws. The tests also pass under AddressSanitizer and UBSan.
+
+## Session timing, sound and display playback
+
+The mission loop checks the link, sends queued signals, and times
+out after more than eight seconds. It drains inbound packets
+before testing signal 4 and the playback pause. The host samples
+the assigned port's 18-byte pad state and sends world data in
+four-frame groups. Player and enemy data go into the same packet
+before the sound and effect pass. The late packet path at 1c477
+saves four write cursors. The input receiver uses the first of
+those words for its own cursor.
+
+The client waits for both players before advancing the view.
+With more than eight frames queued it skips one pose. With more
+than sixty it skips four. The two effect cursors take the same
+step from the **new** view index, doubling the skip. Enemy poses
+advance separately. When the view starts level with the writer,
+the game backs it up without a lower bound. At zero this leaves
+the index at -1. The test checks the value before the next read.
+
+Each sound frame holds eight IDs and three arrays of coordinates.
+The top bits indicate a player, a global sound or a fixed point.
+The host records positions even for player sounds. The client uses
+the live player when available through the source tag, and builds
+a temporary category 5 body for fixed locations. The repeated
+assignment for an untagged sound is present in the executable.
+
+Inventory recording starts at the bag cursor and sends at most
+seven item numbers and counts. Playback restores those entries
+starting at slot zero. The cursor's high nibble carries the pickup
+indicator. The extra item's high bit is suppressed on odd flag
+values. Stage 20 sends the clock, stage 22 a count and stage 23
+the clock plus a combined count. The three objective signals are
+consumed in ascending bit order.
+
+Native tests cover the reset seed, selectively cleared buffers,
+all 40,000 pairs of view and writer positions, host wrap, timeout
+and pause, message ordering, sound sources and overflow, each
+inventory rotation and stage branch. They pass under AddressSanitizer
+and UBSan. Packet transport and the platform pads are test doubles.

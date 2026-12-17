@@ -8,7 +8,7 @@ extern int sessionHost;
 DATA_SECTION PlayerInputFrame playerInputFrames[PlaybackFrames] = {};
 DATA_SECTION int playerReadIndex = 0;
 DATA_SECTION int playerWriteIndex = 0;
-DATA_SECTION int savedWriteIndex = 0;
+DATA_SECTION SavedWriteFrames savedWriteFrames = {};
 DATA_SECTION int playerFramesReady = 0;
 DATA_SECTION int playerFrameSteps = 0;
 DATA_SECTION int playerReadStalls = 0;
@@ -41,7 +41,7 @@ void receivePlayerInput(PlayerInputBatch batch)
         // The late frame calculation is discarded. The copy still lands at the write cursor.
         int age = worldSequence - batch.sequence;
         age = (PlaybackFrames - age + recordingFrame) % PlaybackFrames;
-        savedWriteIndex = playerWriteIndex;
+        savedWriteFrames.player = playerWriteIndex;
     } else if (batch.sequence > inputSequence) {
         int delta = batch.sequence - inputSequence;
         int batches = delta / InputBatchSize;
@@ -68,7 +68,7 @@ void receivePlayerInput(PlayerInputBatch batch)
     playbackPaused = 0;
     remotePlayback = 1;
     if (batch.sequence < inputSequence) {
-        playerWriteIndex = savedWriteIndex;
+        playerWriteIndex = savedWriteFrames.player;
     } else {
         playerFramesReady += InputBatchSize;
         playerWriteIndex += InputBatchSize;

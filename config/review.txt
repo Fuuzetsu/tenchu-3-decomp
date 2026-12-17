@@ -12,16 +12,20 @@
 00017010 00017010 reviewed Controller adapter and warnings
 00017040 00017050 reviewed Model frame and viewport passes
 00017060 000170d0 reviewed Stage player and session frames
+00017940 000181a0 reviewed Session timing, sound and display playback
 000182e0 00018860 reviewed Player recording and client playback
 00018c90 00019110 reviewed Enemy updates and frame playback
 000192f0 00019490 reviewed Frame rendering and second camera playback
+00019530 00019730 reviewed Session timing, sound and display playback
 000198a0 000199b0 reviewed Consumables, placed items and health notices
 00019aa0 00019aa0 reviewed Recording and replaying item and effect frames
 00019fc0 00019fc0 reviewed Ground dust, sparks and recorded effects
 0001a090 0001a090 reviewed Recording and replaying item and effect frames
 0001a140 0001a230 reviewed Ground dust, sparks and recorded effects
 0001a280 0001a470 reviewed Recording and replaying item and effect frames
+0001a6b0 0001a890 reviewed Session timing, sound and display playback
 0001a9b0 0001a9f0 reviewed Shared alert and defeat controller
+0001aa30 0001abb0 reviewed Session timing, sound and display playback
 0001ac10 0001ac10 reviewed Ground dust, sparks and recorded effects
 0001ad20 0001ad20 reviewed Recording and replaying item and effect frames
 00021490 00022540 reviewed Stage player and session frames

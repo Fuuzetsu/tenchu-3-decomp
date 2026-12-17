@@ -165,6 +165,9 @@ case "${1:-}" in
         src/stage/{client_player,player_playback,player_input_frames}.cpp \
         src/stage/{boss,civilian,enemy,equipment,player}_profiles.cpp src/math/copy.cpp -o .build/test-player_playback
     .build/test-player_playback
+    "${host[@]}" -fno-pie -no-pie tools/tests/session_frames.cpp \
+        src/stage/{session_packet,session_signals,player_input_frames,session_frames,session_reset,hud_frames,sound_frame}.cpp -o .build/test-session_frames
+    .build/test-session_frames
     "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
         src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \
         src/audio/{music,names,playback,position,sample,spatial,stream,track_cache}.cpp -o .build/test-audio

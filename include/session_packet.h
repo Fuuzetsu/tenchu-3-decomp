@@ -115,4 +115,7 @@ struct OnlineTasks {
 extern VoiceService voiceService;
 extern OnlineTasks onlineTasks;
 extern int voiceActive, onlineTasksActive, sessionConnected;
+unsigned sessionMilliseconds();
+int receiveSessionPacket();
+void closeSession();
 int updateGameSession();

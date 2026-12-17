@@ -30,7 +30,12 @@ struct PlayerInputBatch {
 };
 
 extern unsigned inputSequence, worldSequence;
-extern int playerWriteIndex, savedWriteIndex, playerReadStalls, playbackPaused;
+struct SavedWriteFrames {
+    // The input receiver reuses the first field for its own write cursor.
+    int player, enemy, effects, events;
+};
+extern SavedWriteFrames savedWriteFrames;
+extern int playerWriteIndex, playerReadStalls, playbackPaused;
 void recordPlayerInput();
 int sendPlayerInput();
 void receivePlayerInput(PlayerInputBatch batch);

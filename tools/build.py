@@ -69,6 +69,7 @@ UNIT_FLAGS = {
     "stage/stage26_flare.cpp": ["/GS"],
     "stage/special_damage.cpp": ["/GS"],
     "stage/puppet.cpp": ["/GS"],
+    "stage/sound_frame.cpp": ["/GS"],
     "stage/send_input.cpp": ["/GS"],
     "stage/send_menu.cpp": ["/GS"],
     "stage/session_update.cpp": ["/GS"],
