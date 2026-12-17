@@ -161,7 +161,7 @@ case "${1:-}" in
     "${host[@]}" tools/tests/attack_chain.cpp \
         src/stage/{player_chains,attack_direction,bs01_actions,bs02_actions,bs02_events,bs05_actions,bs06_actions,bs06_enemy,eat_bait,bs13_actions,bs16_chains,bs18_actions,bs21_actions,bs21_decisions,bs22_actions,bs22_chains,lock_target,duel_chains,duel_decisions}.cpp \
         src/stage/{player_strikes,combo_step,tesshu_combo,item_use,aim_turn,actor_hit,revival_action}.cpp \
-        src/stage/{attack_chain,guard_chain,chain_input,three_hit,actor_action,actor_attack,actor_status,actor_drop}.cpp \
+        src/stage/{attack_chain,guard_chain,chain_input,three_hit,enemy_combo,enemy_block,actor_action,actor_attack,actor_status,actor_drop}.cpp \
         src/math/{angles,orientation,vector,copy,products,distance,matrix,rotation,projection,transform}.cpp -o .build/test-attack_chain
     .build/test-attack_chain
     "${host[@]}" tools/tests/match_banner.cpp \

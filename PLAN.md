@@ -3002,3 +3002,9 @@ functions, 79 generated matches and 257 unclassified entries.
 Matched ten functions, 3,576 instruction bytes, 109 table bytes
 and 653 data bytes. The survey counts 5,696 reviewed game
 functions, 79 generated matches and 247 unclassified entries.
+
+## Enemy combo decisions and block rates
+
+Matched 17 functions, 4,738 instruction bytes, 296 table bytes
+and 72 data bytes. The survey counts 5,713 reviewed game
+functions, 79 generated matches and 230 unclassified entries.

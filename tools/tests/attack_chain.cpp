@@ -8,6 +8,7 @@
 #include "duel.h"
 #include "gunshot.h"
 #include "enemy_behavior.h"
+#include "enemy_combo.h"
 #include "charm_shots.h"
 #include "replay_effects.h"
 #include "wall_cling.h"
@@ -58,7 +59,7 @@ void standByAction(Actor *) {}
 void jointPosition(Vec4 *, ModelLighting *, int) { assert(false); }
 void approachEnemyHeading(Actor *, float limit)
 {
-    assert(limit == 1.3962635f);
+    assert(limit == 1.3962635f || limit == 1.5707964f);
     ++tracking;
 }
 
@@ -670,7 +671,7 @@ int enemyMode;
 static int roll, blank, turns;
 int randomBelow(int limit)
 {
-    assert((limit == 100 || limit == 5) && roll < limit);
+    assert((limit == 100 || limit == 5 || limit == 3) && roll < limit);
     return roll;
 }
 void fireBlank(Actor *actor) { assert(actor == &fighter); ++blank; }
@@ -1526,6 +1527,122 @@ static void bs06Decisions()
     currentStage = 0;
 }
 
+static void enemyCombos()
+{
+    struct Choice {
+        ActorAction decide;
+        int clip, frame[3], miss[3];
+    };
+    Choice choices[] = {
+        {chooseEm02Type52Combo, 118, {16, 24}, {50, 10}},
+        {chooseEm02Type53Combo, 117, {30, 30}, {50, 50}},
+        {chooseEm04Type98Combo, 118, {16, 24}, {50, 10}},
+        {chooseEm04Type99Combo, 117, {30, 30}, {10, 10}},
+        {chooseEm10Combo, 117, {14, 20}, {50, 50}},
+        {chooseEm23Combo, 117, {14, 20}, {50, 50}},
+        {chooseEm03Combo, 117, {18, 13, 18}, {50, 10, 10}},
+        {chooseEm28Combo, 117, {18, 13, 18}, {50, 10, 10}}
+    };
+    for (auto &choice : choices) {
+        for (int i = 0; i < 3 && choice.frame[i]; ++i) {
+            for (int hit : {0, 1}) {
+                for (int n = 0; n < 100; ++n) {
+                    reset(false);
+                    fighter.behaviorPhase = 4 * i;
+                    fighter.contact = hit ? &target : nullptr;
+                    fighter.lighting.frame = choice.frame[i] - 1;
+                    choice.decide(&fighter);
+                    assert(fighter.behaviorPhase == 4 * i + hit);
+                    fighter.contact = nullptr;
+                    ++fighter.lighting.frame;
+                    roll = n;
+                    choice.decide(&fighter);
+                    bool follow = n < (hit ? 90 : choice.miss[i]);
+                    assert(fighter.behaviorPhase == (follow ? 4 * i + 2 : 100));
+                    if (!follow)
+                        continue;
+                    roll = 99;
+                    choice.decide(&fighter);
+                    bool last = i == 2 || !choice.frame[i + 1];
+                    assert(fighter.buttons == ButtonX && fighter.behaviorPhase == (last ? 100 : 4 * i + 3));
+                    if (!last) {
+                        fighter.animation = choice.clip + i;
+                        choice.decide(&fighter);
+                        assert(fighter.behaviorPhase == 4 * (i + 1));
+                    }
+                }
+            }
+        }
+    }
+    reset(false);
+    roll = 2;
+    chooseEm07Combo(&fighter);
+    fighter.lighting.lastFrame = 31;
+    fighter.lighting.motionFrame = 15;
+    chooseEm07Combo(&fighter);
+    assert(fighter.behaviorPhase == 1 && !fighter.buttons);
+    fighter.lighting.motionFrame += 0.5f;
+    chooseEm07Combo(&fighter);
+    assert(fighter.behaviorPhase == 2 && fighter.buttons == ButtonX);
+    fighter.animation = 117;
+    chooseEm07Combo(&fighter);
+    roll = 4;
+    chooseEm07Combo(&fighter);
+    assert(fighter.behaviorPhase == 5);
+    for (int variant : {0, 1, 2}) {
+        reset(false);
+        fighter.attackVariant = variant;
+        fighter.attack.window = &first;
+        fighter.lighting.motionFrame = first.firstFrame;
+        chooseEm29Combo(&fighter);
+        chooseEm29Combo(&fighter);
+        assert(fighter.behaviorPhase == 2 && bool(fighter.buttons) == bool(variant));
+        fighter.buttons = 0;
+        fighter.animation = 117;
+        chooseEm29Combo(&fighter);
+        chooseEm29Combo(&fighter);
+        chooseEm29Combo(&fighter);
+        assert(fighter.behaviorPhase == 5 && bool(fighter.buttons) == (variant == 2) && tracking == 5);
+    }
+}
+
+static void blockDecisions()
+{
+    struct Block {
+        ActorAction decide;
+        int id, chance;
+    };
+    Block tests[] = {
+        {chooseEm02Block, 0, 80}, {chooseEm10Block, 0, 75}, {chooseEm23Block, 0, 90},
+        {chooseEm11Block, 21, 30}, {chooseEm11Block, 22, 70}, {chooseEm11Block, 0, 0},
+        {chooseEm05Block, 29, 80}, {chooseEm05Block, 17, 70},
+        {chooseEm18Block, 15, 80}, {chooseEm18Block, 17, 70},
+        {chooseEm00Block, 15, 80}, {chooseEm00Block, 17, 70}
+    };
+    reset(false);
+    fighter.combatFlags = AlertStance;
+    for (auto &test : tests) {
+        type.attachmentId = test.id;
+        enemyMode = 1;
+        fighter.buttons = ButtonX;
+        test.decide(&fighter);
+        assert(fighter.buttons == ButtonX);
+        enemyMode = 0;
+        for (roll = 0; roll < 100; ++roll) {
+            test.decide(&fighter);
+            assert(fighter.buttons == (roll < test.chance ? ButtonB : 0));
+        }
+    }
+    type.attachmentId = 24;
+    fighter.buttons = ButtonA;
+    chooseEm05Block(&fighter);
+    assert(fighter.buttons == ButtonA);
+    chooseEm18Block(&fighter);
+    assert(fighter.buttons == ButtonA);
+    chooseEm00Block(&fighter);
+    assert(!fighter.buttons);
+}
+
 int main()
 {
     windows();
@@ -1549,4 +1666,6 @@ int main()
     bs02Player();
     bs05Attacks();
     bs06Decisions();
+    enemyCombos();
+    blockDecisions();
 }

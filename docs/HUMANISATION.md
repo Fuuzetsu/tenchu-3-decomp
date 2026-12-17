@@ -10354,3 +10354,21 @@ release, both model paths, cut timing, the ten active updates,
 unregistration and stage shutdown. Sound, item creation and
 damage delivery are observed through test callbacks. The test
 passes under AddressSanitizer and UBSan.
+
+## Enemy combo decisions and block rates
+
+Behavior slots 4 and 7 select combo input and blocking. A
+contact advances the decision phase before the frame test.
+The next hit then has a 90 percent chance of being requested
+even if contact ends before the window opens. A miss uses a
+separate rate per swing and character. The extra roll at the
+button press always succeeds but advances the random sequence.
+EM07 compares fractional frames to half the clip length and
+EM29 uses the active window and a chosen attack variant.
+
+The guard choices differ even for the same weapon. Attachment
+24 leaves the current buttons untouched in EM05 and EM18 but
+clears them in EM00. The chain test checks every possible roll
+against the hit, miss and block thresholds, remembered contact,
+the animation gates, fractional frames and variant selection.
+It passes under AddressSanitizer and UBSan.
