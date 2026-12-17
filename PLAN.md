@@ -2505,3 +2505,9 @@ survey has 4,661 reviewed functions, 73 generated matches and
 Four functions match across 6,071 instruction bytes. The survey
 has 4,665 reviewed functions, 73 generated matches and 1,278
 unclassified entries.
+
+## Friend and recent-player actions
+
+Four functions match across 7,491 instruction bytes and 122 table
+bytes. The survey has 4,669 reviewed functions, 73 generated
+matches and 1,274 unclassified entries.

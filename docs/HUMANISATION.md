@@ -8550,3 +8550,27 @@ icon. The voice service itself remains external.
 Native tests exercise paging, list order, heading and voice
 selection, icon placement, child task results and retained sprites.
 They pass under AddressSanitizer and UBSan.
+
+## Friend and recent-player actions
+
+Both menus build an ordered list of actions from the user's
+relationship and invitation flags. The friend menu can send an
+invitation or return the selected ID for later use. Joining copies
+the sender record, with a separate flag for accepting an invitation.
+Withdrawing an invitation has its own dialog. A timed exit compares
+the old timer value to 30 before incrementing it.
+
+The friend menu follows the selected user after a reorder. The
+recent-player menu checks that the user still exists and keeps
+the original row. Its block and removal confirmations look up
+the matching friend row. On confirmation the game passes the
+recent-player row to the friend operation. The native test selects
+recent row one, confirms friend row two and observes the block
+request for friend row one. Both arrays use synthetic accounts.
+
+Horizontal input toggles the pending mute bit. Cancelling restores
+the prior value. Committing updates the stored mute list, with
+separate handling for an active voice channel to the current peer.
+Native tests cover invitations, changes of row, incoming and
+outgoing requests, feedback and voice restrictions. They pass
+under AddressSanitizer and UBSan with online services stubbed.

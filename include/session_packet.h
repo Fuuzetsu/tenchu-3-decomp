@@ -134,6 +134,7 @@ struct VoiceService {
     void setMode(unsigned port, void *mode);
     void setMask(unsigned port, VoiceMask *mask);
     int isAudible(SessionUser user, unsigned port);
+    void setMuted(SessionUser user, unsigned port, int muted);
     void receive(SessionUser user, unsigned char *data, int size);
 };
 
@@ -143,6 +144,8 @@ struct OnlineTasks {
     void *task[4];
     int pump();
     int isMuted(unsigned port, SessionUser user);
+    int mute(unsigned port, SessionUser user);
+    int unmute(unsigned port, SessionUser user);
     int ready();
 };
 

@@ -67,3 +67,35 @@ struct FriendActions;
 struct RecentActions;
 FriendActions *openFriendActions(int *result, int index);
 RecentActions *openRecentActions(int *result, int index);
+
+enum PlayerAction {
+    InviteToGame, JoinFriend, CancelGameInvite, AcceptGameInvite, DeclineGameInvite,
+    EditMute, DeleteFriend, SendFriendRequest, PlayerFeedback, AcceptFriendRequest,
+    DeclineFriendRequest, BlockFriendRequest, RequestFeedback, CancelFriendRequest
+};
+
+enum ActionArt {
+    FriendActionsHeading = 2, RecentActionsHeading = 4, RecentFriendHeading = 5,
+    FirstAction = 28, FirstMuteChoice = 53
+};
+
+struct FriendActions : Task {
+    int *result;
+    int phase, cursor, muteChoice, timer, player;
+    SessionUser user;
+    int actions[8], actionCount, muted, answer;
+    SpritePacket heading, sprites[20];
+    int count;
+};
+struct RecentActions : Task {
+    int *result;
+    int phase, cursor, muteChoice, player;
+    SessionUser user;
+    int actions[8], actionCount, muted, answer;
+    SpritePacket heading, sprites[20];
+    int count;
+};
+
+extern int choosingInvite, inviteCancelled, joiningFriend, byInvitation;
+void updateFriendActions(void *data);
+void updateRecentActions(void *data);

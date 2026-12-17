@@ -86,6 +86,7 @@
 00035780 000357b0 reviewed Friend confirmations and player feedback
 00037b20 000386c0 reviewed Friend and recent-player lists
 000392f0 00039730 reviewed Visibility and voice settings
+00039fc0 0003af90 reviewed Friend and recent-player actions
 0003bd90 0003ccc0 reviewed Friend confirmations and player feedback
 0003cfa0 0003d2c0 reviewed Session sockets, routing and extra guests
 0003d2f0 0003d890 reviewed Lobby records, joining a game and outgoing voice
