@@ -2813,3 +2813,9 @@ and 12 data bytes. The survey counts 5,346 reviewed functions,
 Recovered seven functions, 2,749 instruction bytes, 266 table
 bytes and 11 data bytes. The survey counts 5,353 reviewed game
 functions, 79 generated matches and 590 unclassified entries.
+
+## BS18 gunshots and held targets
+
+Matched six functions, 1,661 instruction bytes and 20 table
+bytes. The survey counts 5,359 reviewed game functions, 79
+generated matches and 584 unclassified entries.

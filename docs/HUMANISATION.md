@@ -9687,3 +9687,23 @@ movement and timing of the two tasks, landing and cleanup from
 both passes. They use real actor, task and body lists, host
 matrix arithmetic and test callbacks for animation, sound and
 effects. AddressSanitizer and UBSan pass.
+
+## BS18 gunshots and held targets
+
+The muzzle is joint 12. Players use the facing angle and enemies can
+aim at a random joint from 1 through 29 on their target. The speed
+is multiplied by 6/5 in 50 Hz mode. The shot checks travel before
+each step, so it takes one more level step once it reaches 2,000.
+Body hits use the trace point. A terrain hit uses the position
+before the step. Both disable the shape and defer unregistration.
+
+The retail task requests 176 bytes for the body and direction.
+The allocation occupies a 256-byte block, large enough for the
+owner, speed, distance and phase fields that follow them.
+
+The projectile host tests drive the scheduler and body list
+through both impacts and stage shutdown. They also check the
+blank flash and held target damage, including when the health
+bar appears for a player or enemy. Joint positions, traces,
+damage, session state, sound and effects use test callbacks.
+AddressSanitizer and UBSan pass.

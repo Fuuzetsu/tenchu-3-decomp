@@ -1,4 +1,11 @@
 #include "test_view.h"
+#include "test_vectors.h"
+#include "controller.h"
+#include "damage_contact.h"
+#include "enemy.h"
+#include "gun_effect.h"
+#include "gunshot.h"
+#include "replay_effects.h"
 #include "actor_events.h"
 #include "block_pool.h"
 #include "body_list.h"
@@ -30,7 +37,12 @@ int traceBodyFiltered(CollisionBody *body, const Vec4 *motion, CollisionResult *
 float terrainHeight(const Vec4 *) { return ground; }
 void jointPosition(Vec4 *out, ModelLighting *model, int joint)
 {
-    assert(model == &owner.lighting && joint == 4);
+    if (model == &target.lighting) {
+        assert(joint == 29 || joint == 1);
+        *out = {30, -100, 40, 1};
+        return;
+    }
+    assert(model == &owner.lighting && (joint == 4 || joint == 12));
     *out = {0, -100, 0, 1};
 }
 void playActorSound(unsigned short id, CollisionBody *body)
@@ -40,7 +52,7 @@ void playActorSound(unsigned short id, CollisionBody *body)
         ++counterSounds;
         return;
     }
-    assert(id == 0xc38 && body->category == 13000);
+    assert(id == (body->update == updateGunShot ? 0xc36 : 0xc38) && body->category == 13000);
     ++sounds;
 }
 Task *createOfuda(Vec4 *position, Vec4 *direction, short mode)
@@ -260,10 +272,112 @@ static void counterAttack()
     }
 }
 
+static int hits, trails, healthBars, online, wounds, cuts, flashes;
+static Vec4 flash, hitPosition;
+int randomBelow(int limit)
+{
+    assert(limit == 29);
+    return limit - 1;
+}
+void endGunTrails() { ++trails; }
+void createGunFire(ModelLighting *model, Vec4 *axis)
+{
+    assert(model == &owner.lighting);
+    ++flashes;
+    flash = *axis;
+}
+void createGunHit(Vec4 *position)
+{
+    ++hits;
+    hitPosition = *position;
+}
+float protectedDamage(Actor *actor, CollisionBody *source)
+{
+    assert(actor == &target && source == &owner);
+    assert(source->damageFlags == 0x80001 && source->damage == 5);
+    return 3;
+}
+int damageActor(Actor *actor, float damage, CollisionBody *source)
+{
+    assert(actor == &target && !actor->impact.reaction && damage == 3 && source == &owner);
+    return ++wounds;
+}
+void createCutEffect(Actor *actor, ModelLighting *model, unsigned short joint, Vec4 *axis, short flags)
+{
+    assert(actor == &target && model == &target.lighting && joint == 1 && !flags);
+    assert(!axis->x && axis->y == -1 && !axis->z);
+    ++cuts;
+}
+int onlineSessionActive() { return online; }
+void displayActorHealth(Actor *actor, Actor *source, int extended, unsigned flags)
+{
+    assert(actor == &target && source == &owner && extended && flags == !!actorEffect(&owner));
+    ++healthBars;
+}
+
+static void gunshots()
+{
+    static_assert(sizeof(GunShot) <= ResourceBlockSize);
+    resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
+                      resourceEntries, ResourceSlots);
+    initTasks();
+    initBodyLists();
+    owner = {};
+    owner.enemyTarget = &target;
+    gameFlags = contacts = impact = sounds = stageSignals = 0;
+    ground = 0;
+    startJointDischarge(&owner, 100);
+    assert(taskCount == 3 && actorBodyCount == 1 && flashes == 1 && flash.z == -1);
+    GunShot *shot = (GunShot *)actorBodies[0];
+    assert(shot->owner == &owner && shot->speed == 100 && shot->damage == 10);
+    for (int i = 0; i < 20; ++i)
+        runTasks(0);
+    assert(shot->phase == 1 && shot->distance == 2000 && !hits);
+    runTasks(0);
+    assert(shot->phase == 2 && step.y == 0 && shot->position.z == -2100);
+    runTasks(0);
+    assert(step.y == 100 && hits == 1 && sounds == 1 && trails == 1);
+    assert(hitPosition.y == -100 && hitPosition.z == -2100 && hitPosition.w == 1);
+    assert(!shot->shape && shot->phase == 3 && actorBodyCount == 1);
+    for (int i = 0; i < 5; ++i)
+        runTasks(0);
+    assert(!actorBodyCount && taskCount == 2 && contacts == 22);
+
+    gameFlags = Timing50Hz;
+    owner.playerIndex = 2;
+    for (int stop : {0, 1}) {
+        startJointDischarge(&owner, 100);
+        shot = (GunShot *)actorBodies[0];
+        assert(shot->speed == 120 && flash.x == 0.6f && flash.z == 0.8f);
+        stageSignals = stop ? EndStage : 0;
+        impact = 1;
+        runTasks(0);
+        assert(!shot->distance && hits == 2 && trails == 2 && sounds == 2 && contacts == 23);
+        for (int i = 0; i < 5; ++i)
+            runTasks(0);
+        assert(!actorBodyCount && taskCount == 2);
+    }
+    fireBlank(&owner);
+    assert(flashes == 4 && !flash.x && !flash.y && !flash.z && !flash.w && taskCount == 2);
+    owner.shotSubject = &target;
+    for (int i = 0; i < 8; ++i) {
+        owner.playerIndex = i & 2;
+        owner.effectFlags = i & 1;
+        target.playerIndex = (i & 4) ? 2 : 1;
+        online = i & 1;
+        healthBars = 0;
+        target.impact.reaction = 9;
+        shootHeldActor(&owner);
+        assert(healthBars == ((i & 4) || (online && !owner.playerIndex)));
+        assert(hits == i + 3 && hitPosition.x == 30 && wounds == i + 1 && cuts == wounds);
+    }
+}
+
 int main()
 {
     delayed();
     spread();
     dive();
     counterAttack();
+    gunshots();
 }
