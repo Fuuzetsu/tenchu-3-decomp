@@ -9198,3 +9198,25 @@ code and supplies animation playback, model joints, target tracking
 and attachment updates at their call boundaries. It also checks a
 transition with different old and new blend rates. AddressSanitizer
 and UBSan pass.
+
+## Player combo paths
+
+Rikimaru, Ayame and Tesshu each test the right trigger and reverse
+direction at entry. A reverse strike disables the next input reader.
+Normal chains respond to a new X press. Rikimaru can lunge after
+one hit or finish after three. His Opening Combo skill unlocks the
+other branch after two hits. The two longer finishers share frame
+bounds but have different slides and attack events.
+
+Ayame can take an early directional finisher after two hits only
+when the release language is Japanese. She can branch after three
+in either language, and Opening Combo enables the fifth attack.
+Tesshu's third input requests action 57. A queued action 58 can
+replace that request before the current window opens.
+
+The attack-chain test uses the original direction checks and steps
+through these paths and the alternate equipment chains. It checks
+the attack flags for both versions of Rikimaru's moves, the slide
+onset, Ayame's zero-frame blend and Tesshu's delayed handoff. The
+stage progression result and skill bits are supplied by the test.
+AddressSanitizer and UBSan pass.

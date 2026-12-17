@@ -1,3 +1,7 @@
+#include "attack_selection.h"
+#include "character.h"
+#include "settings.h"
+#include "view.h"
 #include "actor_fall.h"
 #include "attack_target.h"
 #include "enemy.h"
@@ -235,9 +239,121 @@ static void sequences()
     assert(fighter.action == 58);
 }
 
+unsigned short releaseLanguage, activeSkills[2];
+static bool advanced;
+static Camera camera, *view = &camera;
+int useAlternatePlayerMoves(Actor *) { return advanced; }
+
+static void startPlayer(ActorAction attack, bool reverse = false)
+{
+    reset(true);
+    fighter.cameraSlot = &view;
+    fighter.lighting.rotation.y = 3.1415927f;
+    fighter.stickSpeed = reverse ? 2 : 0;
+    fighter.buttons = reverse ? RightTrigger : 0;
+    attack(&fighter);
+    assert(fighter.phase == 1 && played == fighter.events);
+}
+
+static void pressX(ActorAction attack, bool directional, int window, int phase, int clip)
+{
+    assert(fighter.attack.window->firstFrame == window);
+    fighter.pressedButtons = ButtonX;
+    fighter.stickSpeed = directional ? 2 : 0;
+    fighter.lighting.frame = window;
+    attack(&fighter);
+    assert(fighter.phase == phase && fighter.animation == clip);
+    fighter.pressedButtons = fighter.stickSpeed = 0;
+}
+
+// Compare event values after the new clip's first update. On the
+// transition frame the event player still sees the previous hit.
+static unsigned hitFlags()
+{
+    for (ActorFrameEvent *e = played; e->type != FrameEnd; ++e)
+        if (e->type == FrameBeginAttack)
+            return e->value;
+    assert(false);
+    return 0;
+}
+
+static void playerChains()
+{
+    releaseLanguage = English;
+    for (ActorAction action : {rikimaruCombo, ayameCombo, tesshuCombo}) {
+        startPlayer(action, true);
+        assert(fighter.attack.readInput == idleActor);
+        assert(fighter.animation == (action == rikimaruCombo ? 117 : action == ayameCombo ? 125 : 122));
+    }
+    for (bool alternate : {false, true}) {
+        advanced = alternate;
+        activeSkills[0] = 0;
+        startPlayer(rikimaruCombo);
+        pressX(rikimaruCombo, true, 19, 4, 122);
+        fighter.lighting.frame = 9;
+        rikimaruCombo(&fighter);
+        assert(hitFlags() == (alternate ? 0xa11009u : 0xa10008u) && fighter.slideSpeed == 8);
+        fighter.lighting.frame = 10;
+        rikimaruCombo(&fighter);
+        assert(fighter.slideSpeed == 8 * 0.93f);
+
+        startPlayer(rikimaruCombo);
+        pressX(rikimaruCombo, false, 19, 2, 118);
+        pressX(rikimaruCombo, true, 26, 3, 120);
+        pressX(rikimaruCombo, true, 38, 6, 126);
+        rikimaruCombo(&fighter);
+        assert(hitFlags() == (alternate ? 0x1a11009u : 0x1a10009u));
+        activeSkills[0] = OpeningCombo;
+        startPlayer(rikimaruCombo);
+        pressX(rikimaruCombo, false, 19, 2, 118);
+        pressX(rikimaruCombo, true, 26, 5, 124);
+        assert(fighter.slideSpeed == 7);
+    }
+    startPlayer(alternateCombo);
+    pressX(alternateCombo, false, 33, 2, 117);
+    startPlayer(rikimaruComboWithWeapon5);
+    pressX(rikimaruComboWithWeapon5, false, 35, 2, 121);
+    pressX(rikimaruComboWithWeapon5, false, 30, 3, 123);
+
+    for (auto language : {Japanese, English}) {
+        releaseLanguage = language;
+        startPlayer(ayameCombo);
+        pressX(ayameCombo, false, 18, 2, 118);
+        if (language == Japanese) {
+            pressX(ayameCombo, true, 13, 5, 119);
+        } else {
+            pressX(ayameCombo, true, 13, 3, 120);
+            pressX(ayameCombo, true, 18, 7, 121);
+        }
+        for (bool learned : {false, true}) {
+            activeSkills[0] = learned ? OpeningCombo : 0;
+            startPlayer(ayameCombo);
+            pressX(ayameCombo, false, 18, 2, 118);
+            pressX(ayameCombo, false, 13, 3, 120);
+            pressX(ayameCombo, false, 18, 4, 122);
+            pressX(ayameCombo, true, 34, learned ? 6 : 4, learned ? 124 : 122);
+            if (learned)
+                assert(blend == 0 && fighter.attack.readInput == idleActor);
+        }
+    }
+    for (bool overrideInput : {false, true}) {
+        startPlayer(tesshuCombo);
+        pressX(tesshuCombo, false, 20, 2, 117);
+        fighter.pressedButtons = ButtonX;
+        fighter.lighting.frame = 14;
+        tesshuCombo(&fighter);
+        assert(fighter.slideSpeed == 3 * 0.9f && fighter.attack.followup == ChainAction57);
+        fighter.queuedInput = overrideInput ? 1 : 0;
+        fighter.lighting.frame = 22;
+        tesshuCombo(&fighter);
+        assert(fighter.action == (overrideInput ? 58 : 57));
+    }
+}
+
 int main()
 {
     windows();
     interrupts();
     sequences();
+    playerChains();
 }

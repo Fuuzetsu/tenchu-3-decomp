@@ -2671,3 +2671,11 @@ readers and twelve three-hit sequences. The 50 functions add
 bytes cover timing and frame events. The survey counts 5,128
 reviewed functions, 79 generated matches and 815 unclassified
 entries.
+
+## Player combo paths
+
+Recovered 17 player combo functions, including two equipment
+variants, with 4,487 instruction bytes, 60 jump-table bytes and
+3,730 bytes of windows and animation events. The survey counts
+5,145 reviewed functions, 79 generated matches and 798 unclassified
+entries.
