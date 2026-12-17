@@ -43,7 +43,7 @@ int playFrameEvents(Actor *, ActorFrameEvent *events)
 }
 void idleActor(Actor *) {}
 int enemyAreaLayer(const Vec4 *, int layer) { return layer + 1; }
-int inFallZone(const Vec4 *, int layer) { return layer == 5; }
+static int contactFallZone(const Vec4 *, int layer) { return layer == 5; }
 void playActorSound(unsigned short id, CollisionBody *) { ++sounds; lastSound = id; }
 TimedFlash *startTimedFlash(short hold, short fade)
 {

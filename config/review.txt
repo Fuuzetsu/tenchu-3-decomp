@@ -528,6 +528,7 @@
 001e23c0 001e33e0 reviewed Traps, barriers and timed damage
 001e4b60 001e4b90 reviewed Enemy updates and frame playback
 001e4e60 001e50f0 reviewed Guard impact, breaks and parries
+001e54a0 001e5800 reviewed Aerial and step attacks and all six stealth reactions
 001e59c0 001e59c0 reviewed Character grab actions
 001e59f0 001e6380 reviewed Dragging and blade clash actions
 001e63d0 001e63d0 reviewed Shared alert and defeat controller
@@ -974,9 +975,11 @@
 0025a440 0025a440 reviewed Guard impact, breaks and parries
 0025b830 0025b830 reviewed Falling, landing and Wall Kick
 0025c110 0025c740 reviewed Character grab actions
+0025e2d0 0025e2d0 reviewed Aerial and step attacks and all six stealth reactions
 0025e8a0 0025eb90 reviewed Hit reactions and Ukemi
 0025f550 0025f550 reviewed Mimic Animals, Enrage and Ninja Mind Control
 0025f5e0 0025f940 reviewed Character grab actions
+0025fe00 0025fe00 reviewed Aerial and step attacks and all six stealth reactions
 002612e0 002612e0 reviewed Player charge motes and capture fans
 00261310 00261310 reviewed Tesshu's charged strike and release timing
 002619b0 00261c80 reviewed Combo recovery and the Upper Straight Combo

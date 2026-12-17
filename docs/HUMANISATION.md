@@ -7961,3 +7961,23 @@ then the next two updates release the model and destroy the task.
 The fixture checks the release frames in all fourteen lists,
 the X-ray counts, camera selections, finishing angles and both
 needle cleanup paths. It also exercises allocation failure.
+
+## Aerial and step attacks and all six stealth reactions
+
+Ayame follows the victim's vertical movement in her aerial
+attack through frame 108. The following frame unpairs the two
+before checking input. Across a step the three characters follow
+the victim's position until frame 162 or, for Tesshu, 214.
+Tesshu moves forward as he drops and uses landing animation 106.
+B interrupts the attack and A can interrupt the fall.
+
+Each of the six victim actions selects a shared motion and one
+of three event lists by attacker category. The change flag
+usually coincides with the attacker's unpair command. Ayame's
+step victim sets it at frame 145. Tesshu's sets it twice at 162
+and 214. His aerial victim never issues that command.
+
+The native tests check the frame boundaries, following a moving
+victim, both interruptions and landing. They run all eighteen
+victim cases through a fall, action 24 and clearing the highlight
+on the attachment and its second child.

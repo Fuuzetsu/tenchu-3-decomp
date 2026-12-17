@@ -56,7 +56,7 @@ int traceEffectGround(float *height, float, float, float, Vec4 *normal)
     *normal = {0, floorSlope, 0, 0};
     return 1;
 }
-void displayActorHealth(Actor *, Actor *, int extended, unsigned) { assert(extended); ++healthCalls; }
+void queueHealthDisplay(int, Actor *, int extended, unsigned) { assert(extended); ++healthCalls; }
 int actorMotionPosition(Vec4 *out, int bank, ModelLighting *model, int clip, int frame)
 {
     if (clip == 9 || clip == 10) {
@@ -353,6 +353,7 @@ static void drag()
 int main()
 {
     initView();
+    stageFallZone = contactFallZone;
     contacts();
     attackTargets();
     tesshuCharge();
@@ -360,6 +361,8 @@ int main()
     skillActions();
     stealthSteps();
     stealthAttacksTest();
+    stealthDrops();
+    stealthVictims();
     lockOn();
     clash();
     grab();

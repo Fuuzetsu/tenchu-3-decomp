@@ -48,3 +48,13 @@ void frontStealth(Actor *actor);
 void leftStealth(Actor *actor);
 void rightStealth(Actor *actor);
 void airStealth(Actor *actor);
+void ayameAirStealth(Actor *actor);
+void acrossStepStealth(Actor *actor);
+
+void stepStealthVictim(Actor *actor);
+void frontStealthVictim(Actor *actor);
+void rearStealthVictim(Actor *actor);
+void leftStealthVictim(Actor *actor);
+void rightStealthVictim(Actor *actor);
+void airStealthVictim(Actor *actor);
+void acrossStepVictim(Actor *actor);

@@ -2343,3 +2343,9 @@ Seven functions match across 2,917 instruction bytes and 126
 table bytes with 672 event bytes and the Hari task name. The
 survey has 4,413 reviewed functions, 57 generated matches and
 1,546 unclassified entries.
+
+## Aerial and step attacks and all six stealth reactions
+
+Nine functions match across 3,740 instruction bytes and 40 jump
+table bytes with 3,732 event bytes. The survey has 4,422 reviewed
+functions, 57 generated matches and 1,537 unclassified entries.

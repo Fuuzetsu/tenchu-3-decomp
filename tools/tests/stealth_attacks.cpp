@@ -129,3 +129,116 @@ static void stealthAttacksTest()
     animations[0] = saved;
     missionStats[0].stealthKills = 0;
 }
+
+static void stealthDrops()
+{
+    startStealthStep(ayameAirStealth, Ayame);
+    assert(player.animation == 94 && player.shotId == 4);
+    player.lighting.frame = 108;
+    first.stagePosition.y = 30;
+    first.previousPosition.y = 17;
+    ayameAirStealth(&player);
+    assert(player.movement.y == 13 && player.partner == &first && player.phase == 2);
+    player.lighting.frame = 109;
+    player.pressedButtons = ButtonB;
+    ayameAirStealth(&player);
+    assert(!player.partner && player.phase == 3 && !(player.stateFlags & 0x200));
+    player.flags |= AnimationEnded;
+    ayameAirStealth(&player);
+    ayameAirStealth(&player);
+    assert(player.action == 3);
+    assert(std::fabs(wrapAngle(player.lighting.rotation.y - player.viewHeading - 140 * pi / 180)) < 0.00001f);
+
+    for (int character : {Rikimaru, Ayame, Tesshu}) {
+        startStealthStep(acrossStepStealth, character, 48);
+        assert(player.animation == 96 && player.shotId == 5);
+        assert(player.unpairFrame == (character == Tesshu ? 214 : 162));
+        assert(player.events[character == Tesshu ? 2 : 1].frame == player.unpairFrame);
+        player.lighting.frame = player.unpairFrame - 1;
+        first.lighting.position.y = 25;
+        acrossStepStealth(&player);
+        assert(player.lighting.position.y == 25);
+        first.lighting.position.y = 60;
+        ++player.lighting.frame;
+        acrossStepStealth(&player);
+        assert(player.lighting.position.y == 25);
+        player.flags |= AnimationEnded;
+        acrossStepStealth(&player);
+        assert(player.phase == 3 && !player.partner && player.movement.y == 9);
+        assert(player.speedDecay == (character == Tesshu ? 7.2f : 0.0f));
+        player.flags |= ActorLanded;
+        player.landingPosition.y = 57;
+        acrossStepStealth(&player);
+        assert(player.phase == 4 && player.lighting.position.y == 57);
+        assert(player.animation == (character == Tesshu ? 106 : 70));
+        player.flags |= AnimationEnded;
+        acrossStepStealth(&player);
+        assert(lastEvent == FrameEffect && player.action == 3 && !(player.flags & AnchorsSet));
+    }
+
+    for (int phase : {2, 3}) {
+        startStealthStep(acrossStepStealth, Rikimaru, 48);
+        if (phase == 2)
+            player.pressedButtons = ButtonB;
+        else {
+            player.flags |= AnimationEnded;
+            player.buttons = ButtonA;
+        }
+        acrossStepStealth(&player);
+        assert(!player.phase && player.updateAction == finishSkippedStealth);
+    }
+    missionStats[0].stealthKills = 0;
+}
+
+static void stealthVictims()
+{
+    struct Reaction {
+        ActorAction action;
+        int motion, changes[3];
+    };
+    const Reaction reactions[] = {
+        {frontStealthVictim, 86, {100, 115, 165}},
+        {rearStealthVictim, 88, {140, 89, 236}},
+        {leftStealthVictim, 90, {80, 67, 231}},
+        {rightStealthVictim, 92, {163, 136, 229}},
+        {airStealthVictim, 95, {103, 120, 0}},
+        {acrossStepVictim, 97, {162, 145, 214}}
+    };
+    for (const auto &test : reactions) {
+        for (int index = 0; index < 3; ++index) {
+            reset();
+            ActorAttachment weapon = {}, child = {};
+            first.attachment = &weapon;
+            weapon.children[1] = &child;
+            weapon.lighting.highlighted = child.lighting.highlighted = 1;
+            first.stealth.other = &player;
+            player.category = index + 2;
+            first.sharedAnimations = animations;
+            test.action(&first);
+            assert(first.animation == test.motion && first.phase == 1 && first.alertState == 16);
+            assert(first.flags & SharedAnimation);
+            assert(first.stateFlags == 0x80000 && first.targetDistance == 10000000);
+            int changeFrame = 0, count = 0;
+            for (auto *event = first.events; event->type != FrameEnd; ++event) {
+                if (event->type == FrameChange) {
+                    if (count)
+                        assert(changeFrame == 162);
+                    changeFrame = event->frame;
+                    ++count;
+                }
+            }
+            assert(changeFrame == test.changes[index]);
+            assert(count == (index == Tesshu && test.motion == 97 ? 2 : int(changeFrame != 0)));
+            first.flags |= AnimationEnded;
+            first.stateFlags |= 0x200;
+            test.action(&first);
+            assert(first.phase == 1 && first.movement.y == 5 && weapon.lighting.highlighted);
+            first.flags |= ActorLanded;
+            lastEvent = 0;
+            test.action(&first);
+            assert(first.lighting.viewDetail[0] && first.lighting.viewDetail[1]);
+            assert(first.action == 24 && !child.lighting.highlighted && !weapon.lighting.highlighted);
+            assert(lastEvent == first.events[0].type);
+        }
+    }
+}
