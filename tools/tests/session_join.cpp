@@ -7,9 +7,13 @@
 #include "multiplayer_menu.h"
 #include <cassert>
 #include <cstring>
+#include <cstddef>
 
 static_assert(sizeof(SessionAccount) == 112 && sizeof(NetworkAddress) == 36);
 static_assert(sizeof(JoinMessage) == 48 && sizeof(JoinReply) == 49);
+static_assert(offsetof(SessionAccount, passcode) == 32 && offsetof(SessionAccount, logonResult) == 108);
+static_assert(offsetof(InvitedMatch, privateFree) == 72);
+static_assert(sizeof(void *) != 4 || (sizeof(InvitedMatch) == 80 && offsetof(InvitedMatch, quality) == 76));
 static_assert(sizeof(ConnectionInfo) == 24);
 static_assert(sizeof(LobbyAttributes) == 144 && sizeof(LobbyAttribute) == 16);
 
@@ -118,10 +122,13 @@ static void quality()
     ConnectionInfo hosting = probe;
     hosting.upstream = 16000;
     hostingLobby = 1;
-    hostQuality = &hosting;
+    InvitedMatch result = {};
+    result.quality = &hosting;
+    result.publicFree = 1;
+    invitedLobby = result;
     assert(!connectionQuality(nullptr) && connectionQuality(&entry) == 2);
     hostingLobby = 0;
-    hostQuality = nullptr;
+    invitedLobby = {};
 }
 
 static void join()

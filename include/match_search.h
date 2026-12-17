@@ -15,14 +15,6 @@ struct MatchResult {
     unsigned publicUsed, publicFree, privateUsed, privateFree;
 };
 
-struct InvitedMatch {
-    NetworkSessionId id;
-    MatchKey key;
-    NetworkAddress address;
-    unsigned publicUsed, publicFree, privateUsed, privateFree;
-    ConnectionInfo *quality;
-};
-
 struct MatchColumn {
     unsigned type, size;
 };

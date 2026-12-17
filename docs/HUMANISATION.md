@@ -8674,3 +8674,9 @@ startup and shutdown code match. Native tests use simulated search
 and probe replies. They cover the single-entry lookup, all 25 slots,
 missing and late replies, cancellation and request errors under
 AddressSanitizer and UBSan.
+
+The lobby copies the full 80-byte invitation result to 0x5aa318.
+Its last field at 0x5aa364 supplies the quality pointer used by
+the join request. The other path uses the 130-byte public result.
+The sign-in code also identifies the four passcode bytes at offset
+32 and the per-user result at offset 108 in each account record.

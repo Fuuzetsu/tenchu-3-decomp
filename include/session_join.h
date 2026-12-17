@@ -6,7 +6,8 @@ struct SessionAccount {
     SessionUser user;
     char name[16];
     unsigned options;
-    unsigned char details[80];
+    unsigned char passcode[4], details[72];
+    int logonResult;
 };
 
 struct NetworkAddress {
@@ -54,6 +55,14 @@ struct ConnectionInfo {
     unsigned upstream, downstream;
 };
 
+struct InvitedMatch {
+    NetworkSessionId id;
+    MatchKey key;
+    NetworkAddress address;
+    unsigned publicUsed, publicFree, privateUsed, privateFree;
+    ConnectionInfo *quality;
+};
+
 #pragma pack(push, 1)
 struct LobbyResult {
     long long mode;
@@ -80,7 +89,7 @@ extern unsigned short onlineSkills[2];
 extern int guestRank, guestPoints, sessionMode, sessionQuality;
 extern int joinCancelled, sessionBusy, voiceDisabled;
 extern LobbyResult selectedLobby;
-extern ConnectionInfo *hostQuality;
+extern InvitedMatch invitedLobby;
 extern int hostingLobby;
 
 int connectionQuality(LobbyResult *entry);

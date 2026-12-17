@@ -2,7 +2,7 @@
 #include "linkage.h"
 
 DATA_SECTION int hostingLobby = 0;
-DATA_SECTION ConnectionInfo *hostQuality = 0;
+DATA_SECTION InvitedMatch invitedLobby = {};
 DATA_SECTION LobbyResult selectedLobby = {};
 
 int connectionQuality(LobbyResult *entry)
@@ -19,10 +19,11 @@ int connectionQuality(LobbyResult *entry)
         up = entry->quality->upstream;
         down = entry->quality->downstream;
     } else if (hostingLobby) {
-        loss = (float)(hostQuality->sent - hostQuality->received) / hostQuality->sent;
-        medianDelay = hostQuality->medianDelay;
-        up = hostQuality->upstream;
-        down = hostQuality->downstream;
+        loss = (float)(invitedLobby.quality->sent - invitedLobby.quality->received) /
+               invitedLobby.quality->sent;
+        medianDelay = invitedLobby.quality->medianDelay;
+        up = invitedLobby.quality->upstream;
+        down = invitedLobby.quality->downstream;
     } else {
         loss = (float)(selectedLobby.quality->sent - selectedLobby.quality->received) /
                selectedLobby.quality->sent;
