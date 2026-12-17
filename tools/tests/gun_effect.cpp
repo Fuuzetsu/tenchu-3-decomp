@@ -1,6 +1,8 @@
 #include "effect_playback.h"
 #include "effect_render.h"
 #include "gun_effect.h"
+#include "attachment.h"
+#include "guard_cancel.h"
 #include "blow_effect.h"
 #include "item_light.h"
 #include "block_pool.h"
@@ -106,6 +108,69 @@ static void checkItemImpact()
     }
     clearRecordedEffects();
     createItemLight(&hit);
+    finish();
+}
+
+static unsigned layerSelections;
+
+void selectPacketLayer(int layer, int enable)
+{
+    assert(layer == 6 && !enable);
+    ++layerSelections;
+}
+
+static void checkGuardCancel()
+{
+    EquipmentAttachment item = {};
+    item.trail[7][0] = {20, -10, 200, 1};
+    item.trail[7][1] = {120, -10, 200, 1};
+    gameFlags = SplitScreen;
+    resetEffectQueue();
+    clearDynamicLights();
+    auto *guard = static_cast<GuardCancel *>(createGuardCancel(&item, &actor.lighting, 5, 0));
+    assert(guard->center.x == 80 && guard->center.z == 200 && guard->priority == 23010);
+    assert(longEffectCount == 1 && longEffects[0].type == 10 && !longEffects[0].option);
+    assert(longEffects[0].value[3] == 5);
+    assert(effectCount[0] == 1 && !effectCount[1] && packet(0, 0)[25].bits == 0x40808080);
+    tick(1);
+    assert(!effectCount[0] && !layerSelections);
+    tick();
+    assert(guard->timer == 29 && dynamicLightCount == 1 && layerSelections == 1);
+    for (int view = 0; view < 2; ++view) {
+        assert(effectCount[view] == 4);
+        auto *flash = packet(view, 0);
+        auto *sparks = packet(view, 1);
+        auto *wave = packet(view, 3);
+        assert(flash[3].bits == 8 && flash[25].bits == 0x1e808080);
+        assert(flash[22].scalar == 100 && flash[26].scalar == 0.5f / 256);
+        assert(sparks[341].bits == 40 && sparks[24].bits == 0xc8ff8850);
+        assert(sparks[28].bits == 0xffe890 && sparks[2].scalar == 15200);
+        assert(wave[1].bits == EFFECT_ADDRESS(drawTextureQuad<InverseSourceAlpha>));
+        assert(wave[25].bits == 0x781c1c1c && wave[22].scalar == 80);
+    }
+    guard->sparks.velocity[0].x = 1;
+    tick(1);
+    assert(guard->timer == 29 && dynamicLightCount == 1 && layerSelections == 2);
+    gameFlags = 0;
+    for (int i = 1; i < 30; ++i) {
+        clearDynamicLights();
+        tick();
+        assert(dynamicLightCount == (i < 4) && !effectCount[1]);
+        assert(effectCount[0] == (i < 15 ? 4 : 2));
+        if (i == 1) {
+            assert(guard->flash.alpha == 29 && guard->flash.angle == -0.03f);
+            assert(guard->sparks.point[0][0].x == 80.98f && guard->sparks.point[0][1].x == 77.06f);
+            assert(guard->waves.radius[1] == 17 && packet(0, 3)[22].scalar == 63);
+        }
+        if (i == 20)
+            assert(packet(0, 1)[21].bits == 0);
+    }
+    tick();
+    tick();
+    assert(taskCount == 2 && !effectCount[0]);
+    clearRecordedEffects();
+    guard = static_cast<GuardCancel *>(createGuardCancel(nullptr, &actor.lighting, 5, 0));
+    assert(guard->center.x == 10 && guard->center.y == 20 && guard->center.z == 200);
     finish();
 }
 
@@ -388,6 +453,7 @@ void checkGunEffect()
     checkImpact();
     checkItemImpact();
     checkBlow();
+    checkGuardCancel();
     checkLayers();
     checkTiming(Timing50Hz, {62, 73, 84, 95, 114}, 115);
     checkTiming(0, {75, 88, 101, 114, 137}, 137);

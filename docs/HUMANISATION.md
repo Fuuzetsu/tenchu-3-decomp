@@ -7796,3 +7796,22 @@ Tests offset the cursors, change the weapon and visibility flags,
 switch between both view modes, apply wind and force particles
 to expire and respawn on the remaining blade. The D3DX division
 helper between the two layers remains excluded.
+
+## Guard cancel flash, sparks and expanding waves
+
+GCncl starts 60 percent along the last weapon segment. Without
+an attachment it uses the supplied joint. The long replay record
+stores the model and joint, so playback uses the second path.
+The startup flash covers the first view. The three ongoing layers
+draw for both views in split screen.
+
+The timer runs for 30 updates. The first four add a white light.
+A rotating flash loses one alpha unit per update. Forty sparks
+start at five times their chosen velocity from the centre. Their
+alpha is an eight-bit cast of ten times the lifetime, including
+wrap for lifetimes above 25. Two tilted quads expand by 12 per
+update and stop drawing once their alpha reaches zero.
+
+The native fixture checks both origins, recording, vertex
+coordinates, light duration, packet counts through the final
+update, redraw without motion and stage termination.
