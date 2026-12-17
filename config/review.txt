@@ -330,6 +330,7 @@
 000a7140 000a7460 reviewed Falling, landing and Wall Kick
 000a7970 000a7af0 reviewed Hanging, lateral movement and climbing
 000ab230 000ab690 reviewed Combo recovery and the Upper Straight Combo
+000ac640 000ac640 reviewed Guard and boss searches, pursuit and stance changes
 000ac6d0 000ac6d0 reviewed Civilian routes, reactions and movement
 000acde0 000acde0 reviewed Model lighting queries
 000ace40 000ace40 reviewed Enemy updates and frame playback
@@ -621,6 +622,7 @@
 001e90d0 001e90d0 reviewed Enemy placement and patrol commands
 001e92f0 001e9a50 reviewed Enemy sight and target selection
 001e9c00 001e9c00 reviewed Stealth attack classification and rewards
+001e9d10 001e9d10 reviewed Guard and boss searches, pursuit and stance changes
 001e9da0 001ea040 reviewed Stealth attack classification and rewards
 001ea420 001ea420 reviewed Enemy sight and target selection
 001ea770 001ea770 reviewed Enemy investigations, combat choices and retreat
@@ -652,8 +654,11 @@
 001ed880 001ed8d0 reviewed Enemy sight and target selection
 001ed920 001ed920 reviewed Stealth attack classification and rewards
 001ed940 001edf00 reviewed Enemy decisions, guard conversations and action cleanup
+001ee060 001f0c70 reviewed Guard and boss searches, pursuit and stance changes
 001f0f70 001f0f70 reviewed Enemy updates and frame playback
+001f0fd0 001f1a40 reviewed Guard and boss searches, pursuit and stance changes
 001f1fc0 001f1fc0 reviewed Enemy investigations, combat choices and retreat
+001f2080 001f2080 reviewed Guard and boss searches, pursuit and stance changes
 001f2170 001f2170 reviewed Enemy decisions, guard conversations and action cleanup
 001f21c0 001f2310 reviewed Game Over messages
 001f2330 001f2430 reviewed Flame tasks, event lights and heat shimmer

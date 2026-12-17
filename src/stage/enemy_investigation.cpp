@@ -27,7 +27,7 @@
         buttons = LeftThumb;                                                      \
         if (actor->combatFlags & TargetVisible) {                                 \
             actor->alertState = 8;                                                \
-            actor->combatFlags &= ~0x100;                                         \
+            actor->combatFlags &= ~HasSearchPoint;                                 \
         } else {                                                                  \
             actor->alertState = 2;                                                \
         }                                                                         \
@@ -45,7 +45,7 @@
         turnTowardTarget(actor);                                   \
         actor->alertRange = 500.0f;                                \
         actor->alertState = 8;                                     \
-        actor->combatFlags &= ~0x100;                              \
+        actor->combatFlags &= ~HasSearchPoint;                      \
         buttons = LeftThumb;                                       \
         actor->behaviorPhase = 0;                                  \
         actor->combatFlags &= ~FoundFallen;                        \
@@ -57,7 +57,7 @@ unsigned investigateObject(Actor *actor)
     unsigned buttons = 0;
     float dist = 0.0f;
     float heading = 0.0f;
-    if (actor->combatFlags & 0x100000) {
+    if (actor->combatFlags & RestrictedGround) {
         if (actor->blockedFrames++ > FLOOR_TIMEOUT) {
             ABANDON_SEARCH(FoundObject);
         }
@@ -89,7 +89,7 @@ unsigned investigateObject(Actor *actor)
             turnTowardTarget(actor);
             actor->alertRange = 500.0f;
             actor->alertState = 4;
-            actor->combatFlags |= 0x80;
+            actor->combatFlags |= TurnOnLoss;
             actor->behaviorPhase = 0;
             actor->combatFlags &= ~FoundObject;
             return buttons;
@@ -98,7 +98,7 @@ unsigned investigateObject(Actor *actor)
             buttons = LeftThumb;
             if (actor->combatFlags & TargetVisible) {
                 actor->alertState = 8;
-                actor->combatFlags &= ~0x100;
+                actor->combatFlags &= ~HasSearchPoint;
             } else {
                 actor->alertState = 2;
             }
@@ -169,7 +169,7 @@ unsigned investigateFallen(Actor *actor)
             ++actor->behaviorPhase;
             break;
         case 1:
-            if (actor->combatFlags & 0x100000) {
+            if (actor->combatFlags & RestrictedGround) {
                 if (actor->blockedFrames++ > FLOOR_TIMEOUT) {
                     ABANDON_SEARCH(FoundFallen);
                 }
@@ -177,7 +177,7 @@ unsigned investigateFallen(Actor *actor)
             }
             if (actor->flags & MovementBlocked) {
                 if (actor->blockedFrames++ > WALL_TIMEOUT) {
-                    if (!(actor->combatFlags & 0x1000)) {
+                    if (!(actor->combatFlags & InhibitAutoJump)) {
                         delta = actor->position.y - floorHeightAhead(actor, 120.0f);
                         if (delta >= 50.0f && delta <= 340.0f) {
                             buttons = BlackButton | ButtonA | Up;
@@ -225,7 +225,7 @@ unsigned followEnemyTarget(Actor *actor)
             ++actor->behaviorPhase;
             break;
         case 1:
-            if (actor->combatFlags & 0x100000) {
+            if (actor->combatFlags & RestrictedGround) {
                 if (actor->blockedFrames++ > FLOOR_TIMEOUT) {
                     ABANDON_SEARCH(FollowingTarget);
                 }
@@ -234,7 +234,7 @@ unsigned followEnemyTarget(Actor *actor)
             if (actor->flags & MovementBlocked) {
                 if (actor->blockedFrames++ > WALL_TIMEOUT) {
                     delta = actor->position.y - floorHeightAhead(actor, 120.0f);
-                    if (!(actor->combatFlags & 0x1000) && delta >= 50.0f && delta <= 340.0f) {
+                    if (!(actor->combatFlags & InhibitAutoJump) && delta >= 50.0f && delta <= 340.0f) {
                         buttons |= ButtonA;
                         break;
                     }

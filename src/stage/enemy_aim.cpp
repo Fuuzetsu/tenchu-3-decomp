@@ -47,9 +47,9 @@ int respondToTargetAim(Actor *actor, float range, short timeout, int options)
             }
         }
     } else if (actor->lostTargetFrames > timeout) {
-        if (actor->combatFlags & 0x100) {
+        if (actor->combatFlags & HasSearchPoint) {
             actor->behaviorPhase = 50;
-            actor->combatFlags &= ~0x100;
+            actor->combatFlags &= ~HasSearchPoint;
         } else {
             actor->behaviorPhase = 0;
         }

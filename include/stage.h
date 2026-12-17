@@ -293,8 +293,8 @@ struct Actor : CollisionBody {
     union { Actor *original, *enemyTarget; };
     int unknown4f8;
     unsigned short behaviorPhase;
-    union { short behaviorFrame; unsigned short clashAttempt; };
-    int behaviorTimer, unknown504;
+    union { short behaviorFrame; unsigned short clashAttempt, resumeSearchPhase; };
+    int behaviorTimer, obstacleTimer;
     union { int routeStep, holdCameraHeading; };
     unsigned behaviorInput;
     unsigned noticedFallen;

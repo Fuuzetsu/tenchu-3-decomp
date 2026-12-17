@@ -66,7 +66,7 @@ unsigned playEnemyScript(Actor *actor)
                 if (actor->flags & MovementBlocked) {
                     ++actor->blockedFrames;
                     if (actor->blockedFrames > 15) {
-                        if (!(actor->combatFlags & 0x1000) && height >= 50.0f && height <= 340.0f) {
+                        if (!(actor->combatFlags & InhibitAutoJump) && height >= 50.0f && height <= 340.0f) {
                             mask |= 0x100;
                             break;
                         }
@@ -291,12 +291,12 @@ unsigned playEnemyScript(Actor *actor)
         turnTowardTarget(actor);
         actor->alertRange = 800.0f;
         actor->alertState = 4;
-        actor->combatFlags |= 0x100;
+        actor->combatFlags |= HasSearchPoint;
         actor->behaviorPhase = 0;
         actor->behaviorTimer = 0;
         goto done;
     }
-    if (actor->combatFlags & 0x1000000) {
+    if (actor->combatFlags & PlayerContact) {
         if (CAN_INTERRUPT) {
             turnTowardTarget(actor);
             actor->alertRange = 500.0f;
@@ -318,7 +318,7 @@ unsigned playEnemyScript(Actor *actor)
         }
         goto done;
     }
-    if (actor->combatFlags & 0x2000000) {
+    if (actor->combatFlags & OtherActorContact) {
         // Both random durations advance the generator. Only the second survives.
         actor->behaviorTimer = randomBelow(45) + 23;
         actor->behaviorInput = randomInt() & 1 ? 4 : 8;
@@ -330,7 +330,7 @@ unsigned playEnemyScript(Actor *actor)
         mask = 64;
         if (actor->combatFlags & TargetVisible) {
             actor->alertState = 8;
-            actor->combatFlags &= ~0x100;
+            actor->combatFlags &= ~HasSearchPoint;
         } else {
             actor->alertState = 2;
         }

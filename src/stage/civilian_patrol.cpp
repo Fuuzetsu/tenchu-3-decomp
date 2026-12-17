@@ -10,7 +10,7 @@ unsigned wanderCivilian(Actor *actor)
     if (!(actor->combatFlags & InhibitPatrolAction)) {
         switch (actor->behaviorPhase) {
         case 0:
-            actor->combatFlags &= ~0x20000000;
+            actor->combatFlags &= ~ForwardPathBlocked;
             if (!checkForwardPath(actor, 180.0f, 0)) {
                 actor->behaviorFrame = 0;
                 if (randomBelow(100) > 75) {
@@ -44,7 +44,7 @@ unsigned wanderCivilian(Actor *actor)
                 actor->behaviorPhase = 0;
             }
             if (actor->flags & MovementBlocked) {
-                if ((actor->enemyFlags & 1) && !(actor->combatFlags & 0x1000)) {
+                if ((actor->enemyFlags & 1) && !(actor->combatFlags & InhibitAutoJump)) {
                     height = actor->position.y - floorHeightAhead(actor, 120.0f);
                     if (height >= 50.0f && height <= 340.0f) {
                         buttons |= ButtonA;
@@ -102,7 +102,7 @@ unsigned wanderCivilian(Actor *actor)
         }
     }
     if (!(actor->combatFlags & ChangingMovement)) {
-        if (actor->combatFlags & 0x1000000) {
+        if (actor->combatFlags & PlayerContact) {
             turnTowardTarget(actor);
             actor->alertState = 8;
             buttons = LeftThumb;
@@ -110,7 +110,7 @@ unsigned wanderCivilian(Actor *actor)
             playActorVoice(actor, 0);
             goto done;
         }
-        if (actor->combatFlags & 0x2000000) {
+        if (actor->combatFlags & OtherActorContact) {
             // Both durations consume a random number. The second replaces the first.
             actor->behaviorTimer = randomBelow(45) + 23;
             actor->behaviorInput = randomInt() & 1 ? Left : Right;

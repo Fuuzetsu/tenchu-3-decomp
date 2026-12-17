@@ -2607,3 +2607,11 @@ bytes. They cover the six patrol interruptions, forward floor
 checks, spotting, item use, tactics and retreat. The survey counts
 4,888 reviewed game functions, 79 generated matches and 1,055
 unclassified entries.
+
+## Guard and boss searches, pursuit and stance changes
+
+Matched the ten shared guard and boss responses and 13 related
+input, pursuit and stance functions. This adds 15,642 instruction
+bytes, 857 jump-table bytes and 904 bytes of character timing data.
+The survey counts 4,911 reviewed entries, 79 generated matches
+and 1,032 unclassified candidates.

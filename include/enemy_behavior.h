@@ -8,7 +8,7 @@ enum EnemyHistory {
 
 enum EnemyResponseFlags {
     AlertStance = 0x8000, MovementChanging = 0x20000,
-    ReturnToPoint = 0x200000, PlayerContact = 0x1000000,
+    ReturnToPoint = 0x200000,
     ReactingToLight = 4, ReactingToItem = 16, FollowingTarget = 32
 };
 
@@ -79,3 +79,6 @@ int respondToTargetAim(Actor *actor, float range, short timeout, int options);
 unsigned retreatFromTarget(Actor *actor);
 unsigned tryLowHealthRetreat(Actor *actor);
 int playStanceAnimation(Actor *actor, int alertClip, int idleClip);
+
+unsigned pursueAsGuard(Actor *actor, int allowJump, float range);
+unsigned pursueAsBoss(Actor *actor, int allowJump, float range);

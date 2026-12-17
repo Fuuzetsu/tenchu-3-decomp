@@ -7,7 +7,7 @@ void rememberEnemyTarget(Actor *actor)
 {
     if ((actor->alertState & 8) && (actor->combatFlags & TargetVisible)) {
         copyVector(&actor->routeTarget, &actor->enemyTarget->position);
-        actor->combatFlags |= 0x100;
+        actor->combatFlags |= HasSearchPoint;
     }
 }
 
@@ -54,7 +54,7 @@ int checkEnemyNoise(Actor *actor)
                         } else {
                             actor->alertState = 2;
                             actor->behaviorTimer = 0;
-                            actor->combatFlags |= 0x80;
+                            actor->combatFlags |= TurnOnLoss;
                             actor->combatFlags |= 0x8000;
                             if (actor->behaviorPhase < 200) {
                                 if (actor->animation != 196 && actor->animation != 198)

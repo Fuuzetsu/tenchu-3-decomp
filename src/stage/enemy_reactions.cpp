@@ -32,7 +32,7 @@ unsigned reactToItemEffect(Actor *actor)
             turnTowardTarget(actor);
             actor->alertRange = 500.0f;
             actor->alertState = 8;
-            actor->combatFlags &= ~0x100;
+            actor->combatFlags &= ~HasSearchPoint;
             buttons = LeftThumb;
             actor->behaviorPhase = 0;
             actor->combatFlags &= ~ReactingToItem;
@@ -64,7 +64,7 @@ unsigned reactToLight(Actor *actor)
         turnTowardTarget(actor);
         actor->alertRange = 500.0f;
         actor->alertState = 8;
-        actor->combatFlags &= ~0x100;
+        actor->combatFlags &= ~HasSearchPoint;
         buttons = LeftThumb;
         actor->behaviorPhase = 0;
         // Contact preserves just the light bit. The branches below clear it.
@@ -75,7 +75,7 @@ unsigned reactToLight(Actor *actor)
         buttons = LeftThumb;
         if (actor->combatFlags & TargetVisible) {
             actor->alertState = 8;
-            actor->combatFlags &= ~0x100;
+            actor->combatFlags &= ~HasSearchPoint;
         } else {
             actor->alertState = 2;
         }

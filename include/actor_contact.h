@@ -2,6 +2,10 @@
 
 #include "stage.h"
 
+enum ActorContactFlags {
+    PlayerContact = 0x1000000, OtherActorContact = 0x2000000, HeadOnContact = 0x4000000
+};
+
 int contactPriority(Actor *actor);
 void yieldToContact(Actor *actor, CollisionBody *other);
 void resistContact(Actor *actor, CollisionBody *other);

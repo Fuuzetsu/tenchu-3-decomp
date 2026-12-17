@@ -30,7 +30,7 @@ void resistContact(Actor *actor, CollisionBody *other)
     if (body) {                                     \
         ADJUST_MOVEMENT();                          \
         if (!(actor->combatFlags & 0x8000000))      \
-            actor->combatFlags |= 0x1000000;        \
+            actor->combatFlags |= PlayerContact;    \
     }
 
 void resolveActorContacts(Actor *actor)
@@ -45,12 +45,12 @@ void resolveActorContacts(Actor *actor)
     body = findOtherContact(actor, &kind);
     if (body && body->category >= 100 && body->category < 10000) {
         ADJUST_MOVEMENT();
-        actor->combatFlags |= 0x2000000;
+        actor->combatFlags |= OtherActorContact;
         difference = absoluteValue(body->rotation.y - actor->rotation.y);
         if (difference >= 2.792527f && difference <= 3.4906585f)
-            actor->combatFlags |= 0x4000000;
+            actor->combatFlags |= HeadOnContact;
         else
-            actor->combatFlags &= ~0x4000000;
+            actor->combatFlags &= ~HeadOnContact;
     }
     body = contactPlayerOne(actor, &kind);
     TOUCH_PLAYER()
@@ -70,8 +70,8 @@ void resolvePlayerContacts(Actor *actor)
         actor->position.z -= cosine(actor->lighting.rotation.y) * actor->forwardOffset;
     }
     actor->position.w = 1;
-    actor->combatFlags &= ~0x2000000;
-    actor->combatFlags &= ~0x1000000;
+    actor->combatFlags &= ~OtherActorContact;
+    actor->combatFlags &= ~PlayerContact;
     if (actor->combatFlags & 64)
         return;
     if (gameFlags & SplitScreen) {
@@ -82,7 +82,7 @@ void resolvePlayerContacts(Actor *actor)
         if (body) {
             ADJUST_MOVEMENT();
             if (!(actor->combatFlags & 0x8000000))
-                actor->combatFlags |= 0x1000000;
+                actor->combatFlags |= PlayerContact;
             return;
         }
     }
@@ -90,6 +90,6 @@ void resolvePlayerContacts(Actor *actor)
     if (body && body->category >= 100 && body->category < 10000) {
         ADJUST_MOVEMENT();
         if (!(((Actor *)body)->combatFlags & 0x8000000))
-            ((Actor *)body)->combatFlags |= 0x1000000;
+            ((Actor *)body)->combatFlags |= PlayerContact;
     }
 }

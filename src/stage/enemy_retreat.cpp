@@ -11,7 +11,7 @@ unsigned retreatFromTarget(Actor *actor)
     if (actor->flags & MovementBlocked) {
         if (glancingContact(actor))
             return buttons;
-        if (actor->combatFlags & 0x1000)
+        if (actor->combatFlags & InhibitAutoJump)
             return buttons;
         if (actor->blockedFrames++ > 5) {
             actor->blockedFrames = 0;

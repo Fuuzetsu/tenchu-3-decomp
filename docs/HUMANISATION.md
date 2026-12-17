@@ -8948,3 +8948,46 @@ The host test covers these decisions, frame boundaries, perception,
 interrupts, both timing modes and the health cases. It passes
 AddressSanitizer and UBSan with terrain, sight, animation, audio,
 random draws and item launch supplied by the fixture.
+
+## Guard and boss searches, pursuit and stance changes
+
+All ten shared responses for patrol, initial search, watching,
+searching and assessing threats now compile at their table addresses.
+Guards check the path every eighth step of a walk. A head-on
+collision with another actor causes a pause. Other collisions with
+actors add forward input to a random turn. Both paths replace the
+first duration they roll. Seeing a target starts a watch at range
+800, while touching a player starts it at 500. Closing inside that
+range shortens the watch to 16 or 20 frames and locks visibility
+until the guard remembers the last position.
+
+Guard searches resume phase 1 (local movement) or 51 (approach
+the saved position) after a timed turn and pause. Both counters
+test the previous value, including zero. An item alert clears the
+search timer and can select voice 7 on expiry. The boss begins
+a newly selected search movement a frame later than the guard.
+When all three nearer attackers retain their slots, the guard
+waits while the boss advances.
+
+The pursuit routines share the close-range sidestep and blockage
+timer. A guard tests the difference between its own height and
+the ground ahead. A boss tests the absolute ground coordinate
+against -30 and the absolute target height difference against 50.
+The host fixture places both at Y 100 with a floor ahead at Y 40
+and a target at the same elevation. Only the guard jumps.
+
+Sixty entries in the character table reference the same alert
+and idle actions in slots 0 and 3. The 113 rows before the spotting
+digits specify per-character transition frames. The third field
+has no observed read. The fourth enables the alert stance, often
+before the weapon is visible. Character 52 enables it at frame
+10, shows the weapon at 17 and hides it at frame 40 of the reverse
+transition. Attachment IDs 17, 21, 22 and 24 skip both visibility
+changes. Model 40 skips the draw. The spotting reaction at clip
+223 plays sound 78 at a separate character-specific frame.
+
+Native tests exercise both timing modes, search resumption, sight
+and collision boundaries, rank contention, stance changes, attack
+and jump priority, and model 21's two alert gestures. They pass
+AddressSanitizer and UBSan. The fixture supplies obstacle, sight
+and input events and records the animation and sound requests.

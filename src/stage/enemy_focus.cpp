@@ -51,7 +51,7 @@ unsigned targetAttackMask(Actor *actor)
 
 int waitOnRestrictedGround(Actor *actor)
 {
-    if (actor->combatFlags & 0x100000) {
+    if (actor->combatFlags & RestrictedGround) {
         if (actor->combatFlags & TargetVisible) {
             if (actor->targetDistance <= 300.0f)
                 return 0;

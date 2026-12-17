@@ -56,18 +56,18 @@ int checkForwardPath(Actor *actor, float distance, Vec4 *hit)
     delta.z = -cosine(subject->rotation.y) * distance;
     if (clipActorPath(subject, &delta, &impactPoint, ~16u, 16)) {
         blocked = 1;
-        actor->combatFlags |= 0x20000000;
+        actor->combatFlags |= ForwardPathBlocked;
         if (hit)
             copyVector(hit, &impactPoint);
     } else if (traceBody(subject, &delta, &contact, ~16u, 16)) {
         if (contact.count) {
             blocked = 2;
-            actor->combatFlags |= 0x20000000;
+            actor->combatFlags |= ForwardPathBlocked;
             if (hit)
                 copyVector(hit, &contact.point);
         } else {
             blocked = 0;
-            actor->combatFlags &= ~0x20000000;
+            actor->combatFlags &= ~ForwardPathBlocked;
         }
     }
     restoreSightOrigin(&subject->position);

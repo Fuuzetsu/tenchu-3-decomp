@@ -44,11 +44,13 @@ enum ScriptFlags {
     CommandStarted = 0x80000000
 };
 enum EnemyCombatFlags {
+    TurnOnLoss = 0x80, HasSearchPoint = 0x100, InhibitAutoJump = 0x1000,
+    RestrictedGround = 0x100000,
     InLightVolume = 0x200, TrackTarget = 0x400, Hovering = 0x800,
     RestoreRegistration = 0x2000, OutsideActiveArea = 0x4000,
     InhibitPatrolAction = 0x10000, HasPatrol = 0x40000, RecoverMovement = 0x80000,
     FoundFallen = 0x400000, FoundObject = 0x800000, IgnoreTarget = 0x8000000,
-    ForceInactiveArea = 0x10000000,
+    ForceInactiveArea = 0x10000000, ForwardPathBlocked = 0x20000000,
     TargetVisible = 0x80000000
 };
 enum EnemyFlags { RestartAtNearest = 0x400 };
