@@ -1,8 +1,45 @@
 # Tenchu: Return from Darkness (Xbox)
 
-Work in progress on a matching decompilation of the game code in the
-Xbox release, title ID `41560026`. The [work log](PLAN.md) tracks recovery,
-review and open questions. The disc, executable and generated files stay local.
+**All 5,899 identified game functions match byte for byte and have
+source-review coverage.** This project targets the retail Xbox release
+with title ID `41560026`. The only executable identified on the supplied
+disc is `default.xbe`. The game source is C++ compiled with Visual C++
+7.1, with separate source for nine NV2A vertex programs.
+
+| Xbox inventory | Count | Bytes |
+| --- | ---: | ---: |
+| Reviewed game functions | 5,899 | 2,956,680 instruction bytes and 53,995 embedded table bytes |
+| Compiler-generated functions | 109 | 2,863 |
+| Remaining unclassified functions | 0 | 0 |
+| Excluded library and framework functions inside the survey | 397 | 33,865 |
+| Initialized source contributions | 7,331 | 721,512 |
+| Named zero-initialized objects | 933 | 23,480,766 BSS bytes |
+
+The [source review](docs/HUMANISATION.md) explains the reconstructed
+names, types, control flow and quirks. It records a Codex review.
+Original names, some field meanings and library boundaries are inferred.
+The [coverage breakdown](docs/BOUNDARIES.md) accounts for the preserved
+regions, unused storage and the embedded warning texture. The
+[work log](PLAN.md) records the investigation in chronological order.
+
+**The full build requires your own Xbox executable.** It retains platform
+and library code and the compressed texture blocks from that file.
+The SDK, third-party implementations and PS2 release are outside the
+source target. No original executable, disc image or extracted assets
+are included. Verification uses byte comparisons and host tests.
+The project has not been tested on Xbox hardware or Xbox Live.
+
+## Progress without game files
+
+```sh
+python3 tools/progress.py --summary .build/progress/summary.md
+```
+
+This generates an objdiff v2 report at `.build/progress/report.json`
+using [function extents](config/functions.txt), [review ranges](config/review.txt)
+and the [link map](config/symbols.txt). The report counts each shared
+game function once and separates instruction bytes from embedded tables.
+Run `check-all` for a new byte comparison.
 
 ## Development
 
@@ -37,17 +74,15 @@ applies absolute and relative relocations and compares every byte, including
 embedded switch tables. Shared constants and compiler-generated helpers
 must agree in each object. A source path prefixed with `=` identifies
 a contribution folded onto an existing one by the original linker. Both
-must match independently and the span counts once. The build also verifies exception cleanup
-code and unwind records separately from game functions. BSS contributes
-layout only. The embedded warning texture has a separate asset rule.
-The build regenerates its DDS header and checks the original compressed
-blocks by SHA-256. The full build preserves all unowned bytes, writes
-`.build/default.xbe` and checks the complete SHA-256. The number of matched
-source functions measures recovery. An identical rebuilt executable alone
-does not establish completeness.
+must match independently and the span counts once.
 
-[Source review](docs/HUMANISATION.md) records evidence, remaining unknowns
-and target-specific source forms.
+The full build checks the inventory against the imported file, starts
+with empty source and texture slots and regenerates alignment bytes.
+It compares exception cleanup code and unwind records separately.
+The BSS check validates object sizes and locations. The warning texture
+rule builds its DDS header and checks the original compressed blocks by
+SHA-256. The full build writes `.build/default.xbe` after checking its
+SHA-256 against the retail revision.
 
 ## Model vertex programs
 
@@ -87,10 +122,15 @@ adjacent code. The audit cannot prove that the developers left every
 framework helper unchanged.
 
 [config/review.txt](config/review.txt) records inclusive ranges of
-function starts. A reviewed range must already have source coverage.
-Library ranges must have none. Unclassified entries include possible
-third-party code. The generated and startup rows distinguish recovered
-and pending compiler-generated entries, including the array constructor helper.
+function starts. The rows are mutually exclusive. A match awaiting
+review appears in `matched` and moves to `reviewed` after the source pass.
+The current count of zero in `matched` means no matching game functions
+are awaiting review. Library ranges must have no source coverage.
+The generated row includes initializers,
+finalizers and compiler helpers. A full build rejects unreviewed,
+unclassified or pending startup entries. The command
+`./Build survey --inventory` prints the original function boundaries
+in the same format as config/functions.txt.
 
 For each range labelled `VC7.1 STL`, `check-all` compiles
 [standard library probes](tools/library_probe.cpp) against the pinned
@@ -108,7 +148,9 @@ The probe objects never enter the reconstructed image or the game totals.
 ./dev.sh ./Build test-disc '/path/to/Tenchu - Return From Darkness.iso'
 ```
 
-This uses the game partition directly. All 42 XMV movies are checked
+This reads the game partition directly. It checks names and signatures
+in all 738 files and the first decoded word of all 8,466 entries in six
+media archives. All 42 XMV movies are checked
 against the game path tables. Their headers are passed through the
 recovered preview and streaming startup paths with a simulated decoder.
 The executable also names from.xmv, which is absent from this disc.
@@ -147,5 +189,13 @@ callbacks run on the task scheduler. The disc check compares 141
 texture groups with t.con and all 252 pause message selections with
 the two source banks. The enemy loader checks all 96 EN_SDATA.BIN layouts,
 2,470 placements, 1,996 script bindings and the nearest point in each
-of the 1,991 scripts. The tests use GCC and in-memory inputs.
+of the 1,991 scripts.
+
+The event tests run 3,768 scene tracks and 56,520 actor tracks from 356
+requested scene files through the recovered readers. The structural
+checks cover another 223 files with 2,280 cuts outside the mission
+requests. Twenty-nine Japanese caption ranges exceed the files selected
+by the Xbox loader. All 30 Japanese ranges fit the separate CSJBIN
+files. The test checks those files independently and preserves the
+original CSBIN requests. The tests use GCC and in-memory inputs.
 No original assets are saved.

@@ -20,8 +20,9 @@ original.
 The optional XBE Dumper report agrees with the executable on all 18
 section layouts and stored digests. Its retail list of 143 kernel imports
 matches the ordinal table at 0x400f60. The first three slots identify
-critical section calls from 0x2ff030, 0x2ff0f0 and 0x2ff130. The ownership
-of the callers still needs separate evidence.
+critical section calls from 0x2ff030, 0x2ff0f0 and 0x2ff130. The three
+[AudioLock methods](src/audio/locks.cpp) belong to the recovered audio
+service. The kernel implementations remain external.
 The report flags a failed RSA check. Computing SHA-1 over each little-endian
 raw length followed by the section bytes reproduces 17 stored digests,
 including .text. Only XONLINE differs, as the report also indicates.
@@ -54,7 +55,7 @@ and the Win32 7.1 compiler in the
 Nix checks both hashes and extracts the compiler, required DLLs and
 Win32 7.1 headers. Only the standard library identification probes use
 those headers. They are built separately from the game sources.
-No compiler, Xbox SDK, original executable or game data is checked in.
+No compiler, Xbox SDK, original executable or extracted game asset is checked in.
 
 ## Graphics interfaces
 

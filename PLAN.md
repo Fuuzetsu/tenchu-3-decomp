@@ -1,5 +1,15 @@
 # Recovery log
 
+## Current status
+
+The reviewed Xbox scope is complete. All 5,899 identified game functions
+and 109 compiler-generated functions match. The two surveyed ranges have
+no unclassified starts. The [project overview](README.md) gives the
+verification commands, [source review](docs/HUMANISATION.md) records
+the interpretations, and [boundaries](docs/BOUNDARIES.md) lists the
+preserved and unreferenced regions. Earlier counts and outstanding work
+below describe the project at the time of each entry.
+
 ## 2026-12-12 · Xbox build survey
 
 * The supplied game partition has 738 files. Only the root `default.xbe`
@@ -3243,3 +3253,16 @@ default.xbe. Checked 223 additional scene files and the three alternate
 Japanese caption tables. The two relative-delay scenes explain the
 shared 0x99 command. Updated field names for both command readers,
 the draw queue, Tesshu cleanup and the enemy timer.
+
+## 2026-12-18 · Final verification
+
+The source snapshot at `91f06f8` passed the pinned full build, the 63
+Python tests, host fixtures, Ruff, direct-call audit and ISO checks.
+The build matched 6,008 functions including generated code, 721,512
+bytes of initialized data, 2,732 bytes of exception code and tables,
+and 23,480,766 bytes of named BSS. A separate workspace rebuild and
+`cmp` agreed with the original file and its SHA-256 in SOURCES.md.
+
+The direct-call audit found 48,872 calls, including 2,718 calls to
+320 distinct external targets. The report matched in a checkout without
+any game files. Console and live network behavior remain untested.

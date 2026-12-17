@@ -1,7 +1,27 @@
 # Source review
 
-Matching addresses are in [the link map](../config/symbols.txt). The review
-below distinguishes the compiler's static initialization code from game methods.
+All 5,899 game functions in the Xbox inventory have matching source
+and a reviewed entry in [the range index](../config/review.txt).
+[The link map](../config/symbols.txt) gives each address, source path
+and decorated name. These notes record the source review by Codex.
+The original developers' names and types are generally unavailable.
+Names reflect the strongest evidence from access patterns, callers,
+asset formats and the executable. Where only an offset, initializer
+or unused slot is known, the source records that limitation.
+
+The inventory includes 4,495 functions under `stage`. That directory
+includes the player, enemies, missions, effects, events, networking
+and most gameplay callbacks. Another 1,404 functions cover the
+renderer, models, audio, cameras, collision, save system, front end,
+math and other shared systems. No inline assembly or raw instruction
+substitutes are used to match game functions. The nine NV2A vertex
+programs have separate instruction sources. Compiler helpers and
+library entries are listed separately in the [coverage breakdown](BOUNDARIES.md).
+
+The notes below follow recovery order. Later entries refine earlier
+names and classifications. A byte match establishes what the pinned
+compiler emits. It cannot distinguish every equivalent source expression
+or recover the intent of unused fields.
 
 ## 2D drawing
 
