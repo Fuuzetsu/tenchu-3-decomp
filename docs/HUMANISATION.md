@@ -9265,3 +9265,26 @@ defeat, target order, missed attacks and five dashes. Damage amounts
 and effect requests are checked at their call boundaries. The host
 supplies the models, sound, camera and damage responses. AddressSanitizer
 and UBSan pass.
+
+## Match banners and local results
+
+The match tasks retain the caller's result pointer and set it on
+completion. The versus intro waits, fades the first label in and
+out, then holds and fades the second. The round intro suspends
+actors for a refresh-rate-dependent interval. Time up leaves the
+suspension in place. A local verdict draws both sides, whereas the
+online update draws a single label based on host status. Its alternate
+callback still uses the local two-label routine.
+
+The local results read both controllers together. B can override A
+in one update. Y opens the exit prompt only if no choice was made.
+An accepted exit sets result 3. Both paths wait for the window to
+finish closing, then return to the choice phase. The versus task
+restores play one update later than the mission task.
+
+The match test steps all these screens through completion and also
+checks interruption, score placement and simultaneous inputs. It
+uses the recovered sprite builder and supplies tasks, controller
+values, session role, packet submission, sound and message windows.
+AddressSanitizer and UBSan pass. The online results menus are
+separate callbacks.

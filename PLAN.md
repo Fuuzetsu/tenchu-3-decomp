@@ -2695,3 +2695,11 @@ Rikimaru and Ayame's seven handlers add 6,261 instruction bytes,
 and charm records have a single owner. The survey counts 5,160
 reviewed functions, 79 generated matches and 783 unclassified
 entries.
+
+## Match banners and local results
+
+Matched 24 functions covering the intro, round, verdict, time up
+and local results. Added 8,112 instruction bytes, 110 jump-table
+bytes, 1,295 data bytes and 20 BSS bytes. The survey counts 5,184
+reviewed functions, 79 generated matches and 759 unclassified
+entries.

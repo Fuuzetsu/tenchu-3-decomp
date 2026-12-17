@@ -159,6 +159,9 @@ case "${1:-}" in
         src/stage/{attack_chain,guard_chain,chain_input,three_hit,actor_action,actor_attack,actor_status,actor_drop}.cpp \
         src/math/{angles,orientation,vector,copy,products,distance,matrix,rotation,projection,transform}.cpp -o .build/test-attack_chain
     .build/test-attack_chain
+    "${host[@]}" tools/tests/match_banner.cpp \
+        src/stage/{match_banner,match_results}.cpp src/draw/sprite.cpp -o .build/test-match_banner
+    .build/test-match_banner
     "${host[@]}" tools/tests/boss_attacks.cpp \
         src/stage/{boss_attacks,enemy_notice}.cpp src/items/carried.cpp \
         src/math/{angles,vector,copy,products,distance}.cpp -o .build/test-boss_attacks
