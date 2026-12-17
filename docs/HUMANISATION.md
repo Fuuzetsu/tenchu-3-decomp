@@ -8717,3 +8717,25 @@ passes AddressSanitizer and UBSan on those paths. The fixture uses
 open dialogs. It does not exercise an uninitialized row count or
 contact a live service. External service and voice wrapper names
 describe their apparent roles at the call sites.
+
+## Player HUD, proximity and damage trail
+
+INFO owns the frame, alert, player gauge, delayed damage and target
+health tasks. Tesshu has a funds counter outside split-screen.
+Character 100 skips the item display. Local split-screen places
+the second gauge 320 pixels to the right. A remote player's gauge
+tasks still run, but skip submission.
+
+The nearest enemy sets the proximity value to 100 minus distance
+times 0.05 through distance 2,000 inclusive. The scale uses the
+unclamped result divided by 100. The minimum value is 1 and the
+minimum scale is 0.2. Beyond that range a second assignment undoes
+the cap and the cleared alert suppresses the number. The task
+resets both inputs for the next frame.
+
+The gauge is 88 pixels wide at full health. The second bar holds
+the old value for 30 frames, then loses one point per frame. It
+clears status bits 4 and 5 upon catching up. Native tests cover
+geometry, proximity at and past the cutoff, both healing paths,
+the trail, status tints and the parent/child shutdown order under
+AddressSanitizer and UBSan.

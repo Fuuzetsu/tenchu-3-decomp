@@ -1,22 +1,24 @@
-// Observe the packets submitted by the two HUD tasks. Keep the real
+// Observe the packets submitted by the HUD tasks. Keep the real
 // request queue, screen sharing, bar animation and glyph placement.
 #include "stage_hud.h"
 #include "controller.h"
 #include "screen.h"
 #include "stealth_gauge.h"
+#include "character.h"
 #include <cassert>
+#include <cstring>
 
 static Actor player;
 Actor *playerActors[2] = {&player};
 int recordingFrame;
 unsigned gameFlags;
 PacketCursor *packetCursor;
-static int visible = 1, connected, destroyed;
+static int visible = 1, connected, host, destroyed;
 static int count, slot, slots[64];
 static SpritePacket sprites[64];
 
 int onlineSessionActive() { return 0; }
-int isSessionHost() { return 0; }
+int isSessionHost() { return host; }
 int isSessionConnected() { return connected; }
 int showStageOverlay() { return visible; }
 void destroyTask(Task *) { ++destroyed; }
@@ -27,7 +29,7 @@ PacketCursor *setPacketTexture(PacketCursor *p, int id) { slot = id; return p; }
 PacketCursor *setPacketBlend(PacketCursor *p, unsigned mode) { assert(mode == 68); return p; }
 PacketCursor *packetStatePair(PacketCursor *p, unsigned a, unsigned b)
 {
-    assert(a <= 1 && b == 1);
+    assert(a <= 1 && b <= 1);
     return p;
 }
 PacketCursor *packetState(PacketCursor *p, unsigned mode) { assert(mode == 1); return p; }
@@ -179,6 +181,159 @@ static void funds(StageHud &owner)
     assert(destroyed == 1);
 }
 
+unsigned stageSignals;
+unsigned char hideOverlay;
+unsigned short playerStatus[2];
+MissionStats missionStats[2];
+float healthBeforeChange[2], healthAfterChange[2], nearestEnemyDistance[2];
+int playerAlert[2];
+char debugText[256];
+
+static StageHud info;
+static HudFrame frame;
+static AlertDisplay alert;
+static PlayerGauge gauge, trail;
+static HealthDisplay enemies;
+static FundsDisplay money;
+static int bags, items, allocations;
+
+template<class T>
+static Task *allocate(T &task, unsigned bytes)
+{
+    assert(bytes == sizeof(task));
+    task = {};
+    ++allocations;
+    return &task;
+}
+void updateAlertDisplay(void *) {}
+void drawAlertDisplay(void *) {}
+void setupLoadout(int index, int reset) { assert(index == info.player && !reset); ++bags; }
+void startItemDisplay(int index, void *task) { assert(index == info.player && task == &info); ++items; }
+Task *createTask(TaskCallback update, short priority, unsigned bytes, const char *name)
+{
+    if (update == updateStageHud)
+        return allocate(info, bytes);
+    if (update == drawHudFrame)
+        return allocate(frame, bytes);
+    if (update == updateAlertDisplay)
+        return allocate(alert, bytes);
+    if (update == updatePlayerGauge)
+        return allocate(gauge, bytes);
+    if (update == updateDamageTrail)
+        return allocate(trail, bytes);
+    if (update == updateHealthDisplay) {
+        assert(priority == 32 + info.player && !std::strcmp(name, info.player ? "E_LF1" : "E_LF0"));
+        return allocate(enemies, bytes);
+    }
+    assert(update == updateFundsDisplay && priority == 16);
+    return allocate(money, bytes);
+}
+
+static void placement()
+{
+    visible = 1;
+    connected = 0;
+    count = gameFlags = 0;
+    missionStats[0].character = Tesshu;
+    hideOverlay = 1;
+    healthAfterChange[0] = 90;
+    startPlayerInfo(0);
+    updateStageHud(&info);
+    assert(!hideOverlay && allocations == 7 && bags == 1 && items == 1);
+    assert(money.owner == &info && alert.owner == &info && enemies.owner == &info);
+    assert(gauge.x == 92 && gauge.y == 193 && gauge.health == 90 && trail.health == 90);
+    assert(frame.alternate == drawHudFrame && trail.alternate == redrawDamageTrail);
+    frame.alternate(&frame);
+    assert(count == 1 && slots[0] == 1);
+    box(0, 0x6d0, 0x845, 174, 32);
+
+    gameFlags = SplitScreen;
+    missionStats[1].character = 100;
+    startPlayerInfo(1);
+    updateStageHud(&info);
+    assert(allocations == 13 && bags == 2 && items == 1);
+    assert(alert.x == 368 && gauge.x == 412 && trail.x == 2139);
+    frame.alternate(&frame);
+    box(1, 0x810, 0x845, 174, 32);
+
+    connected = host = 1;
+    startPlayerInfo(1);
+    updateStageHud(&info);
+    assert(alert.x == -2 && alert.y == 147 && gauge.x == 42 && gauge.y == 143);
+    frame.alternate(&frame);
+    drawPlayerGauge(&gauge);
+    assert(count == 2);
+    host = 0;
+    startPlayerInfo(1);
+    updateStageHud(&info);
+    frame.alternate(&frame);
+    assert(count == 3 && gauge.x == 92);
+    connected = gameFlags = 0;
+}
+
+static void proximity()
+{
+    startPlayerInfo(0);
+    nearestEnemyDistance[0] = 1000;
+    playerAlert[0] = 1;
+    updateStageHud(&info);
+    assert(info.proximity == 50 && info.alertScale == 0.5f && info.alert == 1);
+    assert(nearestEnemyDistance[0] == 100000 && !playerAlert[0]);
+    count = 0;
+    updatePlayerGauge(&gauge);
+    assert(count == 5 && slots[0] == 1 && slots[4] == 3);
+    box(0, 1820, 2129, 79, 8);
+    nearestEnemyDistance[0] = 2000;
+    playerAlert[0] = 1;
+    updateStageHud(&info);
+    assert(info.proximity == 1 && info.alertScale == 0.2f);
+    nearestEnemyDistance[0] = 2001;
+    playerAlert[0] = 8;
+    updateStageHud(&info);
+    assert(!info.alert && info.proximity == 2001);
+}
+
+static void damage()
+{
+    count = 0;
+    updateDamageTrail(&trail);
+    healthBeforeChange[0] = 90;
+    healthAfterChange[0] = 87;
+    playerStatus[0] = 33;
+    updateDamageTrail(&trail);
+    assert(trail.phase == 2 && trail.frames == 30 && trail.sprite.rgba == 0x80000000);
+    for (int i = 0; i < 30; ++i)
+        updateDamageTrail(&trail);
+    assert(!trail.frames && trail.health == 90 && trail.sprite.rgba == 0x8000ff00);
+    updateDamageTrail(&trail);
+    assert(trail.health == 89 && !trail.hidden);
+    updateDamageTrail(&trail);
+    updateDamageTrail(&trail);
+    assert(trail.hidden && trail.health == 87 && trail.phase == 1 && playerStatus[0] == 1);
+    count = 0;
+    redrawDamageTrail(&trail);
+    updatePlayerGauge(&gauge);
+    assert(count == 3 && sprites[0].rgba == 0x8000f000);
+    healthBeforeChange[0] = healthAfterChange[0] = 100;
+    updatePlayerGauge(&gauge);
+    assert(gauge.health == 88);
+    healthBeforeChange[0] = 88;
+    updatePlayerGauge(&gauge);
+    assert(gauge.health == 100);
+    healthAfterChange[0] = 0;
+    updatePlayerGauge(&gauge);
+    assert(gauge.hidden);
+    destroyed = 0;
+    stageSignals = EndStage;
+    updateStageHud(&info);
+    assert(info.closing && !destroyed);
+    drawHudFrame(&frame);
+    updateDamageTrail(&trail);
+    updatePlayerGauge(&gauge);
+    updateStageHud(&info);
+    assert(destroyed == 4);
+}
+
 int main()
 {
     StageHud hud = {};
@@ -190,4 +345,7 @@ int main()
     funds(hud);
     updateHealthDisplay(&display);
     assert(destroyed == 2);
+    placement();
+    proximity();
+    damage();
 }

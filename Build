@@ -100,7 +100,7 @@ case "${1:-}" in
         src/system/{block_pool,game_state,task}.cpp src/results/score.cpp -o .build/test-gauge
     .build/test-gauge
     "${host[@]}" -ftrivial-auto-var-init=zero tools/tests/health.cpp src/math/truncate.cpp \
-        src/stage/{health_bars,health_digits,health_hud,health_queue}.cpp -o .build/test-health
+        src/stage/{health_bars,health_digits,health_hud,health_queue,player_hud,player_gauge}.cpp -o .build/test-health
     .build/test-health
     "${host[@]}" tools/tests/attachments.cpp \
         src/math/{copy,orientation,projection,transform,truncate,vector}.cpp \

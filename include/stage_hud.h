@@ -4,10 +4,13 @@
 #include "packet_api.h"
 
 struct StageHud : Task {
-    unsigned char unknown20[9];
+    unsigned short phase, unknown22;
+    unsigned char unknown24[5];
     signed char closing;
-    unsigned char unknown2a[8];
-    unsigned short player;
+    unsigned short unknown2a, alert, unknown2e, unknown30, player;
+    float alertScale, proximity;
+    unsigned unknown3c;
+    void *itemState;
 };
 
 struct HealthDisplay : Task {
@@ -23,6 +26,9 @@ struct FundsDisplay : Task {
     SpritePacket sprite;
 };
 
+// The background frame uses the same allocation but ignores the amount.
+typedef FundsDisplay HudFrame;
+
 struct HudRegion {
     int left, top, right, bottom;
 };
@@ -34,3 +40,37 @@ void updateFundsDisplay(void *task);
 void updateHealthDisplay(void *task);
 void redrawHealthDisplay(void *task);
 void drawHealthBars(HealthDisplay *display, int redraw);
+
+struct AlertDisplay : Task {
+    StageHud *owner;
+    unsigned short alert, player;
+    int x, y;
+    float size, pulse;
+    unsigned color;
+    unsigned char alpha, unknown3d;
+    short frames, phase;
+};
+
+struct PlayerGauge : Task {
+    unsigned short phase, hidden;
+    short flash, fade;
+    int x, y;
+    StageHud *owner;
+    float health;
+    int unknown38;
+    unsigned short frames, player;
+    SpritePacket sprite;
+};
+
+extern unsigned char hideOverlay;
+void startPlayerInfo(int player);
+void updateStageHud(void *task);
+void drawHudFrame(void *task);
+void updateAlertDisplay(void *task);
+void drawAlertDisplay(void *task);
+void drawPlayerGauge(PlayerGauge *bar);
+void updatePlayerGauge(void *task);
+void redrawPlayerGauge(void *task);
+void updateDamageTrail(void *task);
+void redrawDamageTrail(void *task);
+void startItemDisplay(int player, void *task);

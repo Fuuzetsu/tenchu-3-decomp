@@ -2550,3 +2550,9 @@ unclassified entries.
 One function matches across 40,911 instruction bytes and 448
 jump table bytes. The survey has 4,734 reviewed functions,
 79 generated matches and 1,209 unclassified entries.
+
+## Player HUD, proximity and damage trail
+
+Eight functions match across 5,307 instruction bytes and 16 table
+bytes. The survey has 4,742 reviewed functions, 79 generated
+matches and 1,201 unclassified entries.

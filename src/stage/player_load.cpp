@@ -16,6 +16,7 @@
 #include "session_packet.h"
 #include "sinm.h"
 #include "smoke.h"
+#include "stage_hud.h"
 #include "snowfall.h"
 #include "stage_drips.h"
 #include "stage_hazards.h"
@@ -31,7 +32,6 @@
 extern "C" int sprintf(char *out, const char *format, ...);
 extern "C" void *memcpy(void *dest, const void *source, unsigned size);
 ClearEvent *createClearEvent();
-void startPlayerInfo(int player);
 
 void loadPlayer(void *task)
 {
