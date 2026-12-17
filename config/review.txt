@@ -300,7 +300,9 @@
 00075700 00075700 reviewed Equipment and direction attack selectors
 00075760 000777f0 reviewed BS02 drain, capture and landing
 00077890 000778c0 reviewed Boss and duel attack commands
+000778f0 000778f0 reviewed BS03 strikes, throw and capture
 00077930 00077930 reviewed Boss and duel combat decisions
+00077fc0 00078ef0 reviewed BS03 strikes, throw and capture
 00079330 00079330 reviewed Enemy decisions, guard conversations and action cleanup
 00079360 00079360 reviewed Boss and duel attack commands
 0007a010 0007a010 reviewed Boss and duel combat decisions
@@ -690,6 +692,7 @@
 001ad510 001ad510 reviewed Enemy decisions, guard conversations and action cleanup
 001ad620 001ae8c0 reviewed Sentry, ranged and melee combat decisions
 001af990 001afa50 reviewed Attack chains and three-hit timing
+001b0280 001b0280 reviewed BS03 strikes, throw and capture
 001b0340 001b0410 reviewed BS18 volleys, grabs and wire throw
 001b0bf0 001b1910 reviewed Sentry, ranged and melee combat decisions
 001b2660 001b3880 reviewed Sentry, ranged and melee combat decisions

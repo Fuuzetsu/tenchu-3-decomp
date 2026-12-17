@@ -2904,3 +2904,9 @@ functions, 79 generated matches and 393 unclassified entries.
 Matched nine functions, 8,209 instruction bytes, 211 table bytes
 and 12 new data bytes. The survey counts 5,559 reviewed game
 functions, 79 generated matches and 384 unclassified entries.
+
+## BS03 strikes, throw and capture
+
+Matched 11 functions, 4,859 instruction bytes, 308 table bytes
+and 1,704 data bytes. The survey counts 5,570 reviewed game
+functions, 79 generated matches and 373 unclassified entries.

@@ -10055,3 +10055,24 @@ and clamping, interruption, drop and landing, the boundary
 heights, terrain fallback, contact and the airborne rejection.
 The camera, sounds, terrain and damage calls are controlled.
 AddressSanitizer and UBSan pass.
+
+## BS03 strikes, throw and capture
+
+Types 28 and 88 share the same event list. Slot 7 reuses
+the slide track from BS10. Clips 116 through 119 use slots
+8 to 11 via a dispatcher also called by the attack
+for types 48, 51, 65, 75 and 110. The strike starting on
+clip 117 waits one update and clears the previous hit before
+dispatch. Clip 85 uses a separate guard and strike track.
+
+The throw starts a drop when shared clip 190 ends. Its 20
+damage waits for landing. The capture uses four callbacks
+shared with BS17, worth 40 damage before protection. The
+holder emits dust at joints 29 and 24 on frame 398. The
+victim touches the surface on frame 480 and uses the other
+knockdown pose.
+
+Host tests cover guard rolls 74 and 75, event selection,
+both interruptions, paired motion, landing and split-screen
+vibration, dust and capture damage with and without protection.
+AddressSanitizer and UBSan pass.

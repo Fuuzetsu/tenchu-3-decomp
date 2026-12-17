@@ -34,13 +34,15 @@ int isSessionHost() { return sessionHost; }
 int blendModelAnimation(ModelLighting *, int, unsigned, int frames) { assert(frames >= 1); return 1; }
 void jointPosition(Vec4 *out, ModelLighting *model, int index)
 {
-    assert(index == 6 || index == 0 || index == 1 || index == 2 || index == 9 || index == 10 || index == 19 || index == 20 || index == 24);
+    assert(index == 6 || index == 0 || index == 1 || index == 2 || index == 9 || index == 10 || index == 19 || index == 20 || index == 24 || index == 29);
     *out = model->position;
     out->x += 3;
     out->y += 7;
 }
+static ActorFrameEvent *lastTrack;
 int playFrameEvents(Actor *, ActorFrameEvent *events)
 {
+    lastTrack = events;
     lastEvent = events[0].type;
     return 0;
 }

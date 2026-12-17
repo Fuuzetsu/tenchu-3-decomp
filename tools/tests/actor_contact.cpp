@@ -351,6 +351,7 @@ static void drag()
 #include "knockdown.cpp"
 #include "hit_actions.cpp"
 #include "bs02_pairs.cpp"
+#include "bs03_pairs.cpp"
 #include "tesshu_charge.cpp"
 #include "combo.cpp"
 #include "wrath_action.cpp"
@@ -401,6 +402,7 @@ int main()
     slidingBossGrabs();
     bs01Pairs();
     bs02Pairs();
+    bs03Pairs();
     knockdown();
     hitActions();
     hitLaunch();

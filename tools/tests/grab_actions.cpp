@@ -23,6 +23,8 @@ void vibrate(int slot, short low, short high, int frames)
 {
     if (drainSource) {
         assert(slot == first.playerIndex && low == 1 && high == 100 && frames == 5);
+    } else if (duelPair) {
+        assert(slot == 1 && low == 1 && high == 100 && frames == 3);
     } else if (bs11Pair) {
         assert(slot == 1 && low == 1);
         assert((high == 60 && frames == 5) || (high == 110 && frames == 15));
