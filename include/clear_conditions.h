@@ -66,6 +66,7 @@ struct ClearCondition {
 void clearStage0Layout0(ClearEvent *event);
 void clearVersus(ClearEvent *event);
 void drawVersusTimer(void *data);
+void drawVersusTime(int frames, int first, int second, int flash);
 void clearStage16(ClearEvent *event);
 void clearStage28(ClearEvent *event);
 void clearStage20(ClearEvent *event);

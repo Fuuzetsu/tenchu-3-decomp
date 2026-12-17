@@ -8,8 +8,6 @@ int onlineSessionActive() { return online; }
 int isSessionHost() { return host; }
 
 // The selector does not run these callbacks. Check which ones it installs.
-void clearVersus(ClearEvent *) { assert(false); }
-void drawVersusTimer(void *) { assert(false); }
 void clearStage16(ClearEvent *) { assert(false); }
 void clearStage28(ClearEvent *) { assert(false); }
 void clearStage20(ClearEvent *) { assert(false); }

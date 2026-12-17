@@ -2953,3 +2953,9 @@ Matched eight functions, 3,595 instruction bytes, 151 table
 bytes and 695 data bytes. The survey counts 5,634 reviewed
 game functions, 79 generated matches and 309 unclassified
 entries.
+
+## Versus clock and result flow
+
+Matched three functions, 1,685 instruction bytes and 16 new
+data bytes. The survey counts 5,637 reviewed game functions,
+79 generated matches and 306 unclassified entries.

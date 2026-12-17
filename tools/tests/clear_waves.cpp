@@ -19,16 +19,16 @@ int setTextMode(unsigned short page)
 }
 int drawColoredText(int x, int y, const char *text, int size, unsigned color)
 {
-    assert(y == 15 && !size && std::strlen(text) < 4);
+    assert((y == 15 || y == 120) && !size && std::strlen(text) < 4);
     if (drawn % 3 == 0) {
-        assert(x == 500);
+        assert(x == (y == 15 ? 500 : 276));
         timerColor = color;
         std::strcpy(minute, text);
     } else if (drawn % 3 == 1) {
-        assert(x == 554 && color == timerColor);
+        assert(x == (y == 15 ? 554 : 330) && color == timerColor);
         std::strcpy(second, text);
     } else {
-        assert(x == 536 && color == timerColor && std::strcmp(text, ":") == 0);
+        assert(x == (y == 15 ? 536 : 312) && color == timerColor && std::strcmp(text, ":") == 0);
     }
     return ++drawn;
 }

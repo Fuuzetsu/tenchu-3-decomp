@@ -10210,3 +10210,18 @@ the maximum. The host test exercises all six extra layouts,
 the actor removal ranges and all three local, host and guest
 selection paths with stand-ins for pending callbacks. It
 passes under AddressSanitizer and UBSan.
+
+## Versus clock and result flow
+
+The versus selector offers five, ten or fifteen minutes and a
+no-limit option. At 50 Hz the single-precision division by 1.2
+followed by truncation gives 14999, 29999 and 45000 frames.
+The clock changes color below thirty seconds and the time-up
+banner starts when the old count is negative.
+
+The tests use the real selector and exercise both timer positions,
+the three result actions, draws, streak changes and the 99 cap.
+In online mode the code updates the lobby, queues signal 4,
+waits for the peer, displays the verdict and clears only that
+signal. Session and panel calls were simulated locally. The host
+test passes under AddressSanitizer and UBSan.
