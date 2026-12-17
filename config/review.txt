@@ -83,6 +83,7 @@
 0002b090 0002b0a0 reviewed Title and mission selection flow
 0002b0b0 0002b100 reviewed Multiplayer menu setup and panel animation
 0002b110 0002b110 reviewed Friends, recent players and invitation notices
+0002b120 0002b4c0 reviewed Lobby loading and multiplayer transitions
 00035780 000357b0 reviewed Friend confirmations and player feedback
 000357f0 00035840 reviewed Online leaderboard pages
 00036e00 00036e50 reviewed Friends menu and online exit confirmation
@@ -111,6 +112,7 @@
 00041330 00041330 reviewed Lobby records, joining a game and outgoing voice
 00041500 00041560 reviewed Session sockets, routing and extra guests
 00041660 00041660 reviewed Lobby records, joining a game and outgoing voice
+00041670 00041670 reviewed Lobby loading and multiplayer transitions
 000419e0 00041a00 reviewed Voice chat, routing and online presence
 00041a20 00041a20 reviewed PCM sample banks and playback queue
 00041a60 00041a60 library XVOICE mask forwarding inline

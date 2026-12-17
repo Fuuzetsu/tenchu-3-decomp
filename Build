@@ -201,6 +201,9 @@ case "${1:-}" in
     "${host[@]}" tools/tests/leaderboard.cpp \
         src/stage/{friend_menu_art,lobby_art,leaderboard}.cpp -o .build/test-leaderboard
     .build/test-leaderboard
+    "${host[@]}" tools/tests/session_menu.cpp \
+        src/stage/{session_menu,lobby_spinner}.cpp -o .build/test-session_menu
+    .build/test-session_menu
     "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
         src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \
         src/audio/{music,names,playback,position,sample,spatial,stream,track_cache}.cpp -o .build/test-audio

@@ -8611,3 +8611,21 @@ select a negative start row for a short result set. The tests
 exercise populated pages, an absent local name, highlighting,
 rounding, shared retries, input gating and cancellation. They pass
 under AddressSanitizer and UBSan using synthetic ranking results.
+
+## Lobby loading and multiplayer transitions
+
+The mission process sets the controller port and waits for the
+lobby's result. Result 10 starts the music and screen fade sequence.
+A stopped track follows a shorter close path. Starting a match
+restarts the heartbeat and resets network frame history. The two
+session modes select modes two and three before character selection.
+Results 100 and 1000 wait for idle music, then reopen the lobby
+or return to the title.
+
+The lobby task waits for live_E.con and resets the notification
+timer before fading in. Its rotating indicator uses a radius of
+100 around (320, 240) and one degree per draw. The last two
+vertices are in strip order. Its four color channels pulse with
+the cosine of the same angle. Native tests cover the load wait,
+both match starts, both exits and 361 draws. They pass under
+AddressSanitizer and UBSan with the main lobby callback stubbed.

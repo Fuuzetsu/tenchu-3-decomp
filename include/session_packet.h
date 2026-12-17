@@ -103,6 +103,7 @@ struct SessionTimer {
     long long start, accumulated;
     int running;
     SessionTimer();
+    void reset();
     int isRunning();
     float seconds();
     void restart();
