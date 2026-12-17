@@ -171,6 +171,9 @@ case "${1:-}" in
     "${host[@]}" -fno-strict-aliasing -ftrivial-auto-var-init=zero tools/tests/world_packet.cpp \
         src/stage/{session_packet,frame_changes,pack_world,send_world,receive_players,receive_enemies,receive_events}.cpp src/system/block_pool.cpp -o .build/test-world_packet
     .build/test-world_packet
+    "${host[@]}" -fno-strict-aliasing -Drecv=testRecv -Dsend=testSend -Dhtons=testHtons tools/tests/session_transport.cpp \
+        src/stage/{session_packet,session_dispatch,session_messages,session_sockets,session_open,session_close,session_transport,session_signals}.cpp -o .build/test-session_transport
+    .build/test-session_transport
     "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
         src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \
         src/audio/{music,names,playback,position,sample,spatial,stream,track_cache}.cpp -o .build/test-audio

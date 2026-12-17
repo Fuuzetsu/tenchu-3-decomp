@@ -12,6 +12,7 @@
 00017010 00017010 reviewed Controller adapter and warnings
 00017040 00017050 reviewed Model frame and viewport passes
 00017060 000170d0 reviewed Stage player and session frames
+000171a0 00017880 reviewed Session sockets, routing and extra guests
 00017940 000181a0 reviewed Session timing, sound and display playback
 000182e0 00018860 reviewed Player recording and client playback
 00018c90 00019110 reviewed Enemy updates and frame playback
@@ -80,7 +81,12 @@
 0002b070 0002b080 reviewed Mission timer and session controls
 0002b090 0002b0a0 reviewed Title and mission selection flow
 0002b0b0 0002b100 reviewed Multiplayer menu setup and panel animation
+0003cfa0 0003d2c0 reviewed Session sockets, routing and extra guests
 0003e1f0 0003e1f0 reviewed Stage player and session frames
+0003e2a0 0003e2f0 reviewed Session sockets, routing and extra guests
+00040230 00040230 reviewed Session sockets, routing and extra guests
+00041230 00041230 reviewed Session sockets, routing and extra guests
+00041500 00041560 reviewed Session sockets, routing and extra guests
 00041a20 00041a20 reviewed PCM sample banks and playback queue
 00041c00 00041c00 reviewed Stage geometry and batched uploads
 00041c40 00041c40 generated Implicit stage part constructor

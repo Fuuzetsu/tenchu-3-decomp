@@ -2442,3 +2442,11 @@ functions, 59 generated matches and 1,426 unclassified entries.
 The three receivers match 12,928 instruction bytes. The survey
 has 4,536 reviewed functions, 59 generated matches and 1,423
 unclassified entries.
+
+## Session sockets, routing and extra guests
+
+Sixteen functions match across 3,212 instruction bytes and 126
+jump table bytes. Seven startup and exit functions, four table
+entries and 1,316 BSS bytes also match. The survey has 4,552
+reviewed functions, 66 generated matches and 1,407 unclassified
+entries.

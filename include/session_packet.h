@@ -22,15 +22,19 @@ struct SessionPacket {
 };
 
 enum SessionMessage {
-    SessionRecordList = 7, WorldFrames = 8, PlayerInputs = 11,
-    SessionSignals, MenuChoice, MenuPreview, MenuConfirmation, MenuCursor
+    SessionStatus = 6, SessionRecordList = 7, WorldFrames = 8, PlayerInputs = 11,
+    SessionSignals, MenuChoice, MenuPreview, MenuConfirmation, MenuCursor,
+    Heartbeat, SessionBusy = 22, LobbyUpdate = 23
 };
 
-struct SessionAddress {
+struct SessionEndpoint {
     unsigned short family, port;
     unsigned address;
     unsigned char padding[8];
+};
 
+struct SessionAddress : SessionEndpoint {
+    SessionAddress(unsigned short family, unsigned short port);
     SessionAddress(const unsigned &ip, unsigned short port);
     SessionAddress *get();
 };
@@ -40,8 +44,11 @@ extern unsigned hostAddress, guestAddress;
 int sendSessionPacket(SessionPacket *packet, SessionAddress *to);
 
 #pragma pack(push, 2)
+struct SessionUser {
+    unsigned low, high, flags;
+};
 struct SessionRecord {
-    unsigned user[3];
+    SessionUser user;
     unsigned char data[10];
 };
 
@@ -104,6 +111,7 @@ int updateMenuSession();
 struct VoiceService {
     void *unknown00, *engine;
     void pump();
+    void receive(SessionUser user, unsigned char *data, int size);
 };
 
 struct OnlineTasks {

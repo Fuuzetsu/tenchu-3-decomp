@@ -8320,3 +8320,35 @@ a group with no actor changes, mixed effects and sounds, and a
 gap across frame 199 followed by a late delivery. They check the
 shared record offset against the transmitted length and pass
 under AddressSanitizer and UBSan.
+
+## Session sockets, routing and extra guests
+
+Network startup calls the platform in three steps, returning
+the first error. The game opens discovery, game datagram and
+stream sockets on ports 1001, 1000 and 1002. Open failures stop
+setup. The bind, broadcast and nonblocking results are assigned
+and ignored. A failed send disables subsequent sends. Shutdown
+drains the two datagram queues and closes the accepted stream
+as well as the three sockets.
+
+The receiver tries a datagram first. On the stream it accumulates
+three header bytes before requesting the rest of the packet.
+A would-block result preserves the partial record. The host keeps
+the first guest, resets the accept timer and schedules a task for
+each additional connection. The task sends message 22, tests the
+old wait counter against 600 on each update, closes the socket on
+the next update and finally destroys itself.
+
+Every positive receive updates the message timer before the
+game checks its type. The dispatcher handles eleven types. Status
+checks two user ID words and the low two flag bits. Voice records
+pair that identity with ten bytes of data. The lobby update copies
+nine attributes. The network's short cursor setter shares an
+address with the roster's integer setter. Both definitions and
+the shared empty heartbeat callback match separately.
+
+Native tests simulate the platform calls without opening sockets.
+They cover setup errors, partial headers and bodies, all handled
+messages, unknown types, extra guests and shutdown. The tests
+pass under AddressSanitizer and UBSan. Platform socket methods,
+voice processing and network imports stay external.

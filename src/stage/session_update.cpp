@@ -27,7 +27,7 @@ int sendHeartbeat()
 {
     if (heartbeatTimer.seconds() > 0.5f) {
         int result;
-        SessionPacket packet(17);
+        SessionPacket packet(Heartbeat);
         if (sessionHost) {
             SessionAddress address(guestAddress, 1000);
             result = sendSessionPacket(&packet, address.get());
