@@ -2679,3 +2679,11 @@ variants, with 4,487 instruction bytes, 60 jump-table bytes and
 3,730 bytes of windows and animation events. The survey counts
 5,145 reviewed functions, 79 generated matches and 798 unclassified
 entries.
+
+## Strikes and grappling hook follow-up
+
+Eight strikes and follow-up handlers add 3,889 instruction bytes
+and 24 jump-table bytes. Fourteen event lists and two floating
+point constants add 1,936 data bytes. The survey counts 5,153
+reviewed functions, 79 generated matches and 790 unclassified
+entries.

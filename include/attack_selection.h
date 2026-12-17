@@ -110,3 +110,5 @@ void playerSpecial(Actor *actor);
 void proneStrike(Actor *actor);
 void ayameCombo(Actor *actor);
 void tesshuCombo(Actor *actor);
+void enemyAttack57(Actor *actor);
+void grappleFollowup(Actor *actor);

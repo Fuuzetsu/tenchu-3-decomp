@@ -1,3 +1,4 @@
+#include "item_use.h"
 #include "attack_selection.h"
 #include "character.h"
 #include "settings.h"
@@ -40,6 +41,7 @@ void updateFallAttachment(Actor *) { ++restored; }
 void turnAttackNegative(Actor *) {}
 void turnAttackPositive(Actor *) {}
 void idleActor(Actor *) {}
+void standByAction(Actor *) {}
 void jointPosition(Vec4 *, ModelLighting *, int) { assert(false); }
 void approachEnemyHeading(Actor *, float limit)
 {
@@ -350,10 +352,170 @@ static void playerChains()
     }
 }
 
+static int status, sounds, released, dispatched;
+static WorldItem hook;
+static ActorAnimation motions[150];
+static ActionBlend blends[80];
+static ActorAttachment attachment;
+
+WorldItem *spawnItem(Actor *actor, int id, int mode)
+{
+    assert(actor == &fighter && id == 2 && mode == 6);
+    return &hook;
+}
+
+void playActorSound(unsigned short id, CollisionBody *actor)
+{
+    static const int expected[] = {26, 25, 53};
+    assert(actor == &fighter && sounds < 3 && id == expected[sounds]);
+    ++sounds;
+}
+
+void releaseHeldItem(void *item) { assert(item == &hook); ++released; }
+int grappleStatus(WorldItem *item) { assert(item == &hook); return status; }
+void oppositeMotionOffset(Actor *, int, float *, float *) { assert(false); }
+static void followSpecial(Actor *actor) { assert(actor == &fighter && !actor->phase); ++dispatched; }
+
+static void resetStrike()
+{
+    reset(true);
+    type.actionBlends = fighter.actionBlends = blends;
+    fighter.animations = motions;
+    fighter.attachment = &attachment;
+    behaviors[6] = idleActor;
+    actions[58] = playerAttack58;
+    actions[60] = followSpecial;
+    advanced = false;
+    sounds = released = dispatched = 0;
+    status = GrappleFlying;
+}
+
+static void hookTargets()
+{
+    Actor foes[4] = {};
+    ActorType kind = {};
+    for (int i = 0; i < 4; ++i) {
+        foes[i].category = 100;
+        foes[i].type = &kind;
+        foes[i].stateFlags = 0x2000000;
+        foes[i].stagePosition.x = float(i * 2);
+        foes[i].stagePosition.z = -8;
+    }
+    for (bool learned : {false, true}) {
+        activeSkills[0] = learned ? GrapplingHookCombo : 0;
+        for (int model : {0, 6, 9}) {
+            resetStrike();
+            motions[114].modelId = model;
+            fighter.recentButtons = ButtonY;
+            fighter.contact = &foes[0];
+            playerAttack58(&fighter);
+            assert(fighter.animation == 114 && fighter.attack.hookRequested == learned);
+            played = fighter.events;
+            assert(hitFlags() == (model == 9 ? 0xc0004u : (model == 6 ? 0x10000u : 0u) + (learned ? 5u : 3u)));
+        }
+    }
+    for (int mode = 0; mode < 3; ++mode) {
+        resetStrike();
+        motions[114].modelId = 0;
+        playerAttack58(&fighter);
+        for (int i = 0; i < 4; ++i) {
+            fighter.contact = &foes[i];
+            fighter.lighting.frame = 29 + i;
+            fighter.recentButtons = i == 1 ? ButtonY : 0;
+            playerAttack58(&fighter);
+        }
+        assert(fighter.attack.hookSlot == 1 && fighter.attack.hookTargets[0] == &foes[3]);
+        if (mode == 1)
+            foes[2].stagePosition.z = 8;
+        if (mode == 2)
+            foes[2].stateFlags = 0;
+        fighter.lighting.frame = 33;
+        playerAttack58(&fighter);
+        assert(fighter.updateAction == grappleFollowup && !fighter.phase);
+        assert(fighter.turnGoal == headingTo(mode ? 2.0f : 4.0f, -8, 0, 0));
+        assert((fighter.attack.hookTargets[2] == nullptr) == (mode == 1));
+        foes[2].stagePosition.z = -8;
+        grappleFollowup(&fighter);
+        assert(fighter.animation == 103 && sounds == 1 && fighter.interactionItem == &hook);
+        fighter.flags |= AnimationEnded;
+        grappleFollowup(&fighter);
+        assert(fighter.animation == 104 && fighter.phase == 2);
+        fighter.lighting.frame = 13;
+        grappleFollowup(&fighter);
+        assert(!released);
+        ++fighter.lighting.frame;
+        grappleFollowup(&fighter);
+        assert(released == 1 && sounds == 3);
+        fighter.lighting.frame = 22;
+        grappleFollowup(&fighter);
+        grappleFollowup(&fighter);
+        assert(fighter.phase == 4 && fighter.animation == 207);
+        status = mode ? GrappleAttached : GrappleFailed;
+        grappleFollowup(&fighter);
+        assert(fighter.phase == 5 && fighter.animation == 204);
+        fighter.lighting.frame = 20;
+        fighter.flags |= AnimationEnded;
+        fighter.buttons = mode == 0 ? 0 : mode == 1 ? ButtonX : ButtonX | LeftTrigger;
+        grappleFollowup(&fighter);
+        assert(fighter.action == (mode == 0 ? 3 : mode == 1 ? 60 : 18));
+    }
+}
+
+static void specialStrikes()
+{
+    for (int bank : {0, 85, 9}) {
+        resetStrike();
+        motions[141].bank = bank;
+        fighter.stateFlags = 16;
+        playerSpecial(&fighter);
+        int deadline = bank == 0 ? 47 : bank == 85 ? 57 : 45;
+        assert(fighter.animation == 141 && blend == 6 && fighter.attack.followFrame == deadline);
+        target.category = 100;
+        target.type = &type;
+        target.stateFlags = 0x2000000;
+        fighter.contact = &target;
+        playerSpecial(&fighter);
+        assert(fighter.phaseFrame == 1 && fighter.attack.specialTarget == &target);
+        fighter.lighting.frame = deadline - 1;
+        playerSpecial(&fighter);
+        assert(fighter.phaseFrame == 1);
+        ++fighter.lighting.frame;
+        playerSpecial(&fighter);
+        assert(fighter.phaseFrame == 2);
+        fighter.buttons = ButtonX;
+        playerSpecial(&fighter);
+        assert(dispatched == 1 && fighter.action == 60);
+    }
+    for (int frame : {38, 39, 50, 51}) {
+        resetStrike();
+        fighter.action = 59;
+        slidingStrike(&fighter);
+        fighter.queuedInput = 1;
+        fighter.lighting.frame = frame;
+        slidingStrike(&fighter);
+        assert(fighter.action == (frame == 39 || frame == 50 ? 58 : 59));
+    }
+    resetStrike();
+    slidingStrikeWithWeapon5(&fighter);
+    fighter.lighting.frame = 2;
+    slidingStrikeWithWeapon5(&fighter);
+    assert(fighter.movement.z == -15 && fighter.slideSpeed == 15 * 0.95f);
+    for (int model : {0, 6, 9}) {
+        resetStrike();
+        motions[134].modelId = model;
+        fighter.stateFlags = 2;
+        proneStrike(&fighter);
+        assert(fighter.animation == 134 && blend == 9 && !(fighter.stateFlags & 2));
+        assert(fighter.events->frame == (model == 0 ? 25 : model == 6 ? 1 : 38));
+    }
+}
+
 int main()
 {
     windows();
     interrupts();
     sequences();
     playerChains();
+    hookTargets();
+    specialStrikes();
 }

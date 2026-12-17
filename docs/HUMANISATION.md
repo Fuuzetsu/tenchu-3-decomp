@@ -9220,3 +9220,23 @@ the attack flags for both versions of Rikimaru's moves, the slide
 onset, Ayame's zero-frame blend and Tesshu's delayed handoff. The
 stage progression result and skill bits are supplied by the test.
 AddressSanitizer and UBSan pass.
+
+## Strikes and grappling hook follow-up
+
+The rising strike keeps three actor contacts in a circular buffer.
+Y requests the hook through frame 32. Starting at frame 33 the game
+scans slots 2, 1, 0, even after the buffer wraps. A target in the
+required hit state must be within 60 degrees of the attacker's heading.
+It drops out-of-cone targets and keeps those still waiting for the
+hit state. The follow-up releases item 2 at frame 14 and accepts
+either nonzero grapple status. Holding X selects action 60, or 18
+with the left trigger.
+
+The special strike checks the animation bank and waits until frame
+47, 57 or 45 to allow a follow-up. The prone and rising strikes use
+the model ID instead. Tests cover these choices, the weapon 5 slide,
+the ordinary slide's input interval, the hook slot order after four
+contacts and the release and recovery paths. The host supplies the
+item, grapple status, sound and animation interfaces. The angle,
+motion, action and combo code runs directly. AddressSanitizer and
+UBSan pass.

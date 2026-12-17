@@ -67,7 +67,8 @@ struct AttackSequence {
     float turn;
     int animation;
     int extraAnimation;
-    ActorAction readInput, nextInput;
+    union { ActorAction readInput; int followFrame; };
+    ActorAction nextInput;
     unsigned short delay;
     short nextPhase;
     unsigned short autoAim, unknown6ee;
@@ -75,16 +76,26 @@ struct AttackSequence {
     unsigned char unknown6f4[8];
     int startBlend;
     union {
-        int counters[4];
         struct {
-            int unknown700;
-            short timer, step;
-            int unknown708;
-            unsigned char unknown70c, followup;
-            short holdTime;
+            union {
+                int counters[4];
+                struct {
+                    union { int unknown700; CollisionBody *specialTarget; };
+                    union { int hookTimer; struct { short timer, step; }; };
+                    int unknown708;
+                    unsigned char unknown70c, followup;
+                    short holdTime;
+                };
+            };
+            AttackWindow *nextWindow, *window;
+        };
+        struct {
+            int reserved[2];
+            Actor *hookTargets[3];
+            short hookRequested;
+            unsigned short hookSlot;
         };
     };
-    AttackWindow *nextWindow, *window;
     float exitTurn, impactTime;
     short hitPlayer, attackPhase;
 };

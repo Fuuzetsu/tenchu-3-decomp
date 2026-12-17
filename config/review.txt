@@ -1185,6 +1185,7 @@
 002523d0 002523d0 reviewed Controller polling and repeat
 00256260 00256260 reviewed Frame effects, pause label and overlay
 00256410 002565f0 reviewed Stage four pause objectives
+00256630 00256630 reviewed Strikes and grappling hook follow-up
 00256900 00256b30 reviewed Player combo paths
 00256c20 00256d10 reviewed Equipment and direction attack selectors
 00256d30 002572a0 reviewed Player combo paths
@@ -1193,11 +1194,15 @@
 00257690 00257b10 reviewed Falling, landing and Wall Kick
 002581c0 002581c0 reviewed Knockdown and recovery
 002593a0 002593a0 reviewed Mimic Animals, Enrage and Ninja Mind Control
+00259430 002595a0 reviewed Strikes and grappling hook follow-up
 00259980 00259980 reviewed Combo recovery and the Upper Straight Combo
 002599f0 00259ab0 reviewed Equipment and direction attack selectors
+00259b10 00259cf0 reviewed Strikes and grappling hook follow-up
 00259df0 00259df0 reviewed Combo recovery and the Upper Straight Combo
 00259e80 00259e80 reviewed Equipment and direction attack selectors
+00259f00 00259f00 reviewed Strikes and grappling hook follow-up
 0025a270 0025a270 reviewed Equipment and direction attack selectors
+0025a2d0 0025a2d0 reviewed Strikes and grappling hook follow-up
 0025a3e0 0025a3e0 reviewed Equipment and direction attack selectors
 0025a440 0025a440 reviewed Guard impact, breaks and parries
 0025b830 0025b830 reviewed Falling, landing and Wall Kick
