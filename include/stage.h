@@ -149,6 +149,25 @@ struct ActorImpact {
     int fallAnimation, downAnimation, getUpAnimation;
 };
 
+struct JumpProfile {
+    float lift, gravity, speed, drag;
+};
+
+struct ActorJump {
+    enum { NoForwardDrift = 16 };
+    unsigned char unknown00[0x10];
+    float wallHeading;
+    unsigned char unknown14[12];
+    int animation;
+    float startHeight;
+    unsigned char unknown28[0x10];
+    int blendFrames;
+    unsigned flags;
+    int turnPhase;
+    int unknown44;
+    JumpProfile *profile;
+};
+
 struct ActorFall {
     unsigned char unknown00[0x24];
     float startHeight;
@@ -383,6 +402,7 @@ struct Actor : CollisionBody {
         int baitTiming;
         ActorRevival revival;
         ActorFall fall;
+        ActorJump jump;
         WalkingMotion walk;
         PlayerStride stride;
         EvasionMotion dodge;

@@ -397,6 +397,7 @@
 000a7050 000a70b0 reviewed Dragging and blade clash actions
 000a7140 000a7460 reviewed Falling, landing and Wall Kick
 000a7970 000a7af0 reviewed Hanging, lateral movement and climbing
+000a8590 000aa130 reviewed Jumping, wall rebounds and aerial strikes
 000aa240 000ab170 reviewed Attack chains and three-hit timing
 000ab230 000ab690 reviewed Combo recovery and the Upper Straight Combo
 000ac640 000ac640 reviewed Guard and boss searches, pursuit and stance changes
@@ -878,6 +879,7 @@
 0020f9a0 0020f9d0 reviewed Character grab actions
 0020f9f0 0020fb10 reviewed Knockback and repeat hits
 0020fb50 0020fb50 reviewed Revival, placement searches and the complete item dispatcher
+0020fb90 0020fb90 reviewed Jumping, wall rebounds and aerial strikes
 0020fc40 0020fd30 reviewed Hanging, lateral movement and climbing
 0020fe10 0020fe10 reviewed Lighting geometry
 0020fe70 0020fe70 reviewed Vectors, angles and random numbers
@@ -1369,6 +1371,7 @@
 00296c50 00296cc0 reviewed Starting an enemy task
 00296d00 00296d00 reviewed Player movement and evasion
 00296f60 00296f60 reviewed Falling, landing and Wall Kick
+002970c0 00297530 reviewed Jumping, wall rebounds and aerial strikes
 002976b0 00297a10 reviewed Stealth attack classification and rewards
 00297ac0 00298600 reviewed Stealth kill playback and early exits
 00298620 00298dd0 reviewed Stealth approaches and Tesshu’s needle

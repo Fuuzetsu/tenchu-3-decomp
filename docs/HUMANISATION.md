@@ -9344,3 +9344,36 @@ turning, lock-on direction and dodge follow-ups with the game's
 target turning code. Boundaries such as grab collision, wall
 clinging and jump attack availability are scripted. AddressSanitizer
 and UBSan pass.
+
+## Jumping, wall rebounds and aerial strikes
+
+Actions 30 through 37 use a common jump record. The player and
+enemy profile tables each contain six sets of lift, gravity,
+speed and drag. The enemy flip explicitly uses the player's
+fifth entry. A stationary takeoff waits for the first clip to
+end. A running takeoff skips that phase. The second jump is
+available from frame 11 and inherits the starting jump's forward
+drift flag. Steerable flight reserves 3.6 units of speed before
+drag for the stick contribution. A wall rebound reserves 4.5.
+
+The wall kick check has priority at frame 8. The A-button
+rebound requires action 35, wall contact and a fresh press.
+The rebound shares the original jump's start height. Landing
+events use the contact height and the long fall threshold is
+strictly greater than 180. Action 35 always uses the long fall
+events. The normal jump dispatches those events before checking
+landing input. The rebound checks input first.
+
+Air attack selects its tracks and landing attack by appearance.
+For example, the Tesshu type has character ID 2 and appearance 9.
+The frame 12 attack may never start on a short jump. Some
+appearances start an attack on contact if one is not already
+active. Blending into the landing clip keeps the hit active.
+
+The host tests cover both timing modes, steering, jump chains,
+the flip view reversal, skill cancellation, ceiling and floor
+clearance requests, wall input priority and both landing paths.
+A sweep of 113 appearance values with two attachment IDs checks
+the landing attack and recovery. The test uses the actual attack
+and movement code with scripted animation, contact, sound and
+camera boundaries. AddressSanitizer and UBSan pass.

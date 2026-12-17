@@ -2717,3 +2717,11 @@ Matched 16 player movement, idle, evasion and input functions
 with 8,765 instruction bytes, 193 jump-table bytes and 736 data
 bytes. The survey counts 5,205 reviewed functions, 79 generated
 matches and 738 unclassified entries.
+
+## Jumping, wall rebounds and aerial strikes
+
+Matched 19 functions with 8,618 instruction bytes and 268 bytes
+of switch tables. Two sets of jump profiles, ten event tracks
+and two new float constants add 728 data bytes. The survey counts
+5,224 reviewed functions, 79 generated matches and 719
+unclassified entries.
