@@ -27,9 +27,10 @@ int traceStageLine(CollisionBody *body, const Vec4 *delta, CollisionResult *hit,
     return 1;
 }
 
+extern float terrainProbeY;
 int terrainTriangle(const Vec4 *position, Vec4 *a, Vec4 *b, Vec4 *c)
 {
-    assert(position->y == 1);
+    assert(position->y == terrainProbeY);
     *a = {0, 100, 0, 1};
     *b = {0, 100, 5, 1};
     *c = {5, 100, 0, 1};

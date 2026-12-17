@@ -7451,3 +7451,31 @@ vertical texture ranges and a separate scroll for the last two rows.
 The preview window is 144 by 96 with a 16-pixel vertical offset.
 Native tests exercise all three characters, both playback rates, the
 unlock codes, grade placement and cleanup.
+
+## Stage 1 snow tracks and pool steam
+
+The stage 1 branch of the player startup switch calls the shared
+return-zero hook with argument 1 and discards the result. It starts
+snowfall, pool steam and tracks. The tracks always follow player zero.
+Ayame's footprint is scaled to 85 percent.
+
+The Asiato task alternates joints 25 and 30 at six-frame intervals.
+It recycles 128 slots every 768 frames. These visible marks are separate
+from the 64 positions maintained by FotMAN. New corners use the normal
+already in the slot, then the terrain query records the next normal.
+An unchanged X and Z position and X and Z rotation suppress the mark.
+Both passes skip the whole trail when the actor's surface byte is set.
+One pass adds colour, the second draws a half-alpha shadow five units
+higher in render coordinates. Alpha falls on the sampling frame and
+every fourth frame after that.
+
+The steam source covers the same rectangle as the stage 1 pool at
+height -889. The player position test uses different bounds, including
+X equal to 5850 and excluding X equal to 8100. The update checks
+camera distance. The draw callback checks squared distance, using
+the same 2500-unit limit. All 200 slots take part in spawning, wind
+and fading, while only the first 100 can enter the render queue.
+
+Native tests cover both joint positions on the terrain fixture,
+stationary marks, both draw passes, all three character scales, the
+steam trigger bounds, random draws, alternate callbacks and teardown.

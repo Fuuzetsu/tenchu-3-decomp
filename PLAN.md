@@ -2172,3 +2172,10 @@ All three functions match across 7,424 code and table bytes.
 Recovered 4,060 bytes of map, grade and mission layouts. Native tests
 and both sanitizers pass. The survey has 4,188 reviewed functions,
 57 generated matches and 1,771 unclassified entries.
+
+## Stage 1 snow tracks and pool steam
+
+Ten functions match across 5,060 bytes. The effects suite passes
+with address and undefined behaviour sanitizers. The survey has
+4,198 reviewed functions, 57 generated matches and 1,761
+unclassified entries.

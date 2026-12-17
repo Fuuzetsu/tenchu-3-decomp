@@ -294,7 +294,7 @@ case "${1:-}" in
         tools/tests/ectoplasm.cpp src/stage/{ectoplasm,ectoplasm_draw}.cpp \
         tools/tests/vanish.cpp src/stage/{death_aura,vanish,vanish_draw,spout}.cpp \
         tools/tests/hadou.cpp src/stage/{hadou,hadou_arcs,hadou_draw}.cpp \
-        tools/tests/snowfall.cpp src/stage/{snowfall,snowfall_draw,haze}.cpp \
+        tools/tests/snowfall.cpp src/stage/{snowfall,snowfall_draw,haze,snow_tracks,pool_steam,player_snow}.cpp \
         tools/tests/lava.cpp src/stage/{lava,lava_draw,lava_vents,steam,lava_doors}.cpp \
         tools/tests/crystal.cpp src/stage/{crystal,crystal_draw,crystal_wind,glisten,stage_drips,water_drops}.cpp \
         tools/tests/foliage.cpp src/stage/{cherry,maple,foliage_draw,stage_wind,stage6_wind}.cpp \

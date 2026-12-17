@@ -1,5 +1,7 @@
 #include "effect_render.h"
 #include "snowfall.h"
+#include "stage_snow.h"
+#include "model_motion.h"
 #include "stage.h"
 #include "stage_resources.h"
 #include "view.h"
@@ -7,7 +9,8 @@
 #include <cassert>
 
 extern int effectRoll;
-extern float roll;
+extern float roll, terrainProbeY;
+extern unsigned unitDraws;
 
 template <> void drawSolidList<PointList, BlendOne>(int, unsigned) { assert(false); }
 
@@ -122,6 +125,103 @@ static void checkHaze()
     stop();
 }
 
+static void checkPool(Actor &player)
+{
+    Vec4 &pos = player.stagePosition;
+    pos = {5850, 0, -22500, 1};
+    assert(!nearSteamPool(&pos));
+    pos.z -= 1;
+    assert(nearSteamPool(&pos));
+    pos.x -= 1;
+    assert(!nearSteamPool(&pos));
+    pos.x = 8100;
+    assert(!nearSteamPool(&pos));
+
+    auto *pool = startPoolSteam();
+    assert(pool->group == 17 && pool->alternate == drawPoolSteam);
+    primaryCamera->eye = {7050, -889, -23850, 1};
+    tick();
+    assert(!pool->phase[0] && !effectCount[0]);
+    pos.x = 7050;
+    primaryCamera->eye.x += 2501;
+    tick();
+    assert(!pool->phase[0] && !effectCount[0]);
+    primaryCamera->eye.x -= 1;
+    auto projection = firstProjection;
+    firstProjection.rows[0].x = firstProjection.rows[1].y = firstProjection.rows[2].z = 0.00002f;
+    firstProjection.rows[3].z = 0.8f;
+    unsigned draws = unitDraws;
+    tick();
+    assert(unitDraws == draws + 600 && effectCount[0] == 100);
+    assert(pool->position[199].x == 7650 && pool->position[199].z == -23175);
+    assert(pool->tile[199] == 2 && pool->life[199] == 96 && pool->alpha[199] == 96);
+    assert(packet(99)[1].bits == EFFECT_ADDRESS(drawTextureQuad<BlendOne>));
+    assert(packet(99)[3].bits == 6 && packet(99)[25].bits == 0x30303030);
+    assert(packet(99)[26].scalar == 64.5f / 256);
+    tick(1);
+    assert(effectCount[0] == 100 && pool->life[0] == 96);
+    tick();
+    assert(pool->position[0].x == 7650.5f && pool->position[0].y == -759.05f);
+    assert(pool->alpha[0] == 95 && pool->life[0] == 95);
+    pool->life[1] = pool->alpha[1] = 0;
+    tick();
+    assert(!pool->phase[1] && effectCount[0] == 99);
+    pos.x = 8200;
+    tick();
+    assert(!pool->phase[1] && !effectCount[0]);
+    stop();
+    firstProjection = projection;
+}
+
+static void checkTracks(Actor &player)
+{
+    JointPose joints[34] = {};
+    player.lighting.joints = joints;
+    joints[25].world.rows[3] = {10, 100, 300, 1};
+    joints[30].world.rows[3] = {40, 100, 300, 1};
+    player.lighting.position.x = 10;
+    terrainProbeY = 100;
+    auto *steps = startSnowTracks(&player, 1);
+    assert(steps->age[127] == 762 && steps->alternate == drawSnowTracks);
+    tick();
+    assert(steps->grounded[0] && steps->normal[0].y && steps->foot[0].x == 10);
+    assert(steps->alpha[0] == 127 && effectCount[0] == 2);
+    assert(packet(0)[1].bits == EFFECT_ADDRESS(drawTextureQuad<BlendOne>));
+    assert(packet(0)[3].bits == 4 && packet(0)[25].bits == 0x7f282020);
+    assert(packet(0)[22].scalar == 5 && packet(0)[23].scalar == -100 && packet(0)[24].scalar == 285);
+    assert(packet(1)[1].bits == EFFECT_ADDRESS(drawTextureQuad<InverseSourceAlpha>));
+    assert(packet(1)[23].scalar == -95 && packet(1)[25].bits == 0x3f000000);
+    player.surface = 1;
+    tick(1);
+    assert(!effectCount[0] && steps->age[0] == 1);
+    player.surface = 0;
+    for (int i = 0; i < 5; ++i)
+        tick();
+    assert(steps->age[127] == 0 && steps->alpha[0] == 126);
+    player.lighting.position.z += 2;
+    tick();
+    assert(steps->grounded[127] && steps->foot[127].x == 40 && effectCount[0] == 4);
+    for (int i = 0; i < 6; ++i)
+        tick();
+    assert(steps->age[126] == 1 && !steps->grounded[126] && effectCount[0] == 4);
+    steps->alpha[0] = 0;
+    steps->age[0] = 512;
+    tick();
+    assert(!steps->alpha[0] && packet(0)[25].bits == 0x282020);
+    stop();
+
+    // The launch call uses player zero even when its argument is null.
+    for (stageLayout = 0; stageLayout < 3; ++stageLayout) {
+        startPlayerSnow(nullptr);
+        assert(taskCount == 5 && taskHead->next->update == updateSnowTracks);
+        steps = static_cast<SnowTracks *>(taskHead->next);
+        assert(steps->actor == &player && steps->scale == (stageLayout == 1 ? 0.85f : 1));
+        stop();
+    }
+    player.lighting.joints = nullptr;
+    terrainProbeY = 1;
+}
+
 void checkSnowfall()
 {
     auto *savedCamera = primaryCamera;
@@ -144,6 +244,12 @@ void checkSnowfall()
     checkShelters();
     checkSnow();
     checkHaze();
+    auto *previous = playerActors[0];
+    Actor player = {};
+    playerActors[0] = &player;
+    checkPool(player);
+    checkTracks(player);
+    playerActors[0] = previous;
     stageLayout = layout;
     currentStage = stage;
     stageEventIndex = event;

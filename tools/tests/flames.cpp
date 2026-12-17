@@ -189,10 +189,11 @@ ApiVector4 &ApiVector4::operator/=(float divisor)
 template <> void drawSolidList<LineList, BlendOne>(int, unsigned) { assert(false); }
 
 static int rainSamples;
+float terrainProbeY = 1;
 float terrainHeight(const Vec4 *position)
 {
     if (position != &stormSource.origin) {
-        assert(position->y == 1);
+        assert(position->y == terrainProbeY);
         ++rainSamples;
     }
     return 100;

@@ -344,6 +344,7 @@
 000fb2f0 000fc490 reviewed Thunder and lightning
 000ff650 000ffce0 reviewed Waterfall stream, pool rings, mist and foam
 00101f00 00101f00 library D3DX four-vector scale inline
+00102800 00102c70 reviewed Stage 1 snow tracks and pool steam
 00103190 00103190 reviewed Portal rings, spotlight, trails and cutscene cues
 00103680 00103680 reviewed Stage cut commands and particle tasks
 001036a0 00105930 reviewed Portal rings, spotlight, trails and cutscene cues
@@ -1174,7 +1175,9 @@
 002cf0b0 002cf130 reviewed Model resources and channel binding
 002cf150 002cf5b0 reviewed Frame scripts, footsteps and model channels
 002cf620 002cf6e0 reviewed Model resources and channel binding
+002cf7d0 002cfc80 reviewed Stage 1 snow tracks and pool steam
 002d01e0 002d1370 reviewed Actor voices, frame effects and snow
+002d1820 002d1820 reviewed Stage 1 snow tracks and pool steam
 002d1880 002d1880 reviewed Actor voices, frame effects and snow
 002d1970 002d1970 reviewed Camera setup
 002d19f0 002d1bb0 reviewed Game Over messages
