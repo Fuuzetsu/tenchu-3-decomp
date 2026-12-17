@@ -562,6 +562,7 @@
 001a80c0 001a80c0 reviewed Stage 0 mesh and height swaps
 001a80d0 001aa7e0 reviewed Stage rain and weather regions
 001aaee0 001acdc0 reviewed Snowfall shelters, ground mist and stage haze
+001ad320 001ad460 reviewed Enemy investigations, combat choices and retreat
 001ad510 001ad510 reviewed Enemy decisions, guard conversations and action cleanup
 001bc1a0 001bc580 reviewed Gero spray, trails and ground marks
 001bc670 001bc670 reviewed Fire breath and moving contacts
@@ -577,10 +578,14 @@
 001d77b0 001d77b0 reviewed Enemy updates and frame playback
 001d8140 001d8140 reviewed Enemy placement and patrol commands
 001d81b0 001d81b0 reviewed World item lifetime, enemy attention and visibility
+001d82d0 001d8e90 reviewed Enemy investigations, combat choices and retreat
 001d9260 001d9260 reviewed Enemy sight and target selection
+001d92d0 001d96b0 reviewed Enemy investigations, combat choices and retreat
 001d98b0 001d98b0 reviewed Enemy sight and target selection
+001d9a00 001d9a00 reviewed Enemy investigations, combat choices and retreat
 001d9c40 001d9c40 reviewed Stealth attack classification and rewards
 001d9da0 001d9da0 reviewed Enemy updates and frame playback
+001da050 001da050 reviewed Enemy investigations, combat choices and retreat
 001da0c0 001da990 reviewed Actor voices, frame effects and snow
 001daa80 001daa80 reviewed Hit reactions and Ukemi
 001dad90 001dba50 reviewed Frame scripts, footsteps and model channels
@@ -618,21 +623,29 @@
 001e9c00 001e9c00 reviewed Stealth attack classification and rewards
 001e9da0 001ea040 reviewed Stealth attack classification and rewards
 001ea420 001ea420 reviewed Enemy sight and target selection
+001ea770 001ea770 reviewed Enemy investigations, combat choices and retreat
 001ea7d0 001ea7d0 reviewed Enemy decisions, guard conversations and action cleanup
+001ea850 001ea850 reviewed Enemy investigations, combat choices and retreat
 001ea890 001eaa90 reviewed Enemy updates and frame playback
+001eab60 001eab60 reviewed Enemy investigations, combat choices and retreat
 001eac40 001eac40 reviewed Civilian routes, reactions and movement
 001ead10 001ead10 reviewed Enemy placement and patrol commands
+001eadb0 001eadb0 reviewed Enemy investigations, combat choices and retreat
 001eae10 001eae10 reviewed Enemy updates and frame playback
 001eae90 001eae90 reviewed World item lifetime, enemy attention and visibility
 001eaf00 001eaf00 reviewed Knockdown and recovery
 001eb010 001eb010 reviewed Enemy decisions, guard conversations and action cleanup
+001eb110 001eb360 reviewed Enemy investigations, combat choices and retreat
 001eb3c0 001eb3c0 reviewed Civilian routes, reactions and movement
 001eb430 001eb5e0 reviewed Enemy sight and target selection
+001eb6e0 001eb6e0 reviewed Enemy investigations, combat choices and retreat
 001eb880 001eb880 reviewed Item placement, collection and contact rules
 001eb940 001eb940 reviewed Actor voices, frame effects and snow
+001eb970 001ebb20 reviewed Enemy investigations, combat choices and retreat
 001ebd00 001ebd00 reviewed Civilian routes, reactions and movement
 001ebe50 001ebe50 reviewed Fire breath and moving contacts
 001ebed0 001ec070 reviewed Shared alert and defeat controller
+001ec260 001eca10 reviewed Enemy investigations, combat choices and retreat
 001eca80 001ecc50 reviewed Paired scene roles
 001ecd10 001ed640 reviewed Enemy paired scenes
 001ed830 001ed830 reviewed Bait, dog whistle and caltrop groups
@@ -640,6 +653,7 @@
 001ed920 001ed920 reviewed Stealth attack classification and rewards
 001ed940 001edf00 reviewed Enemy decisions, guard conversations and action cleanup
 001f0f70 001f0f70 reviewed Enemy updates and frame playback
+001f1fc0 001f1fc0 reviewed Enemy investigations, combat choices and retreat
 001f2170 001f2170 reviewed Enemy decisions, guard conversations and action cleanup
 001f21c0 001f2310 reviewed Game Over messages
 001f2330 001f2430 reviewed Flame tasks, event lights and heat shimmer

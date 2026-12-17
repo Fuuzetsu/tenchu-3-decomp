@@ -2599,3 +2599,11 @@ instruction bytes and 235 jump-table bytes. The survey has 4,860
 reviewed functions, 79 generated matches and 1,083 unclassified
 entries. The supplied ISO passed the disc tests after the previous
 civilian batch, including animation indices and motion banks.
+
+## Enemy investigations, combat choices and retreat
+
+The 28 functions add 11,098 instruction bytes and 111 jump-table
+bytes. They cover the six patrol interruptions, forward floor
+checks, spotting, item use, tactics and retreat. The survey counts
+4,888 reviewed game functions, 79 generated matches and 1,055
+unclassified entries.

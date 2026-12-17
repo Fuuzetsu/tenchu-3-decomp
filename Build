@@ -123,6 +123,12 @@ case "${1:-}" in
         src/stage/{enemy_behavior,enemy_decision,enemy_exit,enemy_switch,guard_conversation,guard_dialogue,guard_scenery,idle_guard}.cpp \
         src/math/{angles,vector,copy}.cpp -o .build/test-enemy_behavior
     .build/test-enemy_behavior
+    "${host[@]}" tools/tests/enemy_investigation.cpp \
+        src/stage/{enemy_notice,enemy_investigation,enemy_reactions,enemy_alert,enemy_engage}.cpp \
+        src/stage/{enemy_floor,enemy_focus,enemy_tactics,enemy_retreat,enemy_aim}.cpp \
+        src/stage/{actor_status,actor_action,enemy_attention,enemy_proximity,enemy_switch,enemy_command,fallen,item_sound}.cpp \
+        src/items/carried.cpp src/math/{angles,orientation,vector,copy,products,distance}.cpp -o .build/test-enemy_investigation
+    .build/test-enemy_investigation
     "${host[@]}" tools/tests/attachments.cpp \
         src/math/{copy,orientation,projection,transform,truncate,vector}.cpp \
         src/stage/{attachment,attachment_model,attachment_pair}.cpp \

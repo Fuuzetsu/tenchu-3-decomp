@@ -252,7 +252,8 @@ struct Actor : CollisionBody {
     union { Actor *effectSource, *baitOwner; };
     union { float grappleHeight, launchHeading, chargeTime; };
     union { float jumpHeading, lastStickHeading; };
-    unsigned char lockPhase, stageResponse, unknown3a6[2];
+    unsigned char lockPhase, stageResponse;
+    short enemyItemCode;
     struct Camera **cameraSlot;
     float carryX, carryZ;
     int actorSerial;
@@ -296,7 +297,7 @@ struct Actor : CollisionBody {
     int behaviorTimer, unknown504;
     union { int routeStep, holdCameraHeading; };
     unsigned behaviorInput;
-    int unknown510;
+    unsigned noticedFallen;
     unsigned short enemyVariant, enemyMode;
     float playerDistance[2];
     float hoverGround, unknown524;
@@ -315,8 +316,9 @@ struct Actor : CollisionBody {
     unsigned char effectFlags, behaviorId, previousBehavior;
     signed char foot;
     short enrageTime;
-    short unknown55c;
-    unsigned char unknown55e, effectPhase;
+    short retreatFrame;
+    signed char retreatState;
+    unsigned char effectPhase;
     Task *enemyEffects[4];
     struct Kumihimo *cord;
     float ceilingHeight;

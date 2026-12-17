@@ -123,7 +123,7 @@ void updateEnemy(void *task)
         actor->lostTargetFrames = 0;
         actor->alertHistory = 0;
         actor->alertState = 0;
-        actor->unknown510 = 0;
+        actor->noticedFallen = 0;
         actor->removeRequested = 0;
         actor->stickSpeed = 0;
         actor->buttonBDelay = 0;
@@ -244,8 +244,8 @@ void updateEnemy(void *task)
         actor->phaseFrame = 0;
         actor->phase = 0;
         actor->lockPhase = 0;
-        actor->unknown55e = 0;
-        actor->unknown55c = 0;
+        actor->retreatState = 0;
+        actor->retreatFrame = 0;
         actor->attachment = createAttachment(actor->type->attachmentId, 5, &actor->lighting, actor);
         setAttachmentVisibility(&actor->lighting, 0, 0);
         actor->flags = ActorReady;

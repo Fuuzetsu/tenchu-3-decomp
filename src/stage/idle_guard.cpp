@@ -64,7 +64,7 @@ unsigned idleStageGuard(Actor *actor)
             if (turnToFaceTarget(actor, 1.0471976f)) {
                 RESUME_PATROL();
             }
-        } else if (actor->combatFlags & 0x1000000) {
+        } else if (actor->combatFlags & PlayerContact) {
             if (turnToFaceTarget(actor, 1.0471976f)) {
                 actor->alertRange = 500.0f;
                 actor->alertState = 4;

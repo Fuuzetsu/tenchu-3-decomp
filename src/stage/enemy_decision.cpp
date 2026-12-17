@@ -60,11 +60,11 @@ unsigned chooseEnemyInput(Actor *actor)
                 buttons = investigateFallen(actor);
             } else if (actor->combatFlags & FoundObject) {
                 buttons = investigateObject(actor);
-            } else if (actor->combatFlags & 32) {
+            } else if (actor->combatFlags & FollowingTarget) {
                 buttons = followEnemyTarget(actor);
-            } else if (actor->combatFlags & 16) {
+            } else if (actor->combatFlags & ReactingToItem) {
                 buttons = reactToItemEffect(actor);
-            } else if (actor->combatFlags & 4) {
+            } else if (actor->combatFlags & ReactingToLight) {
                 buttons = reactToLight(actor);
             } else if ((actor->combatFlags & HasPatrol) && !(actor->combatFlags & RecoverMovement)) {
                 buttons = playEnemyScript(actor);

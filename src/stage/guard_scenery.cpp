@@ -124,7 +124,7 @@ unsigned playSceneryDialogue(Actor *actor)
         if (stageActors.alertLevel != 1) {
             END_EXCHANGE();
         }
-        if (actor->combatFlags & 0x1000000) {
+        if (actor->combatFlags & PlayerContact) {
             if (turnToFaceTarget(actor, 1.0471976f)) {
                 actor->alertRange = 500.0f;
                 actor->alertState = 4;

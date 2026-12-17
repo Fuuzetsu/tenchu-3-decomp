@@ -29,7 +29,7 @@ void reviveEnemy(Actor *actor)
     actor->combatFlags &= ~0x40;
     actor->flags &= ~ActorInEvent;
     actor->hoverOffset = 100.0f;
-    actor->unknown55e = 0;
+    actor->retreatState = 0;
     refreshActorModel(&actor->lighting);
     actor->lighting.renderFlags &= ~0x80000000;
 }

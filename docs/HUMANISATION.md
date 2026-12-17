@@ -8910,3 +8910,41 @@ the three supported values. It checks the 12 conversations at
 both rates, interruptions, scene timing, the idle loop, all 128
 trigger and history combinations, decision priority, clash inputs
 and every populated exit. AddressSanitizer and UBSan pass.
+
+## Enemy investigations, combat choices and retreat
+
+Patrol alternates between objects and fallen actors every 32 frames,
+staggered by actor index. A fallen actor must be inside the sight
+radius, within 100 vertical units, facing the right way from the
+observer's perspective and visible. Type 67 notices only its own
+kind and other types ignore it. Each observer remembers both
+rejected types and the nearest eligible actor in a 32-bit mask.
+Indices 1 and 33 share a bit. Once moving, guards look again for an
+object every 16 frames and stop inside 40 horizontal units. They
+approach fallen actors or a moving target to within 200 units.
+
+The forward floor probe starts 330 units above the point ahead and
+traces down by 1,150. A missing hit falls back to the height map
+using the raised position. Ground and wall timeouts compare the
+previous frame count. The follow delay also tests the old count.
+Contact during the light reaction preserves only the light bit.
+Returning to a route can clear the fallen or object bit while
+leaving the return bit set.
+
+The first eligible item slot wins even when empty. Consumption
+precedes the action request. Only a successful request counts
+towards the six uses per frame. Item 3 checks health at or below
+30 percent using a double constant. Retreat uses a strict comparison
+with a single-precision product. At 24 of 80 HP only the item passes.
+At 30 of 100 both pass because the product rounds up. A failed
+retreat roll disables further tries. A successful roll against a
+target with at most 40 percent health leaves the decision open.
+
+Spotting counts use the first row of the digit table for animation
+223. Contact outranks distance for tactic selection. Weights are
+signed and a roll beyond their sum selects no tactic. Aimed item
+responses can attack, sidestep, queue an evasion or break off.
+The host test covers these decisions, frame boundaries, perception,
+interrupts, both timing modes and the health cases. It passes
+AddressSanitizer and UBSan with terrain, sight, animation, audio,
+random draws and item launch supplied by the fixture.
