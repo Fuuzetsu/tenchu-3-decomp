@@ -2801,3 +2801,9 @@ unclassified entries.
 Recovered six functions, 4,006 instruction bytes, 56 table bytes
 and 18 data bytes. The count is 5,337 reviewed game candidates,
 79 generated matches and 606 unclassified entries.
+
+## BS06 combo, warp and charm attacks
+
+Matched nine functions, 4,552 instruction bytes, 32 table bytes
+and 12 data bytes. The survey counts 5,346 reviewed functions,
+79 generated matches and 597 unclassified entries.

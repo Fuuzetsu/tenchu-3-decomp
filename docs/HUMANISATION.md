@@ -9646,3 +9646,28 @@ input, phase delays, duplicate registration and removal, ground
 and body hits, stage end and aiming from an offset. They use the
 game task and body lists with test terrain, contact, joint, effect
 and audio callbacks. AddressSanitizer and UBSan pass.
+
+## BS06 combo, warp and charm attacks
+
+Actor type 31 uses the boss actions and type 91 has the playable
+warp and attack selector. The two combo readers differ on the
+second window. The player switches to frame 42 and the guard
+reuses frame 17. The directional attack takes precedence over
+the equipment choice.
+
+The spread and delayed cast use different frame-event lists on
+the same animation. The special launches two parallel charms
+from offset origins after frame 28. The downward shot starts
+at motion frame 8 and can share an update with landing. A fall
+of exactly 180 units still uses the normal landing events.
+
+The warp tracks a candidate destination and accumulated movement
+separately. Each step clips before updating either. The end of
+the animation commits all three positions. At frame 32, A+B
+takes priority over a repeated warp, then X.
+
+The host combat tests cover both combo readers, launch frames,
+trajectory signs, the landing threshold, a clipped warp and all
+three follow-ups. Animation, effects, terrain clipping, audio
+and projectile launches use test callbacks. AddressSanitizer
+and UBSan pass.

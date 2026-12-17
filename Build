@@ -154,7 +154,7 @@ case "${1:-}" in
         src/stage/{attack_selection,attack_direction}.cpp src/math/angles.cpp -o .build/test-attack_selection
     .build/test-attack_selection
     "${host[@]}" tools/tests/attack_chain.cpp \
-        src/stage/{player_chains,attack_direction}.cpp \
+        src/stage/{player_chains,attack_direction,bs06_actions,lock_target}.cpp \
         src/stage/{player_strikes,combo_step,tesshu_combo,item_use,aim_turn,actor_hit,revival_action}.cpp \
         src/stage/{attack_chain,guard_chain,chain_input,three_hit,actor_action,actor_attack,actor_status,actor_drop}.cpp \
         src/math/{angles,orientation,vector,copy,products,distance,matrix,rotation,projection,transform}.cpp -o .build/test-attack_chain

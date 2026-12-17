@@ -277,6 +277,13 @@ struct WalkingMotion {
     float speed, turn;
 };
 
+struct WarpMotion {
+    float speed, unknown04, heading, offset;
+    Vec4 destination, displacement;
+    float facing;
+    unsigned short lock;
+};
+
 struct Actor : CollisionBody {
     ModelLighting lighting;
     unsigned char unknown238[0x20];
@@ -416,6 +423,7 @@ struct Actor : CollisionBody {
         ActorRevival revival;
         ActorFall fall;
         ActorJump jump;
+        WarpMotion warp;
         PassageMotion passage;
         struct {
             unsigned char unknown6d0To708[0x38];

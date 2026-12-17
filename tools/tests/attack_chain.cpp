@@ -1,3 +1,6 @@
+#include "charm_shots.h"
+#include "replay_effects.h"
+#include "wall_cling.h"
 #include "item_use.h"
 #include "attack_selection.h"
 #include "character.h"
@@ -366,6 +369,11 @@ WorldItem *spawnItem(Actor *actor, int id, int mode)
 
 void playActorSound(unsigned short id, CollisionBody *actor)
 {
+    if (id == 52 || id == 0xd5c || id == 0xd5d) {
+        assert(actor == &fighter);
+        ++sounds;
+        return;
+    }
     static const int expected[] = {26, 25, 53};
     assert(actor == &fighter && sounds < 3 && id == expected[sounds]);
     ++sounds;
@@ -510,6 +518,143 @@ static void specialStrikes()
     }
 }
 
+ActorFrameEvent landingEvents[1], longFallEvents[1];
+static int casts, shotMode, voice, warps, clips;
+static Vec4 positions[2], directions[2];
+static float angles[3];
+
+void playActorVoice(Actor *actor, int sound)
+{
+    assert(actor == &fighter);
+    voice = sound;
+}
+void turnTowardTarget(Actor *actor) { assert(actor == &fighter); }
+Task *createKWarp(ModelLighting *model)
+{
+    assert(model == &fighter.lighting);
+    ++warps;
+    return nullptr;
+}
+int clipActorStep(Actor *actor, const Vec4 *start, Vec4 *step)
+{
+    assert(actor == &fighter && start == &fighter.warp.destination);
+    if (++clips == 2)
+        step->z = -3;
+    return 0;
+}
+int correctActorCeiling(Actor *actor, const Vec4 *at, short only)
+{
+    assert(actor == &fighter && at == &fighter.lighting.position && only);
+    return 0;
+}
+void shootCharm(Actor *actor, int mode, float heading)
+{
+    assert(actor == &fighter && casts < 3);
+    shotMode = mode;
+    angles[casts++] = heading;
+}
+void launchCharm(Actor *actor, int mode, Vec4 *origin, Vec4 *dir)
+{
+    assert(actor == &fighter && mode == CharmDive && casts < 2);
+    positions[casts] = *origin;
+    directions[casts++] = *dir;
+}
+
+static void charmAttacks()
+{
+    startPlayer(bs06Combo);
+    pressX(bs06Combo, false, 17, 2, 117);
+    assert(fighter.attack.window->firstFrame == 42);
+    bs06Combo(&fighter);
+    assert(played == lists[9]);
+    reset(false);
+    bs06Combo(&fighter);
+    fighter.pressedButtons = ButtonX;
+    fighter.lighting.frame = 17;
+    bs06Combo(&fighter);
+    assert(fighter.attack.window->firstFrame == 17 && fighter.animation == 117);
+    resetStrike();
+    fighter.flags = AnchorsSet;
+    bs06Attack58(&fighter);
+    assert(played == lists[10] && fighter.phase == 2 && !(fighter.flags & AnchorsSet));
+    fighter.lighting.frame = 49;
+    bs06Attack58(&fighter);
+    assert(!casts);
+    ++fighter.lighting.frame;
+    bs06Attack58(&fighter);
+    assert(casts == 3 && shotMode == CharmSpread && !angles[0]);
+    assert(angles[1] > 0.39f && angles[1] == -angles[2]);
+    casts = 0;
+    resetStrike();
+    fighter.cameraSlot = &view;
+    fighter.lighting.rotation.y = 3.1415927f;
+    fighter.stickSpeed = 2;
+    fighter.buttons = RightTrigger;
+    selectBs06Combo(&fighter);
+    assert(fighter.updateAction == bs06DelayedShot && played == lists[11]);
+    fighter.lighting.frame = 50;
+    fighter.updateAction(&fighter);
+    assert(casts == 1 && shotMode == CharmDelayed);
+    resetStrike();
+    casts = 0;
+    bs06Special(&fighter);
+    fighter.lighting.frame = 28;
+    bs06Special(&fighter);
+    assert(!casts);
+    ++fighter.lighting.frame;
+    bs06Special(&fighter);
+    assert(casts == 2 && voice == 15 && sounds == 1);
+    assert(positions[0].y == -70 && positions[1].y == -110);
+    assert(positions[0].x < 0 && positions[1].x > 0 && directions[1].y == -1);
+    fighter.flags |= AnimationEnded;
+    bs06Special(&fighter);
+    assert(fighter.action == 16 && fighter.animation == 135);
+
+    for (int height : {180, 181}) {
+        resetStrike();
+        casts = 0;
+        bs06AirAttack(&fighter);
+        fighter.lighting.motionFrame = 7;
+        bs06AirAttack(&fighter);
+        assert(!casts);
+        fighter.lighting.motionFrame = 8;
+        fighter.flags |= ActorLanded;
+        fighter.landingPosition.y = (float)height;
+        bs06AirAttack(&fighter);
+        assert(casts == 1 && voice == 16 && sounds == 1);
+        assert(positions[0].y == -120 && positions[0].z == -50 && directions[0].y == 1);
+        assert(fighter.phase == 3 && fighter.animation == 106);
+        assert(fighter.events == (height > 180 ? longFallEvents : landingEvents));
+    }
+}
+
+static void warpAction()
+{
+    for (int next : {19, 57, 60}) {
+        resetStrike();
+        clips = 0;
+        fighter.buttons = RightTrigger;
+        fighter.lockTarget = &target;
+        target.position = {0, 0, -100, 1};
+        bs06Warp(&fighter);
+        assert(voice == 24 && fighter.phase == 1 && (fighter.flags & ActorInEvent));
+        bs06Warp(&fighter);
+        assert(fighter.warp.destination.z == -12 && !fighter.stagePosition.z);
+        fighter.flags |= AnimationEnded;
+        bs06Warp(&fighter);
+        assert(fighter.stagePosition.z == -15 && fighter.previousPosition.z == -15);
+        assert(fighter.lighting.position.z == -15 && !(fighter.flags & ActorInEvent));
+        fighter.lighting.frame = 32;
+        fighter.pressedButtons = ButtonX;
+        fighter.stickSpeed = next == 60 ? 0 : 2;
+        fighter.buttons |= ButtonA;
+        fighter.recentButtons = next == 57 ? ButtonA | ButtonB : 0;
+        bs06Warp(&fighter);
+        assert(fighter.action == next);
+    }
+    assert(warps == 3);
+}
+
 int main()
 {
     windows();
@@ -518,4 +663,6 @@ int main()
     playerChains();
     hookTargets();
     specialStrikes();
+    charmAttacks();
+    warpAction();
 }
