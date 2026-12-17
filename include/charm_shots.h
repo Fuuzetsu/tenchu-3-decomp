@@ -26,3 +26,25 @@ void bs06Combo(Actor *actor);
 void bs06DelayedShot(Actor *actor);
 void bs06Warp(Actor *actor);
 void selectBs06Combo(Actor *actor);
+
+struct CharmCircle : Task {
+    Vec4 center, positions[6];
+    struct FlyingOfuda *effects[6];
+    float angles[6];
+    Actor *owner;
+    float radius, spin;
+    float tilt[2], height[2];
+    int action;
+    short phase, timer;
+};
+
+struct CharmCounter : CollisionBody {
+    Actor *owner;
+    CharmCircle *circle;
+    unsigned char unknownA8, registered;
+    short phase, timer;
+};
+
+CharmCircle *createCharmCircle(Actor *actor);
+CharmCounter *createCharmCounter(Actor *actor);
+void bs06Counter(Actor *actor);

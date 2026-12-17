@@ -2807,3 +2807,9 @@ and 18 data bytes. The count is 5,337 reviewed game candidates,
 Matched nine functions, 4,552 instruction bytes, 32 table bytes
 and 12 data bytes. The survey counts 5,346 reviewed functions,
 79 generated matches and 597 unclassified entries.
+
+## BS06 charm counter and contact window
+
+Recovered seven functions, 2,749 instruction bytes, 266 table
+bytes and 11 data bytes. The survey counts 5,353 reviewed game
+functions, 79 generated matches and 590 unclassified entries.

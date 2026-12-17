@@ -9671,3 +9671,19 @@ trajectory signs, the landing threshold, a clipped warp and all
 three follow-ups. Animation, effects, terrain clipping, audio
 and projectile launches use test callbacks. AddressSanitizer
 and UBSan pass.
+
+## BS06 charm counter and contact window
+
+Action 57 checks frames 26 through 99 for a source and a
+nonzero contact type. A successful counter hides the actor,
+starts a warp effect and creates two independent tasks. Six
+charms orbit the original center in staggered triples. A
+separate body waits out its 20-count delay before registration.
+The alternate pass keeps the charms turning and freezes the
+collision timer.
+
+The tests cover frames 25, 26, 99 and 100, contact rejection,
+movement and timing of the two tasks, landing and cleanup from
+both passes. They use real actor, task and body lists, host
+matrix arithmetic and test callbacks for animation, sound and
+effects. AddressSanitizer and UBSan pass.

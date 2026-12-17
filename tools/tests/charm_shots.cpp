@@ -1,3 +1,4 @@
+#include "test_view.h"
 #include "actor_events.h"
 #include "block_pool.h"
 #include "body_list.h"
@@ -11,7 +12,8 @@
 unsigned repeatButtons[2], stageSignals;
 static Actor owner, target;
 static ActorType type;
-static FlyingOfuda sprite;
+static FlyingOfuda sprites[6];
+static int spawned, counterSounds;
 static int contacts, impact, sounds, advances;
 static float ground;
 static Vec4 step;
@@ -33,19 +35,28 @@ void jointPosition(Vec4 *out, ModelLighting *model, int joint)
 }
 void playActorSound(unsigned short id, CollisionBody *body)
 {
+    if (body == &owner) {
+        assert(id == 0xd5c || id == 0xd5d || id == 0xd33);
+        ++counterSounds;
+        return;
+    }
     assert(id == 0xc38 && body->category == 13000);
     ++sounds;
 }
 Task *createOfuda(Vec4 *position, Vec4 *direction, short mode)
 {
-    assert(direction->w == 1);
+    assert(spawned < 6);
+    FlyingOfuda &sprite = sprites[spawned++];
+    if (direction->w != 1)
+        assert(direction->w == 0 && direction->z == 1 && mode == CharmDive);
     sprite.source = position;
     sprite.mode = mode;
     return &sprite;
 }
 void advanceOfuda(FlyingOfuda **effect)
 {
-    assert(*effect == &sprite);
+    assert(*effect >= sprites && *effect < sprites + spawned);
+    FlyingOfuda &sprite = **effect;
     ++advances;
     if (sprite.mode != CharmSpread || advances > 1)
         *effect = nullptr;
@@ -64,7 +75,9 @@ static CharmShot *launch(int mode, unsigned flags = 0)
     contacts = impact = sounds = advances = stageSignals = 0;
     ground = 0;
     gameFlags = flags;
+    spawned = 0;
     shootCharm(&owner, mode, 0);
+    FlyingOfuda &sprite = sprites[0];
     assert(taskCount == 3 && sprite.mode == mode);
     CharmShot *shot = (CharmShot *)taskHead->next;
     assert(shot->owner == &owner && &shot->position == sprite.source);
@@ -151,9 +164,106 @@ static void dive()
     assert(!actorBodyCount && advances == 1);
 }
 
+static int warpEffects;
+static ActorAction actions[100], behaviors[8];
+void playActorAnimation(Actor *actor, int clip, int)
+{
+    actor->animation = clip;
+    actor->flags &= ~AnimationEnded;
+    actor->lighting.frame = 0;
+}
+void playActorVoice(Actor *actor, int voice)
+{
+    assert(actor == &owner && voice == 4);
+}
+Task *createKWarp(ModelLighting *model)
+{
+    assert(model == &owner.lighting);
+    ++warpEffects;
+    return nullptr;
+}
+
+static void counterAttack()
+{
+    initView();
+    for (int frame : {25, 26, 99, 100}) {
+        for (int stop : {0, 1, 2}) {
+            resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
+                              resourceEntries, ResourceSlots);
+            initTasks();
+            initBodyLists();
+            owner = {};
+            type.actions = actions;
+            type.behaviors = behaviors;
+            type.height = -160;
+            owner.type = &type;
+            owner.action = 57;
+            owner.stagePosition = {200, -500, 100, 1};
+            advances = counterSounds = warpEffects = stageSignals = spawned = 0;
+            bs06Counter(&owner);
+            assert(owner.phase == 1 && owner.animation == 11);
+            owner.lighting.frame = frame;
+            owner.source = &target;
+            bs06Counter(&owner);
+            assert(owner.phase == 1);
+            owner.contactType = 1;
+            bs06Counter(&owner);
+            if (frame == 25 || frame == 100) {
+                assert(owner.phase == 1 && !owner.stateFlags && !spawned && !warpEffects);
+                owner.flags |= AnimationEnded;
+                bs06Counter(&owner);
+                assert(owner.action == 3 && taskCount == 2);
+                continue;
+            }
+            assert(owner.phase == 3 && owner.stateFlags == 0x1000000 && spawned == 6 && warpEffects == 1);
+            assert(taskCount == 4 && counterSounds == 1 && !actorBodyCount);
+            bs06Counter(&owner);
+            assert(owner.phase == 4 && owner.flags & ActorRemoved);
+            for (int i = 0; i < 21; ++i)
+                runTasks(0);
+            assert(!actorBodyCount && !advances);
+            runTasks(0);
+            assert(actorBodyCount == 1);
+            CharmCounter *counter = (CharmCounter *)actorBodies[0];
+            assert(counter->registered && counter->timer == 40 && counter->damage == 20);
+            assert(counter->radius == 110 && counter->height == -160 && counter->shape == 2);
+            CharmCircle *circle = counter->circle;
+            assert(circle->radius == 100 && circle->spin > 0 && circle->action == 57);
+            assert(circle->center.x == 200 && circle->positions[0].x != circle->positions[3].x);
+            float angle = circle->angles[0];
+            runTasks(1);
+            assert(circle->angles[0] > angle && counter->timer == 40);
+            if (stop) {
+                stageSignals = EndStage;
+                runTasks(stop - 1);
+                assert(!actorBodyCount && advances == 6);
+                runTasks(0);
+                assert(taskCount == 2);
+                continue;
+            }
+            for (int i = 0; i < 30; ++i)
+                bs06Counter(&owner);
+            assert(owner.phase == 5 && !(owner.flags & ActorRemoved));
+            assert(owner.animation == 120 && counterSounds == 3);
+            owner.flags |= ActorLanded | AnimationEnded;
+            bs06Counter(&owner);
+            assert(owner.action == 3 && owner.animation == 12);
+            for (int i = 0; i < 40; ++i)
+                runTasks(0);
+            assert(actorBodyCount == 1 && advances == 6 && !counter->timer);
+            runTasks(0);
+            assert(actorBodyCount == 1 && counter->phase == 100);
+            runTasks(0);
+            runTasks(0);
+            assert(!actorBodyCount && taskCount == 2 && advances == 6);
+        }
+    }
+}
+
 int main()
 {
     delayed();
     spread();
     dive();
+    counterAttack();
 }
