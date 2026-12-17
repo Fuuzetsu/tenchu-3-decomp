@@ -2622,3 +2622,11 @@ Matched 70 combat profiles comprising 12,600 bytes of typed
 weights, verified against the XBE and exercised across all
 63,000 table and roll combinations. There are no new function
 matches in this data batch.
+
+## Sentry, ranged and melee combat decisions
+
+The first 22 combat responses compile to 32,443 instruction bytes
+and 3,195 jump-table bytes. The host fixture checks 13,200 mode
+and attack selections plus phase transitions and exceptions. The
+survey counts 4,933 reviewed functions, 79 generated matches and
+1,010 unclassified entries.

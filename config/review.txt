@@ -565,12 +565,20 @@
 001aaee0 001acdc0 reviewed Snowfall shelters, ground mist and stage haze
 001ad320 001ad460 reviewed Enemy investigations, combat choices and retreat
 001ad510 001ad510 reviewed Enemy decisions, guard conversations and action cleanup
+001ad620 001ae8c0 reviewed Sentry, ranged and melee combat decisions
+001b0bf0 001b1910 reviewed Sentry, ranged and melee combat decisions
+001b2660 001b3880 reviewed Sentry, ranged and melee combat decisions
+001b45c0 001b4bb0 reviewed Sentry, ranged and melee combat decisions
+001b5b30 001b6ec0 reviewed Sentry, ranged and melee combat decisions
+001b90b0 001b9620 reviewed Sentry, ranged and melee combat decisions
 001bc1a0 001bc580 reviewed Gero spray, trails and ground marks
 001bc670 001bc670 reviewed Fire breath and moving contacts
 001bd530 001bda10 reviewed Fire breath and moving contacts
 001c05a0 001c05a0 reviewed Enemy decisions, guard conversations and action cleanup
 001c5390 001c5390 reviewed Civilian routes, reactions and movement
 001cb090 001cb090 reviewed Enemy decisions, guard conversations and action cleanup
+001cb760 001cb760 reviewed Sentry, ranged and melee combat decisions
+001d1650 001d1d50 reviewed Sentry, ranged and melee combat decisions
 001d2f80 001d4d80 reviewed Enemy decisions, guard conversations and action cleanup
 001d4ea0 001d51f0 reviewed Enemy archive and route search
 001d52c0 001d6030 reviewed Enemy placement and patrol commands

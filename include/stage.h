@@ -218,7 +218,8 @@ struct Actor : CollisionBody {
     Vec4 localAnchor;
     Vec4 contactNormal;
     unsigned short requests;
-    short phase, phaseFrame, releasePhase;
+    short phase, phaseFrame;
+    union { short releasePhase, attackVariant; };
     int cameraMode, shotId;
     ActorAction preAction;
     ActorAction updateAction;

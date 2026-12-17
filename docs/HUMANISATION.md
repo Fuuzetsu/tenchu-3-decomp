@@ -9008,3 +9008,35 @@ variant for type 56 has a near movement row totaling 140. Entries
 weight of 10 in slot 15 beyond the count of 13. Rolls 90 to 99
 return -1. These are the only two exceptions. AddressSanitizer
 and UBSan pass.
+
+## Sentry, ranged and melee combat decisions
+
+The first 22 combat handlers share four sets of decisions. The
+placement selects the response, which supplies its own three
+distance cutoffs, weights and exceptions. For example, EM00 types
+51 and 110 begin pursuit at 400 and 330. Types 50 and 109 differ
+only in the table addresses. Their source is shared. The handlers
+that test an aimed item can return zero even when the reaction
+reported X. They preserve changes to the phase and queued action.
+
+Phase 10 chooses between movement and attack. Exact equality at
+the outer range is unusual. The tactic selector returns -1 and
+the nonzero test selects phase 40. The attack selector also returns
+-1 so the phase persists. A larger distance allows pursuit again.
+A few profiles write a turn delay but still select a mode in the
+same frame. EM00 types 48, 51 and 110 overwrite a backward command
+with X in phase 41, selecting attack variant 150 immediately.
+
+The shorter-range melee handlers have an extra slot before their
+jump and grab. Both EM02 type 52 tables give far attack slot 5 a
+weight of ten even though those two handlers have no such case.
+Those rolls leave the guard in phase 40. The low-health response
+of EM04 type 56 queues action 58 before checking aim. Its alternate
+behavior omits that check.
+
+The host fixture exercises all 100 rolls in three bands for two
+decisions on each profile. It checks pursuit and selection limits,
+contact priority, queued and immediate commands, attack variants,
+the two-step follow-up, slot denial and target loss. Engagement,
+retreat, sight, floor and sound calls are supplied by the fixture.
+AddressSanitizer and UBSan pass.
