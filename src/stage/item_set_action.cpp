@@ -5,8 +5,11 @@
 DATA_SECTION ActorFrameEvent charmEvents[] = {
     {36, FrameSound, 67, 0}, {102, FrameSound, 47, 0}, {-1, FrameEnd, ~0u, ~0u}
 };
-DATA_SECTION ActorFrameEvent ayameCharmEvents[] = {
-    {10, FrameSound, 67, 0}, {110, FrameSound, 47, 0}, {-1, FrameEnd, ~0u, ~0u}
+// The prayer has no terminator of its own. After frame 20 the
+// event reader sees the charm's frame 10, already in the past.
+DATA_SECTION ActorFrameEvent ayamePrayerEvents[] = {
+    {2, FrameSound, 58, 0}, {20, FrameSound, 0xc65, 0}, {10, FrameSound, 67, 0},
+    {110, FrameSound, 47, 0}, {-1, FrameEnd, ~0u, ~0u}
 };
 
 // These four callbacks wait one update between spawning and checking

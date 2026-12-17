@@ -9240,3 +9240,28 @@ contacts and the release and recovery paths. The host supplies the
 item, grapple status, sound and animation interfaces. The angle,
 motion, action and combo code runs directly. AddressSanitizer and
 UBSan pass.
+
+## Wrath of Heaven actions
+
+Both prayers reduce health to one when the prayer clip finishes.
+Rikimaru moves from frame 10 through 20, pairs with the victim and
+waits two seconds before releasing the pair. The countdown includes
+the update at zero. Ayame starts with a higher dash speed and can
+repeat the dash up to five times. Each repeat needs a hit and an
+eligible actor. The search returns the first candidate within the
+horizontal reach and 200 units of height, including both boundaries.
+
+Ayame's prayer sounds at frames 2 and 20 run directly into the
+charm events at frames 10 and 110. The reader waits at frame 10
+once it has played frame 20. The source keeps the five records in
+one array, including the final sentinel. The two item handlers and
+the disguise variant use a symbol for element two. The host uses
+an array offset and the COFF test checks the alias.
+
+The contact test drives both sides of each attack with the actual
+pairing, animation transition and drop code. It checks both timing
+modes, damage on landing versus release, knockdown at one health,
+defeat, target order, missed attacks and five dashes. Damage amounts
+and effect requests are checked at their call boundaries. The host
+supplies the models, sound, camera and damage responses. AddressSanitizer
+and UBSan pass.

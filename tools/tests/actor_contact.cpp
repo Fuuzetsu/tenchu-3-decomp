@@ -345,6 +345,7 @@ static void drag()
 #include "hit_actions.cpp"
 #include "tesshu_charge.cpp"
 #include "combo.cpp"
+#include "wrath_action.cpp"
 #include "skill_actions.cpp"
 #include "stealth_step.cpp"
 #include "stealth_attacks.cpp"
@@ -368,6 +369,8 @@ int main()
     nearestActors();
     tesshuCharge();
     combos();
+    wrathActions();
+    ayameDashes();
     skillActions();
     stealthSteps();
     stealthAttacksTest();

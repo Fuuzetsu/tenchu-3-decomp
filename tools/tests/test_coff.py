@@ -107,6 +107,14 @@ class LinkTest(unittest.TestCase):
                 right.link(alias.address, addresses, sections),
             )
 
+    def test_charm_event_alias(self):
+        entries = read_map(Path("config/symbols.txt"))
+        prayer = entries["?ayamePrayerEvents@@3PAUActorFrameEvent@@A"]
+        charm = entries["?ayameCharmEvents@@3PAUActorFrameEvent@@A"]
+        self.assertEqual(prayer.size, 5 * 12)
+        self.assertEqual(charm.address, prayer.address + 2 * 12)
+        self.assertEqual(charm.size, 0)
+
     def test_cpp(self):
         entries = read_map(Path("config/symbols.txt"))
         parts = compile_unit("draw/queue.cpp")

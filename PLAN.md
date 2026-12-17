@@ -2687,3 +2687,11 @@ and 24 jump-table bytes. Fourteen event lists and two floating
 point constants add 1,936 data bytes. The survey counts 5,153
 reviewed functions, 79 generated matches and 790 unclassified
 entries.
+
+## Wrath of Heaven actions
+
+Rikimaru and Ayame's seven handlers add 6,261 instruction bytes,
+112 jump-table bytes and 584 new event bytes. The shared prayer
+and charm records have a single owner. The survey counts 5,160
+reviewed functions, 79 generated matches and 783 unclassified
+entries.

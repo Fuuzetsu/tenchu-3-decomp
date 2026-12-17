@@ -112,3 +112,11 @@ void ayameCombo(Actor *actor);
 void tesshuCombo(Actor *actor);
 void enemyAttack57(Actor *actor);
 void grappleFollowup(Actor *actor);
+
+void wrathPrayer(Actor *actor);
+void wrathCharge(Actor *actor);
+void wrathVictim(Actor *actor);
+Actor *findAyameDashTarget(Actor *actor);
+void ayameWrath(Actor *actor);
+int ayameWrathReleased(Actor *actor);
+void ayameWrathVictim(Actor *actor);

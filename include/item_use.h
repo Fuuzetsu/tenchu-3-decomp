@@ -74,7 +74,14 @@ extern ActorFrameEvent throwingEvents[], whistleEvents[];
 void tossHandItem(Actor *actor);
 void throwHandItem(Actor *actor);
 
-extern ActorFrameEvent charmEvents[], ayameCharmEvents[];
+extern ActorFrameEvent charmEvents[], ayamePrayerEvents[];
+// The charm events start at the third prayer entry. Naming that address
+// preserves the immediate address in both item handlers.
+#ifdef _MSC_VER
+extern ActorFrameEvent ayameCharmEvents[];
+#else
+#define ayameCharmEvents (ayamePrayerEvents + 2)
+#endif
 void restoreActorHealth(Actor *actor, float amount);
 void eatFood(Actor *actor);
 

@@ -6,7 +6,10 @@
 void returnHook(void *) { assert(false); }
 int applyActorDamage(Actor *target, float amount, CollisionBody *source, unsigned flags)
 {
-    assert(!flags && source);
+    if (flags == 16)
+        assert(amount == 2000 && source == &player && target->action == 53);
+    else
+        assert(!flags && source);
     target->previousHealth = target->health;
     target->health -= amount;
     return target->health < 1;
