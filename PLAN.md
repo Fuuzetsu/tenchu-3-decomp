@@ -2959,3 +2959,9 @@ entries.
 Matched three functions, 1,685 instruction bytes and 16 new
 data bytes. The survey counts 5,637 reviewed game functions,
 79 generated matches and 306 unclassified entries.
+
+## Training lessons and special stage completion
+
+Matched five functions, 5,489 instruction bytes, 376 table bytes
+and 281 new data bytes. The survey counts 5,642 reviewed game
+functions, 79 generated matches and 301 unclassified entries.

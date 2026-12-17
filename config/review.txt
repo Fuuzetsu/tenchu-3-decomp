@@ -444,6 +444,7 @@
 0009d7f0 0009d810 reviewed Skill demonstration and reveal
 0009d830 0009d830 reviewed Extra missions and bonus transitions
 0009d850 0009d850 reviewed Late mission entrances and stage 9 scene swap
+0009fc60 0009fdf0 reviewed Training lessons and special stage completion
 000a07a0 000a07a0 reviewed Sequential targets and alternate endings
 000a09d0 000a0a00 reviewed Boss and exit zone completion checks
 000a0a70 000a0a70 reviewed Sequential targets and alternate endings
@@ -465,6 +466,7 @@
 000a35c0 000a35c0 reviewed Mission dispatch and extra stage conditions
 000a3900 000a3900 reviewed Timed missions and stage 5 reinforcements
 000a39a0 000a39a0 reviewed Boss and exit zone completion checks
+000a3a90 000a3e50 reviewed Training lessons and special stage completion
 000a4660 000a4830 reviewed Versus clock and result flow
 000a4d10 000a5640 reviewed Mission dispatch and extra stage conditions
 000a6030 000a6090 reviewed Actor suspension and stage tasks

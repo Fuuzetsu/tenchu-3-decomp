@@ -116,6 +116,7 @@ static void checkTransition(int phase)
 #include "clear_waves.cpp"
 #include "clear_setup.cpp"
 #include "clear_versus.cpp"
+#include "stage_lesson.cpp"
 
 int main()
 {
@@ -125,6 +126,7 @@ int main()
     checkClearSetup();
     checkExtraStages();
     checkVersus();
+    checkLessons();
     for (auto test : {clearStage8Layout1, clearStage8Layout0, clearStage4Layout1, clearStage6Layout1,
                       clearStage2Layout2}) {
         int model = test == clearStage8Layout1 ? 15 : test == clearStage8Layout0 ? 17 :

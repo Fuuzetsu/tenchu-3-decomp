@@ -13,7 +13,7 @@ short actorPauses() { return 0; }
 int fadeComplete() { return fadeReady; }
 void startFade(int frames, FadeMode mode)
 {
-    assert(mode == ToBlack);
+    assert(mode == ToBlack || mode == FromBlack);
     fadeFrames = frames;
 }
 void reviveEnemy(Actor *actor)
@@ -23,6 +23,10 @@ void reviveEnemy(Actor *actor)
 }
 void playActorAnimation(Actor *actor, int index, int rate)
 {
+    if (actor == &player) {
+        assert(!index && !rate);
+        return;
+    }
     assert(actor == &partner && index == 0 && rate == 0 && revivals);
 }
 int spawnPlacedEnemy(int index)

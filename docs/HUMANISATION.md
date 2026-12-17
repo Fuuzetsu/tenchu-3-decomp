@@ -10225,3 +10225,22 @@ In online mode the code updates the lobby, queues signal 4,
 waits for the peer, displays the verdict and clears only that
 signal. Session and panel calls were simulated locally. The host
 test passes under AddressSanitizer and UBSan.
+
+## Training lessons and special stage completion
+
+Compared the five page counts and first texture IDs with the
+lesson names in the texture directory. The 15 pages run from
+116 to 130. The first lesson restores the player callbacks only.
+Later ones also synchronize the model, collision and movement
+positions. The fourth restores four opponents and the fifth
+restores the final opponent. The return path masks missionFlags
+down to bit 1, increments the lesson index and resets the camera.
+
+Checked the stage 28 boundaries, all pages, both screen bars,
+backtracking, skipping, mission exit, camera resets and music
+retry. Stage 16 waits for two opponents before changing its
+target. Its camera cue requires bit 0x80 even when defeat is
+already set. Both stages honor the time-up banner. The host
+test uses real sprite construction and position and angle math
+with simulated drawing, sound and camera output. It passes
+under AddressSanitizer and UBSan.

@@ -1,3 +1,5 @@
+#include "stage_lesson.h"
+static StageLesson lesson;
 #include "debug_text.h"
 #include "match_banner.h"
 #include "mission.h"
@@ -119,6 +121,12 @@ Task *createTask(TaskCallback callback, short priority, unsigned size, const cha
         event.update = callback;
         return &event;
     }
+    if (callback == updateStageLesson) {
+        assert(priority == 151 && size == sizeof(StageLesson) && !std::strcmp(name, "lesson"));
+        lesson = {};
+        lesson.update = callback;
+        return &lesson;
+    }
     assert(callback == updateWaveLight && priority == 9100 && size == sizeof(WaveLight));
     assert(!std::strcmp(name, "ST05PE") && created < 11);
     WaveLight *light = &waveLights[created++];
@@ -129,6 +137,11 @@ Task *createTask(TaskCallback callback, short priority, unsigned size, const cha
 
 void destroyTask(Task *task)
 {
+    if (task == &lesson) {
+        assert(task->update == updateStageLesson);
+        task->update = nullptr;
+        return;
+    }
     assert(task->update == updateWaveLight);
     task->update = nullptr;
     ++destroyed;
