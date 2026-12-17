@@ -36,5 +36,9 @@ int sendPlayerInput();
 void receivePlayerInput(PlayerInputBatch batch);
 void readRemoteInput();
 void updateClientInput();
-void recordPlayerFrames();
 int useAlternatePlayerMoves(Actor *player);
+
+extern ActorFrame playerFrames[2][PlaybackFrames];
+extern int playersPlayed;
+void recordPlayerFrames();
+void playPlayerFrame(int index);

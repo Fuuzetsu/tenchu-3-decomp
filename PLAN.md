@@ -2416,3 +2416,9 @@ Two functions match across 4,120 instruction bytes and 143 jump
 table bytes with 73 starting vectors, a debug string and 520 BSS
 bytes. The survey has 4,511 reviewed functions, 57 generated
 matches and 1,448 unclassified entries.
+
+## Player recording and client playback
+
+Four functions match across 3,460 instruction bytes with 8,804
+BSS bytes. The survey has 4,515 reviewed functions, 57 generated
+matches and 1,444 unclassified entries.

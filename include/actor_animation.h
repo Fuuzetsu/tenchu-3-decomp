@@ -7,7 +7,7 @@ struct AnimationChange {
     unsigned char animation;
     signed char blendFrames;
     unsigned char source, actorIndex;
-    unsigned short unknown04;
+    union { unsigned short unknown04; struct { signed char unknownByte, alternate; }; };
 };
 
 extern AnimationChange playerAnimationChanges[2];

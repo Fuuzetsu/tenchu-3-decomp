@@ -3,7 +3,7 @@
 #include "model_motion.h"
 #include "scene_actor.h"
 
-DATA_SECTION EnemyFrame enemyFrames[PlaybackActors][PlaybackFrames] = {};
+DATA_SECTION ActorFrame enemyFrames[PlaybackActors][PlaybackFrames] = {};
 DATA_SECTION AnimationChange actorAnimationChanges[PlaybackActors] = {};
 DATA_SECTION int playbackFrame = 0;
 DATA_SECTION int recordingFrame = 0;
@@ -12,7 +12,7 @@ DATA_SECTION int remotePlayback = 0;
 void recordEnemyFrames()
 {
     LegacyModel *mesh;
-    EnemyFrame *record;
+    ActorFrame *record;
     Actor *target;
     int number;
     if (jointPlayback) {
@@ -40,7 +40,7 @@ void recordEnemyFrames()
 void playEnemyFrame(void *task, int index)
 {
     Actor *actor = (Actor *)task;
-    EnemyFrame *entry = &enemyFrames[index][playbackFrame];
+    ActorFrame *entry = &enemyFrames[index][playbackFrame];
     // All three stores really target body X. The update callback
     // rebuilds the body transform after evaluating the animation.
     actor->position.x = actor->lighting.position.x = (float)entry->x;

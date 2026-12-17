@@ -12,6 +12,7 @@
 00017010 00017010 reviewed Controller adapter and warnings
 00017040 00017050 reviewed Model frame and viewport passes
 00017060 000170d0 reviewed Stage player and session frames
+000182e0 00018860 reviewed Player recording and client playback
 00018c90 00019110 reviewed Enemy updates and frame playback
 000192f0 00019490 reviewed Frame rendering and second camera playback
 000198a0 000199b0 reviewed Consumables, placed items and health notices
@@ -1153,6 +1154,7 @@
 002a3ab0 002a3f50 reviewed Actor suspension and stage tasks
 002a4010 002a4010 reviewed Mission skills and ability menu
 002a4520 002a4520 reviewed Actor status and positioning
+002a4680 002a4990 reviewed Player recording and client playback
 002a4a70 002a4e00 reviewed Startup, opening sequence and mission loading
 002a5240 002a5240 reviewed Active mission controller
 002a6150 002a6150 reviewed Game Over teardown and retry

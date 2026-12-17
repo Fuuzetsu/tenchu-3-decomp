@@ -6,7 +6,7 @@
 #include "scene_actor.h"
 #include <cassert>
 
-static_assert(sizeof(EnemyFrame) == 22);
+static_assert(sizeof(ActorFrame) == 22);
 int jointPlayback;
 unsigned demoFlags, missionFlags, heldButtons[2], recentButtons[2], pressedButtons[2];
 float healthBeforeChange[2], healthAfterChange[2];

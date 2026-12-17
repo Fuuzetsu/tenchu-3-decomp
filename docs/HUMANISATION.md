@@ -8191,3 +8191,27 @@ and character, the stage 26 branches, both split-screen start
 tables for stages 10 through 27, offline and simulated host and
 client roles, camera ownership, initial health, recorded stats,
 weapon changes, stage effects and both Tesshu phase writes.
+
+## Player recording and client playback
+
+Players and enemies share a 22-byte pose record. The host writes
+two rings of 200 player poses. During a paired scene each slot
+prefers the scene actor and falls back to the stage player.
+A missing attachment leaves the previous record's file number
+intact. An attachment without a mesh clears the number. Files
+88 and 89 remain visible under the first hide flag, while the
+high render bit hides every attachment.
+
+Playback restores health, selects the character or equipment
+animation bank and borrows another actor's animations when
+requested. The low four bits of the source actor index select
+an enemy. The high bits carry the final pose and aim marker
+settings. Each client player reads pad zero. With controls locked,
+recording neutral input and playing a pose can both increment
+the same counter on one update. The redraw callback skips input,
+timers and animation stepping.
+
+Native tests cover both slots at every ring position, missing
+actors and attachments, paired actions, alternate motion banks,
+aim and pose flags, control locks, signals, stage ownership and
+redraws. The tests also pass under AddressSanitizer and UBSan.

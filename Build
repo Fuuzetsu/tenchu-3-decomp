@@ -161,6 +161,10 @@ case "${1:-}" in
         src/stage/{actor_action,actor_commands,actor_status,enemy_init,player,player_load,player_starts}.cpp \
         src/items/{carried,selection}.cpp src/collision/{body,body_list}.cpp src/math/{copy,orientation,vector}.cpp -o .build/test-player_load
     .build/test-player_load
+    "${host[@]}" tools/tests/player_playback.cpp \
+        src/stage/{client_player,player_playback,player_input_frames}.cpp \
+        src/stage/{boss,civilian,enemy,equipment,player}_profiles.cpp src/math/copy.cpp -o .build/test-player_playback
+    .build/test-player_playback
     "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
         src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \
         src/audio/{music,names,playback,position,sample,spatial,stream,track_cache}.cpp -o .build/test-audio
