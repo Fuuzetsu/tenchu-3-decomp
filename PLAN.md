@@ -3008,3 +3008,9 @@ functions, 79 generated matches and 247 unclassified entries.
 Matched 17 functions, 4,738 instruction bytes, 296 table bytes
 and 72 data bytes. The survey counts 5,713 reviewed game
 functions, 79 generated matches and 230 unclassified entries.
+
+## Guard strikes and lunge follow-ups
+
+Matched 20 functions, 5,911 instruction bytes, 116 table bytes
+and 18 data bytes. The survey counts 5,733 reviewed game
+functions, 79 generated matches and 210 unclassified entries.

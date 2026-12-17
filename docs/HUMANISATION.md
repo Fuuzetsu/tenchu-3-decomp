@@ -10372,3 +10372,19 @@ clears them in EM00. The chain test checks every possible roll
 against the hit, miss and block thresholds, remembered contact,
 the animation gates, fractional frames and variant selection.
 It passes under AddressSanitizer and UBSan.
+
+## Guard strikes and lunge follow-ups
+
+EM03 and EM28 use recent X to queue their second and third
+strikes. EM28 has a separate player reader that can choose
+clip 120 instead of 118. The second hit moves through frame
+16 and decays by a factor of 0.94 on each moving frame.
+
+EM10 and EM23 use a new press of X. Holding Up starts a guard
+lunge. For the player, EM23 checks the right trigger and stick
+direction, and can also switch into that lunge mid-combo. A
+guard finishing clip 118 plays clip 119 first on rolls above
+70. The player goes directly to clip 120. The chain test covers
+both branches, directional changes, the two slide limits and
+the event lists before and after clip transitions. It passes
+under AddressSanitizer and UBSan.

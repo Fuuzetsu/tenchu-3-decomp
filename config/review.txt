@@ -742,6 +742,7 @@
 001b3f30 001b42e0 reviewed Attack chains and three-hit timing
 001b4350 001b4350 reviewed Enemy combo decisions and block rates
 001b45c0 001b4bb0 reviewed Sentry, ranged and melee combat decisions
+001b51a0 001b5280 reviewed Guard strikes and lunge follow-ups
 001b5440 001b56b0 reviewed Action 94 and guard blast damage
 001b5700 001b58a0 reviewed Enemy combo decisions and block rates
 001b5ad0 001b5ad0 reviewed Equipment and direction attack selectors
@@ -768,6 +769,7 @@
 001c0f70 001c0f70 reviewed Remaining regular enemy combat responses
 001c1cc0 001c1e60 reviewed Enemy combo decisions and block rates
 001c1eb0 001c1eb0 reviewed Remaining regular enemy combat responses
+001c2690 001c2810 reviewed Guard strikes and lunge follow-ups
 001c37e0 001c37e0 reviewed Enemy combo decisions and block rates
 001c3870 001c3fb0 reviewed Remaining regular enemy combat responses
 001c5390 001c5390 reviewed Civilian routes, reactions and movement
@@ -776,6 +778,7 @@
 001c8410 001c8410 reviewed Remaining regular enemy combat responses
 001c9de0 001c9de0 reviewed Enemy combo decisions and block rates
 001ca050 001ca620 reviewed Remaining regular enemy combat responses
+001cabf0 001cae40 reviewed Guard strikes and lunge follow-ups
 001cb030 001cb030 reviewed Equipment and direction attack selectors
 001cb090 001cb090 reviewed Enemy decisions, guard conversations and action cleanup
 001cb0b0 001cb0b0 reviewed Enemy combo decisions and block rates
@@ -784,6 +787,7 @@
 001cbdf0 001cc550 reviewed Remaining regular enemy combat responses
 001cd680 001cd680 reviewed Enemy combo decisions and block rates
 001cd820 001cd820 reviewed Remaining regular enemy combat responses
+001cde20 001ce5e0 reviewed Guard strikes and lunge follow-ups
 001ce9e0 001ce9e0 reviewed Equipment and direction attack selectors
 001ced10 001ced10 reviewed Equipment and direction attack selectors
 001cef00 001cef00 reviewed Equipment and direction attack selectors

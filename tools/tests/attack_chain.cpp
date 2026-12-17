@@ -1643,6 +1643,86 @@ static void blockDecisions()
     assert(!fighter.buttons);
 }
 
+static void guardStrikes()
+{
+    for (ActorAction run : {em03Combo, em28Combo}) {
+        reset(false);
+        run(&fighter);
+        assert(fighter.animation == 116 && played == lists[8]);
+        fighter.recentButtons = ButtonX;
+        fighter.lighting.frame = 18;
+        run(&fighter);
+        assert(fighter.animation == 117 && fighter.phase == 2);
+        fighter.lighting.frame = 13;
+        run(&fighter);
+        assert(fighter.animation == 118 && fighter.phase == 3);
+        assert(played == lists[9] && fighter.movement.z == -8.5f);
+    }
+    for (bool directional : {false, true}) {
+        startPlayer(em28Combo);
+        fighter.recentButtons = ButtonX;
+        pressX(em28Combo, false, 18, 2, 117);
+        pressX(em28Combo, directional, 13, directional ? 5 : 3, directional ? 120 : 118);
+        fighter.recentButtons = 0;
+        em28Combo(&fighter);
+        assert(played == lists[directional ? 12 : 10]);
+    }
+}
+
+static void lunges()
+{
+    for (ActorAction run : {em10Combo, em23GuardCombo}) {
+        for (int choice : {70, 71}) {
+            reset(false);
+            fighter.attack.nextWindow = nullptr;
+            run(&fighter);
+            assert(fighter.animation == 116 && fighter.attack.window->firstFrame == 14);
+            pressX(run, false, 14, 2, 117);
+            pressX(run, false, 20, 3, 118);
+            fighter.flags |= AnimationEnded;
+            roll = choice;
+            run(&fighter);
+            if (choice == 71) {
+                assert(fighter.animation == 119 && played == lists[16]);
+                fighter.flags |= AnimationEnded;
+                run(&fighter);
+            }
+            assert(fighter.animation == 120 && played == lists[10]);
+            fighter.lighting.frame = 17;
+            run(&fighter);
+            assert(fighter.movement.z == -11);
+            fighter.lighting.frame = 18;
+            run(&fighter);
+            assert(fighter.movement.z == -11);
+        }
+        reset(false);
+        fighter.buttons = Up;
+        run(&fighter);
+        assert(fighter.animation == 121 && played == lists[11]);
+        fighter.lighting.frame = 11;
+        run(&fighter);
+        assert(fighter.movement.z == -12);
+        fighter.lighting.frame = 12;
+        run(&fighter);
+        assert(fighter.movement.z == -12);
+        pressX(run, false, 19, 4, 122);
+        run(&fighter);
+        assert(played == lists[12] && fighter.movement.z == -24 && fighter.slideSpeed == 12 * 0.94f);
+    }
+    startPlayer(em23Combo, true);
+    assert(fighter.animation == 121);
+    pressX(em23Combo, false, 19, 4, 122);
+    for (bool directional : {false, true}) {
+        startPlayer(em23Combo);
+        pressX(em23Combo, false, 14, 2, 117);
+        pressX(em23Combo, directional, 20, 3, directional ? 121 : 118);
+        if (directional)
+            pressX(em23Combo, false, 19, 4, 122);
+        else
+            assert(fighter.attack.window->firstFrame == 40);
+    }
+}
+
 int main()
 {
     windows();
@@ -1668,4 +1748,6 @@ int main()
     bs06Decisions();
     enemyCombos();
     blockDecisions();
+    guardStrikes();
+    lunges();
 }

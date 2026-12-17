@@ -25,3 +25,7 @@ void chooseEm11Block(Actor *actor);
 void chooseEm18Block(Actor *actor);
 void chooseEm23Block(Actor *actor);
 void chooseEm00Block(Actor *actor);
+
+void em03Combo(Actor *actor);
+void em10Combo(Actor *actor);
+void em23GuardCombo(Actor *actor);
