@@ -10827,3 +10827,29 @@ is preserved. The directory's Rikimaru run cues are separate from
 the directly selected sequence in player_motion.cpp. The names of
 19 additional complete sequences outside the directory describe their
 contents or placement. Their intended use is unknown.
+
+## Actor records and directory
+
+The 114-element actorTypes array ends in a null pointer. It selects
+105 distinct records. Two more complete records between lead player
+profiles use IDs 83 and 84 with Rikimaru and Ayame models, different
+from the entries selected by those directory indices. Their role is
+unknown. Every record uses named voice, blend, action, behavior,
+animation and frame-event tables.
+
+Angles are expressed in degrees. Rounding both inputs to single
+precision before the conversion, then keeping the product wide until
+the division, reproduces all turn rates and view angles. Several
+records share a character ID or appearance while varying health,
+movement or a single table. The test walks all six pointers in each
+104-byte record and checks the two records outside the directory.
+
+## Shared session and stage state
+
+The host and guest addresses, connection flags, mission and layout
+indices, fog settings, fade alpha and frame number are shared globals.
+Their sizes follow the existing declarations and neighboring fields.
+The sky bounds at 0x8d0d60 and previous request list at 0x1bcfed0
+are inferred to occupy two vectors and 100 request pairs. The sky
+mask ignores its argument and model release bypasses the scan, so
+the storage extents are stronger evidence than the intended counts.

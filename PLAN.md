@@ -3170,3 +3170,14 @@ Matched 11,144 voice bytes and 27,536 frame-event and pointer bytes.
 The actor directory tests check the voice extents and walk all 49
 event tables to 366 distinct sequence addresses. They verify the
 three interior references and the terminal record of each sequence.
+
+## Actor records and directory
+
+Matched 107 records and the 114-entry pointer directory, 11,584 bytes.
+All six table references in every record now resolve to source data.
+
+## Shared session and stage state
+
+Matched another 500 bytes of BSS layout. Remaining external game
+state labels for the two stage layouts and the Ayame charm list
+are interior references to existing contributions.

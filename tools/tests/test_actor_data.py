@@ -83,3 +83,26 @@ class ActorDataTest(unittest.TestCase):
             self.assertEqual(entry.size % 12, 0)
             self.assertLess(address, base + entry.size)
             self.assertEqual(self.image.read(base + entry.size - 12, 12), b"\xff" * 12)
+
+    def test_profiles(self):
+        profiles = self.addresses("stage/actor_types.cpp", 104)
+        self.assertEqual(profiles - set(self.actors), {0x4CF648, 0x4D24C0})
+        self.assertTrue(set(self.actors[:-1]) <= profiles)
+        self.assertEqual(self.addresses("stage/actor_types.cpp", 114 * 4), {0x49BDC8})
+        mapped = {
+            p.address: p for p in self.entries.values() if p.size and not p.folded
+        }
+        for address in profiles:
+            tables = self.pointers(address + 12, 6)
+            for target, kind in zip(
+                tables,
+                (
+                    "PAG",
+                    "ActionBlend",
+                    "P6AXPAUActor",
+                    "P6AXPAUActor",
+                    "ActorAnimation",
+                    "ActorFrameEvent",
+                ),
+            ):
+                self.assertIn(kind, mapped[target].symbol, hex(address))
