@@ -541,7 +541,7 @@ case "${1:-}" in
         src/stage/{stage_items,stage_loadout,item_locations,stage_pickup,equipment_pickup,enemy_funds}.cpp src/items/{loadout,inventory,defaults}.cpp \
         src/stage/{aim_turn,actor_offset,actor_animation,item_use,grapple_action,grapple_pull,grapple_ground,hook_action}.cpp \
         src/stage/{item_dispatch,item_callbacks,item_release,item_throw_action}.cpp \
-        src/stage/{actor_commands,command_patterns,eat_bait,em12_bait,equipment_action,bow}.cpp \
+        src/stage/{actor_commands,command_patterns,eat_bait,em12_bait,pickup_action,equipment_action,bow}.cpp \
         src/stage/{boss,civilian,enemy,equipment,player}_profiles.cpp \
         src/stage/{aimed_throw,aimed_shot,projectile_actions,ranged_actions}.cpp \
         src/stage/{revival_action,revival_player,revival_point,revival_search}.cpp src/collision/triangle.cpp \

@@ -8,8 +8,91 @@ void playModelChannel(ModelLighting *model, int channel, int key, int option)
     mouthKey = key;
 }
 
+static void pickupActions()
+{
+    ItemManager *saved = itemManager;
+    ItemManager manager = {};
+    itemManager = &manager;
+    for (bool low : {false, true}) {
+        for (int id : {9, 32, 47}) {
+            prepareUse();
+            actor.playerIndex = 2;
+            actor.action = 25;
+            actor.bag.size = MaxCarriedTypes;
+            WorldItem item = {}, other = {}, spare = {};
+            other.category = item.category = ItemCodeBase + id;
+            spare.category = ItemCodeBase + 11;
+            manager.last = &other;
+            other.prev = &spare;
+            actor.interactionItem = &item;
+            actor.stateFlags = low ? 0x20000000 : 2;
+            actor.buttons = id == 32 ? LeftTrigger : 0;
+            selectPickup(&actor);
+            assert(actor.phase == 1 && actor.updateAction == (low ? lowPickup : standingPickup));
+            if (low) {
+                for (int i = 0; i < 28; ++i)
+                    lowPickup(&actor);
+            } else {
+                assert(actor.animation == 50 && blendFrames == 8);
+                actor.lighting.frame = 27;
+                standingPickup(&actor);
+                ++actor.lighting.frame;
+            }
+            assert(actor.interactionItem == &item && actor.phase == 1);
+            actor.updateAction(&actor);
+            assert(!actor.interactionItem && actor.phase == 2 && lastSound == 21);
+            assert(!!(actor.statusFlags & 0x80) == (id != 9));
+            assert(!!(other.flags & RetireItem) == (low && id != 9));
+            assert(!(spare.flags & RetireItem) && (item.flags & RetireItem));
+            if (low) {
+                for (int i = 0; i < 28; ++i)
+                    lowPickup(&actor);
+                assert(actor.phase == 2);
+                lowPickup(&actor);
+                assert(actor.action == 8 && actor.phase == 13);
+            } else {
+                actor.flags |= AnimationEnded;
+                standingPickup(&actor);
+                assert(actor.action == (id == 32 ? 16 : 3));
+            }
+        }
+    }
+    itemManager = saved;
+    for (int category : {1, 2999, 3000, 5099, 5100}) {
+        prepareUse();
+        actor.category = category;
+        actor.action = 70;
+        actor.baitOwner = &pinTarget;
+        WorldItem bait = {};
+        bait.category = ItemCodeBase + 12;
+        actor.interactionItem = &bait;
+        durationSeen = 0;
+        playerEatBait(&actor);
+        actor.lighting.frame = 59;
+        playerEatBait(&actor);
+        assert(actor.phase == 1 && !bait.owner);
+        ++actor.lighting.frame;
+        playerEatBait(&actor);
+        assert(actor.phase == 2 && bait.owner == &actor);
+        actor.lighting.frame = 217;
+        playerEatBait(&actor);
+        assert(!actor.ateBait);
+        actor.buttons = ButtonB;
+        roll = category % 3;
+        ++actor.lighting.frame;
+        playerEatBait(&actor);
+        assert(actor.ateBait && actor.phase == 3 && !actor.interactionItem);
+        int effect = category >= 3000 && category < 5100 ? 0 : roll == 1 ? 4 : 17;
+        assert(durationSeen == effect);
+        actor.flags |= AnimationEnded;
+        playerEatBait(&actor);
+        assert(actor.action == 3 && !actor.stateFlags);
+    }
+}
+
 static void checkEatingBait()
 {
+    pickupActions();
     for (int character : {67, 68, 69, 70, 79}) {
         prepareUse();
         actor.action = 70;

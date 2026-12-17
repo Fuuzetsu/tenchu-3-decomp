@@ -3080,3 +3080,9 @@ functions, 79 generated matches and 113 unclassified entries.
 Matched eight functions, 4,188 instruction bytes, 88 table bytes
 and 60 data bytes. The survey counts 5,838 reviewed game
 functions, 79 generated matches and 105 unclassified entries.
+
+## Standing and low pickups and player bait
+
+Matched four functions, 1,404 instruction bytes and 16 table
+bytes. The survey counts 5,842 reviewed game functions,
+79 generated matches and 101 unclassified entries.

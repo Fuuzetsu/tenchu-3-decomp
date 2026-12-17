@@ -151,6 +151,10 @@ float itemBlastDamage(const Vec4 *position, float bodyRadius, const CollisionBod
 int tryPlaceItem(WorldItem *item);
 void alertOnPickup(Actor *actor);
 void collectWorldItem(Actor *actor, WorldItem *item);
+void standingPickup(Actor *actor);
+void lowPickup(Actor *actor);
+void selectPickup(Actor *actor);
+void playerEatBait(Actor *actor);
 int classifyItemContact(Actor *actor, CollisionBody *body);
 int canEatBait(Actor *actor);
 extern int baitFrames[4];

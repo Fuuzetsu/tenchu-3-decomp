@@ -10572,3 +10572,18 @@ one, two, five or six shots. The delay is paid only once per burst.
 The shot tests cover all eight low-bit patterns, both timing modes,
 launch, cancellation, impact and natural expiry. AddressSanitizer
 and UBSan pass.
+
+## Standing and low pickups and player bait
+
+The selector runs the first step immediately. Standing pickup
+collects on animation frame 28. Low pickup tests the old timer
+value before advancing, giving two waits of 29 updates. Both
+paths mark codes 32 and 47 on the actor. Only the low path
+retires all remaining copies of that code.
+
+The player bait action attaches the food at frame 60 and
+finishes eating at frame 218. Categories 3000 through 5099 skip
+the timed effect. Only a non-player actor can end early with B.
+The item suite covers both pickup paths, duplicate and unrelated
+items, both effects and the category limits. The tests pass
+under AddressSanitizer and UBSan.
