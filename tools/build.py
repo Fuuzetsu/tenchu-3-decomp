@@ -71,6 +71,7 @@ UNIT_FLAGS = {
     "stage/puppet.cpp": ["/GS"],
     "stage/sound_frame.cpp": ["/GS"],
     "stage/send_input.cpp": ["/GS"],
+    "stage/send_world.cpp": ["/GS"],
     "stage/send_menu.cpp": ["/GS"],
     "stage/session_update.cpp": ["/GS"],
     "stage/sinm.cpp": ["/GS"],

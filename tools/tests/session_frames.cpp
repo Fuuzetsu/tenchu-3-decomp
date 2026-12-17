@@ -80,9 +80,9 @@ int sendSessionPacket(SessionPacket *packet, SessionAddress *address)
 void resetJointPlaybackMist() { ++resets; }
 void playHealthDisplays() { ++health; }
 void playRecordedEffects() { assert(health == effects + 1); ++effects; }
-void packPlayerFrames() { assert(!packed); packed = 1; }
-void packEnemyFrames() { assert(packed == 1); packed = 2; }
-void sendWorldFrames() { assert(packed == 2); packed = 0; ++batches; }
+int packPlayerFrames() { assert(!packed); packed = 1; return 1; }
+int packEnemyFrames() { assert(packed == 1); packed = 2; return 1; }
+int sendWorldFrames() { assert(packed == 2); packed = 0; ++batches; return 1; }
 
 static void sounds()
 {

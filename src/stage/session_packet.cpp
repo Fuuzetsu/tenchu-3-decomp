@@ -33,7 +33,7 @@ int SessionPacket::fixedLength()
     case 4: return 42;
     case 5: return 2;
     case 17: return 2;
-    case 8: return payloadLength + 2;
+    case WorldFrames: return payloadLength + 2;
     case PlayerInputs: return sizeof(PlayerInputBatch) + 2;
     case SessionSignals: return 6;
     case MenuChoice: return 8;
@@ -41,7 +41,7 @@ int SessionPacket::fixedLength()
     case MenuConfirmation: return 6;
     case MenuCursor: return 4;
     case 6: return 30;
-    case 7: return 2;
+    case SessionRecordList: return 2;
     case 18: return 50;
     case 19: return 2;
     case 20: return 51;
@@ -66,7 +66,7 @@ int SessionPacket::extraLength()
     case 4: return 0;
     case 5: return 0;
     case 17: return 0;
-    case 8: return 0;
+    case WorldFrames: return 0;
     case PlayerInputs: return 0;
     case SessionSignals: return 0;
     case MenuChoice: return 0;
@@ -74,7 +74,7 @@ int SessionPacket::extraLength()
     case MenuConfirmation: return 0;
     case MenuCursor: return 0;
     case 6: return 0;
-    case 7: return recordCount * sizeof(SessionRecord) + 2;
+    case SessionRecordList: return recordCount * sizeof(SessionRecord) + 2;
     case 18: return 0;
     case 19: return 0;
     case 20: return 0;

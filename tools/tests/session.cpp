@@ -13,7 +13,6 @@ Actor *playerActors[2];
 int sessionHost, remotePlayback, recordingFrame, sessionClosing, onlineEnabled;
 unsigned hostAddress = 1, guestAddress = 2;
 SessionTimer recordTimer, heartbeatTimer, linkTimer;
-SessionPacket sessionRecords(7);
 
 static Actor player;
 static int sends, received, closes;

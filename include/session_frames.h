@@ -19,14 +19,15 @@ extern SessionPad hostPadFrames[PlaybackFrames];
 extern int hostPadRead, hostPadWrite, enemyWriteFrame, lastEnemyFrame;
 extern int eventReadFrame, eventWriteFrame;
 
-void packPlayerFrames();
-void packEnemyFrames();
-void sendWorldFrames();
+int packPlayerFrames();
+int packEnemyFrames();
+int sendWorldFrames();
 void advanceRecording();
 
+struct SessionPoint { short x, y; };
 struct SessionMarkers {
     int count;
-    struct { short x, y; } points[6];
+    SessionPoint points[6];
 };
 
 extern SessionMarkers sessionMarkers;

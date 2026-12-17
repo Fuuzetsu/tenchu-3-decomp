@@ -2429,3 +2429,10 @@ Eleven functions match across 4,503 instruction bytes. The new
 buffers and expanded write cursor storage account for 21,484 more
 BSS bytes. The survey has 4,526 reviewed functions, 57 generated
 matches and 1,433 unclassified entries.
+
+## World packet assembly and event selection
+
+Seven functions match across 13,133 instruction bytes and a
+20-byte jump table. Two startup initializers, two table entries
+and 2,516 BSS bytes also match. The survey has 4,533 reviewed
+functions, 59 generated matches and 1,426 unclassified entries.

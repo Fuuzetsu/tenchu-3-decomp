@@ -122,7 +122,7 @@ case "${1:-}" in
     .build/test-player_frame
     "${host[@]}" tools/tests/session.cpp \
         src/system/{game_state,input_state}.cpp \
-        src/stage/{player_input_frames,send_input,send_menu,session_packet,session_signals,session_update}.cpp -o .build/test-session
+        src/stage/{player_input_frames,send_input,send_menu,session_packet,session_records,session_signals,session_update}.cpp -o .build/test-session
     .build/test-session
     "${host[@]}" tools/tests/actor_contact.cpp \
         src/math/{angles,copy,distance,matrix,orientation,products,projection,rotation,transform,truncate,vector}.cpp \
@@ -168,6 +168,9 @@ case "${1:-}" in
     "${host[@]}" -fno-pie -no-pie tools/tests/session_frames.cpp \
         src/stage/{session_packet,session_signals,player_input_frames,session_frames,session_reset,hud_frames,sound_frame}.cpp -o .build/test-session_frames
     .build/test-session_frames
+    "${host[@]}" -fno-strict-aliasing -ftrivial-auto-var-init=zero tools/tests/world_packet.cpp \
+        src/stage/{session_packet,frame_changes,pack_world,send_world}.cpp src/system/block_pool.cpp -o .build/test-world_packet
+    .build/test-world_packet
     "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
         src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \
         src/audio/{music,names,playback,position,sample,spatial,stream,track_cache}.cpp -o .build/test-audio

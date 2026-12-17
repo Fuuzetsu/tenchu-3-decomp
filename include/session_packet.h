@@ -22,7 +22,8 @@ struct SessionPacket {
 };
 
 enum SessionMessage {
-    PlayerInputs = 11, SessionSignals, MenuChoice, MenuPreview, MenuConfirmation, MenuCursor
+    SessionRecordList = 7, WorldFrames = 8, PlayerInputs = 11,
+    SessionSignals, MenuChoice, MenuPreview, MenuConfirmation, MenuCursor
 };
 
 struct SessionAddress {

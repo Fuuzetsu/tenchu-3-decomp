@@ -8255,3 +8255,40 @@ all 40,000 pairs of view and writer positions, host wrap, timeout
 and pause, message ordering, sound sources and overflow, each
 inventory rotation and stage branch. They pass under AddressSanitizer
 and UBSan. Packet transport and the platform pads are test doubles.
+
+## World packet assembly and event selection
+
+Message 8 contains four frames. Its first 216 bytes include
+the sequence, four HUD records, four actor masks, six sets of
+four counts and two camera poses. The remaining 1,032 bytes hold
+variable records. Each actor mask reserves bits 12 and 13 for
+players. Bits 0 through 11 are enemy slots. Each group compares
+all four frames to their predecessors, wrapping the first at
+zero. Health and attachments refresh every 60 frames. All groups
+refresh at sequence zero. Paired scenes normally send only the
+players and their target.
+
+Players precede enemies in the record stream. Attachments and
+health carry four samples. Poses carry the first and last samples.
+Only player animation sources carry the alternate bank bit.
+The HUD omits the first item slot and packs two selections into
+one byte, mapping negative indices to 15. Marker coordinates and
+health displays follow enemy records. Odd display counts have
+a two-byte padding record with actor 255.
+
+The sender sorts all four frames' items, effects and sounds
+together by increasing squared distance to player two. Ties retain
+their original order. The swap flag is written but never tested.
+An event needs strictly more than its own size remaining and each
+type has a budget of 15. The game counts eligible records, then
+copies that many from the beginning of the sorted list. As a
+result, one more distant sound can let a sixteenth nearby item
+through in its place. Sounds follow all the visual records. The
+sender advances the sequence by four even on a failed send.
+
+The native tests change each byte of each actor record across
+all 50 batches, check the full fourteen-actor layout and verify
+mixed events, equal distances, exact fits and the prefix behavior.
+They use the game pool and capture packets locally. The tests pass
+under AddressSanitizer and UBSan. The constructors for messages
+7 and 8 have matching startup code and initializer table entries.
