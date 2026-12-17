@@ -9165,3 +9165,36 @@ It verifies the callback at entry and on a second tick with different
 equipment. It exercises nested selectors, the two special equipment IDs,
 the right trigger, release language, camera rotation and strict angle
 and speed comparisons. AddressSanitizer and UBSan pass.
+
+## Attack chains and three-hit timing
+
+AttackWindow holds three signed shorts. Starting at animation frame 5,
+the input reader can queue a follow-up before its first permitted
+frame. The active window determines when it can start and supplies
+the blend for that transition. Only then does the new window take
+effect. A last frame of zero sends the swing directly to its end wait.
+While attack contact is active or a follow-up can still start, the
+game maintains at least two frames of grab protection.
+
+The shared attack entry selects the player or non-player loop by
+player index. A player can leave the chain for action 28 when the
+animation ends in midair. The player input handlers can interrupt
+with action 58, 19 or 57, in that priority order. The dedicated
+guard loop checks the whole queued value against seven commands.
+A combined value such as 3 misses that switch and can continue
+the combo after clearing the attack mask.
+
+The three-hit handlers switch event lists when the phase changes.
+EM07 and EM17 share dedicated lists and check newly pressed X.
+Most other chains check recent buttons and select lists 8 to 10
+from the actor type. BS08 has a phase for list 11 as well. The
+alternate EM04 selectors for types 98 and 99 call the same chains
+used directly by types 55 and 56.
+
+The test plays all twelve sequences through the third hit and
+checks timing, activation, input priority, turning, landing and
+interruption. It uses the recovered action, drop, anchor and attack
+code and supplies animation playback, model joints, target tracking
+and attachment updates at their call boundaries. It also checks a
+transition with different old and new blend rates. AddressSanitizer
+and UBSan pass.

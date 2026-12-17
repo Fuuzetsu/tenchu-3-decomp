@@ -2662,3 +2662,12 @@ Matched 50 selectors and three angle checks, adding 5,016 instruction
 bytes. The survey counts 5,078 reviewed functions, 79 generated
 matches and 865 unclassified entries. The motion targets have names
 and addresses. Selector coverage counts only their callers.
+
+## Attack chains and three-hit timing
+
+Recovered the player, non-player and guard attack loops, input
+readers and twelve three-hit sequences. The 50 functions add
+11,779 instruction bytes and 116 jump-table bytes. Another 408
+bytes cover timing and frame events. The survey counts 5,128
+reviewed functions, 79 generated matches and 815 unclassified
+entries.

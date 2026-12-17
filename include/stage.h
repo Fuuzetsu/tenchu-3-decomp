@@ -58,17 +58,35 @@ struct ActorInputHistory {
     union { float headings[16]; unsigned char bytes[64]; };
 };
 
+struct AttackWindow {
+    short firstFrame, lastFrame, blend;
+};
+
 struct AttackSequence {
     CollisionBody *target;
     float turn;
     int animation;
-    unsigned char unknown6dc[0x14];
+    int extraAnimation;
+    ActorAction readInput, nextInput;
+    unsigned short delay;
+    short nextPhase;
+    unsigned short autoAim, unknown6ee;
     int blend;
     unsigned char unknown6f4[8];
-    int startBlend, unknown700;
-    short timer, step;
-    unsigned char unknown708[0x14];
-    float impactTime;
+    int startBlend;
+    union {
+        int counters[4];
+        struct {
+            int unknown700;
+            short timer, step;
+            int unknown708;
+            unsigned char unknown70c, followup;
+            short holdTime;
+        };
+    };
+    AttackWindow *nextWindow, *window;
+    float exitTurn, impactTime;
+    short hitPlayer, attackPhase;
 };
 
 struct DefeatDrops {

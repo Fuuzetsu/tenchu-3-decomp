@@ -280,6 +280,7 @@
 0006a640 0006b1e0 reviewed Boss and duel combat decisions
 000703c0 00070480 reviewed Boss and duel attack commands
 00070a20 00070a20 reviewed Boss and duel combat decisions
+00071360 00071360 reviewed Attack chains and three-hit timing
 000730c0 00073160 reviewed Equipment and direction attack selectors
 000731b0 000731b0 reviewed Enemy decisions, guard conversations and action cleanup
 000731d0 00073410 reviewed Boss and duel attack commands
@@ -314,10 +315,12 @@
 00084980 00084980 reviewed Enemy decisions, guard conversations and action cleanup
 00084da0 00084da0 reviewed Equipment and direction attack selectors
 000854a0 000854a0 reviewed Boss and duel combat decisions
+000860c0 00086180 reviewed Attack chains and three-hit timing
 00086480 00086480 reviewed Equipment and direction attack selectors
 00086700 00086700 reviewed Equipment and direction attack selectors
 00086760 00086760 reviewed Enemy decisions, guard conversations and action cleanup
 000868c0 000868c0 reviewed Boss and duel combat decisions
+00087630 00087730 reviewed Attack chains and three-hit timing
 00087ac0 00087ac0 reviewed Equipment and direction attack selectors
 000880a0 000880a0 reviewed Boss and duel attack commands
 00088100 00088100 reviewed Boss and duel combat decisions
@@ -335,7 +338,9 @@
 00091180 00091180 reviewed Enemy decisions, guard conversations and action cleanup
 000911d0 000912e0 reviewed Boss and duel attack commands
 00091c40 00091c40 reviewed Boss and duel combat decisions
+000923b0 000924b0 reviewed Attack chains and three-hit timing
 000927c0 000927c0 reviewed Equipment and direction attack selectors
+00092b40 00092c40 reviewed Attack chains and three-hit timing
 00092d80 00092d80 reviewed Equipment and direction attack selectors
 00092f20 00092f20 reviewed Equipment and direction attack selectors
 00093030 00093030 reviewed Equipment and direction attack selectors
@@ -392,6 +397,7 @@
 000a7050 000a70b0 reviewed Dragging and blade clash actions
 000a7140 000a7460 reviewed Falling, landing and Wall Kick
 000a7970 000a7af0 reviewed Hanging, lateral movement and climbing
+000aa240 000ab170 reviewed Attack chains and three-hit timing
 000ab230 000ab690 reviewed Combo recovery and the Upper Straight Combo
 000ac640 000ac640 reviewed Guard and boss searches, pursuit and stance changes
 000ac6d0 000ac6d0 reviewed Civilian routes, reactions and movement
@@ -629,18 +635,24 @@
 001ad320 001ad460 reviewed Enemy investigations, combat choices and retreat
 001ad510 001ad510 reviewed Enemy decisions, guard conversations and action cleanup
 001ad620 001ae8c0 reviewed Sentry, ranged and melee combat decisions
+001af990 001afa50 reviewed Attack chains and three-hit timing
 001b0bf0 001b1910 reviewed Sentry, ranged and melee combat decisions
 001b2660 001b3880 reviewed Sentry, ranged and melee combat decisions
+001b3f30 001b42e0 reviewed Attack chains and three-hit timing
 001b45c0 001b4bb0 reviewed Sentry, ranged and melee combat decisions
 001b5ad0 001b5ad0 reviewed Equipment and direction attack selectors
 001b5b30 001b6ec0 reviewed Sentry, ranged and melee combat decisions
+001b74e0 001b74e0 reviewed Attack chains and three-hit timing
 001b7610 001b7610 reviewed Equipment and direction attack selectors
+001b7670 001b7670 reviewed Attack chains and three-hit timing
 001b77a0 001b77a0 reviewed Equipment and direction attack selectors
+001b7800 001b79b0 reviewed Attack chains and three-hit timing
 001b90b0 001b9620 reviewed Sentry, ranged and melee combat decisions
 001bba70 001bba70 reviewed Remaining regular enemy combat responses
 001bc1a0 001bc580 reviewed Gero spray, trails and ground marks
 001bc670 001bc670 reviewed Fire breath and moving contacts
 001bc7c0 001bcda0 reviewed Remaining regular enemy combat responses
+001bd320 001bd4d0 reviewed Attack chains and three-hit timing
 001bd530 001bda10 reviewed Fire breath and moving contacts
 001be6f0 001be6f0 reviewed Remaining regular enemy combat responses
 001c05a0 001c05a0 reviewed Enemy decisions, guard conversations and action cleanup
@@ -665,7 +677,9 @@
 001cf840 001cfe20 reviewed Remaining regular enemy combat responses
 001d1020 001d1020 reviewed Remaining regular enemy combat responses
 001d1650 001d1d50 reviewed Sentry, ranged and melee combat decisions
+001d24f0 001d25f0 reviewed Attack chains and three-hit timing
 001d2720 001d2720 reviewed Remaining regular enemy combat responses
+001d2d50 001d2e50 reviewed Attack chains and three-hit timing
 001d2f80 001d4d80 reviewed Enemy decisions, guard conversations and action cleanup
 001d4ea0 001d51f0 reviewed Enemy archive and route search
 001d52c0 001d6030 reviewed Enemy placement and patrol commands
@@ -714,6 +728,7 @@
 001e6e10 001e6e10 reviewed Task scheduling
 001e6e20 001e81c0 reviewed Enemy placement and patrol commands
 001e8930 001e8a20 reviewed Enemy archive and route search
+001e8a90 001e8a90 reviewed Attack chains and three-hit timing
 001e90d0 001e90d0 reviewed Enemy placement and patrol commands
 001e92f0 001e9a50 reviewed Enemy sight and target selection
 001e9c00 001e9c00 reviewed Stealth attack classification and rewards
