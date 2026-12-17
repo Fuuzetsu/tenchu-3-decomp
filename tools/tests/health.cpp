@@ -5,6 +5,8 @@
 #include "screen.h"
 #include "stealth_gauge.h"
 #include "character.h"
+#include "view.h"
+#include "settings.h"
 #include <cassert>
 #include <cstring>
 
@@ -26,7 +28,7 @@ void prepareSprite(SpritePacket *, int n) { assert(n == 2); }
 PacketCursor *resetPacketBlend(PacketCursor *p) { return p; }
 PacketCursor *clearPacketTexture(PacketCursor *p) { slot = 0; return p; }
 PacketCursor *setPacketTexture(PacketCursor *p, int id) { slot = id; return p; }
-PacketCursor *setPacketBlend(PacketCursor *p, unsigned mode) { assert(mode == 68); return p; }
+PacketCursor *setPacketBlend(PacketCursor *p, unsigned mode) { assert(mode == 68 || mode == 72); return p; }
 PacketCursor *packetStatePair(PacketCursor *p, unsigned a, unsigned b)
 {
     assert(a <= 1 && b <= 1);
@@ -192,6 +194,7 @@ char debugText[256];
 static StageHud info;
 static HudFrame frame;
 static AlertDisplay alert;
+static AlertSparks sparks;
 static PlayerGauge gauge, trail;
 static HealthDisplay enemies;
 static FundsDisplay money;
@@ -205,8 +208,31 @@ static Task *allocate(T &task, unsigned bytes)
     ++allocations;
     return &task;
 }
-void updateAlertDisplay(void *) {}
-void drawAlertDisplay(void *) {}
+ProjectionSettings viewports[3];
+unsigned short gameLanguage = English;
+static int quads, sounds, vibrations;
+static TexturedPacket polygons[64];
+float randomUnit() { return 0.75f; }
+int randomBelow(int limit) { return limit - 1; }
+float wrapAngle(float angle) { return angle; }
+void selectPacketLayer(int layer, int enable) { assert(layer == 1 && enable == 1); }
+PacketCursor *passPacket(PacketCursor *p, unsigned value) { assert(value <= 2); return p; }
+PacketCursor *submitTexturedQuad(PacketCursor *p, const TexturedPacket *packet)
+{
+    assert(quads < 64 && (slot == 1 || slot == 6) && packet->flags == 0x140);
+    polygons[quads++] = *packet;
+    return p;
+}
+int playEffect(unsigned short id, unsigned char source)
+{
+    assert(id == 13 && !source);
+    return ++sounds;
+}
+void vibrate(int player, short small, short large, int frames)
+{
+    assert(!player && small == 120 && large == 120 && frames == 5);
+    ++vibrations;
+}
 void setupLoadout(int index, int reset) { assert(index == info.player && !reset); ++bags; }
 void startItemDisplay(int index, void *task) { assert(index == info.player && task == &info); ++items; }
 Task *createTask(TaskCallback update, short priority, unsigned bytes, const char *name)
@@ -215,6 +241,10 @@ Task *createTask(TaskCallback update, short priority, unsigned bytes, const char
         return allocate(info, bytes);
     if (update == drawHudFrame)
         return allocate(frame, bytes);
+    if (update == updateAlertSparks) {
+        assert(priority == 23000 && !std::strcmp(name, "Gfire"));
+        return allocate(sparks, bytes);
+    }
     if (update == updateAlertDisplay)
         return allocate(alert, bytes);
     if (update == updatePlayerGauge)
@@ -293,6 +323,73 @@ static void proximity()
     assert(!info.alert && info.proximity == 2001);
 }
 
+static void alerts()
+{
+    viewports[0].scaleY = 0.5f;
+    info.alertScale = 0.5f;
+    info.alert = 1;
+    updateAlertDisplay(&alert);
+    assert(alert.size == 12 && alert.frames == 50 && quads == 4);
+    assert(polygons[0].uv[0].u == 0xd08 && polygons[3].color[0].rgba == 0x32408040);
+    assert(polygons[0].position[0].x == 16 * (0x6c0 + 48 - 12));
+    int initial = allocations;
+    quads = 0;
+    info.alert = 2;
+    updateAlertDisplay(&alert);
+    assert(allocations == initial && alert.frames == 25 && quads == 5);
+    assert(polygons[1].uv[0].u == 0xa08 && polygons[4].color[0].rgba == 0x64804080);
+    info.alert = 4;
+    updateAlertDisplay(&alert);
+    assert(sounds == 1 && vibrations == 1);
+    quads = 0;
+    info.alert = 8;
+    updateAlertDisplay(&alert);
+    assert(alert.frames == 16 && quads == 2 && polygons[1].color[0].rgba == 0x80000040);
+    assert(allocations == initial + 1 && sparks.source == &alert && sparks.owner == &info);
+    quads = 0;
+    updateAlertSparks(&sparks);
+    assert(quads == 40 && sparks.remaining == 30 && sparks.dx[0] == 1.5f);
+    assert(sparks.life[39] == 29 && polygons[39].color[0].rgba == 0xe8808080);
+    assert(polygons[0].uv[0].v == 0x608 && polygons[0].uv[0].u == 0x608);
+    connected = 1;
+    quads = host = 0;
+    drawAlertDisplay(&alert);
+    drawAlertSparks(&sparks);
+    assert(!quads);
+    connected = 0;
+    info.alert = 1;
+    destroyed = 0;
+    for (int i = 0; i < 30; ++i) {
+        quads = 0;
+        updateAlertSparks(&sparks);
+    }
+    assert(!sparks.remaining && !sparks.alpha[39] && !destroyed);
+    updateAlertSparks(&sparks);
+    assert(destroyed == 1);
+
+    gameLanguage = Japanese;
+    quads = 0;
+    updateAlertDisplay(&alert);
+    info.alert = 2;
+    quads = 0;
+    updateAlertDisplay(&alert);
+    assert(allocations == initial + 2 && quads == 1);
+    updateAlertSparks(&sparks);
+    assert(sparks.dx[0] < 0.83f && sparks.dx[0] > 0.82f);
+    assert(polygons[1].uv[0].v == 0xa08 && polygons[1].color[0].rgba == 0xe8763228);
+    info.alert = 8;
+    quads = 0;
+    updateAlertDisplay(&alert);
+    updateAlertSparks(&sparks);
+    assert(allocations == initial + 2 && quads == 42 && sparks.life[0] == 28);
+    assert(polygons[2].color[0].rgba == 0xe00a58e4);
+    stageSignals = EndStage;
+    updateAlertSparks(&sparks);
+    updateAlertDisplay(&alert);
+    assert(destroyed == 3);
+    stageSignals = 0;
+}
+
 static void damage()
 {
     count = 0;
@@ -347,5 +444,6 @@ int main()
     assert(destroyed == 2);
     placement();
     proximity();
+    alerts();
     damage();
 }

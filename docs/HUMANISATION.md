@@ -8739,3 +8739,20 @@ clears status bits 4 and 5 upon catching up. Native tests cover
 geometry, proximity at and past the cutoff, both healing paths,
 the trail, status tints and the parent/child shutdown order under
 AddressSanitizer and UBSan.
+
+## Alert symbols and sparks
+
+The four alert values select the tile, pulse, colour and fade.
+Value 4 starts effect 13 and five frames of vibration on the
+first frame of each pulse. Value 8 has an extra glow pass.
+The Japanese display omits the background, tint and first glow at value 2 and starts
+the same 40-spark task used for value 8. Changing directly
+between those values keeps the existing task.
+
+Each spark gets a random lifetime below 30. The first launch
+uses 1.5 times the usual velocity. The task counts down another
+30 frames once the alert drops, drawing any remaining sparks.
+The packet test checks both languages, the half-scale symbol,
+the pulse, vibration, spark velocity, atlas coordinates and
+colour, suppression for remote players and shutdown. It also
+passes AddressSanitizer and UBSan.

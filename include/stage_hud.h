@@ -74,3 +74,22 @@ void redrawPlayerGauge(void *task);
 void updateDamageTrail(void *task);
 void redrawDamageTrail(void *task);
 void startItemDisplay(int player, void *task);
+
+enum { AlertSparkCount = 40 };
+struct AlertSparks : Task {
+    StageHud *owner;
+    AlertDisplay *source;
+    float x[AlertSparkCount], y[AlertSparkCount];
+    float dx[AlertSparkCount], dy[AlertSparkCount];
+    float angle[AlertSparkCount], spin[AlertSparkCount], size[AlertSparkCount];
+    unsigned char alpha[AlertSparkCount];
+    short tile[AlertSparkCount], life[AlertSparkCount], spawned[AlertSparkCount];
+    short remaining, phase[AlertSparkCount], ending;
+};
+
+void drawAlertSymbol(AlertDisplay *display);
+void drawAlertGlow(AlertDisplay *display);
+AlertSparks *startAlertSparks(AlertDisplay *display);
+void updateAlertSparks(void *task);
+void drawAlertSparks(void *task);
+void submitAlertSparks(AlertSparks *sparks);

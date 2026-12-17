@@ -99,8 +99,8 @@ case "${1:-}" in
         src/draw/{color,effect_queue,effect_render,effect_view,gauge_award,gauge_fragments,gauge_uv,stealth_gauge,instance,packet_api,queue,screen_quad,skill_fragments,skill_light,skill_overlay,skill_panels,skill_rings,skill_smoke,skill_symbols,submit}.cpp \
         src/system/{block_pool,game_state,task}.cpp src/results/score.cpp -o .build/test-gauge
     .build/test-gauge
-    "${host[@]}" -ftrivial-auto-var-init=zero tools/tests/health.cpp src/math/truncate.cpp \
-        src/stage/{health_bars,health_digits,health_hud,health_queue,player_hud,player_gauge}.cpp -o .build/test-health
+    "${host[@]}" -ftrivial-auto-var-init=zero tools/tests/health.cpp src/math/{truncate,projection}.cpp \
+        src/stage/{health_bars,health_digits,health_hud,health_queue,player_hud,player_gauge,alert_display,alert_symbol,alert_sparks}.cpp -o .build/test-health
     .build/test-health
     "${host[@]}" tools/tests/attachments.cpp \
         src/math/{copy,orientation,projection,transform,truncate,vector}.cpp \

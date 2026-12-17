@@ -659,6 +659,7 @@
 001ffff0 00200050 reviewed BOH collision archive and triangle geometry
 00200080 00200080 reviewed Stealth gauge awards and fragments
 002000e0 00200950 reviewed Player HUD, proximity and damage trail
+00200ad0 002022f0 reviewed Alert symbols and sparks
 00202620 00203040 reviewed Player HUD, proximity and damage trail
 00203150 00203510 reviewed Health bars, damage trails and collected funds
 00203670 00203830 reviewed Consumables, placed items and health notices

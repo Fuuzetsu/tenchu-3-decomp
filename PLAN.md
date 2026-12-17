@@ -2556,3 +2556,9 @@ jump table bytes. The survey has 4,734 reviewed functions,
 Eight functions match across 5,307 instruction bytes and 16 table
 bytes. The survey has 4,742 reviewed functions, 79 generated
 matches and 1,201 unclassified entries.
+
+## Alert symbols and sparks
+
+Eight functions match across 6,902 instruction bytes and 64 table
+bytes. The survey has 4,750 reviewed functions, 79 generated
+matches and 1,193 unclassified entries.
