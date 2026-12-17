@@ -64,10 +64,15 @@ struct AttackWindow {
 };
 
 struct AttackSequence {
-    CollisionBody *target;
-    float turn;
-    union { int animation; unsigned whirlPass; };
-    int extraAnimation;
+    union {
+        Vec4 trailGoal;
+        struct {
+            CollisionBody *target;
+            float turn;
+            union { int animation; unsigned whirlPass; };
+            int extraAnimation;
+        };
+    };
     union { ActorAction readInput; int followFrame; };
     ActorAction nextInput;
     unsigned short delay;
@@ -84,8 +89,13 @@ struct AttackSequence {
                     union { int unknown700; CollisionBody *specialTarget; };
                     union { int hookTimer; struct { short timer, step; }; };
                     int unknown708;
-                    unsigned char unknown70c, followup;
-                    short holdTime;
+                    union {
+                        unsigned escapePresses;
+                        struct {
+                            unsigned char unknown70c, followup;
+                            short holdTime;
+                        };
+                    };
                 };
             };
             AttackWindow *nextWindow, *window;

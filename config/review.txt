@@ -779,7 +779,9 @@
 001c02e0 001c02e0 reviewed Player movement and evasion
 001c0430 001c0430 reviewed EM08 grab, flight and idle
 001c05a0 001c05a0 reviewed Enemy decisions, guard conversations and action cleanup
+001c05f0 001c0d90 reviewed EM09 capture, cloud and trail
 001c0f70 001c0f70 reviewed Remaining regular enemy combat responses
+001c15e0 001c1b60 reviewed EM09 capture, cloud and trail
 001c1cc0 001c1e60 reviewed Enemy combo decisions and block rates
 001c1eb0 001c1eb0 reviewed Remaining regular enemy combat responses
 001c2690 001c2810 reviewed Guard strikes and lunge follow-ups

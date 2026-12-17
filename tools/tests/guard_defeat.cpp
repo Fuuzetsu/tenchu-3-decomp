@@ -1,3 +1,6 @@
+#include "ectoplasm.h"
+#include "em09_actions.h"
+#include "siki_trail.h"
 #include "block_pool.h"
 #include "body_list.h"
 #include "enemy.h"
@@ -37,7 +40,7 @@ static void reset()
 
 void playActorAnimation(Actor *actor, int clip, int blend)
 {
-    assert((clip == 224 && blend == 8) || (clip >= 121 && clip <= 123) ||
+    assert((clip == 224 && blend == 8) || (clip >= 116 && clip <= 123) ||
            clip == 12 || clip == 191 || clip == 192);
     actor->flags &= ~AnimationEnded;
     actor->animation = clip;
@@ -253,9 +256,95 @@ static void rushes()
     }
 }
 
+static SikiTrail trail;
+static int retracted, cloudLife;
+
+SikiTrail *createSikiTrail(ModelLighting *model, int joint, Vec4 *goal)
+{
+    assert(model == &guard.lighting && joint == 4);
+    assert(goal->x == 0 && goal->y == -80 && goal->z == -400 && goal->w == 1);
+    for (int i = 0; i < 8; ++i)
+        trail.point[i].z = -50.0f * (i + 1);
+    return &trail;
+}
+
+void retractSikiTrail(SikiTrail *effect)
+{
+    assert(effect == &trail);
+    ++retracted;
+}
+
+Task *createEctoplasm(Vec4 *origin, short *fade, short life)
+{
+    assert(origin == &actorBodies[0]->position && !fade && !cloudLife);
+    cloudLife = life;
+    return nullptr;
+}
+
+static void em09Effects()
+{
+    ActionBlend blends[53] = {};
+    for (int hz : {50, 60}) {
+        reset();
+        resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
+                          resourceEntries, ResourceSlots);
+        initTasks();
+        initBodyLists();
+        cloudLife = retracted = 0;
+        gameFlags = hz == 50 ? Timing50Hz : 0;
+        guard.actionBlends = blends;
+        em09Cast(&guard);
+        assert(guard.animation == 119);
+        guard.flags |= AnimationEnded;
+        em09Cast(&guard);
+        assert(guard.animation == 120);
+        guard.lighting.frame = 10;
+        em09Cast(&guard);
+        assert(!actorBodyCount);
+        guard.lighting.frame = 11;
+        em09Cast(&guard);
+        assert(actorBodyCount == 1 && jointId == 0);
+        auto *cloud = static_cast<AttackPulse *>(actorBodies[0]);
+        assert(cloud->radius == 55 && !cloud->damage && cloud->damageFlags == 0x8f0020);
+        int initial = cloud->serial;
+        for (int i = 1; i <= hz; ++i) {
+            runTasks(0);
+            assert(cloud->serial == initial + i && actorBodyCount == 1);
+        }
+        assert(cloudLife == hz + 20);
+        runTasks(0);
+        assert(cloud->phase == 3 && !actorBodyCount);
+        for (int i = 0; i < 3; ++i)
+            runTasks(0);
+        assert(taskCount == 2);
+        guard.flags |= AnimationEnded;
+        em09Cast(&guard);
+        assert(guard.action == 3);
+
+        em09Trail(&guard);
+        assert(jointId == 4 && guard.animation == 116 && !actorBodyCount);
+        guard.flags |= AnimationEnded;
+        for (int i = 0; i < 60; ++i) {
+            em09Trail(&guard);
+            assert(guard.attackBody.position.z == trail.point[i & 7].z);
+            assert(actorBodyCount == (i < 59));
+        }
+        assert(retracted == 1 && !guard.enemyEffects[3] && guard.animation == 118);
+        guard.flags |= AnimationEnded;
+        em09Trail(&guard);
+        assert(guard.action == 3);
+        createEm09Cloud(&guard);
+        stageSignals = EndStage;
+        runTasks(0);
+        runTasks(0);
+        assert(taskCount == 2 && !actorBodyCount);
+    }
+}
+
 int main()
 {
     timedHits();
     blasts();
     rushes();
+    em09Effects();
 }

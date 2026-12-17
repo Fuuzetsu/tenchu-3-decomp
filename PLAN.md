@@ -3038,3 +3038,9 @@ functions, 79 generated matches and 168 unclassified entries.
 Matched five functions, 3,704 instruction bytes, 61 table bytes
 and four data bytes. The survey counts 5,780 reviewed game
 functions, 79 generated matches and 163 unclassified entries.
+
+## EM09 capture, cloud and trail
+
+Matched seven functions, 3,921 instruction bytes and 199
+table bytes. The survey counts 5,787 reviewed game functions,
+79 generated matches and 156 unclassified entries.

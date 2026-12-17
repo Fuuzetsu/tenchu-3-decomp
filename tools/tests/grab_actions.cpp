@@ -1,3 +1,4 @@
+#include "em09_actions.h"
 #include "em08_actions.h"
 #include "bs05_actions.h"
 #include "em04_actions.h"
@@ -1157,5 +1158,81 @@ static void em08Grabs()
         assert(player.animation == 41 && first.animation == 41);
         assert(player.impact.knockedDown && first.impact.knockedDown);
         assert(player.enemyDelay == 30 && first.enemyDelay == 30);
+    }
+}
+
+unsigned stickPressed[2];
+
+static void em09Captures()
+{
+    for (int path : {0, 1, 2, 3, 4}) {
+        reset();
+        player.enemyTarget = &first;
+        player.playerIndex = 2;
+        first.playerIndex = 0;
+        first.category = 1;
+        first.sharedAnimations = player.animations;
+        player.contact = &first;
+        first.position.y = 20;
+        em09Capture(&player);
+        player.flags |= AnimationEnded;
+        em09Capture(&player);
+        assert(player.phase == 2 && (player.flags & AttackActive));
+        if (path == 1 || path == 2) {
+            if (path == 1)
+                player.flags |= MovementBlocked;
+            int ticks = path == 1 ? 11 : 90;
+            for (int i = 0; i < ticks; ++i) {
+                assert(player.phase == 2);
+                em09Capture(&player);
+            }
+            assert(player.phase == 50 && player.animation == (path == 1 ? 192 : 190));
+            continue;
+        }
+        first.position.y = 19;
+        first.action = 39;
+        em09Capture(&player);
+        assert(player.phase == 3 && player.animation == 191 && stageActors.pairedAttackDelay == 180);
+        em09Captured(&first);
+        assert(first.animation == 193 && first.phase == 1);
+        captureCuts = 0;
+        grabDamage = 0;
+        holdCutActive = true;
+        surviveGrab = path != 4;
+        if (path == 3) {
+            first.pressedButtons = ButtonY;
+            for (int i = 0; i < 3; ++i)
+                em09Captured(&first);
+            assert(first.attack.escapePresses == 3 && stageActors.pairedAttackDelay == 177);
+            first.pressedButtons = 0;
+            stickPressed[0] = Left;
+            em09Captured(&first);
+            stickPressed[0] = 0;
+            assert(!first.attack.escapePresses && stageActors.pairedAttackDelay == 168);
+            first.action = 3;
+            em09Capture(&player);
+            assert(!stageActors.pairedAttackDelay && captureCuts == 1);
+        } else {
+            for (int i = 180; i >= 0; --i) {
+                em09Capture(&player);
+                if (path == 4 && i == 160) {
+                    assert(first.action == 23 && captureCuts == 1);
+                    break;
+                }
+                em09Captured(&first);
+                assert(first.phase == 1 && stageActors.pairedAttackDelay == i - 1);
+            }
+            if (path == 0) {
+                assert(captureCuts == 6 && grabDamage == 18 && player.phase == 50);
+                em09Captured(&first);
+                assert(first.phase == 51 && first.animation == 194);
+                first.flags |= AnimationEnded;
+                player.flags |= AnimationEnded;
+                em09Captured(&first);
+                em09Capture(&player);
+                assert(first.action == 3 && player.action == 3);
+            }
+        }
+        surviveGrab = holdCutActive = false;
     }
 }

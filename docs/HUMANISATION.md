@@ -10463,3 +10463,20 @@ Landing interrupts the firing sequence. The player motion tests
 exercise the turn limits, separate aim and move directions,
 countdown expiry and normal and interrupted bursts. Both suites
 pass under AddressSanitizer and UBSan.
+
+## EM09 capture, cloud and trail
+
+Actions 57 and 58 share a rush that can connect within a
+vertical gap strictly below 20. The victim uses action 39
+and decrements the same timer that the damage handler checks.
+Four escape inputs take eight extra ticks off the timer.
+With no interruptions the attacker hits at 160, 128, 96,
+64, 32 and zero. The contact tests also cover losing the
+target action, a killing hit, a blocked path and timeout.
+
+A separate attack moves a damage body through the eight trail
+points for 60 updates. The stationary cloud changes its serial
+every update while active. Its visual effect lasts 20 ticks
+longer than the collision window. The task tests check both
+timing modes, trail retraction, normal expiry and shutdown.
+Both suites pass under AddressSanitizer and UBSan.

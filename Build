@@ -136,9 +136,9 @@ case "${1:-}" in
         src/math/{angles,orientation,vector,copy,products,distance,matrix,rotation,projection,transform}.cpp -o .build/test-guard_search
     .build/test-guard_search
     "${host[@]}" tools/tests/guard_defeat.cpp \
-        src/stage/{guard_blast,guard_defeat,em04_rush,actor_attack,fire_action,actor_action,actor_drop,actor_status,enemy_focus}.cpp \
+        src/stage/{guard_blast,guard_defeat,em04_rush,em09_actions,actor_attack,fire_action,actor_action,actor_drop,actor_status,enemy_focus}.cpp \
         src/collision/{body,body_list}.cpp src/system/{block_pool,game_state,task}.cpp \
-        src/math/{angles,copy,distance,vector,projection,rotation,matrix,transform}.cpp -o .build/test-guard_defeat
+        src/math/{angles,copy,distance,vector,projection,rotation,matrix,transform}.cpp src/math/orientation.cpp -o .build/test-guard_defeat
     .build/test-guard_defeat
     "${host[@]}" tools/tests/combat_tactics.cpp \
         src/stage/{guard_tactics,boss_tactics,enemy_tactics}.cpp -o .build/test-combat_tactics
@@ -240,7 +240,7 @@ case "${1:-}" in
         src/collision/{body,body_list,contact_query,overlap}.cpp src/system/empty_task.cpp \
         src/stage/{actor_action,actor_attack,actor_contact,actor_hit,actor_status,aim_turn,attack_target,nearest_actor,clash,enemy_input}.cpp \
         src/stage/{actor_animation,actor_drop,actor_pairing,clash_action,drag_body}.cpp \
-        src/stage/{ayame_grab,grab_action,rikimaru_grab,tesshu_grab,thrown_actor,bs00_events,bs00_grab,bs01_events,bs01_grab,bs02_events,bs02_grab,bs02_capture,bs03_actions,bs03_events,bs03_grab,bs04_events,bs04_grab,bs05_events,bs05_capture,bs10_actions,bs11_grab,bs16_grab,bs17_grab,bs13_grab,bs18_grab,bs21_grab,bs22_grab,duel_grab,enemy_grab,em04_capture,em05_grab,em08_grab}.cpp \
+        src/stage/{ayame_grab,grab_action,rikimaru_grab,tesshu_grab,thrown_actor,bs00_events,bs00_grab,bs01_events,bs01_grab,bs02_events,bs02_grab,bs02_capture,bs03_actions,bs03_events,bs03_grab,bs04_events,bs04_grab,bs05_events,bs05_capture,bs10_actions,bs11_grab,bs16_grab,bs17_grab,bs13_grab,bs18_grab,bs21_grab,bs22_grab,duel_grab,enemy_grab,em04_capture,em05_grab,em08_grab,em09_capture,enemy_focus}.cpp \
         src/stage/{enemy_attention,enemy_knockdown,get_up_events,get_up_target,player_knockdown}.cpp \
         src/stage/{arrow_fire_hit,flinch,frame_effects,hit_animation,hit_effects,hit_setup,model_sounds,prone_hit,ukemi}.cpp \
         src/stage/{barrier_hit,guard,guard_action,timed_damage,trapped,trap_hand,hand_grip,hand_trap}.cpp \
