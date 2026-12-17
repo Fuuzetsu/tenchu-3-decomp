@@ -3112,3 +3112,10 @@ Matched one function, 4,732 instruction bytes, five string
 bytes and 32 BSS bytes. The survey counts 5,861 reviewed game
 functions, 79 generated matches and 82 unclassified entries.
 Added scene command replay to the disc tests.
+
+## Actor command interpreter
+
+Matched 5,623 instruction bytes, 44 bytes of jump tables and
+ten string bytes. The survey counts 5,862 reviewed game
+functions, 79 generated matches and 81 unclassified entries.
+The disc test now runs both interpreters for every cut.

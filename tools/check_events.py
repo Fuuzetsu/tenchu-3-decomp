@@ -1,8 +1,10 @@
 """Check event manager requests against the retail K2V and TCD directories."""
 
+from pathlib import Path
 from struct import pack, unpack_from
 import subprocess
 
+from build import read_map
 from extract import SECTOR, read_at
 
 
@@ -55,7 +57,45 @@ def scene_commands(track, frames, name):
     require(pos == len(track) or track[pos] == 0xFFFFFFFF, name)
 
 
-def check_scene(disc, name, requested, stream, commands, stage, player):
+def actor_commands(data, frames, stage, prop_count, name):
+    """Skip motion and speech payloads, checking resource and array bounds."""
+    fixed = {0x16: 12, 0x40: 16, 0x45: 16, 0x54: 8, 0x75: 28, 0x78: 12}
+    pos = frame = 0
+    while frame < frames:
+        require(pos + 4 <= len(data), name)
+        word = words(data, pos, 1)[0]
+        op, arg = word >> 24, word & 0xFFFFFF
+        pos += 4
+        if op == 0x98:
+            require(frame < arg <= frames, name)
+            frame = arg
+        elif op in (0x10, 0x11):
+            require(arg and not arg % 4, name)
+            pos += 12 + arg
+        elif op == 0x79:
+            # The final speech word has a high byte of 0 or FF. The actor
+            # interpreter ignores it on the way to the next frame marker.
+            require(arg >= 8 and not arg % 4, name)
+            pos += arg - 4
+            require(pos < len(data) and data[pos + 3] in (0, 255), name)
+            pos += 4
+        else:
+            require(op not in (0x5C, 0x99), name)
+            if op in (0x17, 0x45):
+                require((arg & 0xFFFF) < prop_count, name)
+            if op == 0x45:
+                require(arg >> 16 < 4, name)
+            if op in (0x46, 0x47):
+                require((arg & 0xFFFF) < 4, name)
+            if op in (0x15, 0x16, 0x78):
+                require(stage < 28, name)
+            if op == 0x40:
+                require(abs(unpack_from("<f", data, pos + 12)[0]) < 10000, name)
+            pos += fixed.get(op, 0)
+    require(pos <= len(data) and data[pos:] == b"\xff" * (len(data) - pos), name)
+
+
+def check_scene(disc, name, requested, stream, commands, actors, props, stage, player):
     sector, size = disc.locate("media/k2/" + name)
     require(size >= 32, name)
     if not requested:
@@ -76,15 +116,26 @@ def check_scene(disc, name, requested, stream, commands, stage, player):
     for offset, frames in zip(records[::2], records[1::2]):
         require(previous < offset < size - 32 and not offset % 16 and frames, name)
         previous = offset
+    table = words(disc.image.read(0x4784E0 + 12 * stage + 4 * player, 4), 0, 1)[0]
+    prop_count = props[table] if table else 0
     for cut, (offset, frames) in enumerate(zip(records[::2], records[1::2])):
         start = 32 + offset
         end = 32 + records[2 * cut + 2] if cut + 1 < count else size
-        first, second = words(data, start, 2)
+        offsets = words(data, start, 16) + (end - start,)
+        first, second = offsets[:2]
         require(first == 64 and first < second <= end - start and not second % 4, name)
         length = (second - first) // 4
         scene_commands(words(data, start + first, length), frames, name)
         commands.write(pack("<6I", stage, player, cut, count - 1, frames, length))
         commands.write(data[start + first : start + second])
+        for group, (lo, hi) in enumerate(zip(offsets[1:], offsets[2:]), 1):
+            require(lo < hi <= end - start and not hi % 4, name)
+            track = data[start + lo : start + hi]
+            actor_commands(track, frames, stage, prop_count, name)
+            actors.write(
+                pack("<6I", stage, player, cut, group, frames, len(track) // 4)
+            )
+            actors.write(track)
     stream.write(pack("<I", size))
     stream.write(data)
     return count
@@ -109,6 +160,12 @@ def check_events(disc):
     subprocess.run(["bash", "tools/tests/mission.sh"], check=True)
     output = subprocess.check_output([".build/test-mission", "disc"], text=True)
     subprocess.run(["bash", "tools/tests/event_commands.sh"], check=True)
+    subprocess.run(["bash", "tools/tests/event_track.sh"], check=True)
+    props = {
+        entry.address: entry.size // 12
+        for entry in read_map(Path("config/symbols.txt")).values()
+        if entry.unit == "stage/event_prop_types.cpp"
+    }
     scenes, captions = {}, set()
     layouts = {}
     absent = set()
@@ -155,11 +212,25 @@ def check_events(disc):
         subprocess.Popen(
             [".build/test-event_commands", "disc"], stdin=subprocess.PIPE
         ) as commands,
+        subprocess.Popen(
+            [".build/test-event_track", "disc"], stdin=subprocess.PIPE
+        ) as actors,
     ):
         cuts = sum(
-            check_scene(disc, name, size, driver.stdin, commands.stdin, *layouts[name])
+            check_scene(
+                disc,
+                name,
+                size,
+                driver.stdin,
+                commands.stdin,
+                actors.stdin,
+                props,
+                *layouts[name],
+            )
             for name, size in scenes.items()
         )
+        actors.stdin.close()
+        require(actors.wait() == 0, "Actor commands")
         commands.stdin.close()
         require(commands.wait() == 0, "Scene commands")
         driver.stdin.close()
@@ -184,6 +255,7 @@ def check_events(disc):
         (len(captions), blocks, groups, lines, cuts) == (248, 219, 559, 7317, 3768),
         "Event coverage",
     )
+    print(f"{cuts * 15:,} actor tracks replayed through 61,840 scheduled stops")
     print(f"{cuts:,} scene command tracks replayed through 14,848 scheduled stops")
     print(
         f"{len(scenes)} K2V headers ({cuts:,} cuts, {cuts * 16:,} tracks, 2 zero-size requests) and {blocks} TCD blocks "

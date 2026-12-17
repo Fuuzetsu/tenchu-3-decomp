@@ -173,7 +173,8 @@ int drawModel(ModelLighting *model, int mode)
     return key;
 }
 
-void setModelLights(ModelLighting *model, int first, int second, int third, int fourth, int ambient)
+void setModelLights(ModelLighting *model, unsigned short first, unsigned short second,
+                     unsigned short third, unsigned short fourth, unsigned short ambient)
 {
     model->nearest[0] = first;
     model->nearest[1] = second;

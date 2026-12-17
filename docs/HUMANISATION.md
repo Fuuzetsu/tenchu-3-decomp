@@ -10671,3 +10671,28 @@ mission completion, props, captions, audio commands, queued
 music and alternate termination. Sound, lighting, credits
 and other external effects use test doubles. Normal,
 AddressSanitizer and UBSan runs pass.
+
+## Actor command interpreter
+
+Tracks 1 through 15 control individual actors. Motion starts
+relative to the event origin and the previous camera offset.
+The exit command distinguishes scene-relative placement,
+absolute placement, and restoring the previous pose with the
+height recomputed from the floor. Only track 1 can replace
+equipment. Each replacement removes the corresponding item.
+
+The lighting command supplies four packed 16-bit indices plus
+ambient. All five parameters are 16-bit in the shared setter.
+A speech record leaves a final word with a high byte of zero
+or 255. The switch ignores it, then continues to the next
+command. Treating an all-ones word as an end marker would
+stop 1,279 tracks early.
+
+The disc test runs all 56,520 actor tracks through 61,840
+schedule changes. It checks 5,739 motion starts, 1,531 speech
+blocks, 681 attached and 480 placed props and 392 stage effect
+calls. The host substitutes recording functions for the tasks,
+model, sound and stage effects. Focused tests cover the exit
+variants, all seven equipment switch slots, lighting, speech,
+prop allocation failure and the second stop opcode. Normal,
+AddressSanitizer and UBSan runs pass.

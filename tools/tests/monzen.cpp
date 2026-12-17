@@ -50,7 +50,8 @@ void initExternalMotion(ModelLighting *model, unsigned char *bank, unsigned inde
 {
     assert(model == &scene.actor && bank == &motion && index == hero + 2u);
 }
-void setModelLights(ModelLighting *, int a, int b, int c, int d, int ambient)
+void setModelLights(ModelLighting *, unsigned short a, unsigned short b, unsigned short c,
+                     unsigned short d, unsigned short ambient)
 {
     assert(a == 1 && b == 2 && c == 3 && !d && !ambient);
 }

@@ -23,7 +23,8 @@ Camera *primaryCamera = &camera;
 static int stageTicks, timerTicks, scripts, models, drawMode, stopped, mouth, calls;
 static int checkpoints, changes, released, equipped;
 
-void setModelLights(ModelLighting *, int a, int b, int c, int d, int ambient)
+void setModelLights(ModelLighting *, unsigned short a, unsigned short b, unsigned short c,
+                     unsigned short d, unsigned short ambient)
 {
     assert(!a && !b && c == 1 && !d && !ambient);
 }

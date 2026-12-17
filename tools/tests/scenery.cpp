@@ -71,7 +71,8 @@ void initBackgroundEntry(void *work, void *block) { assert(work && block); ++bac
 void submitBackgroundEntry(void *work, int mode) { assert(work && !mode); ++submitted; }
 void closeBackgroundEntry(void *work) { assert(work); ++closed; }
 
-void setModelLights(ModelLighting *model, int a, int b, int c, int d, int ambient)
+void setModelLights(ModelLighting *model, unsigned short a, unsigned short b, unsigned short c,
+                     unsigned short d, unsigned short ambient)
 {
     assert(!ambient);
     if (currentStage == 4)

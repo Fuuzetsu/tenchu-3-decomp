@@ -284,7 +284,8 @@ void initLegacyItem(ModelLighting *model, const int *offset, unsigned variant, i
     model->legacy->materialCount = 2;
     ++loaded;
 }
-void setModelLights(ModelLighting *model, int a, int b, int c, int d, int ambient)
+void setModelLights(ModelLighting *model, unsigned short a, unsigned short b, unsigned short c,
+                     unsigned short d, unsigned short ambient)
 {
     int slot = model - menu->models;
     assert(a == 1 && b == 2 && c == 3 && d == 4 && ambient == 0);

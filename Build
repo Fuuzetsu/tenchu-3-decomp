@@ -84,6 +84,8 @@ case "${1:-}" in
     .build/test-event_actor
     bash tools/tests/event_commands.sh
     .build/test-event_commands
+    bash tools/tests/event_track.sh
+    .build/test-event_track
     bash tools/tests/areas.sh
     .build/test-areas
     bash tools/tests/maps.sh

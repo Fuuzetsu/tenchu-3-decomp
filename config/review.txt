@@ -523,6 +523,7 @@
 000b7a50 000b8530 reviewed Mission events, scene files and captions
 000b8610 000b99d0 reviewed Scene playback and sound banks
 000b9a50 000b9a50 reviewed Scene command interpreter
+000bacd0 000bacd0 reviewed Actor command interpreter
 000bc300 000bc420 reviewed Stage cut commands and particle tasks
 000bc560 000bc560 reviewed Ground circle and mirror capture
 000bc5e0 000bc670 reviewed Stage cut commands and particle tasks

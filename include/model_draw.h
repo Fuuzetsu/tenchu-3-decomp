@@ -19,7 +19,8 @@ void saveModelProjection();
 void setBoundsTransform(const Matrix4 *transform);
 void transformBound(Vec4 *out, const Vec4 *in);
 void updateModelBounds(ModelLighting *model);
-void setModelLights(ModelLighting *model, int first, int second, int third, int fourth, int ambient);
+void setModelLights(ModelLighting *model, unsigned short first, unsigned short second,
+                     unsigned short third, unsigned short fourth, unsigned short ambient);
 void attachModel(ModelLighting *model, ModelLighting *parent, int joint, int mode);
 int drawModel(ModelLighting *model, int mode);
 int submitModelNode(ModelDrawNode *node, int mode);
