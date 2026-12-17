@@ -31,6 +31,9 @@
       '';
     in {
       devShells.${system}.default = pkgs.mkShellNoCC {
+        # Host tests never link libraries from this shell's output. Adding
+        # its rpath splits checkout names containing spaces into linker inputs.
+        NIX_NO_SELF_RPATH = "1";
         packages = [ msvc pkgs.stdenv.cc python pkgs.ruff pkgs.git pkgs.ripgrep
           pkgs.gitleaks pkgs.actionlint ];
       };

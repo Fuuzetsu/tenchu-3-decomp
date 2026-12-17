@@ -25,14 +25,21 @@ jobs:
 
       - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
 
-      - name: Check current and historical files
+      - name: Lint workflow, audit history and package the committed source
         run: |
-          ./dev.sh python3 tools/check_publication.py --history
-          ./dev.sh gitleaks git . --log-opts=--all --redact --no-banner
           ./dev.sh actionlint
+          ./dev.sh python3 tools/package_source.py
 
-      - name: Run tool and host tests
-        run: ./dev.sh ./Build test
+      - name: Run tool and host tests in an unpacked path with spaces
+        run: |
+          release="tenchu-3-decomp-$(git rev-parse HEAD | cut -c1-12)"
+          dest="$RUNNER_TEMP/Tenchu Xbox"
+          mkdir -p "$dest"
+          cd .build/release
+          sha256sum -c "$release.tar.gz.sha256"
+          tar -xzf "$release.tar.gz" -C "$dest"
+          cd "$dest/$release"
+          ./dev.sh ./Build test
 
       - name: Check every compiled source contribution without retail files
         run: ./dev.sh ./Build check-sources
