@@ -9626,3 +9626,23 @@ They check shared edges, both warning paths, lift reversal,
 gear stops, crush timing, reset and the ceiling response. Camera,
 sound, vibration and rendering use test callbacks. AddressSanitizer
 and UBSan pass.
+
+## Charm projectiles and warp aiming
+
+The BS06 charm controller stores its collision body separately
+from the flying ofuda effect. The spread waits for proximity,
+range or split-screen input. The delayed shot traces and counts
+distance even on zero-motion updates. A diving shot that reaches
+its range adds a second entry to the actor list. The normal
+timeout removes one at each cleanup step. Terrain and body
+impacts take separate exits.
+
+Warp aiming measures from the supplied position. Its tolerance
+selects a return code, while the entire wrapped angle is applied
+even when the target was outside that tolerance.
+
+Host tests cover both timing modes, exact proximity, split-screen
+input, phase delays, duplicate registration and removal, ground
+and body hits, stage end and aiming from an offset. They use the
+game task and body lists with test terrain, contact, joint, effect
+and audio callbacks. AddressSanitizer and UBSan pass.

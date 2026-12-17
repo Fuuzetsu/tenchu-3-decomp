@@ -15,6 +15,7 @@ void startBladeClash(Actor *target, Actor *instigator);
 int checkBladeClash(Actor *actor);
 void updatePlayerLockOn(Actor *actor);
 int turnToLockTarget(Actor *actor, float rate);
+int aimAtLockTarget(Actor *actor, float tolerance, float *heading, const Vec4 *origin);
 
 int grabCanBeReversed(Actor *actor);
 int cannotGrab(Actor *target);

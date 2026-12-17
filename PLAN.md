@@ -2795,3 +2795,9 @@ Matched 11 functions, 7,087 instruction bytes, 116 table
 bytes, 1,200 data bytes and four BSS bytes. The count is
 5,331 reviewed game candidates, 79 generated matches and 612
 unclassified entries.
+
+## Charm projectiles and warp aiming
+
+Recovered six functions, 4,006 instruction bytes, 56 table bytes
+and 18 data bytes. The count is 5,337 reviewed game candidates,
+79 generated matches and 606 unclassified entries.

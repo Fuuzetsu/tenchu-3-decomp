@@ -105,3 +105,23 @@ int turnToLockTarget(Actor *actor, float rate)
     }
     return result;
 }
+
+// Warp aiming reports the same alignment states as ordinary lock-on,
+// but the tolerance only affects the result. Apply the full turn.
+int aimAtLockTarget(Actor *actor, float tolerance, float *heading, const Vec4 *origin)
+{
+    int result = 0;
+    float angle;
+    if (!isPlayerActor(actor))
+        return result;
+    if (!(actor->buttons & RightTrigger))
+        return result;
+    if (actor->lockTarget) {
+        angle = headingFromOffset(actor->lockTarget->position.x - origin->x,
+                                  actor->lockTarget->position.z - origin->z);
+        angle = wrapAngle(angle - *heading);
+        result = absoluteValue(angle) <= tolerance ? 2 : 1;
+        *heading = wrapAngle(*heading + angle);
+    }
+    return result;
+}

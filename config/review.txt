@@ -302,6 +302,7 @@
 0007ddb0 0007ddb0 reviewed Enemy paired scenes
 0007dfe0 0007e070 reviewed Boss and duel attack commands
 0007e580 0007e580 reviewed Boss and duel combat decisions
+0007f0e0 0007fc20 reviewed Charm projectiles and warp aiming
 0007fff0 0007fff0 reviewed Equipment and direction attack selectors
 000809b0 000809b0 reviewed Equipment and direction attack selectors
 00080d80 00080d80 reviewed Equipment and direction attack selectors
@@ -867,6 +868,7 @@
 0020d200 0020e290 reviewed Character contact, targeting and grab selection
 0020e2f0 0020e2f0 reviewed Falling, landing and Wall Kick
 0020e400 0020e6f0 reviewed Character contact, targeting and grab selection
+0020e870 0020e870 reviewed Charm projectiles and warp aiming
 0020e970 0020eb30 reviewed Wall actions, camouflage and directional jumps
 0020eb60 0020f0a0 reviewed Joint kill selection and sight lines
 0020f100 0020f100 reviewed Stealth attack classification and rewards

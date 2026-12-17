@@ -185,6 +185,10 @@ case "${1:-}" in
         src/stage/{bounds,door_data,door_zone,event_bosses,scene_figures}.cpp src/collision/{body,body_list}.cpp \
         src/system/{block_pool,game_state,task}.cpp src/math/{angles,copy,distance,vector}.cpp -o .build/test-stage_fixtures
     .build/test-stage_fixtures
+    "${host[@]}" tools/tests/charm_shots.cpp \
+        src/stage/{actor_status,actor_vertical,charm_shots}.cpp src/collision/{body,body_list}.cpp \
+        src/system/{block_pool,game_state,task}.cpp src/math/{angles,copy,distance,vector}.cpp -o .build/test-charm_shots
+    .build/test-charm_shots
     "${host[@]}" tools/tests/boss_attacks.cpp \
         src/stage/{boss_attacks,enemy_notice}.cpp src/items/carried.cpp \
         src/math/{angles,vector,copy,products,distance}.cpp -o .build/test-boss_attacks

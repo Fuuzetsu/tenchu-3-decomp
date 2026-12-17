@@ -197,7 +197,14 @@ static void lockOn()
     gameFlags = Timing50Hz;
     assert(turnToLockTarget(&player, 0.25f) == 1 && player.lighting.rotation.y == -0.55f);
     assert(turnToLockTarget(&player, 2) == 2);
+    Vec4 origin = {100, 0, 100, 1};
+    float heading = 1;
+    assert(aimAtLockTarget(&player, 0.1f, &heading, &origin) == 1);
+    assert(std::fabs(heading) < 0.0001f);
+    assert(aimAtLockTarget(&player, 0.1f, &heading, &origin) == 2);
     player.buttons = 0;
+    heading = 1;
+    assert(!aimAtLockTarget(&player, 0.1f, &heading, &origin) && heading == 1);
     updatePlayerLockOn(&player);
     assert(!player.lockTarget);
     player.buttons = RightTrigger;
