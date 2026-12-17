@@ -22,6 +22,11 @@ int blendModelChannel(ModelLighting *model, int channel, int key, float duration
 
 void drawScreenQuad(int depth, unsigned color, int blend, int option)
 {
+    if (color == 0xff808080) {
+        assert(depth == 0xffffff && blend == 1 && option == 1);
+        ++captureFlashes;
+        return;
+    }
     assert(depth == 0xffffff && color == 0x40808080 && blend == 1 && option == 1);
     ++skipQuads;
 }

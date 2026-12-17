@@ -78,7 +78,7 @@ static void segmentBounds()
                 assert(actor.segmentStart.x == (primary == bool(renderFrame) ? -2 : -100));
             }
             item.id = 34;
-            item.children[1] = &item;
+            item.secondary = &item;
             for (int mask : {1, 9, 10}) {
                 actor.segmentStart.x = -100;
                 actor.lighting.renderFlags = 0x1000000 | (mask << 16);
@@ -87,7 +87,7 @@ static void segmentBounds()
                 assert(actor.segmentStart.x == (selected ? -2 : -100));
                 assert(!(actor.lighting.renderFlags & 0x1000000));
             }
-            item.children[1] = nullptr;
+            item.secondary = nullptr;
         }
     }
     highlightModel(&actor.lighting);

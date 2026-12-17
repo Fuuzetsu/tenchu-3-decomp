@@ -47,7 +47,7 @@ void redrawModelAttachment(void *data)
                         drawCaptureTrail(current);
                         break;
                     case 15: case 34: case 35:
-                        if (current->children[0])
+                        if (current->captureTrail)
                             updateCaptureTrail(current);
                         else
                             updateSolidTrail(current);

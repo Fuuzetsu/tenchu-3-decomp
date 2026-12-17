@@ -16,8 +16,8 @@ int actorDamageCategory(short category)
 void setAttachmentHighlight(ActorAttachment *item)
 {
     item->lighting.highlighted = 1;
-    if (item->children[1])
-        item->children[1]->lighting.highlighted = 1;
+    if (item->secondary)
+        item->secondary->lighting.highlighted = 1;
 }
 
 void resetActionState(Actor *actor)

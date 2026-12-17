@@ -150,7 +150,7 @@ static void checkFalling(ActorType *type)
     actor.playerIndex = 2;
     actor.attachment = &attachment;
     actor.health = 45;
-    attachment.children[1] = &other;
+    attachment.secondary = &other;
     attachment.lighting.highlighted = other.lighting.highlighted = 1;
     stageActors.activeEnemies = 1;
     assert(!checkStageResponse(&actor) && !updateFallingActor(&actor));

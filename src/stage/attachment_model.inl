@@ -111,7 +111,7 @@
                 updateCaptureTrail(s.item);
                 break;
             case 15: case 34: case 35:
-                if (s.item->children[0])
+                if (s.item->captureTrail)
                     updateCaptureTrail(s.item);
                 else
                     updateSolidTrail(s.item);

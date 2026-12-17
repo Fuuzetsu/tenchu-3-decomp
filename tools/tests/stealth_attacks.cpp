@@ -215,7 +215,7 @@ static void stealthVictims()
             reset();
             ActorAttachment weapon = {}, child = {};
             first.attachment = &weapon;
-            weapon.children[1] = &child;
+            weapon.secondary = &child;
             weapon.lighting.highlighted = child.lighting.highlighted = 1;
             first.stealth.other = &player;
             player.category = index + 2;

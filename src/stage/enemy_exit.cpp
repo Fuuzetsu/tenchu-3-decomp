@@ -56,16 +56,16 @@ void cancelSikiAttack(Actor *actor)
 void clearPairedCaptureTrails(Actor *actor)
 {
     if (actor->attachment) {
-        actor->attachment->children[0] = 0;
-        if (actor->attachment->children[1])
-            actor->attachment->children[1]->children[0] = 0;
+        actor->attachment->captureTrail = 0;
+        if (actor->attachment->secondary)
+            actor->attachment->secondary->captureTrail = 0;
     }
 }
 
 void clearCaptureTrail(Actor *actor)
 {
     if (actor->attachment)
-        actor->attachment->children[0] = 0;
+        actor->attachment->captureTrail = 0;
 }
 
 // Indexed by character, including the alternate playable versions.

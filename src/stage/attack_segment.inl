@@ -90,7 +90,7 @@
 #else
         PAIRED_MODELS:
 #endif
-            if (!item->children[1])
+            if (!item->secondary)
                 break;
         default:
             item->parentModel->renderFlags &= ~0x1000000;

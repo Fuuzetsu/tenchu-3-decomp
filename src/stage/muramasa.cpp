@@ -28,7 +28,7 @@ Muramasa *createMuramasa(EquipmentAttachment *item)
         return
 
 #define LAST(item) (((item)->trailIndex - 1) & 7)
-#define SECOND ((EquipmentAttachment *)current->item->children[1])
+#define SECOND ((EquipmentAttachment *)current->item->secondary)
 
 void updateMuramasa(void *data)
 {

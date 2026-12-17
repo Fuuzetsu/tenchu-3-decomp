@@ -369,15 +369,22 @@
 00090960 00090ec0 reviewed BS13 and BS19 strikes, throws and Hadou
 00091180 00091180 reviewed Enemy decisions, guard conversations and action cleanup
 000911d0 000912e0 reviewed Boss and duel attack commands
+00091300 00091300 reviewed BS21 attacks and combo decisions for BS21 and BS22
 00091c40 00091c40 reviewed Boss and duel combat decisions
 000923b0 000924b0 reviewed Attack chains and three-hit timing
+000925f0 000925f0 reviewed BS21 attacks and combo decisions for BS21 and BS22
 000927c0 000927c0 reviewed Equipment and direction attack selectors
+00092820 00092ad0 reviewed BS21 attacks and combo decisions for BS21 and BS22
 00092b40 00092c40 reviewed Attack chains and three-hit timing
 00092d80 00092d80 reviewed Equipment and direction attack selectors
+00092de0 00092de0 reviewed BS21 attacks and combo decisions for BS21 and BS22
 00092f20 00092f20 reviewed Equipment and direction attack selectors
+00092f80 00092f80 reviewed BS21 attacks and combo decisions for BS21 and BS22
 00093030 00093030 reviewed Equipment and direction attack selectors
+00093090 00093600 reviewed BS21 attacks and combo decisions for BS21 and BS22
 00093a50 00093a50 reviewed Enemy decisions, guard conversations and action cleanup
 00093a80 00093b20 reviewed Boss and duel attack commands
+00093c00 00093c00 reviewed BS21 attacks and combo decisions for BS21 and BS22
 00095370 00095370 reviewed Boss and duel combat decisions
 000964d0 000964d0 reviewed Equipment and direction attack selectors
 000972b0 000972b0 reviewed Equipment and direction attack selectors

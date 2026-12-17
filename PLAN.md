@@ -2856,3 +2856,9 @@ functions, 79 generated matches and 522 unclassified entries.
 Recovered 17 functions, 9,854 instruction bytes, 386 table
 bytes and 312 data bytes. The survey counts 5,438 reviewed
 game functions, 79 generated matches and 505 unclassified entries.
+
+## BS21 attacks and combo decisions for BS21 and BS22
+
+Recovered 10 functions, 11,697 instruction bytes, 860 table
+bytes and 96 data bytes. The survey counts 5,448 reviewed
+game functions, 79 generated matches and 495 unclassified entries.

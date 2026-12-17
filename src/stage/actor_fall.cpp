@@ -85,8 +85,8 @@ void displayActorHealth(Actor *actor, Actor *source, int extended, unsigned flag
 void clearAttachmentHighlight(ActorAttachment *attachment)
 {
     attachment->lighting.highlighted = 0;
-    if (attachment->children[1])
-        attachment->children[1]->lighting.highlighted = 0;
+    if (attachment->secondary)
+        attachment->secondary->lighting.highlighted = 0;
 }
 
 

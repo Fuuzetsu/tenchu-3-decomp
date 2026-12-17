@@ -125,7 +125,7 @@ static void pairs()
     const int flipped[] = {6, 7, 19, 20, 28};
     for (int id : flipped) {
         ActorAttachment *item = start(id);
-        ActorAttachment *child = item->children[1];
+        ActorAttachment *child = item->secondary;
         assert(taskCount == 4 && child->id == id && child->mode == 7);
         assert(child->lighting.rotation.y == 3.1415927f);
         assert(child->lighting.rotation.x == (id == 19 ? 0 : 3.1415927f));
@@ -143,7 +143,7 @@ static void pairs()
         ActorAttachment *item = start(id);
         assert(item->size == sizeof(ActorAttachment) && item->update == updatePairedAttachment);
         assert(item->mode == (id == 24 ? 9 : 5));
-        ActorAttachment *child = item->children[1];
+        ActorAttachment *child = item->secondary;
         assert(child->mode == (id == 24 ? 4 : 7) && child->id == (id == 24 ? 18 : 15));
         runTasks(0);
         assert(item->phase == 1 && item->alternate == redrawPairedAttachment);
@@ -165,10 +165,10 @@ static void pairs()
 static void reuse()
 {
     ActorAttachment *item = start(7);
-    ActorAttachment *child = item->children[1];
+    ActorAttachment *child = item->secondary;
     runTasks(0);
     assert(replaceAttachment(6, 7, item) == item);
-    assert(!item->children[1] && child->update == retireAttachment);
+    assert(!item->secondary && child->update == retireAttachment);
     assert(item->phase == 100 && !item->alternate && !item->trailIndex);
     assert(item->lighting.rotation.z == 3.1415927f && !item->lighting.rotation.y);
     runTasks(0);
@@ -179,15 +179,15 @@ static void reuse()
     assert(item->phase == 1 && calls.opened == 3 && taskCount == 3);
     assert(replaceAttachment(18, 5, item) == item && item->mode == 4);
     ActorAttachment *other = replaceAttachment(34, 5, item);
-    assert(other != item && other->children[1]->id == 35);
+    assert(other != item && other->secondary->id == 35);
     actor.lighting.renderFlags = 0x600000;
     runTasks(0);
     assert(calls.twin == 2 && !calls.normal && calls.solidSteps == 2);
-    other->children[0] = item;
+    other->captureTrail = 1;
     runTasks(1);
     assert(calls.captureSteps == 1 && calls.solidSteps == 3);
     assert(replaceAttachment(0, 5, other) != other);
-    assert(other->children[1]->update == retireAttachment);
+    assert(other->secondary->update == retireAttachment);
 }
 
 static void emptyHands()
@@ -284,7 +284,7 @@ static void network()
     host = false;
     emptyHands();
     ActorAttachment *item = start(24);
-    ActorAttachment *child = item->children[1];
+    ActorAttachment *child = item->secondary;
     assert(item->update == updateRemotePair && child->update == updateRemoteAttachment);
     actor.lighting.renderFlags = 0x600000;
     runTasks(0);

@@ -20,8 +20,8 @@ ActorAttachment *createAttachment(int id, int mode, ModelLighting *model, Actor 
     current->phase = 0;
     current->id = id;
     current->trailIndex = 0;
-    current->children[0] = 0;
-    current->children[1] = 0;
+    current->captureTrail = 0;
+    current->secondary = 0;
     current->trailFrame = 0;
     current->owner = actor;
     current->parentModel = model;
@@ -35,7 +35,7 @@ ActorAttachment *createAttachment(int id, int mode, ModelLighting *model, Actor 
     switch (id) {
     case 24:
         current->mode = 9;
-        current->children[1] = createAttachment(18, 5, model, actor);
+        current->secondary = createAttachment(18, 5, model, actor);
         current->update = updatePairedAttachment;
         break;
     case 18:
@@ -45,13 +45,13 @@ ActorAttachment *createAttachment(int id, int mode, ModelLighting *model, Actor 
         break;
     case 19:
         if (mode == 5)
-            current->children[1] = createAttachment(19, 7, model, actor);
+            current->secondary = createAttachment(19, 7, model, actor);
         else
             current->lighting.rotation.y = 3.1415927f;
         break;
     case 6: case 7: case 20: case 28:
         if (mode == 5)
-            current->children[1] = createAttachment(id, 7, model, actor);
+            current->secondary = createAttachment(id, 7, model, actor);
         else {
             current->lighting.rotation.x = 3.1415927f;
             current->lighting.rotation.y = 3.1415927f;
@@ -59,15 +59,15 @@ ActorAttachment *createAttachment(int id, int mode, ModelLighting *model, Actor 
         break;
     case 14:
         current->update = updatePairedAttachment;
-        current->children[1] = createAttachment(15, 7, model, actor);
-        current->children[1]->lighting.rotation.y = 3.1415927f;
-        current->children[1]->lighting.rotation.x = 3.1415927f;
+        current->secondary = createAttachment(15, 7, model, actor);
+        current->secondary->lighting.rotation.y = 3.1415927f;
+        current->secondary->lighting.rotation.x = 3.1415927f;
         break;
     case 0: case 3:
         current->update = updateEmptyAttachment;
         break;
     case 34:
-        current->children[1] = createAttachment(35, 7, model, actor);
+        current->secondary = createAttachment(35, 7, model, actor);
     }
     if (onlineSessionActive() && !isSessionHost()) {
         switch (id) {
@@ -98,9 +98,9 @@ void retireAttachment(void *data)
 }
 
 #define RETIRE_CHILD()                                    \
-    current->children[1]->update = retireAttachment;        \
-    current->children[1]->alternate = 0;                   \
-    current->children[1]->phase = 0
+    current->secondary->update = retireAttachment;        \
+    current->secondary->alternate = 0;                    \
+    current->secondary->phase = 0
 
 ActorAttachment *replaceAttachment(int id, int mode, ActorAttachment *current)
 {
@@ -119,14 +119,14 @@ ActorAttachment *replaceAttachment(int id, int mode, ActorAttachment *current)
         newItem = createAttachment(id, mode, current->parentModel, current->owner);
         return newItem;
     }
-    if (current->children[1]) {
+    if (current->secondary) {
         RETIRE_CHILD();
     }
     current->phase = 100;
     current->id = id;
     current->trailIndex = 0;
-    current->children[0] = 0;
-    current->children[1] = 0;
+    current->captureTrail = 0;
+    current->secondary = 0;
     current->trailFrame = 0;
     current->mode = mode;
     zeroVector(&current->lighting.rotation);
@@ -143,13 +143,13 @@ ActorAttachment *replaceAttachment(int id, int mode, ActorAttachment *current)
         break;
     case 19:
         if (mode == 5)
-            current->children[1] = createAttachment(19, 7, current->parentModel, current->owner);
+            current->secondary = createAttachment(19, 7, current->parentModel, current->owner);
         else
             current->lighting.rotation.y = 3.1415927f;
         break;
     case 6: case 7: case 20: case 28:
         if (mode == 5)
-            current->children[1] = createAttachment(id, 7, current->parentModel, current->owner);
+            current->secondary = createAttachment(id, 7, current->parentModel, current->owner);
         else
             current->lighting.rotation.z = 3.1415927f;
     }
@@ -158,7 +158,7 @@ ActorAttachment *replaceAttachment(int id, int mode, ActorAttachment *current)
 
 void freeAttachment(ActorAttachment *current)
 {
-    if (current->children[1]) {
+    if (current->secondary) {
         RETIRE_CHILD();
     }
     current->update = retireAttachment;

@@ -1,3 +1,4 @@
+#include "bs21_actions.h"
 #include "bs13_actions.h"
 #include "duel.h"
 #include "attack_selection.h"
@@ -44,7 +45,7 @@ void playActorVoice(Actor *actor, int voice)
 {
     if (voice == 12)
         ++defeatVoices;
-    else if (voice == 8 || voice == 9 || (actor == &player && (voice == 10 || voice == 11)))
+    else if (voice == 8 || voice == 9 || (actor == &player && (voice == 10 || voice == 11 || voice == 19)))
         hitVoice = voice;
     else
         assert(actor == &first && voice == 10);
@@ -517,5 +518,103 @@ static void sharedGrabs()
         player.flags |= AnimationEnded;
         bs19ArmCapture(&player);
         assert(player.action == 3 && !player.partner);
+    }
+}
+
+static int captureFlashes;
+
+static void bs21Captures()
+{
+    ActorAttachment weapon = {};
+    for (int id : {15, 17, 21}) {
+        reset();
+        player.attachment = &weapon;
+        weapon.id = id;
+        player.grabPartner = player.shotSubject = &first;
+        actions[77] = selectBs21Held;
+        beginGrabbedAction(&first, &player);
+        first.updateAction(&first);
+        if (id != 15) {
+            assert(first.updateAction == standardEnemyHeld);
+            continue;
+        }
+        assert(first.updateAction == bs21Held && first.phase == 1);
+        bs21Grab(&player);
+        bs21Held(&first);
+        assert(player.partner == &first && first.animation == 190);
+        hitVoice = 0;
+        for (int frame : {1, 2}) {
+            player.lighting.frame = frame;
+            bs21Grab(&player);
+            assert(hitVoice == (frame == 1 ? 0 : 19));
+        }
+        sounds = 0;
+        for (int frame : {12, 13, 99, 100}) {
+            first.lighting.frame = frame;
+            bs21Held(&first);
+            assert(bool(first.partner) == (frame < 100));
+            assert(sounds == (frame >= 13));
+            if (sounds)
+                assert(lastSound == 33);
+        }
+        first.flags |= ActorLanded | AnimationEnded;
+        player.flags |= AnimationEnded;
+        bs21Held(&first);
+        bs21Grab(&player);
+        assert(first.action == 3 && player.action == 3 && !(player.combatFlags & 0x30040));
+    }
+    ActorFrameEvent event = {0, FrameVoice};
+    ActorFrameEvent *lists[16] = {};
+    lists[15] = &event;
+    for (int interrupted : {0, 1, 2}) {
+        reset();
+        player.type->eventLists = lists;
+        player.shotSubject = &first;
+        first.shotTarget = first.grabPartner = &player;
+        first.sharedAnimations = player.animations;
+        player.action = 38;
+        first.action = 39;
+        bs21Capture(&player);
+        bs21CaptureVictim(&first);
+        bs21CaptureVictim(&first);
+        assert(first.animation == 194 && first.cameraMode == 49 && first.shotId == 53);
+        captureFlashes = 0;
+        for (int frame : {6, 7, 8}) {
+            player.lighting.frame = frame;
+            bs21Capture(&player);
+            assert(captureFlashes == (frame >= 7));
+        }
+        if (interrupted == 1) {
+            first.action = 3;
+            bs21Capture(&player);
+            assert(player.phase == 100);
+            bs21Capture(&player);
+            assert(player.animation == 5 && player.phase == 101);
+        } else {
+            player.lighting.frame = first.lighting.frame = 349;
+            landings = 0;
+            if (interrupted == 2)
+                player.action = 3;
+            bs21CaptureVictim(&first);
+            assert(!landings);
+            if (interrupted == 2) {
+                assert(first.phase == 100);
+                actions[73] = active;
+                bs21CaptureVictim(&first);
+                assert(first.action == 73 && player.damageFlags == 0x8f0002);
+                continue;
+            }
+            assert(first.phase == 2);
+            player.lighting.frame = first.lighting.frame = 350;
+            first.flags |= AnimationEnded;
+            bs21CaptureVictim(&first);
+            assert(landings == 1 && first.phase == 4 && first.animation == 41);
+            assert(first.impact.getUpAnimation == 42 && first.enemyDelay == 59);
+        }
+        player.flags |= AnimationEnded;
+        bs21Capture(&player);
+        assert(player.action == 3 && !(player.combatFlags & 0x30040));
+        if (!interrupted)
+            assert(!player.partner);
     }
 }

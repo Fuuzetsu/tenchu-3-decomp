@@ -9861,3 +9861,31 @@ arm capture, both timing modes, interruption, actor and terrain
 impacts, range and stage shutdown. They use the game task and
 body lists with controlled inputs, session state, traces and
 audiovisual callbacks. AddressSanitizer and UBSan pass.
+
+## BS21 attacks and combo decisions for BS21 and BS22
+
+BS21's charge writes 1 to the weapon and its optional companion
+while turning, then clears both when the rush starts. The trail
+renderer and the exit callbacks read or clear the same field.
+This identifies the word before the secondary attachment pointer
+as a capture trail flag. The rush loses ten percent of its speed
+per update after frame 13.
+
+The ordinary grab plays its voice from frame 2 and the victim
+sound from frame 13. It separates the actors at frame 100.
+The longer capture flashes on frame 7. The holder's frame 350
+ends the escape check. The victim's own frame 350 triggers the
+material effect. An early interruption selects a recovery clip
+for the holder or dispatches the victim's hit reaction immediately.
+
+Both decision routines save the route in the behavior phase and
+replace the variant with a chain length. Hits can extend the
+planned sequence. BS21 can queue actions 20, 21 or 22 instead
+of another swing. BS22 routes 60 and 70 fall through to route
+80's length selection using the same roll. Their input patterns
+and maximum number of strikes still differ.
+
+The host fixtures exercise every initial roll on all 11 routes,
+directional input sequences, the 80 and 95 percent hit thresholds,
+queued attacks, both trail configurations, release and interruption
+of the two captures. AddressSanitizer and UBSan pass.

@@ -45,7 +45,7 @@ static void checkMuramasa()
     EquipmentAttachment weapon = {}, child = {};
     ModelLighting owner = {};
     weapon.parentModel = &owner;
-    weapon.children[1] = &child;
+    weapon.secondary = &child;
     weapon.trailIndex = 0;
     child.trailIndex = 4;
     weapon.trail[7][0] = {10, -10, 200, 1};
@@ -89,7 +89,7 @@ static void checkMuramasa()
     breeze.velocity = {3, 0, 0, 0};
     stageWind = &breeze;
     weapon.id = 4;
-    weapon.children[1] = nullptr;
+    weapon.secondary = nullptr;
     gameFlags = 0;
     tick();
     assert(blade->secondBase.x == 10 && blade->secondReach.x == 100);

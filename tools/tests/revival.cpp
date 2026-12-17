@@ -152,7 +152,7 @@ static void checkRevivalAction()
             assert(actor.phase == 5 && actor.revival.destination.y == 15);
             ActorAttachment second = {};
             equipmentForUse = {};
-            equipmentForUse.children[1] = &second;
+            equipmentForUse.secondary = &second;
             healthAfterChange[0] = 7;
             flashDraws = 0;
             actor.updateAction(&actor);
@@ -169,7 +169,7 @@ static void checkRevivalAction()
             actor.flags |= AnimationEnded;
             actor.updateAction(&actor);
             assert(actor.action == 3);
-            equipmentForUse.children[1] = nullptr;
+            equipmentForUse.secondary = nullptr;
             unregisterPlayer(0);
             unregisterWorldItem(item);
             releaseWorldItem(item);

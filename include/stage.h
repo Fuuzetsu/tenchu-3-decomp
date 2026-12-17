@@ -17,7 +17,8 @@ struct ActorAnimation {
 struct ActorFrameEvent;
 
 struct ActorAttachment : AttachedBody {
-    ActorAttachment *children[2];
+    int captureTrail;
+    ActorAttachment *secondary;
     union {
         struct { Vec4 endpoints[2], previousEndpoints[2]; };
         Vec4 sweep[4];

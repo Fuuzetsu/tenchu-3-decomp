@@ -1,3 +1,4 @@
+#include "bs21_actions.h"
 #include "bs13_actions.h"
 #include "duel.h"
 #include "gunshot.h"
@@ -965,6 +966,160 @@ static void pairedStrikes()
     assert(!fighter.buttons);
 }
 
+static void bossChainChoices()
+{
+    // Probabilities are percentages. Exercise every roll for the initial
+    // length, including the fallthrough from routes 60 and 70 into 80.
+    struct Route {
+        ActorAction decide;
+        int route, two, three, four, five;
+    };
+    const Route routes[] = {
+        {chooseBs21Chain, 10, 15, 45, 70, 100},
+        {chooseBs21Chain, 20, 20, 70, 100, 100},
+        {chooseBs21Chain, 30, 0, 0, 100, 100},
+        {chooseBs22Chain, 10, 15, 55, 100, 100},
+        {chooseBs22Chain, 20, 10, 45, 100, 100},
+        {chooseBs22Chain, 30, 5, 25, 55, 100},
+        {chooseBs22Chain, 40, 0, 20, 50, 100},
+        {chooseBs22Chain, 50, 0, 0, 40, 55},
+        {chooseBs22Chain, 60, 0, 0, 20, 60},
+        {chooseBs22Chain, 70, 0, 0, 20, 60},
+        {chooseBs22Chain, 80, 0, 0, 20, 60}
+    };
+    duelHit = 0;
+    for (auto &r : routes) {
+        for (roll = 0; roll < 100; ++roll) {
+            reset(false);
+            fighter.attackVariant = r.route;
+            fighter.lighting.frame = first.firstFrame - 1;
+            r.decide(&fighter);
+            assert(fighter.behaviorPhase == r.route && !fighter.buttons);
+            int length = 1 + (roll >= r.two) + (roll >= r.three) + (roll >= r.four) + (roll >= r.five);
+            assert(fighter.attackVariant == length);
+        }
+    }
+    for (int route : {10, 80}) {
+        int odds = route == 80 ? 95 : 80;
+        for (roll = odds - 1; roll <= odds; ++roll) {
+            reset(false);
+            fighter.behaviorPhase = route;
+            fighter.attackVariant = 1;
+            duelHit = 1;
+            chooseBs22Chain(&fighter);
+            assert(fighter.behaviorPhase == route + 1);
+            duelHit = 0;
+            fighter.lighting.frame = first.firstFrame;
+            chooseBs22Chain(&fighter);
+            assert(fighter.attackVariant == (roll == odds ? 1 : route == 80 ? 5 : 3));
+            assert(fighter.behaviorPhase == (roll == odds ? 100 : route + 2));
+        }
+    }
+    const char *inputs[] = {"XX", "DD", "DXX", "XXD", "XXXX", "DX", "DDX", "DDDX"};
+    for (int i = 0; i < 8; ++i) {
+        reset(false);
+        fighter.behaviorPhase = (i + 1) * 10;
+        fighter.combatFlags = InhibitPatrolAction;
+        fighter.lighting.frame = first.firstFrame;
+        fighter.attackVariant = 5;
+        fighter.phase = 1;
+        for (const char *key = inputs[i]; *key; ++key) {
+            fighter.buttons = 0;
+            chooseBs22Chain(&fighter);
+            assert(fighter.buttons == unsigned(*key == 'X' ? ButtonX : ButtonX | Down));
+            ++fighter.phase;
+        }
+        chooseBs22Chain(&fighter);
+        assert(fighter.behaviorPhase != 100);
+        ++fighter.phase;
+        chooseBs22Chain(&fighter);
+        assert(fighter.behaviorPhase == 100);
+        chooseBs22Chain(&fighter);
+        assert(!fighter.combatFlags);
+    }
+    for (int route : {10, 20, 30}) {
+        for (int alternate : {0, 1}) {
+            reset(false);
+            fighter.attackVariant = route;
+            fighter.phase = 1;
+            fighter.lighting.frame = first.firstFrame;
+            roll = 99;
+            chooseBs21Chain(&fighter);
+            assert(fighter.buttons == ButtonX);
+            fighter.buttons = 0;
+            fighter.phase = 2;
+            target.stateFlags = 0x4000;
+            duelHit = 1;
+            roll = alternate ? 9 : 10;
+            chooseBs21Chain(&fighter);
+            duelHit = 0;
+            if (alternate && route != 30) {
+                assert(fighter.queuedInput == 0x20000 && fighter.behaviorPhase == 100);
+            } else if (route == 10) {
+                assert(fighter.buttons == ButtonX);
+                fighter.phase = 3;
+                chooseBs21Chain(&fighter);
+                assert(fighter.queuedInput == 2);
+            } else if (route == 20) {
+                assert(fighter.queuedInput == 4);
+            } else {
+                assert(fighter.queuedInput == 0x20000);
+                targetTurns = 0;
+                chooseBs21Chain(&fighter);
+                assert(targetTurns == 1);
+            }
+        }
+    }
+    target.stateFlags = 0;
+}
+
+static void bs21Strikes()
+{
+    ActorAttachment other = {};
+    for (bool paired : {false, true}) {
+        reset(false);
+        fighter.actionBlends = blends;
+        fighter.attachment = &attachment;
+        attachment.secondary = paired ? &other : nullptr;
+        targetTurns = 0;
+        bs21Charge(&fighter);
+        assert(fighter.animation == 191 && played == lists[13] && targetTurns == 1);
+        assert(attachment.captureTrail && other.captureTrail == paired);
+        fighter.flags |= AnimationEnded;
+        bs21Charge(&fighter);
+        assert(fighter.animation == 192 && played == lists[14] && targetTurns == 2);
+        assert(!attachment.captureTrail && !other.captureTrail);
+        for (int frame : {13, 14}) {
+            fighter.lighting.frame = frame;
+            bs21Charge(&fighter);
+            assert(fighter.slideSpeed == (frame == 13 ? 15 : 13.5f));
+        }
+        fighter.flags |= AnimationEnded;
+        bs21Charge(&fighter);
+        assert(fighter.action == 3 && !fighter.combatFlags);
+    }
+    attachment.secondary = nullptr;
+    type.character = 106;
+    actions[58] = bs21Attack58;
+    for (int frame : {-1, 0, 34, 35, 36, 37, 60, 61}) {
+        reset(false);
+        fighter.actionBlends = blends;
+        fighter.attachment = &attachment;
+        fighter.action = 59;
+        bs21Attack59(&fighter);
+        assert(fighter.animation == 115 && fighter.events == lists[7]);
+        fighter.lighting.frame = frame;
+        fighter.queuedInput = 2;
+        bs21Attack59(&fighter);
+        assert((fighter.movement.z < 0) == (frame >= 0 && frame <= 36));
+        assert((fighter.action == 58) == (frame >= 35 && frame <= 60));
+        if (fighter.action == 58) {
+            fighter.updateAction(&fighter);
+            assert(fighter.animation == 114 && blend == 3 && fighter.events[1].frame == 8);
+        }
+    }
+}
+
 int main()
 {
     windows();
@@ -979,4 +1134,6 @@ int main()
     duelDecisions();
     duelChains();
     pairedStrikes();
+    bossChainChoices();
+    bs21Strikes();
 }

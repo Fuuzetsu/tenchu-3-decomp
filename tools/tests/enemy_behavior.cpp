@@ -363,9 +363,9 @@ static void exits()
         controlLocks = 17;
         first.enemyEffects[3] = i == 29 ? (Task *)&kim : i == 43 ? (Task *)&poison : (Task *)&trail;
         first.attachment = &left;
-        left.children[0] = &left;
-        left.children[1] = &right;
-        right.children[0] = &right;
+        left.captureTrail = 1;
+        left.secondary = &right;
+        right.captureTrail = 1;
         exitCode = 0;
         enemyExitActions[i](&first);
         switch (i) {
@@ -379,10 +379,10 @@ static void exits()
             assert(exitCode == 61);
             break;
         case 104: case 106:
-            assert(!left.children[0] && !right.children[0]);
+            assert(!left.captureTrail && !right.captureTrail);
             break;
         case 105: case 107:
-            assert(!left.children[0] && right.children[0]);
+            assert(!left.captureTrail && right.captureTrail);
             break;
         default:
             assert(exitCode == i);
