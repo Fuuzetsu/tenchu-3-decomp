@@ -655,6 +655,7 @@
 001bd320 001bd4d0 reviewed Attack chains and three-hit timing
 001bd530 001bda10 reviewed Fire breath and moving contacts
 001be6f0 001be6f0 reviewed Remaining regular enemy combat responses
+001c02e0 001c02e0 reviewed Player movement and evasion
 001c05a0 001c05a0 reviewed Enemy decisions, guard conversations and action cleanup
 001c0f70 001c0f70 reviewed Remaining regular enemy combat responses
 001c1eb0 001c1eb0 reviewed Remaining regular enemy combat responses
@@ -1208,7 +1209,9 @@
 0025a2d0 0025a2d0 reviewed Strikes and grappling hook follow-up
 0025a3e0 0025a3e0 reviewed Equipment and direction attack selectors
 0025a440 0025a440 reviewed Guard impact, breaks and parries
+0025a610 0025b7e0 reviewed Player movement and evasion
 0025b830 0025b830 reviewed Falling, landing and Wall Kick
+0025b890 0025bbf0 reviewed Player movement and evasion
 0025c110 0025c740 reviewed Character grab actions
 0025e2d0 0025e2d0 reviewed Aerial and step attacks and all six stealth reactions
 0025e8a0 0025eb90 reviewed Hit reactions and Ukemi
@@ -1355,18 +1358,23 @@
 00296170 00296270 reviewed Actor status and positioning
 00296340 00296340 reviewed Mission skills and ability menu
 002963c0 002965c0 reviewed Actor status and positioning
+002965d0 002965d0 reviewed Player movement and evasion
 002967b0 002967b0 reviewed Falling, landing and Wall Kick
+00296820 00296820 reviewed Player movement and evasion
 00296880 00296880 reviewed Actor command histories
 002968d0 00296920 reviewed Wall actions, camouflage and directional jumps
 00296970 002969c0 reviewed Hit reactions and Ukemi
 00296a10 00296ad0 reviewed Actor aim, hook casts and grapple movement
+00296b10 00296c10 reviewed Player movement and evasion
 00296c50 00296cc0 reviewed Starting an enemy task
+00296d00 00296d00 reviewed Player movement and evasion
 00296f60 00296f60 reviewed Falling, landing and Wall Kick
 002976b0 00297a10 reviewed Stealth attack classification and rewards
 00297ac0 00298600 reviewed Stealth kill playback and early exits
 00298620 00298dd0 reviewed Stealth approaches and Tesshu’s needle
 00298f50 0029b290 reviewed Wall actions, camouflage and directional jumps
 0029c7a0 0029c7a0 reviewed Wall probing, alignment and attachment
+0029cc20 0029cc20 reviewed Player movement and evasion
 0029cdc0 0029d0f0 reviewed Actor command histories
 0029d340 0029d340 reviewed Enemy updates and frame playback
 0029d430 0029d430 reviewed Actor command histories

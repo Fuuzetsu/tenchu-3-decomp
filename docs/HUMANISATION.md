@@ -9311,3 +9311,36 @@ session packet, signal, cursor and statistics code. It also checks
 the score limits, rank icons, notice dismissal and confirmation,
 a peer quitting during the prompt, and a forced session exit.
 AddressSanitizer and UBSan pass. No live service is involved.
+
+## Player movement and evasion
+
+The movement code reads a stride offset at character type +0x2c.
+The adjacent ledge inset at +0x30 is independent. Walking, running
+and strafing use the same stick speed but select different speeds
+and event lists. The free movement code preserves the constant
+branch around the character-specific footstep tracks. Once the
+current gait has settled, running takes effect immediately and a
+return to walking requires seven consecutive slower samples.
+The idle shift compares the old frame counter to 360 before the
+increment takes effect.
+
+Lock-on movement turns toward the target independently of the
+strafe heading. Both strafing and dodging assign exactly 45 degrees
+to the side and exactly 135 degrees to the back in either direction.
+X during the forward dodge can start the sliding strike before
+frame 23. At frame 23 the ordinary grab, crouch, attack, skill and
+jump checks take priority.
+
+Rikimaru and Ayame need Wrath of Heaven, at least two health points
+and attachment 1 or 20 for A+B. Tesshu checks Enrage instead.
+Several versus characters have their own attachment restrictions.
+On a successful directional grab, type 87 can replace both actors'
+update callbacks if the grabber is the shot target and the
+attachment is different from 17.
+
+The host test sweeps 113 character IDs and four attachment IDs.
+It exercises idle and button priority, gait changes, bounded
+turning, lock-on direction and dodge follow-ups with the game's
+target turning code. Boundaries such as grab collision, wall
+clinging and jump attack availability are scripted. AddressSanitizer
+and UBSan pass.

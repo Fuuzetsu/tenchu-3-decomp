@@ -40,10 +40,10 @@ struct ActorType {
     ActorAnimation *animations;
     ActorFrameEvent **eventLists;
     float radius, height;
-    unsigned char unknown2c[4];
+    float strideOffset;
     float ledgeInset;
     float health;
-    float walkSpeed, unknown3c, runSpeed, unknown44, turnRate, unknown4c;
+    float walkSpeed, lockedForwardSpeed, runSpeed, lockedBackSpeed, turnRate, strafeSpeed;
     float sightRange, verticalFov, horizontalFov;
     short contactClass;
     short impactDuration;
@@ -230,6 +230,18 @@ struct GuardConversation {
     short visibleFrames;
 };
 
+struct PlayerStride {
+    float heading, turn;
+    short gait, slowerFrames;
+    float speed, strafeHeading;
+    Actor *target;
+    short aligned;
+};
+
+struct EvasionMotion {
+    float speed, unknown04, heading, relative;
+};
+
 struct WalkingMotion {
     float speed, turn;
 };
@@ -372,6 +384,8 @@ struct Actor : CollisionBody {
         ActorRevival revival;
         ActorFall fall;
         WalkingMotion walk;
+        PlayerStride stride;
+        EvasionMotion dodge;
         GuardConversation conversation;
         WallKickMotion wallKick;
         WallCling wall;

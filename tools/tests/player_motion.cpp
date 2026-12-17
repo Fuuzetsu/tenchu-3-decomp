@@ -1,0 +1,267 @@
+#include "player_motion.h"
+#include "actor_contact.h"
+#include "actor_fall.h"
+#include "actor_movement.h"
+#include "attack_target.h"
+#include "character.h"
+#include "enemy.h"
+#include "item_use.h"
+#include "screen.h"
+#include "test_view.h"
+#include "test_vectors.h"
+#include <initializer_list>
+
+unsigned gameFlags, displayFlags;
+unsigned short activeSkills[2];
+static Actor player, victim;
+static ActorAttachment weapon;
+static ActorType type;
+static ActorAction actions[100], behaviors[10];
+static ActorFrameEvent events[6], *lists[6], *played;
+static ActionBlend blends[64];
+static int camera, viewFlags, grabbed, force, jump, cling, item, restored, channel;
+static constexpr float pi = 3.1415927f;
+
+int cameraState(int) { return camera; }
+unsigned short playerCameraFlags(short) { return viewFlags; }
+void addPlayerCameraFlags(short, unsigned short flags) { viewFlags |= flags; }
+void idleActor(Actor *) {}
+void standByAction(Actor *) {}
+static void specialGrab(Actor *) {}
+static void specialVictim(Actor *) {}
+int tryRunningGrab(Actor *actor, int command)
+{
+    force = command;
+    if (grabbed) {
+        actor->shotTarget = actor;
+        actor->shotSubject = &victim;
+        setActorAction(actor, 76);
+    }
+    return grabbed;
+}
+int tryJumpAttack(Actor *) { return jump; }
+int tryWallCling(Actor *, int, float) { return cling; }
+int useActorItem(Actor *) { return item; }
+Actor *tryAirStealthAttack(Actor *) { return jump ? &victim : nullptr; }
+void updateFallAttachment(Actor *) { ++restored; }
+void jointPosition(Vec4 *, ModelLighting *, int) { assert(false); }
+void playModelChannel(ModelLighting *, int id, int clip, int count)
+{
+    assert(id == 1 && count == 1);
+    channel = clip;
+}
+
+void playActorAnimation(Actor *actor, int clip, int)
+{
+    actor->animation = clip;
+    actor->lighting.frame = 0;
+    actor->flags &= ~AnimationEnded;
+    actor->flags |= AnimationBlending;
+}
+int playFrameEvents(Actor *, ActorFrameEvent *list)
+{
+    played = list;
+    return 0;
+}
+
+static void reset()
+{
+    player = victim = {};
+    type = {};
+    camera = viewFlags = grabbed = force = jump = cling = item = restored = channel = 0;
+    played = nullptr;
+    activeSkills[0] = gameFlags = displayFlags = 0;
+    player.type = &type;
+    player.actionBlends = blends;
+    player.attachment = &weapon;
+    weapon.id = 1;
+    player.health = 2;
+    type.actions = actions;
+    type.behaviors = behaviors;
+    type.eventLists = lists;
+    type.walkSpeed = 2;
+    type.runSpeed = 6;
+    type.turnRate = 0.5f;
+    type.strideOffset = 9;
+    type.ledgeInset = 17;
+    type.lockedForwardSpeed = 3;
+    type.lockedBackSpeed = 1;
+    type.strafeSpeed = 4;
+    actions[1] = actions[59] = actions[76] = idleActor;
+    actions[52] = specialGrab;
+    actions[53] = specialVictim;
+    for (int i = 0; i < 6; ++i)
+        lists[i] = &events[i];
+}
+
+static void skills()
+{
+    for (int character = 0; character <= 112; ++character) {
+        for (int id : {1, 5, 17, 20}) {
+            reset();
+            type.character = character;
+            weapon.id = id;
+            player.recentButtons = ButtonA | ButtonB;
+            activeSkills[0] = WrathOfHeaven | Enrage;
+            bool expected = character < 2 ? id == 1 || id == 20 :
+                character == 2 || character == 91 || character == 96 ||
+                (id != 17 && (character == 87 || (character >= 90 && character <= 94) ||
+                (character >= 98 && character <= 100) || character == 102 || character == 104));
+            assert(tryDualButtonSkill(&player) == expected);
+            assert(player.action == (expected ? character == Tesshu ? 56 : 57 : 0));
+            player.recentButtons = ButtonA;
+            assert(!tryDualButtonSkill(&player));
+        }
+    }
+    reset();
+    player.recentButtons = ButtonA | ButtonB;
+    assert(!tryDualButtonSkill(&player));
+    activeSkills[0] = WrathOfHeaven;
+    player.health = 1;
+    assert(!tryDualButtonSkill(&player));
+    player.health = 2;
+    heldBlock(&player);
+    assert(player.action == 57 && channel == 3);
+
+    for (int id : {1, 17}) {
+        reset();
+        type.character = 87;
+        weapon.id = id;
+        player.recentButtons = player.buttons = ButtonB | LeftTrigger;
+        player.queuedInput = 0x20000;
+        activeSkills[0] = FeignDeath;
+        grabbed = 1;
+        assert(tryMovementInput(&player, 0) && force == 0x20000 && player.action == 76);
+        assert(player.updateAction == (id == 17 ? idleActor : specialGrab));
+        assert(victim.updateAction == (id == 17 ? nullptr : specialVictim));
+        grabbed = 0;
+        assert(tryMovementInput(&player, 0) && player.action == 1);
+        player.buttons = LeftTrigger;
+        assert(tryMovementInput(&player, 0) && player.action == 21);
+    }
+}
+
+static void idling()
+{
+    reset();
+    playerIdle(&player);
+    assert(player.phase == 2 && player.phaseFrame == 1);
+    player.phaseFrame = 360;
+    playerIdle(&player);
+    assert(player.phaseFrame == 361 && player.animation == 0);
+    playerIdle(&player);
+    assert(player.phase == 3 && player.animation == 1);
+    camera = 1;
+    playerIdle(&player);
+    assert(player.phase == 2 && !player.phaseFrame && !player.animation && played->frame == 26);
+    camera = 0;
+    viewFlags = LockView;
+    player.phaseFrame = 361;
+    playerIdle(&player);
+    assert(!player.phaseFrame);
+    player.stickSpeed = 1;
+    player.recentButtons = ButtonX;
+    playerIdle(&player);
+    assert(player.action == 5);
+    reset();
+    type.character = 86;
+    player.buttons = RightTrigger;
+    player.recentButtons = ButtonA;
+    versusIdle(&player);
+    assert(player.action == 36 && restored == 1);
+}
+
+static void gait()
+{
+    reset();
+    player.stickSpeed = 2;
+    player.stickHeading = 0.5f;
+    movePlayerAction(&player);
+    assert(player.updateAction == freeMovement && player.phase == 2 && player.animation == 6);
+    assert(player.lighting.rotation.y == 0.5f && played->frame == 6);
+    freeMovement(&player);
+    assert(player.phase == 3 && player.offsetGoal == 9 && player.postAction == advanceForwardOffset);
+    freeMovement(&player);
+    assert(player.stride.slowerFrames == 0);
+    player.stickSpeed = 1;
+    for (int i = 0; i < 6; ++i) {
+        freeMovement(&player);
+        assert(player.animation == 6);
+    }
+    freeMovement(&player);
+    assert(player.animation == 2 && player.stride.speed == 2);
+    player.stickSpeed = 2;
+    freeMovement(&player);
+    assert(player.animation == 6);
+    player.buttons = RightTrigger;
+    freeMovement(&player);
+    assert(!player.phase && player.updateAction == lockedMovement);
+    player.stickAxes.axis[0] = 4;
+    player.lockTarget = &victim;
+    victim.position.z = -5;
+    lockedMovement(&player);
+    assert(player.phase == 2 && player.animation == 8);
+    lockedMovement(&player);
+    assert(player.phase == 1);
+    player.buttons = 0;
+    lockedMovement(&player);
+    assert(player.updateAction == freeMovement && !player.phase);
+}
+
+static void directions()
+{
+    struct Example { float heading; int dodge, stride, speed, list; };
+    for (auto move : {Example{0, 16, 2, 3, 2}, {pi / 4, 19, 4, 4, 4},
+                      {-pi / 4, 18, 3, 4, 5}, {2.3561945f, 17, 8, 1, 3},
+                      {-2.3561945f, 17, 8, 1, 3}}) {
+        reset();
+        player.buttons = RightTrigger;
+        player.stickSpeed = 2;
+        player.stickHeading = move.heading;
+        player.stickAxes.axis[0] = 4;
+        movePlayerAction(&player);
+        assert(player.animation == move.stride && player.stride.speed == move.speed);
+        assert(played == lists[move.list]);
+        player.phase = 0;
+        evadeAction(&player);
+        assert(player.animation == move.dodge && player.phase == 2 && player.grabGrace == 10);
+        assert(player.dodge.speed == 12 * 0.96f);
+        player.lighting.frame = 22;
+        player.recentButtons = ButtonX;
+        evadeAction(&player);
+        if (move.dodge == 16) {
+            assert(player.action == 59);
+        } else {
+            assert(player.phase == 2);
+            player.lighting.frame = 23;
+            evadeAction(&player);
+            assert(player.action == 60);
+        }
+    }
+    reset();
+    player.recentButtons = ButtonA;
+    player.stickSpeed = 1;
+    assert(tryModel43Input(&player, 1) && player.action == 30);
+    assert(tryMovementInput(&player, 1) && player.action == 19);
+    assert(tryMovementInput(&player, 0) && player.action == 31);
+    reset();
+    gameFlags = Timing50Hz;
+    runIntoLeap(&player);
+    player.flags |= AnimationEnded;
+    runIntoLeap(&player);
+    assert(player.phase == 2 && player.slideTime == 25);
+    player.recentButtons = ButtonB;
+    runIntoLeap(&player);
+    assert(player.phase == 3 && player.movement.z == -13 && player.animation == 22);
+    player.flags |= AnimationEnded;
+    runIntoLeap(&player);
+    assert(player.action == 3);
+}
+
+int main()
+{
+    skills();
+    idling();
+    gait();
+    directions();
+}

@@ -2710,3 +2710,10 @@ The five remaining multiplayer result callbacks add 7,006
 instruction bytes and 252 jump-table bytes. They share the
 existing lobby number format. The survey counts 5,189 reviewed
 functions, 79 generated matches and 754 unclassified entries.
+
+## Player movement and evasion
+
+Matched 16 player movement, idle, evasion and input functions
+with 8,765 instruction bytes, 193 jump-table bytes and 736 data
+bytes. The survey counts 5,205 reviewed functions, 79 generated
+matches and 738 unclassified entries.
