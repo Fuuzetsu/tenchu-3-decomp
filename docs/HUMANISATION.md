@@ -8000,3 +8000,24 @@ The equipment check only tests whether a player slot is empty.
 Native tests cover both actor types, the visibility exception,
 99 and 100, a second balance of 500, repeated items, caltrops,
 both random direction values and the limits of the scan.
+
+## Lethal hits and the defeat sequence
+
+Action 23 selects animations 47 through 49 or reaction 180.
+Motion 48 shares its list with 180. The list places frame 235
+after 253, so the reader cannot reach that effect in ordinary
+forward playback. Split screen delays event processing until
+frame 10. Collision stops after the midpoint of the motion.
+Action 24 bypasses hit selection and joins the same sequence.
+
+The gauge penalty checks categories 100 through 500, a narrower
+range than the results counter. After the actor lands, the game
+records eligible fallen bodies, drops items and equipment, and
+counts down before trying revival. Models 40 through 42 and 55
+through 57 fade. Model 54 breaks apart. Model 44 has a separate
+aura and exits early.
+
+Tests cover the four reactions, the timing boundaries, category
+limits, both refresh rates, equipment and empty player slots,
+vanishing, revival, session signals and a second fall after
+the body has been registered.

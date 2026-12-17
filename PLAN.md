@@ -2355,3 +2355,10 @@ functions, 57 generated matches and 1,537 unclassified entries.
 Four functions match across 1,218 instruction bytes and 16
 jump table bytes. The survey has 4,426 reviewed functions,
 57 generated matches and 1,533 unclassified entries.
+
+## Lethal hits and the defeat sequence
+
+Three functions match across 4,101 instruction bytes and 134
+jump table bytes with 240 event bytes. The survey has 4,429
+reviewed functions, 57 generated matches and 1,530 unclassified
+entries.

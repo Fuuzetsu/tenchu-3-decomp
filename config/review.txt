@@ -527,6 +527,7 @@
 001e09c0 001e2060 reviewed Hook pulls and wall impacts
 001e2150 001e2150 reviewed Fire arrow hit and attached effects
 001e23c0 001e33e0 reviewed Traps, barriers and timed damage
+001e38a0 001e4090 reviewed Lethal hits and the defeat sequence
 001e4940 001e4980 reviewed Stage removal and defeated inventory
 001e4b60 001e4b90 reviewed Enemy updates and frame playback
 001e4e60 001e50f0 reviewed Guard impact, breaks and parries

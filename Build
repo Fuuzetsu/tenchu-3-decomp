@@ -139,7 +139,8 @@ case "${1:-}" in
         src/stage/{knockback,knockback_landing,knockback_motion,hook_hit,wall_impact}.cpp \
         src/stage/{fall_attack,fallen,grab,grab_select,item_spread,item_use,lock_target,motion_offset,revival_action}.cpp \
         src/stage/{combo_step,mind_control,tesshu_charge,tesshu_combo,tesshu_skills}.cpp \
-        src/stage/{actor_fall,defeat_drops,stage_defeat,fall_action,stealth_attacks,stealth_drop,stealth_needle,stealth_skip,stealth_step,stealth_victim,tesshu_air}.cpp -o .build/test-actor_contact
+        src/stage/{actor_fall,defeat,defeat_drops,fall_action,lethal_hit,stage_defeat}.cpp \
+        src/stage/{stealth_attacks,stealth_drop,stealth_needle,stealth_skip,stealth_step,stealth_victim,tesshu_air}.cpp -o .build/test-actor_contact
     .build/test-actor_contact
     "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
         src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \

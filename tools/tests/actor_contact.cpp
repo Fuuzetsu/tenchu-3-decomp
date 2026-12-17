@@ -56,7 +56,14 @@ int traceEffectGround(float *height, float, float, float, Vec4 *normal)
     *normal = {0, floorSlope, 0, 0};
     return 1;
 }
-void queueHealthDisplay(int, Actor *, int extended, unsigned) { assert(extended); ++healthCalls; }
+static int healthUpdates;
+void queueHealthDisplay(int, Actor *, int extended, unsigned)
+{
+    if (extended)
+        ++healthCalls;
+    else
+        ++healthUpdates;
+}
 int actorMotionPosition(Vec4 *out, int bank, ModelLighting *model, int clip, int frame)
 {
     if (clip == 9 || clip == 10) {
@@ -74,7 +81,7 @@ static void reset()
     stageActors = {};
     gameFlags = currentStage = stageEventIndex = 0;
     floorSlope = 1;
-    sight = blocked = roll = online = healthCalls = 0;
+    sight = blocked = roll = online = healthCalls = healthUpdates = 0;
     resetFallenActors();
     actions[74] = bladeClashAction;
     actions[76] = actions[77] = actions[100] = actions[101] = behaviors[6] = active;
@@ -376,6 +383,8 @@ int main()
     hitLaunch();
     defeatDrops();
     stageDefeat();
+    lethalHits();
+    finishDefeats();
     knockback();
     hookAndWallImpact();
     statusHits();

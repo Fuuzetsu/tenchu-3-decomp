@@ -31,7 +31,7 @@ int isSessionHost() { return sessionHost; }
 int blendModelAnimation(ModelLighting *, int, unsigned, int frames) { assert(frames >= 1); return 1; }
 void jointPosition(Vec4 *out, ModelLighting *model, int index)
 {
-    assert(index == 6 || index == 0 || index == 1 || index == 2 || index == 9 || index == 19 || index == 20 || index == 24);
+    assert(index == 6 || index == 0 || index == 1 || index == 2 || index == 9 || index == 10 || index == 19 || index == 20 || index == 24);
     *out = model->position;
     out->x += 3;
     out->y += 7;
