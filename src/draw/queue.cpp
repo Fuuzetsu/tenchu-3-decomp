@@ -8,8 +8,8 @@ DrawQueue::DrawQueue()
     first = 0;
     selected = -1;
     blend = Translucent;
-    unknown24010 = 0;
-    unknown24014 = 0;
+    reservedState[0] = 0;
+    reservedState[1] = 0;
     count = 0;
 
     for (int slot = 0; slot < TextureCount; ++slot) {

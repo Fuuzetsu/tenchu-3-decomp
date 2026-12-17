@@ -17,6 +17,22 @@ def words(data, offset, count):
     return unpack_from(f"<{count}I", data, offset)
 
 
+# These two alternate Ayame scenes use delays instead of absolute stops.
+# Neither name is selected by the Xbox mission tables.
+RELATIVE = {"CSBIN/C00/PL01/D1/C0AS3D2.K2V", "CSJBIN/C00/PL01/D2/C0AS4D2.K2V"}
+
+
+def next_frame(op, value, frame, frames, name):
+    if name in RELATIVE:
+        require(op == 0x99, name)
+        # After the first block each new command consumes one frame.
+        value += frame + (frame != 0)
+    else:
+        require(op == 0x98, name)
+    require(frame < value <= frames, name)
+    return value
+
+
 def scene_commands(track, frames, name):
     """Check the manager stream independently before running the C++ reader."""
     fixed = {0x07: 7, 0x48: 3, 0x55: 3, 0x58: 3, 0x5A: 1, 0x6C: 2, 0x6D: 2, 0x74: 1}
@@ -26,9 +42,8 @@ def scene_commands(track, frames, name):
         word = track[pos]
         op, size = word >> 24, word & 0xFFFFFF
         pos += 1
-        if op == 0x98:
-            require(frame < size <= frames, name)
-            frame = size
+        if op in (0x98, 0x99):
+            frame = next_frame(op, size, frame, frames, name)
         elif op == 0:
             require(pos + 2 <= len(track) and track[pos] == 0x764D4143, name)
             require(size == 8 + 24 * track[pos + 1], name)
@@ -47,8 +62,7 @@ def scene_commands(track, frames, name):
             require(all(16 + 4 * lines <= offset < size for offset in offsets), name)
             pos += size // 4 - 1
         else:
-            # No placed props or alternate terminators occur on manager tracks.
-            require(op not in (0x45, 0x99, 0xFF), name)
+            require(op not in (0x45, 0xFF), name)
             if op in (0x46, 0x47):
                 require(word & 0xFFFF < 4, name)
             if op == 0x64:
@@ -66,9 +80,11 @@ def actor_commands(data, frames, stage, prop_count, name):
         word = words(data, pos, 1)[0]
         op, arg = word >> 24, word & 0xFFFFFF
         pos += 4
-        if op == 0x98:
-            require(frame < arg <= frames, name)
-            frame = arg
+        if op in (0x98, 0x99):
+            if op == 0x99 and name in RELATIVE and pos == 4 and arg == frames + 1:
+                # An empty actor slot holds a single delay and FF padding.
+                break
+            frame = next_frame(op, arg, frame, frames, name)
         elif op in (0x10, 0x11):
             require(arg and not arg % 4, name)
             pos += 12 + arg
@@ -80,19 +96,69 @@ def actor_commands(data, frames, stage, prop_count, name):
             require(pos < len(data) and data[pos + 3] in (0, 255), name)
             pos += 4
         else:
-            require(op not in (0x5C, 0x99), name)
-            if op in (0x17, 0x45):
+            require(op != 0x5C, name)
+            if prop_count is not None and op in (0x17, 0x45):
                 require((arg & 0xFFFF) < prop_count, name)
             if op == 0x45:
                 require(arg >> 16 < 4, name)
             if op in (0x46, 0x47):
                 require((arg & 0xFFFF) < 4, name)
-            if op in (0x15, 0x16, 0x78):
+            if stage is not None and op in (0x15, 0x16, 0x78):
                 require(stage < 28, name)
             if op == 0x40:
                 require(abs(unpack_from("<f", data, pos + 12)[0]) < 10000, name)
             pos += fixed.get(op, 0)
     require(pos <= len(data) and data[pos:] == b"\xff" * (len(data) - pos), name)
+
+
+def cut_tracks(data, name):
+    size = len(data)
+    header = data[:SECTOR]
+    count = words(header, 20, 1)[0]
+    require(header[:4] == b"EVDv" and 0 < count <= (len(header) - 32) // 8, name)
+    records = words(header, 32, 2 * count)
+    previous = 8 * count - 1
+    for offset, frames in zip(records[::2], records[1::2]):
+        require(previous < offset < size - 32 and not offset % 16 and frames, name)
+        previous = offset
+    for cut, (offset, frames) in enumerate(zip(records[::2], records[1::2])):
+        start = 32 + offset
+        end = 32 + records[2 * cut + 2] if cut + 1 < count else size
+        offsets = words(data, start, 16) + (end - start,)
+        first, second = offsets[:2]
+        require(first == 64 and first < second <= end - start and not second % 4, name)
+        length = (second - first) // 4
+        scene_commands(words(data, start + first, length), frames, name)
+        tracks = []
+        for lo, hi in zip(offsets[1:], offsets[2:]):
+            require(lo < hi <= end - start and not hi % 4, name)
+            tracks.append(memoryview(data)[start + lo : start + hi])
+        yield count, cut, frames, data[start + first : start + second], tracks
+
+
+def check_extra_scenes(disc, requested):
+    # No runtime stage or prop selection is assumed for unused files.
+    # Validate each directory, command payload and frame sequence directly.
+    files = cuts = relative = 0
+    for path, sector, size in disc.files():
+        if not path.startswith(b"media/k2/cs") or not path.endswith(b".k2v"):
+            continue
+        name = path.removeprefix(b"media/k2/").decode("ascii").upper()
+        if name in requested:
+            continue
+        require(32 <= size <= 32 * 1024 * 1024, name)
+        files += 1
+        for _, _, frames, _, tracks in cut_tracks(
+            read_at(disc.stream, sector, size), name
+        ):
+            for track in tracks:
+                actor_commands(track, frames, None, None, name)
+            cuts += 1
+            relative += name in RELATIVE
+    require((files, cuts, relative) == (223, 2280, 18), "Alternate scene coverage")
+    print(
+        f"{files} additional scene files, {cuts:,} cuts including {relative} using relative delays"
+    )
 
 
 def check_scene(disc, name, requested, stream, commands, actors, props, stage, player):
@@ -108,29 +174,14 @@ def check_scene(disc, name, requested, stream, commands, actors, props, stage, p
         require(size <= requested < size + SECTOR and requested % SECTOR == 0, name)
     require(size <= 32 * 1024 * 1024, name)
     data = read_at(disc.stream, sector, size)
-    header = data[:SECTOR]
-    count = words(header, 20, 1)[0]
-    require(header[:4] == b"EVDv" and 0 < count <= (len(header) - 32) // 8, name)
-    records = words(header, 32, 2 * count)
-    previous = 8 * count - 1
-    for offset, frames in zip(records[::2], records[1::2]):
-        require(previous < offset < size - 32 and not offset % 16 and frames, name)
-        previous = offset
     table = words(disc.image.read(0x4784E0 + 12 * stage + 4 * player, 4), 0, 1)[0]
     prop_count = props[table] if table else 0
-    for cut, (offset, frames) in enumerate(zip(records[::2], records[1::2])):
-        start = 32 + offset
-        end = 32 + records[2 * cut + 2] if cut + 1 < count else size
-        offsets = words(data, start, 16) + (end - start,)
-        first, second = offsets[:2]
-        require(first == 64 and first < second <= end - start and not second % 4, name)
-        length = (second - first) // 4
-        scene_commands(words(data, start + first, length), frames, name)
-        commands.write(pack("<6I", stage, player, cut, count - 1, frames, length))
-        commands.write(data[start + first : start + second])
-        for group, (lo, hi) in enumerate(zip(offsets[1:], offsets[2:]), 1):
-            require(lo < hi <= end - start and not hi % 4, name)
-            track = data[start + lo : start + hi]
+    for count, cut, frames, manager, tracks in cut_tracks(data, name):
+        commands.write(
+            pack("<6I", stage, player, cut, count - 1, frames, len(manager) // 4)
+        )
+        commands.write(manager)
+        for group, track in enumerate(tracks, 1):
             actor_commands(track, frames, stage, prop_count, name)
             actors.write(
                 pack("<6I", stage, player, cut, group, frames, len(track) // 4)
@@ -237,13 +288,26 @@ def check_events(disc):
         require(driver.wait() == 0, "Scene playback")
 
     require(sum(size == 0 for size in scenes.values()) == 2, "Empty scene requests")
+    check_extra_scenes(disc, scenes)
     blocks = groups = lines = 0
+    alternate = alternate_groups = alternate_lines = 0
     banks = {}
     for name, offset, size in captions:
         if name not in banks:
             banks[name] = disc.read(name)
         data = banks[name]
         require(size and not (offset % SECTOR or size % SECTOR), name)
+        if name.startswith("CSBIN/T0P"):
+            # The parallel Japanese directory covers the complete index.
+            # The real requests above must still point into CSBIN.
+            other = name.replace("CSBIN/", "CSJBIN/")
+            if other not in banks:
+                banks[other] = disc.read(other)
+            require(offset + size <= len(banks[other]), other)
+            n, m = check_captions(banks[other][offset : offset + size], other)
+            alternate += 1
+            alternate_groups += n
+            alternate_lines += m
         if offset + size > len(data):
             require(name.startswith("CSBIN/T0P") and len(data) <= SECTOR, name)
             continue
@@ -255,6 +319,11 @@ def check_events(disc):
         (len(captions), blocks, groups, lines, cuts) == (248, 219, 559, 7317, 3768),
         "Event coverage",
     )
+    require(
+        (alternate, alternate_groups, alternate_lines) == (30, 82, 1090),
+        "Japanese caption index",
+    )
+    print(f"{alternate} alternate Japanese caption blocks, {alternate_lines:,} strings")
     print(f"{cuts * 15:,} actor tracks replayed through 61,840 scheduled stops")
     print(f"{cuts:,} scene command tracks replayed through 14,848 scheduled stops")
     print(

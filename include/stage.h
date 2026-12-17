@@ -427,7 +427,9 @@ struct Actor : CollisionBody {
     float playerDistance[2];
     float hoverGround, unknown524;
     union { short commandCounter, emergencyItem, advanceToPoint; };
-    short emergencyItemChosen, unknown52c, unknown52e, unknown530;
+    short emergencyItemChosen, unknown52c, unknown52e;
+    // Reset on setup and decremented while updating the enemy. No positive write is known.
+    short unusedCountdown;
     union { short blockedFrames, holdTicks; };
     short recoveryFrames, unknown536;
     unsigned hitFlags;
@@ -497,7 +499,7 @@ struct Actor : CollisionBody {
     short actorCut;
     short enemyGroup;
     short eventPhase;
-    short scriptStep;
+    short relativeDelay;
     unsigned char *eventScript;
     int nextCommand;
     signed char propState[4];

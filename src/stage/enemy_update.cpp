@@ -119,7 +119,7 @@ void updateEnemy(void *task)
         actor->unknown536 = 0;
         actor->recoveryFrames = 0;
         actor->blockedFrames = 0;
-        actor->unknown530 = 0;
+        actor->unusedCountdown = 0;
         actor->lostTargetFrames = 0;
         actor->alertHistory = 0;
         actor->alertState = 0;

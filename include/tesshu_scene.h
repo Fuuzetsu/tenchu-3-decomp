@@ -4,7 +4,9 @@
 #include "task.h"
 
 struct TesshuScene : Task {
-    unsigned char *motion, *unknown24, *unknown28;
+    unsigned char *motion;
+    // The cleanup path releases both slots. No allocation is present.
+    unsigned char *unusedBuffers[2];
     Vec4 *eyes, *targets;
     int *result;
     void *page;

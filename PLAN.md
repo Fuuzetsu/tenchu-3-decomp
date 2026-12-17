@@ -3234,3 +3234,12 @@ Added a disc-free objdiff v2 report using the function extents, review
 ranges and link map. The full build independently recomputes the 6,405
 extents from the imported file. The report lists 5,899 game functions
 in 1,371 translation units, with switch data separate from instructions.
+
+## Alternate scenes and final source pass
+
+The disc check scans 738 file names and headers plus the first decoded
+word of each of 8,466 media entries. The only identified executable is
+default.xbe. Checked 223 additional scene files and the three alternate
+Japanese caption tables. The two relative-delay scenes explain the
+shared 0x99 command. Updated field names for both command readers,
+the draw queue, Tesshu cleanup and the enemy timer.

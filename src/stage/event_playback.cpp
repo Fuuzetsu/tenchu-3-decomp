@@ -22,7 +22,7 @@ enum PlaybackFlag { ShowCaptions = 2, StartHeld = 8 };
     manager->elapsed = 0; \
     manager->rateStep = 0; \
     manager->frame = 0; \
-    manager->captionIndex = 0; \
+    manager->relativeDelay = 0; \
     manager->nextCommand = 0
 
 #define DRAW_CAPTIONS(dx, dy, size) \
@@ -84,7 +84,7 @@ void playEvent(void *task)
         manager->propState[3] = 0;
         eventCutCount = manager->cuts;
         previousEventFrame = -1;
-        manager->captionIndex = 0;
+        manager->relativeDelay = 0;
         manager->elapsed = 0;
         manager->rateStep = 0;
         manager->frame = 0;

@@ -31,7 +31,8 @@ struct DrawCommand {
     CommandType type;
     int texture;
     Blend blend;
-    int unknown80, unknown84;
+    // Submission stores two extra words, but flush ignores both.
+    int reservedState[2];
     unsigned shade;
     DrawCommand *next;
 };
@@ -43,7 +44,7 @@ struct DrawQueue {
     int count;
     int selected;
     Blend blend;
-    int unknown24010, unknown24014;
+    int reservedState[2];
     unsigned width, height;
     Texture *textures[TextureCount];
     unsigned widths[TextureCount], heights[TextureCount];

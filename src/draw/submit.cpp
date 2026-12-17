@@ -21,8 +21,8 @@ void DrawQueue::texturedQuad(const TexturedPacket *packet)
         command->blend = blend;
     else
         command->blend = Opaque;
-    command->unknown80 = unknown24010;
-    command->unknown84 = unknown24014;
+    command->reservedState[0] = reservedState[0];
+    command->reservedState[1] = reservedState[1];
     if (packet->flags & SmoothShading)
         command->shade = Gouraud;
     else
@@ -67,8 +67,8 @@ void DrawQueue::solidQuad(const SolidPacket *packet)
         command->blend = blend;
     else
         command->blend = Opaque;
-    command->unknown80 = unknown24010;
-    command->unknown84 = unknown24014;
+    command->reservedState[0] = reservedState[0];
+    command->reservedState[1] = reservedState[1];
     if (packet->flags & SmoothShading)
         command->shade = Gouraud;
     else
@@ -105,8 +105,8 @@ void DrawQueue::shadedQuad(const TexturedPacket *packet)
         command->blend = blend;
     else
         command->blend = Opaque;
-    command->unknown80 = unknown24010;
-    command->unknown84 = unknown24014;
+    command->reservedState[0] = reservedState[0];
+    command->reservedState[1] = reservedState[1];
     if (packet->flags & SmoothShading)
         command->shade = Gouraud;
     else
@@ -163,8 +163,8 @@ void DrawQueue::sprite(const SpritePacket *packet)
         command->blend = blend;
     else
         command->blend = Opaque;
-    command->unknown80 = unknown24010;
-    command->unknown84 = unknown24014;
+    command->reservedState[0] = reservedState[0];
+    command->reservedState[1] = reservedState[1];
     if (packet->flags & SmoothShading)
         command->shade = Gouraud;
     else
@@ -198,8 +198,8 @@ void DrawQueue::rectangle(const RectPacket *packet)
         command->blend = blend;
     else
         command->blend = Opaque;
-    command->unknown80 = 0;
-    command->unknown84 = 0;
+    command->reservedState[0] = 0;
+    command->reservedState[1] = 0;
     if (packet->flags & SmoothShading)
         command->shade = Gouraud;
     else
@@ -252,8 +252,8 @@ void DrawQueue::fanPoint(const FanPoint *point)
         command->blend = blend;
     else
         command->blend = Opaque;
-    command->unknown80 = unknown24010;
-    command->unknown84 = unknown24014;
+    command->reservedState[0] = reservedState[0];
+    command->reservedState[1] = reservedState[1];
     if (point->flags & SmoothShading)
         command->shade = Gouraud;
     else
@@ -283,8 +283,8 @@ void DrawQueue::screenQuad(const ScreenPoint *points)
     ColorVertex *v = command->solid;
     command->texture = -1;
     command->blend = blend;
-    command->unknown80 = 0;
-    command->unknown84 = 0;
+    command->reservedState[0] = 0;
+    command->reservedState[1] = 0;
     command->shade = Gouraud;
 
     v[0].x = points[0].x;
@@ -319,8 +319,8 @@ void DrawQueue::screenSprite(const TexturedPoint *points)
     TextureVertex *v = command->textured;
     command->texture = selected;
     command->blend = blend;
-    command->unknown80 = 0;
-    command->unknown84 = 0;
+    command->reservedState[0] = 0;
+    command->reservedState[1] = 0;
     command->shade = Gouraud;
 
     v[0].x = points[0].x;

@@ -71,8 +71,8 @@ void updateTesshuScene(void *data)
     case 4:
         textureCache.releaseGroup("gameover_tetu_E.con");
         *work->result = work->choice;
-        resourcePool.release((PoolAddress *)&work->unknown28);
-        resourcePool.release((PoolAddress *)&work->unknown24);
+        resourcePool.release((PoolAddress *)&work->unusedBuffers[1]);
+        resourcePool.release((PoolAddress *)&work->unusedBuffers[0]);
         resourcePool.release((PoolAddress *)&work->motion);
         resourcePool.release(&work->page);
         resourcePool.release((PoolAddress *)&work->camera);

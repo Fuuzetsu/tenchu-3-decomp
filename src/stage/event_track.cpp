@@ -51,8 +51,10 @@ void processActorTrack(Actor *actor)
             actor->nextCommand = code & 0xffff;
             ++breakLoop;
             break;
+        // Two alternate scenes store a relative delay. The Xbox scheduler checks
+        // nextCommand only, and this case leaves that frame unchanged.
         case 0x99000000:
-            actor->scriptStep = (short)(code & 0xffffff);
+            actor->relativeDelay = (short)(code & 0xffffff);
             ++breakLoop;
             break;
         case 0x30000000:

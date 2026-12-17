@@ -183,7 +183,8 @@ static void cues()
     previousEventFrame = 3;
     deny = true;
     processActorTrack(&actor);
-    assert(actor.scriptStep == 7 && !actor.firstProp);
+    assert(actor.relativeDelay == 7 && !actor.firstProp);
+    assert(actor.nextCommand == 3);
     assert(!actor.speechFlags && (mouth.flags & ChannelReset));
 }
 

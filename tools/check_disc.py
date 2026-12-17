@@ -31,19 +31,35 @@ class Disc:
         self.root = unpack_from("<II", read_at(stream, 32, SECTOR), 20)
         self.directories = {}
 
+    def directory(self, location):
+        if location not in self.directories:
+            require(0 < location[1] <= 0x40000, "Invalid directory size")
+            items = {}
+            for name, pos, size, folder in entries(read_at(self.stream, *location)):
+                require(name not in items, "Duplicate directory entry")
+                items[name] = pos, size, folder
+            self.directories[location] = items
+        return self.directories[location]
+
+    def files(self):
+        pending = [(b"", self.root)]
+        seen = set()
+        while pending:
+            prefix, location = pending.pop()
+            require(location not in seen, "Repeated disc directory")
+            seen.add(location)
+            for name, (pos, size, folder) in self.directory(location).items():
+                path = prefix + name
+                if folder:
+                    pending.append((path + b"/", (pos, size)))
+                else:
+                    yield path, pos, size
+
     def locate(self, path):
         location = self.root
         parts = path.lower().encode("ascii").split(b"/")
         for i, part in enumerate(parts):
-            if location not in self.directories:
-                require(0 < location[1] <= 0x40000, "Invalid directory size")
-                self.directories[location] = {
-                    name: (pos, size, directory)
-                    for name, pos, size, directory in entries(
-                        read_at(self.stream, *location)
-                    )
-                }
-            directory = self.directories[location]
+            directory = self.directory(location)
             require(part in directory, f"Missing {path}")
             sector, size, folder = directory[part]
             require(folder == (i + 1 < len(parts)), f"Invalid path {path}")
@@ -54,6 +70,24 @@ class Disc:
         location = self.locate("media/k2/" + path)
         require(location[1] <= 64 * 1024 * 1024, f"Oversized file {path}")
         return read_at(self.stream, *location)
+
+
+def executable(name, prefix):
+    return name.lower().endswith((b".xbe", b".elf", b".exe", b".dll")) or prefix in (
+        b"XBEH",
+        b"\x7fELF",
+    )
+
+
+def check_scope(disc):
+    found = []
+    files = list(disc.files())
+    for name, sector, size in files:
+        if executable(name, read_at(disc.stream, sector, min(4, size))):
+            found.append(name)
+    require(len(files) == 738, f"Unexpected disc file count {len(files)}")
+    require(found == [b"default.xbe"], f"Unexpected executables {found}")
+    print(f"{len(files)} disc files checked for executables, only default.xbe found")
 
 
 def shot_harness():
@@ -571,6 +605,15 @@ def media_archive(disc, name, harness):
         cursor == size and len(set(names)) == count,
         "Bad directory extent or duplicate path",
     )
+
+    # Check the first decoded word in every entry, independently of its
+    # filename. A full extraction is unnecessary for a signature check.
+    for path, offset, length in zip(names, offsets, lengths):
+        prefix = read_at(disc.stream, sector + offset // SECTOR, 4)
+        require(
+            not executable(path.encode("ascii"), xor_words(prefix, length)),
+            f"Possible executable in {name}.con: {path}",
+        )
 
     # The largest samples exercise repeated reads and writes in the two sound archives.
     index = lengths.index(max(lengths))
@@ -1230,6 +1273,7 @@ def main():
     args = parser.parse_args()
     with args.iso.open("rb") as stream:
         disc = Disc(stream)
+        check_scope(disc)
         check_movies(disc)
         camera_data(disc)
         check_archives(disc)

@@ -18,7 +18,7 @@ void drawEventActor(void *task)
 }
 
 #define LOAD_ACTOR_TRACK() \
-    actor->scriptStep = 0; \
+    actor->relativeDelay = 0; \
     actor->nextCommand = 0; \
     eventCutTrack(&actor->eventScript, actor->actorCut, actor->enemyGroup)
 
@@ -65,7 +65,7 @@ void updateEventPlayer(void *task)
         actor->alternate = drawEventActor;
         actor->lighting.viewDetail[0] = 0x80;
         actor->actorCut = 0;
-        actor->scriptStep = 0;
+        actor->relativeDelay = 0;
         actor->nextCommand = 0;
         actor->firstProp = 0;
         actor->secondProp = 0;

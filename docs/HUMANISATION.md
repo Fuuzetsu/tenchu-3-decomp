@@ -10950,3 +10950,28 @@ associated tables. Only one table in each pair is referenced from the
 folded handler. Each pair emits identical bytes when linked at the
 same base. At the two retail addresses the pointer to the table itself
 changes. The link map now assigns both addresses for all four pairs.
+
+## Alternate scenes and retained state
+
+The Xbox event path formats CSBIN names. Of 579 EVDv files, the
+mission tables select 356. The 23 remaining CSBIN files and 200
+CSJBIN files contain another 2,280 cuts. Their record boundaries
+and track lengths can be checked without assigning live prop tables
+or changing the game. The three CSJBIN Japanese caption files fit
+all 30 distinct Japanese ranges, with 82 groups and 1,090 strings.
+The CSBIN files requested by the loader fit only one of those ranges.
+
+Two Ayame files outside the live tables, C0AS3D2 in CSBIN and C0AS4D2
+in CSJBIN, use 0x99 instead of 0x98 for the frame stops. In all 18 cuts,
+the first delay gives the first stop and each subsequent delay advances
+by its value plus one. Unused actor tracks consist of a single delay
+one frame longer than the cut and FF padding. The field once called
+captionIndex is therefore named relativeDelay in both interpreters.
+The retail code stores this field and returns without updating
+nextCommand. The host tests check that behavior.
+
+The draw commands keep two reserved state words which submission
+copies and flush ignores. Two unused buffer pointers in Tesshu's
+ending are passed to release. The enemy countdown at 0x530 is reset
+and decremented but has no identified positive assignment. The names
+record those operations without assuming the removed features.

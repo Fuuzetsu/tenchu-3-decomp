@@ -143,8 +143,8 @@ void runEnemy(void *task)
 
     if (actor->alertState != 16) {
         if (!(missionFlags & 1)) {
-            if (actor->unknown530 > 0)
-                --actor->unknown530;
+            if (actor->unusedCountdown > 0)
+                --actor->unusedCountdown;
             if (!((actor->actorIndex + renderFrame) & 15)) {
                 selectEnemyTarget(actor);
                 if (canSeeActor(&actor->targetDistance, actor, actor->enemyTarget, actor->combatFlags & TargetVisible))

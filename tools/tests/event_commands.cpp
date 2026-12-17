@@ -133,7 +133,8 @@ static void commands()
     stageEventIndex = 2;
     manager.frame = 1;
     processEventCommands(&manager);
-    assert(manager.captionIndex == 12 && manager.nextCut == 10 && !manager.top.text);
+    assert(manager.relativeDelay == 12 && manager.nextCut == 10 && !manager.top.text);
+    assert(manager.nextCommand == 1);
     assert(manager.propState[2] == PropFinished && player.requests == 1 && stageEventCount == 3);
     assert(manager.commands == (unsigned char *)(data + sizeof(data) / sizeof(*data)));
 }

@@ -76,7 +76,7 @@ struct EventManager : Task {
     int cameraRateStep, cameraTime, cameraKeys;
     unsigned flags;
     unsigned char *commands;
-    short captionIndex, unknown62;
+    short relativeDelay, unknown62;
     union { struct { EventCaption top, bottom; }; EventCaption captions[2]; };
     unsigned *lights;
     signed char (*trigger)();

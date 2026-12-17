@@ -85,8 +85,10 @@ void processEventCommands(void *task)
             manager->cameraData = (float *)(commands + 2);
             commands += (code & 0xffffff) >> 2;
             break;
+        // Two alternate scenes store a relative delay. The Xbox scheduler checks
+        // nextCommand only, and this case leaves that frame unchanged.
         case 0x99000000:
-            manager->captionIndex = (short)(code & 0xffffff);
+            manager->relativeDelay = (short)(code & 0xffffff);
             ++breakLoop;
             break;
         case 0x05000000:
