@@ -44,8 +44,6 @@ int enterClearEvent(Actor *actor)
     return 0;
 }
 
-enum { TargetDefeated = 0x8000 };
-
 // Wait for the mission to expose its target. Some layouts wait for the
 // defeat state, which can lag the frame where health ran out.
 #define WAIT_FOR_TARGET(model)               \

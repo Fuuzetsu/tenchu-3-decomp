@@ -1,4 +1,10 @@
 #include "clear_conditions.h"
+#include "body_list.h"
+#include "enemy.h"
+#include "enemy_data.h"
+#include "fade.h"
+#include "model_draw.h"
+#include "save.h"
 #include "item_manager.h"
 #include "mission_event.h"
 #include "player_frame.h"
@@ -9,7 +15,7 @@
 #include <cassert>
 #include <initializer_list>
 
-static Actor player, target, decoy;
+static Actor player, target, decoy, partner, extra;
 static ClearEvent event;
 static ActorType type;
 static int recorded, removed;
@@ -29,7 +35,9 @@ void recordMissionTime(int index)
 }
 void removeItemsByModel(unsigned char id)
 {
-    assert(id == 71 && target.update == updateEventPlayer && !target.eventPhase);
+    assert(id == 71);
+    if (!removed && target.update == updateEventPlayer)
+        assert(!target.eventPhase);
     ++removed;
 }
 
@@ -41,6 +49,8 @@ static void reset(Condition callback, int model)
     event.callback = callback;
     clearEvent = &event;
     stageActors = {};
+    controlLocks = eventBlockers = stageEventIndex = 0;
+    decoy = {};
     stageActors.count = 3;
     stageActors.actors[0] = &decoy;
     stageActors.actors[2] = &target;
@@ -55,7 +65,9 @@ static void reset(Condition callback, int model)
     target.action = 5;
     target.phase = target.phaseFrame = target.eventPhase = 9;
     target.lighting.modelId = model;
+    target.playerIndex = 2;
     target.health = target.maxHealth = 100;
+    extra = partner = target;
     missionFlags = 0x12;
     stageEventFlags = 4;
     eventRequests = 0;
@@ -101,8 +113,11 @@ static void checkTransition(int phase)
     assert(removed == 1 && !recorded);
 }
 
+#include "clear_sequences.cpp"
+
 int main()
 {
+    checkClearSequences();
     for (auto test : {clearStage8Layout1, clearStage8Layout0, clearStage4Layout1, clearStage6Layout1,
                       clearStage2Layout2}) {
         int model = test == clearStage8Layout1 ? 15 : test == clearStage8Layout0 ? 17 :

@@ -444,14 +444,21 @@
 0009d7f0 0009d810 reviewed Skill demonstration and reveal
 0009d830 0009d830 reviewed Extra missions and bonus transitions
 0009d850 0009d850 reviewed Late mission entrances and stage 9 scene swap
+000a07a0 000a07a0 reviewed Sequential targets and alternate endings
 000a09d0 000a0a00 reviewed Boss and exit zone completion checks
+000a0a70 000a0a70 reviewed Sequential targets and alternate endings
 000a0ed0 000a1070 reviewed Boss and exit zone completion checks
 000a15f0 000a16c0 reviewed Boss and exit zone completion checks
+000a17c0 000a17c0 reviewed Sequential targets and alternate endings
 000a1fc0 000a2090 reviewed Boss and exit zone completion checks
+000a21a0 000a21a0 reviewed Sequential targets and alternate endings
 000a2360 000a2430 reviewed Boss and exit zone completion checks
+000a2570 000a2950 reviewed Sequential targets and alternate endings
 000a2af0 000a2af0 reviewed Boss and exit zone completion checks
 000a2b30 000a2b30 reviewed Mission events, scene files and captions
+000a2bf0 000a2bf0 reviewed Sequential targets and alternate endings
 000a2d50 000a3040 reviewed Boss and exit zone completion checks
+000a3130 000a32f0 reviewed Sequential targets and alternate endings
 000a3540 000a3550 reviewed Skill demonstration and reveal
 000a39a0 000a39a0 reviewed Boss and exit zone completion checks
 000a6030 000a6090 reviewed Actor suspension and stage tasks

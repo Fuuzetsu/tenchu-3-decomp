@@ -11,6 +11,7 @@ struct EventLight {
 
 extern EventLight eventLights[24];
 extern unsigned short eventState, eventRequests, eventFlags;
+extern unsigned short eventMask;
 extern signed char eventReady, stageSwapCount;
 extern unsigned eventCapacity;
 extern short eventDelay, eventCut, eventFrame;
@@ -136,6 +137,7 @@ enum SceneFlag {
 };
 
 enum EventTrigger { NoEvent = 0, FadeToEvent, ImmediateEvent };
+int isSecondStageEvent();
 int stage2DefeatPending();
 int stage5EventGate(int gate);
 

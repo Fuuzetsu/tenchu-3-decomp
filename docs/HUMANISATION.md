@@ -10155,3 +10155,22 @@ and strict bounds on all six faces of the exit boxes. Stage 4
 layout 2 requires item 10049 before it latches the exit. The
 following frame uses the action in the zone even if the player
 has moved outside. AddressSanitizer and UBSan pass.
+
+## Sequential targets and alternate endings
+
+Traced the deliberate switch fallthroughs in stages 0, 2, 3,
+4, 6 and 9. The initial search can trigger the first transition
+immediately. Stage 3 layout 0 instead returns as soon as it
+acquires actor 1, bypassing the check for two fallen enemies.
+Stage 4 retains the redundant read and write of the event mask.
+The empty function before restoring music shares the common
+no-op address and contributes no additional match.
+
+With the first target alive, stage 6 heals the second every
+four render frames only above one health, capped at its maximum.
+Stage 9 layout 0 waits thirty seconds and tests the previous
+counter value. Progress flag zero selects the extra revival
+sequence when its value is one. The host test covers the two
+endings, fade timing, both stage 0 searches, stage 2's six
+removal slots and sixteen spawns, the stage 3 masks and stage 4
+target change. AddressSanitizer and UBSan pass.

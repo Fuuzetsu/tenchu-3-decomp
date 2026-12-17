@@ -11,7 +11,8 @@ struct ClearEvent : Task {
     void (*callback)(ClearEvent *);
     ClearZone *zone;
     struct Actor *actor;
-    unsigned char unknown2c[0x10];
+    Actor *second, *third;
+    unsigned char unknown34[8];
     int messageDone, timeLeft;
     short phase, firstCount, enabled, secondCount, flashTime, unknown4e;
 };

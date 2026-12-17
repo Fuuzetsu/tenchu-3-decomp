@@ -2934,3 +2934,9 @@ functions, 79 generated matches and 351 unclassified entries.
 Matched 18 functions, 3,622 instruction bytes and 8 new data
 bytes. The survey counts 5,610 reviewed game functions, 79
 generated matches and 333 unclassified entries.
+
+## Sequential targets and alternate endings
+
+Matched ten functions, 5,370 instruction bytes and 168 switch
+table bytes. The survey counts 5,620 reviewed game functions,
+79 generated matches and 323 unclassified entries.
