@@ -596,3 +596,6 @@ DATA_SECTION const char * areaDirectories[] = {
     "stg_model\\\\", "stg_model\\ST00\\", "stg_model\\ST29\\",
     "stg_model\\ST30\\",
 };
+
+// Three additional squared ranges follow the area range table.
+DATA_SECTION float areaDistanceSquared[3] = {2890000.0f, 25000000.0f, 9000000.0f};

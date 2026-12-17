@@ -94,3 +94,11 @@ class ArchivePageTest(TestCase):
                 address += size
             address += size
         self.assertEqual(address, 0x4F8AA0)
+
+    def test_additional_artwork(self):
+        preview = [self.words(0x4C4778 + i * 8, 2) for i in range(15)]
+        self.assertEqual(self.extent(preview), 15 * 0x40420)
+        banners = [self.words(0x4CB968 + i * 16, 2) for i in range(3)]
+        self.assertEqual(self.extent(banners), 0x29AA0)
+        self.assertEqual(self.words(0x4F2AE0, 4), tuple(range(0x4F2A40, 0x4F2AE0, 40)))
+        self.assertEqual(self.image.read(0x4F2A90, 32), self.image.read(0x4F2AB8, 32))

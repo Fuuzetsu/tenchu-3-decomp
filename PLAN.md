@@ -3199,3 +3199,10 @@ geometry, trailing area IDs, stage 3 shifts and global name uniqueness.
 Matched 5,860 bytes including 102 debug rows, seven page pointers
 and counts, six card directories, the icon settings and 39 sprites.
 Tests follow both character columns and each archive's extent.
+
+## Alternate skeleton and presentation tables
+
+Matched another 1,756 bytes including a 31-joint pose, jump profiles,
+attack windows, mode labels, artwork directories and presets. The
+tests check parent chains, duplicate jumps, archive ranges and list
+pointers.

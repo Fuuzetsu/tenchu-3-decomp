@@ -141,3 +141,18 @@ class ActorDataTest(unittest.TestCase):
             shifts = self.pointers(table, 31 * 3)[::3]
             self.assertEqual([i for i, v in enumerate(shifts) if v], [3])
             self.assertEqual(shifts[3], 0x4B8548)
+
+    def test_alternate_pose(self):
+        links = [unpack("<HH", self.image.read(0x4C2198 + 4 * i, 4)) for i in range(31)]
+        self.assertEqual([joint for joint, _ in links], list(range(31)))
+        self.assertEqual(links[0], (0, 0xFFFF))
+        for joint, parent in links[1:]:
+            seen = {joint}
+            while parent:
+                self.assertLess(parent, len(links))
+                self.assertNotIn(parent, seen)
+                seen.add(parent)
+                parent = links[parent][1]
+
+    def test_tesshu_jumps(self):
+        self.assertEqual(self.image.read(0x4CF580, 96), self.image.read(0x4D3FA8, 96))

@@ -10903,3 +10903,22 @@ All 39 sprite layouts use page numbers in range. The three references
 to TENCHU3.ICO and the adjacent light settings appear to be icon data.
 These records come from the Xbox executable. Neither directory has a
 known retail caller.
+
+## Additional poses and presentation tables
+
+A third set of 31 joint offsets follows the player and enemy bind
+poses. The adjacent pairs number each joint and connect all 30 children
+to joint 0. There is no known reference identifying the model. The
+words between poses and the ranges beside draw priorities are named
+by location. Their uses and the division into two groups of twenty
+squared distances are inferred.
+
+The jump profiles before Tesshu's actor record are byte-identical
+to the common player profiles. Three additional lists after Ayame's
+attack windows end with frame 255.
+
+Four five-entry presets precede the stock defaults. Their pointer
+table fixes the stride. The option meanings, the role of the adjacent
+shorts and tile positions, and the association of the unreferenced
+art with specific screens are provisional. The three compressed pages
+form one contiguous group in the order 0, 2, 1.

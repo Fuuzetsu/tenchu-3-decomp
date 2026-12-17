@@ -337,3 +337,10 @@ void reverseView(Actor *actor)
     actor->viewHeading = turnHeading(actor->lighting.rotation.y, 3.1415927f);
     actor->flags |= 0x100;
 }
+
+// A second copy of the player parameters precedes Tesshu's actor record.
+DATA_SECTION JumpProfile tesshuJumps[] = {
+    {13.7f, 0.7f, 0, 0.994f}, {13.7f, 0.7f, 6, 0.994f},
+    {5, 0.5f, 12, 0.98f}, {4.3f, 0.3f, 4, 0.98f},
+    {10, 0.375f, 10, 0.985f}, {4.3f, 0.3f, 6, 0.98f}
+};

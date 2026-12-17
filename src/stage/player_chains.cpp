@@ -609,3 +609,10 @@ void tesshuCombo(Actor *actor)
     playFrameEvents(actor, actor->events);
     stepAttackChain(actor);
 }
+
+// Three unused lists follow Ayame's active chain. Each ends at frame 255.
+DATA_SECTION AttackWindow ayameEndWindow[] = {{255, 0, 2}};
+DATA_SECTION AttackWindow ayameExtraWindows[2][2] = {
+    {{28, 45, 2}, {255, 0, 2}},
+    {{25, 37, 2}, {255, 0, 2}}
+};
