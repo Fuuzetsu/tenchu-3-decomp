@@ -2655,3 +2655,10 @@ All 64 distinct combat handlers in the enemy response table now
 match. The survey counts 5,025 reviewed functions, 79 generated
 matches and 918 unclassified entries. Individual attacks, animation
 callbacks and other actor behavior remain.
+
+## Equipment and direction attack selectors
+
+Matched 50 selectors and three angle checks, adding 5,016 instruction
+bytes. The survey counts 5,078 reviewed functions, 79 generated
+matches and 865 unclassified entries. The motion targets have names
+and addresses. Selector coverage counts only their callers.

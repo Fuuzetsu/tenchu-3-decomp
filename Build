@@ -150,6 +150,9 @@ case "${1:-}" in
         src/stage/{actor_status,enemy_attention,enemy_proximity,get_up_target}.cpp src/items/carried.cpp \
         src/math/{angles,orientation,vector,copy,products,distance}.cpp -o .build/test-boss_combat
     .build/test-boss_combat
+    "${host[@]}" tools/tests/attack_selection.cpp \
+        src/stage/{attack_selection,attack_direction}.cpp src/math/angles.cpp -o .build/test-attack_selection
+    .build/test-attack_selection
     "${host[@]}" tools/tests/boss_attacks.cpp \
         src/stage/{boss_attacks,enemy_notice}.cpp src/items/carried.cpp \
         src/math/{angles,vector,copy,products,distance}.cpp -o .build/test-boss_attacks

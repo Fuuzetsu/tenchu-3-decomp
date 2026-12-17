@@ -280,9 +280,13 @@
 0006a640 0006b1e0 reviewed Boss and duel combat decisions
 000703c0 00070480 reviewed Boss and duel attack commands
 00070a20 00070a20 reviewed Boss and duel combat decisions
+000730c0 00073160 reviewed Equipment and direction attack selectors
 000731b0 000731b0 reviewed Enemy decisions, guard conversations and action cleanup
 000731d0 00073410 reviewed Boss and duel attack commands
 00073be0 00073be0 reviewed Boss and duel combat decisions
+000746f0 000746f0 reviewed Equipment and direction attack selectors
+00075320 00075320 reviewed Equipment and direction attack selectors
+00075700 00075700 reviewed Equipment and direction attack selectors
 00077890 000778c0 reviewed Boss and duel attack commands
 00077930 00077930 reviewed Boss and duel combat decisions
 00079330 00079330 reviewed Enemy decisions, guard conversations and action cleanup
@@ -290,17 +294,31 @@
 0007a010 0007a010 reviewed Boss and duel combat decisions
 0007b710 0007b7d0 reviewed Boss and duel attack commands
 0007b830 0007bf20 reviewed Boss and duel combat decisions
+0007ca30 0007ca30 reviewed Equipment and direction attack selectors
 0007cad0 0007ce90 reviewed Weapon wave attack and projected ribbon
+0007d090 0007d090 reviewed Equipment and direction attack selectors
+0007d260 0007d2c0 reviewed Equipment and direction attack selectors
 0007ddb0 0007ddb0 reviewed Enemy paired scenes
 0007dfe0 0007e070 reviewed Boss and duel attack commands
 0007e580 0007e580 reviewed Boss and duel combat decisions
+0007fff0 0007fff0 reviewed Equipment and direction attack selectors
+000809b0 000809b0 reviewed Equipment and direction attack selectors
+00080d80 00080d80 reviewed Equipment and direction attack selectors
 00081a80 00081a80 reviewed Boss and duel attack commands
+000821f0 000821f0 reviewed Equipment and direction attack selectors
 00082250 00082250 reviewed Boss and duel combat decisions
+000838b0 000838b0 reviewed Equipment and direction attack selectors
+00084510 00084510 reviewed Equipment and direction attack selectors
+000846f0 000846f0 reviewed Equipment and direction attack selectors
 00084750 000847e0 reviewed Boss and duel attack commands
 00084980 00084980 reviewed Enemy decisions, guard conversations and action cleanup
+00084da0 00084da0 reviewed Equipment and direction attack selectors
 000854a0 000854a0 reviewed Boss and duel combat decisions
+00086480 00086480 reviewed Equipment and direction attack selectors
+00086700 00086700 reviewed Equipment and direction attack selectors
 00086760 00086760 reviewed Enemy decisions, guard conversations and action cleanup
 000868c0 000868c0 reviewed Boss and duel combat decisions
+00087ac0 00087ac0 reviewed Equipment and direction attack selectors
 000880a0 000880a0 reviewed Boss and duel attack commands
 00088100 00088100 reviewed Boss and duel combat decisions
 00089e80 00089f20 reviewed Boss and duel attack commands
@@ -311,12 +329,23 @@
 0008da50 0008da50 reviewed Boss and duel combat decisions
 0008ed30 0008eda0 reviewed Boss and duel attack commands
 0008ee40 0008ee40 reviewed Boss and duel combat decisions
+0008f8e0 0008f8e0 reviewed Equipment and direction attack selectors
+00090300 00090300 reviewed Equipment and direction attack selectors
+00090900 00090900 reviewed Equipment and direction attack selectors
 00091180 00091180 reviewed Enemy decisions, guard conversations and action cleanup
 000911d0 000912e0 reviewed Boss and duel attack commands
 00091c40 00091c40 reviewed Boss and duel combat decisions
+000927c0 000927c0 reviewed Equipment and direction attack selectors
+00092d80 00092d80 reviewed Equipment and direction attack selectors
+00092f20 00092f20 reviewed Equipment and direction attack selectors
+00093030 00093030 reviewed Equipment and direction attack selectors
 00093a50 00093a50 reviewed Enemy decisions, guard conversations and action cleanup
 00093a80 00093b20 reviewed Boss and duel attack commands
 00095370 00095370 reviewed Boss and duel combat decisions
+000964d0 000964d0 reviewed Equipment and direction attack selectors
+000972b0 000972b0 reviewed Equipment and direction attack selectors
+00097420 00097420 reviewed Equipment and direction attack selectors
+00097780 00097780 reviewed Equipment and direction attack selectors
 000977e0 00097d00 reviewed Matrix inversion
 00097dc0 00097dc0 reviewed Projected lines and cylinders
 00098240 00098240 reviewed Screen effects and stage setup
@@ -603,7 +632,10 @@
 001b0bf0 001b1910 reviewed Sentry, ranged and melee combat decisions
 001b2660 001b3880 reviewed Sentry, ranged and melee combat decisions
 001b45c0 001b4bb0 reviewed Sentry, ranged and melee combat decisions
+001b5ad0 001b5ad0 reviewed Equipment and direction attack selectors
 001b5b30 001b6ec0 reviewed Sentry, ranged and melee combat decisions
+001b7610 001b7610 reviewed Equipment and direction attack selectors
+001b77a0 001b77a0 reviewed Equipment and direction attack selectors
 001b90b0 001b9620 reviewed Sentry, ranged and melee combat decisions
 001bba70 001bba70 reviewed Remaining regular enemy combat responses
 001bc1a0 001bc580 reviewed Gero spray, trails and ground marks
@@ -620,11 +652,16 @@
 001c7430 001c7430 reviewed Remaining regular enemy combat responses
 001c8410 001c8410 reviewed Remaining regular enemy combat responses
 001ca050 001ca620 reviewed Remaining regular enemy combat responses
+001cb030 001cb030 reviewed Equipment and direction attack selectors
 001cb090 001cb090 reviewed Enemy decisions, guard conversations and action cleanup
 001cb140 001cb140 reviewed Remaining regular enemy combat responses
 001cb760 001cb760 reviewed Sentry, ranged and melee combat decisions
 001cbdf0 001cc550 reviewed Remaining regular enemy combat responses
 001cd820 001cd820 reviewed Remaining regular enemy combat responses
+001ce9e0 001ce9e0 reviewed Equipment and direction attack selectors
+001ced10 001ced10 reviewed Equipment and direction attack selectors
+001cef00 001cef00 reviewed Equipment and direction attack selectors
+001cf0d0 001cf0d0 reviewed Equipment and direction attack selectors
 001cf840 001cfe20 reviewed Remaining regular enemy combat responses
 001d1020 001d1020 reviewed Remaining regular enemy combat responses
 001d1650 001d1d50 reviewed Sentry, ranged and melee combat decisions
@@ -1133,23 +1170,32 @@
 002523d0 002523d0 reviewed Controller polling and repeat
 00256260 00256260 reviewed Frame effects, pause label and overlay
 00256410 002565f0 reviewed Stage four pause objectives
+00256c20 00256d10 reviewed Equipment and direction attack selectors
+002573b0 002573b0 reviewed Equipment and direction attack selectors
 00257430 00257580 reviewed Knockdown and recovery
 00257690 00257b10 reviewed Falling, landing and Wall Kick
 002581c0 002581c0 reviewed Knockdown and recovery
 002593a0 002593a0 reviewed Mimic Animals, Enrage and Ninja Mind Control
 00259980 00259980 reviewed Combo recovery and the Upper Straight Combo
+002599f0 00259ab0 reviewed Equipment and direction attack selectors
 00259df0 00259df0 reviewed Combo recovery and the Upper Straight Combo
+00259e80 00259e80 reviewed Equipment and direction attack selectors
+0025a270 0025a270 reviewed Equipment and direction attack selectors
+0025a3e0 0025a3e0 reviewed Equipment and direction attack selectors
 0025a440 0025a440 reviewed Guard impact, breaks and parries
 0025b830 0025b830 reviewed Falling, landing and Wall Kick
 0025c110 0025c740 reviewed Character grab actions
 0025e2d0 0025e2d0 reviewed Aerial and step attacks and all six stealth reactions
 0025e8a0 0025eb90 reviewed Hit reactions and Ukemi
+0025f490 0025f4f0 reviewed Equipment and direction attack selectors
 0025f550 0025f550 reviewed Mimic Animals, Enrage and Ninja Mind Control
 0025f5e0 0025f940 reviewed Character grab actions
 0025fe00 0025fe00 reviewed Aerial and step attacks and all six stealth reactions
+00261280 00261280 reviewed Equipment and direction attack selectors
 002612e0 002612e0 reviewed Player charge motes and capture fans
 00261310 00261310 reviewed Tesshu's charged strike and release timing
 002619b0 00261c80 reviewed Combo recovery and the Upper Straight Combo
+00261ce0 00261ce0 reviewed Equipment and direction attack selectors
 00261d40 00261e50 reviewed Mimic Animals, Enrage and Ninja Mind Control
 00262020 00262020 reviewed Stealth kill playback and early exits
 00262450 00262640 reviewed Character grab actions

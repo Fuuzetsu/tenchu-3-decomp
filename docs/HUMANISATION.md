@@ -9137,3 +9137,31 @@ timing at both refresh rates. It uses the recovered tactic, attack,
 inventory, heading and pursuit code with fixtures for engagement, sight,
 ground probes, retreat input, voice and action boundaries. AddressSanitizer
 and UBSan pass.
+
+## Equipment and direction attack selectors
+
+The actor action tables identify which character and input a selector
+serves. Slot 18 handles left trigger with X, 54 is an airborne attack,
+60 is the regular combo and 61 attacks a prone target. The queued masks
+2 and 4 select 58 and 59. Several characters reuse the same selector
+for two or three slots. Their action names follow the model names
+attached to the animation tables.
+
+The 44 two-way selectors use the same equipment test as Tesshu's
+attacks 58 and 59. Attachment IDs 17 and 21 select the alternate
+motion. The three player specials can reach a second selector before
+a motion starts. Two other selectors give ID 5 its own motion. BS01
+attack 58 leaves the original callback installed unless the equipment
+is 17 or 21.
+
+BS01, BS05 and BS08 have an extra branch for the right trigger. When
+stick speed exceeds one, the test compares the recorded stick direction
+to the actor's facing relative to the camera. The absolute wrapped
+difference must exceed 135 degrees for a Japanese release or 15 degrees
+for the others. The separate reverse attack check always uses 135.
+
+The host test substitutes recording callbacks at the motion boundary.
+It verifies the callback at entry and on a second tick with different
+equipment. It exercises nested selectors, the two special equipment IDs,
+the right trigger, release language, camera rotation and strict angle
+and speed comparisons. AddressSanitizer and UBSan pass.
