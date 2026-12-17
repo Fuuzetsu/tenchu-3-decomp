@@ -322,6 +322,7 @@
 000a7140 000a7460 reviewed Falling, landing and Wall Kick
 000a7970 000a7af0 reviewed Hanging, lateral movement and climbing
 000ab230 000ab690 reviewed Combo recovery and the Upper Straight Combo
+000ac6d0 000ac6d0 reviewed Civilian routes, reactions and movement
 000acde0 000acde0 reviewed Model lighting queries
 000ace40 000ace40 reviewed Enemy updates and frame playback
 000ace70 000ad2a0 reviewed Dragging and blade clash actions
@@ -556,6 +557,7 @@
 001bc1a0 001bc580 reviewed Gero spray, trails and ground marks
 001bc670 001bc670 reviewed Fire breath and moving contacts
 001bd530 001bda10 reviewed Fire breath and moving contacts
+001c5390 001c5390 reviewed Civilian routes, reactions and movement
 001d4ea0 001d51f0 reviewed Enemy archive and route search
 001d52c0 001d6030 reviewed Enemy placement and patrol commands
 001d6240 001d65c0 reviewed Starting an enemy task
@@ -605,13 +607,16 @@
 001e9da0 001ea040 reviewed Stealth attack classification and rewards
 001ea420 001ea420 reviewed Enemy sight and target selection
 001ea890 001eaa90 reviewed Enemy updates and frame playback
+001eac40 001eac40 reviewed Civilian routes, reactions and movement
 001ead10 001ead10 reviewed Enemy placement and patrol commands
 001eae10 001eae10 reviewed Enemy updates and frame playback
 001eae90 001eae90 reviewed World item lifetime, enemy attention and visibility
 001eaf00 001eaf00 reviewed Knockdown and recovery
+001eb3c0 001eb3c0 reviewed Civilian routes, reactions and movement
 001eb430 001eb5e0 reviewed Enemy sight and target selection
 001eb880 001eb880 reviewed Item placement, collection and contact rules
 001eb940 001eb940 reviewed Actor voices, frame effects and snow
+001ebd00 001ebd00 reviewed Civilian routes, reactions and movement
 001ebe50 001ebe50 reviewed Fire breath and moving contacts
 001ebed0 001ec070 reviewed Shared alert and defeat controller
 001eca80 001ecc50 reviewed Paired scene roles
@@ -1020,6 +1025,7 @@
 002454c0 00245700 reviewed Frame effects, pause label and overlay
 00245760 00245990 reviewed Loading routes, spline and hints
 00245aa0 00245dd0 reviewed Mission endings and staff roll
+00246320 002496c0 reviewed Civilian routes, reactions and movement
 00249a60 0024b1f0 reviewed Options pages and save choices
 0024be20 0024be20 reviewed New abilities and mission records
 0024cec0 0024dbc0 reviewed Volume, voice and controller settings

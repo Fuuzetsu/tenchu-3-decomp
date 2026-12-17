@@ -127,3 +127,7 @@ int canSeePoint(Actor *actor, const Vec4 *point);
 int checkForwardPath(Actor *actor, float distance, Vec4 *hit);
 Actor *nearestActiveEnemy(Actor *actor, float radius);
 extern unsigned activeEnemyVolumes;
+
+void turnAwayFromTarget(Actor *actor);
+int glancingContact(Actor *actor);
+int rankNearbyEnemy(Actor *actor);

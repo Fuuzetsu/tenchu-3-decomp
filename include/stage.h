@@ -43,7 +43,7 @@ struct ActorType {
     unsigned char unknown2c[4];
     float ledgeInset;
     float health;
-    unsigned char unknown38[0x18];
+    float walkSpeed, unknown3c, runSpeed, unknown44, turnRate, unknown4c;
     float sightRange, verticalFov, horizontalFov;
     short contactClass;
     short impactDuration;
@@ -190,6 +190,10 @@ struct GrappleTarget {
     float targetHeight;
 };
 
+struct WalkingMotion {
+    float speed, turn;
+};
+
 struct Actor : CollisionBody {
     ModelLighting lighting;
     unsigned char unknown238[0x20];
@@ -323,6 +327,7 @@ struct Actor : CollisionBody {
         int baitTiming;
         ActorRevival revival;
         ActorFall fall;
+        WalkingMotion walk;
         WallKickMotion wallKick;
         WallCling wall;
         struct { int unknown6d0Word, fallState; };

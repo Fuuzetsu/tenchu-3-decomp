@@ -2582,3 +2582,11 @@ Twenty functions match across 5,220 instruction bytes and 332 table
 bytes. Models, clips, spawn lists and routes cover 2,024 data bytes.
 The survey has 4,799 reviewed functions, 79 generated matches and
 1,144 unclassified entries.
+
+## Civilian routes, reactions and movement
+
+Matched both civilian action sets, their decision routines, the
+eight-point route and five shared input and targeting functions.
+The 36 functions account for 14,652 instruction bytes and 322
+jump-table bytes. The survey has 4,835 reviewed functions, 79
+generated matches and 1,108 unclassified entries.

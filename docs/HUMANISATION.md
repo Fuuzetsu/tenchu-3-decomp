@@ -8845,3 +8845,32 @@ test preserves that distinction from the initial nearest-player
 check. It also exercises all spawn lists, model load retries,
 route loops, landing, height limits, clip changes and task release.
 AddressSanitizer and UBSan pass.
+
+## Civilian routes, reactions and movement
+
+The character table for NPC00 selects a different set of actions
+from the other civilian tables. Both sets use the walking speed,
+running speed and turn rate from the actor type. The civilian walk
+slows to 66 percent during alarm. With forward input held, the
+black button selects a run on patrol and a walk during escape.
+NPC00 has no jump check in these handlers. Turning continues on
+the frame when a gesture interrupts it, but stops immediately
+when the direction is released.
+
+Behavior row 1 uses an eight-point route for all six responses.
+It waits for either player to exist and advances at a horizontal
+distance strictly below 45, regardless of height. Rows 2 and 3
+share civilian patrol, search, threat and escape responses.
+Random gesture selection adds one of thirteen bits to the input.
+Three bits lack a gesture here. Two branches check the same high
+bit, making the later one unreachable. The reaction that starts
+with clip 173 holds clip 174 until the old timer reaches zero.
+Clip 175 needs both animation completion and anchors to recover.
+
+Each player has three nearby enemy slots. Inserting a closer actor
+passes the displaced occupant on to the next slot. An equal distance
+leaves the slot alone, so ties can change order after an insertion.
+The native test exercises this case, duplicate IDs, two player
+indices, route completion, movement, gestures, alarm transitions,
+frame timing, obstacle height limits, sight loss and the effect of
+injury on escape choices. AddressSanitizer and UBSan pass.
