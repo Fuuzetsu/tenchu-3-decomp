@@ -31,3 +31,20 @@ void tesshuAirStealth(Actor *actor);
 extern ActorFrameEvent tesshuAirEvents[];
 void stepGroundStealth(Actor *actor);
 void stepAirStealth(Actor *actor);
+
+struct StealthNeedle : Task {
+    ModelLighting model;
+    Actor *actor;
+    int action;
+    short joint, phase;
+    int unknown1c4;
+};
+
+void updateStealthNeedle(void *data);
+StealthNeedle *createStealthNeedle(Actor *actor, short joint);
+
+void rearStealth(Actor *actor);
+void frontStealth(Actor *actor);
+void leftStealth(Actor *actor);
+void rightStealth(Actor *actor);
+void airStealth(Actor *actor);

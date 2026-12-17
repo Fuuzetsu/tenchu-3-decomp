@@ -2336,3 +2336,10 @@ Five functions match across 3,882 instruction bytes and 72
 jump table bytes, with 48 bytes of events. The survey has
 4,406 reviewed functions, 57 generated matches and 1,553
 unclassified entries.
+
+## Stealth approaches and Tesshu’s needle
+
+Seven functions match across 2,917 instruction bytes and 126
+table bytes with 672 event bytes and the Hari task name. The
+survey has 4,413 reviewed functions, 57 generated matches and
+1,546 unclassified entries.

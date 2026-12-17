@@ -127,7 +127,7 @@ case "${1:-}" in
     "${host[@]}" tools/tests/actor_contact.cpp \
         src/math/{angles,copy,distance,matrix,orientation,products,projection,rotation,transform,truncate,vector}.cpp \
         src/collision/{body_list,contact_query,overlap}.cpp \
-        src/stage/{actor_action,actor_attack,actor_contact,actor_hit,actor_status,aim_turn,attack_target,tesshu_charge,combo_step,tesshu_combo,tesshu_skills,mind_control,clash,enemy_input}.cpp \
+        src/stage/{actor_action,actor_attack,actor_contact,actor_hit,actor_status,aim_turn,attack_target,clash,enemy_input}.cpp \
         src/stage/{actor_animation,actor_drop,actor_pairing,clash_action,drag_body}.cpp \
         src/stage/{ayame_grab,grab_action,rikimaru_grab,tesshu_grab,thrown_actor}.cpp \
         src/stage/{enemy_attention,enemy_knockdown,get_up_events,get_up_target,player_knockdown}.cpp \
@@ -137,7 +137,9 @@ case "${1:-}" in
         src/stage/{damage_dispatch,damage_reaction,enemy_damage,guard_damage,model_damage,player_damage}.cpp \
         src/items/carried.cpp src/stage/{hit_landing,hit_launch,item_loss,stealth}.cpp \
         src/stage/{knockback,knockback_landing,knockback_motion,hook_hit,wall_impact}.cpp \
-        src/stage/{fall_attack,fallen,grab,grab_select,item_spread,item_use,lock_target,motion_offset,revival_action,stealth_skip,stealth_step,tesshu_air}.cpp -o .build/test-actor_contact
+        src/stage/{fall_attack,fallen,grab,grab_select,item_spread,item_use,lock_target,motion_offset,revival_action}.cpp \
+        src/stage/{combo_step,mind_control,tesshu_charge,tesshu_combo,tesshu_skills}.cpp \
+        src/stage/{stealth_attacks,stealth_needle,stealth_skip,stealth_step,tesshu_air}.cpp -o .build/test-actor_contact
     .build/test-actor_contact
     "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
         src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \

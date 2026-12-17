@@ -3,12 +3,16 @@
 #include "model.h"
 #include "item_loss.h"
 #include "timed_flash.h"
+#include "stealth.h"
 #include <cstring>
 
 AnimationChange actorAnimationChanges[12];
 unsigned stageSignals;
 int jointPlayback;
 static ClashWatch watch;
+static StealthNeedle needle;
+static bool rejectNeedle;
+static int needlesDestroyed;
 static LostItems lost;
 static bool rejectLoss;
 static int sounds, lastSound, flashCount, destroyed, lastEvent;
@@ -49,6 +53,14 @@ TimedFlash *startTimedFlash(short hold, short fade)
 }
 Task *createTask(TaskCallback callback, short priority, unsigned size, const char *name)
 {
+    if (callback == updateStealthNeedle) {
+        assert(priority == 20000 && size == sizeof(needle) && !std::strcmp(name, "Hari"));
+        if (rejectNeedle)
+            return nullptr;
+        needle = {};
+        needle.update = callback;
+        return &needle;
+    }
     if (callback == dropLostItems) {
         assert(priority == 9350 && size == sizeof(lost) && !std::strcmp(name, "dropItm"));
         if (rejectLoss)
@@ -62,7 +74,15 @@ Task *createTask(TaskCallback callback, short priority, unsigned size, const cha
     watch.update = callback;
     return &watch;
 }
-void destroyTask(Task *task) { assert(task == &watch || task == &lost); ++destroyed; }
+void destroyTask(Task *task)
+{
+    if (task == &needle) {
+        ++needlesDestroyed;
+        return;
+    }
+    assert(task == &watch || task == &lost);
+    ++destroyed;
+}
 
 static void dragActions()
 {

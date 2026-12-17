@@ -984,6 +984,7 @@
 00262020 00262020 reviewed Stealth kill playback and early exits
 00262450 00262640 reviewed Character grab actions
 00262980 00262b50 reviewed Kumihimo, actor drops and damage credit
+002637c0 00263a30 reviewed Stealth approaches and Tesshu’s needle
 00263aa0 00263aa0 reviewed Terrain sampling and camera clearance
 00263be0 00263be0 reviewed Wall probing, alignment and attachment
 00263c90 00263c90 reviewed Item aiming, surface contacts and terrain sweeps
@@ -1118,6 +1119,7 @@
 00296f60 00296f60 reviewed Falling, landing and Wall Kick
 002976b0 00297a10 reviewed Stealth attack classification and rewards
 00297ac0 00298600 reviewed Stealth kill playback and early exits
+00298620 00298dd0 reviewed Stealth approaches and Tesshu’s needle
 00298f50 0029b290 reviewed Wall actions, camouflage and directional jumps
 0029c7a0 0029c7a0 reviewed Wall probing, alignment and attachment
 0029cdc0 0029d0f0 reviewed Actor command histories

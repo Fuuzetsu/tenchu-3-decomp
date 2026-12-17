@@ -7943,3 +7943,21 @@ the first, before the state bit clears and control returns.
 Native tests cover both signs of the gap, equality, the button
 and completion on one frame, the shared landing and finish,
 the score increment, the three flashes and both actors' exits.
+
+## Stealth approaches and Tesshu’s needle
+
+The four ground entries choose the motion, camera shot, blend,
+heading and event list before passing control to the shared
+step. The side entries rotate the pair a quarter turn in opposite
+directions. Ayame turns again after the final pose. The shared
+aerial entry delays events until the approach ends. Only Rikimaru
+uses that entry among the three protagonists on this disc.
+
+Tesshu's front attack attaches the Hari needle model at joint
+five. The new task can initialize, attach and draw on one update.
+A stage exit or a new action disables its alternate callback,
+then the next two updates release the model and destroy the task.
+
+The fixture checks the release frames in all fourteen lists,
+the X-ray counts, camera selections, finishing angles and both
+needle cleanup paths. It also exercises allocation failure.

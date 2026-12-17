@@ -14,7 +14,8 @@ int findStealthFloor(Actor *owner, float *height)
 
 int blendModelChannel(ModelLighting *model, int channel, int key, float duration)
 {
-    assert(model == &player.lighting && channel == 2 && key == 0 && duration == 1);
+    assert(model == &player.lighting && channel == 2);
+    assert((!key && duration == 1) || (key == 4 && duration == 10));
     ++stealthBlends;
     return 1;
 }
@@ -37,7 +38,7 @@ void playFootstep(Actor *owner, int step)
     ++landSteps;
 }
 
-static void startStealthStep(ActorAction action)
+static void startStealthStep(ActorAction action, int character = Tesshu, int actionId = 46)
 {
     reset();
     skipQuads = stealthBlends = floorCalls = splashSteps = landSteps = 0;
@@ -46,8 +47,9 @@ static void startStealthStep(ActorAction action)
     player.stealth.animation = 93;
     player.stealth.finishAnimation = 94;
     player.stealth.turn = 0.25f;
-    player.action = 46;
-    first.action = 47;
+    player.type->character = character;
+    player.action = actionId;
+    first.action = actionId + 1;
     player.updateAction = action;
     player.lighting.viewDetail[0] = player.lighting.viewDetail[1] = 1;
     player.appearanceTimer = 20;

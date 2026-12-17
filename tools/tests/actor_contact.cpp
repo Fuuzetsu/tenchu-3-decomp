@@ -340,6 +340,7 @@ static void drag()
 #include "combo.cpp"
 #include "skill_actions.cpp"
 #include "stealth_step.cpp"
+#include "stealth_attacks.cpp"
 #include "hit_launch.cpp"
 #include "knockback.cpp"
 #include "wall_impact.cpp"
@@ -358,6 +359,7 @@ int main()
     combos();
     skillActions();
     stealthSteps();
+    stealthAttacksTest();
     lockOn();
     clash();
     grab();
