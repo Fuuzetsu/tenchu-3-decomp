@@ -1184,6 +1184,7 @@
 00251f80 00251fd0 reviewed Button sequences and dispatch
 002523d0 002523d0 reviewed Controller polling and repeat
 002524f0 00254580 reviewed Match banners and local results
+002545f0 002560d0 reviewed Online match results
 00256260 00256260 reviewed Frame effects, pause label and overlay
 00256410 002565f0 reviewed Stage four pause objectives
 00256630 00256630 reviewed Strikes and grappling hook follow-up

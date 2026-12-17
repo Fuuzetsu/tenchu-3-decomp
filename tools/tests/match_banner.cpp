@@ -1,3 +1,5 @@
+#include "lobby_results.h"
+#include <cstring>
 #include "match_banner.h"
 #include "audio.h"
 #include "debug_text.h"
@@ -22,14 +24,10 @@ static MatchBanner local;
 static OnlineMatchPanel remote;
 static Task *running;
 static MessageWindow prompt;
-static int online, host, result, suspended, sprites, rectangles, channel, numbers[5], texts;
+static int online, host, result, suspended, sprites, rectangles, channel, numbers[7], texts;
 static int *ready;
 static FadeMode fade;
 
-void initOnlineResults(void *) { assert(false); }
-void updateOnlineResults(void *) { assert(false); }
-void drawOnlineResults(void *) { assert(false); }
-void updateOnlineMissionVerdict(void *) { assert(false); }
 int onlineSessionActive() { return online; }
 int isSessionHost() { return host; }
 void setActorSuspension(short value) { suspended = value; }
@@ -41,12 +39,17 @@ unsigned short changeGameMode(unsigned short mode) { assert(mode == 11); return 
 PacketCursor *resetPacketBlend(PacketCursor *p) { return p; }
 PacketCursor *setPacketBlend(PacketCursor *p, unsigned alpha) { assert(alpha == 0x44); return p; }
 PacketCursor *clearPacketTexture(PacketCursor *p) { return p; }
-PacketCursor *setPacketTexture(PacketCursor *p, int id) { assert(id >= 112 && id <= 114); return p; }
+PacketCursor *setPacketTexture(PacketCursor *p, int id) { assert((id >= 112 && id <= 114) || (online && !id)); return p; }
 PacketCursor *passPacket(PacketCursor *p, unsigned value) { assert(!value); return p; }
 PacketCursor *packetState(PacketCursor *p, unsigned value) { assert(value == 1); return p; }
 PacketCursor *submitSprite(PacketCursor *p, const SpritePacket *) { ++sprites; return p; }
 PacketCursor *submitRectangle(PacketCursor *p, const RectPacket *r)
 {
+    if (r == &remote.cursor[0] || r == &remote.cursor[1]) {
+        assert((r->rgba & 0xffffff) == 0x800000 && r->flags == EnableBlend);
+        ++rectangles;
+        return p;
+    }
     assert(r->rgba == 0x30000000 && r->corners[0].x == 0x6c00 && r->corners[1].x == 0x9400);
     ++rectangles;
     return p;
@@ -231,10 +234,167 @@ static void choices(bool mission)
     assert(!running);
 }
 
+int sessionHost, holdFade, menuRepeatBlocked;
+unsigned hostAddress = 1, guestAddress = 2, menuButtons[2];
+static int blocked, exitRequested, rollback, pointsUpdates, sentCursor, lastNotice;
+static unsigned sentFlags;
+
+int menuInputBlocked() { return blocked; }
+int sessionExitRequested() { return exitRequested; }
+void setSessionExit(int value) { exitRequested = value; }
+void undoProvisionalLoss() { ++rollback; }
+void updateLobbyPoints() { ++pointsUpdates; }
+
+SessionAddress::SessionAddress(const unsigned &ip, unsigned short portNumber)
+{
+    address = ip;
+    port = portNumber;
+}
+SessionAddress *SessionAddress::get() { return this; }
+
+int sendSessionPacket(SessionPacket *packet, SessionAddress *to)
+{
+    if (packet->kind() == MenuCursor) {
+        assert(packet->size() == 6 && to && to->port == 1000);
+        assert(to->address == (sessionHost ? guestAddress : hostAddress));
+        short choice;
+        std::memcpy(&choice, packet->data(), sizeof(choice));
+        sentCursor = choice;
+    } else {
+        assert(packet->kind() == SessionSignals && packet->size() == 8 && !to);
+        std::memcpy(&sentFlags, packet->data(), sizeof(sentFlags));
+    }
+    return 1;
+}
+
+LobbyNoticeTask *openLobbyNotice(int *answer, LobbyNotice notice)
+{
+    assert(answer == &remote.noticeResult && !*answer);
+    assert(notice.code == 0x8007 && notice.layout == 51);
+    assert(!notice.firstPrompt && notice.secondPrompt == 9 && notice.thirdPrompt == -1);
+    ++lastNotice;
+    return nullptr;
+}
+
+void drawSessionName(int x, int y, unsigned depth, int size, unsigned color, int isHost)
+{
+    assert(y == 64 && depth == 0xffff10 && !size && color == 0x80326480);
+    assert(x == (isHost == sessionHost ? 50 : 344));
+}
+
+int drawTextAtDepth(int x, int y, unsigned depth, const char *message, int size, unsigned color)
+{
+    assert(depth == 0xffff10 && size == 3 && color == 0x60606060);
+    assert(texts < 7);
+    if (y == 99)
+        assert(x == (sessionHost ? 210 : 532));
+    numbers[texts++] = std::atoi(message);
+    return 0;
+}
+
+static void startOnline(bool mission, bool hosting)
+{
+    reset();
+    sessionHost = host = hosting;
+    online = 1;
+    versusRecord.winner = HostWin;
+    lobbyStats[0].setWins(1234567);
+    lobbyStats[0].setLosses(15);
+    lobbyStats[0].setWinStreak(1234567);
+    lobbyStats[0].setRank(4);
+    lobbyStats[0].setPoints(2000000);
+    lobbyStats[1].setWins(27);
+    lobbyStats[1].setLosses(2000000);
+    lobbyStats[1].setWinStreak(2000000);
+    lobbyStats[1].setRank(1);
+    lobbyStats[1].setPoints(42);
+    sessionFrame = 5;
+    remoteSignals = 8 | 16 | 32;
+    queuedSignals = sentFlags = 0;
+    lastNotice = pointsUpdates = rollback = exitRequested = blocked = 0;
+    menuButtons[0] = 0;
+    sentCursor = -1;
+    if (mission) {
+        startMissionVerdict(&result, 1);
+        for (int i = 0; i < 26; ++i)
+            tick();
+        assert(remote.phase == 2 && sprites == 5 && rectangles == 4 && !rollback);
+    } else {
+        startVersusResults(&result);
+        tick();
+        assert(pointsUpdates == 1 && rollback == 1 && !remote.phase);
+        tick();
+        assert(texts == 7 && sprites == 6 && rectangles == 3);
+        assert(numbers[0] == 999999 && numbers[1] == 15 && numbers[2] == 27 && numbers[3] == 999999);
+        assert(numbers[4] == (hosting ? 1234567 : 2000000));
+        assert(numbers[5] == 999999 && numbers[6] == 42);
+        assert(remote.labels[4].corners[0].x == (1728 + 210) * 16);
+        assert(remote.labels[5].corners[0].x == (1728 + 532) * 16);
+        assert(remote.labels[4].uv[0].u == 430 * 16 && remote.labels[5].uv[0].u == 500 * 16);
+    }
+    assert(!remoteSignals && !queuedSignals && !result && hideOverlay && suspended);
+}
+
+static void onlineChoices(bool mission)
+{
+    for (bool hosting : {true, false}) {
+        startOnline(mission, hosting);
+        blocked = 1;
+        receiveMenuCursor(1);
+        menuButtons[0] = Down;
+        tick(ButtonA);
+        assert(!remote.choice && !sentCursor && remote.remoteChoice == 1);
+        assert(remote.cursor[1].corners[0].y == 0x83f0);
+        blocked = 0;
+        tick(ButtonA);
+        assert(remote.phase == 100 && sentCursor == 1);
+        tick();
+        assert(lastNotice == 1 && remote.phase == 101);
+        remote.noticeResult = DismissNotice;
+        receiveSessionSignals(8);
+        tick();
+        assert(!remote.confirmed && remote.remoteConfirmed && !remote.remoteChoice);
+        assert(remote.phase == (mission ? 2 : 0));
+        menuButtons[0] = Up;
+        tick(ButtonA);
+        sendSessionSignals();
+        assert(sentFlags == (8 | 32) && !result && !sentCursor);
+        assert(remote.cursor[0].rgba == 0x80800000 && remote.cursor[1].rgba == 0x80800000);
+        receiveSessionSignals(32);
+        tick();
+        assert(result == 2 && (gameFlags & 0x1000000) && !sessionSignals());
+        tick();
+        assert(!running && !suspended && !hideOverlay);
+
+        for (bool peerQuits : {false, true}) {
+            startOnline(mission, hosting);
+            menuButtons[0] = Down;
+            tick(ButtonA);
+            tick();
+            assert(remote.phase == 101);
+            if (peerQuits)
+                receiveSessionSignals(16 | 32);
+            else
+                remote.noticeResult = ConfirmNotice;
+            tick();
+            assert(result == 3 && remote.noticeResult == 1 && !sessionSignals());
+            assert(queuedSignals == (peerQuits ? 0u : 16u | 32u));
+            tick();
+            assert(!running && !suspended);
+        }
+        startOnline(mission, hosting);
+        exitRequested = 1;
+        tick();
+        assert(result == 3 && !running && !exitRequested);
+    }
+}
+
 int main()
 {
     intros();
     verdicts();
     choices(false);
     choices(true);
+    onlineChoices(false);
+    onlineChoices(true);
 }

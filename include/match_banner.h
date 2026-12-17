@@ -18,7 +18,11 @@ struct MatchBanner : MatchPanel {
 };
 
 struct OnlineMatchPanel : MatchPanel {
-    SpritePacket labels[12];
+    SpritePacket labels[10];
+    int noticeResult;
+    int choice, remoteChoice, confirmed, remoteConfirmed;
+    RectPacket cursor[2];
+    int unknown354, pulse, remotePulse;
 };
 
 extern int versusLayer, missionLayer, roundLayer;

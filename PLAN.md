@@ -2703,3 +2703,10 @@ and local results. Added 8,112 instruction bytes, 110 jump-table
 bytes, 1,295 data bytes and 20 BSS bytes. The survey counts 5,184
 reviewed functions, 79 generated matches and 759 unclassified
 entries.
+
+## Online match results
+
+The five remaining multiplayer result callbacks add 7,006
+instruction bytes and 252 jump-table bytes. They share the
+existing lobby number format. The survey counts 5,189 reviewed
+functions, 79 generated matches and 754 unclassified entries.

@@ -160,7 +160,8 @@ case "${1:-}" in
         src/math/{angles,orientation,vector,copy,products,distance,matrix,rotation,projection,transform}.cpp -o .build/test-attack_chain
     .build/test-attack_chain
     "${host[@]}" tools/tests/match_banner.cpp \
-        src/stage/{match_banner,match_results}.cpp src/draw/sprite.cpp -o .build/test-match_banner
+        src/stage/{match_banner,match_results,online_results,lobby_stats,lobby_tables}.cpp \
+        src/stage/{session_packet,session_signals,send_menu}.cpp src/draw/sprite.cpp -o .build/test-match_banner
     .build/test-match_banner
     "${host[@]}" tools/tests/boss_attacks.cpp \
         src/stage/{boss_attacks,enemy_notice}.cpp src/items/carried.cpp \

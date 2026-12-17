@@ -9288,3 +9288,26 @@ uses the recovered sprite builder and supplies tasks, controller
 values, session role, packet submission, sound and message windows.
 AddressSanitizer and UBSan pass. The online results menus are
 separate callbacks.
+
+## Online match results
+
+The online menu shares cursor handling between versus and mission
+results. A player can lock in a rematch, or request an exit through
+the lobby notice. The game continues to read peer choices while
+waiting for the notice. A finish signal with both cursors on the
+first row gives result 2. Either player on the other row gives
+result 3. The versus screen echoes the finish signal on its ordinary
+input path. The mission screen has a 24-step slide before input.
+
+The score labels use local statistics on the left. Win streak
+text follows the winner and the highlight follows host status.
+Wins, losses and the low 32 bits of points are capped at 999,999
+for display. The streak bypasses that limit.
+
+The test supplies scripted input and peer events for both roles
+and both menus. It checks output messages at the send boundary,
+including their type, size and destination, using the recovered
+session packet, signal, cursor and statistics code. It also checks
+the score limits, rank icons, notice dismissal and confirmation,
+a peer quitting during the prompt, and a forced session exit.
+AddressSanitizer and UBSan pass. No live service is involved.
