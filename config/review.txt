@@ -527,12 +527,16 @@
 000bc5e0 000bc670 reviewed Stage cut commands and particle tasks
 000bc6c0 000bc6c0 reviewed Cutscene light commands and attachments
 000bc8c0 000bc8c0 reviewed Stage cut commands and particle tasks
+000bc910 000bcc50 reviewed Actor playback, speech and camera tracks
 000bd170 000bd4f0 reviewed Stage lifecycle and event state
+000bd520 000bd520 reviewed Actor playback, speech and camera tracks
 000bd580 000bd580 reviewed Flame tasks, event lights and heat shimmer
+000bd810 000bdfb0 reviewed Actor playback, speech and camera tracks
 000be010 000be800 reviewed Cutscene props and joint light
 000bec40 000bec40 reviewed Scene playback and sound banks
 000bf2b0 000bf2b0 reviewed Stage lifecycle and event state
 000bf2f0 000bf2f0 reviewed Boss and exit zone completion checks
+000bf360 000bf360 reviewed Actor playback, speech and camera tracks
 000bf3d0 000bf4b0 reviewed Cutscene light commands and attachments
 000bf510 000c0b80 reviewed Font pages and text layout
 000c0bb0 000c2e70 reviewed Sky domes and landscape selection

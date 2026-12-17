@@ -78,6 +78,10 @@ case "${1:-}" in
     "${host[@]}" tools/tests/event_props.cpp \
         src/stage/{event_props,event_prop_types}.cpp src/math/{matrix,vector}.cpp -o .build/test-event_props
     .build/test-event_props
+    "${host[@]}" tools/tests/event_actor.cpp \
+        src/stage/{event_actor,event_cut,event_camera,event_timing,actor_action}.cpp \
+        src/math/{truncate,copy,vector}.cpp -o .build/test-event_actor
+    .build/test-event_actor
     bash tools/tests/areas.sh
     .build/test-areas
     bash tools/tests/maps.sh

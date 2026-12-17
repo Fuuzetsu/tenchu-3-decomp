@@ -497,14 +497,21 @@ struct Actor : CollisionBody {
     short actorCut;
     short enemyGroup;
     short eventPhase;
-    short unknown772;
+    short scriptStep;
     unsigned char *eventScript;
     int nextCommand;
     signed char propState[4];
     TaskCallback normalUpdate, normalAlternate;
     struct EventProp *firstProp, *secondProp;
     struct EventPropLight *propLight;
-    unsigned char unknown794[0x44];
+    unsigned char unknown794[12];
+    short pathKey, pathCount;
+    unsigned char *eventPath;
+    Vec4 beforeEventPosition, beforeEventRotation;
+    unsigned short speechFlags, mouthKey;
+    short speechFrame, speechCut;
+    short *speechData;
+    unsigned short wasDisguised, eventEquipment;
 };
 
 struct Mission : Task {

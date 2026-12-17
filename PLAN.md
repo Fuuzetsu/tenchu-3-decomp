@@ -3092,3 +3092,9 @@ bytes. The survey counts 5,842 reviewed game functions,
 Matched seven functions, 2,322 instruction bytes and 2,868
 data bytes. The survey counts 5,849 reviewed game functions,
 79 generated matches and 94 unclassified entries.
+
+## Actor playback, speech and camera tracks
+
+Matched eight functions, 4,332 instruction bytes and 24 BSS
+bytes. The survey counts 5,857 reviewed game functions,
+79 generated matches and 86 unclassified entries.

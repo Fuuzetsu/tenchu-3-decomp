@@ -10605,3 +10605,23 @@ joint 5 regardless of the joint field written by the script.
 The prop tests run the callbacks from the recovered lists, check
 activation, hiding, cancellation, release order and a transformed
 light position. Normal, AddressSanitizer and UBSan runs pass.
+
+## Actor playback, speech and camera tracks
+
+The first actor track also owns stage updates, player timers,
+view restoration and the checkpoint request. A held scene only
+reads a new script on a cut change. Ordinary playback advances
+speech and runs the track even on the transition to the end.
+A disguise can expire in either path. The actor keeps the last
+attachment settings until its usual model returns.
+
+Camera keys store eye and target triples. At 60 Hz the camera
+uses each key. At 50 Hz it interpolates between even samples.
+Both paths hold the last pair and return one on exhaustion.
+Speech records contain an action and the frame and cut of the
+next action. At 50 Hz a cue from the skipped frame immediately
+before a multiple of six can still play.
+
+Tests cover both camera paths, skipped speech cues, held and
+normal cuts, disguise expiry, both action resets, checkpoint
+ownership and shutdown. AddressSanitizer and UBSan pass.

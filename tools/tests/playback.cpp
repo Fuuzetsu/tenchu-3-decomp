@@ -31,7 +31,7 @@ void processEventCommands(void *task)
     assert(m->commands && m->duration > 0);
     ++decoded;
 }
-void moveEventCamera(void *) {}
+int moveEventCamera(void *) { return 0; }
 void loadEventLights(EventManager *) {}
 void updateEventChoice(EventManager *) {}
 void drawEventImage() {}

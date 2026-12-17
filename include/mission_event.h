@@ -71,9 +71,9 @@ struct EventManager : Task {
     unsigned short phase, index, cancel, loads;
     short cuts, cut;
     int duration, rateStep, elapsed, frame, nextCommand;
-    unsigned char *cameraData;
-    float cameraSpeed, cameraFrame;
-    int cameraIndex, cameraTime, cameraKeys;
+    float *cameraData;
+    float cameraDuration, cameraFrame;
+    int cameraRateStep, cameraTime, cameraKeys;
     unsigned flags;
     unsigned char *commands;
     short captionIndex, unknown62;
@@ -167,7 +167,21 @@ extern unsigned char sceneOptions[3];
 extern int previousEventFrame;
 
 void processEventCommands(void *task);
-void moveEventCamera(void *task);
+int moveEventCamera(void *task);
 void loadEventLights(EventManager *manager);
 void updateEventChoice(EventManager *manager);
 void drawEventImage();
+
+enum EventActorFlag {
+    EventModelReady = 1, FreezeEventMotion = 4, ShowEventActor = 8,
+    HideEventShadow = 16, ResumeActor = 0x100, ResumeStanding = 0x800
+};
+enum SpeechFlag { SpeechActive = 1, SwitchMouthKey = 0x8000 };
+
+struct Actor;
+void drawEventActor(void *task);
+void resumeEventActor(void *task);
+void processActorTrack(Actor *actor);
+void updateEventMouth(Actor *actor);
+void advanceEventCamera(EventManager *manager);
+int eventTicks(int frames);
