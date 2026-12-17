@@ -459,6 +459,7 @@ void checkEctoplasm();
 void checkVanish();
 void checkHadou();
 void checkSnowfall();
+void checkLightGlow();
 void checkLava();
 void checkCrystalEffects();
 void checkFoliage();
@@ -514,6 +515,7 @@ int main()
     checkVanish();
     checkHadou();
     checkSnowfall();
+    checkLightGlow();
     checkLava();
     checkCrystalEffects();
     checkFoliage();

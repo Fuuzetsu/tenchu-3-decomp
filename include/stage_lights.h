@@ -34,3 +34,16 @@ LanternTask *createLanterns(Vec4 *positions, short *lights, short *count, short 
 
 void placeCandles(const Vec4 *positions, int count);
 void placeTorches(const Vec4 *positions, int count, int firstLight);
+
+struct StageLights : Task {
+    Vec4 *sites;
+    float radius;
+    unsigned char alpha[20];
+    short frame;
+};
+
+extern short stageLightCounts[3];
+extern Vec4 stageLightSites[36];
+StageLights *startStageLights();
+void updateStageLights(void *data);
+void drawStageLight(StageLights *lights, int index, short first);

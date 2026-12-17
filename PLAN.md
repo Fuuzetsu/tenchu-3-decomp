@@ -2192,3 +2192,10 @@ existing stage 26 functions. The survey has 4,210 reviewed functions,
 Ten stage 4 and 6 functions match across 9,392 instruction bytes.
 The survey has 4,220 reviewed functions, 57 generated matches
 and 1,739 unclassified entries.
+
+## Area light glows and camera checks
+
+Three functions match across 2,253 bytes. The group counts and
+36 positions account for 582 bytes of data. The survey has 4,223
+reviewed functions, 57 generated matches and 1,736 unclassified
+entries.

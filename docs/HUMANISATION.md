@@ -7523,3 +7523,22 @@ positions, with V ending at 0.495 and resuming at 0.005.
 Tests cover all source counts, an impact after two steps, the
 5,500-unit boundary, clipping, both sets of colours, the geometry
 and UV join, alternate draws and release of the row allocations.
+
+## Area light glows and camera checks
+
+The mission loop requests LIGHTY for stages 0, 16 and 28. Stage 0
+returns a null task. The other stages run the same callback during
+ordinary updates and alternate draws. The primary eye selects an
+area in map 1. Area 1 uses four sites, areas 2 and 5 use one and
+the default uses 19. Twelve additional positions follow these
+groups before the next known data symbol. No direct code references
+to their addresses were found. They remain outside the active counts.
+
+Brightness uses the distance to the camera target. Horizontal and
+vertical distances from the eye determine visibility. Four of
+every eight ticks apply a 90 percent multiplier. Another test hides
+the lights when both the player and camera are past X 11930 and
+the player is inside the Y and Z limits. The two views share the
+primary camera checks but place each glow 60 units toward their
+own eye. Tests use a one-cell area map, inspect both packet streams
+and check the thresholds and the texture coordinates actually sent.

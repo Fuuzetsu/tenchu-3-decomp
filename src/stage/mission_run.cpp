@@ -26,6 +26,7 @@
 #include "sky.h"
 #include "stage_collision.h"
 #include "stage_control.h"
+#include "stage_lights.h"
 #include "stage_items.h"
 #include "stage_layers.h"
 #include "stage_resources.h"
@@ -40,7 +41,6 @@ extern "C" void *memcpy(void *dest, const void *source, unsigned size);
 DATA_SECTION VersusRecord versusRecord = {};
 DATA_SECTION int missionModelCounter = 0;
 
-void startStageLights();
 void startSeals();
 void startStage30Effects();
 void startStageAnimations(int stage);

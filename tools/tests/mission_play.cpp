@@ -1,3 +1,4 @@
+#include "stage_lights.h"
 #include "inventory.h"
 #include "ambient_sound.h"
 #include "audio.h"
@@ -89,7 +90,7 @@ void setSessionInterruption(int value) { sessionInterrupted = value; }
 int startStageIntro(int step) { intro = step; return ready; }
 void setCaptureSize(float width, float height) { assert(width == 960 && height == 360); }
 void giveStartingItems(int index) { assert(!index); effects |= 1; }
-void startStageLights() { effects |= 2; }
+StageLights *startStageLights() { effects |= 2; return nullptr; }
 void startStage4Waterfalls() { effects |= 4; }
 void startFireBreathManager() { effects |= 8; }
 void startSeals() { effects |= 16; }
