@@ -397,6 +397,7 @@ int main()
     bs21Captures();
     bs22Throws();
     bs00Throw();
+    slidingBossGrabs();
     knockdown();
     hitActions();
     hitLaunch();

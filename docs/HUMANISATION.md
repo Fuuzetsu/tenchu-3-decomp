@@ -9956,3 +9956,31 @@ Tests use the task scheduler, allocator, collision registrations,
 movement and recovery code with controlled draws, animation,
 contact, terrain and effect callbacks. Both timing modes pass
 with AddressSanitizer and UBSan.
+
+## BS16 and BS17 attacks, paired actions and shared event lists
+
+Both three-hit chains slide for seven animation frames. BS16
+moves on the second swing, BS17 on the third. BS16 also guards
+before rushing, while BS17 turns throughout a timed rush.
+
+BS16's quake always creates a stationary attack and shakes the
+camera. Outside split screen it also starts three rock emitters
+120 degrees apart. Each turns five degrees initially and retains
+98 percent of the previous turn on every update. The waves
+produce 18 rocks at 60 Hz or 15 at 50 Hz. BS17 stops guarding
+at the start of the poison cloud. Four pulses launch at intervals
+of 16 updates, gaining four units of radius per update.
+
+The three 18-entry tables for BS00, BS16 and BS17 share their
+movement events and several attack tracks. BS17's release track
+starts at the fourth event of the preceding hold track. Its
+separate capture calls the same damage handler on frames 99,
+131, 152 and 178. BS16 instead applies two damage every even
+frame from 88 to 114 and clears both actors' damage flags.
+
+Host tests run the game chains, waves, task list, collision
+registration, grab logic and the capture callbacks stored in
+the original event layout. They check both timing modes, split
+screen, interruption, protection, release and recovery with
+controlled input, animation and effect calls. AddressSanitizer
+and UBSan pass.

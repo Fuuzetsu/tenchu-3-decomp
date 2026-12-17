@@ -2880,3 +2880,9 @@ and 470 unclassified entries.
 Matched 14 functions, 7,801 instruction bytes, 241 table bytes
 and 166 data bytes. The survey counts 5,487 reviewed game
 functions, 79 generated matches and 456 unclassified entries.
+
+## BS16 and BS17 attacks, paired actions and shared event lists
+
+Recovered 24 functions, 10,572 instruction bytes, 499 table bytes
+and 2,237 data bytes. The survey counts 5,511 reviewed game
+functions, 79 generated matches and 432 unclassified entries.

@@ -10,38 +10,7 @@ void damageHeldActor(Actor *actor, float damage)
     damageActor(actor, damage, holder);
 }
 
-void bs00Grab(Actor *actor)
-{
-    Actor *target = actor->grabPartner;
-    switch (actor->phase) {
-    case 0:
-        setActorBehavior(actor, 6);
-        actor->stateFlags = 0x4000000;
-        actor->combatFlags |= 0x30040;
-        actor->flags |= 0x2020;
-        endAttack(actor);
-        releaseActorAnchors(actor);
-        setActorAnchors(actor, 0);
-        playActorAnimation(actor, 189, 8);
-        ++actor->phase;
-        break;
-    case 1:
-        ++actor->phase;
-    case 2:
-        playFrameEvents(actor, actor->type->eventLists[8]);
-        if (!(actor->flags & AnimationEnded))
-            break;
-        unpairActors(actor);
-        actor->phase = 100;
-    case 100:
-        actor->combatFlags &= ~0x30040;
-        actor->flags &= ~0x2020;
-        actor->lighting.rotation.y = turnHeading(actor->lighting.rotation.y, 0.5235988f);
-        actor->lighting.motionFlags |= 0x300;
-        releaseActorAnchors(actor);
-        finishActorAction(actor, 59);
-    }
-}
+#include "bs00_grab.inl"
 
 void bs00Held(Actor *actor)
 {

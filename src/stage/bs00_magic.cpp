@@ -65,38 +65,7 @@ void castBs00Spell(Actor *actor, int type, float heading)
     }
 }
 
-void updateThunderStrike(void *data)
-{
-    AttackPulse *body = (AttackPulse *)data;
-    CollisionResult result;
-    if ((stageSignals & EndStage) || body->phase >= 4) {
-        unregisterActor(body);
-        destroyTask((Task *)data);
-        return;
-    }
-    switch (body->phase) {
-    case 0:
-        body->timer = 0;
-        ++body->phase;
-    case 1:
-        if (++body->timer < (gameFlags & Timing50Hz ? 8 : 10))
-            break;
-        ++body->phase;
-    case 2:
-        unregisterActor(body);
-    case 3:
-        ++body->phase;
-        return;
-    }
-    if (body->hit) {
-        copyVector(&result.point, &body->position);
-    } else {
-        return;
-    }
-    result.point.w = 1;
-    unregisterActor(body);
-    body->phase = 3;
-}
+#include "stationary_attack.inl"
 
 void updateIceShot(void *data)
 {
@@ -150,44 +119,7 @@ impact:
     missile->phase = 3;
 }
 
-void updateRockWave(void *data)
-{
-    AttackPulse *body = (AttackPulse *)data;
-    AttackPulse *child = 0;
-    Vec4 velocity;
-    if ((stageSignals & EndStage) || body->phase >= 2) {
-        destroyTask((Task *)data);
-        return;
-    }
-    switch (body->phase) {
-    case 0:
-        body->timer = 0;
-        body->speed = gameFlags & Timing50Hz ? 12.0f : 10.0f;
-        ++body->phase;
-    case 1:
-        scaleXYZ(&velocity, &body->direction, body->speed);
-        if (!(++body->timer % 12)) {
-            child = (AttackPulse *)createTask(updateRockStrike, 9300, sizeof(AttackPulse), "T_ERB");
-            initBody(child, &body->position, &body->rotation, body->radius, body->height, body->category);
-            initAttackBody(child, body->owner, 20, 50, -200, 0x800082, 2);
-            assignActorSerial(child);
-            registerActor(child);
-            child->phase = 0;
-            child->distance = 0;
-            child->hit = 0;
-            child->timer = 0;
-            child->triggered = 0;
-            createRock(&body->position);
-        }
-        if (body->distance < 2000)
-            break;
-        ++body->phase;
-    case 2:
-        return;
-    }
-    addPosition(&body->position, &velocity);
-    body->distance += body->speed;
-}
+#include "rock_wave.inl"
 
 void updateRockStrike(void *data)
 {

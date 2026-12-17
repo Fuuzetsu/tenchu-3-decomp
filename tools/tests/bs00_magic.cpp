@@ -1,3 +1,5 @@
+#include "bs16_actions.h"
+#include "poison_effect.h"
 #include "actor_movement.h"
 #include "camera_control.h"
 #include "ice_effect.h"
@@ -6,9 +8,10 @@
 // Keep the actual task order, body registration, movement and traces
 // from the projectile fixture. Record effects at their call boundary.
 short currentStage;
+static int quakeShakes;
 static int chosenPoint, turns, iceCount, shattered, rocks, shakes, circles, strikes, sparks;
 static IceEffect ice[5];
-static Vec4 markers[8], rockPoints[16];
+static Vec4 markers[8], rockPoints[18];
 
 int randomInt() { return chosenPoint; }
 void turnTowardTarget(Actor *actor) { assert(actor == &owner); ++turns; }
@@ -46,14 +49,22 @@ Task *createCutSpark(const Vec4 *point)
 }
 Task *createRock(Vec4 *point)
 {
-    assert(rocks < 16);
+    assert(rocks < 18);
     rockPoints[rocks++] = *point;
     return nullptr;
 }
 void shakeCamera(int slot, int index, int kind, const Vec4 *position)
 {
-    assert(slot == -1 && index == 1 && kind == 0);
-    assert(shakes < rocks && rockPoints[shakes].z == position->z);
+    assert(slot == -1 && kind == 0);
+    if (index == 2) {
+        assert(position == &owner.position);
+        ++quakeShakes;
+        return;
+    }
+    assert(index == 1 && shakes < rocks);
+    // Equal-priority tasks are inserted at the front of their group.
+    int i = quakeShakes ? shakes / 3 * 3 + (2 - shakes % 3) : shakes;
+    assert(rockPoints[i].z == position->z);
     ++shakes;
 }
 
@@ -68,6 +79,7 @@ static void resetCaster(bool pal)
     owner.enemyTarget = &target;
     owner.lighting.position = owner.stagePosition = owner.position = {0, -100, 0, 1};
     target.position = {0, -100, -1000, 1};
+    quakeShakes = 0;
     stageSignals = impact = contacts = sounds = warpEffects = 0;
     turns = iceCount = shattered = rocks = shakes = circles = strikes = sparks = 0;
     ground = 0;
@@ -218,6 +230,156 @@ static void checkThunder(bool pal)
     assert(owner.action == 3);
 }
 
+static ActorFrameEvent *selectedEvents;
+static PoisonCloud poison;
+static int cloudDuration, stopped, poisonShots;
+static int waves;
+int playFrameEvents(Actor *actor, ActorFrameEvent *events)
+{
+    assert(actor == &owner);
+    selectedEvents = events;
+    return 0;
+}
+Task *createCutWave(const Vec4 *position)
+{
+    assert(position == &owner.position);
+    ++waves;
+    return nullptr;
+}
+Task *createPoison(ModelLighting *model, int duration)
+{
+    assert(model == &owner.lighting);
+    cloudDuration = duration;
+    return &poison;
+}
+void stopPoison(PoisonCloud *cloud)
+{
+    assert(cloud == &poison);
+    ++stopped;
+}
+
+static void checkQuake(bool pal)
+{
+    for (bool split : {false, true}) {
+        resetCaster(pal);
+        if (split)
+            gameFlags |= SplitScreen;
+        waves = quakeShakes = 0;
+        bs16Quake(&owner);
+        assert(owner.animation == 121);
+        for (int frame : {2, 28, 47}) {
+            owner.lighting.frame = frame;
+            bs16Quake(&owner);
+        }
+        assert(sounds == 3);
+        owner.flags |= AnimationEnded;
+        bs16Quake(&owner);
+        assert(owner.animation == 122 && !actorBodyCount);
+        owner.flags |= AnimationEnded;
+        bs16Quake(&owner);
+        assert(owner.animation == 123 && waves == 1 && quakeShakes == 1);
+        assert(taskCount == (split ? 3 : 6) && actorBodyCount == 1);
+        assert(actorBodies[0]->damage == 25 && actorBodies[0]->radius == 200);
+        assert(actorBodies[0]->position.z == -1);
+        int duration = pal ? 66 : 80;
+        for (int tick = 1; tick <= 130; ++tick) {
+            runTasks(0);
+            if (tick < duration)
+                bs16Quake(&owner);
+            if (tick == 12 && !split) {
+                assert(rocks == 3 && !shakes);
+                // Each emitter has turned away from its initial heading.
+                assert(absoluteValue(rockPoints[2].x) > 20);
+                float sumX = 0, sumZ = 0;
+                for (int i = 0; i < 3; ++i) {
+                    sumX += rockPoints[i].x;
+                    sumZ += rockPoints[i].z;
+                }
+                assert(absoluteValue(sumX) < 0.001f && absoluteValue(sumZ) < 0.001f);
+            }
+            if (split)
+                assert(actorBodyCount == (tick < (pal ? 25 : 30)));
+        }
+        assert(rocks == (split ? 0 : pal ? 15 : 18) && shakes == rocks);
+        assert(taskCount == 2 && !actorBodyCount && owner.animation == 124);
+        owner.flags |= AnimationEnded;
+        bs16Quake(&owner);
+        assert(owner.action == 3);
+    }
+}
+
+static void checkPoison(bool pal)
+{
+    resetCaster(pal);
+    int duration = pal ? 50 : 60;
+    stopped = cloudDuration = poisonShots = 0;
+    bs17Poison(&owner);
+    assert(owner.animation == 119 && (owner.flags & GuardActive));
+    owner.flags |= AnimationEnded;
+    for (int tick = 0; tick < duration; ++tick) {
+        bs17Poison(&owner);
+        assert(!(owner.flags & GuardActive) && cloudDuration == duration);
+        if (!(tick % 16)) {
+            auto *body = (AttackPulse *)taskHead->next;
+            assert(body->update == updatePoisonPulse && body->damage == 10 && body->damageFlags == 0x800100);
+            assert(body->radius == 10 && body->distance == 0);
+            ++poisonShots;
+        }
+        runTasks(0);
+        if (tick == 0)
+            assert(actorBodies[0]->radius == 14 && actorBodies[0]->position.z == (pal ? -12 : -10));
+    }
+    assert(turns == duration && poisonShots == 4 && stopped == 1 && !owner.enemyEffects[3]);
+    assert(owner.animation == 121);
+    owner.flags |= AnimationEnded;
+    bs17Poison(&owner);
+    for (int tick = 0; tick < 30; ++tick)
+        runTasks(0);
+    assert(taskCount == 2 && !actorBodyCount && owner.action == 3);
+}
+
+static void checkRushes(bool pal)
+{
+    ActorFrameEvent events[16], *lists[16];
+    for (int i = 0; i < 16; ++i)
+        lists[i] = &events[i];
+    type.eventLists = lists;
+    resetCaster(pal);
+    bs16GuardRush(&owner);
+    assert(owner.flags & GuardActive);
+    owner.flags |= AnimationEnded;
+    bs16GuardRush(&owner);
+    assert(!(owner.flags & GuardActive) && owner.animation == 120);
+    for (int frame = 13; frame <= 25; ++frame) {
+        float before = owner.slideSpeed;
+        owner.lighting.frame = frame;
+        bs16GuardRush(&owner);
+        assert(selectedEvents == lists[7]);
+        assert(owner.slideSpeed == (frame >= 14 && frame <= 24 ? before * 0.95f : before));
+    }
+    owner.flags |= AnimationEnded;
+    bs16GuardRush(&owner);
+    assert(owner.action == 3);
+
+    resetCaster(pal);
+    bs17Rush(&owner);
+    assert(owner.animation == 122 && selectedEvents == lists[15]);
+    owner.flags |= AnimationEnded;
+    int duration = pal ? 100 : 120;
+    for (int tick = 0; tick < duration; ++tick) {
+        owner.lighting.frame = tick;
+        bs17Rush(&owner);
+        assert(selectedEvents == lists[11]);
+        assert(owner.animation == (tick + 1 == duration ? 124 : 123));
+    }
+    assert(turns == duration && sounds == 1);
+    assert(absoluteValue(owner.movement.z + duration * 6.8f) < 0.01f);
+    owner.flags |= AnimationEnded;
+    bs17Rush(&owner);
+    assert(owner.action == 3);
+    type.eventLists = nullptr;
+}
+
 static void bs00Spells()
 {
     casting = true;
@@ -226,6 +388,9 @@ static void bs00Spells()
         checkFan(pal);
         checkRocks(pal);
         checkThunder(pal);
+        checkQuake(pal);
+        checkPoison(pal);
+        checkRushes(pal);
     }
     casting = false;
 }

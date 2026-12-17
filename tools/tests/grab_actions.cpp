@@ -1,3 +1,4 @@
+#include "bs16_actions.h"
 #include "bs00_actions.h"
 #include "bs22_actions.h"
 #include "bs21_actions.h"
@@ -667,11 +668,8 @@ static void bs22Throws()
 
 static void bs00Throw()
 {
-    ActorFrameEvent event = {0, FrameVoice};
-    ActorFrameEvent *lists[9] = {};
-    lists[8] = &event;
     grabPair(bs00Grab, bs00Held);
-    player.type->eventLists = lists;
+    player.type->eventLists = bs00Events;
     bs00Grab(&player);
     bs00Held(&first);
     assert(first.animation == 190 && first.partner == &player);
@@ -686,4 +684,112 @@ static void bs00Throw()
     player.flags |= AnimationEnded;
     bs00Grab(&player);
     assert(!player.partner && player.action == 3 && !(player.combatFlags & 0x30040));
+}
+
+static void slidingBossGrabs()
+{
+    grabPair(bs16Grab, bs16Held);
+    player.type->eventLists = bs16Events;
+    bs16Grab(&player);
+    bs16Held(&first);
+    assert(first.animation == 190 && first.partner == &player);
+    for (int frame = 86; frame <= 116; ++frame) {
+        float before = grabDamage;
+        first.lighting.frame = frame;
+        bs16Held(&first);
+        bool hit = frame >= 88 && frame <= 114 && !(frame & 1);
+        assert(grabDamage == before + (hit ? 2 : 0));
+    }
+    assert(grabDamage == 28);
+    first.damageFlags = player.damageFlags = ~0u;
+    first.flags |= AnimationEnded;
+    bs16Held(&first);
+    assert(first.action == 81 && !first.damageFlags && !player.damageFlags);
+    player.flags |= AnimationEnded;
+    bs16Grab(&player);
+    assert(!player.partner && player.action == 3);
+
+    assert(bs17Events[14] == bs17Events[13] + 3);
+    for (bool pal : {false, true}) {
+        grabPair(bs17Grab, bs17Held, pal);
+        player.type->eventLists = bs17Events;
+        bs17Held(&first);
+        assert(first.partner && first.animation == 196 && first.shotId == 40);
+        player.flags |= AnimationEnded;
+        first.flags |= AnimationEnded;
+        bs17Held(&first);
+        assert(first.phase == 3 && first.animation == 197);
+        for (int tick = 0; tick < (pal ? 50 : 60); ++tick) {
+            bs17Grab(&player);
+            bs17Held(&first);
+            assert(grabDamage == (tick < 30 ? 10 : 20));
+            if (player.phase < 3)
+                assert(first.phase == 3);
+        }
+        assert(first.phase == 4 && player.animation == 195);
+        first.flags |= AnimationEnded;
+        bs17Held(&first);
+        assert(first.animation == 198);
+        landings = 0;
+        first.lighting.frame = 39;
+        bs17Held(&first);
+        assert(landings == 1);
+        first.lighting.frame = 40;
+        first.flags |= AnimationEnded;
+        player.flags |= AnimationEnded;
+        bs17Held(&first);
+        bs17Grab(&player);
+        assert(first.animation == 41 && first.phase == 6 && !player.partner);
+    }
+
+    for (int path : {0, 1, 2, 3}) {
+        reset();
+        player.type->eventLists = bs17Events;
+        player.shotSubject = &first;
+        first.shotTarget = first.grabPartner = &player;
+        first.sharedAnimations = player.animations;
+        player.action = 38;
+        first.action = 39;
+        bs17Capture(&player);
+        bs17CaptureVictim(&first);
+        bs17CaptureVictim(&first);
+        assert(first.animation == 192 && player.shotId == 32 && first.shotId == 38);
+        if (path == 2) {
+            actions[75] = active;
+            player.action = 3;
+            bs17CaptureVictim(&first);
+            assert(first.phase == 100);
+            bs17CaptureVictim(&first);
+            assert(first.action == 75 && player.damageFlags == 0x8f0004);
+            continue;
+        }
+        if (path == 3) {
+            first.action = 3;
+            bs17Capture(&player);
+            assert(player.phase == 100);
+        } else {
+            first.statusFlags = path;
+            grabDamage = 0;
+            int count = 0;
+            const int frames[] = {99, 131, 152, 178};
+            // The original event record stores a 32-bit callback.
+            for (ActorFrameEvent *event = bs17Events[16]; event->type != FrameEnd; ++event) {
+                if (event->type != FrameParamCallback)
+                    continue;
+                assert(count < 4 && event->frame == frames[count++]);
+                auto callback = (ActorParamAction)(unsigned long)event->value;
+                assert(callback == damageShotSubject);
+                first.impact.reaction = 1;
+                callback(&player, &event->param);
+                assert(!first.impact.reaction);
+            }
+            assert(count == 4 && grabDamage == (path ? 28 : 40));
+            first.flags |= AnimationEnded;
+            bs17CaptureVictim(&first);
+            assert(first.animation == 41 && first.phase == 3);
+            player.flags |= AnimationEnded;
+        }
+        bs17Capture(&player);
+        assert(player.action == 3 && !player.partner);
+    }
 }

@@ -1,6 +1,8 @@
 #pragma once
 
-#include "stage.h"
+#include "actor_events.h"
+
+extern ActorFrameEvent *bs00Events[18];
 
 enum Bs00Spell { IceShot, ThunderStrike, RockWave };
 

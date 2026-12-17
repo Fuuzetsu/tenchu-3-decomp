@@ -1,3 +1,4 @@
+#include "bs16_actions.h"
 #include "bs22_actions.h"
 #include "bs21_actions.h"
 #include "bs13_actions.h"
@@ -1209,6 +1210,36 @@ static void bs22Strikes()
     }
 }
 
+static void slidingChains()
+{
+    for (bool last : {false, true}) {
+        ActorAction combo = last ? bs17Combo : bs16Combo;
+        reset(false);
+        combo(&fighter);
+        assert(fighter.animation == 116 && played == lists[8]);
+        int moveFrame = last ? 20 : 19;
+        for (int phase = 2; phase <= 3; ++phase) {
+            fighter.pressedButtons = ButtonX;
+            fighter.lighting.frame = phase == 2 ? (last ? 41 : 35) : (last ? 17 : 25);
+            combo(&fighter);
+            assert(fighter.phase == phase && fighter.animation == 115 + phase);
+            assert(fighter.attack.hitPlayer == phase - 1);
+            fighter.pressedButtons = 0;
+            if (phase == (last ? 3 : 2)) {
+                assert(fighter.slideSpeed == (last ? 8 : 4));
+                for (int frame = moveFrame - 1; frame <= moveFrame + 7; ++frame) {
+                    float speed = fighter.slideSpeed;
+                    fighter.lighting.frame = frame;
+                    combo(&fighter);
+                    assert(played == lists[7 + phase]);
+                    bool moves = frame >= moveFrame && frame < moveFrame + 7;
+                    assert(fighter.slideSpeed == (moves ? speed * 0.9f : speed));
+                }
+            }
+        }
+    }
+}
+
 int main()
 {
     windows();
@@ -1226,4 +1257,5 @@ int main()
     bossChainChoices();
     bs21Strikes();
     bs22Strikes();
+    slidingChains();
 }
