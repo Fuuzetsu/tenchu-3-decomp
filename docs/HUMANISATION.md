@@ -10559,3 +10559,16 @@ one press each update after entering the loop, only the hit at
 charge, paired drop, both strikes, both countdown paths,
 interruption and launch into the common landing handler under
 AddressSanitizer and UBSan.
+
+## EM23 charged shot and EM25 bursts
+
+EM23 type 102 keeps the shot attached to action 57 during its
+delay. Changing action cancels it. When released it moves along
+the owner's heading and checks collisions until impact or expiry.
+
+EM25 aims at joint 9 from joint 4, including the horizontal
+components. A mask of five on the random value selects bursts of
+one, two, five or six shots. The delay is paid only once per burst.
+The shot tests cover all eight low-bit patterns, both timing modes,
+launch, cancellation, impact and natural expiry. AddressSanitizer
+and UBSan pass.

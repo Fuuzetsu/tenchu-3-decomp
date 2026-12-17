@@ -104,7 +104,7 @@ struct AttackSequence {
             int reserved[2];
             Actor *hookTargets[3];
             short hookRequested;
-            unsigned short hookSlot;
+            union { unsigned short hookSlot, burstSize; };
         };
     };
     float exitTurn, impactTime;

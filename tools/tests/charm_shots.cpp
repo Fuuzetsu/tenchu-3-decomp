@@ -1,3 +1,5 @@
+#include "em23_actions.h"
+#include "em25_actions.h"
 #include "em11_actions.h"
 #include "em10_actions.h"
 #include "hadou.h"
@@ -41,7 +43,8 @@ static Vec4 step;
 int traceBodyFiltered(CollisionBody *body, const Vec4 *motion, CollisionResult *hit,
                       unsigned mask, unsigned flags, int strict)
 {
-    assert(mask == 0xffffff && flags == 0x800000 && !strict);
+    assert(mask == 0xffffff && !strict);
+    assert(flags == (body->update == updateEm25Shot ? 0x800010u : 0x800000u));
     ++contacts;
     step = *motion;
     hit->point = body->position;
@@ -63,6 +66,11 @@ static bool casting;
 static bool em08Firing;
 void playActorSound(unsigned short id, CollisionBody *body)
 {
+    if ((body == &owner && id == 0xc34) || body->update == updateEm25Shot) {
+        assert(id == (body == &owner ? 0xc34 : 0xc36));
+        ++sounds;
+        return;
+    }
     if (em08Firing) {
         assert(body == &owner ? (id == 0xc84 || id == 3203 || id == 3205 || id == 21 || id == 62) : id == 0xc36);
         ++sounds;
@@ -938,6 +946,97 @@ static void em11Attacks()
     em11Firing = false;
 }
 
+static void em23Shots()
+{
+    for (bool pal : {false, true}) {
+        for (int path : {0, 1, 2}) {
+            resetCaster(pal);
+            owner.playerIndex = path ? 0 : 2;
+            owner.action = 57;
+            aimed = hits = homingReleases = 0;
+            em23Hadou(&owner);
+            assert(aimed == 1 && owner.animation == 125);
+            owner.flags |= AnimationEnded;
+            em23Hadou(&owner);
+            assert(owner.animation == 123 && actorBodyCount == 1);
+            auto *shot = static_cast<AttackPulse *>(actorBodies[0]);
+            assert(shot->flags9a == !path && shot->radius == 20 && shot->damage == 10);
+            int wait = pal ? 39 : 47;
+            for (int i = 1; i < wait; ++i) {
+                runTasks(0);
+                em23Hadou(&owner);
+                assert(!contacts && !shot->phase);
+            }
+            assert(owner.animation == 124);
+            if (!path)
+                owner.action = 0;
+            if (path == 2)
+                impact = 1;
+            runTasks(0);
+            if (!path) {
+                assert(shot->phase == 2 && !contacts && !hits);
+            } else if (path == 1) {
+                assert(shot->timer == wait + 1 && step.z == (pal ? -38.4f : -32));
+                while (actorBodyCount)
+                    runTasks(0);
+                assert(!hits && contacts == (pal ? 18 : 22));
+            } else {
+                assert(hits == 1 && shot->phase == 3);
+            }
+            for (int i = 0; i < 4; ++i)
+                runTasks(0);
+            assert(taskCount == 2 && !actorBodyCount && homingReleases == (path == 2 ? 1 : 2));
+        }
+    }
+}
+
+static void em25Shots()
+{
+    for (bool pal : {false, true}) {
+        for (int sample = -1; sample < 8; ++sample) {
+            resetCaster(pal);
+            ActorAction fire = sample < 0 ? em25SingleShot : em25Burst;
+            chosenPoint = sample;
+            fire(&owner);
+            assert(owner.animation == 116 && !actorBodyCount);
+            owner.flags |= AnimationEnded;
+            for (int i = 0; i < (pal ? 25 : 30); ++i)
+                fire(&owner);
+            assert(!actorBodyCount && owner.phase == 2);
+            int count = sample < 0 ? 1 : (sample & 5) + 1;
+            for (int i = 1; i <= count; ++i) {
+                fire(&owner);
+                assert(owner.animation == 117 && actorBodyCount == i && sounds == i);
+                owner.flags |= AnimationEnded;
+                fire(&owner);
+            }
+            assert(owner.animation == 118 && !(owner.lighting.motionFlags & 1));
+            owner.flags |= AnimationEnded;
+            fire(&owner);
+            assert(owner.action == 3);
+            auto *shot = static_cast<AttackPulse *>(actorBodies[0]);
+            assert(shot->height == -10 && shot->radius == 10 && shot->damage == 10);
+            assert(absoluteValue(shot->direction.x - 0.6f) < 0.00001f);
+            assert(absoluteValue(shot->direction.z - 0.8f) < 0.00001f);
+            hits = 0;
+            impact = sample >= 0;
+            for (int i = 0; i < (pal ? 57 : 68) && actorBodyCount; ++i)
+                runTasks(0);
+            assert(!actorBodyCount && hits == (impact ? count : 0));
+            assert(contacts == (impact ? count : pal ? 56 : 67));
+            for (int i = 0; i < 3; ++i)
+                runTasks(0);
+            assert(taskCount == 2);
+        }
+    }
+    resetCaster(false);
+    em25Strike(&owner);
+    assert(owner.animation == 119 && selectedEvents[1].frame == 36);
+    owner.flags |= AnimationEnded;
+    em25Strike(&owner);
+    assert(owner.action == 3);
+}
+
 int main()
 {
     delayed();
@@ -951,4 +1050,6 @@ int main()
     em08Shots();
     em10Shots();
     em11Attacks();
+    em23Shots();
+    em25Shots();
 }

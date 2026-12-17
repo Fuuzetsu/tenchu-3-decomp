@@ -821,8 +821,10 @@
 001cef00 001cef00 reviewed Equipment and direction attack selectors
 001cef60 001cef60 reviewed Wall jump, timed charges and EM04 capture
 001cf0d0 001cf0d0 reviewed Equipment and direction attack selectors
+001cf130 001cf600 reviewed EM23 charged shot and EM25 bursts
 001cf7f0 001cf7f0 reviewed Enemy combo decisions and block rates
 001cf840 001cfe20 reviewed Remaining regular enemy combat responses
+001d0430 001d0d10 reviewed EM23 charged shot and EM25 bursts
 001d0e60 001d0f90 reviewed Enemy combo decisions and block rates
 001d1020 001d1020 reviewed Remaining regular enemy combat responses
 001d1650 001d1d50 reviewed Sentry, ranged and melee combat decisions

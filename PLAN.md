@@ -3074,3 +3074,9 @@ functions, 79 generated matches and 125 unclassified entries.
 Matched 12 functions, 7,425 instruction bytes, 445 table bytes
 and 468 data bytes. The survey counts 5,830 reviewed game
 functions, 79 generated matches and 113 unclassified entries.
+
+## EM23 charged shot and EM25 bursts
+
+Matched eight functions, 4,188 instruction bytes, 88 table bytes
+and 60 data bytes. The survey counts 5,838 reviewed game
+functions, 79 generated matches and 105 unclassified entries.
