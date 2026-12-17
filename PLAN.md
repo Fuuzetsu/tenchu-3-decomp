@@ -2946,3 +2946,10 @@ table bytes. The survey counts 5,620 reviewed game functions,
 Matched six functions, 2,479 instruction bytes, 133 table bytes
 and 145 new data bytes. The survey counts 5,626 reviewed game
 functions, 79 generated matches and 317 unclassified entries.
+
+## Mission dispatch and extra stage conditions
+
+Matched eight functions, 3,595 instruction bytes, 151 table
+bytes and 695 data bytes. The survey counts 5,634 reviewed
+game functions, 79 generated matches and 309 unclassified
+entries.

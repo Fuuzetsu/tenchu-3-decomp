@@ -31,7 +31,6 @@
 
 extern "C" int sprintf(char *out, const char *format, ...);
 extern "C" void *memcpy(void *dest, const void *source, unsigned size);
-ClearEvent *createClearEvent();
 
 void loadPlayer(void *task)
 {

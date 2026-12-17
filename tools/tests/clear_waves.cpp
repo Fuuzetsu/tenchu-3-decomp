@@ -113,6 +113,12 @@ static const int types[] = {57, 57, 58, 57, 61, 57, 61, 58, 61};
 
 Task *createTask(TaskCallback callback, short priority, unsigned size, const char *name)
 {
+    if (callback == updateClearEvent) {
+        assert(priority == 150 && size == sizeof(ClearEvent) && !std::strcmp(name, "CLREVT"));
+        event = {};
+        event.update = callback;
+        return &event;
+    }
     assert(callback == updateWaveLight && priority == 9100 && size == sizeof(WaveLight));
     assert(!std::strcmp(name, "ST05PE") && created < 11);
     WaveLight *light = &waveLights[created++];

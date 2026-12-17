@@ -10192,3 +10192,21 @@ and retries. Checked the roster and coordinates against the table
 and tested repeated choices, the ready flag, brightness ramp,
 defeat and stage shutdown at both rates. AddressSanitizer and
 UBSan pass.
+
+## Mission dispatch and extra stage conditions
+
+Recovered four exit boxes and 48 complete callback records.
+The 30 main and six extra records are indexed first by layout.
+For stages 20 through 25 the guest table changes the update
+function and retains each local drawing callback. Stage 21
+uses its own guest update. Stages 10 through 15 select the
+versus timer and lock controls. The selector copies a drawing
+callback before checking the result of task allocation.
+
+Stage 29 layout 2 skips character 111. For other actors the
+defeat check retains logical negation before the ready mask.
+Stages 29 and 30 layout 1 compare health against one third of
+the maximum. The host test exercises all six extra layouts,
+the actor removal ranges and all three local, host and guest
+selection paths with stand-ins for pending callbacks. It
+passes under AddressSanitizer and UBSan.

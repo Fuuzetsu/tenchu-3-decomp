@@ -462,8 +462,10 @@
 000a2d50 000a3040 reviewed Boss and exit zone completion checks
 000a3130 000a32f0 reviewed Sequential targets and alternate endings
 000a3540 000a3550 reviewed Skill demonstration and reveal
+000a35c0 000a35c0 reviewed Mission dispatch and extra stage conditions
 000a3900 000a3900 reviewed Timed missions and stage 5 reinforcements
 000a39a0 000a39a0 reviewed Boss and exit zone completion checks
+000a4d10 000a5640 reviewed Mission dispatch and extra stage conditions
 000a6030 000a6090 reviewed Actor suspension and stage tasks
 000a60a0 000a6120 reviewed Actor status and positioning
 000a6160 000a6160 reviewed Revival, placement searches and the complete item dispatcher
