@@ -178,6 +178,7 @@ case "${1:-}" in
         src/stage/heart.cpp src/math/{angles,copy,distance,matrix,orientation,products,projection,rotation,transform,vector}.cpp -o .build/test-heart
     .build/test-heart
     "${host[@]}" tools/tests/stage_fixtures.cpp \
+        src/stage/{drop_doors,stage4_walls}.cpp \
         src/stage/{fixtures,gears,lamps,prop_task,scenery_files,scenery_tasks}.cpp \
         src/stage/{bounds,door_data,door_zone,event_bosses,scene_figures}.cpp src/collision/{body,body_list}.cpp \
         src/system/{block_pool,game_state,task}.cpp src/math/{angles,copy,distance,vector}.cpp -o .build/test-stage_fixtures

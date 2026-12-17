@@ -1,3 +1,7 @@
+#include "actor_events.h"
+#include "area_lights.h"
+#include "audio.h"
+#include "fade.h"
 #include "block_pool.h"
 #include "blood_effects.h"
 #include "body_list.h"
@@ -357,6 +361,158 @@ static void bosses()
     }
 }
 
+signed char currentArea;
+Stage4Group stage4Groups[2];
+LightVolume lightVolumes[VolumeCount];
+unsigned activeEnemyVolumes;
+static int facing, busy, allowTransition, transition, sounds, fade;
+static FadeMode fadeMode;
+
+void startFade(int frames, FadeMode mode) { fade = frames; fadeMode = mode; }
+void playActorSound(unsigned short id, CollisionBody *body)
+{
+    assert(id == 35 && body->category == 20000);
+    ++sounds;
+}
+void playPositionSound(unsigned short id, const Vec4 *p)
+{
+    assert(id == 0xbfb && p == &mesh[0]->position);
+    ++sounds;
+}
+int actorFacing(Actor *) { return facing; }
+int actorBusy(Actor *) { return busy; }
+int beginAreaTransition(int frames, unsigned short index, unsigned short flags)
+{
+    assert(frames == ((gameFlags & Timing50Hz) ? 25 : 30) && !flags);
+    transition = index;
+    return allowTransition;
+}
+
+static void doors()
+{
+    for (int i : {0, 1}) {
+        begin();
+        CollisionGroup group = {};
+        currentArea = 45 + i;
+        if (i)
+            gameFlags = Timing50Hz;
+        assert(handleProp2(&group, i) && loads == 1 && files[0] == 231 + i);
+        float y = mesh[0]->position.y;
+        sounds = transition = allowTransition = 0;
+        facing = 3;
+        busy = 1;
+        runTasks(0);
+        assert(!draws);
+        inArea = 1;
+        runTasks(0);
+        busy = 0;
+        facing = 1;
+        runTasks(0);
+        assert(!transition && draws == 2);
+        facing = 3;
+        runTasks(0);
+        assert(transition == i + 1 && !sounds && !group.flags);
+        allowTransition = 1;
+        runTasks(0);
+        assert(sounds == 1 && group.flags == GroupDisabled);
+        runTasks(1);
+        assert(mesh[0]->position.y == y);
+        runTasks(0);
+        assert(mesh[0]->position.y == y - 2);
+        for (int n = 0; n < 30; ++n)
+            runTasks(0);
+        assert(mesh[0]->position.y == (i ? -543.4417f : -545.5515f));
+        currentArea = 0;
+        runTasks(0);
+        assert(!group.flags && mesh[0]->position.y == y && sounds == 1);
+        assert(handleProp2(&group, 2) && loads == 1 && group.flags == GroupDisabled);
+        closeStage();
+    }
+
+    for (int layout : {0, 1, 2}) {
+        begin();
+        initBodyLists();
+        CollisionGroup group = {};
+        group.index = 3;
+        stageLayout = layout;
+        createStage29Prop(&group);
+        assert(loads == 2 && files[0] == 466 && files[1] == 466);
+        assert(mesh[0]->position.z == -5676 && mesh[1]->position.z == -5812);
+        currentArea = layout == 2 ? 47 : 1;
+        runTasks(0);
+        runTasks(1);
+        assert(draws == 4 && !group.flags);
+        currentArea = 47;
+        missionFlags = 1;
+        runTasks(0);
+        assert(draws == 6 && !group.flags);
+        runTasks(0);
+        assert(draws == 6 && group.flags == GroupDisabled);
+        closeStage();
+    }
+}
+
+static void walls()
+{
+    begin();
+    initBodyLists();
+    CollisionGroup wall = {}, light = {};
+    assert(!handleProp4(&wall, 2) && handleProp4(&wall, 4));
+    light.min = {1, -40, 2, 1};
+    light.max = {21, 30, 32, 1};
+    assert(handleProp4(&light, 5));
+    assert(secondaryBodyCount == 1 && files[0] == 323);
+    CollisionBody *body = secondaryBodies[0];
+    assert(body->radius == 10 && body->height == -60 && body->position.x == 11);
+    assert(body->position.y == 30 && body->position.z == 17);
+    body->source = &player;
+    sounds = fade = 0;
+    loadedAreas[1] = 2;
+    runTasks(0);
+    assert(wall.flags == GroupDisabled && body->source == &player);
+    missionFlags = 2;
+    loadedAreas[1] = 0x82;
+    runTasks(0);
+    assert(!wall.flags && !body->source && !activeEnemyVolumes);
+    body->source = &player;
+    body->contactType = 1;
+    runTasks(0);
+    assert(activeEnemyVolumes == 0x10001 && stage4Groups[0].mask == 1);
+    assert(lightVolumes[0].mask == 0x80000000 && light.flags == GroupDisabled);
+    assert(!secondaryBodyCount && fade == 15 && fadeMode == FromHalfBlack && sounds == 1);
+    runTasks(0);
+    assert(activeEnemyVolumes == 0x10000 && !draws);
+    closeStage();
+
+    for (int rate : {0, 1}) {
+        begin();
+        initBodyLists();
+        wall = {};
+        stageLayout = 2;
+        assert(handleProp4(&wall, 6) && wall.flags == GroupDisabled && !loads);
+        stageLayout = 1;
+        wall.flags = 0;
+        gameFlags = rate ? Timing50Hz : 0;
+        assert(handleProp4(&wall, 6) && files[0] == 324);
+        body = secondaryBodies[0];
+        body->source = &player;
+        body->contactType = 1;
+        player.damageFlags = 0x10000;
+        runTasks(0);
+        assert(body->source && !draws);
+        activeAreaMask = 0x1000;
+        runTasks(0);
+        assert(!body->source && !wall.flags && draws == 1);
+        body->source = &player;
+        player.damageFlags = 0xb0004;
+        runTasks(0);
+        runTasks(0);
+        assert(!body->source && wall.flags == GroupDisabled && draws == 2);
+        assert(fadeMode == FromWhite && fade == (rate ? 50 : 60));
+        closeStage();
+    }
+}
+
 int main()
 {
     lamps();
@@ -364,4 +520,6 @@ int main()
     scenery();
     figures();
     bosses();
+    doors();
+    walls();
 }

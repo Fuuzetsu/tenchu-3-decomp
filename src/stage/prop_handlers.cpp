@@ -1,13 +1,6 @@
 #include "bamboo.h"
-#include "stage_props.h"
+#include "stage_scenery.h"
 #include "stage.h"
-
-void createStage29Prop(CollisionGroup *geometry);
-int handleProp2(CollisionGroup *geometry, unsigned char variant);
-int handleProp4(CollisionGroup *geometry, unsigned char variant);
-int handleProp5(CollisionGroup *geometry, unsigned char variant);
-int handleProp7(CollisionGroup *geometry);
-int handleProp9(CollisionGroup *geometry);
 
 // Stages sharing the standard breakable handler still have separate
 // call sites in the dispatch. The constant returns share machine code.

@@ -4,11 +4,7 @@
 #include "model_motion.h"
 #include "stage.h"
 #include "stage_callbacks.h"
-#include "stage_props.h"
-
-struct GatePosition {
-    float x, y, z;
-};
+#include "stage_scenery.h"
 
 DATA_SECTION GatePosition stage4GatePositions[] = {
     {10220.02f, -3806.396f, -9890.999f},

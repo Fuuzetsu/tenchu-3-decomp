@@ -82,10 +82,25 @@ struct StagePropGroup : Task {
     ModelLighting models[3];
 };
 
+struct GatePosition {
+    float x, y, z;
+};
+
+struct DoorTravel {
+    Vec4 closed, open;
+    float unknown20, unknown24;
+    int offset;
+    unsigned char area, padding[3];
+};
+
 struct StageMechanism : CollisionBody {
-    unsigned short phase, index;
-    unsigned char unknownA4[16];
+    unsigned short phase, index, timer, slot;
+    unsigned char direction, unknownA9, area, facing;
+    float speed;
+    DoorTravel *travel;
     ModelLighting model;
+    int event;
+    CollisionGroup *geometry, *other;
 };
 
 void releaseStageMechanism(void *task);
@@ -129,3 +144,10 @@ void createStage7Actors();
 
 void createStage0Boss();
 void createStage2Boss();
+
+
+void createStage29Prop(CollisionGroup *geometry);
+int handleProp2(CollisionGroup *geometry, unsigned char variant);
+int handleProp4(CollisionGroup *geometry, unsigned char variant);
+int handleProp5(CollisionGroup *geometry, unsigned char variant);
+int handleProp7(CollisionGroup *geometry);

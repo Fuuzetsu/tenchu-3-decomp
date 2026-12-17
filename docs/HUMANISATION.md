@@ -9530,3 +9530,25 @@ checks with the shipped door zones. They cover contacts inside
 and outside both volumes, direct progression to event 2, one-time
 effects, pause, visibility and three layouts. Models, marks and
 pickups use test callbacks. AddressSanitizer and UBSan pass.
+
+## Drop doors and stage 4 wall contacts
+
+The two EvDr tasks use separate travel records for areas 45
+and 46. The transition must accept the door index before the
+group loses collision. The alternate pass draws without moving
+the door. Stage 29 uses two MDOOR tasks with a shared collision
+group. Area 47 or mission bit zero arms a separate removal step,
+depending on layout.
+
+The stage 4 lamp tests the loaded slot including its ready bit.
+A hit switches the lighting group, enables a light volume, pulses
+the low enemy-volume bit and leaves the high bit set. The wall
+accepts damage class 0xb0000 on layout 1, including Tesshu's
+special strike. Retail passes untouched rotation storage when
+creating the two vertical cylinders. The host checks use only
+the position, radius and height of those bodies.
+
+The task tests cover both frame rates, rejected transitions,
+travel limits, area changes, switch contacts, damage filters and
+cleanup. Rendering, fades, player queries, sound and the transition
+request use test callbacks. AddressSanitizer and UBSan pass.

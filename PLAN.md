@@ -2769,3 +2769,9 @@ Matched 17 functions covering BS05, BS10, the stage 3 to 5
 figures and the Kiku scene, adding 4,859 instruction bytes and
 336 data bytes. The survey counts 5,289 reviewed functions,
 79 generated matches and 654 unclassified entries.
+
+## Drop doors and stage 4 wall contacts
+
+Recovered nine functions, 3,753 instruction bytes, 28 switch
+bytes and 195 new data bytes. There are 5,298 reviewed game
+candidates, 79 generated matches and 645 unclassified entries.

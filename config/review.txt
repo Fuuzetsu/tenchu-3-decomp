@@ -969,6 +969,7 @@
 0021de90 0021de90 reviewed Disguises, Karyu and camouflage scrolls
 0021deb0 0021deb0 reviewed Early mission rooms and pursuing enemies
 0021df30 0021e140 reviewed Lamps, gears and stage fixtures
+0021e200 0021e520 reviewed Drop doors and stage 4 wall contacts
 0021e640 0021e640 reviewed Lighting geometry
 0021e690 0021e9c0 reviewed Stage event characters and contact triggers
 0021eb00 0021eb00 reviewed Sliding doors and keys
@@ -999,6 +1000,7 @@
 002214e0 002215e0 reviewed Mission events, scene files and captions
 00221610 00221670 reviewed Multi-step startup and animated scenery
 002218b0 00221ab0 reviewed Mission loaders, fall zones and event gates
+00221c30 00221fd0 reviewed Drop doors and stage 4 wall contacts
 002223c0 002223f0 reviewed Waterfall stream, pool rings, mist and foam
 00222410 00222410 reviewed Multi-step startup and animated scenery
 00222490 00222490 reviewed Lamps, gears and stage fixtures
@@ -1092,6 +1094,7 @@
 0022dc00 0022dc00 reviewed Mission effect startup, fixed flames and moon rendering
 0022dcd0 0022dcd0 reviewed Mission alignment boxes and garden areas
 0022ddc0 0022ddc0 reviewed Stage map loading and selection
+0022ddd0 0022df20 reviewed Drop doors and stage 4 wall contacts
 0022e0f0 0022e0f0 reviewed Breakable objects, debris and bamboo
 0022e120 0022e320 reviewed Extra missions and bonus transitions
 0022e400 0022e510 reviewed Mission events, scene files and captions
