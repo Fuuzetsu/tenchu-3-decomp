@@ -106,7 +106,8 @@ struct ModelLighting : ModelDrawNode {
     int frame;
     float cameraDistanceSquared;
     float lookYaw, lookPitch;
-    Vec4 position, rotation;
+    Vec4 position;
+    union { Vec4 rotation; float rotationAxis[4]; };
     Vec4 origin, lightScale;
     struct ModelChannel *channels[4];
     void *unknownC0;

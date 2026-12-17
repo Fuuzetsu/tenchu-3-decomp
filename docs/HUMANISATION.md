@@ -9477,3 +9477,33 @@ intervals, early release, Mimic Animals, item use and the two
 landing animations. They capture the opening hit before difficulty
 adjustment and stop at the knockdown handoff. AddressSanitizer
 and UBSan pass with a 240-entry animation fixture.
+
+## Lamps, gears and stage fixtures
+
+The 26 lamp placements share the two random starting angles and
+increments used by the stage 30 hanging props. Stage 3 checks an
+area mask per placement. Stage 6 checks bit 17 for the whole set
+and adds a second axis of rotation. Stage 29 only needs an active
+stage. The last lamp in stages 3 and 29 has a 180 degree swing.
+Their alternate task callback advances the model without changing
+the swing angles.
+
+The stage 7 gear pairs turn in opposite directions on every
+active update. Both branches of the set check perform the same
+rotations. Area 18 controls drawing on the normal update. The
+alternate callback bypasses that area check. Each of the ten
+larger gears uses a table for its axis, direction and visible
+areas. The large gears freeze outside those areas.
+
+Stage 1 copies only three coordinates into the four door models.
+Stage 2 reads only two entries from the three-entry prop tables.
+The stage 8 fence uses the same three-model task layout as
+the smaller gear pairs. Stage 9 leaves the alternate door callback
+in place on stage end. Release callbacks free the model before
+retiring the task on a later update.
+
+The host tests run the actual task scheduler and block pool with
+model, area and random inputs supplied by the fixture. They
+exercise the lamp and gear behavior, 19 other scenery models,
+group release counts and eventual removal of all stage tasks.
+AddressSanitizer and UBSan pass.

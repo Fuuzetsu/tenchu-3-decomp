@@ -63,3 +63,61 @@ FallingPanel *createTransom(const Vec4 *position);
 void updateSlidingScreen(void *data);
 void updateTransom(void *data);
 void drawFallingPanel(void *data);
+
+struct PropPlacement {
+    int offset;
+    Vec4 position;
+};
+
+void updateSceneryFile(void *task);
+void updateStage3Lamp(void *task);
+void updateStage6Lamp(void *task);
+void updateStage29Lamp(void *task);
+void createStage3Lamps();
+void createStage6Lamps();
+void createStage29Lamps();
+
+struct StagePropGroup : Task {
+    unsigned short phase, index, set, count;
+    ModelLighting models[3];
+};
+
+struct StageMechanism : CollisionBody {
+    unsigned short phase, index;
+    unsigned char unknownA4[16];
+    ModelLighting model;
+};
+
+void releaseStageMechanism(void *task);
+void releasePropGroup(void *task);
+void releaseSceneryActor(void *task);
+void createStage1Door();
+void createStage2Doors();
+void createStage2Props();
+void createStage4Locks();
+void createStage8Fence();
+void createStage26Grass();
+int handleProp9(CollisionGroup *geometry);
+
+struct GearPlacement {
+    int offset;
+    Vec4 position;
+    unsigned char axis, reverse;
+    unsigned short unused;
+    unsigned areas;
+};
+
+struct LargeGear : Task {
+    unsigned short phase;
+    unsigned char axis, reverse;
+    unsigned areas;
+    ModelLighting model;
+};
+
+void createStage7Gears();
+void createStage7LargeGear();
+void updateGearPair(void *task);
+void drawGearPair(void *task);
+void updateLargeGear(void *task);
+void drawLargeGear(void *task);
+void releaseLargeGear(void *task);

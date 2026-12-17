@@ -2755,3 +2755,10 @@ Matched two skill handlers and four event tracks, adding 4,217
 instruction bytes, 171 jump-table bytes and 548 data bytes.
 The survey counts 5,244 reviewed functions, 79 generated matches
 and 699 unclassified entries.
+
+## Lamps, gears and stage fixtures
+
+Recovered 28 functions, 5,913 instruction bytes and 1,592 new
+data bytes including placements, file IDs, constants and task
+names. The survey counts 5,272 reviewed functions, 79 generated
+matches and 671 unclassified entries.

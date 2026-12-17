@@ -952,6 +952,7 @@
 0021bfd0 0021c040 reviewed Mission events, scene files and captions
 0021c070 0021c070 reviewed Early mission rooms and pursuing enemies
 0021c1a0 0021c1a0 reviewed Stage map loading and selection
+0021c240 0021c2c0 reviewed Lamps, gears and stage fixtures
 0021c3a0 0021cdd0 reviewed Breakable objects, debris and bamboo
 0021ce00 0021ce00 reviewed Area geometry loading and transitions
 0021ce30 0021ce30 reviewed Early mission rooms and pursuing enemies
@@ -966,6 +967,7 @@
 0021de40 0021de40 reviewed Area geometry loading and transitions
 0021de90 0021de90 reviewed Disguises, Karyu and camouflage scrolls
 0021deb0 0021deb0 reviewed Early mission rooms and pursuing enemies
+0021df30 0021e140 reviewed Lamps, gears and stage fixtures
 0021e640 0021e640 reviewed Lighting geometry
 0021eb00 0021eb00 reviewed Sliding doors and keys
 0021eb70 0021eb70 reviewed Stage areas and item actions
@@ -983,6 +985,7 @@
 0021ff00 0021ff70 reviewed Multi-step startup and animated scenery
 00220130 00220130 reviewed Mission effect startup, fixed flames and moon rendering
 002203f0 002203f0 reviewed Area geometry loading and transitions
+00220450 002205e0 reviewed Lamps, gears and stage fixtures
 002206d0 002206d0 reviewed Multi-step startup and animated scenery
 00220720 00220720 reviewed Stage 3 areas, view regions and binding changes
 00220910 00220910 reviewed Lighting geometry
@@ -995,6 +998,7 @@
 002218b0 00221ab0 reviewed Mission loaders, fall zones and event gates
 002223c0 002223f0 reviewed Waterfall stream, pool rings, mist and foam
 00222410 00222410 reviewed Multi-step startup and animated scenery
+00222490 00222490 reviewed Lamps, gears and stage fixtures
 00222520 00222520 reviewed Area geometry loading and transitions
 00222580 00222580 reviewed Stage areas and item actions
 002225f0 002225f0 reviewed Lighting geometry
@@ -1017,7 +1021,9 @@
 002259a0 002259a0 reviewed Mission loaders, fall zones and event gates
 00225ae0 00225ae0 reviewed Stage area activation and floor transitions
 00225b60 00225c80 reviewed Mission events, scene files and captions
+00225ce0 00225ce0 reviewed Lamps, gears and stage fixtures
 00225e60 00225e60 reviewed Stage loaders and hanging props
+00225ea0 00225ea0 reviewed Lamps, gears and stage fixtures
 00225f60 00225f60 reviewed Lighting geometry
 00225fb0 00226080 reviewed Mission effect startup, fixed flames and moon rendering
 00226130 00226130 reviewed Stage 6 and 7 floors, area transitions and triggers
@@ -1028,7 +1034,9 @@
 00226a90 00226a90 reviewed Mission loaders, fall zones and event gates
 00226bc0 00226c10 reviewed Mission events, scene files and captions
 00226cd0 00226e90 reviewed Stage 6 and 7 floors, area transitions and triggers
+0022a080 0022a2d0 reviewed Lamps, gears and stage fixtures
 0022ab00 0022ab00 reviewed Area geometry loading and transitions
+0022ab50 0022ad30 reviewed Lamps, gears and stage fixtures
 0022ae20 0022ae20 reviewed Lighting geometry
 0022ae90 0022ae90 reviewed Stage 6 and 7 floors, area transitions and triggers
 0022af00 0022af00 reviewed Mission effect startup, fixed flames and moon rendering
@@ -1040,6 +1048,7 @@
 0022b4c0 0022b4c0 reviewed Mission loaders, fall zones and event gates
 0022b500 0022b500 reviewed Mission events, scene files and captions
 0022b570 0022b620 reviewed Mission effect startup, fixed flames and moon rendering
+0022b6d0 0022b7c0 reviewed Lamps, gears and stage fixtures
 0022b880 0022b880 reviewed Late mission entrances and stage 9 scene swap
 0022bc10 0022bc10 reviewed Mission loaders, fall zones and event gates
 0022bcb0 0022bcb0 reviewed Mission effect startup, fixed flames and moon rendering
@@ -1048,8 +1057,10 @@
 0022bd90 0022bd90 reviewed Stage map loading and selection
 0022bdd0 0022bdd0 reviewed Mission loaders, fall zones and event gates
 0022be80 0022be80 reviewed Starting an enemy task
+0022bf00 0022bf00 reviewed Lamps, gears and stage fixtures
 0022c000 0022c100 reviewed Mission events, scene files and captions
 0022c1d0 0022c1d0 reviewed Actor status and positioning
+0022c200 0022c200 reviewed Lamps, gears and stage fixtures
 0022c280 0022c330 reviewed Mission effect startup, fixed flames and moon rendering
 0022c3e0 0022c760 reviewed Late mission entrances and stage 9 scene swap
 0022c770 0022c770 reviewed Extra missions and bonus transitions
@@ -1068,6 +1079,7 @@
 0022d150 0022d150 reviewed Mission effect startup, fixed flames and moon rendering
 0022d1c0 0022d210 reviewed Mission events, scene files and captions
 0022d240 0022d240 reviewed Multi-step startup and animated scenery
+0022d2c0 0022d2c0 reviewed Lamps, gears and stage fixtures
 0022d370 0022d370 reviewed Lighting geometry
 0022d3f0 0022d990 reviewed Extra missions and bonus transitions
 0022db60 0022db60 reviewed Mission loaders, fall zones and event gates
@@ -1079,6 +1091,7 @@
 0022e400 0022e510 reviewed Mission events, scene files and captions
 0022e580 0022e580 reviewed Extra missions and bonus transitions
 0022e6c0 0022e6c0 reviewed Mission effect startup, fixed flames and moon rendering
+0022e890 0022ea10 reviewed Lamps, gears and stage fixtures
 0022eb00 0022eb00 reviewed Extra missions and bonus transitions
 0022eb40 0022eb40 reviewed Lighting geometry
 0022eb50 0022eb90 reviewed Mission effect startup, fixed flames and moon rendering
@@ -1104,6 +1117,7 @@
 002326b0 002326b0 reviewed Area light selection and fixed scenes
 00232860 00232e90 reviewed Sliding doors and keys
 00232ef0 00232ef0 reviewed Multi-step startup and animated scenery
+00232f50 00233040 reviewed Lamps, gears and stage fixtures
 002330a0 002330b0 reviewed Model lighting queries
 002330c0 002330c0 reviewed Stage 3 areas, view regions and binding changes
 00233130 00233130 reviewed Continue prompt, player recovery and contact lists
