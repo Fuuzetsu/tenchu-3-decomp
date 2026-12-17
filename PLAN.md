@@ -2517,3 +2517,10 @@ matches and 1,274 unclassified entries.
 Two functions match across 3,248 instruction bytes and 97 table
 bytes. The survey has 4,671 reviewed functions, 73 generated
 matches and 1,272 unclassified entries.
+
+## Online leaderboard pages
+
+Two functions match across 5,480 instruction bytes and 149 table
+bytes. The nine field IDs and 41 lobby layouts also match. The
+survey has 4,673 reviewed functions, 73 generated matches and
+1,270 unclassified entries.

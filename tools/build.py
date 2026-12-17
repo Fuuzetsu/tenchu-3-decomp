@@ -177,7 +177,11 @@ def compile_unit(unit: str) -> list[Contribution]:
         build_shaders()
     obj = BUILD / (unit + ".obj")
     obj.parent.mkdir(parents=True, exist_ok=True)
-    command = ["cl71", *FLAGS, *UNIT_FLAGS.get(unit, ()), f"/Fo{obj}", f"src/{unit}"]
+    flags = FLAGS.copy()
+    if unit == "stage/leaderboard.cpp":
+        # Both win percentages use x87 fild/fidiv/fmul followed by __ftol2.
+        flags.remove("/arch:SSE")
+    command = ["cl71", *flags, *UNIT_FLAGS.get(unit, ()), f"/Fo{obj}", f"src/{unit}"]
     proc = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     log = proc.stdout.decode("utf8", "replace").strip()
     if proc.returncode or log != Path(unit).name:

@@ -8589,3 +8589,25 @@ the previous value against ten, so the game sets the exit flags
 and returns 100 on the twelfth tick after confirmation. Native
 tests cover each route, notification precedence, blocked input,
 both exit prompts and the timer under AddressSanitizer and UBSan.
+
+## Online leaderboard pages
+
+The game requests 51 entries near the current player and then
+the top 50. Both queries share two retries and one scratch buffer.
+After the first result the timer tests its old value against 60.
+The second query starts after 62 waiting ticks. Finishing the
+second request clears the input lock. B closes an active request.
+
+Each page draws ten rows with the position, player name, points,
+rank badge, win percentage and wins over total matches. Both
+percentage calculations compile to x87 integer load and division,
+a multiply by 100 and a truncating conversion. This unit uses the
+compiler's default x87 path. The rest of the build retains SSE.
+
+The top page scans 51 names, including a slot that overlaps the
+fields. A union records the overlap. The game assumes at least ten
+results and positive match totals in the displayed rows. It can
+select a negative start row for a short result set. The tests
+exercise populated pages, an absent local name, highlighting,
+rounding, shared retries, input gating and cancellation. They pass
+under AddressSanitizer and UBSan using synthetic ranking results.
