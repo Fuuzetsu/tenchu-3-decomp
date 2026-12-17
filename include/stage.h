@@ -279,6 +279,11 @@ struct IdleRipples {
     int time24, time29, active24, active29;
 };
 
+struct BackwardStep {
+    int *animations, *actions;
+    float turn;
+};
+
 struct WalkingMotion {
     float speed, turn;
 };
@@ -458,6 +463,7 @@ struct Actor : CollisionBody {
             short warningStrength, warningPhase;
         };
         WalkingMotion walk;
+        BackwardStep backward;
         IdleRipples ripples;
         PlayerStride stride;
         EvasionMotion dodge;

@@ -413,6 +413,125 @@ StageRipple *createStageRipple(const Vec4 *position)
 }
 int tryGrabActor(Actor *) { return grabbed; }
 
+int useEnemyItem(Actor *) { return item; }
+
+static void retreat()
+{
+    for (int crouching : {0, 1}) {
+        for (int side : {0, (int)Left, (int)Right}) {
+            reset();
+            ActorAction turn = crouching ? turnCrouchingBack : turnBackward;
+            player.buttons = (crouching ? LeftTrigger : 0) | side | Down;
+            turn(&player);
+            assert(player.animation == (crouching ? 137 : 8) && player.phase == 1);
+            turn(&player);
+            assert(played == (crouching ? sneakTurnEvents : lists[3]));
+            if (!side) {
+                assert(player.action == (crouching ? 13 : 1));
+                continue;
+            }
+            float rate = crouching ? 0.02617994f : 0.091629788f;
+            assert(player.lighting.rotation.y == (side == Left ? -rate : rate));
+            player.buttons &= ~Down;
+            turn(&player);
+            assert(player.stanceTime == 8 && player.action == (crouching ? 14 : 9) + (side == Right));
+            assert(player.animation == (crouching ? 138 : 20) + (side == Right));
+        }
+    }
+    reset();
+    player.buttons = Left | Right | Down;
+    turnBackward(&player);
+    turnBackward(&player);
+    assert(player.lighting.rotation.y < 0);
+    player.buttons = ButtonB | Right;
+    turnBackward(&player);
+    assert(player.action == 7);
+
+    reset();
+    player.buttons = Down;
+    player.flags = AnimationBlending;
+    walkBackward(&player);
+    assert(!player.phase && player.movement.z == -1);
+    player.flags = 0;
+    walkBackward(&player);
+    assert(player.phase == 2 && player.animation == 8);
+    player.buttons = 0;
+    walkBackward(&player);
+    assert(player.action == 3 && player.movement.z == -3);
+}
+
+static void runInput()
+{
+    reset();
+    player.buttons = Up | Left | Right;
+    directionalRun(&player);
+    assert(player.animation == 6 && player.phase == 1);
+    player.postAction(&player);
+    directionalRun(&player);
+    assert(!player.lighting.rotation.y && player.movement.z == -6 && played == lists[1]);
+    player.buttons = 0;
+    directionalRun(&player);
+    assert(player.action == 3 && player.movement.z == -8 && !(player.flags & 0x40));
+
+    reset();
+    directionalRun(&player);
+    player.postAction(&player);
+    player.buttons = LeftTrigger;
+    directionalRun(&player);
+    assert(player.lighting.position.z == -2 && player.action == 16 && !(player.flags & 0x40));
+
+    reset();
+    directionalRun(&player);
+    player.recentButtons = ButtonA | ButtonX;
+    directionalRun(&player);
+    assert(player.action == 60 && !(player.flags & 0x40));
+    player.buttons = WhiteButton;
+    assert(tryStrideInput(&player) && player.action == 30);
+    player.buttons |= LeftTrigger;
+    player.stateFlags = 2;
+    assert(tryStrideInput(&player) && player.action == 17 && !player.stateFlags);
+    player.buttons = 0;
+    assert(tryCrouchStrideInput(&player) && player.action == 18);
+}
+
+static void directionalDodges()
+{
+    ActorAction step[] = {directionalStepForward, directionalStepBack, directionalStepRight, directionalStepLeft};
+    ActorFrameEvent *list[] = {stepForwardEvents, stepBackEvents, stepRightEvents, stepLeftEvents};
+    for (int i = 0; i < 4; ++i) {
+        reset();
+        player.lighting.modelId = 17;
+        step[i](&player);
+        assert(player.animation == i + 16 && player.landingBlend == i + 22);
+        assert((player.flags & (ActorInEvent | 32)) == (ActorInEvent | 32));
+        player.lighting.frame = 9;
+        step[i](&player);
+        assert(played == list[i] && (player.flags & ActorInEvent));
+        assert((i < 2 ? player.movement.z : player.movement.x) == (i == 1 || i == 2 ? 12 : -12));
+        assert(player.dodge.speed == (i == 1 ? -12 : 12) * 0.96f);
+        player.lighting.frame = 10;
+        step[i](&player);
+        assert(!(player.flags & ActorInEvent) && (player.flags & 32));
+        player.lighting.frame = 23;
+        step[i](&player);
+        assert(!(player.flags & 32) && player.phase == 1);
+        player.movement = {};
+        player.lighting.frame = 25;
+        player.flags |= AnimationEnded;
+        player.recentButtons = ButtonX;
+        step[i](&player);
+        assert(!player.movement.x && !player.movement.z && player.action == 60);
+    }
+    for (int mask : {2, 0x102, 4, 5}) {
+        reset();
+        player.queuedInput = mask;
+        player.buttons = Up | Down;
+        step[!(mask & 2)](&player);
+        assert(player.action == (mask == 2 ? 59 : mask == 0x102 ? 35 : mask == 4 ? 57 : 58));
+    }
+}
+
+
 static void standby(int rate)
 {
     reset();
@@ -492,6 +611,9 @@ static void airAnimation()
 
 int main()
 {
+    retreat();
+    runInput();
+    directionalDodges();
     standby(50);
     standby(60);
     airAnimation();

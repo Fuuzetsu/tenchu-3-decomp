@@ -165,7 +165,7 @@ case "${1:-}" in
     .build/test-match_banner
     "${host[@]}" tools/tests/player_motion.cpp \
         src/stage/{player_motion,crouch,actor_drop,wall_views,actor_offset,item_use,aim_turn,actor_action,actor_attack,actor_status,enemy_input}.cpp \
-        src/stage/{revival_action,lock_target,attack_target,standby,guard_input,civilian_input}.cpp \
+        src/stage/{revival_action,lock_target,attack_target,standby,guard_input,civilian_input,directional_input,backward,directional_dodge}.cpp \
         src/math/{angles,orientation,vector,copy,products,distance,matrix,rotation,projection,transform}.cpp -o .build/test-player_motion
     .build/test-player_motion
     "${host[@]}" tools/tests/actor_jump.cpp \

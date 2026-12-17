@@ -2984,3 +2984,9 @@ entries.
 Matched six functions and 2,031 instruction bytes. The survey
 counts 5,667 reviewed game functions, 79 generated matches and
 276 unclassified entries.
+
+## Directional running, backward turns and dodges
+
+Matched 13 functions, 3,858 instruction bytes and 68 data bytes.
+The survey counts 5,680 reviewed game functions, 79 generated
+matches and 263 unclassified entries.

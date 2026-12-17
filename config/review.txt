@@ -491,6 +491,7 @@
 000a8590 000aa130 reviewed Jumping, wall rebounds and aerial strikes
 000aa240 000ab170 reviewed Attack chains and three-hit timing
 000ab230 000ab690 reviewed Combo recovery and the Upper Straight Combo
+000ab6c0 000ac3e0 reviewed Directional running, backward turns and dodges
 000ac640 000ac640 reviewed Guard and boss searches, pursuit and stance changes
 000ac6d0 000ac6d0 reviewed Civilian routes, reactions and movement
 000ac7d0 000acb60 reviewed Standby controls, foot ripples and airborne animation

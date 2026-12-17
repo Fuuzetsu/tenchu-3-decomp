@@ -10301,3 +10301,21 @@ The host test covers speed clamping and acceleration at both
 rates, the landing correction, both ripple intervals, suppressed
 ripples and conflicting movement and attack inputs. It passes
 under AddressSanitizer and UBSan.
+
+## Directional running, backward turns and dodges
+
+The standing and crouching turns share a pair of table pointers
+and a turn rate. Releasing Down selects a side step or a stop.
+Holding Down without a side direction continues straight back.
+Left wins during a backward turn, while a forward run applies
+both turn inputs separately. Cancelling the run into a crouch
+moves the model by its accumulated offset. Releasing Up instead
+adds that offset to this frame's movement.
+
+The four dodges reuse the footstep events of the evasion
+action. Model 17 sets the event flag through frame 9. All four
+allow standby input from frame 23 and apply the decaying speed
+through frame 24. Forward and backward also accept different
+queued follow-ups. The movement test checks these boundaries,
+the sign of each step, conflicting inputs, the two run exits
+and both turn tables. It passes under AddressSanitizer and UBSan.
