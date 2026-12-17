@@ -187,3 +187,41 @@ static void checkVertical()
     checkCeilings();
     checkClimbing();
 }
+
+static void checkFloorProbes()
+{
+    reset();
+    Vec4 saved = actor.position;
+    float height = 0;
+    for (int drop : {199, 200, 201}) {
+        flatTerrain(actor.stagePosition.y + drop);
+        assert(findStealthFloor(&actor, &height) == (drop <= 200));
+        assert(height == actor.stagePosition.y + drop);
+        assert(!std::memcmp(&actor.position, &saved, sizeof(saved)));
+    }
+    flatTerrain(0);
+    root = {0, -50, 10, 1};
+    actor.movement.y = 2;
+    assert(clearActorFloor(&actor, -65));
+    assert(actor.movement.y == -13 && actor.position.y == -50);
+    assert(clearActorFloor(&actor, 35));
+    assert(actor.movement.y == -13);
+
+    placePlatform(0x20000, 50, 0);
+    flatTerrain(300);
+    actor.position = actor.stagePosition = {0, -40, 20, 1};
+    saved = actor.position;
+    assert(findStealthFloor(&actor, &height) && height == 0);
+    assert(!std::memcmp(&actor.position, &saved, sizeof(saved)));
+    Vec4 point = {0, 35, 25, 1};
+    assert(eventFloorHeight(&actor, &point) == 0);
+    assert(!std::memcmp(&actor.position, &saved, sizeof(saved)));
+    flatTerrain(-100);
+    assert(eventFloorHeight(&actor, &point) == -100);
+    assert(!std::memcmp(&actor.position, &saved, sizeof(saved)));
+    root = actor.position;
+    actor.movement.y = 0;
+    flatTerrain(300);
+    assert(clearActorFloor(&actor, 80));
+    assert(actor.movement.y < 0);
+}

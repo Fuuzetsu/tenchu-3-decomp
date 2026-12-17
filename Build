@@ -380,7 +380,7 @@ case "${1:-}" in
         src/stage/{wall_alignment,wall_cling,wall_follow,wall_probes,bounds,box_queries,stage0_regions,control}.cpp src/collision/grid.cpp \
         src/stage/{actor_hit,actor_drop,wall_action,wall_jump,wall_views}.cpp src/model/cloth.cpp \
         src/stage/{actor_steps,actor_walls,terrain_walls}.cpp \
-        src/stage/{actor_ground,actor_position,actor_vertical,terrain_contact}.cpp \
+        src/stage/{actor_ground,actor_position,actor_vertical,actor_floor,terrain_contact}.cpp \
         src/stage/{fall_action,fall_motion,fall_attack,wall_kick}.cpp src/model/submit.cpp \
         src/stage/{ledge,ledge_axis,ledge_clearance,ledge_faces,ledge_terrain}.cpp src/model/pose.cpp src/lighting/patch.cpp \
         src/stage/{actor_animation,actor_offset,grapple_pull,ledge_action,ledge_align,ledge_grip,ledge_move}.cpp \

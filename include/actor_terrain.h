@@ -11,3 +11,6 @@ int checkActorLanding(Actor *actor);
 int tryCeilingCling(Actor *actor);
 int handleCeilingHit(Actor *actor);
 void checkVerticalMotion(Actor *actor);
+int clearActorFloor(Actor *actor, float distance);
+int findStealthFloor(Actor *actor, float *height);
+float eventFloorHeight(Actor *actor, const Vec4 *point);

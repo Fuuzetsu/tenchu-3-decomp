@@ -7908,3 +7908,19 @@ two tables apply the puppet flag at frame 46 and close the hit
 at frame 54. Only the attack mask differs. The native tests
 cover both masks, alert cancellation, host and client behavior,
 both refresh rates and the bonus before and after expiry.
+
+## Floor clearance and landing probes
+
+The clearance check starts at joint one and pushes movement up
+by the largest overlap against faces or the terrain. It leaves
+the collision body at the joint. Two other queries save and
+restore the original body position.
+
+The stealth exit accepts terrain exactly 200 units below the
+actor. A longer drop needs a platform in the shortened sweep,
+which starts 50 units above the body. The event query starts
+90 units above the supplied position and takes the higher floor.
+
+The ledge fixture uses the stage triangle and height map code
+to check both kinds of ground, the range boundary, the signed
+clearance distance and restoration of all four position fields.

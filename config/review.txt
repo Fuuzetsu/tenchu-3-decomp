@@ -1015,6 +1015,7 @@
 00270dc0 00270dc0 reviewed Floor following, landing contact and ceiling response
 00270eb0 00271d50 reviewed Movement carry, cautious steps and paired actors
 00271db0 00271db0 reviewed Falling, landing and Wall Kick
+00271fa0 00272300 reviewed Floor clearance and landing probes
 00272410 00272410 reviewed Enemy updates and frame playback
 00272480 00272480 reviewed Revival, placement searches and the complete item dispatcher
 00272ad0 00272ad0 reviewed Falling, landing and Wall Kick

@@ -2323,3 +2323,9 @@ generated matches and 1,565 unclassified entries.
 Four functions match across 975 instruction bytes and 300 event
 bytes. The survey has 4,398 reviewed functions, 57 generated
 matches and 1,561 unclassified entries.
+
+## Floor clearance and landing probes
+
+Three functions match across 1,116 instruction bytes. The
+survey has 4,401 reviewed functions, 57 generated matches
+and 1,558 unclassified entries.

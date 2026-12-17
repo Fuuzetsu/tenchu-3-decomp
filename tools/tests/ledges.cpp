@@ -421,6 +421,7 @@ int main()
     checkActions();
     checkFalling();
     checkVertical();
+    checkFloorProbes();
     checkWalls();
     checkMovement();
     checkWallCling();
