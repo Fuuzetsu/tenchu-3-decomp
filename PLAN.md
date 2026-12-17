@@ -2832,3 +2832,9 @@ matches and 569 unclassified entries.
 Recovered ten functions, 4,200 instruction bytes and 289
 table bytes. The survey counts 5,384 reviewed game functions,
 79 generated matches and 559 unclassified entries.
+
+## BS10 charged strike, slide and bow
+
+Matched seven functions, 3,758 instruction bytes, 40 table bytes
+and 168 data bytes. The survey counts 5,391 reviewed functions,
+79 generated matches and 552 unclassified entries.

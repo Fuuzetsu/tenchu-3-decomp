@@ -36,3 +36,9 @@
 MIDPOINT_COMBO(readBs08Swings, 117, actor->lighting.lastFrame / 2)
 MIDPOINT_COMBO(readBs10Swings, 117, actor->lighting.lastFrame * 0.5f)
 MIDPOINT_COMBO(readEm08Swings, 118, actor->lighting.lastFrame / 2)
+
+void clearBs11Input(Actor *actor)
+{
+    if (!enemyMode)
+        actor->buttons = 0;
+}

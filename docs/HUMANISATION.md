@@ -9759,3 +9759,31 @@ the item roll boundaries, placement and the camera, volume
 and control transitions in both layouts. Animation, item,
 camera, hit detection and audio calls use test callbacks.
 AddressSanitizer and UBSan pass.
+
+## BS10 charged strike, slide and bow
+
+The player holds A+B. Enemies can hold X or choose a timed
+charge. A short release strikes for 20 base damage. At 120
+updates the attack uses 30 and sends out a second body that
+deals 20. That pulse belongs to the actor. On frame 10 it
+starts 100 units ahead of joint 4. It moves 15 per update
+or 18 in 50 Hz mode until removal at frame 23.
+
+Only X and Z of the joint offset are initialized in the Xbox
+code. The native tests set Y to zero and W to one. The tests
+make no claim about the retail values of those components.
+
+The sliding attack plays its own events despite storing a
+different list on the actor. The bow creates a task to restore
+equipment after the action changes. The original animation
+bank selects the attachment. Each arrow launches from frame
+30 with a spread of two degrees to either side. Up to three
+shots can be queued one at a time.
+
+The host tests exercise both sides of the AI roll and charge
+cutoffs, pulse contact lifetime, both speeds, the slide, bow
+selection and restoration including shutdown. They also check
+the input reset shared by BS11 and another behavior table.
+They use the real scheduler and body lists with simulated
+animation, equipment and effects. AddressSanitizer and UBSan
+pass.

@@ -77,6 +77,7 @@ void bs18Attack58(Actor *actor);
 void bs18Grab(Actor *actor);
 void bs18Combo(Actor *actor);
 void bs18Attack59(Actor *actor);
+void clearBs11Input(Actor *actor);
 void readBs08Swings(Actor *actor);
 void readBs10Swings(Actor *actor);
 void readEm08Swings(Actor *actor);

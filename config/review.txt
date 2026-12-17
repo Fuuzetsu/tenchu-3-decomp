@@ -338,9 +338,13 @@
 00086760 00086760 reviewed Enemy decisions, guard conversations and action cleanup
 00086790 00086790 reviewed BS08 stance, item placement and combo timing
 000868c0 000868c0 reviewed Boss and duel combat decisions
+00086ef0 000870f0 reviewed BS10 charged strike, slide and bow
 00087630 00087730 reviewed Attack chains and three-hit timing
+00087890 00087890 reviewed BS10 charged strike, slide and bow
 00087ac0 00087ac0 reviewed Equipment and direction attack selectors
+00087b20 00088000 reviewed BS10 charged strike, slide and bow
 000880a0 000880a0 reviewed Boss and duel attack commands
+000880e0 000880e0 reviewed BS10 charged strike, slide and bow
 00088100 00088100 reviewed Boss and duel combat decisions
 00089e80 00089f20 reviewed Boss and duel attack commands
 00089f80 00089f80 reviewed Boss and duel combat decisions

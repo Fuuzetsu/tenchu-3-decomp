@@ -285,6 +285,20 @@ struct WarpMotion {
     unsigned short lock;
 };
 
+struct AttackBody : CollisionBody {
+    Vec4 direction;
+    Actor *owner;
+};
+
+struct AttackPulse : AttackBody {
+    union { struct WaveRibbon *ribbon; struct FlyingOfuda *effect; };
+    union { short hit, stopped; };
+    short triggered;
+    float speed, distance;
+    unsigned unknownC4;
+    short phase, timer;
+};
+
 struct Actor : CollisionBody {
     ModelLighting lighting;
     unsigned char unknown238[0x20];
@@ -339,8 +353,7 @@ struct Actor : CollisionBody {
     struct Camera **cameraSlot;
     float carryX, carryZ;
     int actorSerial;
-    CollisionBody attackBody;
-    unsigned char unknown458[0x484 - 0x458];
+    AttackPulse attackBody;
     Actor *lockTarget;
     Actor *shotSubject;
     union { Actor *shotTarget; CollisionBody *impactSource; };

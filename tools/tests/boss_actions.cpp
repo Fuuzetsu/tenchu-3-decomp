@@ -1,3 +1,10 @@
+#include "actor_profiles.h"
+#include "attack_target.h"
+#include "block_pool.h"
+#include "bs10_actions.h"
+#include "gatotu.h"
+#include "results.h"
+#include "weapon_effects.h"
 #include "actor_contact.h"
 #include "arrow_fire.h"
 #include "attack_selection.h"
@@ -11,7 +18,11 @@
 #include "test_view.h"
 #include <initializer_list>
 
-unsigned gameFlags;
+unsigned inputCodes, stageSignals, repeatButtons[2];
+short currentStage;
+MissionStats missionStats[2];
+int enemyMode;
+ActorAnimation bs10Type94Animations[ActorAnimationCount];
 static Actor actor, target;
 static ActorType type;
 static ActorAction actions[100], behaviors[8];
@@ -36,7 +47,7 @@ static void reset(bool player = false)
     target.position.z = -100;
     actor.playerIndex = player ? 0 : 2;
     actor.action = 18;
-    controlLocks = gameFlags = 0;
+    controlLocks = gameFlags = stageSignals = 0;
     roll = turns = hits = fire = dust = voice = shot = restores = volumeChanges = itemCode = placed = 0;
     volume = 0x3fff;
     played = nullptr;
@@ -108,7 +119,7 @@ WorldItem *spawnItem(Actor *owner, int code, int mode)
 }
 void jointPosition(Vec4 *out, ModelLighting *model, int joint)
 {
-    assert(model == &actor.lighting && joint == 7);
+    assert(model == &actor.lighting && (joint == 4 || joint == 7 || joint == 29));
     *out = {3, -75, 8, 1};
 }
 void placeWorldItem(WorldItem *world, const Vec4 *position)
@@ -120,6 +131,14 @@ void placeWorldItem(WorldItem *world, const Vec4 *position)
 
 static void midpointInput()
 {
+    reset();
+    actor.buttons = ButtonB;
+    enemyMode = 1;
+    clearBs11Input(&actor);
+    assert(actor.buttons == ButtonB);
+    enemyMode = 0;
+    clearBs11Input(&actor);
+    assert(!actor.buttons);
     for (auto read : {readBs08Swings, readBs10Swings, readEm08Swings}) {
         reset();
         actor.lighting.lastFrame = 41;
@@ -267,10 +286,171 @@ static void bs08Items()
     }
 }
 
+static int charges, releases, arrows, directional, replacements;
+static ActorAttachment equipment;
+static WeaponEffect arrow;
+Gatotu *createGatotu(Actor *owner, int slot)
+{
+    assert(owner == &actor && slot == actor.playerIndex);
+    ++charges;
+    return nullptr;
+}
+void releaseGatotu(int slot)
+{
+    assert(slot == actor.playerIndex);
+    ++releases;
+}
+void turnTowardStick(Actor *, float limit) { assert(limit == 0.013962635f); ++turns; }
+int useDirectionalAttack(Actor *) { return directional; }
+void bs08Combo(Actor *) {}
+void alternateCombo(Actor *) {}
+float randomUnit() { return 0.5f; }
+ActorAttachment *replaceAttachment(int id, int mode, ActorAttachment *current)
+{
+    assert(current == &equipment && mode == (id == 18 ? 4 : 5));
+    ++replacements;
+    equipment.id = id;
+    return &equipment;
+}
+WeaponEffect *allocateWeaponEffect(int preset, unsigned short joint, ModelLighting *model, Actor *owner)
+{
+    assert(preset == 23 && joint == 7 && model == &actor.lighting && owner == &actor);
+    ++arrows;
+    arrow = {};
+    return &arrow;
+}
+
+static void chargeAttack()
+{
+    struct ChargeCase { bool player; int mode, roll, ticks; };
+    const ChargeCase cases[] = {
+        {true, 0, 0, 119}, {true, 0, 0, 120},
+        {false, 0, 65, 1}, {false, 0, 66, 120}, {false, 2, 66, 1}
+    };
+    for (int timing : {0, 1}) {
+        for (const auto &test : cases) {
+            bool player = test.player, full = test.ticks == 120;
+            reset(player);
+            if (timing)
+                gameFlags |= Timing50Hz;
+            enemyMode = test.mode;
+            roll = test.roll;
+            actor.buttons = player ? ButtonA | ButtonB : 0;
+            charges = releases = 0;
+            bs10Gatotu(&actor);
+            assert(actor.animation == 122 && voice == 21 && !charges);
+            assert(actor.behaviorTimer == (!player && full ? 120 : 0));
+            actor.flags |= AnimationEnded;
+            int ticks = test.ticks;
+            for (int i = 1; i <= ticks; ++i) {
+                if (player && i == ticks && !full)
+                    actor.buttons = ButtonA;
+                bs10Gatotu(&actor);
+                assert(actor.attack.timer == i && actor.phase == (i < ticks ? 2 : 3));
+            }
+            assert(charges == 1 && releases == !full && actor.animation == 124);
+            assert(actor.damage == (full ? 30 : 20) && actor.impactTime == actor.damage * 8);
+            assert(voice == (full ? 23 : 22) && turns == (player ? 0 : ticks));
+            assert(played == lists[12] && (actor.flags & AttackActive));
+            for (int frame = 1; frame <= 26; ++frame) {
+                actor.lighting.frame = frame;
+                bs10Gatotu(&actor);
+                assert(actorBodyCount == (full && frame >= 10 && frame < 23));
+                assert(!!(actor.flags & AttackActive) == (frame < 23));
+                assert((actor.movement.z < 0) == (frame > 6));
+                if (actorBodyCount) {
+                    assert(actorBodies[0] == &actor.attackBody && actor.attackBody.owner == &actor);
+                    assert(actor.attackBody.damage == 20 && actor.attackBody.radius == 30);
+                    assert(actor.attackBody.position.z == -92 - (frame - 10) * (timing ? 18 : 15));
+                }
+            }
+            actor.flags |= AnimationEnded;
+            bs10Gatotu(&actor);
+            assert(actor.action == 3 && !actorBodyCount && !(actor.combatFlags & InhibitPatrolAction));
+        }
+    }
+    reset();
+    bs10Attack59(&actor);
+    assert(actor.events == lists[7] && actor.animation == 128);
+    for (int frame = 1; frame <= 80; ++frame) {
+        float before = actor.movement.z;
+        actor.lighting.frame = frame;
+        bs10Attack59(&actor);
+        assert((actor.movement.z < before) == (frame >= 30 && frame <= 45));
+        assert(played != actor.events && played->type == FrameVisibility);
+    }
+    assert(!actor.slideSpeed);
+    actor.flags |= AnimationEnded;
+    bs10Attack59(&actor);
+    assert(actor.action == 3 && channels[0] == 1 && channels[1] == 2);
+}
+
+static void bowAttack()
+{
+    for (int id : {16, 17, 21}) {
+        reset(true);
+        actor.attachment = &equipment;
+        equipment.id = id;
+        selectBs10Attack(&actor);
+        assert(actor.updateAction == (id == 16 ? bs08Combo : alternateCombo));
+    }
+    for (int count : {0, 1, 2, 3}) {
+        reset(true);
+        actor.attachment = &equipment;
+        equipment.id = 17;
+        type.attachmentId = 9;
+        if (count == 2)
+            actor.animations = bs10Type94Animations;
+        actor.buttons = RightTrigger;
+        directional = 1;
+        replacements = arrows = 0;
+        roll = 29;
+        selectBs10Attack(&actor);
+        assert(actor.updateAction == bs10Bow && actor.phase == 2 && taskCount == 3);
+        assert(actor.animation == 132 && equipment.id == 18 && arrows == 1);
+        runTasks(0);
+        assert(replacements == 1 && taskCount == 3);
+        for (int i = 1; i <= count; ++i) {
+            if (i > 1) {
+                assert(actor.phase == 1);
+                bs10Bow(&actor);
+            }
+            actor.flags |= AnimationEnded;
+            bs10Bow(&actor);
+            assert(actor.animation == 133 && actor.phase == 3 && arrows == i);
+            actor.lighting.frame = 29;
+            bs10Bow(&actor);
+            assert(!arrow.flags);
+            actor.lighting.frame = 30;
+            bs10Bow(&actor);
+            assert(arrow.flags == 2 && arrow.target.z == -492 && voice == 15);
+            actor.pressedButtons = i < count || count == 3 ? ButtonX : 0;
+            bs10Bow(&actor);
+            bs10Bow(&actor);
+            actor.flags |= AnimationEnded;
+            bs10Bow(&actor);
+        }
+        if (!count)
+            stageSignals = EndStage;
+        else
+            assert(actor.action == 3 && !actor.phase && arrows == count);
+        runTasks(0);
+        runTasks(0);
+        assert(taskCount == 2 && replacements == (count ? 2 : 1));
+        assert(equipment.id == (!count ? 18 : count == 2 ? 9 : 17));
+    }
+}
+
 int main()
 {
     initView();
     midpointInput();
     bs08Moves();
     bs08Items();
+    resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
+                      resourceEntries, ResourceSlots);
+    initTasks();
+    initBodyLists();
+    chargeAttack();
+    bowAttack();
 }

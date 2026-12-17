@@ -197,7 +197,8 @@ case "${1:-}" in
     .build/test-boss_attacks
     "${host[@]}" tools/tests/boss_actions.cpp \
         src/stage/{actor_action,actor_attack,actor_drop,actor_status,combo_step,enemy_grab}.cpp \
-        src/stage/{bs08_actions,combo_behavior}.cpp \
+        src/stage/{bs08_actions,bs10_actions,combo_behavior}.cpp src/collision/{body,body_list}.cpp \
+        src/system/{block_pool,game_state,task}.cpp \
         src/math/{angles,copy,distance,matrix,orientation,products,projection,rotation,transform,vector}.cpp -o .build/test-boss_actions
     .build/test-boss_actions
     "${host[@]}" tools/tests/attachments.cpp \
