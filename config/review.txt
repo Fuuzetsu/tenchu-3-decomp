@@ -444,8 +444,16 @@
 0009d7f0 0009d810 reviewed Skill demonstration and reveal
 0009d830 0009d830 reviewed Extra missions and bonus transitions
 0009d850 0009d850 reviewed Late mission entrances and stage 9 scene swap
+000a09d0 000a0a00 reviewed Boss and exit zone completion checks
+000a0ed0 000a1070 reviewed Boss and exit zone completion checks
+000a15f0 000a16c0 reviewed Boss and exit zone completion checks
+000a1fc0 000a2090 reviewed Boss and exit zone completion checks
+000a2360 000a2430 reviewed Boss and exit zone completion checks
+000a2af0 000a2af0 reviewed Boss and exit zone completion checks
 000a2b30 000a2b30 reviewed Mission events, scene files and captions
+000a2d50 000a3040 reviewed Boss and exit zone completion checks
 000a3540 000a3550 reviewed Skill demonstration and reveal
+000a39a0 000a39a0 reviewed Boss and exit zone completion checks
 000a6030 000a6090 reviewed Actor suspension and stage tasks
 000a60a0 000a6120 reviewed Actor status and positioning
 000a6160 000a6160 reviewed Revival, placement searches and the complete item dispatcher
@@ -499,6 +507,7 @@
 000bd580 000bd580 reviewed Flame tasks, event lights and heat shimmer
 000bec40 000bec40 reviewed Scene playback and sound banks
 000bf2b0 000bf2b0 reviewed Stage lifecycle and event state
+000bf2f0 000bf2f0 reviewed Boss and exit zone completion checks
 000bf3d0 000bf4b0 reviewed Cutscene light commands and attachments
 000bf510 000c0b80 reviewed Font pages and text layout
 000c0bb0 000c2e70 reviewed Sky domes and landscape selection

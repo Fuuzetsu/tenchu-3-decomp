@@ -2928,3 +2928,9 @@ functions, 79 generated matches and 354 unclassified entries.
 Matched three functions, 1,067 instruction bytes, 121 table bytes
 and 256 data bytes. The survey counts 5,592 reviewed game
 functions, 79 generated matches and 351 unclassified entries.
+
+## Boss and exit zone completion checks
+
+Matched 18 functions, 3,622 instruction bytes and 8 new data
+bytes. The survey counts 5,610 reviewed game functions, 79
+generated matches and 333 unclassified entries.

@@ -2,9 +2,14 @@
 
 #include "task.h"
 
+struct ClearZone {
+    float minX, maxX, minY, maxY, minZ, maxZ;
+    short action;
+};
+
 struct ClearEvent : Task {
     void (*callback)(ClearEvent *);
-    unsigned char unknown24[4];
+    ClearZone *zone;
     struct Actor *actor;
     unsigned char unknown2c[0x10];
     int messageDone, timeLeft;

@@ -10137,3 +10137,21 @@ Both thresholds are inclusive. The chain tests check the
 boundary rolls, all eight random choices on both stages and
 a stage with no displacement, including placement of the
 actor and model. AddressSanitizer and UBSan pass.
+
+## Boss and exit zone completion checks
+
+Followed the stage and layout indices through the callback table
+and checked the actor fields against the defeat and action paths.
+The search skips empty slots and marks the first model match with
+alert state 8. Health below one, the defeat bit in stateFlags and
+the ActorReady flag have separate roles. Stage 2 layout 2 uses the
+double constant 0.4 against maximum health. Stage 3 layout 2 checks
+the player and reads the phase but has no phase handlers.
+
+The host test runs each callback through updateClearEvent. It
+checks missing and dead players, script requests, switching from
+combat to the event update, the two stage 1 timers at both rates,
+and strict bounds on all six faces of the exit boxes. Stage 4
+layout 2 requires item 10049 before it latches the exit. The
+following frame uses the action in the zone even if the player
+has moved outside. AddressSanitizer and UBSan pass.
