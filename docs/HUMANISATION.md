@@ -9915,3 +9915,17 @@ Host tests cover both controls for all eight routes, each clip's
 event selection, queued actions, cancellation, trail and anchor
 state, early escape, damage and recovery under both timing modes.
 Session state is simulated. AddressSanitizer and UBSan pass.
+
+## Collision cylinder triangles
+
+Each of the cylinder's 30 segments queues two independently
+colored triangles in viewport zero. The producer writes an
+identity transform and three world-space points with diffuse
+color. The callback enables depth writes for one triangle and
+returns to the effect pass's texture and depth-write settings.
+
+The host test submits all 60 commands through the effect queue.
+It checks radius, height, seam closure, color,
+matrix, stride, primitive type and state at the draw boundary,
+then checks restoration by the enclosing pass. AddressSanitizer
+and UBSan pass with a simulated graphics device.

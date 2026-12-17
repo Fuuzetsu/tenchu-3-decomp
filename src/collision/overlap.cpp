@@ -1,8 +1,8 @@
 #include "body_list.h"
+#include "effect_render.h"
 #include "screen.h"
 
 void drawDebugBounds(const Vec4 *start, const Vec4 *end, unsigned color, int mode);
-void drawCylinder(const Vec4 *center, float height, float radius, unsigned color, int mode);
 
 int cylindersOverlap(const Vec4 *a, float heightA, float radiusA,
                      const Vec4 *b, float heightB, float radiusB)

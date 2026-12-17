@@ -47,6 +47,17 @@ void drawSolidFace(int view, unsigned offset)
     RESTORE_COLOR();
 }
 
+// The collision overlay writes depth for the duration of the triangle.
+void submitDebugTriangle(int view, unsigned offset)
+{
+    SetTexture(0, 0);
+    SetRenderState(DepthWriteEnable, 1);
+    SOLID_COLOR();
+    DRAW_SOLID(TriangleList, 1, InverseSourceAlpha);
+    RESTORE_COLOR();
+    SetRenderState(DepthWriteEnable, 0);
+}
+
 void drawSolidStrip(int view, unsigned offset)
 {
     unsigned count = LAST_WORD;

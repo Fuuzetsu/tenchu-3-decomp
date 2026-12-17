@@ -2868,3 +2868,9 @@ game functions, 79 generated matches and 495 unclassified entries.
 Matched 23 functions, 6,792 instruction bytes, 219 table bytes
 and 922 data bytes. The survey counts 5,471 reviewed game
 functions, 79 generated matches and 472 unclassified entries.
+
+## Collision cylinder triangles
+
+Recovered two functions and 465 instruction bytes. The survey
+counts 5,473 reviewed game functions, 79 generated matches
+and 470 unclassified entries.

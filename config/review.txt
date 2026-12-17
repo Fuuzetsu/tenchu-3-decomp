@@ -223,6 +223,7 @@
 000569f0 00056a10 reviewed Legacy archive and stage cloth
 00056b80 00056b80 generated Implicit legacy cache constructor
 00056ba0 00056c90 reviewed Legacy model cache and rendering
+00056d00 00056dc0 reviewed Collision cylinder triangles
 00056ee0 00056ee0 reviewed Effect drawing and screen capture
 00056f10 00057000 reviewed Area geometry loading and transitions
 00057110 00057110 reviewed Ayame Game Over scene and cherry blossoms

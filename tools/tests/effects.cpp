@@ -14,9 +14,16 @@ static Surface *target;
 static unsigned draws, expectedType, expectedCount, expectedStride, expectedBlend;
 static const void *expectedVertices;
 static int projectionChanges;
-static bool checkHistory;
+static bool checkHistory, checkCylinder;
 
 ApiMatrix::ApiMatrix() {}
+ApiMatrix::ApiMatrix(float a, float b, float c, float d, float e, float f, float g, float h,
+                     float i, float j, float k, float l, float m, float n, float o, float p)
+{
+    const float values[] = {a,b,c,d, e,f,g,h, i,j,k,l, m,n,o,p};
+    for (int index = 0; index < 16; ++index)
+        elements[index / 4][index % 4] = values[index];
+}
 ApiVector4::ApiVector4() {}
 ApiMatrix *apiIdentity(ApiMatrix *out)
 {
@@ -98,7 +105,12 @@ int GetStageState(unsigned, StageState key, unsigned *value) { *value = stage[ke
 
 int DrawPrimitiveUP(unsigned type, unsigned count, const void *vertices, unsigned stride)
 {
-    if (checkHistory) {
+    if (checkCylinder) {
+        assert(type == TriangleList && count == 1 && format == WorldColorFormat && stride == 16);
+        assert(vertices == &effectWords[effectOffsets[draws] + 21]);
+        assert(!bound && states[DepthWriteEnable] && states[DestinationBlend] == InverseSourceAlpha);
+        assert(states[SourceBlend] == SourceAlpha && stage[ColorOp] == SelectArg2 && stage[AlphaOp] == SelectArg2);
+    } else if (checkHistory) {
         auto v = static_cast<const TextureVertex *>(vertices);
         assert(type == TriangleStrip && count == 2 && stride == 28 && format == TextureFormat);
         assert(v[0].color == 0x50ffffff && v[3].x == 640 && v[3].y == 480);
@@ -301,10 +313,46 @@ static void checkTrail()
     assert(draws == 1 && format == WorldTextureFormat);
 }
 
+static void checkDebugCylinder()
+{
+    resetEffectQueue();
+    Vec4 base = {5, 6, 7, 1};
+    drawCylinder(&base, -25, 3, 0x8000ff00, 0);
+    assert(effectCount[0] == 60 && effectWordCount[0] == 60 * 33 && !effectCount[1]);
+    for (unsigned index = 0; index < 60; ++index) {
+        auto *words = &effectWords[effectOffsets[index]];
+        assert(words[0].bits == 33 && words[1].bits == EFFECT_ADDRESS(submitDebugTriangle));
+        assert(words[2].scalar == 0 && words[3].bits == WorldColorFormat && words[4].bits == 16);
+        for (int i = 0; i < 16; ++i)
+            assert(words[5 + i].scalar == (i % 5 == 0));
+        for (unsigned v = 0; v < 3; ++v) {
+            auto *vertex = &words[21 + 4 * v];
+            float x = vertex[0].scalar - base.x, z = vertex[2].scalar - base.z;
+            float distance2 = x * x + z * z;
+            assert(distance2 > 8.9999f && distance2 < 9.0001f);
+            assert(vertex[1].scalar == (v + (index % 2) < 2 ? -6 : 19));
+            assert(vertex[3].bits == 0x8000ff00);
+        }
+    }
+    // The final triangle closes the seam at the first point of the ring.
+    assert(effectWords[21].scalar == 5 && effectWords[23].scalar == 10);
+    assert(effectWords[59 * 33 + 29].scalar == 5 && effectWords[59 * 33 + 31].scalar == 10);
+    captureEffectCounts();
+    states[DepthWriteEnable] = 7;
+    stage[AlphaOp] = 11;
+    stage[ColorOp] = 19;
+    draws = 0;
+    checkCylinder = true;
+    drawEffects(0);
+    checkCylinder = false;
+    assert(draws == 60 && states[DepthWriteEnable] == 7 && stage[AlphaOp] == 11 && stage[ColorOp] == 19);
+}
+
 int main()
 {
     checkCapture();
     checkQueue();
     checkCallbacks();
     checkTrail();
+    checkDebugCylinder();
 }

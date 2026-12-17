@@ -1,3 +1,4 @@
+#include "effect_render.h"
 #include "packet_api.h"
 #include "projection.h"
 #include "view.h"
@@ -27,7 +28,7 @@ void drawWorldLine(const Vec4 *a, const Vec4 *b, unsigned colorA, unsigned color
     packetCursor = setPacketBlend(packetCursor, 0x44);
     // The Xbox submission stub discards the clipped line.
     if (clipLine(&line.ends[0], &line.ends[1]))
-        packetCursor = passPacket(packetCursor, (unsigned)&line);
+        packetCursor = passPacket(packetCursor, (unsigned)(unsigned long)&line);
     packetCursor = packetStatePair(packetCursor, 1, 1);
     packetCursor = packetState(packetCursor, 0);
 }
@@ -36,7 +37,26 @@ struct TrianglePoint {
     float x, y, z;
 };
 
-void drawTriangle(const TrianglePoint *points, unsigned color);
+void drawTriangle(const TrianglePoint *points, unsigned color)
+{
+    ApiMatrix world(1, 0, 0, 0,
+                    0, 1, 0, 0,
+                    0, 0, 1, 0,
+                    0, 0, 0, 1);
+    beginEffect(0);
+    appendEffectWord(EFFECT_ADDRESS(submitDebugTriangle));
+    appendEffectFloat(0);
+    appendEffectWord(WorldColorFormat);
+    appendEffectWord(sizeof(TrianglePoint) + sizeof(color));
+    appendEffectMatrix(&world);
+    appendEffectPosition(points[0].x, points[0].y, points[0].z);
+    appendEffectWord(color);
+    appendEffectPosition(points[1].x, points[1].y, points[1].z);
+    appendEffectWord(color);
+    appendEffectPosition(points[2].x, points[2].y, points[2].z);
+    appendEffectWord(color);
+    endEffect();
+}
 
 void drawCylinder(const Vec4 *center, float height, float radius, unsigned color, int mode)
 {

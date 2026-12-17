@@ -8,6 +8,8 @@ void drawSolidList(int view, unsigned offset);
 template <int Primitive, int Destination>
 void drawSolidFace(int view, unsigned offset);
 void drawSolidStrip(int view, unsigned offset);
+void submitDebugTriangle(int view, unsigned offset);
+void drawCylinder(const Vec4 *center, float height, float radius, unsigned color, int mode);
 
 template <int Primitive, int Destination>
 void drawCaptureMesh(int view, unsigned offset);
