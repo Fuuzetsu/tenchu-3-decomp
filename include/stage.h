@@ -433,7 +433,7 @@ struct Actor : CollisionBody {
     signed char retreatState;
     unsigned char effectPhase;
     Task *enemyEffects[4];
-    struct Kumihimo *cord;
+    union { struct Kumihimo *cord; struct WorldItem *actionItem; };
     float ceilingHeight;
     int collectedFunds;
     int funds;

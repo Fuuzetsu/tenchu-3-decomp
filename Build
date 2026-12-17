@@ -135,6 +135,11 @@ case "${1:-}" in
         src/stage/{actor_status,actor_action,civilian_input,get_up_target,actor_attack,actor_offset,directional_input,enemy_retreat}.cpp \
         src/math/{angles,orientation,vector,copy,products,distance,matrix,rotation,projection,transform}.cpp -o .build/test-guard_search
     .build/test-guard_search
+    "${host[@]}" tools/tests/guard_defeat.cpp \
+        src/stage/{guard_blast,guard_defeat,fire_action,actor_action,actor_drop,actor_status,enemy_focus}.cpp \
+        src/collision/{body,body_list}.cpp src/system/{block_pool,game_state,task}.cpp \
+        src/math/{angles,copy,distance,vector}.cpp -o .build/test-guard_defeat
+    .build/test-guard_defeat
     "${host[@]}" tools/tests/combat_tactics.cpp \
         src/stage/{guard_tactics,boss_tactics,enemy_tactics}.cpp -o .build/test-combat_tactics
     .build/test-combat_tactics

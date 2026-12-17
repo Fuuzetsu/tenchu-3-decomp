@@ -10336,3 +10336,21 @@ repeat shots. The other branch chooses between three clips and
 fires once. The guard test checks both sides of the cutoff, the
 repeat limit, the separate variant 100, retreat, strafe, turn and
 walk transitions. It passes under AddressSanitizer and UBSan.
+
+## Action 94 and guard blast damage
+
+Action 94 selects one of three defeat sequences. The first
+chooses its damage frame and cut joint from the equipped
+attachment. The second drops item 3 before applying damage.
+The third retires item 9 and triggers a blast when the drop
+finishes. All three write damage into the actor's own collision
+body and credit the enemy target. The blast clears the owner
+assigned during attack setup. The large and small versions
+differ in origin, damage and radius.
+
+The host test uses the task scheduler, collision lists, attack
+body and drop code. It checks attachment IDs 0 through 25, item
+release, both model paths, cut timing, the ten active updates,
+unregistration and stage shutdown. Sound, item creation and
+damage delivery are observed through test callbacks. The test
+passes under AddressSanitizer and UBSan.

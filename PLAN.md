@@ -2996,3 +2996,9 @@ matches and 263 unclassified entries.
 Matched six functions, 4,646 instruction bytes, 28 table bytes
 and four data bytes. The survey counts 5,686 reviewed game
 functions, 79 generated matches and 257 unclassified entries.
+
+## Action 94 and guard blast damage
+
+Matched ten functions, 3,576 instruction bytes, 109 table bytes
+and 653 data bytes. The survey counts 5,696 reviewed game
+functions, 79 generated matches and 247 unclassified entries.

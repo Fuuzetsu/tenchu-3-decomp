@@ -735,10 +735,12 @@
 001afb90 001afb90 reviewed Guard turns, movement and aimed arrows
 001b0280 001b0280 reviewed BS03 strikes, throw and capture
 001b0340 001b0410 reviewed BS18 volleys, grabs and wire throw
+001b0860 001b0860 reviewed Action 94 and guard blast damage
 001b0bf0 001b1910 reviewed Sentry, ranged and melee combat decisions
 001b2660 001b3880 reviewed Sentry, ranged and melee combat decisions
 001b3f30 001b42e0 reviewed Attack chains and three-hit timing
 001b45c0 001b4bb0 reviewed Sentry, ranged and melee combat decisions
+001b5440 001b56b0 reviewed Action 94 and guard blast damage
 001b5ad0 001b5ad0 reviewed Equipment and direction attack selectors
 001b5b30 001b6ec0 reviewed Sentry, ranged and melee combat decisions
 001b74e0 001b74e0 reviewed Attack chains and three-hit timing
@@ -746,6 +748,7 @@
 001b7670 001b7670 reviewed Attack chains and three-hit timing
 001b77a0 001b77a0 reviewed Equipment and direction attack selectors
 001b7800 001b79b0 reviewed Attack chains and three-hit timing
+001b8660 001b8e90 reviewed Action 94 and guard blast damage
 001b90b0 001b9620 reviewed Sentry, ranged and melee combat decisions
 001bba70 001bba70 reviewed Remaining regular enemy combat responses
 001bc1a0 001bc580 reviewed Gero spray, trails and ground marks
