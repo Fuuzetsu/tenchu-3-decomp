@@ -95,8 +95,8 @@ int updateActorTimers(Actor *actor)
             actor->lighting.flags |= 0x20000;
         }
     }
-    if (actor->timer55a > 0)
-        --actor->timer55a;
+    if (actor->enrageTime > 0)
+        --actor->enrageTime;
     if (actor->grabGrace > 0)
         --actor->grabGrace;
     if (actor->damageGrace > 0)

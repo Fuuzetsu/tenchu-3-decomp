@@ -152,7 +152,7 @@ static void grabActions()
         player.updateAction(&player);
         first.updateAction(&first);
         assert(player.partner == &first && first.animation == 190);
-        first.timer55a = power;
+        first.enrageTime = power;
         first.flags |= AnimationEnded;
         first.updateAction(&first);
         assert(first.action == 73 && shakes == 1 && grabDamage == (power ? 31.25f : 25));

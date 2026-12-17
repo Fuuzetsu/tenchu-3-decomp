@@ -42,7 +42,7 @@ void beginAttack(Actor *actor, float damage, unsigned flags, unsigned mask, shor
             multiplier += 1000.0f;
         multiplier += missionStats[actor->playerIndex].stealthGauge * 0.02f;
     }
-    if (actor->timer55a > 0) {
+    if (actor->enrageTime > 0) {
         multiplier *= 1.25f;
         flags |= 0x400000;
     }

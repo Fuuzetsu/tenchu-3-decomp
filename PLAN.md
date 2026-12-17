@@ -2317,3 +2317,9 @@ functions, 57 generated matches and 1,574 unclassified entries.
 Nine functions match across 2,154 instruction bytes and 436
 event bytes. The survey has 4,394 reviewed functions, 57
 generated matches and 1,565 unclassified entries.
+
+## Mimic Animals, Enrage and Ninja Mind Control
+
+Four functions match across 975 instruction bytes and 300 event
+bytes. The survey has 4,398 reviewed functions, 57 generated
+matches and 1,561 unclassified entries.

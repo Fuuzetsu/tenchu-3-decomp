@@ -175,7 +175,7 @@ int main()
             recordedTimers[i] = 19;
             recordedPositions[i] = {};
         }
-        players[1].timer55a = 0;
+        players[1].enrageTime = 0;
         recordedEffectId = 255;
         count = 0;
         LongEffect effect = {(unsigned char)type, 1, {11, -2, 305, -256, -514, 0x4385, 0x3281}};
@@ -196,7 +196,7 @@ int main()
         } else {
             assert(count == 1 && calls[0] == type);
         }
-        assert(players[1].timer55a == (type == 7 ? -256 : 0));
+        assert(players[1].enrageTime == (type == 7 ? -256 : 0));
         assert(recordedEffectId == (start ? 1 : type == 87 ? 11 : 255));
         for (int i = 0; i < 32; ++i) {
             int expected = 19;

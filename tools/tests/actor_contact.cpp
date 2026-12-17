@@ -338,6 +338,7 @@ static void drag()
 #include "hit_actions.cpp"
 #include "tesshu_charge.cpp"
 #include "combo.cpp"
+#include "skill_actions.cpp"
 #include "hit_launch.cpp"
 #include "knockback.cpp"
 #include "wall_impact.cpp"
@@ -354,6 +355,7 @@ int main()
     attackTargets();
     tesshuCharge();
     combos();
+    skillActions();
     lockOn();
     clash();
     grab();

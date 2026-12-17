@@ -56,7 +56,7 @@ void playRecordedEffect(LongEffect *effect)
     }
     case 7: {
         Actor *actor = effectActor(effect->option);
-        actor->timer55a = effect->value[3];
+        actor->enrageTime = effect->value[3];
         break;
     }
     case 8:

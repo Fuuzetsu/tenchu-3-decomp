@@ -145,7 +145,7 @@ static void checkAttacks()
     Actor attacker = {};
     attacker.type = &type;
     attacker.guardFrame = 35;
-    attacker.timer55a = 1;
+    attacker.enrageTime = 1;
     attacker.statusFlags = 2 | 4 | 0x40;
     attacker.shape = 1;
     missionStats[0].stealthGauge = 50;

@@ -140,7 +140,7 @@ void updateEnemy(void *task)
         actor->commandCounter = 0;
         actor->buttonBDelay = 0;
         actor->buttonBWindow = 0;
-        actor->timer55a = 0;
+        actor->enrageTime = 0;
         actor->foot = 0;
         actor->hoverGround = 0.0f;
         actor->unknown524 = 0.0f;

@@ -968,16 +968,19 @@
 00257430 00257580 reviewed Knockdown and recovery
 00257690 00257b10 reviewed Falling, landing and Wall Kick
 002581c0 002581c0 reviewed Knockdown and recovery
+002593a0 002593a0 reviewed Mimic Animals, Enrage and Ninja Mind Control
 00259980 00259980 reviewed Combo recovery and the Upper Straight Combo
 00259df0 00259df0 reviewed Combo recovery and the Upper Straight Combo
 0025a440 0025a440 reviewed Guard impact, breaks and parries
 0025b830 0025b830 reviewed Falling, landing and Wall Kick
 0025c110 0025c740 reviewed Character grab actions
 0025e8a0 0025eb90 reviewed Hit reactions and Ukemi
+0025f550 0025f550 reviewed Mimic Animals, Enrage and Ninja Mind Control
 0025f5e0 0025f940 reviewed Character grab actions
 002612e0 002612e0 reviewed Player charge motes and capture fans
 00261310 00261310 reviewed Tesshu's charged strike and release timing
 002619b0 00261c80 reviewed Combo recovery and the Upper Straight Combo
+00261d40 00261e50 reviewed Mimic Animals, Enrage and Ninja Mind Control
 00262450 00262640 reviewed Character grab actions
 00262980 00262b50 reviewed Kumihimo, actor drops and damage credit
 00263aa0 00263aa0 reviewed Terrain sampling and camera clearance

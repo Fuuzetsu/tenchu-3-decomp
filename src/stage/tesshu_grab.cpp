@@ -86,7 +86,7 @@ void tesshuHeldAction(Actor *actor)
         if (actor->flags & AnimationEnded) {
             damage = 25;
             hit = 0xa20003;
-            if (actor->timer55a > 0) {
+            if (actor->enrageTime > 0) {
                 damage *= 1.25f;
                 hit |= 0x400000;
             }

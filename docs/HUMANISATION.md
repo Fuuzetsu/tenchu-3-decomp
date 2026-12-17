@@ -5034,7 +5034,7 @@ Ayame deals ten damage at frame 54 and breaks the pair at frame 56.
 At 50 Hz she passes an already shortened duration to setKnockdownTime,
 which scales it again. The player and enemy delays become 41 and 83
 ticks respectively. Tesshu's damage and flags depend on the held
-actor's timer at 0x55a. His event list issues the release at frame 104.
+actor's Enrage timer. His event list issues the release at frame 104.
 
 The contact fixture runs both callbacks from grab selection through
 the throw, timeout or hit. It checks the paired animations, steering,
@@ -7890,3 +7890,21 @@ The first update installs a different handler for attachments
 The native fixture checks the handler choice, the reversed exit,
 the slide and input boundaries, vertical release, a fall and the
 extra cleanup when the idle animation is zero.
+
+## Mimic Animals, Enrage and Ninja Mind Control
+
+Tesshu can abandon Mimic Animals by releasing the trigger up
+to frame 32. After that, the alert takes precedence over the
+release. The call plays once before returning to action 16.
+
+His action 56 is Enrage. The sound and voice occur at frame 117
+and the bonus starts at frame 119. The host records effect 7
+once with the player's index and ten seconds in ticks. This
+identifies the same timer in effect playback, attack scaling
+and the held actor's damage calculation.
+
+Rikimaru and Ayame use action 56 for Ninja Mind Control. Their
+two tables apply the puppet flag at frame 46 and close the hit
+at frame 54. Only the attack mask differs. The native tests
+cover both masks, alert cancellation, host and client behavior,
+both refresh rates and the bonus before and after expiry.

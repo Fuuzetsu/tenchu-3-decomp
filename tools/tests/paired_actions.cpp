@@ -22,7 +22,8 @@ void Model::rotateJoint(float x, float y, float z, int joint)
     assert(joint == 20 && !x && !y);
     jointTurn = z;
 }
-int isSessionHost() { return 0; }
+static int sessionHost;
+int isSessionHost() { return sessionHost; }
 int blendModelAnimation(ModelLighting *, int, unsigned, int frames) { assert(frames >= 1); return 1; }
 void jointPosition(Vec4 *out, ModelLighting *model, int index)
 {

@@ -284,7 +284,7 @@ struct Actor : CollisionBody {
     unsigned char unknown554[2];
     unsigned char effectFlags, behaviorId, previousBehavior;
     signed char foot;
-    short timer55a;
+    short enrageTime;
     short unknown55c;
     unsigned char unknown55e, effectPhase;
     Task *enemyEffects[4];
