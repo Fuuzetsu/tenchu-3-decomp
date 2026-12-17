@@ -2,6 +2,7 @@
 #include "actor_fall.h"
 #include "enemy_responses.h"
 #include "guard_stance.h"
+#include "em06_actions.h"
 #include "weapon_effects.h"
 #include "item_manager.h"
 #include "results.h"
@@ -516,11 +517,106 @@ static void archery()
     assert(played == eventLists[8] && guard.action == 3 && !(guard.flags & AnchorsSet));
 }
 
+static void em06Movement()
+{
+    for (int alert : {0, 1}) {
+        reset(0);
+        guard.combatFlags = alert ? AlertStance : 0;
+        guard.buttons = Up;
+        assert(tryEm06PatrolInput(&guard) && guard.action == 4);
+        assert(tryEm06AlertInput(&guard) && guard.action == 5);
+        guard.buttons |= BlackButton;
+        assert(tryEm06PatrolInput(&guard) && guard.action == 5);
+        assert(tryEm06AlertInput(&guard) && guard.action == 4);
+        guard.buttons = Left;
+        assert(tryEm06AlertInput(&guard) && guard.action == 9 && guard.enemyDelay == 10);
+        em06TurnLeft(&guard);
+        assert(clip == (alert ? 20 : 14));
+        guard.buttons = Down;
+        em06TurnLeft(&guard);
+        assert(guard.action == (alert ? 2 : 3));
+        assert(tryEm06AlertInput(&guard) && guard.action == 1);
+        type.lockedBackSpeed = -4;
+        em06Back(&guard);
+        assert(guard.movement.z == 4 && guard.phase == 2 && guard.animation == 8);
+        guard.recentButtons = ButtonX;
+        guard.buttons = LeftTrigger;
+        assert(tryEm06AlertInput(&guard) && guard.action == 18);
+    }
+
+    for (ActorAction move : {em06Walk, em06Run}) {
+        reset(0);
+        type.walkSpeed = type.runSpeed = 10;
+        guard.buttons = Up;
+        guard.action = move == em06Walk ? 4 : 5;
+        move(&guard);
+        assert(guard.walk.brakingFrames == 10 && guard.walk.speed == 10);
+        for (int i = 9; i >= 0; --i) {
+            guard.buttons = 0;
+            guard.movement = {};
+            move(&guard);
+            assert(guard.movement.z == -i && guard.walk.brakingFrames == i);
+            if (i == 6) {
+                guard.buttons = Up;
+                move(&guard);
+                assert(guard.movement.z == -12 && guard.walk.brakingFrames == 6);
+            }
+        }
+        assert(guard.phase == 1);
+        move(&guard);
+        assert(guard.action == 3 && !(guard.flags & 0x40));
+    }
+    for (int id : {1, 19}) {
+        reset(0);
+        type.attachmentId = id;
+        guard.buttons = Back | LeftThumb;
+        samples[0] = 12;
+        em06PatrolStance(&guard);
+        assert(guard.action == 0 && (guard.buttons & 0x80000000));
+        guard.buttons = 0;
+        em06AlertStance(&guard);
+        assert(guard.phase == 5 && clip == 9);
+        guard.lighting.frame = 20;
+        em06AlertStance(&guard);
+        assert(sound == -1);
+        ++guard.lighting.frame;
+        em06AlertStance(&guard);
+        assert(guard.phase == 6 && sound == 41 && !attachmentFlags());
+        guard.flags |= AnimationEnded;
+        em06AlertStance(&guard);
+        assert(guard.phase == 2 && clip == 0);
+        guard.buttons = LeftThumb;
+        em06AlertStance(&guard);
+        assert(guard.action == 3);
+        guard.buttons = 0;
+        em06PatrolStance(&guard);
+        assert(guard.phase == 5 && clip == 10);
+        guard.lighting.frame = 102;
+        em06PatrolStance(&guard);
+        assert(guard.phase == 6 && sound == (id == 19 ? 41 : 45));
+        assert(attachmentFlags() == (id == 19 ? 0u : 0x100000u));
+        guard.flags |= AnimationEnded;
+        em06PatrolStance(&guard);
+        assert(clip == 12 && !(guard.combatFlags & AlertStance));
+    }
+    reset(0);
+    target.category = 1;
+    em06Attack(&guard);
+    assert(clip == 116 && guard.phase == 1 && played[3].type == FrameDamage);
+    guard.contact = &target;
+    em06Attack(&guard);
+    assert(guard.phase == 2 && clip == 23 && !(guard.flags & AnchorsSet));
+    guard.flags |= AnimationEnded;
+    em06Attack(&guard);
+    assert(guard.action == 3 && !(guard.stateFlags & 0x300));
+}
+
 int main()
 {
     initView();
     guardMovement();
     archery();
+    em06Movement();
     stances();
     inputs();
     assess(0);

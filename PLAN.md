@@ -3020,3 +3020,9 @@ functions, 79 generated matches and 210 unclassified entries.
 Matched 12 functions, 5,149 instruction bytes, 173 table bytes
 and 396 data bytes. The survey counts 5,745 reviewed game
 functions, 79 generated matches and 198 unclassified entries.
+
+## EM05 repeating grab and EM06 guard actions
+
+Matched 19 functions, 8,130 instruction bytes, 133 table bytes
+and 96 data bytes. The survey counts 5,764 reviewed game
+functions, 79 generated matches and 179 unclassified entries.

@@ -10409,3 +10409,22 @@ The chain, blast and paired actor tests cover these cases, both
 refresh rates, the cutoffs at frames 153 and 180, item cleanup,
 camera reset and knockdown. All three pass under AddressSanitizer
 and UBSan.
+
+## EM05 repeating grab and EM06 guard actions
+
+EM05 uses six hit opportunities over three passes through
+the hold. Both sides compare the old pass count to two.
+Each hit uses the vector from the held actor to the holder
+for the cut effect. The victim can advance the shared clip
+before landing. The separate sliding attack moves only on
+frames 47 through 70.
+
+EM06 serves character types 60, 76, 77 and 78. Their patrol and
+alert stances reverse the meaning of the Black button for forward
+movement. Attachment 19 skips the usual hide event. Walking and
+running retain the remaining speed and braking count when Up is
+pressed again. The attack switches to clip 23 on player contact.
+The pair and guard tests cover both cancellation paths, each
+pass, knockdown, interrupted braking, draw and hide frames,
+the special attachment and attack contact. They pass under
+AddressSanitizer and UBSan.

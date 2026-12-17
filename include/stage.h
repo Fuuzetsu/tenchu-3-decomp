@@ -286,6 +286,7 @@ struct BackwardStep {
 
 struct WalkingMotion {
     float speed, turn;
+    int brakingFrames;
 };
 
 struct WarpMotion {

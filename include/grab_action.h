@@ -17,3 +17,8 @@ void stepThrownActor(Actor *actor);
 void startThrownContact(Actor *actor, float damage, unsigned flags, short impact);
 void endThrownContact(Actor *actor);
 void alignSharedMotion(Actor *actor, int animation);
+
+void em05Grab(Actor *actor);
+void em05Held(Actor *actor);
+void em05GrabHit(Actor *actor);
+void em05Slide(Actor *actor);

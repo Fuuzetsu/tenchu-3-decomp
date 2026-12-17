@@ -11,7 +11,11 @@ static int cutJoint, cutType, blows, burns, sparks, noiseCount, puppetHits;
 void createCutEffect(Actor *actor, ModelLighting *model, unsigned short joint, Vec4 *direction, short flags)
 {
     assert(model == &actor->lighting);
-    if (bs02CaptureActive) {
+    if (em05Holding) {
+        assert(actor == &first && joint == 10 && !flags);
+        assert(direction->z == player.position.z - first.position.z);
+        ++captureCuts;
+    } else if (bs02CaptureActive) {
         assert(actor == &first && joint == 16 && flags == 2);
         assert(direction->z == (captureCuts ? first.position.z - player.position.z : 1));
         ++captureCuts;

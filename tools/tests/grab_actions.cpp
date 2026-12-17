@@ -18,7 +18,7 @@ static int shakes, defeatVoices;
 static float grabDamage;
 static int hitVoice, vibrationMask;
 static Actor *drainSource;
-static bool bs02CaptureActive;
+static bool bs02CaptureActive, em05Holding;
 static int captureCuts;
 static bool surviveGrab, bs11Pair, duelPair, captureFinish;
 void vibrate(int slot, short low, short high, int frames)
@@ -1041,5 +1041,70 @@ static void em04Pairs()
             em04Capture(&player);
             assert(player.action == 3 && !player.partner && !first.cameraMode);
         }
+    }
+}
+
+static void em05Grabs()
+{
+    for (int frame : {46, 47, 70, 71}) {
+        reset();
+        ActorFrameEvent track[1] = {};
+        ActorFrameEvent *lists[8] = {};
+        lists[7] = track;
+        first.type->eventLists = lists;
+        first.lighting.rotation.y = 0;
+        em05Slide(&first);
+        first.lighting.frame = frame;
+        em05Slide(&first);
+        assert(lastTrack == track && first.animation == 115);
+        assert(first.movement.z == (frame == 47 || frame == 70 ? -5.9f : 0));
+    }
+    for (int path : {0, 1, 2}) {
+        grabPair(em05Grab, em05Held);
+        em05Held(&first);
+        assert(first.partner == &player && player.animation == 189 && first.animation == 192);
+        if (path == 1) {
+            first.action = 3;
+            em05Grab(&player);
+            assert(player.phase == 4 && player.animation == 191);
+            player.flags |= AnimationEnded;
+            em05Grab(&player);
+            assert(!player.partner && player.action == 3);
+            continue;
+        }
+        if (path == 2) {
+            player.action = 3;
+            em05Held(&first);
+            assert(first.action == 3 && !(first.combatFlags & 0x30040));
+            continue;
+        }
+        em05Holding = true;
+        captureCuts = landings = 0;
+        for (int pass = 0; pass < 3; ++pass) {
+            player.lighting.frame = 50;
+            player.flags |= AnimationEnded;
+            first.flags |= AnimationEnded;
+            em05Grab(&player);
+            em05Held(&first);
+            assert(player.animation == 190 && first.animation == 193);
+            assert(player.phase == 2 && first.phase == 3);
+            player.lighting.frame = 28;
+            player.flags |= AnimationEnded;
+            first.flags |= AnimationEnded;
+            em05Grab(&player);
+            em05Held(&first);
+            if (pass < 2)
+                assert(player.phase == 1 && first.phase == 2);
+        }
+        em05Holding = false;
+        assert(captureCuts == 6 && grabDamage == 60 && lastSound == 3);
+        assert(player.animation == 191 && first.animation == 194);
+        first.lighting.frame = 50;
+        first.flags |= AnimationEnded;
+        em05Held(&first);
+        assert(first.phase == 6 && first.animation == 41 && landings == 1);
+        player.flags |= AnimationEnded;
+        em05Grab(&player);
+        assert(!player.partner && !first.partner && player.action == 3);
     }
 }

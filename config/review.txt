@@ -758,8 +758,11 @@
 001b7a30 001b8340 reviewed Wall jump, timed charges and EM04 capture
 001b8660 001b8e90 reviewed Action 94 and guard blast damage
 001b8eb0 001b8eb0 reviewed Enemy combo decisions and block rates
+001b8f40 001b8f40 reviewed EM05 repeating grab and EM06 guard actions
 001b90b0 001b9620 reviewed Sentry, ranged and melee combat decisions
+001b9cc0 001bb750 reviewed EM05 repeating grab and EM06 guard actions
 001bba70 001bba70 reviewed Remaining regular enemy combat responses
+001bbff0 001bbff0 reviewed EM05 repeating grab and EM06 guard actions
 001bc1a0 001bc580 reviewed Gero spray, trails and ground marks
 001bc670 001bc670 reviewed Fire breath and moving contacts
 001bc6a0 001bc6a0 reviewed Enemy combo decisions and block rates
