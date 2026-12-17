@@ -1,3 +1,4 @@
+#include "attachment_dust.h"
 #include "effect_render.h"
 #include "model_motion.h"
 #include "screen.h"
@@ -167,6 +168,89 @@ static void spray()
     clear();
 }
 
+static void weaponSpray()
+{
+    unsigned flags = AttackActive;
+    for (int stage : {0, 16}) {
+        currentStage = stage;
+        EquipmentAttachment weapon = {};
+        weapon.trail[0][0] = {9020, 0, -7000, 1};
+        weapon.trail[0][1] = {9100, 0, -7000, 1};
+        weapon.trail[7][1] = {9120, 0, -7000, 1};
+        auto *source = createAttachmentSpray(&weapon, &flags, 1);
+        assert(source->tip.x == 9100 && source->reach == 1 && !source->slot);
+        tick(0);
+        assert(source->tip.x == 9120 && source->previous.x == 9120 && source->slot == 1);
+        assert(taskCount == 6 && taskHead->next->update == updateStandingSpray);
+        auto *fine = taskHead->next->next;
+        assert(fine->update == updateFineSpray);
+        auto *ring = static_cast<StageRipple *>(fine->next);
+        assert(ring->update == (stage == 16 ? updateStageRipple : updateWideRipple));
+        assert(ring->center.x == 9120 && ring->center.y == -20);
+        assert(ring->life == (stage == 16 ? 40 : 80));
+        clear();
+    }
+}
+
+static void weaponDust()
+{
+    currentStage = 3;
+    unsigned flags = 0;
+    EquipmentAttachment weapon = {};
+    weapon.trail[7][0] = {0, 0, 200, 1};
+    weapon.trail[7][1] = {80, 0, 200, 1};
+    auto *source = createAttachmentDust(&weapon, &flags, 1);
+    assert(source->previous.x == 80 && source->reach == 1);
+    auto *sample = weapon.trail[7];
+    sample[1].x += 20;
+    tick(0);
+    assert(!source->slot && source->previous.x == 100);
+    flags = AttackActive;
+    sample[1].x += 10;
+    tick(0);
+    assert(!source->slot && source->previous.x == 110);
+    sample[1].y = -87;
+    tick(0);
+    assert(!source->slot && source->previous.y == -87);
+    weapon.trailIndex = 1;
+    sample = weapon.trail[0];
+    sample[0] = {0, 0, 200, 1};
+    sample[1] = {160, 0, 200, 1};
+    tick(0);
+    assert(source->slot == 1 && source->active[0] && source->reach == 2);
+    auto *cloud = static_cast<WeaponDustCloud *>(taskHead->next);
+    assert(cloud->origin.x == 160 && cloud->origin.y == 13 && cloud->drift.x == 8);
+    tick(0);
+    assert(cloud->timer == 49 && cloud->radius[5] == 70 && cloud->alpha[5] == 40);
+    resetEffectQueue();
+    runTasks(1);
+    assert(effectCount[0] == 6 && !effectCount[1] && cloud->timer == 49);
+    auto *face = EFFECT_WORDS(0) + EFFECT_OFFSETS(0)[0];
+    assert(face[3].bits == 6 && face[25].bits == 0x28101010);
+    assert(face[22].scalar == -70 && face[27].scalar == 192.5f / 256);
+    resetEffectQueue();
+    runTasks(0);
+    assert(cloud->position[0].x == 168 && cloud->radius[0] == 73 && cloud->alpha[0] == 39);
+    for (int i = 0; i < 15; ++i) {
+        sample[0].x += 20;
+        sample[1].x += 20;
+        resetEffectQueue();
+        runTasks(0);
+    }
+    assert(!source->slot && !source->active[0] && (cloud->taskFlags & TaskActive));
+    resetEffectQueue();
+    runTasks(0);
+    assert(!(cloud->taskFlags & TaskActive) && source->active[1]);
+    for (int i = 0; i < 52; ++i) {
+        resetEffectQueue();
+        runTasks(0);
+    }
+    assert(taskCount == 3);
+    for (auto live : source->active)
+        assert(!live);
+    clear();
+}
+
 void checkStageRipples()
 {
     initTasks();
@@ -180,4 +264,14 @@ void checkStageRipples()
     shortRing();
     wideRing();
     spray();
+    extern float roll;
+    extern int effectRoll;
+    float savedRoll = roll;
+    int savedEffectRoll = effectRoll;
+    roll = 0.5f;
+    effectRoll = -1;
+    weaponSpray();
+    weaponDust();
+    roll = savedRoll;
+    effectRoll = savedEffectRoll;
 }

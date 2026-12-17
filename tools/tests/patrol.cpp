@@ -1,3 +1,4 @@
+#include "attachment_dust.h"
 #include "oni_effect.h"
 #include "model_effects.h"
 #include "actor_events.h"
@@ -96,7 +97,7 @@ void createOniEffects(ModelLighting *, float *) {}
 OniAura *createOniAura(ModelLighting *) { return nullptr; }
 void createEyeEffect(ModelLighting *, float *) { ++eyes; }
 Task *createArmEffect(ModelLighting *, float *) { ++arms; return 0; }
-void createAttachmentDust(ActorAttachment *, unsigned *, float) {}
+AttachmentDust *createAttachmentDust(EquipmentAttachment *, unsigned *, float) { return nullptr; }
 Task *createAura(ModelLighting *, float *, unsigned tint) { color = tint; ++auras; return nullptr; }
 Task *createAuraBreath(ModelLighting *, float *, unsigned tint) { assert(tint == color); ++auraBreaths; return nullptr; }
 Task *createSecondAura(ModelLighting *, float *) { return nullptr; }

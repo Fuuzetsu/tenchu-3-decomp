@@ -1,3 +1,4 @@
+#include "attachment_dust.h"
 #include "arm_effect.h"
 #include "oni_effect.h"
 #include "enemy_aura.h"
@@ -9,7 +10,6 @@
 #include "stage_resources.h"
 
 void createEyeEffect(ModelLighting *model, float *health);
-void createAttachmentDust(ActorAttachment *attachment, unsigned *flags, float scale);
 
 void startSkullAura(ModelLighting *model, float *health)
 {
@@ -47,7 +47,7 @@ void startEnemyEffects(Actor *actor)
         createOniAura(&actor->lighting);
         break;
     case 18:
-        createAttachmentDust(actor->attachment, &actor->flags, 1.0f);
+        createAttachmentDust((EquipmentAttachment *)actor->attachment, &actor->flags, 1.0f);
         createEyeEffect(&actor->lighting, &actor->health);
         if (!stageLayout)
             createBlueAura(&actor->lighting, &actor->health);
@@ -57,7 +57,7 @@ void startEnemyEffects(Actor *actor)
             actor->lighting.renderFlags |= 0x1000;
         break;
     case 27:
-        createAttachmentDust(actor->attachment, &actor->flags, 1.0f);
+        createAttachmentDust((EquipmentAttachment *)actor->attachment, &actor->flags, 1.0f);
         createSecondAura(&actor->lighting, &actor->health);
         break;
     case 31:

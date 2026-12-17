@@ -7594,3 +7594,22 @@ Below 40 ticks both kinds of panel draw on two ticks of every four.
 The scenery fixture follows all eight models from the stage loader
 through the event, checks the wire and dust tasks and verifies model
 release both at expiry and when the stage ends early.
+
+## Weapon trails hitting water and ground
+
+Both wDust tasks watch the eight-sample history of an equipment
+attachment. The water source starts at the current slot, the ground
+source at the preceding slot. Both updates read the preceding slot
+and save the tip even outside attacks. During an attack they require
+movement over 10 units and a surface less than 100 times the scale
+below the tip. This is a signed difference. The water source requests
+a short ripple on stage 16, a wide ripple elsewhere and both sprays.
+
+Enemy models 18 and 27 use the ground path. Each cloud keeps its own
+horizontal drift but takes its size and growth from the source's
+current weapon length divided by 80 and the source scale. After each
+spawn the source advances a 16-entry ring and clears the next flag.
+A cloud retires when its flag is cleared or its 50 ticks expire.
+The six quads draw only in the first view, including on split screens.
+Tests cover inactive swings, both strict thresholds, history and
+flag wraparound, water variants, dust movement, drawing and expiry.

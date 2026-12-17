@@ -2217,3 +2217,9 @@ unclassified entries.
 Five functions match across 2,289 instruction bytes. The survey
 has 4,242 reviewed functions, 57 generated matches and 1,717
 unclassified entries.
+
+## Weapon trails hitting water and ground
+
+Eight functions match across 3,929 instruction bytes. The survey
+has 4,250 reviewed functions, 57 generated matches and 1,709
+unclassified entries.

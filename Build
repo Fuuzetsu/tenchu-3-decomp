@@ -257,7 +257,7 @@ case "${1:-}" in
         tools/tests/flying.cpp src/stage/{actor_status,fireflies,fly,flying_groups,flying_motion,flying_wings,mosquito}.cpp \
         src/stage/{firefly_group,firefly_motion,firefly_sites}.cpp \
         tools/tests/model_effects.cpp src/stage/{breath,breath_draw,bubbles,foot_splash,foot_splash_draw,water_region}.cpp \
-        tools/tests/stage_ripple.cpp src/stage/{ripple_source,ripple_motion,ripple_draw,spray,spray_motion,spray_draw}.cpp \
+        tools/tests/stage_ripple.cpp src/stage/{attachment_dust,weapon_dust,ripple_source,ripple_motion,ripple_draw,spray,spray_motion,spray_draw}.cpp \
         tools/tests/frame_effects.cpp src/stage/{actor_voice,actors,model_sounds,frame_effects,frame_steps,material_effect,snow,snow_draw,snow_motion,surfaces}.cpp src/model/break_apart.cpp \
         src/stage/{effect_surface,ofuda_draw,ofuda_fall,ofuda_smoke}.cpp src/math/rotation.cpp \
         tools/tests/joint_flames.cpp src/stage/{burning,joint_flames,joint_flame_draw,recorded_ids}.cpp \
