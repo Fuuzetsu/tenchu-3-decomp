@@ -74,7 +74,7 @@ void recordObjective(void *task)
         break;
     case 22:
         entry->total = 0;
-        entry->value = state->secondCount;
+        entry->value = state->coopScore;
         break;
     case 23:
         entry->total = state->firstCount + state->secondCount;
@@ -92,7 +92,7 @@ void playObjective(void *task)
         state->timeLeft = entry->value;
         break;
     case 22:
-        state->secondCount = (short)entry->value;
+        state->coopScore = (short)entry->value;
         state->flashTime = 0;
         break;
     case 23:

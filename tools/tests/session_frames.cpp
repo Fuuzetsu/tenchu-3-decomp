@@ -181,13 +181,19 @@ static void displays()
         ClearEvent host = {}, guest = {};
         host.timeLeft = 36000;
         host.firstCount = 4;
-        host.secondCount = 2;
+        if (currentStage == 22)
+            host.coopScore = 245;
+        else
+            host.secondCount = 2;
         guest.flashTime = 32;
         recordObjective(&host);
         playObjective(&guest);
         assert(guest.timeLeft == (currentStage == 20 || currentStage == 23 ? 36000 : 0));
         assert(guest.firstCount == (currentStage == 23 ? 6 : 0));
-        assert(guest.secondCount == (currentStage == 22 ? 2 : 0));
+        if (currentStage == 22)
+            assert(guest.coopScore == 245);
+        else
+            assert(!guest.secondCount);
         assert(guest.flashTime == (currentStage == 22 || currentStage == 23 ? 0 : 32));
     }
     for (int result = 0; result <= 4; ++result)

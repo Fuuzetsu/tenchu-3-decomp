@@ -102,14 +102,15 @@ static void checkCoop()
     beginCoop(22);
     missionStats[1].regularKills = 1;
     tick();
-    assert(!event.secondCount && scoreDraws == 3 && !outcome);
+    assert(!event.coopScore && scoreDraws == 3 && !outcome);
     missionStats[0].stealthKills = 16;
     stageActors.activeEnemies = 0;
     tick();
-    assert(event.secondCount == 230 && outcome == -1 && event.phase == 3);
+    assert(event.coopScore == 230 && outcome == -1 && event.phase == 3);
     beginCoop(22, 1);
-    missionStats[0].stealthKills = 15;
-    missionStats[1].penaltyCount = 1;
+    // One shared kill contributes 15 points from each player.
+    missionStats[0].stealthKills = 14;
+    missionStats[0].jointStealthKills = missionStats[1].jointStealthKills = 1;
     stageActors.activeEnemies = 0;
     tick();
     assert(event.phase == 2000 && queued == 0x2000 && !verdict);
@@ -135,10 +136,12 @@ static void checkCoop()
     beginCoop(20);
     missionStats[0].regularKills = 2;
     missionStats[1].stealthKills = 1;
-    missionStats[0].penaltyCount = 1;
+    missionStats[0].jointStealthKills = missionStats[1].jointStealthKills = 1;
     missionStats[1].timesSpotted = 1;
     tick();
     assert(event.timeLeft == 21000 && drawn == 5);
+    assert(event.lastRegularKills == 2 && event.lastStealthKills == 1);
+    assert(event.lastJointStealthKills == 2 && event.lastSightings == 1);
     tick();
     assert(event.timeLeft == 20999);
     stageActors.activeEnemies = 0;

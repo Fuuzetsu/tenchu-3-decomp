@@ -287,7 +287,7 @@ void runMission(void *data)
             break;
         flow->player->requests &= ~PlayerFailed;
         restorePlayer(flow->player);
-        ++missionStats[0].penaltyCount;
+        ++missionStats[0].continuesUsed;
         changeGameMode(InMission);
         startFade(60, FromBlack);
         stageSignals &= ~RestoringPlayer;

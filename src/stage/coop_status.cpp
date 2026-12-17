@@ -69,7 +69,7 @@ void drawCoopScore(int score, int flash)
 void drawStage22Status(void *data)
 {
     ClearEvent *event = (ClearEvent *)data;
-    drawCoopScore(event->secondCount, event->flashTime);
+    drawCoopScore(event->coopScore, event->flashTime);
 }
 
 #define SHOW_TIME(x, y)                                            \

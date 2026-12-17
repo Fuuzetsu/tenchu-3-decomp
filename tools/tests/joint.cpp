@@ -186,7 +186,7 @@ static void checkScene(int action, int animation, bool split, bool skip, int cap
         }
         for (int i = 0; i < 2; ++i) {
             assert(missionStats[i].stealthKills == !split);
-            assert(missionStats[i].penaltyCount == split);
+            assert(missionStats[i].jointStealthKills == split);
             assert(missionScore(i) == (split ? 250 : 470));
         }
         if (skip) {

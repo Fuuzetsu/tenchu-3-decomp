@@ -1,4 +1,5 @@
 #include "result_task.h"
+#include "scoring.h"
 #include "character.h"
 #include "enemy_data.h"
 #include "fade.h"
@@ -9,8 +10,6 @@
 #include "stage.h"
 #include "stage_resources.h"
 #include "texture_cache.h"
-
-#define STEALTH_BONUS(count) (450 - ((count) * 30 + ((count) ? 150 : 0)))
 
 #ifdef STAGE_28_RESULTS
 void updateStage28Results(void *data)
@@ -51,12 +50,12 @@ void updateResults(void *data)
         display->time = results->time;
         if (display->time > 359994)
             display->time = 359994;
-        display->stealthPoints = results->scoreBonuses * 100
-            + (STEALTH_BONUS(results->timesSpotted) < 0 ? 0 : STEALTH_BONUS(results->timesSpotted))
-            + (results->penaltyCount > 0 ? -200 : 0);
-        display->innocentPoints = results->innocentsKilled * -50;
-        display->killPoints = results->regularKills * 5;
-        display->stealthKillPoints = results->stealthKills * 20;
+        display->stealthPoints = results->scoreCodeUses * ScoreCodeBonus
+            + STEALTH_BONUS(results->timesSpotted)
+            + (results->continuesUsed > 0 ? ContinuePenalty : 0);
+        display->innocentPoints = results->innocentsKilled * InnocentKillPenalty;
+        display->killPoints = results->regularKills * RegularKillPoints;
+        display->stealthKillPoints = results->stealthKills * StealthKillPoints;
         display->score = missionScore(display->player);
 
         display->rank = 5;

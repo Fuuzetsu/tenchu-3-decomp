@@ -15,11 +15,11 @@ struct ClearEvent : Task {
     int messageDone;
     union { int timeLeft, waveIndex; };
     short phase;
-    union { short firstCount, spawnStep; };
+    union { short firstCount, spawnStep, lastSightings; };
     short enabled;
-    union { short secondCount, activeEnemies; };
-    union { short flashTime, lastSpawn; };
-    union { short lastTotal, lastPenaltyCount; };
+    union { short secondCount, activeEnemies, lastRegularKills, coopScore; };
+    union { short flashTime, lastSpawn, lastStealthKills; };
+    union { short lastTotal, lastJointStealthKills; };
 };
 
 extern ClearEvent *clearEvent;

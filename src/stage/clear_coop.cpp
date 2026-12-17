@@ -215,7 +215,7 @@ void clearStage20(ClearEvent *event)
     case 1:
         if (event->messageDone) {
             controlLocks &= ~7;
-            event->secondCount = 0;
+            event->lastRegularKills = 0;
             event->timeLeft = 18000;
             ++event->phase;
         }
@@ -229,32 +229,33 @@ void clearStage20(ClearEvent *event)
 
         // Time changes once per changed counter, regardless of the delta.
         amount = missionStats[0].regularKills + missionStats[1].regularKills;
-        if (amount != event->secondCount) {
+        if (amount != event->lastRegularKills) {
             event->timeLeft += 300;
             if (event->timeLeft < 0)
                 event->timeLeft = 0;
-            event->secondCount = amount;
+            event->lastRegularKills = amount;
         }
         amount = missionStats[0].stealthKills + missionStats[1].stealthKills;
-        if (amount != event->flashTime) {
+        if (amount != event->lastStealthKills) {
             event->timeLeft += 900;
             if (event->timeLeft < 0)
                 event->timeLeft = 0;
-            event->flashTime = amount;
+            event->lastStealthKills = amount;
         }
-        amount = missionStats[0].penaltyCount + missionStats[1].penaltyCount;
-        if (amount != event->lastPenaltyCount) {
+        // One joint kill credits both players, but adds time only once.
+        amount = missionStats[0].jointStealthKills + missionStats[1].jointStealthKills;
+        if (amount != event->lastJointStealthKills) {
             event->timeLeft += 2400;
             if (event->timeLeft < 0)
                 event->timeLeft = 0;
-            event->lastPenaltyCount = amount;
+            event->lastJointStealthKills = amount;
         }
         amount = missionStats[0].timesSpotted + missionStats[1].timesSpotted;
-        if (amount != event->firstCount) {
+        if (amount != event->lastSightings) {
             event->timeLeft -= 600;
             if (event->timeLeft++ >= 359940)
                 event->timeLeft = 359940;
-            event->firstCount = amount;
+            event->lastSightings = amount;
         }
         if (stageActors.activeEnemies <= 0) {
             if (!allStageActorsDown())
@@ -292,17 +293,17 @@ void clearStage22(ClearEvent *event)
         i = 0;
         do {
             if ((entry = &missionStats[i])) {
-                points += entry->penaltyCount * 15;
+                points += entry->jointStealthKills * 15;
                 points += entry->stealthKills * 15;
                 points += entry->regularKills * -10;
             }
         } while (++i < 2);
-        if (event->secondCount != points) {
-            event->secondCount = points;
+        if (event->coopScore != points) {
+            event->coopScore = points;
             event->flashTime = 64;
         }
-        if (event->secondCount < 0)
-            event->secondCount = 0;
+        if (event->coopScore < 0)
+            event->coopScore = 0;
         drawStage22Status(event);
         if (onlineSessionActive())
             recordObjective(event);

@@ -214,7 +214,7 @@ static void checkContinue()
     ready = 1;
     tick();
     assert(flow.phase == 5 && !stageSignals && gameMode == InMission && restored == 1);
-    assert(missionStats[0].penaltyCount == 1 && faded == 60 && timer && ambience);
+    assert(missionStats[0].continuesUsed == 1 && faded == 60 && timer && ambience);
     actors[0].requests = 1;
     tick();
     *answer = 2;

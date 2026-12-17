@@ -256,6 +256,22 @@ static void advance(ArchiveEntry *entries, int count, int unpacked)
     assert(screen.update == showResultScores && !screen.phase && !screen.step);
 }
 
+static void checkContinueDeduction()
+{
+    for (int stage : {0, 28}) {
+        for (int used : {0, 1, 2}) {
+            reset(Rikimaru, stage);
+            missionStats[0].continuesUsed = used;
+            missionStats[0].timesSpotted = 11;
+            missionStats[0].scoreCodeUses = 1;
+            screen.update(&screen);
+            // Only the sighting component is clamped. Continues cost 200 once.
+            assert(screen.stealthPoints == (used ? -100 : 100));
+            assert(screen.score == screen.stealthPoints);
+        }
+    }
+}
+
 static void checkRanks()
 {
     for (int score : {95, 100, 245, 250, 345, 350, 445, 450}) {
@@ -383,8 +399,8 @@ static void checkProgress()
     missionStats[0].regularKills = 4;
     missionStats[0].stealthKills = 3;
     missionStats[0].innocentsKilled = 1;
-    missionStats[0].scoreBonuses = 3;
-    missionStats[0].penaltyCount = 1;
+    missionStats[0].scoreCodeUses = 3;
+    missionStats[0].continuesUsed = 1;
     inventoryStorage.players[0].stock[17].flags = StockUnlocked;
     selection = 6;
     screen.update(&screen);
@@ -646,6 +662,7 @@ static void checkBackdrops()
 
 int main()
 {
+    checkContinueDeduction();
     checkRanks();
     checkRewards();
     checkProgress();

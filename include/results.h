@@ -10,8 +10,9 @@ struct MissionStats {
     unsigned short timesSpotted;
     unsigned short character;
     unsigned short stealthGauge, displayedGauge;
-    unsigned short scoreBonuses;
-    unsigned short penaltyCount;
+    unsigned short scoreCodeUses;
+    // Solo results and split-screen objectives interpret the same word at 0x18.
+    union { unsigned short continuesUsed, jointStealthKills; };
     unsigned short unknown1a;
 };
 

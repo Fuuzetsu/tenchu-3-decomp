@@ -99,10 +99,15 @@ limits, the two player inventories and the two mission statistics records.
 * The score display at 0x25191f consumes the result of 0x2b1700. The kill
   paths near 0x206cd4 select the counters at offsets 8, 10 and 12. The
   first detection costs 180, further detections cost 30 and this component
-  bottoms out at zero. The input handler increments the bonus counter at
-  offset 22. The last penalty is charged only once. The event at 0x2a3583
-  increments both players' penalty counters depending on a mode bit.
-  The path at 0x2a58f6 increments only the first player's counter.
+  bottoms out at zero. Only the ScoreBonus input code increments the
+  word at offset 0x16. Each use adds 100. The total at 0x2b1700 and both
+  results screens now share the same scoring constants and sighting rule.
+* The word at offset 0x18 has two roles. After a Continue restores the
+  player, 0x2a58f6 increments `continuesUsed`. The score deducts 200 once
+  for any positive count, even when that takes the displayed stealth
+  subtotal below zero. In split screen 0x2a3583 instead credits both
+  players with a joint stealth kill. See [cooperative objectives](#cooperative-objectives-and-status-displays)
+  for the two ways that shared kill can earn a reward.
 * The score renderer caps the magnitude at four digits and reserves room
   for a sign even for nonnegative values. The single digit routine uses a
   different texture row. Keep the half-texel offsets. The shared empty
@@ -992,9 +997,10 @@ JNT_S holds the mission timer through the destruction of the three
 FAKE actors, even when allocation fails partway through. It draws a
 grey quad during setup and the final delay. With SplitScreen clear,
 both players receive stealth kill credit. With it set, both instead
-increment the counter that triggers a flat 200-point penalty in
-missionScore. The host test verifies both outcomes with otherwise empty
-stats, plus local and remote skip inputs and partial allocation cleanup.
+receive joint stealth kill credit. This shares storage with the solo
+Continue count. The host test calls missionScore directly in both modes
+to verify that alias, alongside local and remote skips and partial
+allocation cleanup.
 The Xbox normally remaps eight buttons through the physical port's
 saved bindings. The second pad bypasses this step during online play.
 
@@ -6873,7 +6879,7 @@ the same tick. The split-start byte and the zeroed word next to
 modelBufferIndex have no other direct uses identified.
 
 Difficulty zero offers Continue only for a plain defeat. Accepting
-increments the score penalty after the fade. Declining marks the next
+increments the Continue count after the fade. Declining marks the next
 tick to bypass the prompt. The restart action restores one Loadout,
 as saved by the title controller. Changing items can restore the
 full progress snapshot instead. Stage 28 has a separate title route.
@@ -10285,12 +10291,16 @@ alert level 8. The escort checks the last point of civilianRoute
 with a strict horizontal radius of 45. Enemies targeting the
 civilian set the same timer cleared by the enemy master.
 
-Stage 20 adds time once per changed kill counter. Its spotted
-penalty subtracts 600 and then increments during the upper
-limit check. Stage 22 awards 15 points for both stealthKills
-and the field named penaltyCount in the single-player results.
-It subtracts ten for regular kills. The displayed score is
-clamped at zero but the verdict uses the original total.
+Stage 20 (0x9f6e0) remembers the last combined counts of normal kills,
+stealth kills, joint stealth kills and sightings. It adds 300, 900 or
+2,400 ticks once per changed kill counter. A joint kill increments
+both players' counts but only changes the sum once. A new sighting
+subtracts 600 and then increments the timer during the upper limit check.
+
+Stage 22 (0x9e9c0) awards 15 points per player for a stealth kill or
+joint stealth kill. One shared kill earns 30 points. Normal kills cost
+ten. The display and the guest recording use the score clamped at zero.
+The verdict uses the original total.
 Stage 23 combines both players' counts of item 10051 and tests
 for six after handling timeout.
 

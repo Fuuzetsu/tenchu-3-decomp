@@ -109,8 +109,8 @@ void updateJointScene(void *task)
             ++missionStats[0].stealthKills;
             ++missionStats[1].stealthKills;
         } else {
-            ++missionStats[0].penaltyCount;
-            ++missionStats[1].penaltyCount;
+            ++missionStats[0].jointStealthKills;
+            ++missionStats[1].jointStealthKills;
         }
         setStageActive(0);
         startJointEffect(sequence, 0);

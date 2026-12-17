@@ -239,7 +239,7 @@ static void checkStart(short stage, int character, int index, int split, int ses
     assert(player.stickCameraHeading == cameras[index].angles.y);
     assert(player.bag.equipped == 10034 + cameraCharacter * 3);
     assert(player.bag.size == 1 && player.statusFlags == 65 && !player.bag.pickupTimer && !player.bag.pickupStatus);
-    assert(!stats.time && !stats.timesSpotted && !stats.stealthGauge && !stats.penaltyCount);
+    assert(!stats.time && !stats.timesSpotted && !stats.stealthGauge && !stats.continuesUsed);
     assert(stats.character == 0x101 && !stats.regularKills && !stats.innocentsKilled);
     assert(clears == !index && deaths == !index && negatives == 1);
     assert(scattered == (stage == 4 && character == Tesshu));

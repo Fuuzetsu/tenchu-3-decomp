@@ -57,7 +57,7 @@ static void checkGuest()
     objectiveFrames[0].value = 245;
     received = 0x2001;
     tick();
-    assert(queued == 4 && received == 1 && outcome == 1 && event.secondCount == 245);
+    assert(queued == 4 && received == 1 && outcome == 1 && event.coopScore == 245);
     tick();
     assert(scoreDraws == 6);
     beginCoop(24, 2);

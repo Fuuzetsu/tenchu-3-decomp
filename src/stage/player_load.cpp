@@ -261,8 +261,8 @@ void loadPlayer(void *task)
                 missionStats[player->playerIndex].timesSpotted = 0;
                 missionStats[player->playerIndex].stealthGauge = 0;
                 missionStats[player->playerIndex].displayedGauge = 0;
-                missionStats[player->playerIndex].scoreBonuses = 0;
-                missionStats[player->playerIndex].penaltyCount = 0;
+                missionStats[player->playerIndex].scoreCodeUses = 0;
+                missionStats[player->playerIndex].continuesUsed = 0;
                 player->enemyGroup = 1;
                 player->normalUpdate = updateStagePlayer;
                 player->normalAlternate = redrawStagePlayer;

@@ -123,7 +123,7 @@ int updateInput()
         setTextMode(0);
     }
     if (cheats & ScoreBonus) {
-        ++missionStats[0].scoreBonuses;
+        ++missionStats[0].scoreCodeUses;
         if (gameFlags & PlayerOneConnected)
             pressedButtons[0] |= Start;
     }
