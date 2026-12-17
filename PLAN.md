@@ -2402,3 +2402,10 @@ Seven functions match across 3,343 instruction bytes and 395
 jump table bytes with 320 bytes of positions, paths and bounds
 plus three names. The survey has 4,486 reviewed functions, 57
 generated matches and 1,473 unclassified entries.
+
+## Stage 7 trap controller, spikes and blast sites
+
+Twenty-three functions match across 14,848 instruction bytes
+and 296 jump table bytes with 784 bytes of row and blast data
+plus two task names. The survey has 4,509 reviewed functions,
+57 generated matches and 1,450 unclassified entries.

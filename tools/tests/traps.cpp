@@ -1,4 +1,10 @@
 #include "actor_events.h"
+#include "attachment.h"
+#include "camera_control.h"
+#include "model_draw.h"
+#include "model_motion.h"
+#include "packet_api.h"
+#include "view.h"
 #include "block_pool.h"
 #include "body_list.h"
 #include "continue.h"
@@ -19,6 +25,8 @@ BlockPool resourcePool;
 void BlockPool::resize(PoolAddress *, unsigned) { assert(false); }
 static Actor player;
 static CollisionBody *bodies[32];
+static TrapMaster master;
+static TrapShadows shadows;
 static GasTrap gas;
 static MagmaTrap magma;
 static TrapCannon cannons[16];
@@ -28,7 +36,17 @@ static int cannonCount, shots, spawns, destroyed, smoke, lastSound;
 
 Task *createTask(TaskCallback callback, short priority, unsigned size, const char *name)
 {
+    if (callback == drawTrapShadows) {
+        assert(priority == 22000 && size == sizeof(shadows) && !std::strcmp(name, "TrapS"));
+        shadows.update = callback;
+        return &shadows;
+    }
     assert(priority == 9150);
+    if (callback == loadStageTraps) {
+        assert(size == sizeof(master) && !std::strcmp(name, "Trap"));
+        master.update = callback;
+        return &master;
+    }
     Task *task;
     if (callback == updateGasTrap) {
         assert(!std::strcmp(name, "Gus") && size == sizeof(gas));
@@ -174,6 +192,8 @@ static void cannonCycle()
     assert(destroyed == 2 && shots == 2);
 }
 
+#include "trap_rows.cpp"
+
 int main()
 {
     initView();
@@ -184,4 +204,5 @@ int main()
     gasCycle(60);
     magmaCycle();
     cannonCycle();
+    trapRows();
 }

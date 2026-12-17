@@ -154,7 +154,8 @@ case "${1:-}" in
     "${host[@]}" tools/tests/traps.cpp \
         src/stage/{gas_trap,magma_trap,trap_cannon,actor_status}.cpp \
         src/system/empty_task.cpp src/collision/{body,body_list}.cpp \
-        src/math/{angles,copy,distance,orientation,products,vector}.cpp -o .build/test-traps
+        src/stage/{blast_traps,spike_launch,spike_motion,spike_rows,spikes,trap_master,trap_shadows,trap_zones}.cpp \
+        src/math/{angles,copy,distance,matrix,orientation,products,projection,rotation,transform,truncate,vector}.cpp -o .build/test-traps
     .build/test-traps
     "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
         src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \

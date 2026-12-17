@@ -8136,3 +8136,31 @@ the next phase assignment. A single shot then expects a valid
 item in phase 99. The native fixture checks activation, the
 position boundary, both gas timings, path order and suspension,
 projectile targets, successful item lifetime and stage exit.
+
+## Stage 7 trap controller, spikes and blast sites
+
+The player loader starts Trap for stage 7. The controller loads
+twelve copies of equipment model 17, then starts three cannons,
+a gas vent, a magma sweep and the TrapS shadow pass. A zone change
+removes all twelve collision bodies and resets the three phase
+counters. The effect flag for the four cannon volley takes priority
+over all five position checks. Four separate blast sites share
+the contact flags used by category 13002 in checkSpecialContact.
+A triggered site emits a central blast followed by one to three
+more at random offsets before renewing its serial.
+
+The launched row fires at six tick intervals. Each spike moves
+out of the wall for three ticks and pauses before crossing the
+room. The hit point follows a rotated local offset. After impact,
+the model wobbles at a fixed radius of 190 from the far end,
+fades, then returns to its origin. The other rows extend and
+retract. Zone 9 uses all twelve slots in three groups of four.
+Their start delays run from zero to 40 ticks and reset delays
+run in reverse order. The other zones use only one group each.
+
+The native test runs the full controller, switches zones while
+spikes are registered and checks the serial change, shot order,
+blast radii, model positions, decaying motion, camera shakes,
+trails, alternate draws and shadow packets. The shadow pass uses
+the primary view and four corners of the model bounds flattened
+to the floor height. All four projection tests must return true.

@@ -6,7 +6,9 @@ enum ContactReaction { ActorAttack, NormalDamage, SpecialReaction, IgnoreContact
 enum ItemResistance { TakesItemDamage, ImmuneToItemDamage, RejectItem };
 
 struct BlastContact : CollisionBody {
-    unsigned char unknownA0[24];
+    Vec4 *origin, *end, *direction;
+    ModelLighting *model;
+    float range, travel;
     unsigned short flags;
     short phase, timer, bursts;
 };
