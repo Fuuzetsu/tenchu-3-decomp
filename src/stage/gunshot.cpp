@@ -69,7 +69,9 @@ impact:
 
 void createGunShot(Actor *actor, Vec4 *origin, Vec4 *direction, float speed)
 {
-    GunShot *current = (GunShot *)createTask(updateGunShot, 23000, sizeof(GunShotBody), "ge_hit");
+    // The retail request ends at the direction vector. The rest of the
+    // pulse fits in the same 256-byte block returned by the resource pool.
+    GunShot *current = (GunShot *)createTask(updateGunShot, 23000, sizeof(CollisionBody) + sizeof(Vec4), "ge_hit");
     if (current) {
         initBody(current, origin, &actor->rotation, 10, -10, 13000);
         current->owner = actor;

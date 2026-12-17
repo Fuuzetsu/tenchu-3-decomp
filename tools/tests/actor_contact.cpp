@@ -390,6 +390,7 @@ int main()
     dragActions();
     clashActions();
     grabActions();
+    bossGrabs();
     knockdown();
     hitActions();
     hitLaunch();

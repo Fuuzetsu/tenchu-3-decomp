@@ -1,3 +1,5 @@
+#include "attack_selection.h"
+#include "replay_effects.h"
 #include "grab_action.h"
 #include "camera_control.h"
 
@@ -5,9 +7,11 @@ unsigned inputCodes;
 static int shakes, defeatVoices;
 static float grabDamage;
 static int hitVoice, vibrationMask;
+static bool surviveGrab;
 void vibrate(int slot, short low, short high, int frames)
 {
-    assert((slot == 0 || slot == 1) && low == 0 && high == 100 && frames == 18);
+    assert((slot == 0 || slot == 1) && high == 100);
+    assert((low == 0 && frames == 18) || (low == 1 && frames == 30));
     vibrationMask |= 1 << slot;
 }
 void shakeCamera(int player, int index, int type, const Vec4 *point)
@@ -29,7 +33,7 @@ int damageActor(Actor *target, float amount, CollisionBody *source)
 {
     assert(target == &first && source == &player);
     grabDamage += amount;
-    return 1;
+    return !surviveGrab;
 }
 int damageActor(Actor *target, float amount, CollisionBody *source, unsigned flags)
 {
@@ -164,4 +168,129 @@ static void grabActions()
         assert(first.action == 73 && shakes == 1 && grabDamage == (power ? 31.25f : 25));
         assert(player.damageFlags == (power ? 0xe20003u : 0xa20003u));
     }
+}
+
+static int throwWires, nakSparks, gunFlashes, landings;
+Task *createNakSpark(ModelLighting *model)
+{
+    assert(model == &player.lighting);
+    ++nakSparks;
+    return nullptr;
+}
+void createGunFire(ModelLighting *model, Vec4 *axis)
+{
+    assert(model == &player.lighting && axis->z == -1 && !axis->x && !axis->y && !axis->w);
+    ++gunFlashes;
+}
+void spawnMaterialEffect(Actor *actor, const Vec4 *position)
+{
+    assert(actor == &first && position == &first.position);
+    ++landings;
+}
+
+static void bossGrabs()
+{
+    ActorFrameEvent events[] = {{0, FrameVoice}, {0, FrameShake}};
+    ActorFrameEvent *lists[16] = {};
+    lists[12] = events;
+    lists[15] = events + 1;
+    ActorAttachment weapon = {};
+    for (int release : {0, 149, 150}) {
+        reset();
+        player.type->eventLists = lists;
+        player.grabPartner = player.shotSubject = &first;
+        actions[77] = selectBs18Held;
+        beginGrabbedAction(&first, &player);
+        player.action = 76;
+        player.attachment = &weapon;
+        actions[81] = active;
+        grabDamage = shakes = 0;
+        bs18Grab(&player);
+        assert(player.animation == 189 && lastEvent == FrameVoice);
+        first.updateAction(&first);
+        assert(first.updateAction == bs18Held);
+        first.updateAction(&first);
+        assert(first.partner == &player && first.shotId == 27 && first.cameraMode == 49);
+        assert(first.animation == 190 && first.phase == 2);
+        if (!release) {
+            first.flags |= AnimationEnded;
+            first.updateAction(&first);
+            assert(grabDamage == 25 && gunFlashes == 1 && shakes == 1 && first.action == 81);
+        } else {
+            player.action = 3;
+            first.updateAction(&first);
+            assert(first.phase == 13);
+            first.updateAction(&first);
+            assert(first.action == 3 && !grabDamage);
+        }
+        player.lighting.frame = release;
+        bs18Grab(&player);
+        if (release == 150) {
+            assert(player.phase == 50);
+            player.flags |= AnimationEnded;
+            bs18Grab(&player);
+        }
+        assert(player.phase == 100);
+        bs18Grab(&player);
+        assert(player.action == 3 && !(player.combatFlags & 0x30040));
+    }
+
+    for (int id : {17, 21}) {
+        reset();
+        player.grabPartner = player.shotSubject = &first;
+        actions[77] = selectBs18Held;
+        beginGrabbedAction(&first, &player);
+        player.attachment = &weapon;
+        weapon.id = id;
+        player.action = 76;
+        surviveGrab = id == 17;
+        first.playerIndex = 1;
+        first.statusFlags = 1;
+        grabDamage = shakes = vibrationMask = 0;
+        standardEnemyGrab(&player);
+        first.updateAction(&first);
+        assert(first.updateAction == standardEnemyHeld);
+        first.updateAction(&first);
+        assert(first.partner == &player && first.phase == 2);
+        for (int frame : {17, 18, 37, 38, 41, 42}) {
+            first.lighting.frame = frame;
+            first.updateAction(&first);
+            assert(bool(first.partner) == (frame < 38));
+            assert(grabDamage == (frame == 42 ? 10.5f : 0));
+        }
+        assert(shakes == 1 && vibrationMask == 2);
+        if (surviveGrab) {
+            first.flags |= ActorLanded | AnimationEnded;
+            first.updateAction(&first);
+            assert(first.action == 3 && !first.phase);
+        } else {
+            assert(first.action == 23);
+        }
+        player.flags |= AnimationEnded;
+        standardEnemyGrab(&player);
+        assert(player.action == 3);
+    }
+    surviveGrab = false;
+    reset();
+    first.sharedAnimations = player.animations;
+    player.shotSubject = &first;
+    player.type->eventLists = lists;
+    first.shotTarget = &player;
+    bs18WireThrow(&player);
+    bs18WireVictim(&first);
+    bs18WireVictim(&first);
+    assert(player.animation == 87 && nakSparks == 1 && first.animation == 88 && first.shotId == 26);
+    first.flags |= AnimationEnded;
+    bs18WireVictim(&first);
+    assert(first.phase == 3 && first.cameraMode == 49 && !throwWires);
+    first.flags |= ActorLanded;
+    bs18WireVictim(&first);
+    assert(first.animation == 89 && first.phase == 4 && throwWires == 1);
+    player.flags |= AnimationEnded;
+    bs18WireThrow(&player);
+    assert(player.action == 3 && !first.cameraMode);
+    first.flags |= AnimationEnded;
+    bs18WireVictim(&first);
+    assert(first.phase == 5 && first.animation == 43 && first.enemyDelay == 120);
+    assert(first.impact.getUpAnimation == 44 && landings == 1);
 }

@@ -1,20 +1,8 @@
 #pragma once
 
-#include "stage.h"
+#include "attack_body.h"
 
-// The task requests only the body and direction. The remaining
-// fields fit in the same rounded resource-pool block.
-struct GunShotBody : CollisionBody {
-    Vec4 direction;
-};
-
-struct GunShot : GunShotBody {
-    Actor *owner;
-    unsigned char unknownB4[8];
-    float speed, distance;
-    int unknownC4;
-    short phase;
-};
+struct GunShot : AttackPulse {};
 
 void createGunShot(Actor *actor, Vec4 *origin, Vec4 *direction, float speed);
 void releaseGunShot(void *task);

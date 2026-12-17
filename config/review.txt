@@ -312,11 +312,16 @@
 00080de0 00080de0 reviewed BS06 combo, warp and charm attacks
 00080e80 00081790 reviewed BS06 charm counter and contact window
 00081a80 00081a80 reviewed Boss and duel attack commands
+00081ad0 00081f20 reviewed BS18 volleys, grabs and wire throw
 000821f0 000821f0 reviewed Equipment and direction attack selectors
 00082250 00082250 reviewed Boss and duel combat decisions
+00082cd0 00083690 reviewed BS18 volleys, grabs and wire throw
 000838b0 000838b0 reviewed Equipment and direction attack selectors
+00083910 00083cc0 reviewed BS18 volleys, grabs and wire throw
 00083d30 000843b0 reviewed BS18 gunshots and held targets
+000843e0 000843e0 reviewed BS18 volleys, grabs and wire throw
 00084510 00084510 reviewed Equipment and direction attack selectors
+00084570 00084570 reviewed BS18 volleys, grabs and wire throw
 000846f0 000846f0 reviewed Equipment and direction attack selectors
 00084750 000847e0 reviewed Boss and duel attack commands
 00084980 00084980 reviewed Enemy decisions, guard conversations and action cleanup
@@ -644,6 +649,7 @@
 001ad510 001ad510 reviewed Enemy decisions, guard conversations and action cleanup
 001ad620 001ae8c0 reviewed Sentry, ranged and melee combat decisions
 001af990 001afa50 reviewed Attack chains and three-hit timing
+001b0340 001b0410 reviewed BS18 volleys, grabs and wire throw
 001b0bf0 001b1910 reviewed Sentry, ranged and melee combat decisions
 001b2660 001b3880 reviewed Sentry, ranged and melee combat decisions
 001b3f30 001b42e0 reviewed Attack chains and three-hit timing

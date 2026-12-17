@@ -3,6 +3,11 @@
 static int wireEffects;
 Task *createWireEffect(Vec4 *point, Vec4 *normal, ModelLighting *model)
 {
+    if (model == &first.lighting) {
+        assert(point == &first.stagePosition && normal == &first.contactNormal);
+        ++throwWires;
+        return nullptr;
+    }
     assert(model == &player.lighting && normal == &player.contactNormal);
     assert(point->x == 3 && point->y == 7 && std::fabs(point->z) == player.radius);
     assert(!normal->w && dotXYZ(normal, normal) == 1);

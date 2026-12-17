@@ -1,16 +1,8 @@
 #pragma once
 
-#include "stage.h"
+#include "attack_body.h"
 
-struct CharmShot : CollisionBody {
-    Vec4 direction;
-    Actor *owner;
-    struct FlyingOfuda *effect;
-    short stopped, triggered;
-    float speed, distance;
-    int unknownC4;
-    short phase, timer;
-};
+struct CharmShot : AttackPulse {};
 
 enum CharmMode { CharmSpread, CharmDelayed, CharmDive };
 

@@ -9707,3 +9707,31 @@ blank flash and held target damage, including when the health
 bar appears for a player or enemy. Joint positions, traces,
 damage, session state, sound and effects use test callbacks.
 AddressSanitizer and UBSan pass.
+
+## BS18 volleys, grabs and wire throw
+
+The enemy volley chooses one to five shots. The playable action
+starts with one, accepts one X press per animation and stops at
+six. Both use the same opening, repeating and ending clips. In
+the single-shot action, negative variants use clip 11, but
+only -1 substitutes a sound for the normal frame events.
+
+The gun and charm tasks use the same attack pulse layout as
+the weapon wave. The category 13000 contact handler finds the
+owner after the direction and sets the hit field. The delayed
+charm reads this field to stop flight.
+
+The gun grab switches to a wait for animation end if the target
+gets free at frame 150 or later. Finishing the hold deals 25
+damage and immediately runs the hit reaction. Attachments 17
+and 21 instead use the standard grab, which separates the pair
+at frame 38 and checks protection at frame 42. The wire throw
+has its own landing and recovery. It passes the contact normal
+to the wire effect despite initializing an unused vertical vector.
+
+The host tests cover volley limits, sliding frames, the blank
+shot, release on both sides of frame 150, alternative equipment,
+protected damage, camera release and two-stage landing. The
+tests run action, pairing, drop and contact logic with simulated
+input, animation timing, damage results and audiovisual calls.
+AddressSanitizer and UBSan pass.

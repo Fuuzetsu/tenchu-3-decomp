@@ -8,11 +8,12 @@ struct AttackBody : CollisionBody {
 };
 
 struct AttackPulse : AttackBody {
-    struct WaveRibbon *ribbon;
-    short hit, unknownBA;
+    union { struct WaveRibbon *ribbon; struct FlyingOfuda *effect; };
+    union { short hit, stopped; };
+    short triggered;
     float speed, distance;
     unsigned unknownC4;
-    short phase;
+    short phase, timer;
 };
 
 void initAttackBody(AttackBody *body, Actor *owner, float damage, float radius,

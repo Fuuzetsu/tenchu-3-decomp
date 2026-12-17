@@ -1,3 +1,5 @@
+#include "gunshot.h"
+#include "enemy_behavior.h"
 #include "charm_shots.h"
 #include "replay_effects.h"
 #include "wall_cling.h"
@@ -20,7 +22,7 @@ unsigned gameFlags;
 static Actor fighter, target;
 static ActorType type;
 static ActorAction actions[100], behaviors[8];
-static ActorFrameEvent events[12], *lists[12], *played;
+static ActorFrameEvent events[17], *lists[17], *played;
 static AttackWindow first = {10, 20, 3}, second = {8, 15, 6};
 static int blend, contact, aim, reads, restored, tracking;
 
@@ -68,7 +70,7 @@ static void reset(bool player)
     type.actions = actions;
     behaviors[4] = idleActor;
     type.behaviors = behaviors;
-    for (int i = 0; i < 12; ++i)
+    for (int i = 0; i < 17; ++i)
         lists[i] = &events[i];
     type.eventLists = lists;
     fighter.type = &type;
@@ -655,6 +657,115 @@ static void warpAction()
     assert(warps == 3);
 }
 
+int enemyMode;
+static int roll, blank, turns;
+int randomBelow(int limit)
+{
+    assert((limit == 100 || limit == 5) && roll < limit);
+    return roll;
+}
+void fireBlank(Actor *actor) { assert(actor == &fighter); ++blank; }
+void turnTowardStick(Actor *actor, float limit)
+{
+    assert(actor == &fighter && limit == 0.013962635f);
+    ++turns;
+}
+
+static void gunAttacks()
+{
+    reset(false);
+    fighter.buttons = ButtonA;
+    enemyMode = 1;
+    readBs18Guard(&fighter);
+    assert(fighter.buttons == ButtonA);
+    enemyMode = 0;
+    readBs18Guard(&fighter);
+    assert(!fighter.buttons);
+    fighter.combatFlags = AlertStance;
+    for (roll = 94; roll <= 95; ++roll) {
+        readBs18Guard(&fighter);
+        assert(fighter.buttons == (roll == 94 ? ButtonB : 0));
+    }
+
+    for (int count = 1; count <= 6; ++count) {
+        for (bool player : {true, false}) {
+            if (!player && count == 6)
+                continue;
+            reset(player);
+            fighter.actionBlends = blends;
+            roll = count - 1;
+            ActorAction attack = player ? bs18Attack58 : bs18Volley;
+            attack(&fighter);
+            assert(fighter.phase == 1 && fighter.animation == 121 && blend == 6);
+            assert(fighter.combatFlags & InhibitPatrolAction);
+            assert(fighter.cameraMode == (player ? 6 : 0));
+            turns = 0;
+            for (int i = 1; i <= count; ++i) {
+                fighter.pressedButtons = i < count || count == 6 ? ButtonX : 0;
+                attack(&fighter);
+                attack(&fighter);
+                assert(played == lists[i == 1 ? 9 : 10]);
+                if (player)
+                    assert(fighter.shotsLeft == 6 - i - (i < count));
+                fighter.flags |= AnimationEnded;
+                attack(&fighter);
+                assert(fighter.animation == (i < count ? 122 : 123));
+            }
+            assert(!fighter.cameraMode && (fighter.lighting.motionFlags & 1));
+            assert(turns == (player ? count * 3 : 0));
+            fighter.flags |= AnimationEnded;
+            attack(&fighter);
+            assert(played == lists[11] && fighter.action == 3 && !fighter.stateFlags);
+            assert(!(fighter.combatFlags & InhibitPatrolAction) && !(fighter.flags & 0x30));
+        }
+    }
+
+    for (int variant : {-2, -1, 0}) {
+        reset(false);
+        fighter.actionBlends = blends;
+        fighter.attackVariant = variant;
+        bs18SingleShot(&fighter);
+        assert(fighter.animation == (variant < 0 ? 11 : 126));
+        bs18SingleShot(&fighter);
+        blank = 0;
+        for (int frame : {33, 34, 35}) {
+            fighter.lighting.frame = frame;
+            bs18SingleShot(&fighter);
+            assert(blank == (variant < 0 && frame >= 34));
+            if (variant == -1)
+                assert(played->frame == 34 && played->type == FrameSound);
+            else
+                assert(played == lists[variant < 0 ? 16 : 14]);
+        }
+        fighter.flags |= AnimationEnded;
+        bs18SingleShot(&fighter);
+        assert(!fighter.attackVariant && fighter.action == 3);
+    }
+
+    reset(false);
+    fighter.actionBlends = blends;
+    bs18Special(&fighter);
+    bs18Special(&fighter);
+    for (int i = 29; i <= 41; ++i) {
+        fighter.lighting.frame = i;
+        bs18Special(&fighter);
+    }
+    assert(played == lists[13] && fighter.movement.z == -44);
+
+    reset(true);
+    bs18Combo(&fighter);
+    assert(played == lists[14] && fighter.attack.window->firstFrame == 19);
+    reset(true);
+    bs18Attack59(&fighter);
+    assert(played == lists[8] && fighter.attack.window->firstFrame == 33);
+    for (int i : {29, 30, 45, 46}) {
+        fighter.lighting.frame = i;
+        float speed = fighter.slideSpeed;
+        bs18Attack59(&fighter);
+        assert(fighter.slideSpeed == (i == 30 || i == 45 ? speed * 0.92f : speed));
+    }
+}
+
 int main()
 {
     windows();
@@ -665,4 +776,5 @@ int main()
     specialStrikes();
     charmAttacks();
     warpAction();
+    gunAttacks();
 }

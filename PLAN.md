@@ -2819,3 +2819,10 @@ functions, 79 generated matches and 590 unclassified entries.
 Matched six functions, 1,661 instruction bytes and 20 table
 bytes. The survey counts 5,359 reviewed game functions, 79
 generated matches and 584 unclassified entries.
+
+## BS18 volleys, grabs and wire throw
+
+Matched 15 functions, 7,488 instruction bytes, 371 table bytes
+and 88 data bytes, including the shared enemy grab pair. The
+survey counts 5,374 reviewed game candidates, 79 generated
+matches and 569 unclassified entries.
