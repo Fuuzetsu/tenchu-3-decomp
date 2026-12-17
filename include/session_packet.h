@@ -115,9 +115,20 @@ int sendHeartbeat();
 void sendSessionRecords();
 int updateMenuSession();
 
+struct VoiceConfig;
+struct VoiceMask;
+struct VoiceCallbacks;
 struct VoiceService {
     void *unknown00, *engine;
     void pump();
+    int start(void *device, VoiceConfig *config, VoiceCallbacks *callbacks);
+    void enable(int value);
+    void registerLocal(unsigned port);
+    void unregisterLocal(unsigned port);
+    void routeToSpeakers(unsigned port, int enabled);
+    void headsetStatus(unsigned port, unsigned *state);
+    void setMode(unsigned port, void *mode);
+    void setMask(unsigned port, VoiceMask *mask);
     void receive(SessionUser user, unsigned char *data, int size);
 };
 
@@ -126,6 +137,8 @@ struct OnlineTasks {
     int state[4];
     void *task[4];
     int pump();
+    int isMuted(unsigned port, SessionUser user);
+    int ready();
 };
 
 extern VoiceService voiceService;

@@ -78,14 +78,17 @@
 0002a4c0 0002a540 reviewed Listener tracking and sound mixing
 0002a560 0002a590 reviewed Sound bank languages and music cache
 0002a5b0 0002a640 reviewed Settings and game audio
+0002aed0 0002b040 library XVOICE forwarding inlines
 0002b070 0002b080 reviewed Mission timer and session controls
 0002b090 0002b0a0 reviewed Title and mission selection flow
 0002b0b0 0002b100 reviewed Multiplayer menu setup and panel animation
 0003cfa0 0003d2c0 reviewed Session sockets, routing and extra guests
 0003d2f0 0003d890 reviewed Lobby records, joining a game and outgoing voice
+0003dba0 0003e070 reviewed Voice chat, routing and online presence
 0003e0d0 0003e170 reviewed Lobby records, joining a game and outgoing voice
 0003e1f0 0003e1f0 reviewed Stage player and session frames
 0003e2a0 0003e2f0 reviewed Session sockets, routing and extra guests
+0003fe40 0003fe40 library D3D Present forwarding inline
 0003fe90 0003feb0 reviewed Lobby records, joining a game and outgoing voice
 0003ff90 00040030 reviewed Lobby records, joining a game and outgoing voice
 00040070 00040210 reviewed Lobby records, joining a game and outgoing voice
@@ -93,10 +96,17 @@
 00040290 00040290 reviewed Lobby records, joining a game and outgoing voice
 000402d0 000411d0 reviewed Versus rankings and provisional losses
 00041230 00041230 reviewed Session sockets, routing and extra guests
+00041250 00041250 reviewed Voice chat, routing and online presence
 00041330 00041330 reviewed Lobby records, joining a game and outgoing voice
 00041500 00041560 reviewed Session sockets, routing and extra guests
 00041660 00041660 reviewed Lobby records, joining a game and outgoing voice
+000419e0 00041a00 reviewed Voice chat, routing and online presence
 00041a20 00041a20 reviewed PCM sample banks and playback queue
+00041a60 00041a60 library XVOICE mask forwarding inline
+00041ad0 00041ad0 library XVOICE enable forwarding inline
+00041b30 00041b30 library XVOICE incoming data forwarding inline
+00041b90 00041b90 library XVOICE mode forwarding inline
+00041bb0 00041bf0 reviewed Voice chat, routing and online presence
 00041c00 00041c00 reviewed Stage geometry and batched uploads
 00041c40 00041c40 generated Implicit stage part constructor
 00041c70 00041e00 reviewed Stage geometry and batched uploads

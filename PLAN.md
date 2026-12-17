@@ -2464,3 +2464,11 @@ Seven functions match across 3,734 instruction bytes and 157
 dispatch table bytes. Two ranking records and one score record
 match 48 bytes of initial data. The survey has 4,590 reviewed
 functions, 72 generated matches and 1,369 unclassified entries.
+
+## Voice chat, routing and online presence
+
+Twelve functions match across 1,621 instruction bytes. The callback
+table, its startup code and five voice masks also match. Excluding
+sixteen platform forwarding inlines brings the survey to 4,602
+reviewed functions, 353 library entries, 73 generated matches
+and 1,341 unclassified entries.

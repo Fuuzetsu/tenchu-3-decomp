@@ -1,4 +1,5 @@
 #include "session_join.h"
+#include "voice_chat.h"
 #include "session_frames.h"
 #include "save.h"
 #include "character.h"
@@ -21,6 +22,8 @@ SaveBuffer gameSave;
 static SessionPacket wire(0);
 static int datagrams, reads, writes, restarts, failAddress;
 static bool udp;
+void testVoiceChat();
+int voiceMessages[16], voiceMessageCount;
 
 SessionAddress::SessionAddress(const SessionEndpoint &source) : SessionEndpoint(source) {}
 SessionAddress::SessionAddress(const unsigned &ip, unsigned short number)
@@ -55,6 +58,10 @@ unsigned short savedSkills(short player)
 int sendSessionPacket(SessionPacket *packet, SessionAddress *to)
 {
     ++writes;
+    if (packet->kind() == SessionStatus) {
+        assert(voiceMessageCount < 16);
+        voiceMessages[voiceMessageCount++] = ((StatusMessage *)packet->data())->status;
+    }
     if (packet->kind() == SessionRecordList)
         assert(to && to->address == hostAddress && to->port == 1000);
     else
@@ -189,12 +196,12 @@ static void voice()
     unsigned char samples[10] = {};
     int before = writes;
     voiceDisabled = 1;
-    assert(queueVoice(nullptr, 0, sizeof(samples), samples) == 0 && !sessionRecords.recordCount);
+    assert(voiceCallbacks.queueVoice(0, sizeof(samples), samples) == 0 && !sessionRecords.recordCount);
     voiceDisabled = 0;
     for (int i = 0; i < 5; ++i) {
         assert(sessionRecords.recordCount == i && writes == before);
         samples[0] = i;
-        assert(!queueVoice(nullptr, 0, sizeof(samples), samples));
+        assert(!voiceCallbacks.queueVoice(0, sizeof(samples), samples));
     }
     assert(writes == before + 1 && !sessionRecords.recordCount && restarts == 1);
     assert(wire.kind() == SessionRecordList && wire.size() == 116);
@@ -216,4 +223,5 @@ int main()
     quality();
     join();
     voice();
+    testVoiceChat();
 }

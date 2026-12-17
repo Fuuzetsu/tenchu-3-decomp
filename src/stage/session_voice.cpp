@@ -1,4 +1,4 @@
-#include "session_join.h"
+#include "voice_chat.h"
 #include "linkage.h"
 
 extern "C" void *memcpy(void *dest, const void *src, unsigned size);
@@ -6,7 +6,7 @@ extern "C" void *memset(void *dest, int value, unsigned size);
 
 DATA_SECTION int voiceDisabled = 0;
 
-int __stdcall queueVoice(void *context, unsigned port, unsigned size, unsigned char *data)
+int __stdcall SessionVoiceCallbacks::queueVoice(unsigned port, unsigned size, unsigned char *data)
 {
     if (voiceDisabled)
         return 0;

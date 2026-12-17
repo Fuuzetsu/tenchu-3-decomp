@@ -41,6 +41,7 @@ public:
     int combinedMusicLevel();
 
     void *device();
+    void *effectImage();
     void markChanged();
     void setEnvironment(const AudioEnvironment *settings);
     void update();

@@ -77,5 +77,4 @@ int receiveJoinReply(JoinReply reply, SessionAddress *sender);
 int receiveDecline(SessionAddress *sender);
 void receiveBusy();
 
-int __stdcall queueVoice(void *context, unsigned port, unsigned size, unsigned char *data);
 void sendVoiceStatus(int status);

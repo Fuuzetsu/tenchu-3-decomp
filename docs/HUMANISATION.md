@@ -8412,3 +8412,28 @@ the transmitted score before the deduction. They pass under
 AddressSanitizer and UBSan. The names on the external ranking
 service calls describe their observed use. No live service is
 needed for these checks.
+
+## Voice chat, routing and online presence
+
+The game's callback object has six entries. The first receives
+ten-byte voice samples, the second responds to headset events
+and the four unused slots return E_NOTIMPL. Two of those slots
+share an address. The base constructor and mixer getter also
+fold into existing bodies. The audio device comes from the mixer
+along with its effects image.
+
+A disabled account, a muted peer or voice mode zero removes
+the local talker. Muting just the peer leaves the mode intact.
+Inserting a headset promotes speaker output to headset mode.
+Removal falls back to speakers and resets the voice mode on the
+service. The game samples both device masks, sends status changes
+and selects the appropriate host or guest session ID when reporting
+presence. All five four-float voice masks match.
+
+Simulated devices exercise startup failure, account restrictions,
+headset insertion and removal, muting, registration and status
+packets. The native tests pass under AddressSanitizer and UBSan.
+The service calls stay external. Fifteen stack forwarding inlines
+call the voice engine cluster at 0x31698a through 0x316cd7.
+The separate Present inline calls the D3D section at 0x340b30.
+These sixteen platform entries are excluded from game totals.

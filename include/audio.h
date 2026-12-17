@@ -69,6 +69,8 @@ struct GameAudio {
     AudioEnvironment environment;
 
     GameAudio();
+    void *soundDevice();
+    AudioMixer *getMixer();
     void update();
     int listenerMode();
     void setListener(int value);

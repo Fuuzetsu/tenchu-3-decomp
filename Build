@@ -175,6 +175,7 @@ case "${1:-}" in
         src/stage/{session_packet,lobby_stats,lobby_tables,session_dispatch,session_messages,session_sockets,session_open,session_close,session_transport,session_signals}.cpp -o .build/test-session_transport
     .build/test-session_transport
     "${host[@]}" -fno-strict-aliasing tools/tests/session_join.cpp \
+        tools/tests/voice_chat.cpp src/stage/{voice_start,voice_chat,voice_callbacks}.cpp \
         src/stage/{session_packet,session_join,session_reply,session_quality,session_voice,session_signals}.cpp \
         src/stage/{lobby_stats,lobby_tables,session_records,session_timers,session_update}.cpp -o .build/test-session_join
     .build/test-session_join
