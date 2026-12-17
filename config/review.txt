@@ -981,6 +981,7 @@
 00261310 00261310 reviewed Tesshu's charged strike and release timing
 002619b0 00261c80 reviewed Combo recovery and the Upper Straight Combo
 00261d40 00261e50 reviewed Mimic Animals, Enrage and Ninja Mind Control
+00262020 00262020 reviewed Stealth kill playback and early exits
 00262450 00262640 reviewed Character grab actions
 00262980 00262b50 reviewed Kumihimo, actor drops and damage credit
 00263aa0 00263aa0 reviewed Terrain sampling and camera clearance
@@ -1116,6 +1117,7 @@
 00296c50 00296cc0 reviewed Starting an enemy task
 00296f60 00296f60 reviewed Falling, landing and Wall Kick
 002976b0 00297a10 reviewed Stealth attack classification and rewards
+00297ac0 00298600 reviewed Stealth kill playback and early exits
 00298f50 0029b290 reviewed Wall actions, camouflage and directional jumps
 0029c7a0 0029c7a0 reviewed Wall probing, alignment and attachment
 0029cdc0 0029d0f0 reviewed Actor command histories

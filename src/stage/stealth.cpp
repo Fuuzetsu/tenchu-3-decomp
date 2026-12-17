@@ -19,7 +19,7 @@ int prepareStealthVictim(Actor *victim, int action, Actor *attacker)
     playModelChannel(&victim->lighting, 1, 2, 0);
     playModelChannel(&victim->lighting, 0, 0, 0);
     victim->sharedAnimations = attacker->type->animations;
-    victim->stealthPartner = attacker;
+    victim->stealth.other = attacker;
     victim->combatFlags &= ~0x80000000;
     victim->lighting.lookYaw = 0.0f;
     victim->lighting.lookPitch = 0.0f;
@@ -91,7 +91,7 @@ Actor *tryStealthAttack(Actor *actor, Actor **targets, int count)
             body->shotTarget = actor;
             actor->shotSubject = body;
             actor->shotTarget = actor;
-            actor->stealthPartner = body;
+            actor->stealth.other = body;
             actor->stateFlags |= 64;
             blendModelChannel(&actor->lighting, 2, 0, 1.0f);
             blendModelChannel(&actor->lighting, 3, 0, 1.0f);

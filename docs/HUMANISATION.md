@@ -7924,3 +7924,22 @@ which starts 50 units above the body. The event query starts
 The ledge fixture uses the stage triangle and height map code
 to check both kinds of ground, the range boundary, the signed
 clearance distance and restoration of all four position fields.
+
+## Stealth kill playback and early exits
+
+The shared ground and aerial sequences pair the actors and
+count the stealth kill at startup. The aerial approach checks
+the landing and animation end in one update. Tesshu's own aerial
+action uses one animation, a negative image on frame 158, the
+X-ray on 159 and an unpair command on 212.
+
+B or a vertical gap greater than 90 between paired models can
+interrupt playback. An animation end takes priority. The skip
+callback chooses a standing, crouching or falling exit and
+puts a grounded victim in action 24. It leaves an airborne
+victim's action alone. The flash runs on three updates, including
+the first, before the state bit clears and control returns.
+
+Native tests cover both signs of the gap, equality, the button
+and completion on one frame, the shared landing and finish,
+the score increment, the three flashes and both actors' exits.

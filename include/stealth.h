@@ -24,3 +24,10 @@ void updateStealthEffect(void *task);
 void unpairActors(Actor *actor);
 void pairActors(Actor *attacker, Actor *victim);
 void addStealthGauge(short amount, short player);
+
+void skipStealthAttack(Actor *actor);
+void finishSkippedStealth(Actor *actor);
+void tesshuAirStealth(Actor *actor);
+extern ActorFrameEvent tesshuAirEvents[];
+void stepGroundStealth(Actor *actor);
+void stepAirStealth(Actor *actor);

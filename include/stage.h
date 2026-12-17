@@ -71,6 +71,14 @@ struct AttackSequence {
     float impactTime;
 };
 
+struct StealthMotion {
+    unsigned char unknown6d0[0x10];
+    Actor *other;
+    int unknown6e4;
+    int animation, finishAnimation, restoreHeading;
+    float heading, unknown6f8, turn;
+};
+
 struct BladeClash {
     Actor *opponent;
     int presses, frames, unknown0c;
@@ -242,7 +250,7 @@ struct Actor : CollisionBody {
     short guardTime, guardFrame;
     float stickCameraHeading;
     float recoilPhase;
-    union { short enemyDelay, grabTimer, pullFrames, alignTime, fallDelay, slideTime, scrollDelay, trapTime, repeatHit; };
+    union { short stealthFlash, enemyDelay, grabTimer, pullFrames, alignTime, fallDelay, slideTime, scrollDelay, trapTime, repeatHit; };
     short eventIndex;
     union { ActorFrameEvent *events; struct ProjectileAction *projectile; };
     unsigned short actorIndex;
@@ -304,6 +312,7 @@ struct Actor : CollisionBody {
         ActorImpact impact;
         BladeClash clash;
         AttackSequence attack;
+        StealthMotion stealth;
         ActorRevival revival;
         ActorFall fall;
         WallKickMotion wallKick;
@@ -314,7 +323,7 @@ struct Actor : CollisionBody {
         LedgeGrab ledge;
         struct {
             unsigned char unknown6d0[0x10];
-            union { float viewX; Actor *stealthPartner, *grabPartner; };
+            union { float viewX; Actor *grabPartner; };
             float viewZ, viewDistance;
         };
     };

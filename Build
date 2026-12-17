@@ -137,7 +137,7 @@ case "${1:-}" in
         src/stage/{damage_dispatch,damage_reaction,enemy_damage,guard_damage,model_damage,player_damage}.cpp \
         src/items/carried.cpp src/stage/{hit_landing,hit_launch,item_loss,stealth}.cpp \
         src/stage/{knockback,knockback_landing,knockback_motion,hook_hit,wall_impact}.cpp \
-        src/stage/{fall_attack,fallen,grab,grab_select,item_spread,item_use,lock_target,motion_offset,revival_action}.cpp -o .build/test-actor_contact
+        src/stage/{fall_attack,fallen,grab,grab_select,item_spread,item_use,lock_target,motion_offset,revival_action,stealth_skip,stealth_step,tesshu_air}.cpp -o .build/test-actor_contact
     .build/test-actor_contact
     "${host[@]}" tools/tests/audio.cpp tools/tests/music_stream.cpp \
         src/audio/{bank_paths,banks,effects,level,listener,locks,mix,mix_levels}.cpp \

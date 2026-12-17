@@ -2329,3 +2329,10 @@ matches and 1,561 unclassified entries.
 Three functions match across 1,116 instruction bytes. The
 survey has 4,401 reviewed functions, 57 generated matches
 and 1,558 unclassified entries.
+
+## Stealth kill playback and early exits
+
+Five functions match across 3,882 instruction bytes and 72
+jump table bytes, with 48 bytes of events. The survey has
+4,406 reviewed functions, 57 generated matches and 1,553
+unclassified entries.
