@@ -3086,3 +3086,9 @@ functions, 79 generated matches and 105 unclassified entries.
 Matched four functions, 1,404 instruction bytes and 16 table
 bytes. The survey counts 5,842 reviewed game functions,
 79 generated matches and 101 unclassified entries.
+
+## Cutscene props and joint light
+
+Matched seven functions, 2,322 instruction bytes and 2,868
+data bytes. The survey counts 5,849 reviewed game functions,
+79 generated matches and 94 unclassified entries.

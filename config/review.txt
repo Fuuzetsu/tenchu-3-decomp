@@ -529,6 +529,7 @@
 000bc8c0 000bc8c0 reviewed Stage cut commands and particle tasks
 000bd170 000bd4f0 reviewed Stage lifecycle and event state
 000bd580 000bd580 reviewed Flame tasks, event lights and heat shimmer
+000be010 000be800 reviewed Cutscene props and joint light
 000bec40 000bec40 reviewed Scene playback and sound banks
 000bf2b0 000bf2b0 reviewed Stage lifecycle and event state
 000bf2f0 000bf2f0 reviewed Boss and exit zone completion checks

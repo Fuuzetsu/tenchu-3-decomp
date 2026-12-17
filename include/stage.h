@@ -493,12 +493,18 @@ struct Actor : CollisionBody {
         };
     };
     Loadout bag;
-    unsigned char unknown768[6];
+    unsigned eventFlags;
+    short actorCut;
     short enemyGroup;
     short eventPhase;
-    unsigned char unknown772[0xe];
+    short unknown772;
+    unsigned char *eventScript;
+    int nextCommand;
+    signed char propState[4];
     TaskCallback normalUpdate, normalAlternate;
-    unsigned char unknown788[0x50];
+    struct EventProp *firstProp, *secondProp;
+    struct EventPropLight *propLight;
+    unsigned char unknown794[0x44];
 };
 
 struct Mission : Task {

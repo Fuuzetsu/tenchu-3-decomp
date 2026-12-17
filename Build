@@ -75,6 +75,9 @@ case "${1:-}" in
     .build/test-area_update
     bash tools/tests/mission.sh
     .build/test-mission
+    "${host[@]}" tools/tests/event_props.cpp \
+        src/stage/{event_props,event_prop_types}.cpp src/math/{matrix,vector}.cpp -o .build/test-event_props
+    .build/test-event_props
     bash tools/tests/areas.sh
     .build/test-areas
     bash tools/tests/maps.sh

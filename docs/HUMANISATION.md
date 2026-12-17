@@ -10587,3 +10587,21 @@ the timed effect. Only a non-player actor can end early with B.
 The item suite covers both pickup paths, duplicate and unrelated
 items, both effects and the category limits. The tests pass
 under AddressSanitizer and UBSan.
+
+## Cutscene props and joint light
+
+The scene and actor scripts index 28 distinct prop lists by
+stage and character. Each record holds a task callback, file
+index and bank selector. An equipped item inherits the actor's
+four nearest lights and ambient index. The two other attached
+variants wait for activation, then share the same alternate
+callback even though their normal draw modes differ.
+
+Placed props read a slot on the actor or scene manager. They
+can disappear and reappear before retirement. The model is
+released one update before task destruction. The light uses
+joint 5 regardless of the joint field written by the script.
+
+The prop tests run the callbacks from the recovered lists, check
+activation, hiding, cancellation, release order and a transformed
+light position. Normal, AddressSanitizer and UBSan runs pass.
