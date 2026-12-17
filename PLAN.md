@@ -2274,3 +2274,9 @@ functions, 57 generated matches and 1,628 unclassified entries.
 Seven functions match across 4,099 instruction bytes and 16 jump
 table bytes. The survey has 4,338 reviewed functions, 57 generated
 matches and 1,621 unclassified entries.
+
+## Joint 11 eye trails and glow layers
+
+Five functions match across 5,415 instruction bytes, 56 jump table
+bytes and 160 eye offset bytes. The survey has 4,343 reviewed
+functions, 57 generated matches and 1,616 unclassified entries.

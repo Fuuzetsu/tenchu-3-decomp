@@ -1,14 +1,13 @@
 #include "inventory.h"
 #include "arm_effect.h"
 #include "oni_effect.h"
+#include "eye_glow.h"
 #include "character.h"
 #include "player_camera.h"
 #include "linkage.h"
 
 extern "C" void *memcpy(void *dest, const void *source, unsigned size);
 extern "C" void *memset(void *dest, int value, unsigned size);
-
-void createEyeEffect(ModelLighting *model, float *health);
 
 void startPlayerEffects(Actor *actor)
 {

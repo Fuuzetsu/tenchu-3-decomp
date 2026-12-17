@@ -324,6 +324,7 @@
 000d9430 000d9bf0 reviewed Equipment ribbons and droplets
 000d9e60 000dadd0 reviewed Heavy hit chips, streaks and sphere
 000db580 000db8c0 reviewed Weapon wave attack and projected ribbon
+000dc010 000dc6f0 reviewed Joint 11 eye trails and glow layers
 000dd590 000dd590 reviewed SINM bursts, power auras and change clouds
 000dd620 000ddf90 reviewed Wire impact clouds
 000de6e0 000deb50 reviewed Ground dust, sparks and recorded effects

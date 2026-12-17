@@ -1,6 +1,7 @@
 #include "attachment_dust.h"
 #include "arm_effect.h"
 #include "oni_effect.h"
+#include "eye_glow.h"
 #include "enemy_aura.h"
 #include "enemy.h"
 #include "flying_effects.h"
@@ -8,8 +9,6 @@
 #include "model_rain.h"
 #include "screen.h"
 #include "stage_resources.h"
-
-void createEyeEffect(ModelLighting *model, float *health);
 
 void startSkullAura(ModelLighting *model, float *health)
 {

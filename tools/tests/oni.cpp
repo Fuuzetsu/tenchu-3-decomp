@@ -1,6 +1,7 @@
 #include "actor_events.h"
 #include "effect_render.h"
 #include "gero.h"
+#include "eye_glow.h"
 #include "model_draw.h"
 #include "model_motion.h"
 #include "oni_effect.h"
@@ -36,6 +37,79 @@ static void finish()
     tick();
     assert(taskCount == 2);
     stageSignals = 0;
+}
+
+static void checkEyeGlow()
+{
+    auto saved = model;
+    auto *previousCamera = secondaryCamera;
+    Camera other = {};
+    secondaryCamera = &other;
+    auto head = joints[11].world;
+    float health = 1;
+    model.renderFlags = 0;
+    struct Placement {
+        int id;
+        float halfGap, lift, depth;
+    } cases[] = {
+        {47, 4.0188f, 4.1418f, 9.7693f}, {42, 4.7741f, 2.7381f, 15.9431f},
+        {53, 3.8f, 1.5f, 12}, {18, 3.7f, 3.2f, 8}, {31, 3.3f, 2.6f, 13.2f}
+    };
+    for (auto c : cases) {
+        model.modelId = c.id;
+        joints[11].world = head;
+        gameFlags = SplitScreen;
+        auto *eyes = createEyeEffect(&model, &health);
+        tick();
+        assert(eyes->phase && eyes->step == 1 && !effectCount[0] && !effectCount[1]);
+        for (int i = 0; i < 4; ++i) {
+            assert(eyes->history[0][i].x == 11 + c.depth && eyes->history[0][i].y == -10 + c.lift);
+            assert(eyes->history[0][i].z == 200 + c.halfGap);
+            assert(eyes->history[1][i].z == 200 - c.halfGap);
+            assert(eyes->alpha[i] == (4 - i) * 10);
+        }
+        joints[11].world.rows[3].z += 80;
+        tick();
+        unsigned color = c.id == 31 ? 0xff0000 : 0xff6014;
+        for (int view = 0; view < 2; ++view) {
+            assert(effectCount[view] == 8);
+            auto *lines = packet(view, 0);
+            assert(lines[1].bits == EFFECT_ADDRESS((drawSolidList<LineList, BlendOne>)));
+            assert(lines[53].bits == 4 && lines[2].scalar == 15220);
+            assert(lines[24].bits == (0x7f000000 | color) && lines[28].bits == color);
+            auto *base = packet(view, 1);
+            assert(base[70].bits == 2 && base[25].bits == (0x20000000 | color));
+            assert(base[22].scalar == -1.5f && base[26].scalar == 224.5f / 256);
+            assert(packet(view, 2)[22].scalar == -1.5f * 0.968f);
+            assert(packet(view, 7)[22].scalar == -1.5f * 0.661f);
+        }
+        assert(eyes->history[0][0].z == 280 + c.halfGap && eyes->history[0][1].z == 200 + c.halfGap);
+        tick(1);
+        assert(eyes->intensity == 1 && eyes->history[0][1].z == 200 + c.halfGap);
+        secondViewMatrix.rows[3].z = 200000;
+        tick(1);
+        assert(effectCount[0] == 8 && effectCount[1] == 1 && packet(1, 0)[22].bits == 0);
+        secondViewMatrix = firstViewMatrix;
+        tick();
+        assert(eyes->intensity == 2 && eyes->step == -1 && eyes->alpha[0] == 40);
+        health = 0.5f;
+        tick();
+        assert(!effectCount[0] && !effectCount[1] && eyes->alpha[0] == 80);
+        health = 1;
+        tick();
+        assert(eyes->intensity == 0 && eyes->step == 1 && effectCount[0] == 8);
+        if (c.id == 31)
+            model.renderFlags |= 0x400;
+        else
+            eyes->stop = 1;
+        tick();
+        tick();
+        assert(taskCount == 2 && !effectCount[0]);
+    }
+    joints[11].world = head;
+    model = saved;
+    secondaryCamera = previousCamera;
+    gameFlags = 0;
 }
 
 static void checkVisibility()
@@ -162,6 +236,7 @@ void checkOni()
     online = gameFlags = 0;
     effectRoll = -1;
     roll = 0.5f;
+    checkEyeGlow();
     checkVisibility();
     checkRibbons();
     firstViewMatrix = view;

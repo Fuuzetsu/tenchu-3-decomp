@@ -7760,3 +7760,20 @@ The native tests follow both timing modes from the first animation,
 check attachment changes, collision responses, range overshoot,
 vertex positions, alpha wrap, split and online capture coordinates,
 ground effects and task cleanup.
+
+## Joint 11 eye trails and glow layers
+
+The eyes task derives two positions from joint 11. Models 18, 31,
+42 and 53 have their own offsets. Other callers share a fifth
+pair. The first tick fills four history samples without drawing.
+Later ticks pulse the alpha, retaining three old positions but
+drawing only two segments per eye. Model 31 uses red, the rest
+orange. Health below one suppresses drawing while the history
+continues to advance.
+
+Both eyes share a trail depth and a base glow packet. Each eye
+also contributes three progressively smaller quads offset towards
+the camera. Those quads reuse the base UVs and colour. The base
+packet is emitted even if both eyes are clipped. The native tests
+exercise all five pairs, joint motion, pulse reversal, health,
+split-screen clipping, the stop flag and model retirement.

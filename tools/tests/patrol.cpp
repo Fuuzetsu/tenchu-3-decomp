@@ -1,5 +1,6 @@
 #include "attachment_dust.h"
 #include "oni_effect.h"
+#include "eye_glow.h"
 #include "model_effects.h"
 #include "actor_events.h"
 #include "block_pool.h"
@@ -95,7 +96,7 @@ Breath *createBreath(ModelLighting *, float *) { ++breath; return nullptr; }
 Bubbles *createBubbles(ModelLighting *, float *) { ++bubbles; return nullptr; }
 void createOniEffects(ModelLighting *, float *) {}
 OniAura *createOniAura(ModelLighting *) { return nullptr; }
-void createEyeEffect(ModelLighting *, float *) { ++eyes; }
+EyeGlow *createEyeEffect(ModelLighting *, float *) { ++eyes; return nullptr; }
 Task *createArmEffect(ModelLighting *, float *) { ++arms; return 0; }
 AttachmentDust *createAttachmentDust(EquipmentAttachment *, unsigned *, float) { return nullptr; }
 Task *createAura(ModelLighting *, float *, unsigned tint) { color = tint; ++auras; return nullptr; }
