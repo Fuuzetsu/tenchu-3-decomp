@@ -10076,3 +10076,29 @@ Host tests cover guard rolls 74 and 75, event selection,
 both interruptions, paired motion, landing and split-screen
 vibration, dust and capture damage with and without protection.
 AddressSanitizer and UBSan pass.
+
+## BS04 charge, whirlwind, volley and double landing
+
+The charge waits for 90 updates at 60 Hz or 75 at 50 Hz.
+Eleven consecutive blocked updates stop it early without
+calling endGuard. The whirlwind makes two passes. Sparks
+and gusts use animation frames while the hit cadence uses
+the two independent action timers. The spinning effect starts
+on frame 58 of clip 117 and stops from frame 90 of clip 119.
+
+The volley fires from joints 15 and 19 every ten updates,
+including zero and the final timer value. That gives 14 shots
+at 60 Hz and 12 at 50 Hz. A player fires along the facing
+direction. The AI aims at target joint 9. The task checks
+the 2,400-unit limit before advancing, so the last 36-unit
+step at 50 Hz can cross that distance. Impact unregisters the
+body immediately and the scheduler later frees the task.
+
+The throw shares its opening with BS03. BS04 restores the
+anchors for a second fall. Both landings shake the camera
+but only the first deals damage.
+
+The boss, projectile and paired-action tests exercise both
+timing modes, charge exits, both passes, shot counts and aim,
+range, impact, terrain, stage exit and the two landings.
+AddressSanitizer and UBSan pass.

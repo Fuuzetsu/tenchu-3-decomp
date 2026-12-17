@@ -1,3 +1,4 @@
+#include "bs04_actions.h"
 #include "bs00_actions.h"
 #include "attack_target.h"
 #include "bs13_actions.h"
@@ -42,11 +43,11 @@ float terrainHeight(const Vec4 *) { return ground; }
 void jointPosition(Vec4 *out, ModelLighting *model, int joint)
 {
     if (model == &target.lighting) {
-        assert(joint == 29 || joint == 1);
+        assert(joint == 29 || joint == 1 || joint == 9);
         *out = {30, -100, 40, 1};
         return;
     }
-    assert(model == &owner.lighting && (joint == 1 || joint == 4 || joint == 6 || joint == 10 || joint == 12));
+    assert(model == &owner.lighting && (joint == 1 || joint == 4 || joint == 6 || joint == 10 || joint == 12 || joint == 15 || joint == 19));
     *out = {0, -100, 0, 1};
 }
 static bool casting;
@@ -65,6 +66,11 @@ void playActorSound(unsigned short id, CollisionBody *body)
     if (body == &owner) {
         assert(id == 0xd5c || id == 0xd5d || id == 0xd33 || id == 0xf28);
         ++counterSounds;
+        return;
+    }
+    if (body->update == updateBs04Shot && !sounds) {
+        assert(id == 0xc84 && body->category == 13000);
+        ++sounds;
         return;
     }
     assert(id == (body->update == updateGunShot ? 0xc36 : 0xc38) && body->category == 13000);
@@ -481,6 +487,71 @@ static void enchantAttack()
     }
 }
 
+static int muzzle;
+void createJointMcGunEffect(ModelLighting *model, int joint, const Vec4 *axis, int option)
+{
+    auto *body = (AttackPulse *)actorBodies[0];
+    assert(model == &owner.lighting && axis == &body->direction && option == (int)(long)&body->hit);
+    muzzle = joint;
+}
+
+static void bs04Shots()
+{
+    resourcePool.init(resourceMemory, ResourceBytes, resourceBitmap, ResourceBlockSize,
+                      resourceEntries, ResourceSlots);
+    initTasks();
+    initBodyLists();
+    for (bool player : {false, true}) {
+        for (bool pal : {false, true}) {
+            for (int path : {0, 1, 2, 3, 4}) {
+                owner = {};
+                owner.type = &type;
+                owner.playerIndex = player ? 0 : 2;
+                owner.enemyTarget = &target;
+                gameFlags = pal ? Timing50Hz : 0;
+                stageSignals = contacts = sounds = hits = muzzle = 0;
+                ground = path == 2 ? -101 : 0;
+                impact = path == 1;
+                fireBs04Shot(&owner, player ? 15 : 19);
+                auto *shot = (AttackPulse *)actorBodies[0];
+                assert(actorBodyCount == 1 && taskCount == 3 && muzzle == (player ? 15 : 19));
+                assert(shot->speed == (pal ? 36 : 30) && shot->direction.w == 1);
+                assert(shot->direction.x == (player ? 0 : 0.6f) && shot->direction.z == (player ? -1 : 0.8f));
+                assert(shot->damage == 10 && shot->shape == 3 && shot->damageFlags == 0x800000);
+                if (path == 3)
+                    shot->hit = 1;
+                if (path == 4)
+                    stageSignals = EndStage;
+                runTasks(0);
+                if (!path) {
+                    int ticks = pal ? 67 : 80;
+                    for (int i = 1; i < ticks; ++i)
+                        runTasks(0);
+                    assert(shot->distance == ticks * shot->speed && contacts == ticks);
+                    assert(!hits && sounds == 1 && actorBodyCount == 1);
+                    runTasks(0);
+                    assert(shot->phase == 3 && !actorBodyCount && contacts == ticks);
+                } else if (path == 4) {
+                    assert(!actorBodyCount && !contacts && !sounds && !hits);
+                } else {
+                    assert(shot->phase == 3 && shot->hit && !actorBodyCount && hits == 1 && sounds == 2);
+                    assert(contacts == (path == 3 ? 0 : 1) && hitPosition.w == 1);
+                    assert(hitPosition.z == (path == 2 ? step.z : 0));
+                }
+                if (path != 4) {
+                    runTasks(0);
+                    assert(shot->phase == 4 && (shot->taskFlags & TaskActive));
+                    runTasks(0);
+                }
+                // destroyTask marks the node. The next pass removes it.
+                assert(taskCount == 3 && !(shot->taskFlags & TaskActive));
+                runTasks(0);
+                assert(taskCount == 2 && !actorBodyCount);
+            }
+        }
+    }
+}
+
 #include "bs00_magic.cpp"
 
 int main()
@@ -492,4 +563,5 @@ int main()
     gunshots();
     enchantAttack();
     bs00Spells();
+    bs04Shots();
 }

@@ -66,7 +66,7 @@ struct AttackWindow {
 struct AttackSequence {
     CollisionBody *target;
     float turn;
-    int animation;
+    union { int animation; unsigned whirlPass; };
     int extraAnimation;
     union { ActorAction readInput; int followFrame; };
     ActorAction nextInput;

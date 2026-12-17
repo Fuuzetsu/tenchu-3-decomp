@@ -305,7 +305,9 @@
 00077fc0 00078ef0 reviewed BS03 strikes, throw and capture
 00079330 00079330 reviewed Enemy decisions, guard conversations and action cleanup
 00079360 00079360 reviewed Boss and duel attack commands
+00079380 00079da0 reviewed BS04 charge, whirlwind, volley and double landing
 0007a010 0007a010 reviewed Boss and duel combat decisions
+0007a890 0007b6b0 reviewed BS04 charge, whirlwind, volley and double landing
 0007b710 0007b7d0 reviewed Boss and duel attack commands
 0007b830 0007bf20 reviewed Boss and duel combat decisions
 0007ca30 0007ca30 reviewed Equipment and direction attack selectors

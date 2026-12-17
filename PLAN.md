@@ -2910,3 +2910,9 @@ functions, 79 generated matches and 384 unclassified entries.
 Matched 11 functions, 4,859 instruction bytes, 308 table bytes
 and 1,704 data bytes. The survey counts 5,570 reviewed game
 functions, 79 generated matches and 373 unclassified entries.
+
+## BS04 charge, whirlwind, volley and double landing
+
+Matched nine functions, 6,586 instruction bytes, 253 table bytes,
+881 data bytes and six BSS bytes. The survey counts 5,579 reviewed
+game functions, 79 generated matches and 364 unclassified entries.

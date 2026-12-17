@@ -122,7 +122,7 @@ WorldItem *spawnItem(Actor *owner, int code, int mode)
 }
 void jointPosition(Vec4 *out, ModelLighting *model, int joint)
 {
-    assert(model == &actor.lighting && (joint == 1 || joint == 4 || joint == 7 || joint == 29));
+    assert(model == &actor.lighting && (joint == 1 || joint == 2 || joint == 3 || joint == 4 || joint == 7 || joint == 29));
     *out = {3, -75, 8, 1};
 }
 void placeWorldItem(WorldItem *world, const Vec4 *position)
@@ -447,7 +447,8 @@ static void bowAttack()
 static int sprays, splashes;
 void playActorSound(unsigned short id, CollisionBody *owner)
 {
-    assert(owner == &actor && (id == 0xd0b || id == 1));
+    assert(owner == &actor && (id == 0xd0b || id == 1 || id == 26 || id == 62 ||
+                              id == 0xc74 || id == 0xcac || id == 0xcad || id == 0xcae));
     if (id == 1)
         ++splashes;
 }
@@ -528,6 +529,8 @@ static void bs11Attacks()
     }
 }
 
+#include "bs04_attacks.cpp"
+
 int main()
 {
     initView();
@@ -541,4 +544,5 @@ int main()
     chargeAttack();
     bowAttack();
     bs11Attacks();
+    bs04Attacks();
 }

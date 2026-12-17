@@ -1,3 +1,4 @@
+#include "bs04_actions.h"
 #include "bs03_actions.h"
 #include "bs10_actions.h"
 #include "ground_effects.h"
@@ -132,5 +133,38 @@ static void bs03Pairs()
         player.flags |= AnimationEnded;
         bs03Capture(&player);
         assert(player.action == 3 && !player.partner);
+    }
+}
+
+static void bs04Pairs()
+{
+    for (bool versus : {false, true}) {
+        grabPair(bs04Grab, bs04Held, false, versus);
+        player.type->eventLists = bs04Events;
+        bs04Grab(&player);
+        bs04Held(&first);
+        assert(first.animation == 190 && first.shotId == 32 && lastTrack == bs04Events[9]);
+        landings = vibrationMask = 0;
+        duelPair = true;
+        first.flags |= AnimationEnded;
+        bs04Held(&first);
+        assert(first.phase == 3);
+        first.flags |= ActorLanded;
+        bs04Held(&first);
+        assert(first.animation == 191 && first.phase == 4 && shakes == 1 && grabDamage == 15);
+        first.flags |= AnimationEnded;
+        bs04Held(&first);
+        assert(first.animation == 192 && first.phase == 5 && first.movement.y == 2);
+        first.flags |= ActorLanded | AnimationEnded;
+        bs04Held(&first);
+        assert(first.animation == 193 && first.phase == 6 && shakes == 2 && grabDamage == 15);
+        assert(landings == 2 && !vibrationMask);
+        duelPair = false;
+        first.flags |= AnimationEnded;
+        bs04Held(&first);
+        assert(first.phase == 7 && first.animation == 41);
+        player.flags |= AnimationEnded;
+        bs04Grab(&player);
+        assert(!player.partner && player.action == 3);
     }
 }
