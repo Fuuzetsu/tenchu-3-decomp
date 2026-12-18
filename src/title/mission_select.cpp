@@ -127,7 +127,7 @@ void updateMissionSelection(void *data)
                 setMovieRate(25);
             else
                 setMovieRate(30);
-            overlayActive = 0;
+            movieFullScreen = 0;
         }
         if (pressedButtons[0] & confirmButton) {
             playChannelEffect(39, 1, 0x3fff, 0x3fff);

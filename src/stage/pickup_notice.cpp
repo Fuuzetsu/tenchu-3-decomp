@@ -11,7 +11,7 @@ extern "C" unsigned strlen(const char *text);
     ((!display->player && isSessionHost()) || (display->player == 1 && !isSessionHost()))
 
 #define PICKUP_BANNER(depth) \
-    packetCursor = setPacketBlend(packetCursor, 68); \
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent); \
     v[0].x = v[2].x = (float)left; \
     v[1].x = v[3].x = left + 256.0f; \
     v[0].y = v[1].y = (float)y; \
@@ -65,7 +65,7 @@ void updatePickupNotice(ItemDisplay *display)
                 packetCursor = resetPacketBlend(packetCursor);
                 packetCursor = clearPacketTexture(packetCursor);
                 packetCursor = packetStatePair(packetCursor, 0, 1);
-                packetCursor = setPacketBlend(packetCursor, 68);
+                packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
                 label.corners[0].x = (left + 0x6c0) << 4;
                 label.corners[1].x = (left + 64 + 0x6c0) << 4;
                 label.corners[0].y = (y + 0x790) << 4;

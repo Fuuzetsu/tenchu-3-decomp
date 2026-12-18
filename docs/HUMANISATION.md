@@ -58,11 +58,20 @@ or recover the intent of unused fields.
   draws. Do not add extra state restoration.
 * The two queue words at 0x24010 and 0x24014 are copied to command bytes
   0x80 and 0x84 in some paths. This renderer never uses them in flush.
-  The 48- and 64-byte deferred packet copies include trailing fields whose
-  meaning remains unknown. The no-op state methods retain their argument
-  widths and original calls. Several callers of 0x2aa5d0 use a one-word
-  bit reinterpretation instead of the two-word packet interface. This
-  may be linker folding. Count the shared code once.
+* The routine at 0x133f0 copies a 48-byte rectangle for the screen fade.
+  The one at 0x13470 copies a 64-byte sprite for the pulsing indicator.
+  Submitting the indicator selects texture 5. Until then, its pending
+  flag suppresses the split-screen divider. Other sprite builders use
+  the last four words for texture, width, height and delay. The last
+  two words of the rectangle remain unidentified.
+* The packet cursor passes through several calls that do no work on
+  Xbox. The link map assigns the cursor wrappers and a float bit
+  conversion to 0x2aa5d0. The sprite preparation call at 0x13c50
+  shares the empty task body with other no-ops. Each address counts once.
+* The low byte of the blend word selects a mode. 0x44 gives normal
+  alpha blending, 0x48 adds, 0x42 and 0x46 both use reverse subtraction
+  and 0xaa temporarily clamps the texture coordinates. With blending
+  enabled, zero requests a [movie frame](#movie-playback-and-preview-textures).
 * The shift by 32 in the blend decoder is specific to the pinned compiler
   and target. Its result is unused. These sources target the original x86
   behavior and make no portability guarantee.
@@ -74,10 +83,14 @@ Reviewed 13 functions at 0x98240, 0x27bb30 and 0x2b17c0 through 0x2b2693.
 * The stage selector is used both with the current stage word at 0x18e412c
   and with special presets. It contains 25 distinct branch destinations
   and 251 one-byte selectors. Presets 26 and 151 share the same path.
-  The original values for two unclassified stage settings are retained.
   The projection depth maximum is copied into the viewport at 0x9c52c
   and 0x9c9a9. The writes at 0x8e3d94 and 0x8e3da4 set the far and
   near margins of camera 2. See Camera setup below.
+* The retail file contains 22 direct references to 0x18fc1d8 and seven
+  to 0x18fc674. Every one writes a value. The former is set by camera
+  initialization, the credits and setEnvironment. The latter appears
+  in mission loading, the credits and setEnvironment. No direct read
+  establishes the purpose of either setting, so the offset names remain.
 * The Xbox fog setup writes zero to all eight color bytes, even when its
   caller supplies a color. Its start and end words use the same return
   instruction sequence as passPacket. The two signatures share one
@@ -110,8 +123,8 @@ limits, the two player inventories and the two mission statistics records.
   for the two ways that shared kill can earn a reward.
 * The score renderer caps the magnitude at four digits and reserves room
   for a sign even for nonnegative values. The single digit routine uses a
-  different texture row. Keep the half-texel offsets. The shared empty
-  callee at 0x13c50 is a provisional declaration.
+  different texture row. Keep the half-texel offsets. The call to
+  prepareSprite uses the [shared empty body](#2d-drawing) at 0x13c50.
 * Reward lists are spaced 52 bytes apart in the caller near 0x2aba49.
   The search can fall through to a fourteenth entry. The price is used
   in the calculation at 0x2b0603 and the purchase check at 0x2cb322.
@@ -176,9 +189,10 @@ and the pointers to active mission, trigger list and area maps.
   The 0x217830 wrapper turns this into area zero. The current area is set
   from this wrapper at 0x21a1a0 and 0x21a4e5.
 * Using a door key (ID 49) on stages 2 and 3 requires the correct
-  area, an inclusive player box test and a matching locked door. The first such door
-  is unlocked. The definition index selects a 0x38-byte record. Each
-  door has stride 0x34c. The enclosing task is installed at 0x231d1c.
+  area, an inclusive player box test and a matching locked door. The
+  first such door is unlocked. The definition index selects a 0x38-byte
+  record. Each door has stride 0x34c. The enclosing task is installed
+  at 0x231d1c.
   In stage 3, Tesshu uses area 78 and the other characters use area 93.
   In stage 4, Ayame can use the powder box (ID 50) only in area 49.
   This path goes directly to the item action. The default callback
@@ -6468,12 +6482,21 @@ error, leaving the buffers and textures allocated.
 A tick adds 20 or 16.7 milliseconds. A skipped decode takes the same
 retry path as a decoder with no output. Producing a frame increments
 the counter and flips the target. The first queued frame therefore
-has a previous image to present. Zero blend inputs select the special
-draw pass, which samples a YUY2 texture with pixel coordinates. It
-restores six render states and four texture states. The YUV enable
-index reflects the removed multisample-type slot in this XDK.
+has a previous image to present. The full-screen flag is set by
+the story player and cleared by the tutorial and map preview players.
+A full-screen movie also suppresses the history capture after startup.
 
-Host checks cover retry and completion, both regions, errors, audio
+At 0x5fd70 the game queues a rectangle with a zero blend word at
+0x04ffffff for full-screen playback or 0x00ffffff for a preview.
+The queue sorts the rectangle by depth. During flush, 0x5fdd0 draws
+its own vertices from the current movie bounds and samples a YUY2
+texture with pixel coordinates. It restores six render states and
+four texture states. The YUV enable index reflects the removed
+multisample-type slot in this XDK.
+
+The [movie test](../tools/tests/movie.cpp) queues both depths in reverse
+order, checks the resulting list and flushes it through the game renderer.
+It also covers retry and completion, both regions, errors, audio
 levels and restoration of render state. The disc check exercises
 37 direct and five streamed opens with the real headers. The decoder,
 device and operating system calls are simulated. Five forwarding

@@ -64,12 +64,12 @@ void drawTitleFlash(void *data)
     if (current->menu->hidden)
         return;
     packetCursor = resetPacketBlend(packetCursor);
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     part = &current->sprites[0];
     part->rgba = (truncateFloat(current->alpha * 128) << 24) | 0x808080;
     packetCursor = setPacketTexture(packetCursor, part->texture);
     packetCursor = submitSprite(packetCursor, part);
-    packetCursor = setPacketBlend(packetCursor, 72);
+    packetCursor = setPacketBlend(packetCursor, PacketAdditive);
     part = &current->sprites[1];
     packetCursor = setPacketTexture(packetCursor, part->texture);
     packetCursor = submitSprite(packetCursor, part);

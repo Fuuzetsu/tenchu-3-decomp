@@ -27,7 +27,7 @@ void renderPoem(Poem *poem)
             v[1].u = v[3].u = (v[1].x - 319) / 256;
             v[0].color = v[2].color = POEM_COLOR(i / 5.0f * 128);
             v[1].color = v[3].color = POEM_COLOR((i + 1) / 5.0f * 128);
-            setPacketBlend(packetCursor, 0x44);
+            setPacketBlend(packetCursor, PacketTranslucent);
             setPacketTexture(0, 252);
             drawQueue.screenSprite(v);
         }
@@ -44,7 +44,7 @@ void renderPoem(Poem *poem)
         v[1].u = v[3].u = 1;
         v[0].color = v[2].color = POEM_COLOR(poem->alpha / 2);
         v[1].color = v[3].color = POEM_COLOR(poem->alpha / 2);
-        setPacketBlend(packetCursor, 0x44);
+        setPacketBlend(packetCursor, PacketTranslucent);
         setPacketTexture(0, 252);
         drawQueue.screenSprite(v);
     }

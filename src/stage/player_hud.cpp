@@ -193,7 +193,7 @@ void drawHudFrame(void *task)
         packetCursor = clearPacketTexture(packetCursor);
         packetCursor = packetStatePair(packetCursor, 0, 0);
         packetCursor = setPacketTexture(packetCursor, 1);
-        packetCursor = setPacketBlend(packetCursor, 68);
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
         packetCursor = submitSprite(packetCursor, &frame->sprite);
         packetCursor = packetStatePair(packetCursor, 1, 1);
         packetCursor = packetState(packetCursor, 1);

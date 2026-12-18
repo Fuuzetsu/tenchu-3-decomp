@@ -57,8 +57,8 @@ void drawPortraitParticle(PortraitFlame *flame, int index)
     }
     setPacketTexture(0, 6);
     if (index < flame->count / 4)
-        setPacketBlend(0, 68);
+        setPacketBlend(0, PacketTranslucent);
     else
-        setPacketBlend(0, 72);
+        setPacketBlend(0, PacketAdditive);
     drawQueue.screenSprite(v);
 }

@@ -276,7 +276,7 @@ void updateResults(void *data)
         if (display->ready) {
             packetCursor = resetPacketBlend(packetCursor);
             packetCursor = packetStatePair(packetCursor, 1, 1);
-            packetCursor = setPacketBlend(packetCursor, 68);
+            packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
             packetCursor = packetState(packetCursor, 0);
             display->selection = 0;
             display->step = 0;

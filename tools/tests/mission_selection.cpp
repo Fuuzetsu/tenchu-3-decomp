@@ -26,7 +26,7 @@ static bool ready, ended, released;
 static int sound, previews, fade, rate, advances;
 static const char *path;
 TextureCache textureCache;
-int overlayActive;
+int movieFullScreen;
 MovieRect movieRect;
 MovieRect::operator float *() { return &left; }
 
@@ -154,7 +154,7 @@ static void start(int hero, int first)
     previews = advances = fade = 0;
     ended = released = ready = false;
     result = 99;
-    overlayActive = 1;
+    movieFullScreen = 1;
     assert(openMissionSelection(&result) == &menu && !result);
     menu.update(&menu);
     assert(menu.phase == 0);
@@ -163,7 +163,7 @@ static void start(int hero, int first)
     assert(menu.phase == 3 && (gameFlags & 0x1000000));
     ready = false;
     menu.update(&menu);
-    assert(menu.phase == 5 && menu.mission == first && !menu.layout && !overlayActive);
+    assert(menu.phase == 5 && menu.mission == first && !menu.layout && !movieFullScreen);
     assert(previews == 1 && !(gameFlags & 0x1800000));
     assert(rate == (hero == Ayame ? 25 : 30));
     ready = true;

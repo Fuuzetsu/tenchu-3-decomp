@@ -48,7 +48,7 @@ void drawStealthGauge(void *task)
     packetCursor = resetPacketBlend(packetCursor);
     packetCursor = clearPacketTexture(packetCursor);
     packetCursor = setPacketTexture(packetCursor, 8);
-    packetCursor = setPacketBlend(packetCursor, 0x44);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     packetCursor = packetStatePair(packetCursor, 1, 0);
     drawGaugeBackground(display);
     packetCursor = packetStatePair(packetCursor, 1, 1);

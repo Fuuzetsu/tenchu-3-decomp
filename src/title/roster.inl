@@ -613,7 +613,7 @@ void selectCoopRoster(void *data)
         prepareSprite(spriteOut, 2);
         uploadResultPage(current->legacySlots[spriteOut->texture], 0);
         packetCursor = resetPacketBlend(packetCursor);
-        packetCursor = setPacketBlend(packetCursor, 68);
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
         packetCursor = clearPacketTexture(packetCursor);
         packetCursor = setPacketTexture(packetCursor, spriteOut->texture);
         packetCursor = submitSprite(packetCursor, spriteOut);

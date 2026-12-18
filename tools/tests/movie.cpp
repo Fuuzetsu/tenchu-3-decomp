@@ -22,10 +22,10 @@ static MovieDecoder decoder;
 static Texture textures[2], *bound;
 static Surface target;
 static unsigned header[1024], readSize, readError, frameStatus;
-static unsigned enabled, creates, frames, stops, draws, queues, releases;
+static unsigned enabled, creates, frames, stops, draws, releases;
 static bool failSurface;
 static int lastLevel;
-static unsigned render[256], stage[16];
+static unsigned render[256], stage[32];
 
 float log10(float x) { return __builtin_log10f(x); }
 MovieRect::operator float *() { return &left; }
@@ -140,13 +140,6 @@ extern "C" int DrawPrimitiveUP(unsigned type, unsigned count, const void *vertic
     ++draws;
     return 0;
 }
-PacketCursor *setPacketBlend(PacketCursor *cursor, unsigned alpha) { assert(!alpha); return cursor; }
-PacketCursor *submitRectangle(PacketCursor *cursor, const RectPacket *packet)
-{
-    assert(packet->flags == EnableBlend && packet->corners[0].z == (overlayActive ? 0x4ffffff : 0xffffff));
-    ++queues;
-    return cursor;
-}
 
 static void checkStream(const char *path)
 {
@@ -181,40 +174,62 @@ static void checkStream(const char *path)
     assert(!movieBuffer && !movieHeader && !movieTextures[0] && !movieTextures[1]);
 }
 
+static void checkBlendSelectors()
+{
+    assert(drawQueue.decodeBlend(0x00) == MoviePass);
+    assert(drawQueue.decodeBlend(0x44) == Translucent);
+    assert(drawQueue.decodeBlend(0x48) == Additive);
+    assert(drawQueue.decodeBlend(0x42) == Subtractive);
+    assert(drawQueue.decodeBlend(0x46) == Subtractive);
+    assert(drawQueue.decodeBlend(0xaa) == Clamped);
+}
+
 static void checkDraw(unsigned flags, unsigned rate)
 {
     gameFlags = flags;
-    creates = frames = draws = queues = stops = releases = 0;
+    creates = frames = draws = stops = releases = 0;
     assert(openMovie(mapPreviewMovies[0], 1));
     setMovieRate(rate);
     frameStatus = 1;
-    assert(advanceMovie() && overlayFrame == 0 && movieTarget == 0);
+    assert(advanceMovie() && movieFrameIndex == 0 && movieTarget == 0);
     queueMovie();
-    assert(!queues);
+    assert(!drawQueue.first && !drawQueue.count);
     assert(advanceMovie() && frames == 1 && movieTime == 1000);
     assert(advanceMovie() && frames == 2 && movieTarget == 1);
-    for (int active : {0, 1}) {
-        overlayActive = active;
+    // Submit the higher depth first. Both entries must be sorted by the
+    // marker rectangle and then drawn from the current YUV texture.
+    for (int fullScreen : {1, 0}) {
+        movieFullScreen = fullScreen;
         queueMovie();
     }
-    assert(queues == 2);
+    assert(drawQueue.count == 2);
+    auto *first = drawQueue.first;
+    assert(first == &drawQueue.commands[1] && first->next == &drawQueue.commands[0]);
+    assert(first->blend == MoviePass && first->next->blend == MoviePass);
+    assert(first->solid[0].z == 0x00ffffff / 150994944.0f);
+    assert(first->next->solid[0].z == 0x04ffffff / 150994944.0f);
 
     movieRect = {10, 12, 320, 240};
     for (auto &state : render)
         state = 33;
     for (auto &state : stage)
         state = 7;
-    DrawSpecialPass();
+    drawMovieFrame();
     assert(!bound && draws == 1);
     for (auto state : render)
         assert(state == 33);
+    for (auto state : stage)
+        assert(state == 7);
+    drawQueue.flush();
+    assert(!bound && draws == 3 && !drawQueue.first && !drawQueue.count);
+    assert(render[YuvEnable] == 33 && render[DepthEnable] == 1);
     for (auto state : stage)
         assert(state == 7);
     movieStopRequested = 1;
     frameStatus = 2;
     assert(advanceMovie() && !advanceMovie() && stops == 1);
     closeMovie();
-    assert(releases == 5 && movieStopped && overlayFrame == -1);
+    assert(releases == 5 && movieStopped && movieFrameIndex == -1);
 }
 
 int main(int argc, char **)
@@ -234,6 +249,7 @@ int main(int argc, char **)
         assert(count == 42);
         return 0;
     }
+    checkBlendSelectors();
     header[1] = 4096;
     header[2] = 8192;
     header[5] = 640;

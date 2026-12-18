@@ -131,7 +131,7 @@ void drawSkillBackdrop(void *task)
     packetCursor = packetStatePair(packetCursor, 1, 0);
     packetCursor = clearPacketTexture(packetCursor);
     packetCursor = setPacketTexture(packetCursor, 28);
-    packetCursor = setPacketBlend(packetCursor, 0x44);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     submitSkillBackdrop(overlay);
     packetCursor = packetStatePair(packetCursor, 1, 1);
     packetCursor = packetState(packetCursor, 0);

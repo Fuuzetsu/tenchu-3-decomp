@@ -61,7 +61,7 @@ void playOpening(void *data)
     case 50:
         if (proc->frames < 240) {
             setPacketTexture(0, 73);
-            setPacketBlend(0, 0x44);
+            setPacketBlend(0, PacketTranslucent);
             points[0].x = points[2].x = 0;
             points[1].x = points[3].x = 640;
             points[0].y = points[1].y = 0;

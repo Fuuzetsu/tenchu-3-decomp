@@ -29,7 +29,7 @@ static unsigned choice;
 
 static int tutorialAttempts, tutorialReleases, movieFrames, diagram;
 static const char *moviePath;
-int overlayActive;
+int movieFullScreen;
 MovieRect movieRect;
 MovieRect::operator float *() { return &left; }
 

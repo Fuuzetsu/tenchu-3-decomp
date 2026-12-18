@@ -36,7 +36,7 @@ struct MovieRect {
     operator float *();
 };
 
-extern int overlayFrame, overlayActive;
+extern int movieFrameIndex, movieFullScreen;
 extern int movieStep, movieStreaming, movieStopped, movieTarget;
 extern float movieTime;
 extern signed char movieStopRequested;
@@ -58,7 +58,7 @@ void closeMovie();
 void setMovieRate(unsigned rate);
 int advanceMovie();
 void queueMovie();
-extern "C" void DrawSpecialPass();
+void drawMovieFrame();
 
 extern const char *storyMovies[6];
 extern const char *mapPreviewMovies[31];

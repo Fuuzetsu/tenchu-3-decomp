@@ -55,7 +55,7 @@ void drawSelectionLabels(void *data)
         current->sprites[6].corners[0].z = projected.z;
         selectResultTexture(owner->slots[4], 0);
         packetCursor = resetPacketBlend(packetCursor);
-        packetCursor = setPacketBlend(packetCursor, 68);
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
         for (i = 6; i >= 0; --i) {
             if (i == 3 && current->layout != 1)
                 continue;

@@ -121,7 +121,7 @@ void resetJointPlaybackMist() { --mist; }
 void updateJointPlaybackMist() { ++mist; }
 void queueMovie() { order += 'v'; }
 void submitDeferredFade() { order += 'd'; }
-void submitDeferredOverlay() { order += 'o'; }
+void submitDeferredIndicator() { order += 'o'; }
 void drawWarning() { order += 'w'; }
 void captureScreen() { order += 'c'; }
 void drawCamouflageCloth() { order += 's'; }

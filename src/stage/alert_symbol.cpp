@@ -147,7 +147,7 @@ void drawAlertGlow(AlertDisplay *display)
             symbol.color[0].rgba = (display->alpha << 24) | display->color;
         packetCursor = submitTexturedQuad(packetCursor, &symbol);
     }
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     draw = 1;
     SYMBOL_RECT(fixedCoordinate(display->pulse * 1.5f * 0.75f), extent);
     // Only the highest alert keeps the second glow pass enabled.

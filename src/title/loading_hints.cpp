@@ -29,7 +29,7 @@ void drawLoadingHints(float alpha, int time)
     packetCursor = resetPacketBlend(packetCursor);
     packetCursor = packetStatePair(packetCursor, 0, 0);
     packetCursor = setPacketTexture(packetCursor, 19);
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     strip.flags = EnableBlend | FixedUV;
     strip.rgba = ((unsigned)(truncateFloat(alpha * 128) & 255) << 24) | 0x808080;
     strip.corners[0].x = 1728 << 4;

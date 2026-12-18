@@ -5,7 +5,7 @@
 void drawLetterbox()
 {
     ScreenPoint v[4];
-    setPacketBlend(0, 0x44);
+    setPacketBlend(0, PacketTranslucent);
     v[0].x = v[2].x = 0.0f;
     v[1].x = v[3].x = 640.0f;
     v[0].y = v[1].y = 0.0f;

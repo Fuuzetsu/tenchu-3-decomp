@@ -66,7 +66,7 @@ void updateLoad(void *data)
         break;
     }
 
-    setPacketBlend(0, 0x44);
+    setPacketBlend(0, PacketTranslucent);
     if (work->message >= 0) {
         DRAW_MESSAGE(text, saveMessages[work->message]);
     }
@@ -206,7 +206,7 @@ void updateSave(void *data)
         }
     }
 
-    setPacketBlend(0, 0x44);
+    setPacketBlend(0, PacketTranslucent);
     if (work->message >= 0) {
         DRAW_MESSAGE(text, saveMessages[work->message]);
         if (work->message == InsufficientSpace) {

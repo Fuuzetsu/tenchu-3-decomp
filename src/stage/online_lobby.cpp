@@ -253,14 +253,14 @@ void runLobby(void *data)
         for (i = 0; i < 3; ++i) {
             graphic = &current->background[i];
             packetCursor = setPacketTexture(packetCursor, graphic->texture);
-            packetCursor = setPacketBlend(packetCursor, 68);
+            packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
             packetCursor = submitSprite(packetCursor, graphic);
         }
     }
     if (current->title != -1) {
         buildSprite(&current->heading, &lobbyArt[current->title]);
         packetCursor = setPacketTexture(packetCursor, current->heading.texture);
-        packetCursor = setPacketBlend(packetCursor, 68);
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
         packetCursor = submitSprite(packetCursor, &current->heading);
         packetCursor = setPacketTexture(packetCursor, current->leftPrompt.texture);
         packetCursor = submitSprite(packetCursor, &current->leftPrompt);
@@ -269,13 +269,13 @@ void runLobby(void *data)
         !(gameFlags & 0x1000000) && !holdFade && !jointPlayback) {
         graphic = &current->rightPrompt;
         packetCursor = setPacketTexture(packetCursor, graphic->texture);
-        packetCursor = setPacketBlend(packetCursor, 68);
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
         packetCursor = submitSprite(packetCursor, graphic);
     }
     for (i = 0; i < current->count; ++i) {
         graphic = &current->sprites[i];
         packetCursor = setPacketTexture(packetCursor, graphic->texture);
-        packetCursor = setPacketBlend(packetCursor, 68);
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
         packetCursor = submitSprite(packetCursor, graphic);
     }
     current->count = 0;
@@ -290,7 +290,7 @@ void runLobby(void *data)
         graphic->corners[0].y += 49 << 4;
         graphic->corners[1].y += 49 << 4;
         packetCursor = setPacketTexture(packetCursor, current->indicator.texture);
-        packetCursor = setPacketBlend(packetCursor, 68);
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
         packetCursor = submitSprite(packetCursor, &current->indicator);
         if (current->notificationTimer.seconds() > 3.0f)
             current->notification = 0;

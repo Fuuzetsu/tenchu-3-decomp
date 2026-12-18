@@ -170,7 +170,7 @@ void updateLobbyNotice(void *data)
         for (int i = 0; i < current->count; ++i) {
             sprite = &current->sprites[i];
             packetCursor = setPacketTexture(packetCursor, sprite->texture);
-            packetCursor = setPacketBlend(packetCursor, 68);
+            packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
             packetCursor = submitSprite(packetCursor, sprite);
         }
     }

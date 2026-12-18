@@ -125,7 +125,7 @@ void drawAlertSparks(void *task)
     packetCursor = resetPacketBlend(packetCursor);
     packetCursor = packetStatePair(packetCursor, 1, 0);
     packetCursor = setPacketTexture(packetCursor, 6);
-    packetCursor = setPacketBlend(packetCursor, 72);
+    packetCursor = setPacketBlend(packetCursor, PacketAdditive);
     if (!(gameFlags & SplitScreen))
         packetCursor = passPacket(packetCursor, 0);
     else if (!sparks->source->player)

@@ -13,7 +13,7 @@ DATA_SECTION float indicatorStrength = 0;
 void drawIndicator(int x, int y, int style, float strength)
 {
     SpritePacket *sprite = &indicatorSprite;
-    packetCursor = setPacketBlend(packetCursor, 0x44);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     if (indicatorGrayscale) {
         sprite->rgba = 0x80000000 | ((truncateFloat(strength) & 255) << 16) |
                        ((truncateFloat(strength) & 255) << 8) | (truncateFloat(strength) & 255);
@@ -30,7 +30,7 @@ void drawIndicator(int x, int y, int style, float strength)
     sprite->uv[1].u = 0xb88;
     sprite->uv[0].v = 8;
     sprite->uv[1].v = 0x718;
-    deferOverlay(sprite);
+    deferIndicator(sprite);
 }
 
 void pulseMenuIndicator(int x, int y, int style, int restart)

@@ -263,6 +263,6 @@ int main()
     assert(stages[ColorOp] == Modulate && states[DepthEnable] && states[AlphaBlendEnable]);
     assert(normalRamp.red[100] == 130 && normalRamp.blue[200] == 255);
     assert(invertedRamp.green[0] == 95 && !invertedRamp.red[96]);
-    assert(movieStopped && overlayFrame == -1 && !storyMovie && !storyMoviePlaying);
+    assert(movieStopped && movieFrameIndex == -1 && !storyMovie && !storyMoviePlaying);
     checkUpdate();
 }

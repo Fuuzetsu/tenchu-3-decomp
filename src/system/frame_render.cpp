@@ -239,7 +239,7 @@ tasks:
 
     queueMovie();
     submitDeferredFade();
-    submitDeferredOverlay();
+    submitDeferredIndicator();
     drawWarning();
     captureScreen();
     drawCamouflageCloth();

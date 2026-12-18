@@ -6,15 +6,15 @@ extern "C" void *memset(void *address, int value, unsigned bytes);
 
 void queueMovie()
 {
-    if (overlayFrame > 0) {
+    if (movieFrameIndex > 0) {
         RectPacket packet;
         memset(&packet, 0, sizeof(packet));
-        if (overlayActive)
+        if (movieFullScreen)
             packet.corners[0].z = 0x04ffffff;
         else
             packet.corners[0].z = 0x00ffffff;
         packet.flags = EnableBlend;
-        setPacketBlend(0, 0);
+        setPacketBlend(0, PacketMovieFrame);
         submitRectangle(0, &packet);
     }
 }
@@ -24,7 +24,7 @@ struct MovieDrawState {
     unsigned addressU, addressV, colorOp, colorArg;
 };
 
-extern "C" void DrawSpecialPass()
+void drawMovieFrame()
 {
     TextureVertex v[4];
     MovieDrawState saved;

@@ -90,7 +90,7 @@ void drawGaugeFragments(void *task)
     packetCursor = resetPacketBlend(packetCursor);
     packetCursor = packetStatePair(packetCursor, 1, 0);
     packetCursor = setPacketTexture(packetCursor, 6);
-    packetCursor = setPacketBlend(packetCursor, 0x44);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     submitGaugeFragments(fragments);
     packetCursor = packetStatePair(packetCursor, 1, 1);
     packetCursor = packetState(packetCursor, 1);
@@ -108,7 +108,7 @@ void submitGaugeFragments(GaugeFragments *fragments)
 
     for (i = 0; i < FragmentCount; ++i) {
         if (i == 15)
-            packetCursor = setPacketBlend(packetCursor, 0x48);
+            packetCursor = setPacketBlend(packetCursor, PacketAdditive);
         quad.position[0].x = quad.position[1].x = quad.position[2].x = quad.position[3].x =
             fixedCoordinate(fragments->x[i]) + 0x6c00;
         quad.position[0].y = quad.position[1].y = quad.position[2].y = quad.position[3].y =

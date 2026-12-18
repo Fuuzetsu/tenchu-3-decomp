@@ -35,7 +35,7 @@ FriendMenu *openFriendMenu(int *result)
     label->corners[0].y += 78 << 4; \
     label->corners[1].y += 78 << 4; \
     packetCursor = setPacketTexture(packetCursor, current->indicator.texture); \
-    packetCursor = setPacketBlend(packetCursor, 68); \
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent); \
     packetCursor = submitSprite(packetCursor, &current->indicator)
 
 void updateFriendMenu(void *data)
@@ -244,13 +244,13 @@ void updateFriendMenu(void *data)
     }
     if (current->phase < 60) {
         packetCursor = setPacketTexture(packetCursor, current->heading.texture);
-        packetCursor = setPacketBlend(packetCursor, 68);
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
         packetCursor = submitSprite(packetCursor, &current->heading);
     }
     for (int slot = 0; slot < current->count; ++slot) {
         label = &current->sprites[slot];
         packetCursor = setPacketTexture(packetCursor, label->texture);
-        packetCursor = setPacketBlend(packetCursor, 68);
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
         packetCursor = submitSprite(packetCursor, label);
     }
     if (current->phase == 10 || current->phase >= 60)

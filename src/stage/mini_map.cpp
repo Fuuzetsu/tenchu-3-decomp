@@ -130,7 +130,7 @@ void drawMiniMap(void *task)
             packetCursor = packetStatePair(packetCursor, 1, 0);
             packetCursor = clearPacketTexture(packetCursor);
             packetCursor = setPacketTexture(packetCursor, 25);
-            packetCursor = setPacketBlend(packetCursor, 68);
+            packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
             packetCursor = passPacket(packetCursor, display->viewport);
             drawMapBackground(display);
             packetCursor = packetState(packetCursor, 0);
@@ -149,7 +149,7 @@ void drawMiniMap(void *task)
                 packetCursor = setPacketTexture(packetCursor, 26);
             else
                 packetCursor = setPacketTexture(packetCursor, 27);
-            packetCursor = setPacketBlend(packetCursor, 68);
+            packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
             packetCursor = passPacket(packetCursor, display->viewport);
 
             if (display->slide) {

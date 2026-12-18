@@ -23,7 +23,7 @@ void drawEventChoices(EventManager *manager)
     packetCursor = packetStatePair(packetCursor, 0, 1);
     packetCursor = clearPacketTexture(packetCursor);
     packetCursor = setPacketTexture(packetCursor, 133);
-    packetCursor = setPacketBlend(packetCursor, 72);
+    packetCursor = setPacketBlend(packetCursor, PacketAdditive);
     packetCursor = passPacket(packetCursor, 0);
     manager->cursor.flags = EnableBlend;
     for (i = 0; i < 2; ++i) {
@@ -97,7 +97,7 @@ void updateEventChoice(EventManager *manager)
     packetCursor = resetPacketBlend(packetCursor);
     packetCursor = clearPacketTexture(packetCursor);
     packetCursor = setPacketTexture(packetCursor, 132);
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     packetCursor = passPacket(packetCursor, 0);
     packetCursor = packetStatePair(packetCursor, 0, 1);
     prepareSprite(&manager->cursor, 2);

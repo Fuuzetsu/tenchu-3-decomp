@@ -51,7 +51,7 @@ void loadTutorial(void *data)
         back->phase = 0;
         packetCursor = resetPacketBlend(packetCursor);
         packetCursor = packetStatePair(packetCursor, 1, 1);
-        packetCursor = setPacketBlend(packetCursor, 68);
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
         packetCursor = packetState(packetCursor, 0);
         startFade(15, FromBlack);
         current->unknown20 = 0;

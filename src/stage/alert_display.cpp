@@ -130,9 +130,9 @@ void drawAlertDisplay(void *task)
         packetCursor = passPacket(packetCursor, 1);
     else
         packetCursor = passPacket(packetCursor, 2);
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     drawAlertSymbol(display);
-    packetCursor = setPacketBlend(packetCursor, 72);
+    packetCursor = setPacketBlend(packetCursor, PacketAdditive);
     drawAlertGlow(display);
     if (gameFlags & SplitScreen)
         packetCursor = passPacket(packetCursor, 0);

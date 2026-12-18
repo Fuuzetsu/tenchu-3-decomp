@@ -51,7 +51,7 @@ DATA_SECTION short versusTimeChoice = 0;
         prepareSprite(output, 2); \
         uploadResultPage(current->legacySlots[output->texture], 0); \
         packetCursor = resetPacketBlend(packetCursor); \
-        packetCursor = setPacketBlend(packetCursor, 68); \
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent); \
         packetCursor = clearPacketTexture(packetCursor); \
         packetCursor = setPacketTexture(packetCursor, output->texture); \
         packetCursor = submitSprite(packetCursor, output); \

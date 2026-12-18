@@ -4,14 +4,14 @@
 
 struct PendingOverlays {
     RectPacket fade;
-    SpritePacket sprite;
+    SpritePacket indicator;
     int hasFade;
-    int hasSprite;
+    int hasIndicator;
 };
 
 extern PendingOverlays pendingOverlays;
 
 void deferFade(const RectPacket *rect);
 void submitDeferredFade();
-void deferOverlay(const SpritePacket *sprite);
-void submitDeferredOverlay();
+void deferIndicator(const SpritePacket *sprite);
+void submitDeferredIndicator();

@@ -71,7 +71,7 @@ void loadMissionSelection(void *data)
             setMovieRate(25);
         else
             setMovieRate(30);
-        overlayActive = 0;
+        movieFullScreen = 0;
         ++cursor->phase;
     case 5:
         if (!playMusic(10))

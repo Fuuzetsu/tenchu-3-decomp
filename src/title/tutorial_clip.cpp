@@ -26,7 +26,7 @@ void showTutorialClip(void *data)
         prepareSprite(&current->art.diagram, 2);
         openMovie(tutorialMovies[current->category][current->lesson], 1);
         setMovieRate(30);
-        overlayActive = 0;
+        movieFullScreen = 0;
         buildSprite(&current->art.viewport, &tutorialViewport);
         prepareSprite(&current->art.viewport, 2);
         ++current->phase;
@@ -60,10 +60,10 @@ void showTutorialClip(void *data)
     packetCursor = setPacketTexture(packetCursor, part->texture);
     packetCursor = submitSprite(packetCursor, part);
     packetCursor = packetState(packetCursor, 0);
-    setPacketBlend(0, 0xaa);
+    setPacketBlend(0, PacketClamped);
     packetCursor = setPacketTexture(packetCursor, tutorialDiagrams[current->category][current->lesson]);
     packetCursor = submitSprite(packetCursor, &current->art.diagram);
-    setPacketBlend(0, 68);
+    setPacketBlend(0, PacketTranslucent);
     part = &current->art.frame[5];
     packetCursor = resetPacketBlend(packetCursor);
     packetCursor = clearPacketTexture(packetCursor);

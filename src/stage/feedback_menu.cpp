@@ -87,7 +87,7 @@ void updateFeedback(void *data)
     }
 
     packetCursor = setPacketTexture(packetCursor, current->heading.texture);
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     packetCursor = submitSprite(packetCursor, &current->heading);
 #include "submit_lobby_sprites.inl"
 }
@@ -148,7 +148,7 @@ void updateFeedbackConfirmation(void *data)
     }
 
     packetCursor = setPacketTexture(packetCursor, current->heading.texture);
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     packetCursor = submitSprite(packetCursor, &current->heading);
 #include "submit_lobby_sprites.inl"
 }

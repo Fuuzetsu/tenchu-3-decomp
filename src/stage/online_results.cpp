@@ -137,7 +137,7 @@ void drawOnlineResults(void *data)
         drawSessionName(344, 64, 0xffff10, 0, 0x80326480, 1);
     }
     packetCursor = setPacketTexture(packetCursor, current->labels[0].texture);
-    packetCursor = setPacketBlend(packetCursor, 0x44);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     packetCursor = submitRectangle(packetCursor, &current->shade);
     for (i = 0; i < 6; ++i)
         packetCursor = submitSprite(packetCursor, &current->labels[i]);
@@ -153,14 +153,14 @@ void drawOnlineMissionVerdict(void *data)
         destroyTask(current);
         return;
     }
-    packetCursor = setPacketBlend(packetCursor, 0x44);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     packetCursor = setPacketTexture(packetCursor, current->labels[0].texture);
     packetCursor = submitRectangle(packetCursor, &current->shade);
     packetCursor = submitSprite(packetCursor, &current->labels[0]);
     packetCursor = submitSprite(packetCursor, &current->labels[1]);
     if (current->phase >= 1) {
         packetCursor = setPacketTexture(packetCursor, current->labels[2].texture);
-        packetCursor = setPacketBlend(packetCursor, 0x44);
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
         packetCursor = submitRectangle(packetCursor, &current->shade);
         for (i = 0; i < 3; ++i)
             packetCursor = submitSprite(packetCursor, &current->labels[i + 2]);

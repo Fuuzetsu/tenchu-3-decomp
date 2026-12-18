@@ -177,10 +177,10 @@ void updateLoadingScreen(void *data)
         packetCursor = resetPacketBlend(packetCursor);
         packetCursor = packetStatePair(packetCursor, 1, 1);
         packetCursor = setPacketTexture(packetCursor, 17);
-        packetCursor = setPacketBlend(packetCursor, 0xaa);
+        packetCursor = setPacketBlend(packetCursor, PacketClamped);
         packetCursor = submitShadedQuad(packetCursor, mapTexture);
         packetCursor = setPacketTexture(packetCursor, 18);
-        packetCursor = setPacketBlend(packetCursor, 68);
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
 
         faceColor = display->marker.rgba;
         shadowColor = faceColor & 0xff000000;
@@ -250,7 +250,7 @@ void updateLoadingScreen(void *data)
             shadowColor = 0x80808080;
         }
         invZoom = 1.0f / display->zoom;
-        packetCursor = setPacketBlend(packetCursor, 68);
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
         if (display->phase >= 11) {
             display->labelWidth += 2.5f;
             if (display->labelWidth >= 256)
@@ -333,7 +333,7 @@ void updateLoadingScreen(void *data)
         packetCursor = resetPacketBlend(packetCursor);
         packetCursor = packetStatePair(packetCursor, 1, 1);
         packetCursor = setPacketTexture(packetCursor, 19);
-        packetCursor = setPacketBlend(packetCursor, 68);
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
         if (currentStage >= 20 && currentStage <= 25) {
             packetCursor = submitSprite(packetCursor, fullscreen);
         } else {

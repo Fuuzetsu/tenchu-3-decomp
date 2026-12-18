@@ -25,7 +25,7 @@ void drawWorldLine(const Vec4 *a, const Vec4 *b, unsigned colorA, unsigned color
 
     packetCursor = resetPacketBlend(packetCursor);
     packetCursor = packetStatePair(packetCursor, 1, 0);
-    packetCursor = setPacketBlend(packetCursor, 0x44);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     // The Xbox submission stub discards the clipped line.
     if (clipLine(&line.ends[0], &line.ends[1]))
         packetCursor = passPacket(packetCursor, (unsigned)(unsigned long)&line);

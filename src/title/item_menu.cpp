@@ -229,6 +229,6 @@ void updateItemSelection(void *data)
             drawModel(display, 2);
         }
     }
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
 #include "item_overlay.inl"
 }

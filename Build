@@ -372,7 +372,8 @@ case "${1:-}" in
         src/math/{vector,copy,distance,products}.cpp -o .build/test-ambient
     .build/test-ambient
     "${host[@]}" tools/tests/movie.cpp \
-        src/draw/{movie,movie_draw,movie_open,movie_paths}.cpp src/audio/{volume,level}.cpp -o .build/test-movie
+        src/draw/{movie,movie_draw,movie_open,movie_paths,instance,queue,packet_api,submit,color,flush}.cpp \
+        src/audio/{volume,level}.cpp -o .build/test-movie
     .build/test-movie
     "${host[@]}" tools/tests/application.cpp \
         src/system/{application,block_pool,controller,frame_update,game_state,initialize,main,task}.cpp \

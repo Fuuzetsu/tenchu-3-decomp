@@ -117,6 +117,6 @@ void drawFlashScreen(CutFlash *flash)
     v[3].y = 480;
     v[0].z = v[1].z = v[2].z = v[3].z = 0xffffff / 150994944.0f;
     v[0].color = v[1].color = v[2].color = v[3].color = (unsigned(flash->alpha) << 24) | 0xffffff;
-    setPacketBlend(0, 0x48);
+    setPacketBlend(0, PacketAdditive);
     drawQueue.screenQuad(v);
 }

@@ -35,7 +35,7 @@ void drawAimMarker(int visible, int valid, int player)
         packetCursor = resetPacketBlend(packetCursor);
         packetCursor = packetStatePair(packetCursor, 1, 1);
         packetCursor = setPacketTexture(packetCursor, 2);
-        packetCursor = setPacketBlend(packetCursor, 0x44);
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
 
         s.quad.position[0].x = s.quad.position[2].x = ((s.x - s.halfWidth) << 4) + 0x6c00;
         s.quad.position[1].x = s.quad.position[3].x = ((s.x + s.halfWidth) << 4) + 0x6c00;

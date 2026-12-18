@@ -108,7 +108,7 @@ void dropRosterPanel(void *data)
     prepareSprite(draw, 2);
     uploadResultPage(current->menu->legacySlots[draw->texture], 0);
     packetCursor = resetPacketBlend(packetCursor);
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     packetCursor = clearPacketTexture(packetCursor);
     packetCursor = setPacketTexture(packetCursor, draw->texture);
     packetCursor = submitSprite(packetCursor, draw);

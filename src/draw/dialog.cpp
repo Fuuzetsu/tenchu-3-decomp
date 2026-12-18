@@ -42,7 +42,7 @@ int drawDialog(DialogBox *box)
         band = 16;
 
     setPacketTexture(0, ErrorTexture);
-    setPacketBlend(0, 0x44);
+    setPacketBlend(0, PacketTranslucent);
     v[0].z = v[1].z = v[2].z = v[3].z = box->depth / 150994944.0f;
     v[0].color = v[1].color = v[2].color = v[3].color = 0x80808080;
 

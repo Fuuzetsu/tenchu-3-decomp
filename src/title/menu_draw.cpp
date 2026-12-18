@@ -28,7 +28,7 @@ void drawJapaneseTitle(void *data)
     if (current->hidden)
         return;
     packetCursor = resetPacketBlend(packetCursor);
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     switch (current->display) {
     case 2:
         part = &current->sprites[0];

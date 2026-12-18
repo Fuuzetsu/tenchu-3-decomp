@@ -15,23 +15,23 @@ void submitDeferredFade()
 {
     if (!pendingOverlays.hasFade || holdFade)
         return;
-    setPacketBlend(packetCursor, 0x44);
+    setPacketBlend(packetCursor, PacketTranslucent);
     submitRectangle(0, &pendingOverlays.fade);
     pendingOverlays.hasFade = 0;
 }
 
-void deferOverlay(const SpritePacket *sprite)
+void deferIndicator(const SpritePacket *sprite)
 {
-    pendingOverlays.sprite = *sprite;
-    pendingOverlays.hasSprite = 1;
+    pendingOverlays.indicator = *sprite;
+    pendingOverlays.hasIndicator = 1;
 }
 
-void submitDeferredOverlay()
+void submitDeferredIndicator()
 {
-    if (!pendingOverlays.hasSprite)
+    if (!pendingOverlays.hasIndicator)
         return;
-    setPacketBlend(packetCursor, 0x44);
+    setPacketBlend(packetCursor, PacketTranslucent);
     setPacketTexture(0, 5);
-    submitSprite(0, &pendingOverlays.sprite);
-    pendingOverlays.hasSprite = 0;
+    submitSprite(0, &pendingOverlays.indicator);
+    pendingOverlays.hasIndicator = 0;
 }

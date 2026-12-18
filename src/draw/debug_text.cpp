@@ -52,7 +52,7 @@ int resetText()
     sprite[2].v = sprite[3].v = (v + (rows) - 1) / 512.0f;                          \
     sprite[0].color = sprite[1].color = sprite[2].color = sprite[3].color =          \
         toARGB(textColor);                                                          \
-    setPacketBlend(0, 0x44);                                                        \
+    setPacketBlend(0, PacketTranslucent);                                           \
     setPacketTexture(0, fontPage + 12);                                             \
     drawQueue.screenSprite(sprite)
 
@@ -153,7 +153,7 @@ int drawPixelGlyph(int x, int y, unsigned u, unsigned vCoord, int size)
     v[0].color = v[1].color = v[2].color = v[3].color = toARGB(textColor);
     v[0].z = v[1].z = v[2].z = v[3].z = textDepth / 150994944.0f;
     setPacketTexture(0, fontPage + 12);
-    setPacketBlend(0, 0x44);
+    setPacketBlend(0, PacketTranslucent);
     drawQueue.screenSprite(v);
     return 1;
 }

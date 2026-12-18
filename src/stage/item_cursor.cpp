@@ -17,7 +17,7 @@
     packetCursor = clearPacketTexture(packetCursor); \
     packetCursor = packetStatePair(packetCursor, 0, 1); \
     packetCursor = setPacketTexture(packetCursor, 1); \
-    packetCursor = setPacketBlend(packetCursor, 68); \
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent); \
     packetCursor = submitTexturedQuad(packetCursor, &highlight->quad); \
     packetCursor = packetStatePair(packetCursor, 1, 1); \
     packetCursor = packetState(packetCursor, 1)

@@ -47,17 +47,17 @@ void drawFade()
     // Both draw tests check the complete bit pattern, including the sign of zero.
     if (fade.opacityBits) {
         if (fade.mode & 2) {
-            packetCursor = setPacketBlend(packetCursor, 0x44);
+            packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
             rect.rgba = ((short)(screenFadeAlpha / 128.0f * 255.0f) << 24) | 0xffffff;
         } else {
-            packetCursor = setPacketBlend(packetCursor, 0x44);
+            packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
             rect.rgba = (short)(screenFadeAlpha / 128.0f * 255.0f) << 24;
         }
         deferFade(&rect);
     }
     if (fade.dimmerBits) {
         int alpha = truncateFloat(fade.dimmer);
-        packetCursor = setPacketBlend(packetCursor, 0x44);
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
         rect.rgba = (alpha << 1) << 24;
         rect.corners[0].z = rect.corners[1].z = 0xfffffe;
         submitRectangle(packetCursor, &rect);

@@ -20,6 +20,17 @@ struct PacketST {
     float s, t;
 };
 
+// Packed selectors passed to setPacketBlend. The Xbox queue treats the
+// all-zero combination as a request to draw the movie at this depth.
+enum PacketBlend {
+    PacketMovieFrame = 0,
+    PacketSubtractSource = 0x42,
+    PacketTranslucent = 0x44,
+    PacketSubtractDestination = 0x46,
+    PacketAdditive = 0x48,
+    PacketClamped = 0xaa
+};
+
 enum PacketFlag {
     SmoothShading = 0x08,
     EnableBlend = 0x40,

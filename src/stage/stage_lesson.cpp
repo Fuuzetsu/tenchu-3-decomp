@@ -44,7 +44,7 @@ StageLesson *startStageLesson(int *done, short lesson)
 void drawLessonBars()
 {
     ScreenPoint bars[4];
-    setPacketBlend(0, 68);
+    setPacketBlend(0, PacketTranslucent);
     bars[0].x = bars[2].x = 0;
     bars[1].x = bars[3].x = 640;
     bars[0].y = bars[1].y = 0;

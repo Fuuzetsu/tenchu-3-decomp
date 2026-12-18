@@ -136,7 +136,7 @@ void drawMapItem(MiniMap *display, int x, int y, int index)
     packetCursor = resetPacketBlend(packetCursor);
     packetCursor = clearPacketTexture(packetCursor);
     packetCursor = setPacketTexture(packetCursor, 6);
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     layer.flags = 0x140;
     ICON_VIEW(8);
     LAYER_DEPTH(0xfffff5);
@@ -167,7 +167,7 @@ void drawObjectiveIcon(MiniMap *display, int x, int y)
     packetCursor = resetPacketBlend(packetCursor);
     packetCursor = clearPacketTexture(packetCursor);
     packetCursor = setPacketTexture(packetCursor, 2);
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     ICON_VIEW(12);
     LAYER_DEPTH(0xfffff3);
     ICON_TILE(0x208);
@@ -203,7 +203,7 @@ void drawMapPlayer(MiniMap *display, int x, int y, int player)
     packetCursor = resetPacketBlend(packetCursor);
     packetCursor = clearPacketTexture(packetCursor);
     packetCursor = setPacketTexture(packetCursor, 6);
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     if (isSessionConnected()) {
         PLAYER_ICON(0x8000, 320, 200.0f, 0, 0);
     } else {

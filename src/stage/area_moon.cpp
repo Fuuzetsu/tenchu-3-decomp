@@ -63,7 +63,7 @@ void updateAreaMoon(void *task)
             packetCursor = passPacket(packetCursor, 0);
             packetCursor = clearPacketTexture(packetCursor);
             packetCursor = setPacketTexture(packetCursor, moon->texture);
-            packetCursor = setPacketBlend(packetCursor, 68);
+            packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
             packetCursor = packetStatePair(packetCursor, 1, 0);
             packetCursor = passPacket(packetCursor, 0);
             packetCursor = submitSprite(packetCursor, &moon->sprite);

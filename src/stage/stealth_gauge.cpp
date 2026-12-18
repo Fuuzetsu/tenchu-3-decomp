@@ -247,7 +247,7 @@ void drawGaugeIncrease(void *task)
     packetCursor = packetStatePair(packetCursor, 1, 1);
     packetCursor = clearPacketTexture(packetCursor);
     packetCursor = setPacketTexture(packetCursor, 8);
-    packetCursor = setPacketBlend(packetCursor, 0x48);
+    packetCursor = setPacketBlend(packetCursor, PacketAdditive);
     packetCursor = packetStatePair(packetCursor, 1, 1);
     packetCursor = packetState(packetCursor, 1);
 }

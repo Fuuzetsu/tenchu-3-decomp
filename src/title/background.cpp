@@ -80,7 +80,7 @@ void drawTitleBackground(void *data)
     bg->flags = SmoothShading;
     prepareResultQuad(bg, 4);
     packetCursor = resetPacketBlend(packetCursor);
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     packetCursor = clearPacketTexture(packetCursor);
     if (current->menu->display < 3)
         setPacketTexture(0, 23);

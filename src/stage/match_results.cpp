@@ -131,7 +131,7 @@ void drawVersusResults(void *data)
     packetCursor = clearPacketTexture(packetCursor);
     packetCursor = setPacketTexture(packetCursor, banner->labels[0].texture);
     packetCursor = passPacket(packetCursor, 0);
-    packetCursor = setPacketBlend(packetCursor, 0x44);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     packetCursor = submitRectangle(packetCursor, &banner->shade);
     for (slot = 0; slot < 4; ++slot)
         packetCursor = submitSprite(packetCursor, &banner->labels[slot]);
@@ -229,7 +229,7 @@ void drawMissionVerdict(void *data)
     prepareResource(29);
     selectPacketLayer(missionLayer, 1);
     packetCursor = resetPacketBlend(packetCursor);
-    packetCursor = setPacketBlend(packetCursor, 0x44);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     packetCursor = clearPacketTexture(packetCursor);
     packetCursor = setPacketTexture(packetCursor, banner->labels[0].texture);
     packetCursor = passPacket(packetCursor, 0);
@@ -243,7 +243,7 @@ void drawMissionVerdict(void *data)
     packetCursor = clearPacketTexture(packetCursor);
     packetCursor = setPacketTexture(packetCursor, banner->labels[2].texture);
     packetCursor = passPacket(packetCursor, 0);
-    packetCursor = setPacketBlend(packetCursor, 0x44);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     packetCursor = submitRectangle(packetCursor, &banner->shade);
     packetCursor = submitSprite(packetCursor, &banner->labels[2]);
     packetCursor = packetState(packetCursor, 1);

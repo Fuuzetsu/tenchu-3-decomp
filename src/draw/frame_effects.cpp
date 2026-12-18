@@ -26,7 +26,7 @@ void drawFrameEffects()
 
     if ((gameFlags & SplitScreen) &&
         (getGameMode() == InMission || getGameMode() == 2 || getGameMode() == 11) &&
-        !isSessionConnected() && !pendingOverlays.hasSprite) {
+        !isSessionConnected() && !pendingOverlays.hasIndicator) {
         RectPacket divider;
         divider.flags = 0;
         divider.corners[0].x = 0x7ff0;

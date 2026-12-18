@@ -80,7 +80,7 @@ void drawMenuSmoke(void *data)
     packetCursor = packetStatePair(packetCursor, 1, 0);
     packetCursor = clearPacketTexture(packetCursor);
     packetCursor = setPacketTexture(packetCursor, 6);
-    packetCursor = setPacketBlend(packetCursor, 72);
+    packetCursor = setPacketBlend(packetCursor, PacketAdditive);
     drawMenuWisps(current);
     packetCursor = packetStatePair(packetCursor, 1, 1);
     packetCursor = packetState(packetCursor, 0);

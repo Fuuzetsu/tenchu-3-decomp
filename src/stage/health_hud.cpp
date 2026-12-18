@@ -64,7 +64,7 @@ void updateFundsDisplay(void *task)
         packetCursor = clearPacketTexture(packetCursor);
         packetCursor = packetStatePair(packetCursor, 0, 1);
         packetCursor = setPacketTexture(packetCursor, 3);
-        packetCursor = setPacketBlend(packetCursor, 68);
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
         packetCursor = submitSprite(packetCursor, &display->sprite);
         drawFundsNumber(&display->sprite, 248, 196, display->amount);
         packetCursor = packetStatePair(packetCursor, 1, 1);

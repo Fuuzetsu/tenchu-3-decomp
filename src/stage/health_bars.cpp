@@ -91,7 +91,7 @@ void drawHealthBars(HealthDisplay *display, int redraw)
     packetCursor = resetPacketBlend(packetCursor);
     packetCursor = clearPacketTexture(packetCursor);
     packetCursor = setPacketTexture(packetCursor, 1);
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     packetCursor = packetStatePair(packetCursor, 0, 1);
     if (isSessionConnected())
         s.offset = 0;

@@ -128,7 +128,7 @@ void runMissionPreview(void *data)
     }
     packetCursor = resetPacketBlend(packetCursor);
     packetCursor = packetStatePair(packetCursor, 1, 1);
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     packetCursor = setPacketTexture(packetCursor, 43);
     packetCursor = passPacket(packetCursor, 0);
     bgPacket = (TexturedPacket *)spriteBuffer;

@@ -9,7 +9,7 @@
     packetCursor = packetStatePair(packetCursor, 1, 0);             \
     packetCursor = clearPacketTexture(packetCursor);                \
     packetCursor = setPacketTexture(packetCursor, 16);              \
-    packetCursor = setPacketBlend(packetCursor, 0x44)
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent)
 
 #define PLACE_LAYER(depth)                                         \
     quad.position[0].x = quad.position[2].x =                        \

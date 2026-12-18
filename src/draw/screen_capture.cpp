@@ -83,7 +83,7 @@ void initScreenCapture()
 
 void captureScreen()
 {
-    if ((demoFlags & 1) | (overlayFrame > 0 && overlayActive))
+    if ((demoFlags & 1) | (movieFrameIndex > 0 && movieFullScreen))
         return;
     if (captureTexture)
         CopyRects(backBuffer, 0, 0, captureSurface, 0);

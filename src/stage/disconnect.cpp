@@ -74,7 +74,7 @@ void updateDisconnectNotice(void *data)
             for (int i = 0; i < notice->count; ++i) {
                 packet = &notice->sprites[i];
                 packetCursor = setPacketTexture(packetCursor, packet->texture);
-                packetCursor = setPacketBlend(packetCursor, 68);
+                packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
                 packetCursor = submitSprite(packetCursor, packet);
             }
             notice->count = 0;

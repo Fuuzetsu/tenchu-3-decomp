@@ -10,7 +10,7 @@ int __stdcall GetOverlappedResult(int file, void *io, unsigned *bytes, int wait)
 void __stdcall XPhysicalFree(void *address);
 }
 
-DATA_SECTION int overlayFrame = 0;
+DATA_SECTION int movieFrameIndex = 0;
 DATA_SECTION int movieStep = 0;
 DATA_SECTION Texture *movieTextures[2] = {};
 DATA_SECTION float movieTime = 0;
@@ -23,7 +23,7 @@ DATA_SECTION int movieTarget = 0;
 DATA_SECTION unsigned movieResult = 0;
 DATA_SECTION MovieRead movieRead = {};
 DATA_SECTION MovieInfo movieInfo = {};
-DATA_SECTION int overlayActive = 0;
+DATA_SECTION int movieFullScreen = 0;
 MovieRect movieRect;
 DATA_SECTION signed char movieStopRequested = 0;
 
@@ -78,7 +78,7 @@ void resetMovie()
 {
     movieStep = 0;
     movieTarget = 1;
-    overlayFrame = -1;
+    movieFrameIndex = -1;
     movieTime = 1000.0f;
     movieStopped = 1;
 }
@@ -147,7 +147,7 @@ int advanceMovie()
             movieTime = 1000.0f;
             break;
         case 1:
-            ++overlayFrame;
+            ++movieFrameIndex;
             movieTarget ^= 1;
             break;
         case 2:

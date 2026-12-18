@@ -65,7 +65,7 @@ void updateAutoLoad(void *data)
             finished = 1;
         break;
     }
-    setPacketBlend(0, 0x44);
+    setPacketBlend(0, PacketTranslucent);
     if (work->message >= 0) {
         buildSprite(&text, &saveMessages[work->message]);
         setPacketTexture(0, saveMessages[work->message].texture);

@@ -6,7 +6,7 @@
 #include <cassert>
 
 unsigned gameFlags, demoFlags;
-int overlayFrame, overlayActive;
+int movieFrameIndex, movieFullScreen;
 static int step, failAt, outstanding, clears, copies, scales;
 static unsigned states[160], stage[32], format;
 static Texture *bound;
@@ -147,9 +147,9 @@ static void checkCapture()
     demoFlags = 1;
     captureScreen();
     demoFlags = 0;
-    overlayFrame = overlayActive = 1;
+    movieFrameIndex = movieFullScreen = 1;
     captureScreen();
-    overlayActive = 0;
+    movieFullScreen = 0;
     captureScreen();
     assert(copies == 1);
     enableHistory(50);

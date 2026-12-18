@@ -19,7 +19,7 @@ void drawGaugeGlow(GaugeAward *award, GaugeGlyph *glow)
         packetCursor = setPacketTexture(packetCursor, 9);
     else
         packetCursor = setPacketTexture(packetCursor, 2);
-    packetCursor = setPacketBlend(packetCursor, 0x48);
+    packetCursor = setPacketBlend(packetCursor, PacketAdditive);
     submitGaugeGlow(award, glow);
     packetCursor = packetStatePair(packetCursor, 1, 1);
     packetCursor = packetState(packetCursor, 1);
@@ -53,7 +53,7 @@ void drawGaugeGlyph(GaugeAward *award, GaugeGlyph *glyph)
         packetCursor = setPacketTexture(packetCursor, 9);
     else
         packetCursor = setPacketTexture(packetCursor, 2);
-    packetCursor = setPacketBlend(packetCursor, 0x48);
+    packetCursor = setPacketBlend(packetCursor, PacketAdditive);
     submitGaugeGlyph(award, glyph);
     packetCursor = packetStatePair(packetCursor, 1, 1);
     packetCursor = packetState(packetCursor, 1);
@@ -86,7 +86,7 @@ void drawGaugeBurst(GaugeAward *award, GaugeBurst *burst)
     packetCursor = packetStatePair(packetCursor, 1, 0);
     packetCursor = clearPacketTexture(packetCursor);
     packetCursor = setPacketTexture(packetCursor, 2);
-    packetCursor = setPacketBlend(packetCursor, 0x48);
+    packetCursor = setPacketBlend(packetCursor, PacketAdditive);
     submitGaugeBurst(award, burst);
     packetCursor = packetStatePair(packetCursor, 1, 1);
     packetCursor = packetState(packetCursor, 0);
@@ -174,7 +174,7 @@ void drawGaugeShadow(GaugeAward *award, GaugeGlyph *shadow)
         packetCursor = setPacketTexture(packetCursor, 9);
     else
         packetCursor = setPacketTexture(packetCursor, 2);
-    packetCursor = setPacketBlend(packetCursor, 0x44);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     submitGaugeShadow(award, shadow);
     packetCursor = packetStatePair(packetCursor, 1, 1);
     packetCursor = packetState(packetCursor, 1);

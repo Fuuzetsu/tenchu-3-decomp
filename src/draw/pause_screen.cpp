@@ -20,7 +20,7 @@ void drawPauseScreen()
     packetCursor = passPacket(packetCursor);
     packetCursor = passPacket(packetCursor, 0);
     packetCursor = packetStatePair(packetCursor, 0, 0);
-    packetCursor = setPacketBlend(packetCursor, 0x44);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     label.flags = EnableBlend;
     label.rgba = 0x80808080;
     if ((pauseBlink & 31) && (pauseBlink & 16)) {

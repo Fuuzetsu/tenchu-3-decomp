@@ -56,7 +56,7 @@ void drawCarriedItems(ItemDisplay *display)
     packetCursor = clearPacketTexture(packetCursor);
     packetCursor = packetStatePair(packetCursor, 0, 1);
     packetCursor = setPacketTexture(packetCursor, display->texture);
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     for (column = 0; column < limit; ++column) {
         if (display->bag->selected == cursor) {
             if (display->shrinkingItem == display->bag->slots[cursor].item) {
@@ -97,7 +97,7 @@ void drawRecordedItems(ItemDisplay *display)
     packetCursor = clearPacketTexture(packetCursor);
     packetCursor = packetStatePair(packetCursor, 0, 1);
     packetCursor = setPacketTexture(packetCursor, display->texture);
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     for (column = 0; column < limit; ++column) {
         if (display->bag->selected == column) {
             if (display->bag->slots[column].radius < 24)
@@ -140,7 +140,7 @@ void drawRecordedItems(ItemDisplay *display)
     packetCursor = resetPacketBlend(packetCursor); \
     packetCursor = clearPacketTexture(packetCursor); \
     packetCursor = packetStatePair(packetCursor, 0, 1); \
-    packetCursor = setPacketBlend(packetCursor, 68); \
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent); \
     packetCursor = setPacketTexture(packetCursor, display->texture); \
     ICON_SIZE(16)
 

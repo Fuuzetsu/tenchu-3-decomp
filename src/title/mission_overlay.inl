@@ -66,8 +66,8 @@
     packetCursor = submitShadedQuad(packetCursor, fog); \
     RIGHT_FOG(current->backU); \
     packetCursor = submitShadedQuad(packetCursor, fog)
-    DRAW_FOG(70, 0xfff800, 0x30808080, -0.1f, 1.1f);
-    DRAW_FOG(68, 0xfff900, 0x50808080, 0, 1.2f);
+    DRAW_FOG(PacketSubtractDestination, 0xfff800, 0x30808080, -0.1f, 1.1f);
+    DRAW_FOG(PacketTranslucent, 0xfff900, 0x50808080, 0, 1.2f);
 #undef DRAW_FOG
 #undef RIGHT_FOG
 #undef LEFT_FOG
@@ -123,7 +123,7 @@
         prepareSprite(output, 2);
         uploadResultPage(current->legacySlots[output->texture], 0);
         packetCursor = resetPacketBlend(packetCursor);
-        setPacketBlend(0, 0xaa);
+        setPacketBlend(0, PacketClamped);
         packetCursor = clearPacketTexture(packetCursor);
         packetCursor = setPacketTexture(packetCursor, output->texture);
         packetCursor = submitSprite(packetCursor, output);

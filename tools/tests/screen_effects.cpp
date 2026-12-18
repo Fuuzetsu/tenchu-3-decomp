@@ -170,31 +170,31 @@ int main()
     assert(alpha == -1 && !requestedRamp && dividers == 1 && bars == 1);
     connected = 0;
     pulseIndicator(421, 135, 1, 1);
-    assert(!pendingOverlays.hasSprite);
+    assert(!pendingOverlays.hasIndicator);
     for (int i = 0; i <= 45; ++i)
         pulseIndicator(421, 135, 1, 0);
     drawFrameEffects();
-    assert(dividers == 1 && pendingOverlays.hasSprite && ramps == 3 && fades == 3);
-    submitDeferredOverlay();
+    assert(dividers == 1 && pendingOverlays.hasIndicator && ramps == 3 && fades == 3);
+    submitDeferredIndicator();
     assert(indicators == 1 && color == 0x80808080);
     fadeIndicator(421, 135, 1);
-    submitDeferredOverlay();
+    submitDeferredIndicator();
     assert(color == 0x66808080);
     for (int i = 0; i < 32; ++i) {
         fadeIndicator(421, 135, 1);
-        submitDeferredOverlay();
+        submitDeferredIndicator();
     }
     int count = indicators;
     fadeIndicator(421, 135, 1);
-    submitDeferredOverlay();
+    submitDeferredIndicator();
     assert(indicators == count);
     indicatorGrayscale = 1;
     pulseMenuIndicator(421, 151, 0, 1);
     pulseMenuIndicator(421, 135, 0, 0);
-    submitDeferredOverlay();
+    submitDeferredIndicator();
     assert(color == 0x80000000);
     pulseMenuIndicator(421, 135, 0, 0);
-    submitDeferredOverlay();
+    submitDeferredIndicator();
     assert(color == 0x80040404);
     drawFrameEffects();
     assert(dividers == 2);

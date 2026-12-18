@@ -119,7 +119,7 @@ void updateLoadWarning(void *data)
         break;
     }
 
-    setPacketBlend(0, 0x44);
+    setPacketBlend(0, PacketTranslucent);
     if (work->message == SaveComplete || work->message == WritingSave || work->message == ConfirmNewSave)
         height = 160;
     else
@@ -217,7 +217,7 @@ void updateSpaceWarning(void *data)
         }
     }
 
-    setPacketBlend(0, 0x44);
+    setPacketBlend(0, PacketTranslucent);
     if (work->message == ConfirmExit)
         height = 160;
     else

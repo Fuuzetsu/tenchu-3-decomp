@@ -116,7 +116,7 @@ void drawTitleGlyph(void *data)
     c = truncateFloat(current->brightness * 128);
     part->rgba = (truncateFloat(current->alpha * 128) << 24) | (c << 16) | (c << 8) | c;
     packetCursor = resetPacketBlend(packetCursor);
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     packetCursor = setPacketTexture(packetCursor, part->texture);
     packetCursor = submitSprite(packetCursor, part);
     packetCursor = packetState(packetCursor, 0);

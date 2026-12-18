@@ -15,7 +15,7 @@ struct TextureVertex {
 };
 
 enum Blend {
-    Opaque = 1, Translucent, Additive, Subtractive, Clamped, SpecialPass
+    Opaque = 1, Translucent, Additive, Subtractive, Clamped, MoviePass
 };
 
 enum CommandType {

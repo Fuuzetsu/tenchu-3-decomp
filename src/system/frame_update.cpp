@@ -95,7 +95,7 @@ int GameApplication::update()
                 setMovieRate(25);
             else
                 setMovieRate(30);
-            overlayActive = 1;
+            movieFullScreen = 1;
             for (i = 0; i < 256; ++i)
                 movieRamp.red[i] = movieRamp.green[i] = movieRamp.blue[i] = (unsigned char)i;
             SetGammaRamp(2, &movieRamp);

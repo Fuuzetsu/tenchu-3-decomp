@@ -98,9 +98,10 @@ Blend DrawQueue::decodeBlend(unsigned alpha)
 #endif
 
     if (a == 0 && b == 0 && c == 0 && d == 0)
-        return SpecialPass;
+        return MoviePass;
     if (a == 0 && b == 2 && c == 0 && d == 1)
         return Additive;
+    // Both subtract selectors map to reverse subtraction on Xbox.
     if (a == 2 && b == 1 && c == 0 && d == 1)
         return Subtractive;
     if (a == 2 && b == 0 && c == 0 && d == 1)

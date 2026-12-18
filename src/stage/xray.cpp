@@ -71,7 +71,7 @@ void drawXRay(void *task)
     v[2].y = v[3].y = 480.0f;
     v[0].z = v[1].z = v[2].z = v[3].z = 0xfffffc / 150994944.0f;
     v[0].color = v[1].color = v[2].color = v[3].color = 0xff000000;
-    setPacketBlend(0, 0x44);
+    setPacketBlend(0, PacketTranslucent);
     drawQueue.screenQuad(v);
     selectPacketLayer(3, 1);
     if (effect->type == 1) {

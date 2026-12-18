@@ -77,7 +77,7 @@ void drawTitleLettering(void *data)
     back->sprites[0].rgba = (truncateFloat(back->alpha * 128) << 24) | 0x808080;
     back->sprites[1].rgba = (truncateFloat(back->brightness * 128) << 24) | 0x808080;
     packetCursor = resetPacketBlend(packetCursor);
-    packetCursor = setPacketBlend(packetCursor, 68);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     for (slot = 0; slot < 2; ++slot) {
         packet = &back->sprites[slot];
         packetCursor = setPacketTexture(packetCursor, packet->texture);
@@ -160,7 +160,7 @@ void drawTitleShadow(void *data)
         return;
     back->sprites[0].rgba = (truncateFloat(back->alpha * 128) << 24) | 0x808080;
     back->sprites[1].rgba = truncateFloat(back->brightness * 128) << 24;
-    setPacketBlend(0, 68);
+    setPacketBlend(0, PacketTranslucent);
     for (slot = 0; slot < 2; ++slot) {
         packet = &back->sprites[slot];
         setPacketTexture(0, packet->texture);

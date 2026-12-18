@@ -263,7 +263,7 @@ void updateFriendActions(void *data)
 
     if (current->phase < 20) {
         packetCursor = setPacketTexture(packetCursor, current->heading.texture);
-        packetCursor = setPacketBlend(packetCursor, 68);
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
         packetCursor = submitSprite(packetCursor, &current->heading);
     }
 #include "submit_lobby_sprites.inl"

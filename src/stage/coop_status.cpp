@@ -24,11 +24,11 @@ void drawObjectiveIcon(ObjectiveIcon *icon)
     packetCursor = setPacketTexture(packetCursor, icon->texture);
     packetCursor = packetStatePair(packetCursor, 0, 1);
     if (icon->flags & 2)
-        packetCursor = setPacketBlend(packetCursor, 72);
+        packetCursor = setPacketBlend(packetCursor, PacketAdditive);
     else if (icon->flags & 4)
-        packetCursor = setPacketBlend(packetCursor, 66);
+        packetCursor = setPacketBlend(packetCursor, PacketSubtractSource);
     else
-        packetCursor = setPacketBlend(packetCursor, 68);
+        packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     sprite.texture = icon->texture;
     sprite.corners[0].x = (icon->x + 1728) << 4;
     sprite.corners[1].x = (icon->x + icon->width + 1728) << 4;

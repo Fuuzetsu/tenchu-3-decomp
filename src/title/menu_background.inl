@@ -33,10 +33,10 @@ void UPDATE_BACKGROUND(void *data)
         packetCursor = setPacketTexture(packetCursor, packet->texture);
         if (slot == 1) {
             packetCursor = passPacket(packetCursor, 0x1ff3);
-            packetCursor = setPacketBlend(packetCursor, 66);
+            packetCursor = setPacketBlend(packetCursor, PacketSubtractSource);
         } else {
             packetCursor = passPacket(packetCursor, 0);
-            packetCursor = setPacketBlend(packetCursor, 68);
+            packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
         }
         packetCursor = submitSprite(packetCursor, packet);
         packetCursor = packetState(packetCursor, 0);

@@ -51,13 +51,13 @@ void DrawQueue::flush()
         case Additive:
             SetRenderState(AlphaBlendEnable, 1);
             SetRenderState(SourceBlend, SourceAlpha);
-            SetRenderState(DestinationBlend, 1);
+            SetRenderState(DestinationBlend, BlendOne);
             break;
         case Subtractive:
             SetRenderState(AlphaBlendEnable, 1);
             SetRenderState(BlendOperation, ReverseSubtract);
             SetRenderState(SourceBlend, SourceAlpha);
-            SetRenderState(DestinationBlend, 1);
+            SetRenderState(DestinationBlend, BlendOne);
             break;
         case Clamped:
             SetStageState(0, AddressU, Clamp);
@@ -66,8 +66,9 @@ void DrawQueue::flush()
             SetRenderState(SourceBlend, SourceAlpha);
             SetRenderState(DestinationBlend, InverseSourceAlpha);
             break;
-        case SpecialPass:
-            DrawSpecialPass();
+        case MoviePass:
+            // The rectangle only sets the sort depth. The movie owns its vertices.
+            drawMovieFrame();
             command = command->next;
             continue;
         }

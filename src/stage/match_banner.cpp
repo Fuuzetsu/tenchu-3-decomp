@@ -141,7 +141,7 @@ MatchBanner *startTimeUp(int *done)
     prepareResource(29);                                                  \
     selectPacketLayer(layer, 1);                                         \
     packetCursor = resetPacketBlend(packetCursor);                         \
-    packetCursor = setPacketBlend(packetCursor, 0x44);                     \
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);        \
     packetCursor = clearPacketTexture(packetCursor);                       \
     packetCursor = setPacketTexture(packetCursor, task->labels[0].texture); \
     packetCursor = passPacket(packetCursor, 0)
@@ -483,7 +483,7 @@ void drawTimeUp(void *data)
     MatchBanner *task = (MatchBanner *)data;
     packetCursor = resetPacketBlend(packetCursor);
     packetCursor = passPacket(packetCursor, 0);
-    packetCursor = setPacketBlend(packetCursor, 0x44);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     packetCursor = submitRectangle(packetCursor, &task->shade);
     packetCursor = packetState(packetCursor, 1);
     BEGIN_BANNER(missionLayer);

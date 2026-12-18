@@ -61,7 +61,7 @@ void updateGameOverMessage(void *data)
 
     rgba = (display->alpha << 24) | 0x808080;
     packetCursor = resetPacketBlend(packetCursor);
-    packetCursor = setPacketBlend(packetCursor, 0x44);
+    packetCursor = setPacketBlend(packetCursor, PacketTranslucent);
     packetCursor = setPacketTexture(packetCursor, 46);
     packetCursor = passPacket(packetCursor, (unsigned)display->sprites);
     for (part = 0; part < 6; ++part) {

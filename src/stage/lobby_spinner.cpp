@@ -41,7 +41,7 @@ void drawLobbySpinner(int enabled)
     v[0].v = v[1].v = 130.0f / 256;
     v[2].v = v[3].v = 240.0f / 256;
     v[0].color = v[1].color = v[2].color = v[3].color = shade;
-    setPacketBlend(packetCursor, 68);
+    setPacketBlend(packetCursor, PacketTranslucent);
     setPacketTexture(packetCursor, 8);
     drawQueue.screenSprite(v);
     lobbySpinAngle += 1;

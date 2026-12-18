@@ -196,7 +196,7 @@ void runSkillList(void *data)
         for (i = 0; i < 2; ++i) {
             *part = current->art.help[i];
             packetCursor = resetPacketBlend(packetCursor);
-            setPacketBlend(0, 0xaa);
+            setPacketBlend(0, PacketClamped);
             packetCursor = clearPacketTexture(packetCursor);
             packetCursor = setPacketTexture(packetCursor, part->texture);
             packetCursor = submitSprite(packetCursor, part);
